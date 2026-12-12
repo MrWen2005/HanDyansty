@@ -495,3 +495,21 @@ hd_fb_no_follow_liege_trigger = {
 	}
 }
 # hd_fb 不连带下级 结束
+
+# hd_fb 入盟资格预检 开始（12-11 修：对方接受后被引擎按成员资格移出、集团随即解散。发起前按 tgp_is_valid_member_house_shared_trigger 同口径先拦）
+# 作用域：将入盟（或将建盟）的族长；LEADER：将来的盟主族长。用于互动的 is_valid_showing_failures_only
+hd_fb_bloc_member_ok_showing_failures_trigger = {
+	custom_tooltip = {
+		text = hd_fb_bloc_ok_government_tt
+		government_has_flag = government_has_house_blocs
+	}
+	custom_tooltip = {
+		text = hd_fb_bloc_ok_top_liege_government_tt
+		top_liege ?= { government_has_flag = government_has_house_blocs }
+	}
+	custom_tooltip = {
+		text = hd_fb_bloc_ok_same_realm_tt
+		top_liege ?= $LEADER$.top_liege
+	}
+}
+# hd_fb 入盟资格预检 结束

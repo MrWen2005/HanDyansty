@@ -1,0 +1,168 @@
+﻿# 家族四机制深化 · 集团窗口（confederation_window）盟好政敌栏
+# 挂接点：gui/window_confederation.gui 中「# hd_fb 盟好政敌栏」一段，位于成员家族格子下方、底部盟主栏上方；只在家族集团下显示。
+# 数据直接读同盟变量：盟好 var:hd_fb_ally（是否到期用 scripted GUI hd_fb_ui_has_ally_gui），政敌变量列表 hd_fb_rivals。
+
+types HdFbBlocRelations
+{
+	# 左栏盟好、右栏政敌（Confederation = 窗口所示集团）
+	type hbox_hd_fb_bloc_relations = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 15 6 }
+		spacing = 10
+
+		# 盟好集团
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 4
+
+			hbox_hd_fb_bloc_rel_header = {
+				blockoverride "hd_fb_rel_header_text" {
+					text = "HD_FB_REL_ALLY_HEADER"
+				}
+			}
+
+			# 显示条件包在外层：datacontext 会换掉本控件的 Confederation，判断要用窗口所示集团
+			vbox = {
+				visible = "[GetScriptedGui( 'hd_fb_ui_has_ally_gui' ).IsShown( GuiScope.AddScope( 'hd_fb_ui_b', Confederation.MakeScope ).End )]"
+				layoutpolicy_horizontal = expanding
+
+				widget_hd_fb_bloc_rel_entry = {
+					# 不能写 Confederation.…Confederation（同一语句读写同一上下文会报错），从窗口对象出发
+					datacontext = "[ConfederationWindow.GetConfederation.MakeScope.Var( 'hd_fb_ally' ).Confederation]"
+					size = { 0 66 }
+
+					blockoverride "hd_fb_rel_ally_line" {
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							text = "HD_FB_REL_ALLY_END"
+							align = left|nobaseline
+							using = Font_Size_Small
+							max_width = 210
+							alwaystransparent = yes
+						}
+					}
+				}
+			}
+
+			text_single = {
+				visible = "[Not( GetScriptedGui( 'hd_fb_ui_has_ally_gui' ).IsShown( GuiScope.AddScope( 'hd_fb_ui_b', Confederation.MakeScope ).End ) )]"
+				layoutpolicy_horizontal = expanding
+				margin_left = 8
+				text = "NONE"
+				align = left|nobaseline
+				default_format = "#weak"
+			}
+
+			expand = {}
+		}
+
+		# 政敌集团
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 4
+
+			hbox_hd_fb_bloc_rel_header = {
+				blockoverride "hd_fb_rel_header_text" {
+					text = "HD_FB_REL_RIVAL_HEADER"
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				datamodel = "[Confederation.MakeScope.GetList( 'hd_fb_rivals' )]"
+
+				item = {
+					widget_hd_fb_bloc_rel_entry = {
+						visible = "[Scope.Confederation.IsValid]"
+						datacontext = "[Scope.Confederation]"
+					}
+				}
+			}
+
+			text_single = {
+				visible = "[IsDataModelEmpty( Confederation.MakeScope.GetList( 'hd_fb_rivals' ) )]"
+				layoutpolicy_horizontal = expanding
+				margin_left = 8
+				text = "NONE"
+				align = left|nobaseline
+				default_format = "#weak"
+			}
+
+			expand = {}
+		}
+	}
+
+	# 栏标题
+	type hbox_hd_fb_bloc_rel_header = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 8 3 }
+
+		background = {
+			using = Background_Area_Dark
+			alpha = 0.6
+		}
+
+		text_single = {
+			block "hd_fb_rel_header_text" {}
+			align = nobaseline
+			default_format = "#T"
+		}
+
+		expand = {}
+	}
+
+	# 一个集团条目（Confederation = 该条目的集团）：盟主家族旗帜 + 集团名 + 小字（家族数、兵力；盟好另一行写到期）。点击打开该集团窗口
+	type widget_hd_fb_bloc_rel_entry = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 0 52 }
+
+		button_standard_clean = {
+			size = { 100% 100% }
+			onclick = "[OpenGameViewData( 'confederation_window', Confederation.Self )]"
+
+			tooltipwidget = {
+				using = confederation_tooltip
+			}
+		}
+
+		hbox = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+			margin_left = 2
+			margin_right = 6
+			spacing = 4
+
+			coa_house_tiny = {
+				datacontext = "[Confederation.GetLeadingHouse]"
+				alwaystransparent = yes
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					text = "[Confederation.GetName]"
+					align = left|nobaseline
+					default_format = "#high"
+					max_width = 210
+					alwaystransparent = yes
+				}
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					text = "HD_FB_REL_SUB"
+					align = left|nobaseline
+					using = Font_Size_Small
+					max_width = 210
+					alwaystransparent = yes
+				}
+
+				block "hd_fb_rel_ally_line" {}
+			}
+		}
+	}
+}

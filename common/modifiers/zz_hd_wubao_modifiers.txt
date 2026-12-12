@@ -14,7 +14,7 @@ hd_wubao_limit_modifier = {
 	}
 }
 
-# 坞堡容额（减）：每层 -1（上限只有 1 处的庄园主，或另有原版来源加了上限时，用它抵回去）
+# 坞堡容额（减）：每层 -1（坞堡上限低于引擎底数 2 加其它原版来源时用它抵回去；12-11 基础值改 2 后只在另有原版来源时用到）
 hd_wubao_limit_base_modifier = {
 	icon = market_negative
 	trade_post_limit_add = -1

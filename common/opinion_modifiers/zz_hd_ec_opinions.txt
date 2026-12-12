@@ -1,0 +1,25 @@
+﻿# 「帝国的危机」故事：好感修正（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+
+# 边患：边郡封臣怨天子不恤边事（季检时以半年时长刷新，不叠加）
+hd_ec_frontier_neglect_opinion = {
+	opinion = -10
+	months = 6
+}
+hd_ec_frontier_abandoned_opinion = {
+	opinion = -20
+	months = 6
+}
+
+# 事件：受宠 / 受挫 / 受罚
+hd_ec_favored_opinion = {
+	opinion = 20
+	years = 5
+}
+hd_ec_spurned_opinion = {
+	opinion = -20
+	years = 5
+}
+hd_ec_punished_opinion = {
+	opinion = -30
+	years = 10
+}

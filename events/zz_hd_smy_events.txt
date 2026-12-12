@@ -228,38 +228,6 @@ hd_smy.0090 = {
 	}
 }
 
-# 议加九锡。Root：司马懿（玩家）
-hd_smy.0100 = {
-	type = character_event
-	title = hd_smy.0100.t
-	desc = hd_smy.0100.desc
-	theme = realm
-	left_portrait = { character = root animation = personality_rational }
-	immediate = {
-		hd_zs_ptr_refresh_effect = yes
-		hd_zs_save_lords_effect = yes
-		save_scope_as = hd_smy_y
-	}
-	option = { name = hd_smy.0100.a hd_smy_jin_gong_effect = yes ai_chance = { base = 0 modifier = { add = hdn_nonhist_weight } } }
-	option = { name = hd_smy.0100.b add_prestige = 200 ai_chance = { base = 0 modifier = { add = hdn_hist_weight } } }
-}
-
-# 进爵晋王。Root：司马懿（玩家）
-hd_smy.0101 = {
-	type = character_event
-	title = hd_smy.0101.t
-	desc = hd_smy.0101.desc
-	theme = realm
-	left_portrait = { character = root animation = personality_rational }
-	immediate = {
-		hd_zs_ptr_refresh_effect = yes
-		hd_zs_save_lords_effect = yes
-		save_scope_as = hd_smy_y
-	}
-	option = { name = hd_smy.0101.a hd_smy_jin_wang_effect = yes ai_chance = { base = 0 modifier = { add = hdn_nonhist_weight } } }
-	option = { name = hd_smy.0101.b add_prestige = 100 ai_chance = { base = 0 modifier = { add = hdn_hist_weight } } }
-}
-
 ############################################################
 # 全局通报
 ############################################################

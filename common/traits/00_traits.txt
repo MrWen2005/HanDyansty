@@ -973,7 +973,7 @@ diplomat = {
 
 	diplomacy = 2
 	personal_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value
-	independent_ruler_opinion = 10
+	independent_ruler_opinion = 5
 	monthly_influence = 1
 	trade_category_luxury_consumption_xp_gain_mult = 0.1
 	trade_category_luxury_items_xp_gain_mult = 0.1
@@ -1018,7 +1018,7 @@ family_first = {
 
 	fertility = 0.2
 	dynasty_house_opinion = 5
-	close_relative_opinion = 10
+	close_relative_opinion = 5
 	stress_loss_mult = 0.2
 	domain_limit = 1
 	
@@ -1439,7 +1439,7 @@ lifestyle_hunter = {
 				trade_category_meat_xp_gain_mult = 0.05
 				trade_category_salt_xp_gain_mult = 0.05
 				learning = 1
-				glory_hound_opinion = 10
+				glory_hound_opinion = 5
 				culture_modifier = {
 					parameter = hunting_traits_more_valued
 					monthly_prestige = 0.5
@@ -1481,7 +1481,7 @@ lifestyle_hunter = {
 				attraction_opinion = 5
 				stewardship = 2
 				learning = 1
-				courtly_opinion = 10
+				courtly_opinion = 5
 				monthly_prestige = 0.5
 				culture_modifier = {
 					parameter = hunting_traits_more_valued
@@ -1663,7 +1663,7 @@ administrator = {
 
 	stewardship = 2
 	diplomacy = 1
-	parochial_opinion = 10
+	parochial_opinion = 5
 	vassal_opinion = 5
 	tributary_opinion = 5
 	epidemic_resistance = 10
@@ -2292,7 +2292,7 @@ lifestyle_gardener = {
 	
 	stewardship = 2
 	stress_gain_mult = -0.2
-	courtier_and_guest_opinion = 10
+	courtier_and_guest_opinion = 5
 	trade_category_comforts_xp_gain_mult = 0.15
 	trade_category_cereals_xp_gain_mult = 0.15
 
@@ -2340,7 +2340,7 @@ lustful = {
 	intrigue = 2
 	seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 	
 	ruler_designer_cost = 25
@@ -2397,14 +2397,14 @@ chaste = {
  	seduce_scheme_phase_duration_add = major_scheme_phase_duration_malus_value
 	learning = 2
 	
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 	
 	ruler_designer_cost = 20
 
 	culture_modifier = {
 		parameter = introverted_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_piety_gain_mult = 0.1
 	}
 
@@ -2453,7 +2453,7 @@ gluttonous = {
 	trade_category_comforts_xp_gain_mult = 0.2
 	
 	attraction_opinion = -5
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 	
 	ruler_designer_cost = 20
@@ -2495,7 +2495,7 @@ temperate = {
 	
 	courtly_opinion = -10
 	
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 	
 	ruler_designer_cost = 40
@@ -2602,7 +2602,7 @@ generous = {
 	
 	diplomacy = 3
 	monthly_income_mult = -0.1
-	courtly_opinion = 15
+	courtly_opinion = 10
 	
 	opposite_opinion = -15
 	
@@ -2643,7 +2643,7 @@ generous = {
 
 	rite_modifier = {
 		parameter = tenet_philanthropia_generous_bonus
-		same_faith_opinion = 10
+		same_faith_opinion = 5
 		prosperity_growth_factor = 0.2
 	}
 }
@@ -2721,11 +2721,11 @@ diligent = {
 	
 	culture_modifier = {
 		parameter = honorable_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_prestige_gain_mult = 0.05
 	}
 
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 
 	flag = can_improve_capital_decision
@@ -2881,7 +2881,7 @@ calm = {
 	enemy_scheme_secrecy_add = -10
 	
 	opposite_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	
 	stress_loss_mult = 0.1
 	dread_decay_mult = 0.5
@@ -2965,7 +2965,7 @@ patient = {
 
 	learning = 2
 	enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
-	parochial_opinion = 10
+	parochial_opinion = 5
 	liege_opinion = 5
 	
 	culture_modifier = {
@@ -3185,10 +3185,10 @@ humble = {
 	monthly_piety = 0.5
 	trade_category_fabrics_xp_gain_mult = 0.15
 
-	clergy_opinion = 10
-	zealot_opinion = 10
-	opinion_of_liege = 10
-	opinion_of_vassal = 10
+	clergy_opinion = 5
+	zealot_opinion = 5
+	opinion_of_liege = 5
+	opinion_of_vassal = 5
 	opposite_opinion = -15
 	
 	ruler_designer_cost = 20
@@ -3213,13 +3213,13 @@ humble = {
 	
 	culture_modifier = {
 		parameter = introverted_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_piety_gain_mult = 0.1
 	}
 
 	culture_modifier = {
 		parameter = honorable_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_prestige_gain_mult = 0.05
 	}
 
@@ -3335,7 +3335,7 @@ honest = {
 	
 	courtly_opinion = 5
 	opposite_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	
 	culture_modifier = {
 		parameter = dry_trait_bonuses
@@ -3380,7 +3380,7 @@ honest = {
 	rite_modifier = {
 		parameter = tenet_miaphysitism_honest_bonus
 		monthly_piety_gain_mult = 0.1
-		clergy_opinion = 10
+		clergy_opinion = 5
 	}
 }
 
@@ -3396,7 +3396,7 @@ craven = {
 	attraction_opinion = -10
 	glory_hound_opinion = -15
 	courtly_opinion = -5
-	same_opinion = 20
+	same_opinion = 15
 	
 	owned_scheme_secrecy_add = 10
 	enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
@@ -3457,9 +3457,9 @@ brave = {
 	prowess = 3
 	
 	attraction_opinion = 10
-	glory_hound_opinion = 10
+	glory_hound_opinion = 5
 	opposite_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	
 	culture_modifier = {
 		parameter = trait_county_opinion_modifiers
@@ -3485,7 +3485,7 @@ brave = {
 	
 	culture_modifier = {
 		parameter = honorable_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_prestige_gain_mult = 0.05
 	}
 
@@ -3547,14 +3547,14 @@ shy = {
 	epidemic_resistance = 5
 	
 	attraction_opinion = -5
-	same_opinion = 10
-	parochial_opinion = 10
+	same_opinion = 5
+	parochial_opinion = 5
 
 	flag = trait_unlocks_t4_withdraw_from_view
 	
 	culture_modifier = {
 		parameter = introverted_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_piety_gain_mult = 0.1
 	}
 
@@ -3608,7 +3608,7 @@ gregarious = {
 	personal_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 	
 	attraction_opinion = 5
-	same_opinion = 10
+	same_opinion = 5
 	courtly_opinion = 5
 
 	monthly_influence = 0.1
@@ -3708,7 +3708,7 @@ ambitious = {
 	
 	opinion_of_liege = -15
 	same_opinion = -15
-	glory_hound_opinion = 10
+	glory_hound_opinion = 5
 	
 	stress_gain_mult = 0.25
 	
@@ -3766,9 +3766,9 @@ content = {
 	intrigue = -1
 	learning = 2
 	
-	opinion_of_liege = 10
-	opinion_of_vassal = 10
-	same_opinion = 20
+	opinion_of_liege = 5
+	opinion_of_vassal = 5
+	same_opinion = 15
 	parochial_opinion = 5
 	
 	stress_loss_mult = 0.1
@@ -3789,7 +3789,7 @@ content = {
 	
 	culture_modifier = {
 		parameter = introverted_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_piety_gain_mult = 0.1
 	}
 
@@ -3895,10 +3895,10 @@ just = {
 	learning = 1
 	intrigue = -3
 	
-	parochial_opinion = 10
-	minority_opinion = 10
+	parochial_opinion = 5
+	minority_opinion = 5
 	opposite_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	flag = initial_legitimacy_boost
 	
 	culture_modifier = {
@@ -3909,7 +3909,7 @@ just = {
 	
 	culture_modifier = {
 		parameter = honorable_trait_bonuses
-		same_culture_opinion = 10
+		same_culture_opinion = 5
 		monthly_prestige_gain_mult = 0.05
 	}
 
@@ -3964,7 +3964,7 @@ cynical = {
 	faith_conversion_piety_cost_mult = -0.2
 
 	opposite_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	zealot_opinion = -15
 
 	culture_modifier = {
@@ -4026,9 +4026,9 @@ zealous = {
 	faith_conversion_piety_cost_mult = 0.2
 	
 	opposite_opinion = -10
-	same_opinion_if_same_faith = 15
+	same_opinion_if_same_faith = 10
 	opinion_of_different_faith = -35
-	zealot_opinion = 15
+	zealot_opinion = 10
 	
 	culture_modifier = {
 		parameter = dry_trait_bonuses
@@ -4172,8 +4172,8 @@ trusting = {
 	
 	enemy_hostile_scheme_success_chance_add = 15
 	
-	opinion_of_liege = 15
-	opinion_of_vassal = 15
+	opinion_of_liege = 10
+	opinion_of_vassal = 10
 	character_travel_safety = -10
 	flag = can_offer_strong_hook_to_agents
 
@@ -4228,8 +4228,8 @@ compassionate = {
 	}
 	diplomacy = 2
 	intrigue = -2
-	minority_opinion = 15
-	courtly_opinion = 10
+	minority_opinion = 10
+	courtly_opinion = 5
 	
 	dread_decay_mult = 1
 	dread_baseline_add = -15
@@ -4458,7 +4458,7 @@ stubborn = {
 	rite_modifier = {
 		parameter = tenet_monophysitism_stubborn_bonus
 		monthly_piety_gain_mult = 0.1
-		clergy_opinion = 10
+		clergy_opinion = 5
 	}
 }
 
@@ -4528,7 +4528,7 @@ eccentric = {
 	stress_gain_mult = 0.5
 	stress_loss_mult = 0.5
 	monthly_lifestyle_xp_gain_mult = 0.2
-	same_opinion = 10
+	same_opinion = 5
 	flag = trait_unlocks_t2_withdraw_from_view
 
 	culture_modifier = {
@@ -4575,7 +4575,7 @@ eccentric = {
 	rite_modifier = {
 		parameter = tenet_esotericism_eccentric_bonuses
 		monthly_piety_gain_mult = 0.1
-		same_faith_opinion = 10
+		same_faith_opinion = 5
 		stress_gain_mult = -0.25
 	}
 }
@@ -4646,10 +4646,10 @@ forgiving = {
 	intrigue = -2
 	learning = 1
 	
-	prisoner_opinion = 15
+	prisoner_opinion = 10
 	opposite_opinion = -10
-	same_opinion = 10
-	minority_opinion = 15
+	same_opinion = 5
+	minority_opinion = 10
 
 	flag = can_abandon_hooks_interaction
 	
@@ -5153,7 +5153,7 @@ profligate = { # Subject to compulsive spending. Maybe also gambling?
 	monthly_income_mult = -0.10
 	stress_loss_mult = 0.2
 	trade_category_luxury_items_xp_gain_mult = 0.2
-	courtly_opinion = 10
+	courtly_opinion = 5
 	
 	ruler_designer_cost = 10
 
@@ -5190,7 +5190,7 @@ improvident = { # Habitually gives money to charity.
 	monthly_piety = 0.5
 	diplomacy = 1
 	stress_loss_mult = 0.2
-	zealot_opinion = 10
+	zealot_opinion = 5
 	
 	ruler_designer_cost = -5
 
@@ -5521,7 +5521,7 @@ lunatic_1 = { # Highly event driven, Schizophrenia
 	
 	vassal_opinion = -10
 	attraction_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	enemy_hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value
 	health = -0.25
 	category = health
@@ -5593,7 +5593,7 @@ possessed_1 = { # Highly event driven, Temporal lobe epilepsy
 	health = -0.5
 
 	attraction_opinion = -10
-	same_opinion = 15
+	same_opinion = 10
 	
 	shown_in_ruler_designer = no
 
@@ -5630,7 +5630,7 @@ possessed_genetic = { # Highly event driven, Temporal lobe epilepsy
 	health = -0.5
 
 	attraction_opinion = -10
-	same_opinion = 15
+	same_opinion = 10
 
 	shown_in_encyclopedia = no
 	
@@ -6965,7 +6965,7 @@ scarred = {
 	rite_modifier = {
 					parameter = tenet_mortification_scars_are_holy
 					monthly_piety_gain_mult = 0.1
-					same_faith_opinion = 10
+					same_faith_opinion = 5
 				}
 }
 		}
@@ -7001,7 +7001,7 @@ eunuch_1 = {
 		parameter = eunuch_trait_bonuses
 
 		# Eunuchs were historically considered to be both innocuous as well as duplicitous. This semi-paradoxical belief made rulers favor them for various court positions, especially ones close to their family.
-		liege_opinion = 10
+		liege_opinion = 5
 		ai_honor = -10
 
 		# Simultaneously, eunuchs were seen as unfit to hold leadership positions, as they are impotent.
@@ -7021,7 +7021,7 @@ eunuch_1 = {
 
 		# In China Eunuchs have a similar role to the one described above but they also serve as commanders, governors and be accomplished scholars. They still had a clear rivalry with the other scholar officials of the empire.
 
-		liege_opinion = 15 #Emperors loyal subjects and often agents
+		liege_opinion = 10 #Emperors loyal subjects and often agents
 		same_culture_opinion = -15 #Everyone else distrusts them
 		ai_honor = -10
 
@@ -7078,7 +7078,7 @@ beardless_eunuch = {
 		parameter = eunuch_trait_bonuses
 
 		# Eunuchs were historically considered to be both innocuous as well as duplicitous. This semi-paradoxical belief made rulers favor them for various court positions, especially ones close to their family.
-		liege_opinion = 20
+		liege_opinion = 15
 		ai_honor = -15
 
 		# Simultaneously, eunuchs were seen as unfit to hold leadership positions, as they are impotent.
@@ -7099,7 +7099,7 @@ beardless_eunuch = {
 
 		# In China Eunuchs have a similar role to the one described above but they also serve as commanders, governors and be accomplished scholars. They still had a clear rivalry with the other scholar officials of the empire.
 
-		liege_opinion = 15 #Emperors loyal subjects and often agents
+		liege_opinion = 10 #Emperors loyal subjects and often agents
 		same_culture_opinion = -15 #Everyone else distrusts them
 		ai_honor = -10
 
@@ -7291,7 +7291,7 @@ beauty_bad_3 = {
 		maa_toughness_mult = 0.2
 		legitimacy_gain_mult = 0.3
 		dread_baseline_add = 20
-		clergy_opinion = 15
+		clergy_opinion = 10
 	}
 }
 
@@ -8199,7 +8199,7 @@ clubfooted = {
 	random_creation = 0.5
 	
 	attraction_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	physical = yes
 	
 	ruler_designer_cost = 0
@@ -8235,7 +8235,7 @@ hunchbacked = {
 	random_creation = 0.5
 	
 	attraction_opinion = -30
-	same_opinion = 10
+	same_opinion = 5
 	vassal_opinion = -10
 	
 	ruler_designer_cost = -10
@@ -8258,7 +8258,7 @@ hunchbacked = {
 		maa_toughness_mult = 0.2
 		legitimacy_gain_mult = 0.3
 		dread_baseline_add = 20
-		clergy_opinion = 15
+		clergy_opinion = 10
 	}
 }
 
@@ -8272,7 +8272,7 @@ lisping = {
 	birth = 0.5
 	random_creation = 0.5
 	
-	same_opinion = 10
+	same_opinion = 5
 	
 	ruler_designer_cost = -5
 	
@@ -8308,7 +8308,7 @@ stuttering = {
 	birth = 0.5
 	random_creation = 0.5
 	
-	same_opinion = 10
+	same_opinion = 5
 	
 	ruler_designer_cost = -5
 	
@@ -8350,7 +8350,7 @@ dwarf = {
 	random_creation = 0.5
 	
 	attraction_opinion = -20
-	same_opinion = 20
+	same_opinion = 15
 	
 	ruler_designer_cost = 0
 
@@ -8393,9 +8393,9 @@ giant = {
 	random_creation = 0.5
 	
 	attraction_opinion = -5
-	tribal_government_opinion = 10
-	glory_hound_opinion = 10
-	same_opinion = 20
+	tribal_government_opinion = 5
+	glory_hound_opinion = 5
+	same_opinion = 15
 	
 	culture_modifier = {
 		parameter = strong_traits_more_valued
@@ -8619,7 +8619,7 @@ scaly = {
 	
 	attraction_opinion = -30
 	vassal_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	
 	dread_baseline_add = 10
 	
@@ -8643,12 +8643,12 @@ scaly = {
 		maa_toughness_mult = 0.2
 		legitimacy_gain_mult = 0.3
 		dread_baseline_add = 20
-		clergy_opinion = 15
+		clergy_opinion = 10
 	}
 	rite_modifier = {
 		parameter = tenet_astrology_scaly_omen
 		attraction_opinion = 15
-		vassal_opinion = 10
+		vassal_opinion = 5
 		monthly_piety_gain_mult = 0.3
 	}
 }
@@ -8663,7 +8663,7 @@ albino = {
 	random_creation = 0.5
 	
 	general_opinion = -10
-	same_opinion = 10
+	same_opinion = 5
 	
 	dread_baseline_add = 15
 	
@@ -8690,8 +8690,8 @@ albino = {
 	}
 	rite_modifier = {
 		parameter = tenet_astrology_albino_omen
-		general_opinion = 10
-		same_faith_opinion = 20
+		general_opinion = 5
+		same_faith_opinion = 15
 		monthly_piety_gain_mult = 0.3
 	}
 }
@@ -8767,7 +8767,7 @@ bleeder = { #Haemophilia
 		maa_toughness_mult = 0.2
 		legitimacy_gain_mult = 0.3
 		dread_baseline_add = 20
-		clergy_opinion = 15
+		clergy_opinion = 10
 	}
 }
 
@@ -8899,15 +8899,15 @@ pilgrim = {
 			rite_modifier = {
 				parameter = basic_pilgrimage_rewards
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 10
+				zealot_opinion = 5
 				learning = 1
 			}
 			
 			rite_modifier = {
 				parameter = mandatory_pilgrimage
 				monthly_piety_gain_mult = 0.4 #offset the -0.25 and add 0.15
-				zealot_opinion = 20
-				clergy_opinion = 10
+				zealot_opinion = 15
+				clergy_opinion = 5
 			}
 
 			ai_zeal = 10
@@ -8922,7 +8922,7 @@ pilgrim = {
 			rite_modifier = {
 				parameter = basic_pilgrimage_rewards
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 20
+				zealot_opinion = 15
 				different_culture_opinion = 5
 				learning = 2
 			}
@@ -8930,8 +8930,8 @@ pilgrim = {
 			rite_modifier = {
 				parameter = mandatory_pilgrimage
 				monthly_piety_gain_mult = 0.4 #offset the -0.25 and add 0.15
-				zealot_opinion = 40
-				clergy_opinion = 10
+				zealot_opinion = 35
+				clergy_opinion = 5
 			}
 
 			ai_zeal = 15
@@ -9023,7 +9023,7 @@ hajjaj = {
 		parameter = mandatory_hajj
 		monthly_piety_gain_mult = 0.35 #offset the -0.25 and add 0.1
 		same_faith_opinion = 5 #offset the -5
-		zealot_opinion = 10
+		zealot_opinion = 5
 	}
 	
 	ruler_designer_cost = 30
@@ -9101,7 +9101,7 @@ excommunicated = {
 		parameter = tenet_purgatory_excommunication_penance
 		monthly_piety_gain_mult = 0.25
 		piety_standalone_gain_mult = 0.25
-		same_faith_opinion = 10
+		same_faith_opinion = 5
 	}
 }
 
@@ -9249,7 +9249,7 @@ devoted = {
 				stress_gain_mult = -0.06
 				health = 0.05
 				learning_mult = 0.1
-				clergy_opinion = 10
+				clergy_opinion = 5
 				monthly_piety = 0.2
 			}
 			100 = {
@@ -9258,7 +9258,7 @@ devoted = {
 				stress_gain_mult = -0.1
 				health = 0.1
 				learning_mult = 0.15
-				clergy_opinion = 15
+				clergy_opinion = 10
 				monthly_piety = 0.4
 			}
 		}
@@ -9439,7 +9439,7 @@ saoshyant = {
 	learning = 2
 	prowess = 2
 
-	zoroastrianism_religion_opinion = 10
+	zoroastrianism_religion_opinion = 5
 	
 	shown_in_ruler_designer = no
 	
@@ -9491,7 +9491,7 @@ savior = {
 		divine_blood
 	}
 	
-	same_faith_opinion = 10
+	same_faith_opinion = 5
 	
 	shown_in_ruler_designer = no
 	
@@ -9568,7 +9568,7 @@ faith_warrior = {
 		monthly_prestige = 1
 	}
 	
-	clergy_opinion = 15
+	clergy_opinion = 10
 	same_faith_opinion = 5
 	
 	ruler_designer_cost = 50
@@ -10886,7 +10886,7 @@ order_member = {
 		monthly_prestige = 1
 	}
 
-	same_opinion_if_same_faith = 15
+	same_opinion_if_same_faith = 10
 	
 	shown_in_ruler_designer = no
 	
@@ -10944,7 +10944,7 @@ shieldmaiden = {
 	martial = 3
 	prowess = 3
 	
-	same_opinion = 10
+	same_opinion = 5
 
 	ruler_designer_cost = 40
 	
@@ -10989,7 +10989,7 @@ varangian = {
 	martial = 2
 	prowess = 2
 
-	same_opinion = 10
+	same_opinion = 5
 	
 	ruler_designer_cost = 40
 	
@@ -11279,7 +11279,7 @@ bastard_founder = {
 
 twin = {
 	category = fame
-	twin_opinion = 15
+	twin_opinion = 10
 	
 	shown_in_ruler_designer = no
 
@@ -11461,7 +11461,7 @@ deviant = {
 	category = fame
 	flag = trait_can_be_replaced
 	stress_loss_mult = 0.25
-	same_opinion = 35
+	same_opinion = 30
 	
 	ruler_designer_cost = -5
 	
@@ -11514,7 +11514,7 @@ cannibal = {
 	flag = trait_can_be_replaced
 	prowess = 2
 	
-	same_opinion = 35
+	same_opinion = 30
 	
 	stress_loss_mult = 0.15
 	
@@ -11550,7 +11550,7 @@ sodomite = {
 	category = fame
 	flag = trait_can_be_replaced
 
-	same_opinion = 10
+	same_opinion = 5
 	
 	shown_in_ruler_designer = no
 	
@@ -11582,7 +11582,7 @@ incestuous = {
 	category = fame
 	flag = trait_can_be_replaced
 
-	same_opinion = 20
+	same_opinion = 15
 	
 	ruler_designer_cost = 0
 	
@@ -11661,7 +11661,7 @@ fornicator = {
 	category = fame
 	flag = trait_can_be_replaced
 
-	same_opinion = 10
+	same_opinion = 5
 	
 	ruler_designer_cost = -5
 	
@@ -11762,7 +11762,7 @@ augustus = {
 	category = fame
 	monthly_prestige = 0.5
 	monthly_influence = 1.5
-	same_opinion = 25
+	same_opinion = 20
 	
 	shown_in_ruler_designer = no
 
@@ -11856,8 +11856,8 @@ adventurer = {
 	ignore_negative_culture_opinion = yes
 	ignore_negative_opinion_of_culture = yes
 
-	same_opinion = 20
-	opposite_opinion = 20
+	same_opinion = 15
+	opposite_opinion = 15
 	
 	ai_war_chance = 1
 	
@@ -11889,8 +11889,8 @@ adventurer_follower = {
 	}
 
 	diplomacy = 1
-	same_opinion = 20
-	opposite_opinion = 20
+	same_opinion = 15
+	opposite_opinion = 15
 
 	ruler_designer_cost = 10
 	
@@ -11924,8 +11924,8 @@ merchant_associate = {
 	}
 
 	stewardship = 1
-	same_opinion = 20
-	opposite_opinion = 20
+	same_opinion = 15
+	opposite_opinion = 15
 
 	ruler_designer_cost = 10
 	
@@ -11955,7 +11955,7 @@ heresiarch = {
 	learning = 2
 	prowess = 2
 
-	same_faith_opinion = 10
+	same_faith_opinion = 5
 
 	monthly_influence = 0.75
 	
@@ -12045,7 +12045,7 @@ herald = {
 peasant_leader = {
 	category = fame
 
-	same_opinion = 25
+	same_opinion = 20
 	general_opinion = -10
 	popular_opinion_add = 10
 	army_maintenance_mult = -0.5
@@ -12127,8 +12127,8 @@ populist_leader = {
 
 	popular_opinion_add = 15
 	courtly_opinion = -30
-	parochial_same_faith_opinion = 10
-	parochial_same_culture_opinion = 10
+	parochial_same_faith_opinion = 5
+	parochial_same_culture_opinion = 5
 	army_maintenance_mult = -0.5
 	
 	ruler_designer_cost = 150
@@ -12154,7 +12154,7 @@ witch = {
 	intrigue = 1
 	learning = 1
 
-	same_opinion = 10
+	same_opinion = 5
 	
 	ruler_designer_cost = 10
 	
@@ -12263,7 +12263,7 @@ decadent = {
 	}
 	
 	dynasty_house_opinion = -15
-	same_opinion = 25
+	same_opinion = 20
 	monthly_piety = -1
 	stress_gain_mult = 0.25
 	owned_hostile_scheme_success_chance_add = 10
@@ -12290,7 +12290,7 @@ extolled = {
 		decadent
 	}
 	
-	dynasty_house_opinion = 15
+	dynasty_house_opinion = 10
 	monthly_piety = 1
 	enemy_hostile_scheme_success_chance_add = 25
 	
@@ -12350,13 +12350,13 @@ loyal = {
 	ruler_designer_cost = 20
 
 
-	liege_opinion = 15
+	liege_opinion = 10
 	diplomacy = 1
 	intrigue = -1
 
 	flag = join_factions_less
 
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 
 	culture_modifier = {
@@ -12409,7 +12409,7 @@ disloyal = {
 
 	ai_honor = -20
 
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -10
 
 	culture_modifier = {
@@ -12449,7 +12449,7 @@ gallowsbait = {
 	legitimacy_gain_mult = -0.25
 	legitimacy_loss_mult = 0.25
 
-	same_opinion = 10
+	same_opinion = 5
 	
 	desc = {
 		first_valid = {
@@ -12492,7 +12492,7 @@ gallowsbait = {
 			100 = {
 				barons_and_minor_landholders_opinion = -10
 				general_opinion = -10
-				courtier_and_guest_opinion = 10
+				courtier_and_guest_opinion = 5
 				monthly_prestige_gain_per_dread_add = 0.01
 			}
 		}
@@ -12523,7 +12523,7 @@ gallowsbait = {
 			100 = {
 				courtly_opinion = -10
 				general_opinion = -10
-				courtier_and_guest_opinion = 10
+				courtier_and_guest_opinion = 5
 				diplomacy_per_prestige_level = 1
 			}
 		}
@@ -12556,7 +12556,7 @@ gallowsbait = {
 			100 = {
 				parochial_opinion = -10
 				general_opinion = -10
-				courtier_and_guest_opinion = 10
+				courtier_and_guest_opinion = 5
 				owned_scheme_secrecy_add = 10
 			}
 		}
@@ -12590,7 +12590,7 @@ gallowsbait = {
 			100 = {
 				glory_hound_opinion = -10
 				general_opinion = -10
-				courtier_and_guest_opinion = 10
+				courtier_and_guest_opinion = 5
 			}
 		}
 		# Kidnapping, murder, etc.
@@ -12611,11 +12611,11 @@ gallowsbait = {
 			}
 			80 = {
 				general_opinion = -10
-				courtier_and_guest_opinion = 10
+				courtier_and_guest_opinion = 5
 			}
 			100 = {
 				general_opinion = -20
-				courtier_and_guest_opinion = 20
+				courtier_and_guest_opinion = 15
 				max_murder_schemes_add = 1
 			}
 		}
@@ -14896,8 +14896,8 @@ crusader_king = {
 	martial = 3
 	prowess = 2
 	
-	same_opinion_if_same_faith = 10
-	same_faith_opinion = 15
+	same_opinion_if_same_faith = 5
+	same_faith_opinion = 10
 	ignore_negative_culture_opinion = yes
 	monthly_control_change_when_below_baseline_add = 0.5
 	
@@ -15086,9 +15086,9 @@ chakravarti = {
 	learning = 2
 	martial = 1
 
-	jainism_religion_opinion = 20
-	hinduism_religion_opinion = 20
-	buddhism_religion_opinion = 20
+	jainism_religion_opinion = 15
+	hinduism_religion_opinion = 15
+	buddhism_religion_opinion = 15
 	
 	shown_in_ruler_designer = no
 	
@@ -15122,13 +15122,13 @@ greatest_of_khans = {
 	#Seems counterintuitive, but is needed to get GoK to use the mass declare
 	ai_war_chance = -100
 	ai_war_cooldown = -100
-	same_culture_opinion = 25
+	same_culture_opinion = 20
 	dread_baseline_add = 50
 	dread_decay_mult = -0.5
 	enemy_hostile_scheme_phase_duration_add = monumental_scheme_phase_duration_malus_value
 	enemy_hostile_scheme_success_chance_add = -100
 	vassal_limit = 75
-	minority_opinion = 40
+	minority_opinion = 35
 	army_maintenance_mult = -0.5
 	archer_cavalry_siege_value_add = 0.5
 	light_cavalry_siege_value_add = 0.5
@@ -15193,7 +15193,7 @@ conqueror = {
 paragon = {
 	category = fame
 
-	zealot_opinion = 20
+	zealot_opinion = 15
 	
 	shown_in_ruler_designer = no
 	
@@ -15215,7 +15215,7 @@ paragon = {
 consecrated_blood = {
 	category = fame
 
-	zealot_opinion = 10
+	zealot_opinion = 5
 	
 	shown_in_ruler_designer = no
 	
@@ -15802,7 +15802,7 @@ education_republican_knowledge_5 = {
 tourney_participant = {
 
 	prowess = 1
-	belligerent_opinion = 10
+	belligerent_opinion = 5
 
 	ruler_designer_cost = 5
 
@@ -16124,7 +16124,7 @@ tourney_participant = {
 
 			65 = {
 				monthly_prestige_gain_mult = 0.1
-				glory_hound_opinion = 20
+				glory_hound_opinion = 15
 			}
 
 			100 = {
@@ -16140,7 +16140,7 @@ tourney_participant = {
 			65 = {
 				diplomacy = 1
 				monthly_lifestyle_xp_gain_mult = 0.05
-				zealot_opinion = 10
+				zealot_opinion = 5
 			}
 
 			100 = {
@@ -16346,7 +16346,7 @@ fp3_struggle_detractor = {
 
 	shown_in_ruler_designer = no
 
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -30
 	
 	ai_war_cooldown = -0.5
@@ -16383,7 +16383,7 @@ fp3_struggle_supporter = {
 
 	flag = can_use_install_loyalist_cb
 	
-	same_opinion = 10
+	same_opinion = 5
 	opposite_opinion = -30
 
 	desc = {
@@ -16964,7 +16964,7 @@ knight_errant = {
 
 	knight_limit = 2
 	knight_effectiveness_per_prowess = 0.01
-	glory_hound_opinion = 15
+	glory_hound_opinion = 10
 
 	culture_modifier = {
 		parameter = knight_errant_trait_bonuses
@@ -17266,8 +17266,8 @@ nomadic_philosophy = {
 		}
 	}
 
-	different_culture_opinion = 10
-	different_faith_opinion = 10
+	different_culture_opinion = 5
+	different_faith_opinion = 5
 	different_faith_popular_opinion_mult = -0.25
 }
 
@@ -17331,7 +17331,7 @@ confucian_education = {
 
 	learning = 1
 
-	same_opinion = 10
+	same_opinion = 5
 	
 	ruler_designer_cost = 15
 
@@ -17632,7 +17632,7 @@ lifestyle_scholar = {
 	rite_modifier = {
 		parameter = scholasticism_is_holy
 		monthly_piety_gain_mult = 0.1
-		zealot_opinion = 10
+		zealot_opinion = 5
 		learning = 1
 	}
 	
@@ -17643,7 +17643,7 @@ lifestyle_scholar = {
 			rite_modifier = {
 				parameter = scholasticism_is_holy
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 10
+				zealot_opinion = 5
 				learning = 1
 			}
 		}
@@ -17654,7 +17654,7 @@ lifestyle_scholar = {
 			rite_modifier = {
 				parameter = scholasticism_is_holy
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 10
+				zealot_opinion = 5
 				learning = 1
 			}
 		}
@@ -17665,7 +17665,7 @@ lifestyle_scholar = {
 			rite_modifier = {
 				parameter = scholasticism_is_holy
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 10
+				zealot_opinion = 5
 				learning = 1
 			}
 		}
@@ -17677,7 +17677,7 @@ lifestyle_scholar = {
 			rite_modifier = {
 				parameter = scholasticism_is_holy
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 10
+				zealot_opinion = 5
 				learning = 1
 			}
 		}
@@ -17688,7 +17688,7 @@ lifestyle_scholar = {
 			rite_modifier = {
 				parameter = scholasticism_is_holy
 				monthly_piety_gain_mult = 0.1
-				zealot_opinion = 10
+				zealot_opinion = 5
 				learning = 1
 			}
 		}
@@ -17861,7 +17861,7 @@ lifestyle_merchant = {
 	}
 
 	stewardship = 1
-	opposite_opinion = 20
+	opposite_opinion = 15
 	
 	tracks = {
 		caravaneer = {

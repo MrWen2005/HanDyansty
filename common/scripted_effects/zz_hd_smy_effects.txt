@@ -1260,7 +1260,7 @@ hd_smy_regency_effect = {
 }
 
 ############################################################
-# S8 九锡与封王（玩家可受，电脑辞让）
+# S8 九锡（一律辞让；晋公、晋王 2026-12-11 删）
 ############################################################
 hd_smy_check_s8_effect = {
 	if = {
@@ -1276,11 +1276,15 @@ hd_smy_check_s8_effect = {
 			# 12-05 分流：此处只给玩家司马懿；电脑辞让见下
 			scope:hd_smy_y = { is_ai = no }
 		}
+		# 2026-12-11 删晋公、晋王（boki）：玩家司马懿与电脑同样辞让九锡，不再弹「议加九锡」
 		set_global_variable = hd_smy_s8_done
-		scope:hd_smy_y = { trigger_event = hd_smy.0100 }
+		scope:hd_smy_y = {
+			add_prestige = 200
+			debug_log = "HD_SMY S8 JIUXI_DECLINED_PLAYER"
+		}
 	}
 	# 电脑辞让九锡（12-05 用户定「恢复电脑辞让这一小段」）：梯子立他为权臣（hdl_zq_regent）满一年
-	# （hd_smy_ladder_sync_effect 首次见到时起 12 个月计时 hd_smy_jiuxi_wait）。晋公、晋王仍只给玩家
+	# （hd_smy_ladder_sync_effect 首次见到时起 12 个月计时 hd_smy_jiuxi_wait）
 	if = {
 		limit = {
 			exists = global_var:hd_smy_zq_regent_seen
@@ -1294,17 +1298,6 @@ hd_smy_check_s8_effect = {
 			add_prestige = 200
 			debug_log = "HD_SMY S8 JIUXI_DECLINED_AI"
 		}
-	}
-	# 晋王：受晋公满 2 年
-	if = {
-		limit = {
-			exists = global_var:hd_smy_jin_fief
-			NOT = { exists = global_var:hd_smy_jinwang_wait }
-			NOT = { exists = global_var:hd_smy_s8b_done }
-			scope:hd_smy_y = { has_title = global_var:hd_smy_jin_fief is_ai = no }
-		}
-		set_global_variable = hd_smy_s8b_done
-		scope:hd_smy_y = { trigger_event = hd_smy.0101 }
 	}
 }
 
@@ -1394,147 +1387,5 @@ hd_smy_ladder_sync_effect = {
 		set_global_variable = hd_smy_zq_regent_seen
 		hd_sg218_wait_set_effect = { NAME = hd_smy_jiuxi_wait MONTHS = 12 }
 		debug_log = "HD_SMY LADDER_SYNC ZQ_REGENT_SEEN"
-	}
-}
-
-# 晋公：照 hd263_s5_effect（WJ_rf_commit）新建王国级「晋国」，国都太原，并州七郡逐郡并入。Scope：任意；需 scope:hd_smy_y、scope:hd_zs_wei
-hd_smy_jin_gong_effect = {
-	hidden_effect = {
-		scope:hd_smy_y = { save_scope_as = wj_rf_beneficiary }
-		scope:hd_zs_wei = { save_scope_as = wj_rf_sovereign }
-		if = {
-			limit = {
-				scope:hd_smy_y = {
-					is_alive = yes
-					is_landed = yes
-					NOT = { this = top_liege }
-					top_liege = scope:hd_zs_wei
-				}
-			}
-			title:d_taiyuan = { save_scope_as = wj_rf_capital_duchy title_capital_county = { save_scope_as = wj_rf_capital_county } }
-			create_dynamic_title = { tier = kingdom name = hd263_jin_fief_name }
-			scope:new_title = {
-				save_scope_as = wj_rf_new_fief
-				set_variable = { name = wj_rf_rank value = 1 }
-				set_variable = { name = wj_rf_name_source value = title:k_uuii_bingzhou }
-				set_definitive_form = yes
-				set_variable = { name = wj_rf_stem_capital value = title:d_taiyuan }
-				set_variable = { name = wj_rf_name_code value = 13 }
-				set_capital_county = scope:wj_rf_capital_county
-				set_coa = title:d_taiyuan hd_keep_realm_color_effect = { WHO = scope:wj_rf_beneficiary FALLBACK = title:d_taiyuan }
-			}
-			set_global_variable = { name = hd_smy_jin_fief value = scope:wj_rf_new_fief }
-			create_title_and_vassal_change = { type = granted save_scope_as = wj_rf_change add_claim_on_loss = no }
-			scope:wj_rf_new_fief = { change_title_holder = { holder = scope:hd_smy_y change = scope:wj_rf_change government_base = scope:hd_zs_wei } }
-			hd_smy_jin_duchy_effect = { DUCHY = d_taiyuan }
-			hd_smy_jin_duchy_effect = { DUCHY = d_shangdang }
-			hd_smy_jin_duchy_effect = { DUCHY = d_shangdang_sili }
-			hd_smy_jin_duchy_effect = { DUCHY = d_xinxing }
-			hd_smy_jin_duchy_effect = { DUCHY = d_yanmen_youzhou }
-			hd_smy_jin_duchy_effect = { DUCHY = d_wuxiang }
-			hd_smy_jin_duchy_effect = { DUCHY = d_jianxing }
-			scope:wj_rf_capital_county = {
-				if = {
-					limit = {
-						NOT = { holder ?= scope:hd_smy_y }
-						OR = {
-							NOT = { exists = holder }
-							holder ?= { top_liege = scope:hd_zs_wei is_ai = yes }
-						}
-					}
-					change_title_holder = { holder = scope:hd_smy_y change = scope:wj_rf_change government_base = scope:hd_zs_wei }
-				}
-				set_variable = { name = wj_rf_capital_of value = scope:wj_rf_new_fief }
-			}
-			resolve_title_and_vassal_change = scope:wj_rf_change
-			scope:hd_smy_y = {
-				if = {
-					limit = { scope:wj_rf_new_fief.holder ?= scope:hd_smy_y }
-					if = { limit = { has_variable = wj_peer_rank } WJ_peer_clear = yes }
-					set_primary_title_to = scope:wj_rf_new_fief
-					set_variable = { name = wj_rf_cooldown value = yes years = 3 }
-					WJ_rf_refresh_holder = yes
-					scope:wj_rf_new_fief = { save_scope_as = wj_rf_law_title }
-					trigger_event = WJ_rf.4
-					title:h_china = { set_variable = { name = hd_court_regent_title value = scope:hd_smy_y.primary_title } }
-					add_prestige = 500
-					hd_sg218_wait_set_effect = { NAME = hd_smy_jinwang_wait MONTHS = 24 }
-					debug_log = "HD_SMY S8 JIN_GONG OK"
-				}
-				else = { debug_log = "HD_SMY S8 JIN_GONG BAD" }
-			}
-		}
-		else = { debug_log = "HD_SMY S8 JIN_GONG SKIPPED" }
-	}
-}
-hd_smy_jin_duchy_effect = {
-	title:$DUCHY$ = {
-		if = {
-			limit = {
-				any_de_jure_county = { exists = holder holder.top_liege = scope:hd_zs_wei }
-				OR = {
-					NOT = { exists = holder }
-					holder ?= { top_liege = scope:hd_zs_wei }
-				}
-			}
-			if = {
-				limit = { holder ?= { is_ai = no NOT = { this = scope:hd_smy_y } } }
-				if = { limit = { NOT = { has_variable = wj_rf_original_liege } exists = de_jure_liege }
-					set_variable = { name = wj_rf_original_liege value = de_jure_liege }
-				}
-				scope:wj_rf_new_fief = { add_to_variable_list = { name = wj_rf_duchies target = title:$DUCHY$ } }
-				set_de_jure_liege_title = scope:wj_rf_new_fief
-			}
-			else = { WJ_rf_transfer_duchy = yes }
-		}
-	}
-}
-
-# 晋王：照 hd263_s6_effect（WJ_rf_promote）新建帝国级套住晋公国。Scope：任意；需 scope:hd_smy_y
-hd_smy_jin_wang_effect = {
-	hidden_effect = {
-		scope:hd_smy_y = {
-			if = {
-				limit = {
-					is_alive = yes
-					has_title = global_var:hd_smy_jin_fief
-					NOT = { any_held_title = { has_variable = wj_rf_rank var:wj_rf_rank = 2 } }
-					top_liege = { has_title = title:h_china NOT = { this = scope:hd_smy_y } }
-				}
-				save_scope_as = wj_rf_beneficiary
-				top_liege = { save_scope_as = wj_rf_sovereign }
-				global_var:hd_smy_jin_fief = { save_scope_as = wj_rf_new_fief }
-				create_dynamic_title = { tier = empire name = hd263_jin_fief_name }
-				scope:new_title = {
-					save_scope_as = wj_rf_new_kingdom
-					set_variable = { name = wj_rf_rank value = 2 }
-					set_variable = { name = wj_rf_constituent_fief value = scope:wj_rf_new_fief }
-					set_definitive_form = yes
-					set_variable = { name = wj_rf_name_code value = scope:wj_rf_new_fief.var:wj_rf_name_code }
-					set_variable = { name = wj_rf_stem_capital value = scope:wj_rf_new_fief.var:wj_rf_stem_capital }
-					set_capital_county = scope:wj_rf_new_fief.title_capital_county
-					set_coa = scope:wj_rf_new_fief set_color_from_title = scope:wj_rf_new_fief
-				}
-				create_title_and_vassal_change = { type = granted save_scope_as = wj_rf_change add_claim_on_loss = no }
-				scope:wj_rf_new_kingdom = { change_title_holder = { holder = scope:wj_rf_beneficiary change = scope:wj_rf_change } }
-				change_liege = { liege = scope:wj_rf_sovereign change = scope:wj_rf_change }
-				resolve_title_and_vassal_change = scope:wj_rf_change
-				if = {
-					limit = { scope:wj_rf_new_kingdom.holder ?= scope:wj_rf_beneficiary }
-					set_global_variable = { name = hd_smy_jin_wang value = scope:wj_rf_new_kingdom }
-					scope:wj_rf_new_fief = { set_de_jure_liege_title = scope:wj_rf_new_kingdom }
-					set_primary_title_to = scope:wj_rf_new_kingdom
-					WJ_rf_refresh_holder = yes
-					scope:wj_rf_new_kingdom = { save_scope_as = wj_rf_law_title }
-					scope:wj_rf_new_fief.title_capital_county = { save_scope_as = wj_rf_capital_county }
-					trigger_event = WJ_rf.4
-					title:h_china = { set_variable = { name = hd_court_regent_title value = scope:wj_rf_new_kingdom } }
-					add_prestige = 500
-					debug_log = "HD_SMY S8 JIN_WANG OK"
-				}
-				else = { debug_log = "HD_SMY S8 JIN_WANG BAD" }
-			}
-			else = { debug_log = "HD_SMY S8 JIN_WANG SKIPPED" }
-		}
 	}
 }

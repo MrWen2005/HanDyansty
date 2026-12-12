@@ -1,0 +1,694 @@
+﻿# 「帝国的危机」故事（story_hd_empire_crisis）：效果（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+#
+# 故事变量（全在故事上）：
+#   hd_ec_title           所绑头衔（title:h_china）
+#   hd_ec_court / hd_ec_unrest / hd_ec_fiscal / hd_ec_frontier   四条危机数值，0~100，越高越危险
+#   hd_ec_index           合成指数（hd_ec_index_value 的缓存，供界面显示）
+#   hd_ec_stage           总档位 1~5（安、忧、危、乱、亡）
+#   hd_ec_doom_checks     连续处于「亡」的季检次数（满 4 次崩解）
+#   hd_ec_revival_checks  四条数值都 ≤25 的连续季检次数（满 12 次可宣告中兴）
+#   hd_ec_ending          已进入结局结算（之后不再处理）
+#   hd_ec_handover        天子身故、等新君接手（之后不再处理，直到 hd_ec.9980 清除）
+# 头衔变量：title:h_china.var:hd_ec_cooldown_until（年份，冷却到这一年为止）
+#
+# 作用域约定：scope:hd_ec_story 故事；scope:hd_ec_emperor 天子。
+# 事件选项一律经 hd_ec_change_effect 改数值（提示是模拟执行，变量改动包在 hidden_effect 里）。
+
+############################################################
+# 取作用域（root = 天子）
+############################################################
+hd_ec_save_scopes_effect = {
+	save_scope_as = hd_ec_emperor
+	random_owned_story = {
+		limit = { story_type = story_hd_empire_crisis }
+		save_scope_as = hd_ec_story
+	}
+}
+
+############################################################
+# 数值增减
+############################################################
+
+# 事件选项用（root = 天子）：hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+# VALUE = court / unrest / fiscal / frontier；DIR = up / down；N = 3 / 5 / 8 / 10 / 15
+# 提示键 hd_ec_<VALUE>_<DIR>_<N>_tt：数值越高越危险，所以 up 显示红字、down 显示绿字
+hd_ec_change_effect = {
+	custom_tooltip = hd_ec_$VALUE$_$DIR$_$N$_tt
+	hidden_effect = {
+		random_owned_story = {
+			limit = { story_type = story_hd_empire_crisis }
+			hd_ec_story_shift_$DIR$_effect = { VALUE = $VALUE$ N = $N$ }
+		}
+	}
+}
+
+# root = 故事
+hd_ec_story_shift_up_effect = {
+	change_variable = { name = hd_ec_$VALUE$ add = $N$ }
+	hd_ec_clamp_effect = { VALUE = $VALUE$ }
+}
+hd_ec_story_shift_down_effect = {
+	change_variable = { name = hd_ec_$VALUE$ subtract = $N$ }
+	hd_ec_clamp_effect = { VALUE = $VALUE$ }
+}
+
+# root = 故事：内部用（漂移、电脑漂移），不出提示；$AMOUNT$ 可为数字或已存的作用域值
+hd_ec_story_add_effect = {
+	change_variable = { name = hd_ec_$VALUE$ add = $AMOUNT$ }
+	hd_ec_clamp_effect = { VALUE = $VALUE$ }
+}
+
+# root = 故事：夹在 0~100
+hd_ec_clamp_effect = {
+	if = {
+		limit = { var:hd_ec_$VALUE$ > 100 }
+		set_variable = { name = hd_ec_$VALUE$ value = 100 }
+	}
+	else_if = {
+		limit = { var:hd_ec_$VALUE$ < 0 }
+		set_variable = { name = hd_ec_$VALUE$ value = 0 }
+	}
+}
+
+############################################################
+# 启动
+############################################################
+
+# root = 天子。通用启动：开故事（初值由故事 on_setup 按现局算），玩家天子收到开场事件
+hd_ec_begin_effect = {
+	create_story = {
+		type = story_hd_empire_crisis
+		save_scope_as = hd_ec_story
+	}
+	if = {
+		limit = { is_ai = no }
+		trigger_event = {
+			id = hd_ec.0001
+			days = 1
+		}
+	}
+}
+
+# root = 天子。剧本用的指定初值启动（供后续步骤的开局脚本调用）：
+#   hd_ec_start_effect = { COURT = 70 UNREST = 30 FISCAL = 35 FRONTIER = 40 }
+# 天子已有本故事时只改初值，不另开第二个。190 开局下为空操作，只写一条日志
+hd_ec_start_effect = {
+	if = {
+		limit = { hd_ec_excluded_start_trigger = yes }
+		debug_log = "HD_EC START_SKIPPED_190"
+	}
+	else_if = {
+		limit = { hd_ec_has_story_trigger = no }
+		hd_ec_begin_effect = yes
+	}
+	else = {
+		random_owned_story = {
+			limit = { story_type = story_hd_empire_crisis }
+			save_scope_as = hd_ec_story
+		}
+	}
+	scope:hd_ec_story ?= {
+		set_variable = { name = hd_ec_court value = $COURT$ }
+		set_variable = { name = hd_ec_unrest value = $UNREST$ }
+		set_variable = { name = hd_ec_fiscal value = $FISCAL$ }
+		set_variable = { name = hd_ec_frontier value = $FRONTIER$ }
+		hd_ec_clamp_effect = { VALUE = court }
+		hd_ec_clamp_effect = { VALUE = unrest }
+		hd_ec_clamp_effect = { VALUE = fiscal }
+		hd_ec_clamp_effect = { VALUE = frontier }
+		set_variable = { name = hd_ec_stage value = hd_ec_stage_value }	# 开局不弹「到线」提醒
+		hd_ec_refresh_stage_effect = yes
+	}
+}
+
+# root = 故事（on_setup 调用）：所绑头衔、四条初值（即各自的局面目标值）、计数器、档位
+hd_ec_setup_effect = {
+	set_variable = { name = hd_ec_title value = title:h_china }
+	story_owner = {
+		save_temporary_scope_value_as = { name = hd_ec_init_court value = hd_ec_court_target_value }
+		save_temporary_scope_value_as = { name = hd_ec_init_unrest value = hd_ec_unrest_target_value }
+		save_temporary_scope_value_as = { name = hd_ec_init_fiscal value = hd_ec_fiscal_target_value }
+		save_temporary_scope_value_as = { name = hd_ec_init_frontier value = hd_ec_frontier_target_value }
+	}
+	set_variable = { name = hd_ec_court value = scope:hd_ec_init_court }
+	set_variable = { name = hd_ec_unrest value = scope:hd_ec_init_unrest }
+	set_variable = { name = hd_ec_fiscal value = scope:hd_ec_init_fiscal }
+	set_variable = { name = hd_ec_frontier value = scope:hd_ec_init_frontier }
+	set_variable = { name = hd_ec_doom_checks value = 0 }
+	set_variable = { name = hd_ec_revival_checks value = 0 }
+	set_variable = { name = hd_ec_stage value = hd_ec_stage_value }	# 开局不弹「到线」提醒
+	hd_ec_refresh_stage_effect = yes
+}
+
+############################################################
+# 总档位与修正
+############################################################
+
+# root = 故事：重算指数与档位，给天子挂对应的档位修正；升到「乱」及以上时玩家收到一次提醒
+hd_ec_refresh_stage_effect = {
+	save_temporary_scope_value_as = { name = hd_ec_new_stage value = hd_ec_stage_value }
+	set_variable = { name = hd_ec_index value = hd_ec_index_value }
+	if = {
+		limit = {
+			scope:hd_ec_new_stage >= 4
+			var:hd_ec_stage < 4
+			story_owner = {
+				is_alive = yes
+				is_ai = no
+			}
+		}
+		story_owner = { trigger_event = hd_ec.0801 }
+	}
+	set_variable = { name = hd_ec_stage value = scope:hd_ec_new_stage }
+	story_owner = {
+		if = {
+			limit = { is_alive = yes }
+			if = {
+				limit = { scope:hd_ec_new_stage = 1 }
+				hd_ec_set_stage_modifier_effect = { N = 1 }
+			}
+			else_if = {
+				limit = { scope:hd_ec_new_stage = 2 }
+				hd_ec_set_stage_modifier_effect = { N = 2 }
+			}
+			else_if = {
+				limit = { scope:hd_ec_new_stage = 3 }
+				hd_ec_set_stage_modifier_effect = { N = 3 }
+			}
+			else_if = {
+				limit = { scope:hd_ec_new_stage = 4 }
+				hd_ec_set_stage_modifier_effect = { N = 4 }
+			}
+			else = {
+				hd_ec_set_stage_modifier_effect = { N = 5 }
+			}
+		}
+	}
+}
+
+# root = 天子：只保留第 $N$ 级档位修正
+hd_ec_set_stage_modifier_effect = {
+	if = {
+		limit = { NOT = { has_character_modifier = hd_ec_stage_$N$_modifier } }
+		hd_ec_clear_stage_modifiers_effect = yes
+		add_character_modifier = hd_ec_stage_$N$_modifier
+	}
+}
+
+# root = 天子：去掉全部档位修正
+hd_ec_clear_stage_modifiers_effect = {
+	remove_character_modifier = hd_ec_stage_1_modifier
+	remove_character_modifier = hd_ec_stage_2_modifier
+	remove_character_modifier = hd_ec_stage_3_modifier
+	remove_character_modifier = hd_ec_stage_4_modifier
+	remove_character_modifier = hd_ec_stage_5_modifier
+}
+
+# root = 天子：去掉本故事挂的全部人物修正（故事结束、换主时调用）
+hd_ec_clear_all_modifiers_effect = {
+	hd_ec_clear_stage_modifiers_effect = yes
+	remove_character_modifier = hd_ec_fiscal_1_modifier
+	remove_character_modifier = hd_ec_fiscal_2_modifier
+}
+
+############################################################
+# 季检（root = 故事）：局面漂移 → 档位 → 单项后果 → 计数 → 结局
+############################################################
+hd_ec_quarterly_effect = {
+	story_owner = { save_scope_as = hd_ec_emperor }
+	save_scope_as = hd_ec_story
+	hd_ec_drift_effect = { VALUE = court }
+	hd_ec_drift_effect = { VALUE = unrest }
+	hd_ec_drift_effect = { VALUE = fiscal }
+	hd_ec_drift_effect = { VALUE = frontier }
+	hd_ec_refresh_stage_effect = yes
+	hd_ec_consequences_effect = yes
+	# 「亡」的连续次数
+	if = {
+		limit = { var:hd_ec_stage >= 5 }
+		change_variable = { name = hd_ec_doom_checks add = 1 }
+	}
+	else = {
+		set_variable = { name = hd_ec_doom_checks value = 0 }
+	}
+	# 四条都在低位的连续次数
+	if = {
+		limit = {
+			var:hd_ec_court <= 25
+			var:hd_ec_unrest <= 25
+			var:hd_ec_fiscal <= 25
+			var:hd_ec_frontier <= 25
+		}
+		change_variable = { name = hd_ec_revival_checks add = 1 }
+	}
+	else = {
+		set_variable = { name = hd_ec_revival_checks value = 0 }
+	}
+	# 崩解：「亡」连续 4 次季检（约一年），或任意两条数值封顶
+	if = {
+		limit = {
+			OR = {
+				var:hd_ec_doom_checks >= 4
+				hd_ec_capped_count_value >= 2
+			}
+		}
+		hd_ec_collapse_effect = yes
+	}
+}
+
+# root = 故事：$VALUE$ 向局面目标值漂移。差 ≥10 每季 +3，差 >0 每季 +1；差 ≤−10 每季 −2，差 <0 每季 −1
+hd_ec_drift_effect = {
+	story_owner = {
+		save_temporary_scope_value_as = { name = hd_ec_tgt value = hd_ec_$VALUE$_target_value }
+	}
+	save_temporary_scope_value_as = {
+		name = hd_ec_diff
+		value = {
+			value = scope:hd_ec_tgt
+			subtract = var:hd_ec_$VALUE$
+		}
+	}
+	if = {
+		limit = { scope:hd_ec_diff >= 10 }
+		change_variable = { name = hd_ec_$VALUE$ add = 3 }
+	}
+	else_if = {
+		limit = { scope:hd_ec_diff > 0 }
+		change_variable = { name = hd_ec_$VALUE$ add = 1 }
+	}
+	else_if = {
+		limit = { scope:hd_ec_diff <= -10 }
+		change_variable = { name = hd_ec_$VALUE$ subtract = 2 }
+	}
+	else_if = {
+		limit = { scope:hd_ec_diff < 0 }
+		change_variable = { name = hd_ec_$VALUE$ subtract = 1 }
+	}
+	hd_ec_clamp_effect = { VALUE = $VALUE$ }
+}
+
+# root = 故事；需 scope:hd_ec_emperor。各单项数值过高的针对性后果（两档）
+hd_ec_consequences_effect = {
+	# 朝纲：针对天子的派系不满上升
+	if = {
+		limit = { var:hd_ec_court >= 80 }
+		scope:hd_ec_emperor = {
+			every_targeting_faction = { add_faction_discontent = 8 }
+		}
+	}
+	else_if = {
+		limit = { var:hd_ec_court >= 60 }
+		scope:hd_ec_emperor = {
+			every_targeting_faction = { add_faction_discontent = 4 }
+		}
+	}
+	# 民怨：治下县的控制度下降（饥荒县优先）
+	if = {
+		limit = { var:hd_ec_unrest >= 80 }
+		scope:hd_ec_emperor = {
+			hd_ec_unrest_hit_county_effect = { AMOUNT = -10 }
+			hd_ec_unrest_hit_county_effect = { AMOUNT = -10 }
+			hd_ec_unrest_hit_county_effect = { AMOUNT = -10 }
+		}
+	}
+	else_if = {
+		limit = { var:hd_ec_unrest >= 60 }
+		scope:hd_ec_emperor = {
+			hd_ec_unrest_hit_county_effect = { AMOUNT = -5 }
+		}
+	}
+	# 国用：税收惩罚（修正随档位换挂）
+	scope:hd_ec_emperor = {
+		if = {
+			limit = { scope:hd_ec_story.var:hd_ec_fiscal >= 80 }
+			remove_character_modifier = hd_ec_fiscal_1_modifier
+			if = {
+				limit = { NOT = { has_character_modifier = hd_ec_fiscal_2_modifier } }
+				add_character_modifier = hd_ec_fiscal_2_modifier
+			}
+		}
+		else_if = {
+			limit = { scope:hd_ec_story.var:hd_ec_fiscal >= 60 }
+			remove_character_modifier = hd_ec_fiscal_2_modifier
+			if = {
+				limit = { NOT = { has_character_modifier = hd_ec_fiscal_1_modifier } }
+				add_character_modifier = hd_ec_fiscal_1_modifier
+			}
+		}
+		else = {
+			remove_character_modifier = hd_ec_fiscal_1_modifier
+			remove_character_modifier = hd_ec_fiscal_2_modifier
+		}
+	}
+	# 边患：边郡封臣对天子的好感下降（半年，季检时刷新）
+	if = {
+		limit = { var:hd_ec_frontier >= 80 }
+		scope:hd_ec_emperor = {
+			every_vassal = {
+				limit = { hd_ec_border_vassal_trigger = { EMP = scope:hd_ec_emperor } }
+				add_opinion = {
+					target = scope:hd_ec_emperor
+					modifier = hd_ec_frontier_abandoned_opinion
+					months = 6
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { var:hd_ec_frontier >= 60 }
+		scope:hd_ec_emperor = {
+			every_vassal = {
+				limit = { hd_ec_border_vassal_trigger = { EMP = scope:hd_ec_emperor } }
+				add_opinion = {
+					target = scope:hd_ec_emperor
+					modifier = hd_ec_frontier_neglect_opinion
+					months = 6
+				}
+			}
+		}
+	}
+}
+
+# root = 天子：随机一个治下县（饥荒县权重大）控制度改变 $AMOUNT$
+hd_ec_unrest_hit_county_effect = {
+	random_realm_county = {
+		limit = { county_control > 10 }
+		weight = {
+			base = 1
+			modifier = {
+				add = 4
+				has_county_modifier = hd_famine_county_modifier
+			}
+		}
+		change_county_control = $AMOUNT$
+	}
+}
+
+############################################################
+# 电脑天子的年度漂移（root = 故事）
+############################################################
+# 通用漂移 hd_ec_ai_drift_value 同时加到四条；另按性格各加一条：
+# 贪婪 → 国用 +2；暴怒或虐待狂 → 民怨 +2；怯懦 → 边患 +2；多疑 → 朝纲 +2
+hd_ec_ai_yearly_effect = {
+	story_owner = {
+		save_temporary_scope_value_as = { name = hd_ec_ai_drift value = hd_ec_ai_drift_value }
+	}
+	hd_ec_story_add_effect = { VALUE = court AMOUNT = scope:hd_ec_ai_drift }
+	hd_ec_story_add_effect = { VALUE = unrest AMOUNT = scope:hd_ec_ai_drift }
+	hd_ec_story_add_effect = { VALUE = fiscal AMOUNT = scope:hd_ec_ai_drift }
+	hd_ec_story_add_effect = { VALUE = frontier AMOUNT = scope:hd_ec_ai_drift }
+	if = {
+		limit = { story_owner = { has_trait = greedy } }
+		hd_ec_story_add_effect = { VALUE = fiscal AMOUNT = 2 }
+	}
+	if = {
+		limit = {
+			story_owner = {
+				OR = {
+					has_trait = wrathful
+					has_trait = sadistic
+				}
+			}
+		}
+		hd_ec_story_add_effect = { VALUE = unrest AMOUNT = 2 }
+	}
+	if = {
+		limit = { story_owner = { has_trait = craven } }
+		hd_ec_story_add_effect = { VALUE = frontier AMOUNT = 2 }
+	}
+	if = {
+		limit = { story_owner = { has_trait = paranoid } }
+		hd_ec_story_add_effect = { VALUE = court AMOUNT = 2 }
+	}
+	hd_ec_refresh_stage_effect = yes
+}
+
+############################################################
+# 冷却
+############################################################
+# root 任意：天子头衔冷却 $YEARS$ 年（存年份，不用带时限的变量）
+hd_ec_set_cooldown_effect = {
+	title:h_china ?= {
+		set_variable = {
+			name = hd_ec_cooldown_until
+			value = {
+				value = current_year
+				add = $YEARS$
+			}
+		}
+	}
+}
+
+############################################################
+# 结局一：帝国崩解（root = 故事）
+############################################################
+# 1. 打结算标记；2. 解体（hd_ec_dissolve_realm_effect）；3. 天朝循环同步到群雄逐鹿；
+# 4. 玩家天子收全屏事件，其余玩家收通知；5. 冷却 30 年；6. 结束故事
+hd_ec_collapse_effect = {
+	set_variable = { name = hd_ec_ending value = 1 }
+	story_owner = { save_scope_as = hd_ec_emperor }
+	scope:hd_ec_emperor = { hd_ec_dissolve_realm_effect = yes }
+	hd_ec_sync_cycle_chaos_effect = yes
+	if = {
+		limit = { scope:hd_ec_emperor = { is_ai = no } }
+		scope:hd_ec_emperor = { trigger_event = hd_ec.0903 }
+	}
+	every_player = {
+		limit = { NOT = { this = scope:hd_ec_emperor } }
+		trigger_event = hd_ec.0902
+	}
+	hd_ec_set_cooldown_effect = { YEARS = 30 }
+	debug_log = "HD_EC COLLAPSE"
+	debug_log_date = yes
+	end_story = yes
+}
+
+# root = 天子：解体。先收集、再改动。
+#   京畿 = 天子首府县的法理州（王国级）。首府县在京畿以外的有地直属封臣全部离去：
+#   (1) 先卸去所持天朝官职、议事会席位与辅政（hd_dc_kit_ten_strip_office_effect，内含原版同款的 destroy_held_ministry_titles 做法）；
+#   (2) 州牧（契约义务 WJ_zhoumu_grant）与持州级以上头衔者先独立；
+#   (3) 其余离去者若首府县所在的州有这样的州牧，且自身最高头衔低于他，改向他效忠（各据其州）；否则独立。
+#   天子直领的县不动；京畿内的封臣不动；无地的世族家主不动。不销毁 h_china，不新建任何头衔。
+hd_ec_dissolve_realm_effect = {
+	save_scope_as = hd_ec_emperor
+	capital_county ?= {
+		kingdom ?= { save_scope_as = hd_ec_jiji }
+	}
+	if = {
+		limit = { exists = scope:hd_ec_jiji }
+		every_vassal = {
+			limit = {
+				is_landed = yes
+				capital_county ?= {
+					NOT = { target_is_de_jure_liege_or_above = scope:hd_ec_jiji }
+				}
+			}
+			add_to_list = hd_ec_leavers
+			if = {
+				limit = {
+					OR = {
+						highest_held_title_tier >= tier_kingdom
+						vassal_contract_has_flag = WJ_zhoumu_granted
+					}
+				}
+				add_to_list = hd_ec_mu
+			}
+		}
+		every_in_list = {
+			list = hd_ec_leavers
+			hd_dc_kit_ten_strip_office_effect = yes
+		}
+		every_in_list = {
+			list = hd_ec_mu
+			limit = {
+				is_alive = yes
+				is_independent_ruler = no
+			}
+			hd_ec_make_independent_effect = yes
+		}
+		every_in_list = {
+			list = hd_ec_leavers
+			limit = {
+				is_alive = yes
+				is_independent_ruler = no
+				NOT = { is_in_list = hd_ec_mu }
+			}
+			save_scope_as = hd_ec_member
+			clear_saved_scope = hd_ec_new_lord
+			clear_saved_scope = hd_ec_member_zhou
+			capital_county ?= {
+				kingdom ?= { save_scope_as = hd_ec_member_zhou }
+			}
+			if = {
+				limit = { exists = scope:hd_ec_member_zhou }
+				ordered_in_list = {
+					list = hd_ec_mu
+					limit = {
+						is_alive = yes
+						is_independent_ruler = yes
+						highest_held_title_tier > scope:hd_ec_member.highest_held_title_tier
+						OR = {
+							has_title = scope:hd_ec_member_zhou
+							capital_county ?= {
+								kingdom ?= scope:hd_ec_member_zhou
+							}
+						}
+					}
+					order_by = max_military_strength
+					save_scope_as = hd_ec_new_lord
+				}
+			}
+			if = {
+				limit = { exists = scope:hd_ec_new_lord }
+				create_title_and_vassal_change = {
+					type = swear_fealty
+					save_scope_as = hd_ec_fealty_change
+					add_claim_on_loss = no
+				}
+				change_liege = {
+					liege = scope:hd_ec_new_lord
+					change = scope:hd_ec_fealty_change
+				}
+				resolve_title_and_vassal_change = scope:hd_ec_fealty_change
+			}
+			else = {
+				hd_ec_make_independent_effect = yes
+			}
+		}
+	}
+	debug_log = "HD_EC DISSOLVE_REALM"
+}
+
+# root = 要独立的封臣
+hd_ec_make_independent_effect = {
+	create_title_and_vassal_change = {
+		type = independency
+		save_scope_as = hd_ec_indep_change
+		add_claim_on_loss = no
+	}
+	becomes_independent = { change = scope:hd_ec_indep_change }
+	resolve_title_and_vassal_change = scope:hd_ec_indep_change
+}
+
+# root 任意：天朝循环同步到群雄逐鹿。写法与 hd_dc_evaluate_era_effect 的换阶段一致（change_phase + 清计时）；
+# 已在群雄逐鹿或对峙期则不动。进入群雄逐鹿的 on_start 不再解体任何势力（2026-10-08/10-11 已删），不会与上面的解体重复。
+hd_ec_sync_cycle_chaos_effect = {
+	situation:dynastic_cycle ?= {
+		if = {
+			limit = {
+				NOR = {
+					situation_current_phase = situation_dynastic_cycle_phase_chaos
+					situation_current_phase = situation_dynastic_cycle_phase_hd_standoff
+				}
+			}
+			situation_top_sub_region = {
+				change_phase = { phase = situation_dynastic_cycle_phase_chaos }
+			}
+			hd_dc_clear_era_timers_effect = yes
+		}
+	}
+}
+
+############################################################
+# 结局二：中兴（root = 天子，「宣告中兴」决议调用）
+############################################################
+hd_ec_revival_effect = {
+	save_scope_as = hd_ec_emperor
+	add_character_modifier = {
+		modifier = hd_ec_revival_modifier
+		years = 20
+	}
+	add_legitimacy_effect = { LEGITIMACY = major_legitimacy_gain }
+	add_prestige = major_prestige_gain
+	custom_tooltip = hd_ec_revival_end_tt
+	hidden_effect = {
+		random_owned_story = {
+			limit = { story_type = story_hd_empire_crisis }
+			set_variable = { name = hd_ec_ending value = 1 }
+			end_story = yes
+		}
+		hd_ec_set_cooldown_effect = { YEARS = 30 }
+		every_player = {
+			limit = { NOT = { this = scope:hd_ec_emperor } }
+			trigger_event = hd_ec.0904
+		}
+	}
+}
+
+############################################################
+# 结局三：易代（root = 故事）。新朝不继承旧危机；冷却 5 年
+############################################################
+hd_ec_dynasty_change_end_effect = {
+	set_variable = { name = hd_ec_ending value = 1 }
+	hd_ec_set_cooldown_effect = { YEARS = 5 }
+	debug_log = "HD_EC DYNASTY_CHANGE"
+	debug_log_date = yes
+	end_story = yes
+}
+
+############################################################
+# 换主（root = 故事）
+############################################################
+# 把故事交给 $NEW$，数值保留；旧主在世则摘掉修正，新主按当前档位挂修正
+hd_ec_transfer_effect = {
+	story_owner = {
+		if = {
+			limit = { is_alive = yes }
+			hd_ec_clear_all_modifiers_effect = yes
+		}
+	}
+	make_story_owner = $NEW$
+	hd_ec_refresh_stage_effect = yes
+}
+
+# 维护（月检）：天子在世而天子头衔已不在他手上（篡夺、禅让、攻灭、让位）
+#   新持有者与故事主人同王朝 → 故事随位转交（视同正常传位）
+#   否则（异姓或头衔无主）→ 易代结局
+hd_ec_maintain_effect = {
+	clear_saved_scope = hd_ec_owner
+	clear_saved_scope = hd_ec_holder
+	story_owner = { save_scope_as = hd_ec_owner }
+	var:hd_ec_title ?= {
+		holder ?= { save_scope_as = hd_ec_holder }
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_ec_holder } }
+		hd_ec_dynasty_change_end_effect = yes
+	}
+	else_if = {
+		limit = { NOT = { scope:hd_ec_holder = scope:hd_ec_owner } }
+		if = {
+			limit = {
+				scope:hd_ec_owner = { exists = dynasty }
+				scope:hd_ec_holder = { dynasty ?= scope:hd_ec_owner.dynasty }
+			}
+			hd_ec_transfer_effect = { NEW = scope:hd_ec_holder }
+		}
+		else = {
+			hd_ec_dynasty_change_end_effect = yes
+		}
+	}
+}
+
+############################################################
+# 事件取人（root = 天子）
+############################################################
+# 份额 ≥10 的各集团领袖收入列表 hd_ec_leaders（朋党相攻用）
+hd_ec_collect_party_leaders_effect = {
+	hd_ec_collect_party_leader_effect = { G = huanguan }
+	hd_ec_collect_party_leader_effect = { G = waiqi }
+	hd_ec_collect_party_leader_effect = { G = shizu }
+	hd_ec_collect_party_leader_effect = { G = wuxun }
+	hd_ec_collect_party_leader_effect = { G = hanmen }
+}
+hd_ec_collect_party_leader_effect = {
+	if = {
+		limit = { hd_ec_party_leader_ok_trigger = { G = $G$ N = 10 } }
+		var:hd_party_$G$_leader = {
+			if = {
+				limit = { NOT = { is_in_list = hd_ec_leaders } }
+				add_to_list = hd_ec_leaders
+			}
+		}
+	}
+}

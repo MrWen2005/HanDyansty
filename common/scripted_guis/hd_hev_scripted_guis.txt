@@ -1335,13 +1335,6 @@ hd_hev_253_10 = {
 		has_global_variable = hd_hev_253_fashu
 	}
 }
-hd_hev_263_01 = {
-	scope = character
-	is_shown = {
-		OR = { game_start_date = 218.1.1 game_start_date = 253.3.1 game_start_date = 263.9.20 }
-		has_global_variable = hd263_s5_ok
-	}
-}
 hd_hev_263_02 = {
 	scope = character
 	is_shown = {
@@ -1362,27 +1355,6 @@ hd_hev_263_04 = {
 	is_shown = {
 		OR = { game_start_date = 218.1.1 game_start_date = 253.3.1 game_start_date = 263.9.20 }
 		has_global_variable = hd_hev_263_zhonghui
-	}
-}
-hd_hev_263_05 = {
-	scope = character
-	is_shown = {
-		OR = { game_start_date = 218.1.1 game_start_date = 253.3.1 game_start_date = 263.9.20 }
-		has_global_variable = hd_hev_263_jinwang
-	}
-}
-hd_hev_263_06 = {
-	scope = character
-	is_shown = {
-		OR = { game_start_date = 218.1.1 game_start_date = 253.3.1 game_start_date = 263.9.20 }
-		has_global_variable = hd_hev_263_yan_regency
-	}
-}
-hd_hev_263_07 = {
-	scope = character
-	is_shown = {
-		OR = { game_start_date = 218.1.1 game_start_date = 253.3.1 game_start_date = 263.9.20 }
-		has_global_variable = hd_hev_263_shandai
 	}
 }
 # ---- 两晋十六国统一史实线（304–421）各组：F-1 手工维护（2026-10-27）。生成器 build_data.py 未同步，勿直接重跑 ----
@@ -2704,11 +2676,6 @@ hd_hev_smy_10 = {
 hd_hev_smy_11 = {
 	is_shown = {
 		has_global_variable = hd_smy_s8_done
-	}
-}
-hd_hev_smy_12 = {
-	is_shown = {
-		has_global_variable = hd_smy_s8b_done
 	}
 }
 hd_hev_263_08 = {
