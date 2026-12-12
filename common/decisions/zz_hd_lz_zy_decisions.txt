@@ -42,8 +42,11 @@ hd_lz_zy_decision = {
 		}
 	}
 
+	# 12-12：效果提示拆成三行（宣战、号召、花费与冷却），执行不变
 	effect = {
 		custom_tooltip = hd_lz_zy_decision_effect_tt
+		custom_tooltip = hd_lz_zy_decision_call_tt
+		custom_tooltip = hd_lz_zy_decision_cost_tt
 		hidden_effect = {
 			if = {
 				limit = { is_ai = no }

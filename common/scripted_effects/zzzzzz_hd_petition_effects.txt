@@ -5,10 +5,11 @@ hd_petition_try_effect = {
     if = {
         limit = { hd_petition_actor_trigger = yes }
         # 2026-12-01 用户：AI 太容易投靠，年概率 50→10；怯懦/知足者 25
+        # 2026-12-12 用户：10→20；怯懦/知足者 25→45
         random = {
-            chance = 10
+            chance = 20
             modifier = {
-                add = 15
+                add = 25
                 OR = { has_trait = craven has_trait = content }
             }
             save_scope_as = hd_petition_actor
@@ -56,7 +57,7 @@ hd_petition_try_effect = {
                     if = {
                         limit = { scope:hd_petition_actor = { NOT = { has_character_flag = hd_petition_request_issued } } }
                         # 2026-10-25 归附谈判（boki 拍板）：贪婪/野心/傲慢/多疑或兵力 ≥ 对方 1/4 的开一项中档条件；
-                        # 野心/傲慢者必须开价，对这个受附者开不出就不投
+                        # （「野心/傲慢者必须开价」的分支已随 12-01 一律不投而不再触发，保留无害）
                         save_scope_as = hd_neg_l
                         scope:hd_petition_actor = {
                             save_scope_as = hd_neg_v

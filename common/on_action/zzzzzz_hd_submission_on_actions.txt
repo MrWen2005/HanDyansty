@@ -85,7 +85,7 @@ hd_submission_yearly_maintenance = {
     effect = { hd_submission_yearly_maintenance_effect = yes }
 }
 
-# 请求归附：弱小 AI 每年一次判定是否主动投靠强邻（50%）。
+# 请求归附：弱小 AI 每年一次判定是否主动投靠强邻（20%，怯懦/知足 45%；2026-12-12 起，见 hd_petition_try_effect）。
 hd_petition_yearly = {
     trigger = {
         is_ai = yes

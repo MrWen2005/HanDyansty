@@ -36,9 +36,12 @@ hd_lz_p3_zhaofu_interaction = {
 		}
 		scope:recipient = {
 			is_imprisoned = no
-			hd_lz_p3_zhaofu_target_trigger = yes
+			custom_tooltip = {	# 显示：原裸写的脚本触发器会漏出内部名，包成一句（逻辑不变）
+				text = hd_lz_p3_zhaofu_target_tt
+				hd_lz_p3_zhaofu_target_trigger = yes
+			}
 			custom_tooltip = {
-				text = hd_lz_p3_switch_locked_tt
+				text = hd_lz_p3_switch_locked_recipient_tt
 				hd_lz_p3_switch_ready_trigger = yes
 			}
 			NOT = { is_at_war_with = scope:actor }
@@ -76,19 +79,21 @@ hd_lz_p3_zhaofu_interaction = {
 			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_major_decision_value }
 			hd_lz_fire_catalyst_effect = { KEY = pacified HAN = scope:actor HU = scope:recipient }
 		}
-		situation:hd_lz_liangzhou ?= {
-			every_situation_participant = {
-				limit = {
-					is_ai = no
-					NOT = { this = scope:actor }
-					NOT = { this = scope:recipient }
-				}
-				send_interface_message = {
-					type = event_toast_effect_neutral
-					title = hd_lz_p3_msg_zhaofu_title
-					left_icon = scope:actor
-					right_icon = scope:recipient
-					desc = hd_lz_p3_msg_zhaofu_desc
+		hidden_effect = {	# 显示：通知不出提示行（逻辑不变）
+			situation:hd_lz_liangzhou ?= {
+				every_situation_participant = {
+					limit = {
+						is_ai = no
+						NOT = { this = scope:actor }
+						NOT = { this = scope:recipient }
+					}
+					send_interface_message = {
+						type = event_toast_effect_neutral
+						title = hd_lz_p3_msg_zhaofu_title
+						left_icon = scope:actor
+						right_icon = scope:recipient
+						desc = hd_lz_p3_msg_zhaofu_desc
+					}
 				}
 			}
 		}
@@ -263,7 +268,10 @@ hd_lz_p3_lalong_interaction = {
 		scope:recipient = {
 			is_at_war = no
 			is_imprisoned = no
-			NOT = { has_variable = hd_lz_hu_leader }
+			custom_tooltip = {	# 显示：原裸写 has_variable 会漏出变量名（逻辑不变）
+				text = hd_lz_p3_recipient_not_hu_leader_tt
+				NOT = { has_variable = hd_lz_hu_leader }
+			}
 			trigger_if = {
 				limit = { scope:actor = { hd_lz_is_han_side_trigger = yes } }
 				is_independent_ruler = yes
@@ -278,7 +286,7 @@ hd_lz_p3_lalong_interaction = {
 				}
 			}
 			custom_tooltip = {
-				text = hd_lz_p3_switch_locked_tt
+				text = hd_lz_p3_switch_locked_recipient_tt
 				hd_lz_p3_switch_ready_trigger = yes
 			}
 		}
@@ -332,18 +340,20 @@ hd_lz_p3_lalong_interaction = {
 		else = {
 			scope:recipient = { hd_lz_p3_rebel_effect = yes }
 		}
-		situation:hd_lz_liangzhou ?= {
-			every_situation_participant = {
-				limit = {
-					is_ai = no
-					NOT = { this = scope:recipient }
-				}
-				send_interface_message = {
-					type = event_toast_effect_neutral
-					title = hd_lz_p3_msg_lalong_title
-					left_icon = scope:actor
-					right_icon = scope:recipient
-					desc = hd_lz_p3_msg_lalong_desc
+		hidden_effect = {	# 显示：通知不出提示行（逻辑不变）
+			situation:hd_lz_liangzhou ?= {
+				every_situation_participant = {
+					limit = {
+						is_ai = no
+						NOT = { this = scope:recipient }
+					}
+					send_interface_message = {
+						type = event_toast_effect_neutral
+						title = hd_lz_p3_msg_lalong_title
+						left_icon = scope:actor
+						right_icon = scope:recipient
+						desc = hd_lz_p3_msg_lalong_desc
+					}
 				}
 			}
 		}
@@ -538,14 +548,14 @@ hd_lz_p3_qiuyuan_interaction = {
 	}
 
 	on_accept = {
+		# 显示：原为手写行 + hidden_effect，改让引擎列出实际金额与兵数（逻辑不变）
 		if = {
 			limit = { scope:hd_lz_qy_gold ?= yes }
-			custom_tooltip = hd_lz_p3_qiuyuan_gold_tt
-			hidden_effect = { hd_lz_p3_qiuyuan_gold_effect = yes }
+			hd_lz_p3_qiuyuan_gold_effect = yes
 		}
 		else = {
-			custom_tooltip = hd_lz_p3_qiuyuan_troops_tt
-			hidden_effect = { hd_lz_p3_qiuyuan_troops_effect = yes }
+			hd_lz_p3_qiuyuan_troops_effect = yes
+			custom_tooltip = hd_lz_p3_qiuyuan_troops_note_tt
 		}
 		scope:recipient = {
 			add_hook = {

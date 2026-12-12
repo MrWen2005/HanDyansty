@@ -619,3 +619,118 @@ hd_lz_hj_ai_yearly_effect = {
 		hd_lz_hj_clamp_effect = yes
 	}
 }
+
+############################################################
+# 只出提示、不执行的显示效果（2026-12-12 文本重写加；逻辑不变）
+# 开端与结局的实际效果都在事件 immediate 里执行，这里只给选项悬浮框补上对应的提示行。
+# root = 持有者；需已有 scope:hd_lz_hj_gen（结局另需 scope:hd_lz_hj_county 若有）。
+############################################################
+
+# 局势诱因行：与 hd_lz_fire_points_effect 显示提示的条件一致（本阶段有此诱因）
+hd_lz_hj_catalyst_tt_effect = {
+	if = {
+		limit = {
+			exists = situation:hd_lz_liangzhou
+			situation:hd_lz_liangzhou = { situation_top_has_catalyst = catalyst_hd_lz_$KEY$ }
+		}
+		custom_tooltip = catalyst_hd_lz_$KEY$_triggered_tt
+	}
+}
+
+# 0001 开端：对应 hd_lz_hj_begin_effect
+hd_lz_hj_begin_tt_effect = {
+	if = {
+		limit = { exists = scope:hd_lz_hj_gen }
+		custom_tooltip = hd_lz_hj_gen_joins_tt
+		show_as_tooltip = {
+			scope:hd_lz_hj_gen = {
+				add_opinion = {
+					target = root
+					modifier = hd_lz_hj_rewarded_opinion
+				}
+			}
+		}
+	}
+	custom_tooltip = hd_lz_hj_huqi_gain_tt
+	hd_lz_hj_catalyst_tt_effect = { KEY = appoint_hu }
+}
+
+# 0901 融合：对应 hd_lz_hj_end_fusion_effect
+hd_lz_hj_fusion_tt_effect = {
+	if = {
+		limit = {
+			exists = scope:hd_lz_hj_gen
+			scope:hd_lz_hj_gen = { is_alive = yes }
+		}
+		custom_tooltip = hd_lz_hj.0901.a.tt
+		custom_tooltip = hd_lz_hj.0901.a.tt.trait
+		show_as_tooltip = {
+			scope:hd_lz_hj_gen = {
+				add_opinion = {
+					target = root
+					modifier = hd_lz_hj_assimilated_opinion
+				}
+			}
+		}
+		hd_lz_hj_catalyst_tt_effect = { KEY = pacified }
+	}
+	custom_tooltip = hd_lz_hj_huqi_lost_tt
+}
+
+# 0902 镇守一方：对应 hd_lz_hj_end_zhenshou_effect
+hd_lz_hj_zhenshou_tt_effect = {
+	if = {
+		limit = {
+			exists = scope:hd_lz_hj_gen
+			scope:hd_lz_hj_gen = { is_alive = yes }
+		}
+		if = {
+			limit = { exists = scope:hd_lz_hj_county }
+			custom_tooltip = hd_lz_hj.0902.a.tt
+		}
+		else = {
+			custom_tooltip = hd_lz_hj.0902.a.tt.court
+		}
+		custom_tooltip = hd_lz_hj.0902.a.tt.reliable
+		show_as_tooltip = {
+			scope:hd_lz_hj_gen = {
+				add_opinion = {
+					target = root
+					modifier = hd_lz_hj_trusted_opinion
+				}
+			}
+		}
+		hd_lz_hj_catalyst_tt_effect = { KEY = appoint_hu }
+	}
+	custom_tooltip = hd_lz_hj_huqi_lost_tt
+	custom_tooltip = hd_lz_hj_huqi_weak_gain_tt
+}
+
+# 0903 反叛：对应 hd_lz_hj_end_rebel_effect
+hd_lz_hj_rebel_tt_effect = {
+	if = {
+		limit = { exists = scope:hd_lz_hj_gen }
+		if = {
+			limit = { exists = scope:hd_lz_hj_county }
+			custom_tooltip = hd_lz_hj.0903.a.tt
+			custom_tooltip = hd_lz_hj.0903.a.tt.claim
+		}
+		else = {
+			custom_tooltip = hd_lz_hj.0903.a.tt.flee
+		}
+		show_as_tooltip = {
+			scope:hd_lz_hj_gen = {
+				add_opinion = {
+					target = root
+					modifier = hd_lz_hj_rebel_opinion
+				}
+			}
+			add_opinion = {
+				target = scope:hd_lz_hj_gen
+				modifier = hd_lz_hj_rebel_opinion
+			}
+		}
+		hd_lz_hj_catalyst_tt_effect = { KEY = title_seized }
+	}
+	custom_tooltip = hd_lz_hj_huqi_lost_tt
+}

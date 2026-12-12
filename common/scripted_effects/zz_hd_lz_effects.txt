@@ -487,25 +487,36 @@ hd_lz_add_involvement_effect = {
 			name = hd_lz_inv_raw
 			value = $AMOUNT$
 		}
-		change_variable = {
-			name = hd_lz_involvement
-			add = {
+		# 12-12 文本重写：只为提示显示「你获得 X 参与度」（照原版 gg_involvement_*_tt），存一份实际增量；执行逻辑不变
+		save_scope_value_as = {
+			name = hd_lz_inv_gain
+			value = {
 				value = scope:hd_lz_inv_raw
 				multiply = hd_lz_involvement_mult_value
 			}
 		}
-		if = {
-			limit = { var:hd_lz_involvement > hd_lz_involvement_capped_value }
-			set_variable = {
+		custom_tooltip = {
+			text = hd_lz_involvement_gain_tt
+			change_variable = {
 				name = hd_lz_involvement
-				value = hd_lz_involvement_capped_value
+				add = {
+					value = scope:hd_lz_inv_raw
+					multiply = hd_lz_involvement_mult_value
+				}
 			}
-		}
-		else_if = {
-			limit = { var:hd_lz_involvement < 0 }
-			set_variable = {
-				name = hd_lz_involvement
-				value = 0
+			if = {
+				limit = { var:hd_lz_involvement > hd_lz_involvement_capped_value }
+				set_variable = {
+					name = hd_lz_involvement
+					value = hd_lz_involvement_capped_value
+				}
+			}
+			else_if = {
+				limit = { var:hd_lz_involvement < 0 }
+				set_variable = {
+					name = hd_lz_involvement
+					value = 0
+				}
 			}
 		}
 	}
@@ -709,17 +720,18 @@ hd_lz_on_siege_completion_effect = {
 }
 
 # 诱杀、处决（on_death，root = 死者，scope:killer）。只算局势参与者（有地首领），由子 on_action 的 trigger 先筛
+# on_death 时人还没死，death_reason 触发器读不到；死因由引擎放在 scope:death_reason（flag）
 hd_lz_on_death_effect = {
 	if = {
 		limit = {
 			OR = {
-				death_reason = death_execution
-				death_reason = death_execution_blood_eagle
-				death_reason = death_execution_blot
-				death_reason = death_hostage_execution
-				death_reason = death_murder
-				death_reason = death_murder_known
-				death_reason = death_murder_feast
+				scope:death_reason ?= flag:death_execution
+				scope:death_reason ?= flag:death_execution_blood_eagle
+				scope:death_reason ?= flag:death_execution_blot
+				scope:death_reason ?= flag:death_hostage_execution
+				scope:death_reason ?= flag:death_murder
+				scope:death_reason ?= flag:death_murder_known
+				scope:death_reason ?= flag:death_murder_feast
 			}
 			hd_lz_opposite_sides_trigger = { A = scope:killer B = root }
 		}

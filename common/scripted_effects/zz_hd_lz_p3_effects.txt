@@ -13,7 +13,7 @@
 hd_lz_silk_cut_road_effect = {
 	# 第五期填：把丝路东段推向艰难（诱因见 zz_hd_lz_p5_catalysts.txt，积点 hd_lz_p5_silk_cut_value）。
 	# 买路钱由决议本身 add_gold = hd_lz_p3_duanlong_gold_value 给出，这里不再重复给钱。
-	custom_tooltip = hd_lz_p3_silk_cut_road_stub_tt
+	# 显示：只留第五期那一行（hd_lz_p3_silk_cut_road_stub_tt 与之重复，不再调用）
 	custom_tooltip = hd_lz_p5_silk_cut_road_tt
 	hidden_effect = {
 		hd_lz_p5_silk_east_catalyst_effect = { CATALYST = catalyst_hd_lz_p5_silk_cut }
@@ -26,14 +26,16 @@ hd_lz_silk_cut_road_effect = {
 
 # root = 人物：立即按新标记重算所在组
 hd_lz_p3_recalc_effect = {
-	if = {
-		limit = {
-			is_alive = yes
-			is_landed = yes
-			exists = situation:hd_lz_liangzhou
+	hidden_effect = {	# 显示：内部步骤不出提示行，由调用处的手写句交代（逻辑不变）
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				exists = situation:hd_lz_liangzhou
+			}
+			situation:hd_lz_liangzhou = { save_scope_as = hd_lz_p3_sit }
+			recalculate_participant_group = scope:hd_lz_p3_sit
 		}
-		situation:hd_lz_liangzhou = { save_scope_as = hd_lz_p3_sit }
-		recalculate_participant_group = scope:hd_lz_p3_sit
 	}
 }
 
@@ -43,24 +45,32 @@ hd_lz_p3_recalc_effect = {
 
 # 转入内附胡人（归义、招抚、汉方拉拢、安置）
 hd_lz_p3_set_guiyi_effect = {
-	if = {
-		limit = { has_variable = hd_lz_rebelled }
-		remove_variable = hd_lz_rebelled
+	save_scope_as = hd_lz_p3_switcher	# 显示用
+	custom_tooltip = {	# 显示：一句话交代换组与换边锁（逻辑不变）
+		text = hd_lz_p3_become_neifu_tt
+		if = {
+			limit = { has_variable = hd_lz_rebelled }
+			remove_variable = hd_lz_rebelled
+		}
+		set_variable = { name = hd_lz_guiyi value = 1 }
+		set_variable = { name = hd_lz_p3_switch_date value = current_date }
+		hd_lz_p3_recalc_effect = yes
 	}
-	set_variable = { name = hd_lz_guiyi value = 1 }
-	set_variable = { name = hd_lz_p3_switch_date value = current_date }
-	hd_lz_p3_recalc_effect = yes
 }
 
 # 转入胡人军阀（举族叛汉、胡方拉拢）
 hd_lz_p3_set_rebelled_effect = {
-	if = {
-		limit = { has_variable = hd_lz_guiyi }
-		remove_variable = hd_lz_guiyi
+	save_scope_as = hd_lz_p3_switcher	# 显示用
+	custom_tooltip = {	# 显示：一句话交代换组与换边锁（逻辑不变）
+		text = hd_lz_p3_become_hu_warlord_tt
+		if = {
+			limit = { has_variable = hd_lz_guiyi }
+			remove_variable = hd_lz_guiyi
+		}
+		set_variable = { name = hd_lz_rebelled value = flag:decision }
+		set_variable = { name = hd_lz_p3_switch_date value = current_date }
+		hd_lz_p3_recalc_effect = yes
 	}
-	set_variable = { name = hd_lz_rebelled value = flag:decision }
-	set_variable = { name = hd_lz_p3_switch_date value = current_date }
-	hd_lz_p3_recalc_effect = yes
 }
 
 # 举族叛汉（决议、胡方拉拢共用）：写叛汉标记；仍是封臣者向宗主请求独立（照五胡内附起兵 hd_wuhu_uprising_yearly_effect）
@@ -85,24 +95,30 @@ hd_lz_p3_rebel_effect = {
 			is_independent_ruler = no
 			exists = liege
 		}
-		seljuk_request_independence_from_liege_effect = yes
+		custom_tooltip = {	# 显示：原版效果里是 run_interaction 与 faction_start_war，换成一句话（逻辑不变）
+			text = hd_lz_p3_rebel_independence_tt
+			seljuk_request_independence_from_liege_effect = yes
+		}
 	}
 }
 
 ############################################################
 # 阶段切换（$PHASE$ = 阶段键）；通知局势内玩家
 ############################################################
+# 显示：内部全部隐藏，由调用处写一行「……的局势阶段更改为……」（逻辑不变）
 hd_lz_p3_change_phase_effect = {
-	situation:hd_lz_liangzhou ?= {
-		every_situation_participant = {
-			limit = { is_ai = no }
-			send_interface_message = {
-				type = event_toast_effect_neutral
-				title = hd_lz_p3_msg_phase_title
-				desc = hd_lz_p3_msg_phase_$PHASE$
+	hidden_effect = {
+		situation:hd_lz_liangzhou ?= {
+			every_situation_participant = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_toast_effect_neutral
+					title = hd_lz_p3_msg_phase_title
+					desc = hd_lz_p3_msg_phase_$PHASE$
+				}
 			}
+			every_situation_sub_region = { change_phase = $PHASE$ }
 		}
-		every_situation_sub_region = { change_phase = $PHASE$ }
 	}
 }
 
@@ -364,11 +380,14 @@ hd_lz_p3_anzhi_effect = {
 			resolve_title_and_vassal_change = scope:hd_lz_p3_anzhi_liege_change
 		}
 		scope:hd_lz_p3_anzhi_target = {
-			if = {
-				limit = { has_variable = hd_lz_rebelled }
-				remove_variable = hd_lz_rebelled
+			custom_tooltip = {	# 显示：受封后归入内附胡人（逻辑不变）
+				text = hd_lz_p3_anzhi_neifu_tt
+				if = {
+					limit = { has_variable = hd_lz_rebelled }
+					remove_variable = hd_lz_rebelled
+				}
+				hd_lz_p3_recalc_effect = yes
 			}
-			hd_lz_p3_recalc_effect = yes
 			add_opinion = {
 				target = root
 				modifier = hd_lz_p3_anzhi_grateful_opinion
@@ -419,12 +438,16 @@ hd_lz_p3_anzhi_effect = {
 hd_lz_p3_neixi_effect = {
 	every_in_list = {
 		variable = hd_lz_p3_conq
+		custom = hd_lz_p3_every_conquered_county	# 显示：列表标题（逻辑不变）
 		limit = { holder ?= root }
 		if = {
 			limit = { exists = scope:hd_lz_p3_han_culture }
-			set_variable = { name = hd_lz_p3_conv_culture value = scope:hd_lz_p3_han_culture }
-			set_variable = { name = hd_lz_p3_conv_date value = current_date }
-			set_variable = { name = hd_lz_p3_conv_side value = flag:han }
+			custom_tooltip = {	# 显示：逐年转文化写成一句（逻辑不变）
+				text = hd_lz_p3_conv_han_tt
+				set_variable = { name = hd_lz_p3_conv_culture value = scope:hd_lz_p3_han_culture }
+				set_variable = { name = hd_lz_p3_conv_date value = current_date }
+				set_variable = { name = hd_lz_p3_conv_side value = flag:han }
+			}
 		}
 		add_county_modifier = {
 			modifier = hd_lz_p3_neixi_modifier
@@ -439,10 +462,12 @@ hd_lz_p3_neixi_effect = {
 				is_imprisoned = no
 			}
 			root = { add_courtier = prev }
-			hd_wuhu_save_tribe_from_culture_effect = yes
-			if = {
-				limit = { exists = scope:hd_wuhu_tribe }
-				hd_wuhu_mark_settled_effect = yes
+			hidden_effect = {	# 显示：五胡内附标记不出提示行（逻辑不变）
+				hd_wuhu_save_tribe_from_culture_effect = yes
+				if = {
+					limit = { exists = scope:hd_wuhu_tribe }
+					hd_wuhu_mark_settled_effect = yes
+				}
 			}
 		}
 	}
@@ -458,6 +483,7 @@ hd_lz_p3_shaxiang_effect = {
 	add_dread = 20
 	every_in_list = {
 		variable = hd_lz_p3_conq
+		custom = hd_lz_p3_every_conquered_county	# 显示：列表标题（逻辑不变）
 		limit = { holder ?= root }
 		change_prosperity_level = -1
 	}
@@ -481,6 +507,7 @@ hd_lz_p3_shaxiang_effect = {
 hd_lz_p3_liuyong_effect = {
 	every_in_list = {
 		variable = hd_lz_p3_conq
+		custom = hd_lz_p3_every_conquered_county	# 显示：列表标题（逻辑不变）
 		limit = { holder ?= root }
 		add_county_modifier = {
 			modifier = hd_lz_p3_liuyong_modifier
@@ -498,6 +525,7 @@ hd_lz_p3_lulue_effect = {
 	add_gold = hd_lz_p3_lulue_gold_value
 	every_in_list = {
 		variable = hd_lz_p3_conq
+		custom = hd_lz_p3_every_conquered_county	# 显示：列表标题（逻辑不变）
 		limit = { holder ?= root }
 		change_prosperity_level = -1
 	}
@@ -511,12 +539,16 @@ hd_lz_p3_lulue_effect = {
 hd_lz_p3_quzhu_effect = {
 	every_in_list = {
 		variable = hd_lz_p3_conq
+		custom = hd_lz_p3_every_conquered_county	# 显示：列表标题（逻辑不变）
 		limit = { holder ?= root }
 		if = {
 			limit = { root = { hd_lz_is_han_culture_trigger = no } }
-			set_variable = { name = hd_lz_p3_conv_culture value = root.culture }
-			set_variable = { name = hd_lz_p3_conv_date value = current_date }
-			set_variable = { name = hd_lz_p3_conv_side value = flag:hu }
+			custom_tooltip = {	# 显示：逐年转文化写成一句（逻辑不变）
+				text = hd_lz_p3_conv_hu_tt
+				set_variable = { name = hd_lz_p3_conv_culture value = root.culture }
+				set_variable = { name = hd_lz_p3_conv_date value = current_date }
+				set_variable = { name = hd_lz_p3_conv_side value = flag:hu }
+			}
 		}
 		add_county_modifier = {
 			modifier = hd_lz_p3_quzhu_modifier
@@ -527,7 +559,9 @@ hd_lz_p3_quzhu_effect = {
 	if = {
 		limit = { exists = scope:hd_lz_p3_chief }
 		hd_lz_fire_catalyst_effect = { KEY = forced_relocation HAN = scope:hd_lz_p3_chief HU = root }
-		hd_lz_fire_catalyst_effect = { KEY = forced_relocation HAN = scope:hd_lz_p3_chief HU = root }
+		hidden_effect = {	# 显示：第二次与第一次同一行，不重复显示（逻辑不变）
+			hd_lz_fire_catalyst_effect = { KEY = forced_relocation HAN = scope:hd_lz_p3_chief HU = root }
+		}
 	}
 }
 
@@ -538,21 +572,28 @@ hd_lz_p3_bofu_effect = {
 	save_scope_as = hd_lz_p3_bofu_payer
 	situation:hd_lz_liangzhou ?= {
 		every_situation_participant = {
+			custom = hd_lz_p3_every_han_side	# 显示：列表标题（逻辑不变）
 			limit = { hd_lz_is_han_side_trigger = yes }
-			every_maa_regiment = {
-				limit = { maa_regiments_valid_to_refill_trigger = yes }
-				change_maa_troops_count = replenishable_troops_value
+			custom_tooltip = {	# 显示：逐营补员写成一句（逻辑不变）
+				text = hd_lz_p3_bofu_refill_tt
+				every_maa_regiment = {
+					limit = { maa_regiments_valid_to_refill_trigger = yes }
+					change_maa_troops_count = replenishable_troops_value
+				}
 			}
 			add_character_modifier = {
 				modifier = hd_lz_p3_bofu_modifier
 				years = 2
 			}
-			if = {
-				limit = { NOT = { this = scope:hd_lz_p3_bofu_payer } }
-				add_opinion = {
-					target = scope:hd_lz_p3_bofu_payer
-					modifier = hd_lz_p3_bofu_grateful_opinion
-					years = 3
+			custom_tooltip = {	# 显示：好感写成一句，免得 if 分支按单个参与者显隐（逻辑不变）
+				text = hd_lz_p3_bofu_opinion_tt
+				if = {
+					limit = { NOT = { this = scope:hd_lz_p3_bofu_payer } }
+					add_opinion = {
+						target = scope:hd_lz_p3_bofu_payer
+						modifier = hd_lz_p3_bofu_grateful_opinion
+						years = 3
+					}
 				}
 			}
 		}
@@ -568,18 +609,21 @@ hd_lz_p3_ximin_effect = {
 	}
 	scope:hd_lz_p3_xm_target = {
 		# 先找一名该胡人文化的人物，供诱因改接受度：优先县主，其次局势内同文化者，最后胡人领袖
-		if = {
-			limit = {
-				holder ?= { culture = prev.culture }
+		# 显示：只存作用域，不出提示行（逻辑不变）
+		hidden_effect = {
+			if = {
+				limit = {
+					holder ?= { culture = prev.culture }
+				}
+				holder = { save_scope_as = hd_lz_p3_xm_hu }
 			}
-			holder = { save_scope_as = hd_lz_p3_xm_hu }
-		}
-		else = {
-			save_scope_as = hd_lz_p3_xm_county
-			situation:hd_lz_liangzhou ?= {
-				random_situation_participant = {
-					limit = { culture = scope:hd_lz_p3_xm_county.culture }
-					save_scope_as = hd_lz_p3_xm_hu
+			else = {
+				save_scope_as = hd_lz_p3_xm_county
+				situation:hd_lz_liangzhou ?= {
+					random_situation_participant = {
+						limit = { culture = scope:hd_lz_p3_xm_county.culture }
+						save_scope_as = hd_lz_p3_xm_hu
+					}
 				}
 			}
 		}
@@ -589,12 +633,14 @@ hd_lz_p3_ximin_effect = {
 			years = 10
 		}
 	}
-	if = {
-		limit = { NOT = { exists = scope:hd_lz_p3_xm_hu } }
-		situation:hd_lz_liangzhou ?= {
-			random_situation_participant = {
-				limit = { has_variable = hd_lz_hu_leader }
-				save_scope_as = hd_lz_p3_xm_hu
+	hidden_effect = {	# 显示：只存作用域（逻辑不变）
+		if = {
+			limit = { NOT = { exists = scope:hd_lz_p3_xm_hu } }
+			situation:hd_lz_liangzhou ?= {
+				random_situation_participant = {
+					limit = { has_variable = hd_lz_hu_leader }
+					save_scope_as = hd_lz_p3_xm_hu
+				}
 			}
 		}
 	}
@@ -610,35 +656,45 @@ hd_lz_p3_ximin_effect = {
 
 # 弃：朝廷力量永久退出（需第一期 hd_lz_court_active_trigger 读 hd_lz_court_abandoned，见交接笔记）
 hd_lz_p3_qiliang_abandon_effect = {
-	set_global_variable = { name = hd_lz_court_abandoned value = 1 }
+	custom_tooltip = {	# 显示：朝廷退出写成一句（逻辑不变）
+		text = hd_lz_p3_qiliang_court_leaves_tt
+		set_global_variable = { name = hd_lz_court_abandoned value = 1 }
+	}
 	hd_lz_p5_dc_qiliang_effect = yes	# 第五期：弃凉 → 王朝兴衰「失地于夷」
-	set_global_variable = { name = hd_lz_court_active value = 0 }
-	title:h_china = {
-		if = {
-			limit = { has_variable = hd_lz_p3_deficit_years }
-			remove_variable = hd_lz_p3_deficit_years
+	hidden_effect = {	# 显示：记账不出提示行（逻辑不变）
+		set_global_variable = { name = hd_lz_court_active value = 0 }
+		title:h_china = {
+			if = {
+				limit = { has_variable = hd_lz_p3_deficit_years }
+				remove_variable = hd_lz_p3_deficit_years
+			}
 		}
 	}
 	situation:hd_lz_liangzhou ?= {
 		save_scope_as = hd_lz_p3_sit
-		every_situation_participant = {
-			limit = { top_participant_group:hd_lz_liangzhou ?= { participant_group_type = hd_lz_court } }
-			recalculate_participant_group = scope:hd_lz_p3_sit
+		hidden_effect = {	# 显示：重算参与者组不出提示行（逻辑不变）
+			every_situation_participant = {
+				limit = { top_participant_group:hd_lz_liangzhou ?= { participant_group_type = hd_lz_court } }
+				recalculate_participant_group = scope:hd_lz_p3_sit
+			}
 		}
 		every_situation_participant = {
+			custom = hd_lz_p3_every_hu_leader	# 显示：列表标题（逻辑不变）
 			limit = { has_variable = hd_lz_hu_leader }
 			add_prestige = major_prestige_value
 			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_involvement_major_value }
 		}
-		every_situation_participant = {
-			limit = {
-				is_ai = no
-				NOT = { this = root }
-			}
-			send_interface_message = {
-				type = event_toast_effect_neutral
-				title = hd_lz_p3_msg_qiliang_title
-				desc = hd_lz_p3_msg_qiliang_desc
+		hidden_effect = {	# 显示：通知不出提示行（逻辑不变）
+			every_situation_participant = {
+				limit = {
+					is_ai = no
+					NOT = { this = root }
+				}
+				send_interface_message = {
+					type = event_toast_effect_neutral
+					title = hd_lz_p3_msg_qiliang_title
+					desc = hd_lz_p3_msg_qiliang_desc
+				}
 			}
 		}
 	}

@@ -143,6 +143,14 @@ if = {
 					}
 set_starting_company_acumen_effect = yes # 1.21.1: player's acumen should also match starting size
   }
+		# HD 2026-12-12：按原版 1.21.1.1 补回 gdp 段（旧副本缺失）
+		every_player = {
+			limit = {
+				government_has_flag = government_is_republic
+				is_landed = no
+			}
+			trigger_event = gdp_merchant.1004
+		}
   # HD 2026-12-06：本文件遮蔽原版 game_start.txt，原版出大厅时把开局已有的无地冒险者头衔记入 laamps_tally 的一段丢了，
   # 冒险者 AI 故事（story_adventurer_ai）读该全局列表时报「找不到列表」。这里只补回计数这一步。
   every_independent_ruler = {

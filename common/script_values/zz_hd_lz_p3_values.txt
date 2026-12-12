@@ -1,7 +1,11 @@
 ﻿# 凉州局势 第三期：脚本值（docs/凉州局势_设计草案.md §10.5）
 
-# 换边锁：10 年（按天）
-hd_lz_p3_switch_lock_days = 3650
+# 换边锁：10 年（按天；由年数换算，结果仍是 3650）
+hd_lz_p3_switch_lock_years = 10	# 提示文本引用
+hd_lz_p3_switch_lock_days = {
+	value = hd_lz_p3_switch_lock_years
+	multiply = 365
+}
 
 # 弃凉之议：国库连续亏空年数门槛
 hd_lz_p3_qiliang_deficit_years = 3
@@ -88,7 +92,11 @@ hd_lz_p3_involvement_major_decision_value = 10
 ############################################################
 # 请求支援（§17.2，12-02 追加；数值自拟）
 ############################################################
-hd_lz_p3_qiuyuan_cooldown_days = 1825	# 5 年
+hd_lz_p3_qiuyuan_cooldown_years = 5	# 提示文本引用
+hd_lz_p3_qiuyuan_cooldown_days = {	# 5 年，结果仍是 1825
+	value = hd_lz_p3_qiuyuan_cooldown_years
+	multiply = 365
+}
 
 # 档位：按朝廷（霸权领主）总兵力。scope:recipient = 朝廷
 #   < 8000 一档；8000~20000 二档；≥ 20000 三档

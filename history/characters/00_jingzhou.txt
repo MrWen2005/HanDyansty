@@ -238,6 +238,13 @@ cai_wan_ru={#蔡婉如
 
 #南阳张氏
 nanyang_zhang_000 ={#张衡 河间相（137）尚书（138）
+	diplomacy = 9 # 2026-12-12 名人补属性
+	martial = 4
+	stewardship = 12
+	intrigue = 6
+	learning = 22
+	prowess = 3
+	trait = education_learning_5
 	name="Heng_8861"
 	trait = historical_character
 	trait = deceitful
@@ -874,6 +881,13 @@ pang_shan_min={#庞山民 魏黄门吏部郎
 	}
 }
 pang_tong={#庞统
+	dna = hd_pang_tong_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=m_beard_tgp_chinese_02
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	name="uuii_book_pang_tong_name" #统
 	trait = historical_character
 	dynasty_house="house_111010118002013" #襄阳庞氏

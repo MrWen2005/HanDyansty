@@ -333,6 +333,11 @@ hd_lz_acc_hostility_decay = 1
 # 羁縻相安：接受度正向变化 ×1.1（§10.4「文化接受度增长 +10%」，对应阶段参数 hd_lz_acceptance_growth_bonus；
 # 原版脚本不读阶段参数，照原版做法按当前阶段判断）
 hd_lz_acceptance_growth_bonus_mult = 1.1
+# 只供本地化显示（阶段参数 hd_lz_acceptance_growth_bonus 的「+10%」）：倍率减 1，不参与任何判定
+hd_lz_acceptance_growth_bonus_display_value = {
+	value = hd_lz_acceptance_growth_bonus_mult
+	subtract = 1
+}
 
 # 内附胡人自动倒戈：该胡人文化与凉州汉文化（liangzhou）接受度低于此值（§10.3）
 hd_lz_neifu_rebel_threshold = 20

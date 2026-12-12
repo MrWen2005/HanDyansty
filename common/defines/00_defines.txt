@@ -88,9 +88,9 @@ NSkills = {
 
 NCharacter = {
 	# values for randomly generated characters they'll be set to BASE + random within SPAN
-	MALE_RANDOM_AGE_BASE = 14
+	MALE_RANDOM_AGE_BASE = 16 # 汉晋：14→16 恢复原版；教育特质 minimum_age=16，14、15 岁的随机将领加不上兵略教育
 	MALE_RANDOM_AGE_SPAN = 20
-	FEMALE_RANDOM_AGE_BASE = 12
+	FEMALE_RANDOM_AGE_BASE = 16 # 汉晋：12→16 恢复原版，同上
 	FEMALE_RANDOM_AGE_SPAN = 16
 
 	RANDOM_PERSONALITY_TRAITS_BASE = 3

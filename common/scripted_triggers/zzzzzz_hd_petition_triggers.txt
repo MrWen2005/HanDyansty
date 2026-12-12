@@ -7,13 +7,16 @@ hd_petition_actor_trigger = {
     is_alive = yes
     is_landed = yes
     is_independent_ruler = yes
+    # 2026-12-12 用户：只有天朝政体者主动投靠
+    government_has_flag = government_is_celestial
     sub_realm_size <= 5
     # 2026-12-01 用户：AI 太容易投靠。县数 ≤5→≤3（怯懦/知足者仍 ≤5）
     trigger_if = {
         limit = { NOR = { has_trait = craven has_trait = content } }
         sub_realm_size <= 3
     }
-    # 勇敢、野心、傲慢、固执、热忱者不主动投靠（野心/傲慢原为「必须开价」，此处改为一律不投）
+    # 2026-12-01 用户：勇敢、野心、傲慢、固执、热忱者不主动投靠
+    # （推翻 10-25「野心/傲慢必须开价」；故 hd_neg_must_demand_trigger 在本路径上不再成立）
     NOR = {
         has_trait = brave
         has_trait = ambitious
@@ -25,7 +28,6 @@ hd_petition_actor_trigger = {
     highest_held_title_tier < tier_kingdom
     is_at_war = no
     is_physically_able_adult = yes
-    # 2026-10-25 归附谈判（boki 拍板）：野心/傲慢者不再一律不投，改为必须开价（见 hd_neg_build_mid_package_effect）
     NOR = {
         has_character_flag = hd_petition_outgoing_pending
         has_character_flag = hd_submission_incoming_pending
