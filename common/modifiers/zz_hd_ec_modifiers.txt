@@ -1,0 +1,64 @@
+﻿# 「帝国的危机」故事：修正（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+
+############################################################
+# 总档位（天子；互斥，季检换挂）
+############################################################
+# 安（中性，只作档位标识，不给增益，免得「进入危机」反成好处）
+hd_ec_stage_1_modifier = {
+	icon = social_mixed
+}
+# 忧
+hd_ec_stage_2_modifier = {
+	icon = social_negative
+	vassal_opinion = -5
+	legitimacy_gain_mult = -0.05
+}
+# 危
+hd_ec_stage_3_modifier = {
+	icon = social_negative
+	vassal_opinion = -10
+	legitimacy_gain_mult = -0.1
+	domain_tax_mult = -0.05
+}
+# 乱
+hd_ec_stage_4_modifier = {
+	icon = social_negative
+	vassal_opinion = -15
+	legitimacy_gain_mult = -0.2
+	domain_tax_mult = -0.1
+	monthly_control_change_when_below_baseline_mult = -0.1
+}
+# 亡
+hd_ec_stage_5_modifier = {
+	icon = social_negative
+	vassal_opinion = -25
+	legitimacy_gain_mult = -0.3
+	domain_tax_mult = -0.2
+	monthly_control_change_when_below_baseline_mult = -0.25
+	levy_size = -0.1
+}
+
+############################################################
+# 国用过高（天子；两档互斥）
+############################################################
+hd_ec_fiscal_1_modifier = {
+	icon = stewardship_negative
+	domain_tax_mult = -0.1
+	vassal_tax_mult = -0.1
+}
+hd_ec_fiscal_2_modifier = {
+	icon = stewardship_negative
+	domain_tax_mult = -0.2
+	vassal_tax_mult = -0.2
+}
+
+############################################################
+# 中兴（天子；20 年）
+############################################################
+hd_ec_revival_modifier = {
+	icon = social_positive
+	vassal_opinion = 10
+	legitimacy_gain_mult = 0.2
+	domain_tax_mult = 0.1
+	monthly_control_change_when_below_baseline_mult = 0.1
+}

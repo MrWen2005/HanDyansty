@@ -71,11 +71,10 @@ hd_peace_is_scripted_war_trigger = {
 		using_cb = pam_investiture_conflict_cb
 		# Han historical campaigns and their linked narrative progression.
 		# 2026-10-29 同步主 mod：官渡/陶谦徐州/孙家区域战与入吴/曹操扩张/袁绍扩张/公孙瓒入冀州/史实战争/
-		# 史实灭国都已并入吞并 CB，以战争变量 hd_tb_kind 区分情境；带情境的吞并战专用，普通吞并仍走和约。
-		AND = {
-			using_cb = hd_dc_tunbing_cb
-			has_variable = hd_tb_kind
-		}
+		# 史实灭国都已并入吞并 CB，以战争变量 hd_tb_kind 区分情境；带情境的吞并战专用。
+		# 2026-12-11 boki：吞并打赢即全取，整场战争退出议和机制——普通吞并（无 hd_tb_kind）也按剧情战争结算，
+		# 只有打赢全吞、白和、打输三种结局（CB 内无情境时落到 annex 同款的默认分支）
+		using_cb = hd_dc_tunbing_cb
 		using_cb = hds_pingding_danyang_cb	# 2026-11-27：孙家平定丹阳（自吞并 CB 拆出）
 		# hd253_beifa_cb / hd253_beifa_opening_cb: ordinary treaty wars since boki 10-31 (see hd_peace_ordinary_annex_war_trigger)
 		using_cb = hd253_history_war_cb

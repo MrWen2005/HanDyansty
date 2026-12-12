@@ -1,0 +1,304 @@
+﻿# 「帝国的危机」故事（story_hd_empire_crisis）：数值（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+# 四条危机数值存在故事上：hd_ec_court 朝纲、hd_ec_unrest 民怨、hd_ec_fiscal 国用、hd_ec_frontier 边患（0~100，越高越危险）。
+# 下面的「目标值」每次现读现有系统（利益集团、权臣、饥荒、黄河、民变、疫病、国库、战争、天朝循环快照），不另存镜像。
+
+############################################################
+# 局面压力：各条数值的目标值（Scope：天子）
+############################################################
+
+# 朝纲：宦官 / 外戚集团份额、权臣、幼主、无能、被囚、天朝循环处于局势紧张或天下崩坏
+hd_ec_court_target_value = {
+	value = 15
+	if = {
+		limit = {
+			hd_party_court_initialized_trigger = yes
+			exists = var:hd_party_huanguan_share
+		}
+		add = {
+			value = var:hd_party_huanguan_share
+			multiply = 0.6
+		}
+	}
+	if = {
+		limit = {
+			hd_party_court_initialized_trigger = yes
+			exists = var:hd_party_waiqi_share
+		}
+		add = {
+			value = var:hd_party_waiqi_share
+			multiply = 0.6
+		}
+	}
+	if = {
+		limit = { hd_ec_has_regent_trigger = yes }
+		add = 20
+	}
+	if = {
+		limit = { is_adult = no }
+		add = 15
+	}
+	if = {
+		limit = { has_trait = incapable }
+		add = 10
+	}
+	if = {
+		limit = { is_imprisoned = yes }
+		add = 15
+	}
+	# 天朝循环阶段（只读）：局势紧张 +15，天下崩坏 +20
+	if = {
+		limit = { hd_dc_phase_is_trigger = { PHASE = instability } }
+		add = 15
+	}
+	else_if = {
+		limit = { hd_dc_phase_is_trigger = { PHASE = hd_collapse } }
+		add = 20
+	}
+	min = 0
+	max = 100
+}
+
+# 民怨：治下饥荒县、黄河决溢、民变战争、大疫、天下崩坏阶段、外部输入（张角线等后续步骤接入）
+hd_ec_unrest_target_value = {
+	value = 15
+	add = {
+		value = 0
+		every_realm_county = {
+			limit = { has_county_modifier = hd_famine_county_modifier }
+			add = 3
+		}
+		max = 30
+	}
+	if = {
+		limit = {
+			hd_hh_phase_is_trigger = { PHASE = disaster }
+			any_realm_county = { hd_hh_county_hit_trigger = yes }
+		}
+		add = 15
+	}
+	if = {
+		limit = { hd_ec_peasant_war_trigger = yes }
+		add = 20
+	}
+	add = {
+		value = 0
+		every_realm_county = {
+			limit = {
+				title_province = {
+					any_province_epidemic = { outbreak_intensity >= major }
+				}
+			}
+			add = 4
+		}
+		max = 20
+	}
+	# 天朝循环处于天下崩坏（只读）+10
+	if = {
+		limit = { hd_dc_phase_is_trigger = { PHASE = hd_collapse } }
+		add = 10
+	}
+	add = hd_ec_unrest_external_value
+	min = 0
+	max = 100
+}
+
+# 民怨的外部输入读取点（Scope：天子）。现在恒为 0。
+# 后续步骤（张角线）在这里接「太平道礼仪的县数」之类的读数，直接改本值即可，不必动别处。
+hd_ec_unrest_external_value = {
+	value = 0
+}
+
+# 国用：有国库者读国库负债档与月度盈亏；无国库者读私库负债与月度收支；在战加 5
+hd_ec_fiscal_target_value = {
+	value = 15
+	if = {
+		limit = { has_treasury = yes }
+		if = {
+			limit = { treasury_debt_level >= 3 }
+			add = 45
+		}
+		else_if = {
+			limit = { treasury_debt_level >= 2 }
+			add = 30
+		}
+		else_if = {
+			limit = { treasury_debt_level >= 1 }
+			add = 15
+		}
+		if = {
+			limit = { monthly_character_treasury_balance < 0 }
+			add = 20
+		}
+	}
+	else = {
+		if = {
+			limit = { gold < 0 }
+			add = 30
+		}
+		if = {
+			limit = { monthly_character_balance < 0 }
+			add = 15
+		}
+	}
+	if = {
+		limit = { is_at_war = yes }
+		add = 5
+	}
+	min = 0
+	max = 100
+}
+
+# 边患：天子为主守方、对手是外部独立君主的战争（每场 +10，至多 30）；天下法理县失控比例（天朝循环快照，×0.4，至多 40）
+hd_ec_frontier_target_value = {
+	value = 15
+	add = {
+		value = 0
+		every_character_war = {
+			limit = { hd_ec_external_defense_war_trigger = yes }
+			add = 10
+		}
+		max = 30
+	}
+	if = {
+		limit = { hd_ec_dc_snapshot_ok_trigger = yes }
+		add = {
+			value = 100
+			subtract = {
+				value = situation:dynastic_cycle.var:hd_dc_controlled_counties
+				multiply = 100
+				divide = situation:dynastic_cycle.var:hd_dc_total_counties
+			}
+			multiply = 0.4
+			min = 0
+			max = 40
+		}
+	}
+	min = 0
+	max = 100
+}
+
+# 天下法理县中天子一系实控的百分比（Scope：任意；快照无效时按 100 算）。启动条件用
+hd_ec_control_percent_value = {
+	value = 100
+	if = {
+		limit = { hd_ec_dc_snapshot_ok_trigger = yes }
+		value = situation:dynastic_cycle.var:hd_dc_controlled_counties
+		multiply = 100
+		divide = situation:dynastic_cycle.var:hd_dc_total_counties
+	}
+}
+
+############################################################
+# 总档位（Scope：故事）
+############################################################
+
+# 合成指数 =（四条之和 + 最高一条）÷ 5，即最高的那条计两次的平均数。
+# 档位：安 <25；忧 25~44；危 45~64；乱 65~79；亡 ≥80
+hd_ec_peak_value = {
+	value = var:hd_ec_court
+	min = var:hd_ec_unrest
+	min = var:hd_ec_fiscal
+	min = var:hd_ec_frontier
+}
+hd_ec_index_value = {
+	value = var:hd_ec_court
+	add = var:hd_ec_unrest
+	add = var:hd_ec_fiscal
+	add = var:hd_ec_frontier
+	add = hd_ec_peak_value
+	divide = 5
+	round = yes
+}
+hd_ec_stage_value = {
+	value = 1
+	if = {
+		limit = { hd_ec_index_value >= 80 }
+		value = 5
+	}
+	else_if = {
+		limit = { hd_ec_index_value >= 65 }
+		value = 4
+	}
+	else_if = {
+		limit = { hd_ec_index_value >= 45 }
+		value = 3
+	}
+	else_if = {
+		limit = { hd_ec_index_value >= 25 }
+		value = 2
+	}
+}
+
+# 封顶的数值条数（Scope：故事）
+hd_ec_capped_count_value = {
+	value = 0
+	if = {
+		limit = { var:hd_ec_court >= 100 }
+		add = 1
+	}
+	if = {
+		limit = { var:hd_ec_unrest >= 100 }
+		add = 1
+	}
+	if = {
+		limit = { var:hd_ec_fiscal >= 100 }
+		add = 1
+	}
+	if = {
+		limit = { var:hd_ec_frontier >= 100 }
+		add = 1
+	}
+}
+
+############################################################
+# 电脑天子的年度漂移（Scope：天子）：正数变坏，负数变好
+############################################################
+# 通用项：昏庸、懒惰、贪婪、暴食、专断、无能各 +3；勤勉、公正、节制、慷慨各 −3；
+#         治国 ≥14 −2，≤6 +2；外加 +1 的底数（放任不管时略向坏处走）
+hd_ec_ai_drift_value = {
+	value = 1
+	if = {
+		limit = { has_trait = lazy }
+		add = 3
+	}
+	if = {
+		limit = { has_trait = greedy }
+		add = 3
+	}
+	if = {
+		limit = { has_trait = gluttonous }
+		add = 3
+	}
+	if = {
+		limit = { has_trait = arbitrary }
+		add = 3
+	}
+	if = {
+		limit = { has_trait = incapable }
+		add = 3
+	}
+	if = {
+		limit = { has_trait = diligent }
+		add = -3
+	}
+	if = {
+		limit = { has_trait = just }
+		add = -3
+	}
+	if = {
+		limit = { has_trait = temperate }
+		add = -3
+	}
+	if = {
+		limit = { has_trait = generous }
+		add = -3
+	}
+	if = {
+		limit = { stewardship >= 14 }
+		add = -2
+	}
+	else_if = {
+		limit = { stewardship <= 6 }
+		add = 2
+	}
+}

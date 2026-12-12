@@ -1,0 +1,1208 @@
+﻿namespace = hd_ec
+
+# 「帝国的危机」故事（通用骨架，docs/160剧本_实施记录_1_危机故事通用骨架.md）
+# 0001       开场（玩家天子）
+# 0101~0120  通用事件池（玩家天子；故事 effect_group 经 hd_ec_event_pulse 每 4~8 个月抽一个）
+# 0801       到线提醒（总档位升到「乱」）  0802  承继危机（新君为玩家）
+# 0903       帝国崩解（玩家天子，全屏）    0902  帝国崩解（通知其他玩家）
+# 0904       中兴（通知其他玩家）
+# 9980       天子身故后的故事交接（隐藏，头衔作用域）
+# 事件人物一律按位置取（集团领袖、权臣、御史、议事会成员、边郡封臣、宗室），取不到就不进候选。
+# 数值只经 hd_ec_change_effect 改动。
+
+############################################################
+# 0101 权阉索官
+############################################################
+hd_ec.0101 = {
+	type = character_event
+	title = hd_ec.0101.t
+	desc = hd_ec.0101.desc
+	theme = court
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = scheme
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_party_leader_ok_trigger = { G = huanguan N = 15 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_ec_actor }
+	}
+
+	# 依其所请。
+	option = {
+		name = hd_ec.0101.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 10 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_favored_opinion } }
+	}
+
+	# 名器不可轻假。
+	option = {
+		name = hd_ec.0101.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+
+	# 厚赐金帛，以塞其口。
+	option = {
+		name = hd_ec.0101.c
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+	}
+}
+
+############################################################
+# 0102 外戚求封
+############################################################
+hd_ec.0102 = {
+	type = character_event
+	title = hd_ec.0102.t
+	desc = hd_ec.0102.desc
+	theme = family
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = happiness
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_party_leader_ok_trigger = { G = waiqi N = 15 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_waiqi_leader = { save_scope_as = hd_ec_actor }
+	}
+
+	# 皆封之，以示亲亲。
+	option = {
+		name = hd_ec.0102.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_favored_opinion } }
+	}
+
+	# 无功不侯，此高祖之约。
+	option = {
+		name = hd_ec.0102.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+
+	# 但赐虚号，不与食邑。
+	option = {
+		name = hd_ec.0102.c
+		add_prestige = minor_prestige_loss
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0103 权臣专擅
+############################################################
+hd_ec.0103 = {
+	type = character_event
+	title = hd_ec.0103.t
+	desc = hd_ec.0103.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		OR = {
+			hd_ec_has_regent_trigger = yes
+			title:e_minister_chancellor.holder ?= {
+				is_alive = yes
+				NOT = { this = root }
+			}
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = { hd_ec_has_regent_trigger = yes }
+			title:h_china.var:hd_court_regent = { save_scope_as = hd_ec_actor }
+		}
+		else = {
+			title:e_minister_chancellor.holder = { save_scope_as = hd_ec_actor }
+		}
+	}
+
+	# 隐忍不发，徐图之。
+	option = {
+		name = hd_ec.0103.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		add_prestige = minor_prestige_loss
+	}
+
+	# 下诏切责，夺其录事。
+	option = {
+		name = hd_ec.0103.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_punished_opinion } }
+	}
+
+	# 委以边事，使出镇外。
+	option = {
+		name = hd_ec.0103.c
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 8 }
+	}
+}
+
+############################################################
+# 0104 言官死谏
+############################################################
+hd_ec.0104 = {
+	type = character_event
+	title = hd_ec.0104.t
+	desc = hd_ec.0104.desc
+	theme = court
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = personality_honorable
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		OR = {
+			title:e_minister_censor.holder ?= {
+				is_alive = yes
+				NOT = { this = root }
+			}
+			any_councillor = { is_alive = yes }
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = {
+				title:e_minister_censor.holder ?= {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			title:e_minister_censor.holder = { save_scope_as = hd_ec_actor }
+		}
+		else = {
+			random_councillor = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_ec_actor
+			}
+		}
+	}
+
+	# 纳其言，罢斥近幸。
+	option = {
+		name = hd_ec.0104.a
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		add_prestige = minor_prestige_loss
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_favored_opinion } }
+	}
+
+	# 妄议朝政，杖于廷下。
+	option = {
+		name = hd_ec.0104.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_punished_opinion } }
+	}
+
+	# 留中不发。
+	option = {
+		name = hd_ec.0104.c
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0105 朋党相攻
+############################################################
+hd_ec.0105 = {
+	type = character_event
+	title = hd_ec.0105.t
+	desc = hd_ec.0105.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = anger
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		calc_true_if = {
+			amount >= 2
+			hd_ec_party_leader_ok_trigger = { G = huanguan N = 10 }
+			hd_ec_party_leader_ok_trigger = { G = waiqi N = 10 }
+			hd_ec_party_leader_ok_trigger = { G = shizu N = 10 }
+			hd_ec_party_leader_ok_trigger = { G = wuxun N = 10 }
+			hd_ec_party_leader_ok_trigger = { G = hanmen N = 10 }
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		hd_ec_collect_party_leaders_effect = yes
+		random_in_list = {
+			list = hd_ec_leaders
+			save_scope_as = hd_ec_actor
+		}
+		random_in_list = {
+			list = hd_ec_leaders
+			limit = { NOT = { this = scope:hd_ec_actor } }
+			save_scope_as = hd_ec_actor2
+		}
+	}
+
+	# 左袒一方，以定众议。
+	option = {
+		name = hd_ec.0105.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_favored_opinion } }
+		scope:hd_ec_actor2 = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+
+	# 两皆罢黜，以儆朋比。
+	option = {
+		name = hd_ec.0105.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		scope:hd_ec_actor2 = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+
+	# 任其相攻，朕坐观之。
+	option = {
+		name = hd_ec.0105.c
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+	}
+}
+
+############################################################
+# 0106 边将请饷
+############################################################
+hd_ec.0106 = {
+	type = character_event
+	title = hd_ec.0106.t
+	desc = hd_ec.0106.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		any_vassal = { hd_ec_border_vassal_trigger = { EMP = root } }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		random_vassal = {
+			limit = { hd_ec_border_vassal_trigger = { EMP = root } }
+			save_scope_as = hd_ec_actor
+		}
+	}
+
+	# 发内帑济之。
+	option = {
+		name = hd_ec.0106.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 8 }
+	}
+
+	# 令其就地屯田自给。
+	option = {
+		name = hd_ec.0106.b
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+	}
+
+	# 边将多诈，不报。
+	option = {
+		name = hd_ec.0106.c
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 8 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+}
+
+############################################################
+# 0107 灾民求赈
+############################################################
+hd_ec.0107 = {
+	type = character_event
+	title = hd_ec.0107.t
+	desc = hd_ec.0107.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		OR = {
+			any_realm_county = { has_county_modifier = hd_famine_county_modifier }
+			hd_hh_phase_is_trigger = { PHASE = disaster }
+			hd_ec_value_at_least_trigger = { VALUE = unrest N = 50 }
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 开仓赈济。
+	option = {
+		name = hd_ec.0107.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 10 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 8 }
+	}
+
+	# 徙民就食于丰熟之郡。
+	option = {
+		name = hd_ec.0107.b
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 3 }
+	}
+
+	# 令郡县自理。
+	option = {
+		name = hd_ec.0107.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 8 }
+	}
+}
+
+############################################################
+# 0108 流民入境
+############################################################
+hd_ec.0108 = {
+	type = character_event
+	title = hd_ec.0108.t
+	desc = hd_ec.0108.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = unrest N = 30 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 给田贷种，编入户籍。
+	option = {
+		name = hd_ec.0108.a
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+	}
+
+	# 简其壮者，编为屯兵。
+	option = {
+		name = hd_ec.0108.b
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 3 }
+	}
+
+	# 驱之出境。
+	option = {
+		name = hd_ec.0108.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0109 卖爵充库
+############################################################
+hd_ec.0109 = {
+	type = character_event
+	title = hd_ec.0109.t
+	desc = hd_ec.0109.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = fiscal N = 30 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 可，明定其价。
+	option = {
+		name = hd_ec.0109.a
+		add_treasury_or_gold = medium_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 10 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+	}
+
+	# 鬻官卖爵，亡国之政。
+	option = {
+		name = hd_ec.0109.b
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0110 加赋与罢役
+############################################################
+hd_ec.0110 = {
+	type = character_event
+	title = hd_ec.0110.t
+	desc = hd_ec.0110.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = fiscal N = 25 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 亩加十钱。
+	option = {
+		name = hd_ec.0110.a
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 10 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 10 }
+	}
+
+	# 罢边塞宫室之役。
+	option = {
+		name = hd_ec.0110.b
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+	}
+
+	# 一仍其旧。
+	option = {
+		name = hd_ec.0110.c
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0111 妖人惑众
+############################################################
+hd_ec.0111 = {
+	type = character_event
+	title = hd_ec.0111.t
+	desc = hd_ec.0111.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = unrest N = 35 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 收捕首恶，余众解散。
+	option = {
+		name = hd_ec.0111.a
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 3 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+	}
+
+	# 遣使宣抚，蠲其租调。
+	option = {
+		name = hd_ec.0111.b
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+	}
+
+	# 愚民之事，置之不问。
+	option = {
+		name = hd_ec.0111.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 8 }
+	}
+}
+
+############################################################
+# 0112 州郡请自募兵
+############################################################
+hd_ec.0112 = {
+	type = character_event
+	title = hd_ec.0112.t
+	desc = hd_ec.0112.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		OR = {
+			hd_ec_value_at_least_trigger = { VALUE = frontier N = 30 }
+			hd_ec_value_at_least_trigger = { VALUE = unrest N = 40 }
+		}
+		any_vassal = {
+			is_landed = yes
+			highest_held_title_tier >= tier_duchy
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		random_vassal = {
+			limit = {
+				is_landed = yes
+				highest_held_title_tier >= tier_duchy
+			}
+			save_scope_as = hd_ec_actor
+		}
+	}
+
+	# 许之。
+	option = {
+		name = hd_ec.0112.a
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 10 }
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_favored_opinion } }
+	}
+
+	# 兵权不可假人。
+	option = {
+		name = hd_ec.0112.b
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 3 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+}
+
+############################################################
+# 0113 豪强兼并
+############################################################
+hd_ec.0113 = {
+	type = character_event
+	title = hd_ec.0113.t
+	desc = hd_ec.0113.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = unrest N = 25 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 下诏限田，抑其兼并。
+	option = {
+		name = hd_ec.0113.a
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+	}
+
+	# 括隐户入籍。
+	option = {
+		name = hd_ec.0113.b
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 3 }
+	}
+
+	# 听之。
+	option = {
+		name = hd_ec.0113.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+	}
+}
+
+############################################################
+# 0114 宗室不法
+############################################################
+hd_ec.0114 = {
+	type = character_event
+	title = hd_ec.0114.t
+	desc = hd_ec.0114.desc
+	theme = family
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = personality_cynical
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		exists = dynasty
+		any_close_or_extended_family_member = {
+			is_alive = yes
+			is_adult = yes
+			NOT = { this = root }
+			dynasty ?= root.dynasty
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		random_close_or_extended_family_member = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				NOT = { this = root }
+				dynasty ?= root.dynasty
+			}
+			save_scope_as = hd_ec_actor
+		}
+	}
+
+	# 王子犯法，与庶民同罪。
+	option = {
+		name = hd_ec.0114.a
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		add_prestige = minor_prestige_gain
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_punished_opinion } }
+	}
+
+	# 亲亲之义，曲法宥之。
+	option = {
+		name = hd_ec.0114.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 3 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_favored_opinion } }
+	}
+}
+
+############################################################
+# 0115 天象示警
+############################################################
+hd_ec.0115 = {
+	type = character_event
+	title = hd_ec.0115.t
+	desc = hd_ec.0115.desc
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		any_owned_story = {
+			story_type = story_hd_empire_crisis
+			var:hd_ec_stage >= 2
+		}
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 下诏罪己，求直言。
+	option = {
+		name = hd_ec.0115.a
+		add_prestige = minor_prestige_loss
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+	}
+
+	# 策免三公，以应天变。
+	option = {
+		name = hd_ec.0115.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 3 }
+	}
+
+	# 天道远，人道迩。
+	option = {
+		name = hd_ec.0115.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+	}
+}
+
+############################################################
+# 0116 太学生上书
+############################################################
+hd_ec.0116 = {
+	type = character_event
+	title = hd_ec.0116.t
+	desc = hd_ec.0116.desc
+	theme = education
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = court N = 35 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 嘉纳其言，擢其俊异。
+	option = {
+		name = hd_ec.0116.a
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		add_prestige = minor_prestige_gain
+	}
+
+	# 收捕为首者。
+	option = {
+		name = hd_ec.0116.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+	}
+
+	# 谕令散去，置之不问。
+	option = {
+		name = hd_ec.0116.c
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0117 盗贼蜂起
+############################################################
+hd_ec.0117 = {
+	type = character_event
+	title = hd_ec.0117.t
+	desc = hd_ec.0117.desc
+	theme = war
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = unrest N = 40 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 发兵讨捕。
+	option = {
+		name = hd_ec.0117.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+	}
+
+	# 开其自新之路，招抚之。
+	option = {
+		name = hd_ec.0117.b
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+	}
+
+	# 责令郡县自行剿除。
+	option = {
+		name = hd_ec.0117.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+	}
+}
+
+############################################################
+# 0118 边郡请弃地
+############################################################
+hd_ec.0118 = {
+	type = character_event
+	title = hd_ec.0118.t
+	desc = hd_ec.0118.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_ec_actor
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = frontier N = 45 }
+		any_vassal = { hd_ec_border_vassal_trigger = { EMP = root } }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		random_vassal = {
+			limit = { hd_ec_border_vassal_trigger = { EMP = root } }
+			save_scope_as = hd_ec_actor
+		}
+	}
+
+	# 弃之，徙民内郡。
+	option = {
+		name = hd_ec.0118.a
+		add_prestige = medium_prestige_loss
+		add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 10 }
+	}
+
+	# 增兵固守。
+	option = {
+		name = hd_ec.0118.b
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 8 }
+	}
+
+	# 寸土不弃，令其死守。
+	option = {
+		name = hd_ec.0118.c
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+		scope:hd_ec_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+	}
+}
+
+############################################################
+# 0119 外藩入朝
+############################################################
+hd_ec.0119 = {
+	type = character_event
+	title = hd_ec.0119.t
+	desc = hd_ec.0119.desc
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = frontier N = 25 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 厚赐遣还，许通关市。
+	option = {
+		name = hd_ec.0119.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+	}
+
+	# 薄礼待之，示以天威。
+	option = {
+		name = hd_ec.0119.b
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 3 }
+	}
+}
+
+############################################################
+# 0120 大臣请省宫费
+############################################################
+hd_ec.0120 = {
+	type = character_event
+	title = hd_ec.0120.t
+	desc = hd_ec.0120.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_ec_event_valid_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = fiscal N = 30 }
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 从之，减省宫中用度。
+	option = {
+		name = hd_ec.0120.a
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+	}
+
+	# 宫中之事，外臣勿预。
+	option = {
+		name = hd_ec.0120.b
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+	}
+}
+
+############################################################
+# 0001 开场
+############################################################
+hd_ec.0001 = {
+	type = character_event
+	title = hd_ec.0001.t
+	desc = hd_ec.0001.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_has_story_trigger = yes
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 朕当夙夜匪懈。
+	option = {
+		name = hd_ec.0001.a
+		custom_tooltip = hd_ec.0001.a.tt
+	}
+}
+
+############################################################
+# 0801 到线提醒：总档位升到「乱」
+############################################################
+hd_ec.0801 = {
+	type = character_event
+	title = hd_ec.0801.t
+	desc = hd_ec.0801.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+
+	trigger = {
+		hd_ec_has_story_trigger = yes
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	option = {
+		name = hd_ec.0801.a
+		custom_tooltip = hd_ec.0801.a.tt
+	}
+}
+
+############################################################
+# 0802 承继危机：新君（玩家）接手故事
+############################################################
+hd_ec.0802 = {
+	type = character_event
+	title = hd_ec.0802.t
+	desc = hd_ec.0802.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_ec_has_story_trigger = yes
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+	}
+
+	option = {
+		name = hd_ec.0802.a
+		custom_tooltip = hd_ec.0001.a.tt
+	}
+}
+
+############################################################
+# 0903 帝国崩解（玩家天子，全屏）。解体已在 hd_ec_collapse_effect 里执行，这里只叙事
+############################################################
+hd_ec.0903 = {
+	type = character_event
+	window = fullscreen_event
+	title = hd_ec.0903.t
+	desc = hd_ec.0903.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	option = {
+		name = hd_ec.0903.a
+		custom_tooltip = hd_ec.0903.a.tt
+	}
+}
+
+############################################################
+# 0902 帝国崩解（通知其他玩家）
+############################################################
+hd_ec.0902 = {
+	type = character_event
+	title = hd_ec.0902.t
+	desc = hd_ec.0902.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ec_emperor
+		animation = stress
+	}
+
+	trigger = {
+		exists = scope:hd_ec_emperor
+	}
+
+	option = {
+		name = hd_ec.0902.a
+	}
+}
+
+############################################################
+# 0904 中兴（通知其他玩家）
+############################################################
+hd_ec.0904 = {
+	type = character_event
+	title = hd_ec.0904.t
+	desc = hd_ec.0904.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ec_emperor
+		animation = personality_bold
+	}
+
+	trigger = {
+		exists = scope:hd_ec_emperor
+	}
+
+	option = {
+		name = hd_ec.0904.a
+	}
+}
+
+############################################################
+# 9980 天子身故后的交接（隐藏；root = 所绑头衔）。照原版 ep3_story_cycle_admin_eunuch.9980
+# 新持有者是原定继承人或与先帝同王朝 → 故事随帝位传下，数值保留；否则按易代结束
+############################################################
+hd_ec.9980 = {
+	scope = landed_title
+	hidden = yes
+
+	trigger = {
+		exists = scope:story
+	}
+
+	immediate = {
+		scope:story = { remove_variable = hd_ec_handover }
+		if = {
+			limit = {
+				exists = holder
+				holder = {
+					is_alive = yes
+					OR = {
+						AND = {
+							exists = scope:hd_ec_prev_heir
+							this = scope:hd_ec_prev_heir
+						}
+						AND = {
+							exists = dynasty
+							scope:hd_ec_prev_owner = { exists = dynasty }
+							dynasty = scope:hd_ec_prev_owner.dynasty
+						}
+					}
+				}
+			}
+			holder = { save_scope_as = hd_ec_new_owner }
+			scope:story = {
+				hd_ec_transfer_effect = { NEW = scope:hd_ec_new_owner }
+			}
+			scope:hd_ec_new_owner = {
+				if = {
+					limit = { is_ai = no }
+					trigger_event = {
+						id = hd_ec.0802
+						days = 3
+					}
+				}
+			}
+		}
+		else = {
+			scope:story = { hd_ec_dynasty_change_end_effect = yes }
+		}
+	}
+}

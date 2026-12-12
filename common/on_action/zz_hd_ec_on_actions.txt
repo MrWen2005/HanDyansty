@@ -1,0 +1,47 @@
+﻿# 「帝国的危机」故事：启动与事件池（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+
+yearly_global_pulse = {
+	on_actions = { hd_ec_yearly_pulse }
+}
+
+# 年度：天子头衔持有者没有此故事、头衔不在冷却中、且局面满足任一启动条件（hd_ec_can_start_trigger）时开启。
+# 190 开局不启用（hd_ec_excluded_start_trigger，含在 hd_ec_can_start_trigger 里）。
+# 玩家天子另收开场事件 hd_ec.0001
+hd_ec_yearly_pulse = {
+	effect = {
+		title:h_china.holder ?= {
+			if = {
+				limit = { hd_ec_can_start_trigger = yes }
+				hd_ec_begin_effect = yes
+			}
+		}
+	}
+}
+
+# 玩家天子的事件池：由故事 effect_group 每 4~8 个月调一次，随机抽一个触发条件满足的事件。
+# 后续步骤的汉末专属事件另建 on_action（如 hd_ec_event_pulse_han），在这里的 on_actions 里挂上，
+# 或直接往本 random_events 里加行。
+hd_ec_event_pulse = {
+	random_events = {
+		100 = hd_ec.0101	# 权阉索官
+		100 = hd_ec.0102	# 外戚求封
+		100 = hd_ec.0103	# 权臣专擅
+		80 = hd_ec.0104	# 言官死谏
+		80 = hd_ec.0105	# 朋党相攻
+		100 = hd_ec.0106	# 边将请饷
+		100 = hd_ec.0107	# 灾民求赈
+		80 = hd_ec.0108	# 流民入境
+		80 = hd_ec.0109	# 卖爵充库
+		100 = hd_ec.0110	# 加赋与罢役
+		80 = hd_ec.0111	# 妖人惑众
+		80 = hd_ec.0112	# 州郡请自募兵
+		80 = hd_ec.0113	# 豪强兼并
+		60 = hd_ec.0114	# 宗室不法
+		60 = hd_ec.0115	# 天象示警
+		60 = hd_ec.0116	# 太学生上书
+		80 = hd_ec.0117	# 盗贼蜂起
+		80 = hd_ec.0118	# 边郡请弃地
+		60 = hd_ec.0119	# 外藩入朝
+		60 = hd_ec.0120	# 大臣请省宫费
+	}
+}

@@ -145,12 +145,14 @@ hd_wubao_foreign_max_sq_distance_value = {
 # 上限（与引擎 trade_post_limit 合一）
 ############################################################
 
-# 角色：坞堡数量上限 = 1 + 1（持世族头衔）+ 2（豪族/主导家族）+（庄园主建筑等级 - 1）
+# 角色：坞堡数量上限 = 2 + 2（持世族头衔）+ 3（豪族/主导家族）+ 4（持世族头衔且最高领主行鼓励私田）+（庄园主建筑等级 - 1）+ 2（主宅升到最高级 5 级）
+# HD 2026-12-11 作者重定数值（基础 3→2、世族头衔 +1→+2、豪族 +2→+3、鼓励私田 +1→+4、主宅最高级另 +2）；上限 2~17
+#   与引擎上限对齐的差值 = 上限 - 2 - 其它来源（0~2），现为 -2~15；正负两个容额修正的倍率脚本值只有下限 1、无上限，够用
 hd_wubao_limit_value = {
-	value = 1
+	value = 2
 	if = {
 		limit = { hd_wubao_has_nf_title_trigger = yes }
-		add = 1
+		add = 2
 	}
 	if = {
 		limit = {
@@ -161,15 +163,15 @@ hd_wubao_limit_value = {
 				}
 			}
 		}
-		add = 2
+		add = 3
 	}
-	# HD 2026-12-07 土地法「鼓励私田」：持世族头衔者 +1（按坞堡主的最高领主所行法律）
+	# HD 2026-12-07 土地法「鼓励私田」：持世族头衔者 +4（12-11 由 +1 改，按坞堡主的最高领主所行法律）
 	if = {
 		limit = {
 			hd_wubao_has_nf_title_trigger = yes
 			top_liege ?= { hd_wubao_land_encouraged_trigger = yes }
 		}
-		add = 1
+		add = 4
 	}
 	if = {
 		limit = {
@@ -178,7 +180,7 @@ hd_wubao_limit_value = {
 				has_domicile_building_or_higher = east_asian_estate_main_05
 			}
 		}
-		add = 4
+		add = 6 # HD 2026-12-11 每级 +1 共 4，最高级（east_asian_estate_main_05，原版庄园主建筑的最高一级）另 +2
 	}
 	else_if = {
 		limit = {

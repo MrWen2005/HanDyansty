@@ -1,0 +1,24 @@
+﻿# 家族四机制深化 · 集团窗口盟好政敌栏（gui/hd_fb_bloc_relations.gui）只供界面读
+# 同盟作用域：盟约期满的年、月，由到期月序 var:hd_fb_ally_end（年 × 12 + 月，见 hd_fb_ally_values.txt）换算；无盟约为 0
+
+hd_fb_ui_ally_end_year_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_fb_ally_end }
+		add = var:hd_fb_ally_end
+		subtract = 1
+		divide = 12
+		floor = yes
+	}
+}
+
+hd_fb_ui_ally_end_month_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_fb_ally_end }
+		add = var:hd_fb_ally_end
+		subtract = 1
+		modulo = 12
+		add = 1
+	}
+}

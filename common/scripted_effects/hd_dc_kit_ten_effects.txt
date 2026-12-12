@@ -191,7 +191,10 @@ hd_dc_kit_ten_chaos_update_effect = {
 	hd_dc_kit_ten_chaos_apply_yearly_effect = yes
 	random = {
 		chance = 40	# = hd_dc_ten_chaos_event_chance
-		hd_dc_kit_ten_chaos_event_effect = yes
+		if = {	# 2026-12-11 天子身上有「帝国的危机」故事时，乱象事件让位给故事（修正照挂）
+			limit = { hd_ec_has_story_trigger = no }
+			hd_dc_kit_ten_chaos_event_effect = yes
+		}
 	}
 }
 

@@ -19,3 +19,14 @@ hd_fb_ui_rebuild_gui = {
 		hd_fb_ui_rebuild_effect = yes
 	}
 }
+
+# 集团窗口盟好政敌栏（gui/hd_fb_bloc_relations.gui）：该集团有未到期的盟好。界面用 GuiScope.AddScope( 'hd_fb_ui_b', Confederation.MakeScope ) 传入
+hd_fb_ui_has_ally_gui = {
+	is_shown = {
+		trigger_if = {
+			limit = { exists = scope:hd_fb_ui_b }
+			scope:hd_fb_ui_b = { hd_fb_ally_bloc_has_ally_trigger = yes }
+		}
+		trigger_else = { always = no }
+	}
+}

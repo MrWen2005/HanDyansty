@@ -250,11 +250,13 @@ hd_strat_run_attempts_effect = {
 		set_variable = { name = hd_strat_tried_timer value = 1 days = 365 }
 	}
 	remove_character_flag = hd_strat_attempt_stop
+	remove_character_flag = hd_strat_warchest_waiting	# 2026-12-11 boki：军费闸门只卡不弱的目标
 	clear_variable_list = hd_strat_skip
 	hd_strat_attempt_effect = yes
 	hd_strat_attempt_effect = yes
 	hd_strat_attempt_effect = yes
 	remove_character_flag = hd_strat_attempt_stop
+	remove_character_flag = hd_strat_warchest_waiting
 	remove_character_flag = hd_strat_engaged
 	remove_character_flag = hd_strat_actor_offer_blocked
 	remove_character_flag = hd_strat_target_found
@@ -291,14 +293,23 @@ hd_strat_attempt_effect = {
 		}
 		else = {
 			add_character_flag = { flag = hd_strat_attempt_stop days = 1 }
-			# 导演层兜底不换战略区、不另排招降调度
+			# 2026-12-11 boki：军费闸门只卡不弱的目标——本次脉冲有目标因等军费被跳过（hd_strat_warchest_waiting），
+			# 本区并非没有目标，不换战略区、不排招降跟进
 			if = {
-				limit = { NOT = { has_character_flag = hd_strat_director_fallback } }
-				hd_strat_next_region_effect = yes
-				hd_submission_queue_followup_effect = { DELAY_MIN = 10 DELAY_MAX = 40 }
+				limit = { has_character_flag = hd_strat_warchest_waiting }
+				debug_log = "HD_STRAT WARCHEST_HOLD_REGION"
+				debug_log_scopes = yes
 			}
-			debug_log = "HD_STRAT NO_TARGET"
-			debug_log_scopes = yes
+			else = {
+				# 导演层兜底不换战略区、不另排招降调度
+				if = {
+					limit = { NOT = { has_character_flag = hd_strat_director_fallback } }
+					hd_strat_next_region_effect = yes
+					hd_submission_queue_followup_effect = { DELAY_MIN = 10 DELAY_MAX = 40 }
+				}
+				debug_log = "HD_STRAT NO_TARGET"
+				debug_log_scopes = yes
+			}
 		}
 	}
 }
@@ -454,16 +465,24 @@ hd_strat_try_declare_effect = {
 	if = {
 		limit = { WJ_ty_war_permitted = yes hd_war_cap_ai_may_declare_trigger = yes }
 		# 2026-12-09 boki：参照原版夺取天命故事——军费攒满才宣战（含强行开战、逐郡夺地；导演层兜底同走此处）。
-		# 没满：错不在目标，不记一年「已试」——借用 offer_blocked 标记只在本次脉冲跳过，并标 attempt_stop 本次脉冲直接停手
+		# 没满：错不在目标，不记一年「已试」——借用 offer_blocked 标记只在本次脉冲跳过
+		# 2026-12-11 boki：军费闸门只卡不弱的目标——目标是弱者（hd_strat_weaker_target_trigger，同排序的「弱者」子档）不看军费直接宣战；
+		# 不弱且没攒满才等。等时不再标 attempt_stop 整次停手，只跳过这个目标，后两次尝试还能去找别的（可能更弱的）目标；
+		# 另标 hd_strat_warchest_waiting，后面找不到目标时不因此换战略区（见 hd_strat_attempt_effect）
 		if = {
-			limit = { scope:hd_strat_actor = { hd_strat_war_chest_full_trigger = yes } }
+			limit = {
+				OR = {
+					scope:hd_strat_target = { hd_strat_weaker_target_trigger = yes }
+					scope:hd_strat_actor = { hd_strat_war_chest_full_trigger = yes }
+				}
+			}
 			hd_strat_declare_war_effect = yes
 		}
 		else = {
 			debug_log = "HD_STRAT WARCHEST_WAIT"
 			debug_log_scopes = yes
 			add_character_flag = { flag = hd_strat_actor_offer_blocked days = 1 }
-			add_character_flag = { flag = hd_strat_attempt_stop days = 1 }
+			add_character_flag = { flag = hd_strat_warchest_waiting days = 1 }
 		}
 	}
 	else_if = {

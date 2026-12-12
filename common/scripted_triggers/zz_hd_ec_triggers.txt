@@ -1,0 +1,197 @@
+﻿# 「帝国的危机」故事（story_hd_empire_crisis）：触发器（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+
+############################################################
+# 故事与天子
+############################################################
+
+# Scope：角色。身上有危机故事
+hd_ec_has_story_trigger = {
+	any_owned_story = { story_type = story_hd_empire_crisis }
+}
+
+# Scope：角色。故事的某条数值至少为 $N$（$VALUE$ = court / unrest / fiscal / frontier）
+hd_ec_value_at_least_trigger = {
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		var:hd_ec_$VALUE$ >= $N$
+	}
+}
+
+# Scope：角色。故事的某条数值至多为 $N$
+hd_ec_value_at_most_trigger = {
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		var:hd_ec_$VALUE$ <= $N$
+	}
+}
+
+# Scope：角色。玩家天子可以收到故事的随机事件
+hd_ec_event_valid_trigger = {
+	is_ai = no
+	is_alive = yes
+	title:h_china.holder ?= this
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		NOT = { has_variable = hd_ec_ending }
+		NOT = { has_variable = hd_ec_handover }
+	}
+}
+
+# Scope：任意。天子头衔在冷却中（冷却存年份于 title:h_china.var:hd_ec_cooldown_until）
+hd_ec_on_cooldown_trigger = {
+	title:h_china ?= {
+		exists = var:hd_ec_cooldown_until
+		var:hd_ec_cooldown_until > current_year
+	}
+}
+
+# Scope：任意。权臣在位（hd_court_regent，只读）
+hd_ec_has_regent_trigger = {
+	title:h_china.var:hd_court_regent ?= { is_alive = yes }
+}
+
+# Scope：任意。天朝循环的郡县快照可用（只读局势变量，不另存）
+hd_ec_dc_snapshot_ok_trigger = {
+	exists = situation:dynastic_cycle
+	situation:dynastic_cycle = {
+		exists = var:hd_dc_total_counties
+		exists = var:hd_dc_controlled_counties
+		var:hd_dc_total_counties > 0
+	}
+}
+
+############################################################
+# 局面
+############################################################
+
+# Scope：天子。天子或其直属封臣是民变战争的主守方
+hd_ec_peasant_war_trigger = {
+	OR = {
+		any_character_war = {
+			primary_defender = prev
+			hd_ec_is_peasant_war_trigger = yes
+		}
+		any_vassal = {
+			any_character_war = {
+				primary_defender = prev
+				hd_ec_is_peasant_war_trigger = yes
+			}
+		}
+	}
+}
+
+# Scope：战争
+hd_ec_is_peasant_war_trigger = {
+	OR = {
+		using_cb = peasant_war
+		using_cb = hd_historical_revolt_cb
+		using_cb = hd_yellow_turban_rebellion_war
+	}
+}
+
+# Scope：战争（由天子的 any/every_character_war 进入，prev = 天子）。外部独立君主攻天子
+hd_ec_external_defense_war_trigger = {
+	primary_defender = prev
+	primary_attacker = { is_independent_ruler = yes }
+	hd_ec_is_peasant_war_trigger = no
+}
+
+# Scope：角色（封臣）。边郡封臣：有地，首府县与天子一系以外的县相邻。$EMP$ = 天子
+hd_ec_border_vassal_trigger = {
+	is_landed = yes
+	is_alive = yes
+	capital_county ?= {
+		any_neighboring_county = {
+			holder ?= {
+				NOT = { this = $EMP$ }
+				NOT = { top_liege = $EMP$ }
+			}
+		}
+	}
+}
+
+# Scope：角色。$G$ 集团的领袖可作事件人物（宦官 huanguan、外戚 waiqi 等）；$N$ = 份额下限
+hd_ec_party_leader_ok_trigger = {
+	hd_party_court_initialized_trigger = yes
+	exists = var:hd_party_$G$_share
+	var:hd_party_$G$_share >= $N$
+	var:hd_party_$G$_leader ?= {
+		is_alive = yes
+		is_imprisoned = no
+		NOT = { this = root }
+	}
+}
+
+############################################################
+# 启动
+############################################################
+
+# Scope：任意。本局不启用危机故事：190 开局（2026-12-11 boki 定「不要接190剧本」）
+hd_ec_excluded_start_trigger = {
+	game_start_date = 190.1.1
+}
+
+# Scope：天子。可开启危机故事（任一条局面成立）
+hd_ec_can_start_trigger = {
+	hd_ec_excluded_start_trigger = no
+	is_alive = yes
+	is_landed = yes
+	title:h_china.holder ?= this
+	hd_ec_has_story_trigger = no
+	hd_ec_on_cooldown_trigger = no
+	OR = {
+		# 幼主在位而有权臣
+		AND = {
+			is_adult = no
+			hd_ec_has_regent_trigger = yes
+		}
+		# 宦官或外戚集团份额过高
+		AND = {
+			hd_party_court_initialized_trigger = yes
+			OR = {
+				AND = {
+					exists = var:hd_party_huanguan_share
+					var:hd_party_huanguan_share >= 35
+				}
+				AND = {
+					exists = var:hd_party_waiqi_share
+					var:hd_party_waiqi_share >= 35
+				}
+			}
+		}
+		# 治下大灾：饥荒县至少 5 个；黄河决溢波及治下；大疫至少 3 县
+		any_realm_county = {
+			count >= 5
+			has_county_modifier = hd_famine_county_modifier
+		}
+		AND = {
+			hd_hh_phase_is_trigger = { PHASE = disaster }
+			any_realm_county = { hd_hh_county_hit_trigger = yes }
+		}
+		any_realm_county = {
+			count >= 3
+			title_province = {
+				any_province_epidemic = { outbreak_intensity >= major }
+			}
+		}
+		# 民变战争
+		hd_ec_peasant_war_trigger = yes
+		# 失去大片法理领土：天下法理县实控不足六成
+		hd_ec_control_percent_value < 60
+		# 天朝循环处于局势紧张或天下崩坏
+		hd_dc_phase_is_trigger = { PHASE = instability }
+		hd_dc_phase_is_trigger = { PHASE = hd_collapse }
+	}
+}
+
+############################################################
+# 中兴
+############################################################
+
+# Scope：天子。四条数值都在低位已保持够久（中兴决议的条件）
+hd_ec_revival_ready_trigger = {
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		var:hd_ec_revival_checks >= 12
+	}
+}

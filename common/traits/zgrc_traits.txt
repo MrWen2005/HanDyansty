@@ -7,7 +7,7 @@ zgrc_hanjia_guandai = {
 	inherit_chance = 0
 	random_creation_weight = 0
 
-	same_opinion = 20   # 互相好感 文化接受度损耗约10
+	same_opinion = 5   # 互相好感（12-11 平衡：20→5）
 
 	# 图标：2026-11-25 按用户要求改回原版单一图标（汉地风俗 1.5.3 的男女/五方图标弃用，文件留着）
 	icon = zgrc_hanjia_guandai.dds
@@ -66,7 +66,7 @@ zgrc_shou_su_ren = {
 	inherit_chance = 0
 	random_creation_weight = 0
 
-	same_opinion = 10   # 守俗者相互好感 +10
+	same_opinion = 5   # 守俗者相互好感 +5（12-11 平衡：10→5）
 
 	monthly_prestige_gain_mult = 0.1   # 威望获得 +10%
 

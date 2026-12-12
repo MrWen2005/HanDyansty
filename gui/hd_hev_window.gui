@@ -1481,13 +1481,6 @@ window = {
 						blockoverride "st_past" { visible = "[GetScriptedGui('hd_hev_ap_d_253_263').IsShown(GuiScope.End)]" }
 						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_d_190_218_253_263').IsShown(GuiScope.End))]" }
 					}
-					hd_hev_row_j16 = {
-						blockoverride "row_name" { text = hd_hev_smy_12_name tooltip = hd_hev_smy_12_tt }
-						blockoverride "st_done" { visible = "[And(GetScriptedGui('hd_hev_ap_d_190_218').IsShown(GuiScope.End), GetScriptedGui('hd_hev_smy_12').IsShown(GuiScope.End))]" }
-						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_d_190_218').IsShown(GuiScope.End), Not(GetScriptedGui('hd_hev_smy_12').IsShown(GuiScope.End)))]" }
-						blockoverride "st_past" { visible = no }
-						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_d_190_218').IsShown(GuiScope.End))]" }
-					}
 					hd_hev_row = {
 						blockoverride "row_name" { text = hd_hev_218_16_name tooltip = hd_hev_218_16_tt }
 						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_218_16').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
@@ -1746,12 +1739,6 @@ window = {
 						blockoverride "grp_here" { visible = "[GetScriptedGui('hd_hev_grp_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 					}
 					hd_hev_row = {
-						blockoverride "row_name" { text = hd_hev_263_01_name tooltip = hd_hev_263_01_tt }
-						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_263_01').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
-						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('hd_hev_263_01').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" }
-						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
-					}
-					hd_hev_row = {
 						blockoverride "row_name" { text = hd_hev_263_02_name tooltip = hd_hev_263_02_tt }
 						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_263_02').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('hd_hev_263_02').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" }
@@ -1767,24 +1754,6 @@ window = {
 						blockoverride "row_name" { text = hd_hev_263_04_name tooltip = hd_hev_263_04_tt }
 						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_263_04').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('hd_hev_263_04').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" }
-						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
-					}
-					hd_hev_row = {
-						blockoverride "row_name" { text = hd_hev_263_05_name tooltip = hd_hev_263_05_tt }
-						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_263_05').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
-						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('hd_hev_263_05').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" }
-						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
-					}
-					hd_hev_row = {
-						blockoverride "row_name" { text = hd_hev_263_06_name tooltip = hd_hev_263_06_tt }
-						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_263_06').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
-						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('hd_hev_263_06').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" }
-						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
-					}
-					hd_hev_row = {
-						blockoverride "row_name" { text = hd_hev_263_07_name tooltip = hd_hev_263_07_tt }
-						blockoverride "st_done" { visible = "[GetScriptedGui('hd_hev_263_07').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
-						blockoverride "st_wait" { visible = "[And(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Not(GetScriptedGui('hd_hev_263_07').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" }
 						blockoverride "st_na" { visible = "[Not(GetScriptedGui('hd_hev_ap_s218_263').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" }
 					}
 					# 2026-11-03 补录（新加历史事件）；生成器 build_data.py 未同步，勿直接重跑

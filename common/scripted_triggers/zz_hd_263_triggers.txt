@@ -106,23 +106,6 @@ hd263_is_sima_trigger = {
 	}
 }
 
-# 司马懿一支（司马懿本人的子孙，不含司马孚等旁支）。218 局按分家认；其余开局按血缘认（祖先中有司马懿：
-# 史书人物 character:si_ma_yi，或出场生成器造的司马懿 global_var:hd_zs_p_si_ma_yi）。Scope：人物
-hd263_sima_yi_line_trigger = {
-	OR = {
-		house ?= house:hd218_house_si_ma_yi
-		AND = {
-			hd263_is_sima_trigger = yes
-			any_ancestor = {
-				OR = {
-					this = character:si_ma_yi
-					global_var:hd_zs_p_si_ma_yi ?= this
-				}
-			}
-		}
-	}
-}
-
 # 在位魏帝：霸权持有者在世、有地、不是司马氏。Scope：人物
 hd263_wei_emperor_trigger = {
 	is_alive = yes
@@ -148,17 +131,6 @@ hd263_sima_regent_trigger = {
 	}
 }
 
-# 有现任司马氏权臣（无作用域要求）
-hd263_has_sima_regent_trigger = {
-	OR = {
-		title:h_china.var:hd_court_regent ?= { hd263_sima_regent_trigger = yes }
-		AND = {
-			exists = global_var:hdn_sq_sima_power
-			title:e_WJ_minister_cheng_xiang.holder ?= { hd263_sima_regent_trigger = yes }
-		}
-	}
-}
-
 # 吴已亡（按位置认，不看记下的吴主是否在世）：吴帝国无主、在天子手里或其治下，或记下的吴主在世而已失国。无作用域要求
 hd263_wu_fallen_trigger = {
 	OR = {
@@ -171,24 +143,6 @@ hd263_wu_fallen_trigger = {
 			}
 		}
 		global_var:hd263_wu_lord ?= { is_alive = yes hd263_lost_realm_trigger = yes }
-	}
-}
-
-# 接力：伐蜀已了结（战争不在进行，且 S4 已了／S3–S4 作罢，或从未出降而 253 已发满三次或过了 268.1.1 最晚发兵日）
-# hd263_s34_skip 自 2026-12-01 起不再写入（S3 被拒不再连带 S4），只为旧存档保留读取
-hd263_relay_fashu_settled_trigger = {
-	NOT = { exists = global_var:hd253_fashu_active }
-	OR = {
-		exists = global_var:hd263_s4_done
-		exists = global_var:hd263_s34_skip
-		AND = {
-			NOT = { exists = global_var:hd263_s2_done }
-			OR = {
-				exists = global_var:hd253_fashu_asked # 玩家罢兵（永久）
-				AND = { exists = global_var:hd253_fashu_tries global_var:hd253_fashu_tries >= 3 }
-				current_date >= 268.1.1
-			}
-		}
 	}
 }
 
@@ -230,16 +184,4 @@ hd263_relay_grantable_duchy_trigger = {
 		tier = tier_county
 		holder ?= prev.holder
 	}
-}
-
-# 接任第三顺位候选：司马懿一支、在世成年男丁、未被囚、不是死者与天子本人、在魏境内。Scope：人物；需 scope:hd263_heir_of（死者）
-hd263_heir_candidate_trigger = {
-	is_alive = yes
-	is_adult = yes
-	is_male = yes
-	is_imprisoned = no
-	NOT = { this = scope:hd263_heir_of }
-	NOT = { this = title:h_china.holder }
-	hd263_sima_yi_line_trigger = yes
-	hd253_relay_in_wei_trigger = yes
 }

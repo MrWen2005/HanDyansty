@@ -1,0 +1,38 @@
+﻿# 「帝国的危机」故事：中兴出口（docs/160剧本_实施记录_1_危机故事通用骨架.md）
+# 四条危机数值都 ≤25 并连续保持 12 次季检（约三年）后，天子可宣告中兴；电脑满足条件即点。
+
+hd_ec_declare_revival_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_golden_age.dds"
+	}
+	desc = hd_ec_declare_revival_decision_desc
+	selection_tooltip = hd_ec_declare_revival_decision_tooltip
+	confirm_text = hd_ec_declare_revival_decision_confirm
+	sort_order = 81
+
+	is_shown = {
+		hd_ec_has_story_trigger = yes
+		title:h_china.holder ?= this
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = hd_ec_revival_ready_tt
+			hd_ec_revival_ready_trigger = yes
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	effect = {
+		hd_ec_revival_effect = yes
+	}
+
+	ai_check_interval = 12
+	ai_potential = {
+		is_ai = yes
+	}
+	ai_will_do = {
+		base = 100
+	}
+}

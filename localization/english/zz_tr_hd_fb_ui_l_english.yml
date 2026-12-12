@@ -33,3 +33,7 @@
  HD_FB_UI_COHESION_TT: "[cohesion|E]: [Confederation.GetCohesion|0] ([Confederation.GetCohesionLevelName|V])\nMonthly change: [Confederation.GetCohesionChangePerMonth|+=2]\n\nThe ticks on the bar mark 25, 50 and 75.\n#weak Click the bloc name to see the full breakdown in the bloc window.#!"
  HD_FB_UI_TAG_ALLY: "#P Ally#!"
  HD_FB_UI_TAG_ALLY_TT: "#P Allied bloc#!: [Confederation.MakeScope.Var( 'hd_fb_ui_ally' ).Char.GetHouse.GetConfederation.GetName|V]\nThe pact expires in month [Confederation.MakeScope.Var( 'hd_fb_ui_ally_m' ).GetValue|0] of year [Confederation.MakeScope.Var( 'hd_fb_ui_ally_y' ).GetValue|0] and can be renewed before then."
+ HD_FB_REL_ALLY_HEADER: "Allied Bloc"
+ HD_FB_REL_RIVAL_HEADER: "Rival Blocs"
+ HD_FB_REL_SUB: "[bloc_member_houses|E]: #V [Confederation.GetMemberCount]#!, [soldier_i] #V [Confederation.GetCombinedMilitaryStrength|0]#!"
+ HD_FB_REL_ALLY_END: "Pact ends in month #V [Confederation.MakeScope.ScriptValue( 'hd_fb_ui_ally_end_month_value' )|0]#! of year #V [Confederation.MakeScope.ScriptValue( 'hd_fb_ui_ally_end_year_value' )|0]#!"

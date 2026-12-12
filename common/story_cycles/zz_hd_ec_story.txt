@@ -1,0 +1,164 @@
+﻿# 「帝国的危机」故事（通用骨架，docs/160剧本_实施记录_1_危机故事通用骨架.md）
+# 挂在天子身上、绑天子头衔 title:h_china（照原版权阉故事 story_cycle_admin_eunuch）；数值驱动照原版北方浩劫。
+# 启动见 common/on_action/zz_hd_ec_on_actions.txt；变量清单见 common/scripted_effects/zz_hd_ec_effects.txt 文件头。
+# 计时全部用本故事的 effect_group 间隔与计数器，不用带天数的变量。
+
+story_hd_empire_crisis = {
+	visible = yes
+
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	background = {
+		trigger = { always = yes }
+		reference = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
+	}
+
+	visualization = {
+		custom_string_key = "HD_EC_STORY_INFORMATION_STRING"
+		basic_counter = {
+			variable_name = "hd_ec_court"
+			min = 0
+			max = 100
+			label = "HD_EC_COURT_LABEL"
+			min_label = "HD_EC_COURT_MIN_LABEL"
+			max_label = "HD_EC_COURT_MAX_LABEL"
+			tooltip = "HD_EC_COURT_TT"
+		}
+		basic_counter = {
+			variable_name = "hd_ec_unrest"
+			min = 0
+			max = 100
+			label = "HD_EC_UNREST_LABEL"
+			min_label = "HD_EC_UNREST_MIN_LABEL"
+			max_label = "HD_EC_UNREST_MAX_LABEL"
+			tooltip = "HD_EC_UNREST_TT"
+		}
+		basic_counter = {
+			variable_name = "hd_ec_fiscal"
+			min = 0
+			max = 100
+			label = "HD_EC_FISCAL_LABEL"
+			min_label = "HD_EC_FISCAL_MIN_LABEL"
+			max_label = "HD_EC_FISCAL_MAX_LABEL"
+			tooltip = "HD_EC_FISCAL_TT"
+		}
+		basic_counter = {
+			variable_name = "hd_ec_frontier"
+			min = 0
+			max = 100
+			label = "HD_EC_FRONTIER_LABEL"
+			min_label = "HD_EC_FRONTIER_MIN_LABEL"
+			max_label = "HD_EC_FRONTIER_MAX_LABEL"
+			tooltip = "HD_EC_FRONTIER_TT"
+		}
+		modifiers = {
+			hd_ec_stage_1_modifier
+			hd_ec_stage_2_modifier
+			hd_ec_stage_3_modifier
+			hd_ec_stage_4_modifier
+			hd_ec_stage_5_modifier
+			hd_ec_fiscal_1_modifier
+			hd_ec_fiscal_2_modifier
+		}
+		decisions = {
+			hd_ec_declare_revival_decision
+		}
+	}
+
+	on_setup = {
+		hd_ec_setup_effect = yes
+	}
+
+	on_end = {
+		story_owner ?= {
+			if = {
+				limit = { is_alive = yes }
+				hd_ec_clear_all_modifiers_effect = yes
+			}
+		}
+	}
+
+	# 天子身故：向头衔发隐藏事件，由新持有者接手（同王朝或原定继承人）；否则按易代结束
+	on_owner_death = {
+		set_variable = { name = hd_ec_handover value = 1 }
+		save_scope_as = story
+		story_owner = {
+			save_scope_as = hd_ec_prev_owner
+			primary_heir ?= { save_scope_as = hd_ec_prev_heir }
+		}
+		var:hd_ec_title ?= {
+			trigger_event = {
+				id = hd_ec.9980
+				delayed = yes
+			}
+		}
+	}
+
+	# 维护：天子在世而头衔易主 → 同王朝转交，否则易代
+	effect_group = {
+		days = 30
+		trigger = {
+			NOT = { has_variable = hd_ec_ending }
+			NOT = { has_variable = hd_ec_handover }
+			story_owner = { is_alive = yes }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { hd_ec_maintain_effect = yes }
+		}
+	}
+
+	# 季检：局面漂移、档位、单项后果、结局
+	effect_group = {
+		months = 3
+		trigger = {
+			NOT = { has_variable = hd_ec_ending }
+			NOT = { has_variable = hd_ec_handover }
+			story_owner = {
+				is_alive = yes
+				title:h_china.holder ?= this
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { hd_ec_quarterly_effect = yes }
+		}
+	}
+
+	# 玩家天子：每 4~8 个月从事件池抽一个
+	effect_group = {
+		months = { 4 8 }
+		trigger = {
+			NOT = { has_variable = hd_ec_ending }
+			story_owner = { hd_ec_event_valid_trigger = yes }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				story_owner = {
+					trigger_event = { on_action = hd_ec_event_pulse }
+				}
+			}
+		}
+	}
+
+	# 电脑天子：不出事件，每年按性格与局面自行漂移
+	effect_group = {
+		years = 1
+		trigger = {
+			NOT = { has_variable = hd_ec_ending }
+			NOT = { has_variable = hd_ec_handover }
+			story_owner = {
+				is_alive = yes
+				is_ai = yes
+				title:h_china.holder ?= this
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { hd_ec_ai_yearly_effect = yes }
+		}
+	}
+}

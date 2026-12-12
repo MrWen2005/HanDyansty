@@ -114,6 +114,7 @@ invite_to_house_bloc_interaction = {
 		scope:actor = {
 			is_at_war = no
 			tgp_house_bloc_interaction_valid_showing_failures_trigger = yes
+			hd_fb_bloc_member_ok_showing_failures_trigger = { LEADER = scope:actor } # hd_fb 入盟资格预检：发起方即（将来的）盟主
 			trigger_if = {
 				limit = { exists = confederation }
 				custom_tooltip = {
@@ -132,6 +133,7 @@ invite_to_house_bloc_interaction = {
 		scope:recipient = {
 			is_at_war = no
 			tgp_house_bloc_interaction_valid_showing_failures_trigger = yes
+			hd_fb_bloc_member_ok_showing_failures_trigger = { LEADER = scope:actor } # hd_fb 入盟资格预检：redirect 后的对方族长即入盟者
 
 			custom_tooltip = {
 				text = join_bloc_vassal_house_tt #Vassals cannot be asked to join blocs except by their liege.
@@ -263,8 +265,6 @@ invite_to_house_bloc_interaction = {
 	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
 
 	on_accept = {
-		hd_bloc_unity_effect = { HOUSE = scope:actor.house VALUE = minor_unity_gain DESC = hd_unity_bloc_joined.desc }
-		hd_bloc_unity_effect = { HOUSE = scope:recipient.house VALUE = minor_unity_gain DESC = hd_unity_bloc_joined.desc }
 		scope:recipient = {
 			house = {
 				if = { # LEAVE OLD BLOC IF NECESSARY
@@ -779,6 +779,7 @@ join_house_bloc_interaction = {
 				}
 			}
 			tgp_house_bloc_interaction_valid_showing_failures_trigger = yes
+			hd_fb_bloc_member_ok_showing_failures_trigger = { LEADER = scope:recipient } # hd_fb 入盟资格预检：入盟者是发起方，redirect 后的对方即盟主族长
 			custom_tooltip = {
 				text = join_bloc_left_cooldown_tt
 				NOT = {
@@ -802,6 +803,7 @@ join_house_bloc_interaction = {
 		}
 		scope:recipient = {
 			tgp_house_bloc_interaction_valid_showing_failures_trigger = yes
+			hd_fb_bloc_member_ok_showing_failures_trigger = { LEADER = scope:recipient } # hd_fb 入盟资格预检：盟主族长自身资格
 		}
 	}
 
@@ -854,8 +856,6 @@ join_house_bloc_interaction = {
 	}
 
 	on_accept = {
-		hd_bloc_unity_effect = { HOUSE = scope:actor.house VALUE = minor_unity_gain DESC = hd_unity_bloc_joined.desc }
-		hd_bloc_unity_effect = { HOUSE = scope:recipient.house VALUE = minor_unity_gain DESC = hd_unity_bloc_joined.desc }
 		scope:actor = {
 			if = {
 				limit = { scope:hook = yes has_usable_hook = scope:recipient } # HD：钩子冷却中时不用（报错）
@@ -1204,7 +1204,6 @@ leave_house_bloc_interaction = {
 	auto_accept = yes
 
 	on_accept = {
-		hd_bloc_unity_effect = { HOUSE = scope:actor.house VALUE = medium_unity_loss DESC = hd_unity_bloc_left.desc }
 		scope:actor.house = {
 			save_scope_as = leaver
 			tgp_save_bloc_leaving_reason_effect = {
@@ -1422,7 +1421,6 @@ kick_from_house_bloc_interaction = {
 	auto_accept = yes
 
 	on_accept = {
-		hd_bloc_unity_effect = { HOUSE = scope:recipient.house VALUE = medium_unity_loss DESC = hd_unity_bloc_kicked.desc }
 		scope:recipient.house = {
 			set_variable = {
 				name = bloc_leaving_reason
@@ -1797,7 +1795,6 @@ assume_house_bloc_leadership_interaction = {
 	}
 
 	on_accept = {
-		hd_bloc_unity_effect = { HOUSE = scope:recipient.house VALUE = major_unity_loss DESC = hd_unity_bloc_leadership_lost.desc }
 		scope:actor = {
 			if = {
 				limit = { scope:hook = yes }
@@ -2289,8 +2286,6 @@ improve_house_relation_in_bloc_interaction = {
 	auto_accept = yes
 
 	on_accept = {
-		hd_bloc_unity_effect = { HOUSE = scope:actor.house VALUE = medium_unity_gain DESC = hd_unity_bloc_relation.desc }
-		hd_bloc_unity_effect = { HOUSE = scope:recipient.house VALUE = medium_unity_gain DESC = hd_unity_bloc_relation.desc }
 		scope:actor.house = {
 			change_house_relation_effect = {
 				HOUSE = scope:recipient.house
