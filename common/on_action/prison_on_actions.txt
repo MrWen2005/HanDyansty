@@ -136,6 +136,21 @@ on_imprison = {
 				log_debug_variable_for_persian_struggle_effect = { VAR = stabil_catalyst_imprison_detractor }
 			}
 		}
+		# HD 2026-12-12：按原版 1.21.1.1 补回 gdp 段（旧副本缺失）
+		#Guelphs & Ghibellines
+		if = {
+			limit = {
+				OR = {
+					is_guelph_leader_trigger = yes
+					is_ghibelline_leader_trigger = yes
+				}
+			}
+			gg_triggered_catalyst_effect = {
+				ACTOR = scope:imprisoner
+				RECIPIENT = root
+				CATALYST = catalyst_gg_leader_imprisoned
+			}
+		}
 		
 		# Memory system
 		create_character_memory = {
@@ -233,6 +248,42 @@ on_imprison = {
 				TARGET_CHAR = root
 				TITLE = scope:dummy_gender
 			}
+		}
+
+		# HD 2026-12-12：按原版 1.21.1.1 补回 gdp 段（旧副本缺失）
+		# Charter
+		if = {
+			limit = { government_has_flag = government_is_merchant }
+			if = {
+				limit = {
+					reverse_has_opinion_modifier = {
+						target = scope:imprisoner
+						modifier = gravely_abused_charter_authority_opinion
+					}
+				}
+				scope:imprisoner = {
+					add_character_flag = {
+						flag = merchant_charter_abuse_punished
+						years = 50
+					}
+				}
+			}
+			if = {
+				limit = {
+					suzerain ?= scope:imprisoner
+				}
+				# Destroy charters of imprisoned merchants
+				merchant_charter_destroy_held_charters_effect = {
+					MERCHANT = this
+					PATRON = scope:imprisoner
+				}
+			}
+		}
+
+		# Partner contracts
+		if = {
+			limit = { exists = var:partner_contract }
+			trade_opportunity_partner_invalidated_effect = { PARTNER = this }
 		}
 	}
 	events = {
@@ -334,6 +385,10 @@ on_release_from_prison = {
 				has_character_flag = being_prisonbroken_by_laamp
 			}
 			remove_character_flag = being_prisonbroken_by_laamp
+		}
+		# HD 2026-12-12：按原版 1.21.1.1 补回 gdp 段（旧副本缺失）
+		scope:imprisoner ?= {
+			gdp_clear_indicted_character_effect = { TARGET = root }
 		}
 		# Struggle bonus
 	}

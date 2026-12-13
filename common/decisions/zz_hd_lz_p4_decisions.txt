@@ -73,9 +73,9 @@ hd_lz_neidi_decision = {
 		}
 	}
 
+	# 12-12：改用 show_as_tooltip 预览内地化结局；原先另显示的汉人胜利提示删去（内地化会摘掉汉人胜利的县修正、改挂内地化修正，那行并不发生）。执行不变
 	effect = {
-		custom_tooltip = hd_lz_p4_neidi_effect_tt
-		custom_tooltip = hd_lz_p4_han_victory_effect_tt
+		show_as_tooltip = { hd_lz_p4_neidi_preview_effect = { WINNER = root } }
 		hidden_effect = {
 			save_scope_as = hd_lz_p4_winner
 			hd_lz_p4_settle_effect = { OUTCOME = neidi }
@@ -119,10 +119,11 @@ hd_lz_zhendang_decision = {
 			}
 		}
 		# 王朝兴衰联动（§17.3）：局势紧张或崩溃时，参与度门槛降到 15、军阀放宽到「三分之一以上」
+		# 12-12：两个分支的参与度都用 hd_lz_p4_need_involvement_zhendang_tt（文本读 hd_lz_p4_zhendang_involvement_value，衰败期自动显示降低后的门槛）
 		trigger_if = {
 			limit = { hd_lz_p5_dc_declining_trigger = yes }
 			custom_tooltip = {
-				text = hd_lz_p4_need_involvement_victory_tt
+				text = hd_lz_p4_need_involvement_zhendang_tt
 				has_variable = hd_lz_involvement
 				var:hd_lz_involvement >= hd_lz_p4_zhendang_involvement_value
 			}
@@ -153,8 +154,9 @@ hd_lz_zhendang_decision = {
 		}
 	}
 
+	# 12-12：改用 show_as_tooltip 预览结局，执行不变
 	effect = {
-		custom_tooltip = hd_lz_p4_zhendang_effect_tt
+		show_as_tooltip = { hd_lz_p4_zhendang_preview_effect = { WINNER = root } }
 		hidden_effect = {
 			save_scope_as = hd_lz_p4_winner
 			hd_lz_p4_settle_effect = { OUTCOME = zhendang }
@@ -238,9 +240,11 @@ hd_lz_hejie_decision = {
 		}
 	}
 
+	# 12-12：提议一行 +「如果对方同意：」标题行 + show_as_tooltip 预览结局，执行不变
 	effect = {
 		custom_tooltip = hd_lz_p4_hejie_propose_tt
-		custom_tooltip = hd_lz_p4_hejie_effect_tt
+		custom_tooltip = hd_lz_p4_hejie_if_accepted_tt
+		show_as_tooltip = { hd_lz_p4_hejie_preview_effect = yes }
 		hidden_effect = {
 			hd_lz_p4_hejie_propose_effect = yes
 		}

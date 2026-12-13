@@ -189,7 +189,7 @@ hd_neg_base_accept_value = {
 			scope:recipient = { hd_court_stance_moni_trigger = yes }
 			scope:actor = { has_title = title:h_china }
 		}
-		add = -20
+		add = -100	# 2026-12-12 与劝其归附 ai_accept 同步（12-01 用户 -20→-100）
 	}
 	if = {
 		limit = { hd_cycle_phase_is_struggle_trigger = yes }

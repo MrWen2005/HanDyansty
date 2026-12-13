@@ -1514,6 +1514,13 @@ congtingli_liu_042 = {#刘建 征虏将军
 	369.1.1 = { death = yes }
 }
 congtingli_liu_043 = {#刘牢之，字道坚 镇北将军
+	dna = hd_congtingli_liu_043_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=male_beard_fp2_iberian_christian_03
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	dynasty_house = house_congtingli_liu #彭城从亭里刘氏
 	name = "Laozhi_7262_4E4B"
 	# 2026-11-25 用户人物性格修订表
@@ -2684,6 +2691,13 @@ liu_zhi_3={
 
 ##### 【刘秀】
 liu_xiu={
+	dna = hd_liu_xiu_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=m_beard_tgp_chinese_06
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	name="uuii_book_liu_xiu_name" #秀
 	father="liu_qin"
 	trait = historical_character

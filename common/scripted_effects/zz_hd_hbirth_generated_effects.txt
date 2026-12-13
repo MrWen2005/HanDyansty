@@ -139526,7 +139526,7 @@ hd_hb_s_1415013_effect = {
 		scope:hd_hb_person ?= {
 			if = { limit = { NOT = { exists = character:1415013 } } give_nickname = shihao_wencheng }
 			set_global_variable = { name = hd_hb_p_1415013 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_1416388 } global_var:hd_hb_p_1416388 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_1416388 } global_var:hd_hb_p_1416388 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -209399,7 +209399,7 @@ hd_hb_s_henan_yuwen_072_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_072 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_072 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_134 } global_var:hd_hb_p_henan_yuwen_134 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_134 } global_var:hd_hb_p_henan_yuwen_134 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -213908,7 +213908,7 @@ hd_hb_s_wujun_lu_194_effect = {
 		hd_hb_spawn_effect = { ID = wujun_lu_194 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_wujun_lu_194 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_150 } global_var:hd_hb_p_henan_yuwen_150 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_mother = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_150 } global_var:hd_hb_p_henan_yuwen_150 ?= { if = { limit = { age < scope:hd_hb_person.age } set_mother = scope:hd_hb_person } } }
 			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_074 } global_var:hd_hb_p_henan_yuwen_074 ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
 		}
@@ -214877,7 +214877,7 @@ hd_hb_s_henan_yuwen_076_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_076 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_076 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_158 } global_var:hd_hb_p_henan_yuwen_158 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_158 } global_var:hd_hb_p_henan_yuwen_158 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -215286,7 +215286,7 @@ hd_hb_s_henan_yuwen_078_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_078 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_078 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_165 } global_var:hd_hb_p_henan_yuwen_165 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_165 } global_var:hd_hb_p_henan_yuwen_165 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -215762,7 +215762,7 @@ hd_hb_s_henan_yuwen_079_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_079 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_079 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_166 } global_var:hd_hb_p_henan_yuwen_166 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_166 } global_var:hd_hb_p_henan_yuwen_166 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -215897,9 +215897,9 @@ hd_hb_s_bohai_gao_115_effect = {
 		scope:hd_hb_person ?= {
 			if = { limit = { NOT = { exists = character:bohai_gao_115 } } give_nickname = wuchoutianzi }
 			set_global_variable = { name = hd_hb_p_bohai_gao_115 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_bohai_gao_116 } global_var:hd_hb_p_bohai_gao_116 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
-			if = { limit = { has_global_variable = hd_hb_p_bohai_gao_117 } global_var:hd_hb_p_bohai_gao_117 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
-			if = { limit = { has_global_variable = hd_hb_p_bohai_gao_118 } global_var:hd_hb_p_bohai_gao_118 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_bohai_gao_116 } global_var:hd_hb_p_bohai_gao_116 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_bohai_gao_117 } global_var:hd_hb_p_bohai_gao_117 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_bohai_gao_118 } global_var:hd_hb_p_bohai_gao_118 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -217396,7 +217396,7 @@ hd_hb_s_henan_yuwen_097_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_097 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_097 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_102 } global_var:hd_hb_p_henan_yuwen_102 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_102 } global_var:hd_hb_p_henan_yuwen_102 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -217412,8 +217412,8 @@ hd_hb_s_henan_yuwen_108_effect = {
 		scope:hd_hb_person ?= {
 			if = { limit = { NOT = { exists = character:henan_yuwen_108 } } give_nickname = shihao_xuan }
 			set_global_variable = { name = hd_hb_p_henan_yuwen_108 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_118 } global_var:hd_hb_p_henan_yuwen_118 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_119 } global_var:hd_hb_p_henan_yuwen_119 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_118 } global_var:hd_hb_p_henan_yuwen_118 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_119 } global_var:hd_hb_p_henan_yuwen_119 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -217639,7 +217639,7 @@ hd_hb_s_henan_yuwen_098_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_098 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_098 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_105 } global_var:hd_hb_p_henan_yuwen_105 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_105 } global_var:hd_hb_p_henan_yuwen_105 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -218306,7 +218306,7 @@ hd_hb_s_henan_yuwen_109_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_109 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_109 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_123 } global_var:hd_hb_p_henan_yuwen_123 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_123 } global_var:hd_hb_p_henan_yuwen_123 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -219107,7 +219107,7 @@ hd_hb_s_henan_yuwen_110_effect = {
 		hd_hb_spawn_effect = { ID = henan_yuwen_110 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_henan_yuwen_110 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_126 } global_var:hd_hb_p_henan_yuwen_126 ?= { if = { limit = { age < scope:hd_hb_person.age } } set_father = scope:hd_hb_person } } }
+			if = { limit = { has_global_variable = hd_hb_p_henan_yuwen_126 } global_var:hd_hb_p_henan_yuwen_126 ?= { if = { limit = { age < scope:hd_hb_person.age } set_father = scope:hd_hb_person } } }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -384637,7 +384637,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_zuo_yi value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_zuo_yuan value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_zuo_zhao_yi value = scope:hd_hb_person }
-	}
 		set_global_variable = { name = hd_hb_p_hd_528_ge_rong value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_hd_528_han_lou value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_hd_528_jiu_dexing value = scope:hd_hb_person }
@@ -384668,6 +384667,7 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_hd_466_gao_yun value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_hd_466_he_huiwen value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_hd_466_yuan_tanyuan value = scope:hd_hb_person }
+	}
 }
 hd_hb_s_hd_528_ge_rong_effect = {
 	if = {

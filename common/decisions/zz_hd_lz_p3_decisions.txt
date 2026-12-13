@@ -79,8 +79,7 @@ hd_lz_p3_bofu_decision = {
 	}
 
 	effect = {
-		custom_tooltip = hd_lz_p3_bofu_effect_tt
-		hidden_effect = { hd_lz_p3_bofu_effect = yes }
+		hd_lz_p3_bofu_effect = yes	# 显示：原为 custom_tooltip + hidden_effect，改让引擎列出修正与好感（逻辑不变）
 		hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_decision_value }
 	}
 
@@ -198,7 +197,7 @@ hd_lz_p3_ximin_decision = {
 				exists = scope:hd_lz_p3_xm_target
 				exists = scope:hd_lz_p3_xm_source
 			}
-			custom_tooltip = hd_lz_p3_ximin_effect_tt
+			# 显示：删去与引擎重复的手写行 hd_lz_p3_ximin_effect_tt（逻辑不变）
 			hd_lz_p3_ximin_effect = yes
 			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_decision_value }
 		}
@@ -299,7 +298,8 @@ hd_lz_p3_zhengpi_decision = {
 		}
 		if = {
 			limit = { exists = scope:hd_lz_p3_zp_target }
-			custom_tooltip = hd_lz_p3_zhengpi_effect_tt
+			# 显示：手写行改为只交代挑人规则，其余由引擎列出（逻辑不变）
+			custom_tooltip = hd_lz_p3_zhengpi_pick_tt
 			hd_lz_p3_zhengpi_effect = yes
 			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_decision_value }
 		}
@@ -665,7 +665,8 @@ hd_lz_p3_jiehan_decision = {
 		}
 		if = {
 			limit = { exists = scope:hd_lz_p3_jh_target }
-			custom_tooltip = hd_lz_p3_jiehan_effect_tt
+			# 显示：手写行改为只交代挑人规则，其余由引擎列出（逻辑不变）
+			custom_tooltip = hd_lz_p3_jiehan_pick_tt
 			hd_lz_p3_jiehan_effect = yes
 			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_major_decision_value }
 		}
@@ -736,7 +737,7 @@ hd_lz_p3_panhan_decision = {
 	}
 
 	effect = {
-		custom_tooltip = hd_lz_p3_panhan_effect_tt
+		# 显示：删去手写行 hd_lz_p3_panhan_effect_tt，改由效果内的句子交代（逻辑不变）
 		hd_lz_p3_rebel_effect = yes
 		hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_major_decision_value }
 	}
@@ -819,7 +820,7 @@ hd_lz_p3_guiyi_decision = {
 	}
 
 	effect = {
-		custom_tooltip = hd_lz_p3_guiyi_effect_tt
+		# 显示：删去手写行 hd_lz_p3_guiyi_effect_tt，改由效果内的句子交代（逻辑不变）
 		hd_lz_p3_set_guiyi_effect = yes
 		hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_decision_value }
 	}

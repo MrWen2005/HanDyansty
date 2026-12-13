@@ -250,6 +250,13 @@ zheng_xi_3 = {#郑熙 # 郑熙｜荥阳郑氏
 
 # 来源1 history\characters\bei_qi_shijia.txt:72
 zheng_tai_3 = {#郑泰/太，字公业 东汉扬州刺史 # 郑泰｜荥阳郑氏
+	diplomacy = 15 # 2026-12-12 名人补属性
+	martial = 6
+	stewardship = 10
+	intrigue = 14
+	learning = 11
+	prowess = 6
+	trait = education_intrigue_3
 	dynasty_house = xingyang_zheng
 	name = "Tai_6CF0"
 	trait = historical_character
@@ -15382,6 +15389,13 @@ yu_qian_lou = {#庾黔娄,字子贞，一字贞正 巴西梓潼二郡太守(502)
 
 # 来源1 history\characters\nanbeichao_early_buyi.txt:4032
 chen_qing_zhi = {#陈庆之
+	dna = hd_chen_qing_zhi_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=male_beard_steppe_02
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	name = "Qingzhi_5E86_4E4B"
 	trait = historical_character
 	culture = han
@@ -20873,6 +20887,13 @@ feng_sun_zi_hui_qing = { #冯荪字惠卿 侍中
 
 # 来源1 history\characters\wei_jin_shijia.txt:789
 fanyang_zu_ti_zi_shi_zhi = { #祖逖字士稚 徐州刺史 豫州刺史 # 祖逖字士稚｜范阳祖氏
+	dna = hd_fanyang_zu_ti_zi_shi_zhi_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=m_beard_tgp_chinese_01
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	dynasty_house = fanyang_zu #范阳祖氏
 	name = "Ti_9016"
 	trait = historical_character

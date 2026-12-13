@@ -2114,6 +2114,12 @@ taishan_yang_031 = {#羊承
     }
 }
 taishan_yang_032 = {#羊祜
+	diplomacy = 17 # 2026-12-12 名人补属性
+	martial = 18
+	stewardship = 15
+	intrigue = 8
+	learning = 15
+	prowess = 7
 	dynasty_house="taishan_yang" #泰山羊氏
 	name = "Hu_795C"
 	trait = historical_character
@@ -3690,6 +3696,13 @@ taishan_yang_131 = {#羊冏之
 #泰山于氏
 ##### 【于禁】
 yu_jin={
+	dna = hd_yu_jin_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=m_beard_tgp_japanese_01
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	name="uuii_book_yu_jin_name" #禁
 	trait = historical_character
 	dynasty_house="house_111010080004013"
@@ -3785,6 +3798,13 @@ chenliu_ruan_004 = {#阮苒
 	192.1.1 = { death = yes }
 }
 chenliu_ruan_005 = {#阮瑀
+	diplomacy = 13 # 2026-12-12 名人补属性
+	martial = 4
+	stewardship = 9
+	intrigue = 7
+	learning = 16
+	prowess = 4
+	trait = education_learning_3
 	dynasty_house = chenliu_ruan #陈留阮氏
 	name = "Yu_7440"
 	trait = historical_character
@@ -3798,6 +3818,13 @@ chenliu_ruan_005 = {#阮瑀
 	212.1.1 = { death = yes }
 }
 chenliu_ruan_006 = {#阮籍
+	diplomacy = 8 # 2026-12-12 名人补属性
+	martial = 4
+	stewardship = 5
+	intrigue = 8
+	learning = 18
+	prowess = 6
+	trait = education_learning_4
 	dynasty_house = chenliu_ruan #陈留阮氏
 	name = "Ji_7C4D"
 	trait = historical_character
@@ -3842,6 +3869,13 @@ chenliu_ruan_009 = {#阮浑
 	292.1.1 = { death = yes }
 }
 chenliu_ruan_010 = {#阮咸 始平太守
+	diplomacy = 8 # 2026-12-12 名人补属性
+	martial = 4
+	stewardship = 5
+	intrigue = 6
+	learning = 14
+	prowess = 5
+	trait = education_learning_3
 	dynasty_house = chenliu_ruan #陈留阮氏
 	name = "Xian_54B8"
 	trait = historical_character

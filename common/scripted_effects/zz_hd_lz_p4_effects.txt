@@ -1102,3 +1102,129 @@ hd_lz_p4_hejie_propose_effect = {
 		}
 	}
 }
+
+############################################################
+# 结局预览（只供 show_as_tooltip 显示，不执行；12-12 文本重写加）
+# 逐项对应上面各结局的第 0 天效果与第 2 天重活：引擎能列的照实写（威望、宗族威望、县修正），
+# 列不出的（法理、转文化、地产、臣服、人才）用单行 custom_tooltip。
+# 不调真正的结算效果：那些读 scope:hd_lz_p4_winner 和结算时才建的全局列表，悬停时都不存在。
+# 县修正不带「尚未挂上」的 limit：结局通知事件 hd_lz_end.0001 也复用这里，那时修正已挂上。
+# $WINNER$ = 胜方代表：决议里写 root，结局通知事件里写 scope:hd_lz_p4_winner
+############################################################
+hd_lz_p4_han_victory_preview_effect = {
+	custom_tooltip = hd_lz_p4_situation_ends_tt
+	$WINNER$ ?= {
+		add_prestige = major_prestige_value
+		dynasty ?= { add_dynasty_prestige = 500 }
+	}
+	every_county_in_region = {
+		region = hd_rb_hexi_longyou_region
+		custom = hd_lz_p4_every_liangzhou_county
+		add_county_modifier = { modifier = hd_lz_p4_han_win_county_modifier }
+	}
+	custom_tooltip = hd_lz_p4_hu_restraint_tt
+}
+
+hd_lz_p4_hu_victory_preview_effect = {
+	custom_tooltip = hd_lz_p4_situation_ends_tt
+	$WINNER$ ?= {
+		add_prestige = major_prestige_value
+		dynasty ?= { add_dynasty_prestige = 500 }
+	}
+	every_county_in_region = {
+		region = hd_rb_hexi_longyou_region
+		custom = hd_lz_p4_every_han_culture_county
+		limit = {
+			culture = { hd_lz_culture_is_han_trigger = yes }
+		}
+		add_county_modifier = { modifier = hd_lz_p4_hu_win_han_county_modifier }
+	}
+	every_county_in_region = {
+		region = hd_rb_hexi_longyou_region
+		custom = hd_lz_p4_every_hu_culture_county
+		limit = {
+			NOT = { culture = { hd_lz_culture_is_han_trigger = yes } }
+		}
+		add_county_modifier = { modifier = hd_lz_p4_hu_win_hu_county_modifier }
+	}
+	# 法理：与 hd_lz_p4_hu_dejure_effect 同条件；结局通知事件里法理已移出，凭结局变量照样显示
+	if = {
+		limit = {
+			OR = {
+				global_var:hd_lz_outcome ?= flag:hu
+				AND = {
+					exists = title:k_uuii_liangzhou
+					title:k_uuii_liangzhou = {
+						any_this_title_or_de_jure_above = { this = title:h_china }
+					}
+				}
+			}
+		}
+		custom_tooltip = hd_lz_p4_hu_dejure_tt
+	}
+	custom_tooltip = hd_lz_p4_hu_evac_tt
+	custom_tooltip = hd_lz_p4_hu_talent_tt
+}
+
+hd_lz_p4_neidi_preview_effect = {
+	custom_tooltip = hd_lz_p4_situation_ends_tt
+	$WINNER$ ?= {
+		add_prestige = major_prestige_value
+		dynasty ?= { add_dynasty_prestige = 500 }
+	}
+	every_county_in_region = {
+		region = hd_rb_hexi_longyou_region
+		custom = hd_lz_p4_every_liangzhou_county
+		add_county_modifier = { modifier = hd_lz_p4_neidi_county_modifier }
+	}
+	custom_tooltip = hd_lz_p4_hu_restraint_tt
+	custom_tooltip = hd_lz_p4_neidi_holdings_tt
+	custom_tooltip = hd_lz_p4_neidi_culture_tt
+	custom_tooltip = hd_lz_p4_neidi_hybrid_tt
+	custom_tooltip = hd_lz_p4_neidi_submit_tt
+	custom_tooltip = hd_lz_p4_neidi_government_tt
+	custom_tooltip = hd_lz_p4_neidi_talent_tt
+}
+
+hd_lz_p4_zhendang_preview_effect = {
+	custom_tooltip = hd_lz_p4_situation_ends_tt
+	$WINNER$ ?= {
+		add_prestige = major_prestige_value
+	}
+	every_county_in_region = {
+		region = hd_rb_hexi_longyou_region
+		custom = hd_lz_p4_every_liangzhou_county
+		add_county_modifier = { modifier = hd_lz_p4_zhendang_county_modifier }
+	}
+	custom_tooltip = hd_lz_p4_zhendang_holdings_tt
+	custom_tooltip = hd_lz_p4_zhendang_independence_tt
+	custom_tooltip = hd_lz_p4_zhendang_warlord_tt
+	custom_tooltip = hd_lz_p4_zhendang_talent_tt
+}
+
+# 胡汉和解：两方领袖各得威望（同 hd_lz_p4_hejie_effect 的 limit），不需要 $WINNER$
+hd_lz_p4_hejie_preview_effect = {
+	custom_tooltip = hd_lz_p4_situation_ends_tt
+	situation:hd_lz_liangzhou ?= {
+		every_situation_participant = {
+			custom = hd_lz_p4_every_lz_leader
+			limit = {
+				OR = {
+					has_variable = hd_lz_han_leader
+					has_variable = hd_lz_hu_leader
+				}
+			}
+			add_prestige = major_prestige_value
+		}
+	}
+	every_county_in_region = {
+		region = hd_rb_hexi_longyou_region
+		custom = hd_lz_p4_every_liangzhou_county
+		add_county_modifier = {
+			modifier = hd_lz_p4_hejie_county_modifier
+			years = 100
+		}
+	}
+	custom_tooltip = hd_lz_p4_hejie_culture_tt
+	custom_tooltip = hd_lz_p4_hejie_keep_tt
+}

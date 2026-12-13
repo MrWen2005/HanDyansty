@@ -101,30 +101,31 @@ hd_lz_end.0001 = {
 		animation = war_over_win
 	}
 
+	# 12-12：各选项的结局提示改为 show_as_tooltip 调结局预览（与决议同一份），只显示不执行
 	option = {
 		name = hd_lz_end.0001.a
 		trigger = { global_var:hd_lz_outcome ?= flag:hu }
-		custom_tooltip = hd_lz_p4_hu_victory_effect_tt
+		show_as_tooltip = { hd_lz_p4_hu_victory_preview_effect = { WINNER = scope:hd_lz_p4_winner } }
 	}
 	option = {
 		name = hd_lz_end.0001.a
 		trigger = { global_var:hd_lz_outcome ?= flag:han }
-		custom_tooltip = hd_lz_p4_han_victory_effect_tt
+		show_as_tooltip = { hd_lz_p4_han_victory_preview_effect = { WINNER = scope:hd_lz_p4_winner } }
 	}
 	option = {
 		name = hd_lz_end.0001.a
 		trigger = { global_var:hd_lz_outcome ?= flag:neidi }
-		custom_tooltip = hd_lz_p4_neidi_effect_tt
+		show_as_tooltip = { hd_lz_p4_neidi_preview_effect = { WINNER = scope:hd_lz_p4_winner } }
 	}
 	option = {
 		name = hd_lz_end.0001.a
 		trigger = { global_var:hd_lz_outcome ?= flag:zhendang }
-		custom_tooltip = hd_lz_p4_zhendang_effect_tt
+		show_as_tooltip = { hd_lz_p4_zhendang_preview_effect = { WINNER = scope:hd_lz_p4_winner } }
 	}
 	option = {
 		name = hd_lz_end.0001.a
 		trigger = { global_var:hd_lz_outcome ?= flag:hejie }
-		custom_tooltip = hd_lz_p4_hejie_effect_tt
+		show_as_tooltip = { hd_lz_p4_hejie_preview_effect = yes }
 	}
 	# 兜底（结局变量缺失时也能关窗）
 	option = {
@@ -171,7 +172,7 @@ hd_lz_end.0010 = {
 				NOT = { is_at_war_with = root }
 			}
 		}
-		custom_tooltip = hd_lz_p4_hejie_effect_tt
+		show_as_tooltip = { hd_lz_p4_hejie_preview_effect = yes }
 		hidden_effect = {
 			scope:hd_lz_p4_hejie_proposer = {
 				if = {

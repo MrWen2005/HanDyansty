@@ -2,6 +2,12 @@
 
 # 冷却：每人 10 年（存日期计）
 hd_lz_zy_cooldown_days = 3650
+# 只供文本显示：冷却折成年数（12-12 文本重写加，判定仍用天数）
+hd_lz_zy_cooldown_years_value = {
+	value = hd_lz_zy_cooldown_days
+	divide = 365
+	round = yes
+}
 
 # 决议威望花费：玩家 500，AI 减半（原版瓦兰吉 1000×次数、AI 打折；这里另有 10 年冷却，不累进）
 hd_lz_zy_prestige_cost_value = {

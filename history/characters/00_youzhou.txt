@@ -1152,6 +1152,13 @@ gong_sun_du = {
 
 ##### 【公孙瓒】
 gong_sun_zan={
+	dna = hd_gong_sun_zan_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=m_beard_tgp_chinese_06
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	name="uuii_book_gong_sun_zan_name" #瓒
 	trait = historical_character
 	dynasty_house="liaoxi_gongsun"
@@ -2379,6 +2386,13 @@ zhuojun_liu_xiong = { #刘雄
 	168.1.1 = { death = yes }
 }
 liu_hong_4 = { #刘弘
+	diplomacy = 11 # 2026-12-12 名人补属性
+	martial = 5
+	stewardship = 12
+	intrigue = 7
+	learning = 10
+	prowess = 4
+	trait = education_stewardship_3
 	dynasty_house = zhuojun_liu #涿郡涿县刘氏
 	name = "Hong_5F18"
 	trait = historical_character
@@ -2448,6 +2462,13 @@ liu_bei={#刘备，字玄德
 }
 
 liu_chan = { #刘禅
+	dna = hd_liu_chan_user_dna
+	portrait_override = {
+		portrait_modifier_overrides = {
+			custom_beards=m_beard_tgp_chinese_06
+			custom_hair=m_hair_tgp_chinese_01
+		}
+	}
 	mother = gan_wan_jun
 	father = liu_bei
 	name = Shan_79AA #禅

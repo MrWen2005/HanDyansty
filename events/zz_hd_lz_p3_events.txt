@@ -64,6 +64,7 @@ hd_lz.3001 = {
 	option = {
 		name = hd_lz.3001.a
 		trigger = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin } }
+		custom_tooltip = hd_lz_p3_phase_to_xiangan_tt	# 显示：阶段切换效果内部已隐藏，这里给一行（逻辑不变）
 		hd_lz_p3_change_phase_effect = { PHASE = hd_lz_xiangan }
 		add_prestige = minor_prestige_value
 		ai_chance = {
@@ -74,6 +75,7 @@ hd_lz.3001 = {
 	option = {
 		name = hd_lz.3001.b
 		trigger = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin } }
+		custom_tooltip = hd_lz_p3_phase_into_xianggong_tt	# 显示：同上（逻辑不变）
 		hd_lz_p3_change_phase_effect = { PHASE = hd_lz_xianggong }
 		hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_decision_value }
 		ai_chance = {
@@ -124,7 +126,7 @@ hd_lz.3101 = {
 	option = {
 		name = hd_lz.3101.a
 		trigger = { exists = scope:hd_lz_p3_settle_chief }
-		custom_tooltip = hd_lz.3101.a.tt
+		# 显示：删去与引擎重复的手写行 hd_lz.3101.a.tt（逻辑不变）
 		hd_lz_p3_anzhi_effect = yes
 		ai_chance = {
 			base = 40
@@ -155,7 +157,7 @@ hd_lz.3101 = {
 	# 内徙：迁入内郡，县转汉文化加快
 	option = {
 		name = hd_lz.3101.b
-		custom_tooltip = hd_lz.3101.b.tt
+		# 显示：删去与引擎重复的手写行 hd_lz.3101.b.tt（逻辑不变）
 		hd_lz_p3_neixi_effect = yes
 		ai_chance = {
 			base = 30
@@ -176,7 +178,7 @@ hd_lz.3101 = {
 	# 杀降
 	option = {
 		name = hd_lz.3101.c
-		custom_tooltip = hd_lz.3101.c.tt
+		# 显示：删去与引擎重复的手写行 hd_lz.3101.c.tt（逻辑不变）
 		hd_lz_p3_shaxiang_effect = yes
 		ai_chance = {
 			base = 5
@@ -242,7 +244,7 @@ hd_lz.3102 = {
 	# 留用吏民
 	option = {
 		name = hd_lz.3102.a
-		custom_tooltip = hd_lz.3102.a.tt
+		# 显示：删去与引擎重复的手写行 hd_lz.3102.a.tt（逻辑不变）
 		hd_lz_p3_liuyong_effect = yes
 		ai_chance = {
 			base = 35
@@ -269,7 +271,7 @@ hd_lz.3102 = {
 	# 掳掠人口
 	option = {
 		name = hd_lz.3102.b
-		custom_tooltip = hd_lz.3102.b.tt
+		# 显示：删去与引擎重复的手写行 hd_lz.3102.b.tt（逻辑不变）
 		hd_lz_p3_lulue_effect = yes
 		ai_chance = {
 			base = 35
@@ -289,7 +291,7 @@ hd_lz.3102 = {
 	# 驱逐
 	option = {
 		name = hd_lz.3102.c
-		custom_tooltip = hd_lz.3102.c.tt
+		# 显示：删去与引擎重复的手写行 hd_lz.3102.c.tt（逻辑不变）
 		hd_lz_p3_quzhu_effect = yes
 		ai_chance = {
 			base = 5
@@ -372,7 +374,7 @@ hd_lz.3201 = {
 	# 弃
 	option = {
 		name = hd_lz.3201.b
-		custom_tooltip = hd_lz.3201.b.tt
+		# 显示：删去手写行 hd_lz.3201.b.tt，改由效果内的句子与引擎列出（逻辑不变）
 		hd_lz_p3_qiliang_abandon_effect = yes
 		ai_chance = {
 			base = 15

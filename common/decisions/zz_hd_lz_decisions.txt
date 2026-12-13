@@ -5,7 +5,7 @@
 # 汉人胜利（原版 guelph_victory_decision；第四期做实，docs/凉州局势_设计草案.md §8.1）
 # 汉人占优阶段、汉人领袖、参与度不低于 15、付威望（monumental × 对方分数系数）；AI 免威望。
 # AI 自动按：年度脉冲 hd_lz_p4_yearly_settle 在占优满 hd_lz_advantage_ai_victory_years 年、参与度 ≥ 25 时 execute_decision（本决议 ai_check_interval = 0，免得两处都按）。
-# 窗口按钮读本决议（gui/window_hd_lz.gui），保留 is_invisible。效果都在 hidden_effect 里，提示只显示文字，免得悬停时模拟整套结算。
+# 窗口按钮读本决议（gui/window_hd_lz.gui），保留 is_invisible。效果都在 hidden_effect 里执行；提示用 show_as_tooltip 调轻量预览（hd_lz_p4_*_preview_effect），不模拟整套结算。
 hd_lz_han_victory_decision = {
 	decision_group_type = major
 	desc = hd_lz_han_victory_decision_desc
@@ -23,8 +23,6 @@ hd_lz_han_victory_decision = {
 	}
 
 	is_valid = {
-		is_adult = yes
-		is_at_war = no
 		situation:hd_lz_liangzhou ?= {
 			custom_tooltip = {
 				text = hd_lz_p4_need_han_advantage_tt
@@ -42,7 +40,10 @@ hd_lz_han_victory_decision = {
 		}
 	}
 
+	# 12-12：成年、不在战争中挪到这里（只在不满足时列出），逻辑不变
 	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_at_war = no
 		custom_tooltip = {
 			text = hd_lz_p4_outcome_settled_tt
 			hd_lz_p4_no_outcome_trigger = yes
@@ -53,8 +54,9 @@ hd_lz_han_victory_decision = {
 		prestige = hd_lz_p4_han_victory_prestige_cost
 	}
 
+	# 12-12：照原版 guelph_victory_decision 用 show_as_tooltip 预览结局（轻量预览效果，不模拟整套结算）；实际执行仍在 hidden_effect，逻辑不变
 	effect = {
-		custom_tooltip = hd_lz_p4_han_victory_effect_tt
+		show_as_tooltip = { hd_lz_p4_han_victory_preview_effect = { WINNER = root } }
 		hidden_effect = {
 			save_scope_as = hd_lz_p4_winner
 			hd_lz_p4_settle_effect = { OUTCOME = han }
@@ -72,7 +74,7 @@ hd_lz_han_victory_decision = {
 # 胡人胜利（原版 ghibelline_victory_decision；第四期做实，docs/凉州局势_设计草案.md §8.1）
 # 胡人占优阶段、胡人领袖、参与度不低于 15、付威望（monumental × 对方分数系数）；AI 免威望。
 # AI 自动按：年度脉冲 hd_lz_p4_yearly_settle 在占优满 hd_lz_advantage_ai_victory_years 年、参与度 ≥ 25 时 execute_decision（本决议 ai_check_interval = 0，免得两处都按）。
-# 窗口按钮读本决议（gui/window_hd_lz.gui），保留 is_invisible。效果都在 hidden_effect 里，提示只显示文字，免得悬停时模拟整套结算。
+# 窗口按钮读本决议（gui/window_hd_lz.gui），保留 is_invisible。效果都在 hidden_effect 里执行；提示用 show_as_tooltip 调轻量预览（hd_lz_p4_*_preview_effect），不模拟整套结算。
 hd_lz_hu_victory_decision = {
 	decision_group_type = major
 	desc = hd_lz_hu_victory_decision_desc
@@ -90,8 +92,6 @@ hd_lz_hu_victory_decision = {
 	}
 
 	is_valid = {
-		is_adult = yes
-		is_at_war = no
 		situation:hd_lz_liangzhou ?= {
 			custom_tooltip = {
 				text = hd_lz_p4_need_hu_advantage_tt
@@ -109,7 +109,10 @@ hd_lz_hu_victory_decision = {
 		}
 	}
 
+	# 12-12：成年、不在战争中挪到这里（只在不满足时列出），逻辑不变
 	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_at_war = no
 		custom_tooltip = {
 			text = hd_lz_p4_outcome_settled_tt
 			hd_lz_p4_no_outcome_trigger = yes
@@ -120,8 +123,9 @@ hd_lz_hu_victory_decision = {
 		prestige = hd_lz_p4_hu_victory_prestige_cost
 	}
 
+	# 12-12：照原版 guelph_victory_decision 用 show_as_tooltip 预览结局（轻量预览效果，不模拟整套结算）；实际执行仍在 hidden_effect，逻辑不变
 	effect = {
-		custom_tooltip = hd_lz_p4_hu_victory_effect_tt
+		show_as_tooltip = { hd_lz_p4_hu_victory_preview_effect = { WINNER = root } }
 		hidden_effect = {
 			save_scope_as = hd_lz_p4_winner
 			hd_lz_p4_settle_effect = { OUTCOME = hu }
@@ -156,7 +160,7 @@ hd_lz_change_phase_decision = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin } }
-				desc = hd_lz_p3_bianxin_decision_desc
+				desc = hd_lz_p4_bianxin_decision_desc
 			}
 			desc = hd_lz_change_phase_decision_desc
 		}
@@ -165,9 +169,18 @@ hd_lz_change_phase_decision = {
 		first_valid = {
 			triggered_desc = {
 				trigger = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin } }
-				desc = hd_lz_p3_bianxin_decision_tooltip
+				desc = hd_lz_p4_bianxin_decision_tooltip
 			}
-			desc = hd_lz_p3_peace_decision_tooltip
+			desc = hd_lz_p4_peace_decision_tooltip
+		}
+	}
+	confirm_text = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin } }
+				desc = hd_lz_p4_bianxin_decision_confirm
+			}
+			desc = hd_lz_change_phase_decision_confirm
 		}
 	}
 	picture = {
@@ -192,32 +205,44 @@ hd_lz_change_phase_decision = {
 		}
 	}
 
-	is_valid_showing_failures_only = {
-		is_adult = yes
-		is_imprisoned = no
+	# 12-12：按阶段要达成的目标（相攻年数、占优方领袖）从 failures_only 挪进 is_valid，满足与否都列出；
+	#   成年、未被囚、不在战争中留在 failures_only。各条件与所属阶段不变，逻辑不变
+	is_valid = {
 		trigger_if = {
 			limit = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_xianggong } }
-			is_at_war = no
 			custom_tooltip = {
-				text = hd_lz_p3_peace_not_weary_tt
+				text = hd_lz_p4_peace_weary_tt
 				hd_lz_p3_agitation_weary_trigger = yes
 			}
 		}
 		trigger_if = {
 			limit = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_han_advantage } }
-			is_at_war = no
 			custom_tooltip = {
-				text = hd_lz_p3_peace_not_han_adv_leader_tt
+				text = hd_lz_p4_need_han_leader_tt
 				hd_lz_is_han_leader_trigger = yes
 			}
 		}
 		trigger_if = {
 			limit = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_hu_advantage } }
-			is_at_war = no
 			custom_tooltip = {
-				text = hd_lz_p3_peace_not_hu_adv_leader_tt
+				text = hd_lz_p4_need_hu_leader_tt
 				hd_lz_is_hu_leader_trigger = yes
 			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		trigger_if = {
+			limit = {
+				OR = {
+					hd_lz_p3_phase_trigger = { PHASE = hd_lz_xianggong }
+					hd_lz_p3_phase_trigger = { PHASE = hd_lz_han_advantage }
+					hd_lz_p3_phase_trigger = { PHASE = hd_lz_hu_advantage }
+				}
+			}
+			is_at_war = no
 		}
 	}
 
@@ -238,7 +263,7 @@ hd_lz_change_phase_decision = {
 	effect = {
 		if = {
 			limit = { hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin } }
-			custom_tooltip = hd_lz_p3_bianxin_decision_effect_tt
+			custom_tooltip = hd_lz_p4_bianxin_effect_tt
 			hidden_effect = {
 				situation:hd_lz_liangzhou ?= {
 					set_variable = { name = hd_lz_p3_bianxin_asked value = 1 }
@@ -246,10 +271,13 @@ hd_lz_change_phase_decision = {
 			}
 			trigger_event = hd_lz.3001
 		}
+		# 12-12：照原版 change_guelph_ghibelline_phase_decision 把换阶段包进块形 custom_tooltip（只换显示，调用不变）
 		else = {
-			custom_tooltip = hd_lz_p3_peace_effect_tt
-			hd_lz_p3_change_phase_effect = { PHASE = hd_lz_xiangan }
-			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_major_decision_value }
+			custom_tooltip = {
+				text = hd_lz_p4_phase_to_xiangan_tt
+				hd_lz_p3_change_phase_effect = { PHASE = hd_lz_xiangan }
+			}
+			hd_lz_add_involvement_effect = { AMOUNT = hd_lz_p3_involvement_major_decision_value }	# A 组已让它自己显示「你获得X参与度」
 		}
 	}
 

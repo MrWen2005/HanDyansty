@@ -1,37 +1,52 @@
 ﻿l_english:
  # Liangzhou situation, personal story: "The Rising Hu General" (design draft §16)
 
- # Track tooltips
- hd_lz_hj_trust_up_5_tt: "[hd_lz_hj_gen.GetFirstName]'s #P trust#! in you rises slightly (+5)"
- hd_lz_hj_trust_up_10_tt: "[hd_lz_hj_gen.GetFirstName]'s #P trust#! in you rises (+10)"
- hd_lz_hj_trust_up_15_tt: "[hd_lz_hj_gen.GetFirstName]'s #P trust#! in you rises greatly (+15)"
- hd_lz_hj_trust_up_20_tt: "[hd_lz_hj_gen.GetFirstName]'s #P trust#! in you rises greatly (+20)"
- hd_lz_hj_trust_down_5_tt: "[hd_lz_hj_gen.GetFirstName]'s #N trust#! in you falls slightly (-5)"
- hd_lz_hj_trust_down_10_tt: "[hd_lz_hj_gen.GetFirstName]'s #N trust#! in you falls (-10)"
- hd_lz_hj_trust_down_15_tt: "[hd_lz_hj_gen.GetFirstName]'s #N trust#! in you falls greatly (-15)"
- hd_lz_hj_trust_down_20_tt: "[hd_lz_hj_gen.GetFirstName]'s #N trust#! in you falls greatly (-20)"
- hd_lz_hj_sinic_up_5_tt: "[hd_lz_hj_gen.GetFirstName]'s #P Sinicisation#! advances slightly (+5)"
- hd_lz_hj_sinic_up_10_tt: "[hd_lz_hj_gen.GetFirstName]'s #P Sinicisation#! deepens (+10)"
- hd_lz_hj_sinic_up_15_tt: "[hd_lz_hj_gen.GetFirstName]'s #P Sinicisation#! advances greatly (+15)"
- hd_lz_hj_sinic_up_20_tt: "[hd_lz_hj_gen.GetFirstName]'s #P Sinicisation#! advances greatly (+20)"
- hd_lz_hj_sinic_down_5_tt: "[hd_lz_hj_gen.GetFirstName]'s #N Sinicisation#! slips slightly (-5)"
- hd_lz_hj_sinic_down_10_tt: "[hd_lz_hj_gen.GetFirstName]'s #N Sinicisation#! regresses (-10)"
- hd_lz_hj_sinic_down_15_tt: "[hd_lz_hj_gen.GetFirstName]'s #N Sinicisation#! regresses greatly (-15)"
- hd_lz_hj_sinic_down_20_tt: "[hd_lz_hj_gen.GetFirstName]'s #N Sinicisation#! regresses greatly (-20)"
+ # Track tooltips (trust and Sinicisation are story variables with no concept entry)
+ hd_lz_hj_trust_up_5_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you increases by #P +5#!"
+ hd_lz_hj_trust_up_10_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you increases by #P +10#!"
+ hd_lz_hj_trust_up_15_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you increases by #P +15#!"
+ hd_lz_hj_trust_up_20_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you increases by #P +20#!"
+ hd_lz_hj_trust_down_5_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you decreases by #N -5#!"
+ hd_lz_hj_trust_down_10_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you decreases by #N -10#!"
+ hd_lz_hj_trust_down_15_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you decreases by #N -15#!"
+ hd_lz_hj_trust_down_20_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s trust in you decreases by #N -20#!"
+ hd_lz_hj_sinic_up_5_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation increases by #V +5#!"
+ hd_lz_hj_sinic_up_10_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation increases by #V +10#!"
+ hd_lz_hj_sinic_up_15_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation increases by #V +15#!"
+ hd_lz_hj_sinic_up_20_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation increases by #V +20#!"
+ hd_lz_hj_sinic_down_5_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation decreases by #V -5#!"
+ hd_lz_hj_sinic_down_10_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation decreases by #V -10#!"
+ hd_lz_hj_sinic_down_15_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation decreases by #V -15#!"
+ hd_lz_hj_sinic_down_20_tt: "[hd_lz_hj_gen.GetShortUIName|U]'s Sinicisation decreases by #V -20#!"
+
+ # Condition headers for the ethnic-relations branches
+ hd_lz_hj_relation_low_header_tt: "#alert_trial #bold Because the [cultural_acceptance|E] between your [culture|E] and [hd_lz_hj_gen.GetFirstName]'s is below #V 30#!:#!#!"
+ hd_lz_hj_relation_high_header_tt: "#alert_trial #bold Because the [cultural_acceptance|E] between your [culture|E] and [hd_lz_hj_gen.GetFirstName]'s is at least #V 60#!:#!#!"
+
+ # Option conditions
+ hd_lz_hj_relation_high_tt: "The [cultural_acceptance|E] between your [culture|E] and [hd_lz_hj_gen.GetFirstName]'s is at least #V 60#!"
+ hd_lz_hj_taixue_exists_tt: "An Imperial Academy stands in Luoyang or Chang'an"
+ hd_lz_hj_taixue_missing_tt: "Neither Luoyang nor Chang'an has an Imperial Academy"
+
+ # Opening and ending effect tooltips
+ hd_lz_hj_huqi_gain_tt: "You gain [GetModifier('hd_lz_hj_huqi_modifier').GetNameWithTooltip]"
+ hd_lz_hj_huqi_lost_tt: "You lose [GetModifier('hd_lz_hj_huqi_modifier').GetNameWithTooltip]"
+ hd_lz_hj_huqi_weak_gain_tt: "You gain [GetModifier('hd_lz_hj_huqi_weak_modifier').GetNameWithTooltip]"
+ hd_lz_hj_gen_joins_tt: "[hd_lz_hj_gen.GetShortUIName|U] joins your [court|E]"
 
  # Modifiers
  hd_lz_hj_huqi_modifier: "Hu Cavalry in Service"
- hd_lz_hj_huqi_modifier_desc: "A Hu chieftain has brought his own horsemen into my service: skilled archers and riders, at home on the slopes of Long and the river valleys, they ride in my vanguard."
+ hd_lz_hj_huqi_modifier_desc: "A Hu chieftain has brought his own horsemen into this character's service, skilled archers at home on the slopes and valleys of Long."
  hd_lz_hj_huqi_weak_modifier: "Hereditary Hu Cavalry"
- hd_lz_hj_huqi_weak_modifier_desc: "The Hu general guarding the frontier county still sends the young horsemen of his clan to follow me on campaign each year. They no longer come with the whole tribe as in the old days, but they have never failed to appear."
+ hd_lz_hj_huqi_weak_modifier_desc: "The Hu general guarding the frontier still sends the young men of his tribe to campaign with this character each year."
  hd_lz_hj_reliable_modifier: "Reliable Foreign General"
- hd_lz_hj_reliable_modifier_desc: "Though of Hu stock, this general has guarded Han land for many years. Their good faith is well known, the tribes hold them in awe, and the province and commanderies rely on them as a great wall."
+ hd_lz_hj_reliable_modifier_desc: "Though of Hu stock, this character has guarded the Han frontier for many years and is trusted by the Han and feared by the tribes."
 
  # Opinions
  hd_lz_hj_trusted_opinion: "Placed Full Trust in Me"
  hd_lz_hj_assimilated_opinion: "Recognised My Worth"
  hd_lz_hj_rewarded_opinion: "Treated Me Generously"
- hd_lz_hj_slighted_opinion: "Stole My Credit"
+ hd_lz_hj_slighted_opinion: "Treated Me Unfairly"
  hd_lz_hj_sworn_opinion: "Blood Oath"
  hd_lz_hj_feud_opinion: "Old Grievances"
  hd_lz_hj_rebel_opinion: "Turned Enemies"
@@ -39,157 +54,162 @@
 
  # Trait
  trait_hd_lz_hj_muhua: "Admirer of Civilisation"
- trait_hd_lz_hj_muhua_desc: "Born of Hu stock, this character long served the Han, learned their letters, rites and laws, and at last adopted Han customs; their descendants count themselves Han. Their old tribesmen still remember their kindness, and the Han respect their integrity."
+ trait_hd_lz_hj_muhua_desc: "Born of Hu stock, this character long served the Han, learned their letters and rites, and at last adopted Han ways; their descendants count themselves Han."
 
  # 0001 Opening
  hd_lz_hj.0001.t: "A Hu General Comes to Serve"
- hd_lz_hj.0001.desc: "This day a band of horsemen arrived outside the camp gate, clad in furs with bow cases at their sides and their horses' manes braided. Their leader dismounted before the gate, unbuckled his sword, and named himself [hd_lz_hj_gen.GetName], chieftain of the [hd_lz_hj_gen.GetCulture.GetName].\n\n“Long have we heard that your good faith is renowned across He and Long, my lord,” he said in halting Chinese. “My tribe of several hundred tents is beset by grasping magnates and warring clans. We wish to submit as one and ride as your vanguard. This sword of mine will answer to your command alone.”\n\nYour officers whisper among themselves: the man is of great strength and famed for his valour among the tribes; yet the Hu have been fickle since time immemorial."
- hd_lz_hj.0001.a: "A brave man has come to us. Treat him well and keep him at my side."
- hd_lz_hj.0001.b: "If he would serve me, he must first learn Han military law."
- hd_lz_hj.0001.c: "Accept him for now, and see how he conducts himself."
+ hd_lz_hj.0001.desc: "A band of Hu horsemen arrives at my camp gate, clad in furs, bow cases at their sides, their horses' manes braided. Their leader dismounts, unbuckles his sword, and names himself [hd_lz_hj_gen.GetTitledFirstName], chieftain of the [hd_lz_hj_gen.GetCulture.GetName]. He would bring his tribe of several hundred tents to submit to me.\n\n“This sword answers to you alone, [ROOT.Char.Custom('FormOfAddressForLiege')].” [hd_lz_hj_gen.GetFirstName]'s Chinese is halting, but his tone brooks no doubt. My officers whisper among themselves: the Volunteer Hu of Huangzhong have long ridden in the Han vanguard, yet the Hu have been fickle since time immemorial."
+ hd_lz_hj.0001.a: "A brave man has come. Treat him well."
+ hd_lz_hj.0001.b: "If he joins my camp, he learns Han law."
+ hd_lz_hj.0001.c: "Keep him close, and watch his conduct."
 
  # 0101 Merit on the Battlefield
  hd_lz_hj.0101.t: "Merit on the Battlefield"
- hd_lz_hj.0101.desc: "In the battle two days ago, [hd_lz_hj_gen.GetFirstName] led his horsemen in a charge on the flank, took several hundred heads, and broke the enemy line. Today he strides into your tent in full armour and hurls a string of severed heads at the foot of the dais.\n\n“My men fought a whole day in blood, and dozens are dead or wounded,” he says, looking you in the eye. “You are just in reward and punishment, my lord. Surely you will not let my men lose heart.”\n\nYour chief clerk murmurs a reminder: little is left in the treasury, and the Han officers all have their eyes on this victory as well."
- hd_lz_hj.0101.a: "Bestow gold and silk generously and reward his entire tribe."
- hd_lz_hj.0101.b: "Memorialise the court to make him a Colonel, with seal and ribbon."
- hd_lz_hj.0101.c: "The plan was laid at headquarters, so the credit belongs to headquarters."
+ hd_lz_hj.0101.desc: "In the last battle, [hd_lz_hj_gen.GetTitledFirstName] led his horsemen into the enemy flank and broke their line. Today he strides into my tent in full armour and hurls a string of severed heads at the foot of the dais.\n\n“My men fought a whole day in blood, and dozens fell,” [hd_lz_hj_gen.GetFirstName] says, looking me in the eye. “You are just in reward and punishment, [ROOT.Char.Custom('FormOfAddressForLiege')]. Surely you will not let them lose heart.” My chief clerk murmurs that the treasury is thin, and the Han officers have their eyes on this victory too."
+ hd_lz_hj.0101.a: "Reward his whole band with gold and silk."
+ hd_lz_hj.0101.b: "Memorialise the court to make him a colonel."
+ hd_lz_hj.0101.c: "The plan was mine; so is the credit."
 
- # 0102 Slander
+ # 0102 Not of Our Kind
  hd_lz_hj.0102.t: "Not of Our Kind"
- hd_lz_hj.0102.desc: "Late at night, after the others have left, [hd_lz_hj_accuser.GetName] stays behind in your tent, dismisses the attendants, and only then speaks:\n\n“My lord, the Zuo Zhuan says: ‘Those who are not of our kind must have hearts unlike ours.’ [hd_lz_hj_gen.GetFirstName] commands Hu horsemen whose men answer to him alone. Should he turn on us in battle, the affairs of He and Long would be beyond saving. I believe we should make plans against him early.”"
- hd_lz_hj.0102.desc_low: "\n\nWith the war between Hu and Han raging of late, the Han soldiers in camp have begun to eye [hd_lz_hj_gen.GetFirstName]'s men with growing hostility."
- hd_lz_hj.0102.desc_high: "\n\nStill, Hu and Han have mixed more in recent years, and many Han soldiers in camp share a cooking pot with the Hu horsemen. Few may echo such words."
+ hd_lz_hj.0102.desc: "Late at night, [hd_lz_hj_accuser.GetTitledFirstName] dismisses the attendants and stays behind in my tent. The talk circles for a while, and at last settles on [hd_lz_hj_gen.GetTitledFirstName].\n\n“The Zuo Zhuan says: ‘Those not of our kind must have hearts unlike ours,’” [hd_lz_hj_accuser.GetFirstName] says quietly. “That man commands Hu horsemen who answer to him alone. Should he turn on us in battle, He and Long would be lost.”"
+ hd_lz_hj.0102.desc_low: "\n\nWith Hu and Han at each other's throats of late, the Han soldiers in camp have begun to eye those Hu horsemen darkly."
+ hd_lz_hj.0102.desc_high: "\n\nYet Hu and Han have mixed freely these past years, and many Han soldiers share a pot with the Hu horsemen. Few would echo such words."
  hd_lz_hj.0102.desc_mid: ""
- hd_lz_hj.0102.a: "“Would you have me cut off my own arm?” Rebuke the slander."
- hd_lz_hj.0102.b: "There is sense in this. Quietly curtail his command over his retainers."
- hd_lz_hj.0102.c: "Order him to come to court and pay homage with Han rites, to prove his loyalty."
+ hd_lz_hj.0102.a: "“Would you have me cut off my own arm?”"
+ hd_lz_hj.0102.b: "Wise words. Quietly curb his troops."
+ hd_lz_hj.0102.c: "Let him prove himself by Han rites."
 
- # 0103 Tribesmen plundered
+ # 0103 A Dispute over Cattle and Horses
  hd_lz_hj.0103.t: "A Dispute over Cattle and Horses"
- hd_lz_hj.0103.desc: "[hd_lz_hj_gen.GetFirstName] storms into the residence in a rage, followed by several old herdsmen in tattered clothes.\n\n“A petty clerk of the county, in the name of a ‘poll levy’, drove off three hundred head of my tribe's cattle and sheep, and bound two boys who would not hand over their horses and made them convict labourers!” He grips the hilt of his sword. “I risk my life for you, my lord, yet my people are treated as slaves. My men will not swallow this.”"
- hd_lz_hj.0103.a: "Punish the corrupt clerk severely, return the livestock, and add compensation."
- hd_lz_hj.0103.b: "The locality has its own laws. Persuade him to bear it."
- hd_lz_hj.0103.c: "Enter his people in the household registers and grant them land by head, equal to Han subjects from now on."
+ hd_lz_hj.0103.desc: "[hd_lz_hj_gen.GetTitledFirstName] storms into my residence, followed by several old herdsmen in tattered clothes.\n\n“The county clerks drove off hundreds of my tribe's cattle and sheep in the name of a poll levy, and bound two boys who would not give up their horses as convict labourers!” [hd_lz_hj_gen.GetFirstName] grips his sword hilt. “I risk my life for you, [ROOT.Char.Custom('FormOfAddressForLiege')], yet my people are treated as slaves. My men will not swallow this.”"
+ hd_lz_hj.0103.a: "Punish the clerks and return the herds."
+ hd_lz_hj.0103.b: "The local law stands. Bear with it."
+ hd_lz_hj.0103.c: "Register them and grant land, as Han subjects."
 
- # 0104 Request for a surname
- hd_lz_hj.0104.t: "A Request for a Surname"
- hd_lz_hj.0104.desc: "Of late [hd_lz_hj_gen.GetFirstName] has spent much time with the clerks of your staff, learning to write his own name. Today he comes with great solemnity and bows low without rising:\n\n“My name is in the Hu tongue. It twists Han mouths, and in documents it is written every which way. I have heard that the Son of Heaven once granted surnames to Hu who submitted to righteousness. I dare hope for nothing more than this: grant me a surname, my lord, so that my children and grandchildren may also have a name in the registers of Han.”"
- hd_lz_hj.0104.a: "Grant him my own house's surname, and treat him as kin."
- hd_lz_hj.0104.b: "Choose another auspicious Han surname to grant him."
- hd_lz_hj.0104.c: "A surname touches on ancestral lineage and cannot be lightly given."
+ # 0104 A Surname Requested
+ hd_lz_hj.0104.t: "A Surname Requested"
+ hd_lz_hj.0104.desc: "[hd_lz_hj_gen.GetTitledFirstName] has lately been learning to write his own name from my clerks. Today he comes before me with great solemnity and bows low without rising.\n\n“My name is in the Hu tongue, and in the records it is written every which way. I have heard that Emperor Wu once granted the son of the Xiutu King the surname Jin,” [hd_lz_hj_gen.GetFirstName] says. “I hope for nothing more than a surname from you, [ROOT.Char.Custom('FormOfAddressForLiege')], so my descendants may have a name in the Han registers.”"
+ hd_lz_hj.0104.a: "Grant him my own surname, as kin."
+ hd_lz_hj.0104.b: "Choose an auspicious surname for him."
+ hd_lz_hj.0104.c: "A surname bears on ancestry. Not lightly."
 
- # 0105 Request for a marriage
- hd_lz_hj.0105.t: "A Marriage Proposal"
- hd_lz_hj.0105.desc: "[hd_lz_hj_gen.GetFirstName] has asked a seasoned Han officer of your staff to act as matchmaker: he has long heard of the virtue of your [hd_lz_hj_bride.GetFirstName], and offers a hundred fine horses as a bride price to bind your families together.\n\nThe matchmaker speaks tactfully, but the meaning is plain: if he can marry into his lord's family, his people will know that this path can be walked, and he will have put down roots among the Han."
- hd_lz_hj.0105.desc_low: "\n\nBut Hu and Han are now at enmity, and the elders of your clan look none too pleased at the thought of marrying a daughter to a Hu."
+ # 0105 A Hu General's Proposal
+ hd_lz_hj.0105.t: "A Hu General's Proposal"
+ hd_lz_hj.0105.desc: "[hd_lz_hj_gen.GetTitledFirstName] has sent a seasoned officer of my staff to make a match: he has long heard that my [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('hd_lz_hj_bride'))] [hd_lz_hj_bride.GetFirstName] is virtuous, and offers a hundred fine horses as betrothal gift.\n\nThe words are delicate, the meaning plain: married into my house, [hd_lz_hj_gen.GetFirstName] would at last have roots among the Han, and his people would see that this road leads somewhere."
+ hd_lz_hj.0105.desc_low: "\n\nBut with Hu and Han now at enmity, the elders of my clan scowl at the thought of giving a daughter to a Hu."
  hd_lz_hj.0105.desc_mid: ""
- hd_lz_hj.0105.a: "I consent. From now on we are one family."
- hd_lz_hj.0105.b: "Decline politely, and send rich gifts of gold and silk instead."
- hd_lz_hj.0105.c: "Hu and Han do not intermarry. Speak no more of this."
+ hd_lz_hj.0105.a: "Agreed. Henceforth we are one family."
+ hd_lz_hj.0105.b: "Decline gently, with rich gifts."
+ hd_lz_hj.0105.c: "Hu and Han do not wed. Say no more."
 
- # 0106 Request for land
+ # 0106 Land to Settle the Tribe
  hd_lz_hj.0106.t: "Land to Settle the Tribe"
- hd_lz_hj.0106.desc: "[hd_lz_hj_gen.GetFirstName]'s people have followed the army from place to place, the old, weak, women and children trailing behind the baggage carts, and this winter many of their beasts have frozen to death.\n\n“My men risk their lives at the front, yet their families have nowhere to rest,” he says. “I beg you, my lord, grant us a stretch of water and pasture so the tribe can settle: herding in spring, following you to war in autumn. From then on, my people will be your frontier troops.”"
- hd_lz_hj.0106.a: "Grant them unused fields and pasture to settle the tribe."
- hd_lz_hj.0106.b: "The tribe must not live together. Disperse them and register them in the counties."
- hd_lz_hj.0106.c: "Land is scarce and people many. There is simply none to spare."
+ hd_lz_hj.0106.desc: "[hd_lz_hj_gen.GetTitledFirstName]'s people have followed the army from place to place, the old and weak trailing the baggage carts, and many beasts have frozen this winter.\n\n“My men risk their lives at the front, yet their families have nowhere to rest,” [hd_lz_hj_gen.GetFirstName] tells me. “Grant us a stretch of water and pasture, [ROOT.Char.Custom('FormOfAddressForLiege')]: we herd in spring and march in autumn, and my tribe will be your frontier troops.”"
+ hd_lz_hj.0106.a: "Grant them idle land and pasture."
+ hd_lz_hj.0106.b: "Scatter them among the counties as subjects."
+ hd_lz_hj.0106.c: "Land is scarce. There is none to give."
 
- # 0107 Imperial Academy
- hd_lz_hj.0107.t: "Young Men Seek Learning"
- hd_lz_hj.0107.desc: "[hd_lz_hj_gen.GetFirstName] brings several boys of ten or so to see you, all sons of the tribe's chiefs, burned dark by the sun but bright of eye.\n\n“My generation knows only the bow and the horse,” he says. “But your people tell me that the wisdom of the Han is all written on bamboo slips. I want these children to read, so that one day they can speak for both the tribe and the Han.”"
- hd_lz_hj.0107.desc_taixue: "\n\nThe Imperial Academy in the capital now stands, and young men come from every quarter with book boxes on their backs. With a recommendation, Hu youths too might gain admission."
- hd_lz_hj.0107.desc_no_taixue: "\n\nAlas, the Imperial Academy in the capital has long since fallen into ruin; for now some other way must be found."
- hd_lz_hj.0107.a: "Write a letter of recommendation and send them to the Imperial Academy."
- hd_lz_hj.0107.b: "Invite a classics master to the camp to teach them here."
- hd_lz_hj.0107.c: "Bow and horse are their family learning. Why should they read?"
+ # 0107 Sons Seeking Learning
+ hd_lz_hj.0107.t: "Sons Seeking Learning"
+ hd_lz_hj.0107.desc: "[hd_lz_hj_gen.GetTitledFirstName] brings several boys of ten or so to see me, all sons of the tribe's chiefs, burned dark by the sun but bright of eye.\n\n“My generation knows only the bow and the horse,” [hd_lz_hj_gen.GetFirstName] says. “I hear the wisdom of the Han is written on bamboo slips. I want these children to read, so that one day they can speak for both the tribe and the Han.”"
+ hd_lz_hj.0107.desc_taixue: "\n\nThe Imperial Academy in the capital still stands. In Emperor Ming's day even the Xiongnu sent their sons to study there; with a letter from me, Hu boys might yet be admitted."
+ hd_lz_hj.0107.desc_no_taixue: "\n\nBut the Imperial Academy in the capital has long fallen into ruin. I must find another way."
+ hd_lz_hj.0107.a: "Recommend them to the Imperial Academy."
+ hd_lz_hj.0107.b: "Invite a classicist to teach in camp."
+ hd_lz_hj.0107.c: "Bow and horse are their learning. Why read?"
 
- # 0108 Invitation to defect
+ # 0108 A Hu Envoy by Night
  hd_lz_hj.0108.t: "A Hu Envoy by Night"
- hd_lz_hj.0108.desc: "Scouts intercept a Hu messenger outside the camp and find on him a sheepskin scroll, a letter from [hd_lz_hj_hu_chief.GetName] to [hd_lz_hj_gen.GetFirstName]:\n\n“The Han treat our peoples like dogs and horses: driven on when useful, boiled when not. Why trouble yourself to be another's hunting hound? If you will join us, the land of Hexi shall be shared with you.”\n\nThe messenger has been brought before your tent. [hd_lz_hj_gen.GetFirstName] has hurried over on hearing the news and stands to one side, his face unreadable."
- hd_lz_hj.0108.a: "“I trust you.” Hand the messenger over to him to deal with."
- hd_lz_hj.0108.b: "Show nothing outwardly, but have him watched in secret."
- hd_lz_hj.0108.c: "Order him to behead the envoy publicly, to prove his loyalty."
+ hd_lz_hj.0108.desc: "Scouts seize a Hu messenger carrying a sheepskin letter from [hd_lz_hj_hu_chief.GetTitledFirstName] to [hd_lz_hj_gen.GetTitledFirstName]: “The Han treat our peoples like dogs and horses, driven on when useful, boiled when not. Join us, and the land of Hexi shall be shared with you.”\n\nThe messenger now stands before my tent. [hd_lz_hj_gen.GetFirstName] has hurried over and stands to one side, his face unreadable."
+ hd_lz_hj.0108.a: "I trust you. The envoy is yours to judge."
+ hd_lz_hj.0108.b: "Feign ignorance, and have him watched."
+ hd_lz_hj.0108.c: "Let him behead the envoy before all."
 
- # 0109 Pay in arrears
- hd_lz_hj.0109.t: "The Tribe Grows Restless"
- hd_lz_hj.0109.desc: "For months supplies have fallen short, and the fodder and bolts of cloth owed to the Hu horsemen have been delayed again and again. Last night a dozen tents' worth of men broke camp in secret and headed north; [hd_lz_hj_gen.GetFirstName] pursued them half the night and brought back only half.\n\n“I can stop them once, but not a second time,” he says, covered in dust. “My men say that fighting for the Han, no one buries you when you die, and no one feeds you while you live. My lord, they must be given some answer.”"
- hd_lz_hj.0109.a: "Empty my private coffers to make up the arrears."
- hd_lz_hj.0109.b: "Bind them with Han military law: Hu and Han treated alike, paid together when there is pay, hungry together when there is none."
- hd_lz_hj.0109.c: "There is no grain in the army and everyone suffers. Pay it no mind."
+ # 0109 The Tribe Wavers
+ hd_lz_hj.0109.t: "The Tribe Wavers"
+ hd_lz_hj.0109.desc: "Supplies have failed for months, and the Hu horsemen's grain and cloth are ever delayed. Last night a dozen tents broke camp and rode north; [hd_lz_hj_gen.GetTitledFirstName] chased them half the night and brought back only half.\n\n“My men say that fighting for the Han, no one buries you dead and no one feeds you living,” [hd_lz_hj_gen.GetFirstName] tells me, dusty from the ride. “They must be given an answer.”"
+ hd_lz_hj.0109.a: "Pay the arrears from my own purse."
+ hd_lz_hj.0109.b: "One law for Hu and Han, one pay for all."
+ hd_lz_hj.0109.c: "All in the army suffer. Ignore it."
 
- # 0110 Sworn brotherhood
+ # 0110 A Blood Oath
  hd_lz_hj.0110.t: "A Blood Oath"
- hd_lz_hj.0110.desc: "When they were ambushed on the slopes of Long, it was [hd_lz_hj_peer.GetName] who fought back with a few dozen Han soldiers and dragged the unhorsed [hd_lz_hj_gen.GetFirstName] out of the melee.\n\nSince then the two have often drunk and shot arrows together. Today they come to you together, wishing to become sworn brothers, pricking their blood by Hu custom and burning incense by Han custom, and ask you to stand witness."
- hd_lz_hj.0110.a: "Preside over the oath yourself, slaughter the beast, and share the blood wine."
- hd_lz_hj.0110.b: "This is their own affair. Let them be."
+ hd_lz_hj.0110.desc: "When we were ambushed on the Long slopes, it was [hd_lz_hj_peer.GetTitledFirstName] who led a few dozen Han soldiers back and dragged the unhorsed [hd_lz_hj_gen.GetTitledFirstName] out of the melee.\n\nSince then the two have often drunk and shot together. Today they come to me together: they would become sworn brothers, drawing blood by Hu custom and swearing an oath by Han custom, and ask me to bear witness."
+ hd_lz_hj.0110.a: "I shall preside, and share the blood."
+ hd_lz_hj.0110.b: "That is their affair. Let them be."
 
- # 0111 Feud
+ # 0111 Hu and Han Quarrel over Merit
  hd_lz_hj.0111.t: "Hu and Han Quarrel over Merit"
- hd_lz_hj.0111.desc: "At the victory feast, [hd_lz_hj_peer.GetName], emboldened by wine, declared that the enemy was beaten only because the Han infantry held their formation to the death, and the Hu horsemen merely chased down fugitives and grabbed a few heads.\n\n[hd_lz_hj_gen.GetFirstName] overturned the table, and both men's followers drew their blades. Had the others not pulled them apart, blood would have been spilled on the spot. Now both wait outside your tent for your judgement."
- hd_lz_hj.0111.a: "Mediate between them, and punish both equally."
- hd_lz_hj.0111.b: "The Hu general was rude first. He should be punished."
- hd_lz_hj.0111.c: "The Han general insulted him. He should be punished."
+ hd_lz_hj.0111.desc: "At the victory feast, [hd_lz_hj_peer.GetTitledFirstName], deep in his cups, declares that the day was won by Han infantry holding the line, while the Hu horsemen merely chased the fleeing and grabbed heads.\n\n[hd_lz_hj_gen.GetTitledFirstName] overturned the table on the spot, and both men's followers drew their blades. Now the two have been pulled apart and wait outside my tent for judgement."
+ hd_lz_hj.0111.a: "Mediate, and fault them both."
+ hd_lz_hj.0111.b: "The Hu general was rude first. Punish him."
+ hd_lz_hj.0111.c: "The Han general gave insult. Punish him."
 
- # 0112 Sacrifice to Heaven
+ # 0112 A Request to Sacrifice to Heaven
  hd_lz_hj.0112.t: "A Request to Sacrifice to Heaven"
- hd_lz_hj.0112.desc: "The day has come again when the [hd_lz_hj_gen.GetCulture.GetName] people sacrifice to Heaven. [hd_lz_hj_gen.GetFirstName] asks to lead his people up the mountain to slaughter a white horse and offer to the god of Heaven according to old custom, praying for rich water and grass in the coming year and victory in battle.\n\nThe clerks of your staff disapprove: having submitted to the Han, they should observe Han rites. How can they still practise these barbarian ceremonies?"
+ hd_lz_hj.0112.desc: "The day has come again when the [hd_lz_hj_gen.GetCulture.GetName] people sacrifice to Heaven. [hd_lz_hj_gen.GetTitledFirstName] asks my leave to take his people up the mountain, slaughter a white horse by old custom, and pray for rich grass in the coming year.\n\nMy clerks disapprove: having submitted to the Han, they should keep Han rites, not these barbarian ceremonies."
  hd_lz_hj.0112.a: "It is their old custom. Permit it."
- hd_lz_hj.0112.b: "Urge him to adopt the Han sacrifices to the altars of soil and grain."
- hd_lz_hj.0112.c: "Hu and Han have long been close. I will attend the rite myself."
+ hd_lz_hj.0112.b: "Urge him to adopt the Han rites."
+ hd_lz_hj.0112.c: "Hu and Han are close. I will attend."
 
- # 0113 Granting office
+ # 0113 A Han Office
  hd_lz_hj.0113.t: "A Han Office"
- hd_lz_hj.0113.desc: "Your Registrar presents a document: [hd_lz_hj_gen.GetFirstName] has followed you on campaign for years, and his merits already fill half a scroll, yet he is still called merely a “tribal chief” and has no standing in the Han hierarchy of offices.\n\n“If we memorialise to appoint him General of the Household, with his own staff, he becomes an officer of the court and his people become imperial troops,” says the Registrar. “But then, in Han eyes, he will no longer be an outsider. My lord must think this through.”"
- hd_lz_hj.0113.a: "Memorialise to appoint him General of the Household, with his own staff."
- hd_lz_hj.0113.b: "He remains a tribal chief. There is no need to change things."
+ hd_lz_hj.0113.desc: "My registrar presents a document: [hd_lz_hj_gen.GetTitledFirstName] has followed me on campaign for years and filled half a scroll with merit, yet is still called merely a chieftain, with no standing in the Han official ranks.\n\n“Name him a General of the Household, and he becomes an officer of the court and his people imperial troops,” the registrar says. “But then the Han will no longer see him as an outsider. Consider it well, [ROOT.Char.Custom('FormOfAddressForLiege')].”"
+ hd_lz_hj.0113.a: "Name him General of the Household."
+ hd_lz_hj.0113.b: "Leave him a chieftain. No change."
 
- # 0114 Learning to write
- hd_lz_hj.0114.t: "Seeking a Tutor"
- hd_lz_hj.0114.desc: "Someone saw [hd_lz_hj_gen.GetFirstName] sitting in his tent at night, staring blankly at a copy of the Sunzi without recognising a single character.\n\nToday he comes on his own to ask: “I hear you have scholars among your retainers, my lord. Could you lend me one? I do not seek to become some Erudite; I only want to read military texts myself, without having to ask others to read them to me.”"
- hd_lz_hj.0114.a: "Send a Confucian scholar of my household to teach him morning and evening."
- hd_lz_hj.0114.b: "A general's skill lies in the saddle. What need has he of chapters and verses?"
+ # 0114 Seeking a Teacher
+ hd_lz_hj.0114.t: "Seeking a Teacher"
+ hd_lz_hj.0114.desc: "Someone saw [hd_lz_hj_gen.GetTitledFirstName] sitting in his tent at night, staring at a copy of the Sunzi without knowing a single character.\n\nToday he comes to ask me himself: “If you have scholars among your retainers, could you lend me one? I do not seek to become an Erudite. I only want to read the military texts myself, without asking others to read them to me.”"
+ hd_lz_hj.0114.a: "Send a scholar to teach him daily."
+ hd_lz_hj.0114.b: "A general's art is on horseback. Why books?"
 
- # 0115 Plunder
+ # 0115 Plundering Han Villagers
  hd_lz_hj.0115.t: "Plundering Han Villagers"
- hd_lz_hj.0115.desc: "Several village elders kneel weeping outside your gate: horsemen under [hd_lz_hj_gen.GetFirstName], on their way back to camp, burst into their village, carried off grain and several young women, and beat to death an old man who stood in their way.\n\n[hd_lz_hj_gen.GetFirstName] has already bound the ringleaders and brought them here, and kneels below the steps himself to beg pardon, yet he adds: “My men have not seen a grain of food in three months.”"
- hd_lz_hj.0115.a: "Behead the ringleaders before the troops to uphold military law."
- hd_lz_hj.0115.b: "Fine his tribe in cattle and sheep to compensate the village."
- hd_lz_hj.0115.c: "Let the matter end here. Hush it up for him."
+ hd_lz_hj.0115.desc: "Village elders kneel weeping at my gate: horsemen under [hd_lz_hj_gen.GetTitledFirstName] stormed their village on the way back to camp, seized grain and several young women, and beat to death an old man who stood in their way.\n\n[hd_lz_hj_gen.GetFirstName] has bound the ringleaders and kneels below the steps himself, yet adds in a low voice: “My men have not seen a grain of food in three months.”"
+ hd_lz_hj.0115.a: "Behead the ringleaders by military law."
+ hd_lz_hj.0115.b: "Fine them in herds; compensate the village."
+ hd_lz_hj.0115.c: "Let it end here. Hush it up."
 
  # 0801-0803 Notifications
  hd_lz_hj.0801.t: "The Son Takes Up His Father's Work"
- hd_lz_hj.0801.desc: "[hd_lz_hj_gen.GetName] has died of illness in camp. By old custom his people slashed their faces and wailed, cutting off horse tails to hang before his tent.\n\nHis son [hd_lz_hj_heir.GetName] has taken up his father's bow and sword and comes before you: “My late father's dying wish was that the tribe should continue to serve you, my lord.”"
- hd_lz_hj.0801.a: "I remember your father's loyalty and kindness."
- hd_lz_hj.0801.a.tt: "[hd_lz_hj_heir.GetName] inherits their father's people and this story, with trust and Sinicisation unchanged"
- hd_lz_hj.0802.t: "A General's Star Falls"
- hd_lz_hj.0802.desc: "[hd_lz_hj_gen.GetName] has died of illness in camp, leaving no heir able to take charge of his people. The chiefs quarrelled for a few days and then each departed with his own tents; some returned to the steppe, others went to serve elsewhere.\n\nAnd so the Hu horsemen who once rode in your vanguard have scattered."
- hd_lz_hj.0802.a: "A pity."
- hd_lz_hj.0802.a.tt: "“Hu Cavalry in Service” is lost, and this story comes to an end"
+ hd_lz_hj.0801.desc: "[hd_lz_hj_gen.GetTitledFirstName] has died of illness in camp. His people gash their faces and wail by old custom, and hang horse tails before his tent.\n\nHis son [hd_lz_hj_heir.GetTitledFirstName] takes up his father's bow and blade and comes before me: “On his deathbed my father bade the tribe serve you still, [ROOT.Char.Custom('FormOfAddressForLiege')].”"
+ hd_lz_hj.0801.a: "Your father's loyalty I shall not forget."
+ hd_lz_hj.0801.a.tt: "[hd_lz_hj_heir.GetShortUIName|U] takes over [hd_lz_hj_gen.GetFirstName]'s people, keeping the same trust in you and the same Sinicisation"
+ hd_lz_hj.0802.t: "A Fallen Star"
+ hd_lz_hj.0802.desc: "[hd_lz_hj_gen.GetTitledFirstName] has died of illness in camp, leaving no heir able to lead his people. After days of wrangling the chiefs each led their own tents away, some back to the steppe, some to other masters.\n\nThe Hu horsemen who once rode in my vanguard are scattered, just like that."
+ hd_lz_hj.0802.a: "Alas, a hero of his age!"
+ hd_lz_hj.0802.a.tt: "[hd_lz_hj_gen.GetFirstName]'s people scatter, and this story comes to an end"
  hd_lz_hj.0803.t: "The Hu General Departs"
- hd_lz_hj.0803.desc: "[hd_lz_hj_gen.GetName] is no longer in your service. His people have left with him, and all that remains in the camp are a few empty stables."
- hd_lz_hj.0803.a: "Each to his own path."
- hd_lz_hj.0803.a.tt: "“Hu Cavalry in Service” is lost, and this story comes to an end"
+ hd_lz_hj.0803.desc: "[hd_lz_hj_gen.GetTitledFirstName] is no longer in my service. His people have gone with him, leaving only a few empty stables in camp.\n\nWalking the camp at night, I find the silence strange."
+ hd_lz_hj.0803.a: "Each man to his own path."
+ hd_lz_hj.0803.a.tt: "[hd_lz_hj_gen.GetFirstName] has departed, and this story comes to an end"
 
- # 0901 Assimilation
- hd_lz_hj.0901.t: "Han from This Day On"
- hd_lz_hj.0901.desc: "Over the years, [hd_lz_hj_gen.GetFirstName] has read the books of the Han, married a Han wife, and put on Han cap and robes. Today he brings his family to your residence to pay their respects, observing every courtesy, his Chinese now carrying a Guanxi accent with no trace of the Hu.\n\n“My ancestors were [hd_lz_hj_old_culture_display.GetName],” he says, “but my children and grandchildren will be Han from this day on.”\n\nThe tribesmen who once followed him have gradually scattered into the commanderies and counties, living and marrying among the Han. When the people of He and Long speak of it, they call it a good omen of peace between Hu and Han."
- hd_lz_hj.0901.a: "Well done. From now on we are one family."
- hd_lz_hj.0901.a.tt: "[hd_lz_hj_gen.GetName] and their family adopt your culture and gain the trait “Admirer of Civilisation”; Hu–Han relations in Liangzhou record a major easing; “Hu Cavalry in Service” is lost as the tribesmen scatter into the commanderies and counties"
+ # 0901 Fusion
+ hd_lz_hj.0901.t: "Han from This Day"
+ hd_lz_hj.0901.desc: "Over the years [hd_lz_hj_gen.GetTitledFirstName] has read Han books, learned Han rites and worn Han robes. Today he brings his family to pay their respects, punctilious in every courtesy, his Guanxi speech without a trace of Hu.\n\n“My forefathers were [hd_lz_hj_old_culture_display.GetName],” [hd_lz_hj_gen.GetFirstName] says, “but my sons and grandsons, from this day on, are Han.”"
+ hd_lz_hj.0901.a: "Good! Henceforth we are one family."
+ hd_lz_hj.0901.a.tt: "[hd_lz_hj_gen.GetShortUIName|U] and their family adopt your [culture|E]"
+ hd_lz_hj.0901.a.tt.trait: "[hd_lz_hj_gen.GetShortUIName|U] gains the [GetTrait('hd_lz_hj_muhua').GetName( GetNullCharacter )|V] [trait|E]"
 
- # 0902 Guarding a region
+ # 0902 Guardian of the Frontier
  hd_lz_hj.0902.t: "Guardian of the Frontier"
- hd_lz_hj.0902.desc: "[hd_lz_hj_gen.GetFirstName] has followed you through life and death for many years without ever wavering. The tribal chiefs all respect him, and while he lives the peoples of the frontier dare not act rashly."
- hd_lz_hj.0902.desc_county: "\n\nYou resolve to entrust [hd_lz_hj_county.GetNameNoTier] to his keeping. He still braids his hair and wraps his robe to the left, and still sacrifices to Heaven in his tent, yet whenever you call your levies, his horsemen are always the first to arrive."
- hd_lz_hj.0902.desc_no_county: "\n\nYou have no land to grant for now, so you keep him at your side and consult him on all frontier matters. He still braids his hair and wraps his robe to the left, and still sacrifices to Heaven in his tent, yet whenever you call your levies, his horsemen are always the first to arrive."
- hd_lz_hj.0902.a: "With you here, He and Long have nothing to fear."
- hd_lz_hj.0902.a.tt: "[hd_lz_hj_gen.GetName] becomes a reliable foreign general and places lasting trust in you; “Hu Cavalry in Service” becomes the permanent “Hereditary Hu Cavalry”"
+ hd_lz_hj.0902.desc: "[hd_lz_hj_gen.GetTitledFirstName] has faced death at my side for many years and never wavered. The tribal chiefs all defer to him; while he lives, the tribes of the frontier dare not stir."
+ hd_lz_hj.0902.desc_county: "\n\nI resolve to give [hd_lz_hj_county.GetNameNoTier] into his keeping. He still braids his hair and wraps his robe to the left, still sacrifices to Heaven in his tent, but whenever I call, his horsemen are always first to arrive."
+ hd_lz_hj.0902.desc_no_county: "\n\nI have no land to grant for now, so I keep him at my side and consult him on all frontier matters. He still braids his hair and wraps his robe to the left, but whenever I call, his horsemen are always first to arrive."
+ hd_lz_hj.0902.a: "With you there, He and Long are safe."
+ hd_lz_hj.0902.a.tt: "[hd_lz_hj_gen.GetShortUIName|U] receives [hd_lz_hj_county.GetName|V]"
+ hd_lz_hj.0902.a.tt.court: "[hd_lz_hj_gen.GetShortUIName|U] remains at your [court|E]"
+ hd_lz_hj.0902.a.tt.reliable: "[hd_lz_hj_gen.GetShortUIName|U] gains [GetModifier('hd_lz_hj_reliable_modifier').GetNameWithTooltip]"
 
  # 0903 Rebellion
  hd_lz_hj.0903.t: "The Hu General Rebels"
- hd_lz_hj.0903.desc: "Suspicion, stolen credit, unpaid wages: one after another they piled up, and at last reached their end."
- hd_lz_hj.0903.desc_county: "\n\nScouts ride in with urgent news: last night [hd_lz_hj_gen.GetName] led his people to seize [hd_lz_hj_county.GetNameNoTier], killed the county magistrate, and proclaimed himself general, and Hu camps on every side are rising in answer. He left only one message: “If the Han will not tolerate me, I will take what I need myself.”"
- hd_lz_hj.0903.desc_no_county: "\n\nScouts ride in with urgent news: last night [hd_lz_hj_gen.GetName] broke camp with his people and headed toward Hu lands. A broken arrow was left on the camp gate."
- hd_lz_hj.0903.a: "The wretch has betrayed me! I swear to hunt him down."
- hd_lz_hj.0903.a.tt: "Hu–Han relations in Liangzhou record a major worsening; “Hu Cavalry in Service” is lost"
+ hd_lz_hj.0903.desc: "Suspicion, stolen credit, unpaid wages: one by one they piled up in [hd_lz_hj_gen.GetTitledFirstName]'s heart, and now they have come to a head."
+ hd_lz_hj.0903.desc_county: "\n\nScouts bring word: last night [hd_lz_hj_gen.GetFirstName] led his people to seize [hd_lz_hj_county.GetNameNoTier] and killed the magistrate, and Hu bands on every side rise to join him. He left a single message: “The Han would not have me, so I take for myself.”"
+ hd_lz_hj.0903.desc_no_county: "\n\nScouts bring word: last night [hd_lz_hj_gen.GetFirstName] broke camp with his people and rode for the Hu lands. A single broken arrow is left on the camp gate."
+ hd_lz_hj.0903.a: "The wretch betrayed me! I will hunt him down."
+ hd_lz_hj.0903.a.tt: "[hd_lz_hj_gen.GetShortUIName|U] seizes [hd_lz_hj_county.GetName|V] and breaks away from you"
+ hd_lz_hj.0903.a.tt.flee: "[hd_lz_hj_gen.GetShortUIName|U] leaves you with his people"
+ hd_lz_hj.0903.a.tt.claim: "You keep a [claim|E] on [hd_lz_hj_county.GetName|V]"
  hd_lz_hj.0903.b: "...It was I who failed him."

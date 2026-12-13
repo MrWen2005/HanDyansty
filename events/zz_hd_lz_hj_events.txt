@@ -39,12 +39,14 @@ hd_lz_hj.0001 = {
 		name = hd_lz_hj.0001.a
 		hd_lz_hj_trust_effect = { DIR = up N = 10 }
 		remove_short_term_gold = minor_gold_value
+		hd_lz_hj_begin_tt_effect = yes
 		ai_chance = { base = 50 }
 	}
 	# 令其习汉家军法
 	option = {
 		name = hd_lz_hj.0001.b
 		hd_lz_hj_sinic_effect = { DIR = up N = 10 }
+		hd_lz_hj_begin_tt_effect = yes
 		ai_chance = { base = 30 }
 	}
 	# 且观其行
@@ -52,6 +54,7 @@ hd_lz_hj.0001 = {
 		name = hd_lz_hj.0001.c
 		hd_lz_hj_trust_effect = { DIR = down N = 5 }
 		add_prestige = 25
+		hd_lz_hj_begin_tt_effect = yes
 		ai_chance = { base = 20 }
 	}
 }
@@ -108,6 +111,7 @@ hd_lz_hj.0101 = {
 		add_prestige = 100
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = down N = 20 }
 		}
 		else = {
@@ -182,6 +186,7 @@ hd_lz_hj.0102 = {
 		name = hd_lz_hj.0102.a
 		if = {
 			limit = { hd_lz_hj_relation_high_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_high_header_tt
 			hd_lz_hj_trust_effect = { DIR = up N = 15 }
 		}
 		else = {
@@ -200,6 +205,7 @@ hd_lz_hj.0102 = {
 		name = hd_lz_hj.0102.b
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = down N = 20 }
 		}
 		else = {
@@ -254,6 +260,7 @@ hd_lz_hj.0103 = {
 		name = hd_lz_hj.0103.b
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = down N = 15 }
 		}
 		else = {
@@ -399,6 +406,7 @@ hd_lz_hj.0105 = {
 		hd_lz_hj_sinic_effect = { DIR = up N = 10 }
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			add_prestige = -100
 		}
 		hd_lz_fire_catalyst_effect = { KEY = marriage HAN = root HU = scope:hd_lz_hj_gen }
@@ -452,6 +460,13 @@ hd_lz_hj.0106 = {
 		hd_lz_hj_sinic_effect = { DIR = down N = 5 }
 		if = {
 			limit = { hd_lz_hj_relation_high_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			if = {
+				limit = {
+					exists = situation:hd_lz_liangzhou
+					situation:hd_lz_liangzhou = { situation_top_has_catalyst = catalyst_hd_lz_relief }
+				}
+				custom_tooltip = hd_lz_hj_relation_high_header_tt
+			}
 			hd_lz_fire_catalyst_effect = { KEY = relief HAN = root HU = scope:hd_lz_hj_gen }
 		}
 		ai_chance = { base = 40 }
@@ -510,7 +525,12 @@ hd_lz_hj.0107 = {
 	# 修书荐入太学
 	option = {
 		name = hd_lz_hj.0107.a
-		trigger = { hd_lz_hj_taixue_exists_trigger = yes }
+		trigger = {
+			custom_tooltip = {
+				text = hd_lz_hj_taixue_exists_tt
+				hd_lz_hj_taixue_exists_trigger = yes
+			}
+		}
 		add_prestige = -50
 		hd_lz_hj_sinic_effect = { DIR = up N = 15 }
 		hd_lz_hj_trust_effect = { DIR = up N = 5 }
@@ -519,7 +539,12 @@ hd_lz_hj.0107 = {
 	# 太学未立，延请经师入营授业
 	option = {
 		name = hd_lz_hj.0107.b
-		trigger = { NOT = { hd_lz_hj_taixue_exists_trigger = yes } }
+		trigger = {
+			custom_tooltip = {
+				text = hd_lz_hj_taixue_missing_tt
+				NOT = { hd_lz_hj_taixue_exists_trigger = yes }
+			}
+		}
 		remove_short_term_gold = minor_gold_value
 		hd_lz_hj_sinic_effect = { DIR = up N = 10 }
 		ai_chance = { base = 50 }
@@ -572,6 +597,7 @@ hd_lz_hj.0108 = {
 		name = hd_lz_hj.0108.a
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = up N = 5 }
 		}
 		else = {
@@ -648,6 +674,7 @@ hd_lz_hj.0109 = {
 		name = hd_lz_hj.0109.c
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = down N = 20 }
 		}
 		else = {
@@ -796,6 +823,7 @@ hd_lz_hj.0111 = {
 		name = hd_lz_hj.0111.a
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = up N = 5 }
 			add_prestige = -50
 		}
@@ -868,7 +896,12 @@ hd_lz_hj.0112 = {
 	# 胡汉相亲之时，亲往观礼（仅民族关系亲近时可选）
 	option = {
 		name = hd_lz_hj.0112.c
-		trigger = { hd_lz_hj_relation_high_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+		trigger = {
+			custom_tooltip = {
+				text = hd_lz_hj_relation_high_tt
+				hd_lz_hj_relation_high_trigger = { LORD = root GEN = scope:hd_lz_hj_gen }
+			}
+		}
 		add_prestige = -25
 		hd_lz_hj_trust_effect = { DIR = up N = 15 }
 		ai_chance = { base = 20 }
@@ -995,6 +1028,7 @@ hd_lz_hj.0115 = {
 		name = hd_lz_hj.0115.a
 		if = {
 			limit = { hd_lz_hj_relation_low_trigger = { LORD = root GEN = scope:hd_lz_hj_gen } }
+			custom_tooltip = hd_lz_hj_relation_low_header_tt
 			hd_lz_hj_trust_effect = { DIR = down N = 15 }
 		}
 		else = {
@@ -1064,6 +1098,7 @@ hd_lz_hj.0802 = {
 
 	option = {
 		name = hd_lz_hj.0802.a
+		custom_tooltip = hd_lz_hj_huqi_lost_tt
 		custom_tooltip = hd_lz_hj.0802.a.tt
 	}
 }
@@ -1091,6 +1126,7 @@ hd_lz_hj.0803 = {
 
 	option = {
 		name = hd_lz_hj.0803.a
+		custom_tooltip = hd_lz_hj_huqi_lost_tt
 		custom_tooltip = hd_lz_hj.0803.a.tt
 	}
 }
@@ -1126,7 +1162,7 @@ hd_lz_hj.0901 = {
 
 	option = {
 		name = hd_lz_hj.0901.a
-		custom_tooltip = hd_lz_hj.0901.a.tt
+		hd_lz_hj_fusion_tt_effect = yes
 		add_prestige = 100
 	}
 }
@@ -1167,7 +1203,7 @@ hd_lz_hj.0902 = {
 
 	option = {
 		name = hd_lz_hj.0902.a
-		custom_tooltip = hd_lz_hj.0902.a.tt
+		hd_lz_hj_zhenshou_tt_effect = yes
 	}
 }
 
@@ -1208,13 +1244,13 @@ hd_lz_hj.0903 = {
 	# 誓讨叛胡
 	option = {
 		name = hd_lz_hj.0903.a
-		custom_tooltip = hd_lz_hj.0903.a.tt
+		hd_lz_hj_rebel_tt_effect = yes
 		add_dread = 10
 	}
 	# 是我负他
 	option = {
 		name = hd_lz_hj.0903.b
-		custom_tooltip = hd_lz_hj.0903.a.tt
+		hd_lz_hj_rebel_tt_effect = yes
 		add_prestige = -50
 	}
 }
