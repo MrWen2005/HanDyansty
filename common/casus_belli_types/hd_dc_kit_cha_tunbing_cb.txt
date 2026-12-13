@@ -41,7 +41,15 @@ hd_dc_tunbing_cb = {
 	should_show_war_goal_subview = yes
 	mutually_exclusive_titles = { always = yes }
 	ai_only_against_neighbors = yes
-	ai_score_mult = { value = 1 }
+	# 2026-12-13 boki：天下内（法理内）目标 AI 优先吞并，权重 ×3。普通吞并的守方本就限定天下内（allowed_against_character），
+	# 此处仍显式判定，免得将来放宽目标后误抬天下外；脚本宣战（hd_tb_kind）走 start_war，不受此分影响
+	ai_score_mult = {
+		value = 1
+		if = {
+			limit = { scope:defender = { hd_dc_in_china_trigger = yes } }
+			multiply = 3
+		}
+	}
 
 	target_titles = all
 	target_title_tier = all

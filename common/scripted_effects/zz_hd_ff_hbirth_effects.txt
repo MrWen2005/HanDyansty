@@ -115,7 +115,7 @@ hd_hb_s_hd_ff_wen_yang_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_hd_ff_wen_yang has_global_variable = hd_hb_d_hd_ff_wen_yang } }
 		character:wen_qin ?= { save_scope_as = hd_hb_father }
-		if = { limit = { has_global_variable = hd_hb_p_wen_qin } global_var:hd_hb_p_wen_qin = { save_scope_as = hd_hb_father } }
+		if = { limit = { has_global_variable = hd_hb_p_wen_qin } global_var:hd_hb_p_wen_qin ?= { save_scope_as = hd_hb_father } }
 		house:uuii_book_house_5d08a8beb34f ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = hd_ff_wen_yang }
 		scope:hd_hb_person ?= {
@@ -154,7 +154,7 @@ hd_hb_s_hd_ff_jinxiang_gongzhu_effect = {
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_hd_ff_jinxiang_gongzhu value = this }
 			character:he_yan ?= { save_scope_as = hd_hb_spouse }
-			if = { limit = { has_global_variable = hd_hb_p_he_yan } global_var:hd_hb_p_he_yan = { save_scope_as = hd_hb_spouse } }
+			if = { limit = { has_global_variable = hd_hb_p_he_yan } global_var:hd_hb_p_he_yan ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
 		}
 		hd_hb_clear_effect = yes
@@ -199,7 +199,7 @@ hd_hb_s_hd_ff_guan_yue_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_hd_ff_guan_yue has_global_variable = hd_hb_d_hd_ff_guan_yue } }
 		character:guan_ping ?= { save_scope_as = hd_hb_father }
-		if = { limit = { has_global_variable = hd_hb_p_guan_ping } global_var:hd_hb_p_guan_ping = { save_scope_as = hd_hb_father } }
+		if = { limit = { has_global_variable = hd_hb_p_guan_ping } global_var:hd_hb_p_guan_ping ?= { save_scope_as = hd_hb_father } }
 		house:house_111010392002013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = hd_ff_guan_yue }
 		scope:hd_hb_person ?= {
@@ -217,7 +217,7 @@ hd_hb_s_hd_ff_guan_tong_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_hd_ff_guan_tong has_global_variable = hd_hb_d_hd_ff_guan_tong } }
 		character:guan_xing ?= { save_scope_as = hd_hb_father }
-		if = { limit = { has_global_variable = hd_hb_p_guan_xing } global_var:hd_hb_p_guan_xing = { save_scope_as = hd_hb_father } }
+		if = { limit = { has_global_variable = hd_hb_p_guan_xing } global_var:hd_hb_p_guan_xing ?= { save_scope_as = hd_hb_father } }
 		house:house_111010392002013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = hd_ff_guan_tong }
 		scope:hd_hb_person ?= {
@@ -269,7 +269,7 @@ hd_hb_s_hd_ff_bao_sanniang_effect = {
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_hd_ff_bao_sanniang value = this }
 			character:guan_suo ?= { save_scope_as = hd_hb_spouse }
-			if = { limit = { has_global_variable = hd_hb_p_guan_suo } global_var:hd_hb_p_guan_suo = { save_scope_as = hd_hb_spouse } }
+			if = { limit = { has_global_variable = hd_hb_p_guan_suo } global_var:hd_hb_p_guan_suo ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
 		}
 		hd_hb_clear_effect = yes
@@ -306,7 +306,7 @@ hd_hb_s_hd_ff_zhang_huanghou_effect = {
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_hd_ff_zhang_huanghou value = this }
 			character:liu_chan ?= { save_scope_as = hd_hb_spouse }
-			if = { limit = { has_global_variable = hd_hb_p_liu_chan } global_var:hd_hb_p_liu_chan = { save_scope_as = hd_hb_spouse } }
+			if = { limit = { has_global_variable = hd_hb_p_liu_chan } global_var:hd_hb_p_liu_chan ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
 		}
 		hd_hb_clear_effect = yes
@@ -336,7 +336,7 @@ hd_hb_s_hd_ff_zhuge_guo_effect = {
 		limit = { NOR = { has_global_variable = hd_hb_p_hd_ff_zhuge_guo has_global_variable = hd_hb_d_hd_ff_zhuge_guo } }
 		character:zhu_ge_liang ?= { save_scope_as = hd_hb_father }
 		character:huang_yue_ying ?= { save_scope_as = hd_hb_mother }
-		if = { limit = { has_global_variable = hd_hb_p_huang_yue_ying } global_var:hd_hb_p_huang_yue_ying = { save_scope_as = hd_hb_mother } }
+		if = { limit = { has_global_variable = hd_hb_p_huang_yue_ying } global_var:hd_hb_p_huang_yue_ying ?= { save_scope_as = hd_hb_mother } }
 		house:langya_zhuge ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = hd_ff_zhuge_guo }
 		scope:hd_hb_person ?= {
