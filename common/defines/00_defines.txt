@@ -933,11 +933,11 @@ NSiege = {
 		20		# stalemate
 	}
 
-	BASE_DEFENDER_MORALE = 100							# Defender morale with no buildings, garrison etc
-	DEFENDER_MORALE_PER_FORT_LEVEL = 75					# Defender morale added to the base per for level
+	BASE_DEFENDER_MORALE = 10 # HD 2026-12-13 原版 100							# Defender morale with no buildings, garrison etc
+	DEFENDER_MORALE_PER_FORT_LEVEL = 80 # HD 2026-12-13 原版 75					# Defender morale added to the base per for level
 	BASE_DAILY_MORALE_LOSS = 1							# How much morale is lost every day of the siege
 	MIN_DAILY_MORALE_LOSS = 0.5							# Minimum daily morale loss for the defenders
-	DAILY_MORALE_LOSS_FROM_RELATIVE_ATTACKER_MEN = 0.01	# How much morale is lost every day of the siege for extra stack of men defined in RELATIVE_ATTACKER_MEN_STACK_SIZE
+	DAILY_MORALE_LOSS_FROM_RELATIVE_ATTACKER_MEN = 0.02 # HD 2026-12-13 原版 0.01	# How much morale is lost every day of the siege for extra stack of men defined in RELATIVE_ATTACKER_MEN_STACK_SIZE
 	RELATIVE_ATTACKER_MEN_STACK_SIZE = 200				# Extra stack size of men to start getting daily morale loss
 	MONTHLY_ATTRITION = 0.01							# Monthly attrition during siege
 	BASE_SIEGE_PHASE_LENGTH = 20						# Base length of a siege phase (time between picking new actions) in days
