@@ -552,9 +552,12 @@ hd_dc_tunbing_cb = {
 			}
 			if = {
 				limit = { scope:attacker.var:hd_tb_kind ?= flag:guandu }
-				set_variable = {
-					name = hd_world_war_kind
-					value = flag:guandu
+				# 2026-12-13：原先直接写在 CB 作用域上（日志报错、变量没挂上），改为写到战争上
+				war ?= {
+					set_variable = {
+						name = hd_world_war_kind
+						value = flag:guandu
+					}
 				}
 				set_global_variable = hd_guandu_world_active
 				set_global_variable = hd_hev_184_guandu
@@ -812,14 +815,9 @@ hd_dc_tunbing_cb = {
 					add_to_temporary_list = hd_dc_tunbing_vassals
 				}
 			}
-			every_in_list = {
-				list = hd_dc_tunbing_vassals
-				change_liege = {
-					liege = scope:attacker
-					change = scope:change
-				}
-			}
 			resolve_title_and_vassal_change = scope:change
+			# 2026-12-13 boki：直属封臣改由共用效果收编（同级以上的先夺头衔），免得同级封臣收编失败后整批自立
+			hd_tb_absorb_vassals_effect = { LIST = hd_dc_tunbing_vassals }
 			every_in_list = {
 				list = hd_dc_tunbing_pseudo_empires
 				save_temporary_scope_as = hd_dc_tunbing_pseudo_empire

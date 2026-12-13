@@ -1696,19 +1696,6 @@ hd_hb_s_feng_yuan_effect = {
 	}
 }
 # 188 生
-hd_hb_s_fufeng_ma_058_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_fufeng_ma_058 has_global_variable = hd_hb_d_fufeng_ma_058 } }
-		character:fufeng_ma_057 ?= { save_scope_as = hd_hb_father }
-		house:house_fufeng_ma ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = fufeng_ma_058 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_d_fufeng_ma_058 value = yes }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 188 生
 hd_hb_s_lean_sun_006_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_lean_sun_006 has_global_variable = hd_hb_d_lean_sun_006 } }
@@ -1990,33 +1977,6 @@ hd_hb_s_liu_feng_effect = {
 		hd_hb_spawn_effect = { ID = liu_feng }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_liu_feng value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 188 生
-hd_hb_s_liu_min_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_liu_min has_global_variable = hd_hb_d_liu_min } }
-		character:liu_bing_3 ?= { save_scope_as = hd_hb_father }
-		character:jiang_you_jun ?= { save_scope_as = hd_hb_mother }
-		house:nanyang_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = liu_min }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_d_liu_min value = yes }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 188 生
-hd_hb_s_liu_xian_4_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_liu_xian_4 has_global_variable = hd_hb_d_liu_xian_4 } }
-		character:liu_du ?= { save_scope_as = hd_hb_father }
-		house:nanyang_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = liu_xian_4 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_d_liu_xian_4 value = yes }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -30533,18 +30493,6 @@ hd_hb_s_wang_lie_effect = {
 	}
 }
 # 195 生
-hd_hb_s_wang_ling_2_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_wang_ling_2 has_global_variable = hd_hb_d_wang_ling_2 } }
-		house:uuii_book_house_79d5df9fb39f ?= { save_scope_as = hd_hb_house }
-		hd_hb_spawn_effect = { ID = wang_ling_2 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_d_wang_ling_2 value = yes }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 195 生
 hd_hb_s_wang_ling_3_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_wang_ling_3 has_global_variable = hd_hb_d_wang_ling_3 } }
@@ -45106,19 +45054,6 @@ hd_hb_s_1407827_effect = {
 	}
 }
 # 203 生
-hd_hb_s_1801892_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1801892 has_global_variable = hd_hb_d_1801892 } }
-		character:1801891 ?= { save_scope_as = hd_hb_father }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1801892 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1801892 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 203 生
 hd_hb_s_dongzu_cui_006_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_dongzu_cui_006 has_global_variable = hd_hb_d_dongzu_cui_006 } }
@@ -45749,8 +45684,8 @@ hd_hb_s_kuaiji_kong_0056_effect = {
 hd_hb_s_nanyang_liu_002_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_nanyang_liu_002 has_global_variable = hd_hb_d_nanyang_liu_002 } }
-		character:nanyang_liu_001 ?= { save_scope_as = hd_hb_father }
-		house:nanyang_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		if = { limit = { has_global_variable = hd_hb_p_anzhong_liu_017 } global_var:hd_hb_p_anzhong_liu_017 ?= { save_scope_as = hd_hb_father } } # 2026-12-13 修复包改父为刘伟、改安众刘氏
+		house:anzhong_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = nanyang_liu_002 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_nanyang_liu_002 value = this }
@@ -47652,7 +47587,7 @@ hd_hb_s_taiyuan_guo_040_effect = {
 hd_hb_s_taiyuan_wang_1_mou_2_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_1_mou_2 has_global_variable = hd_hb_d_taiyuan_wang_1_mou_2 } }
-		character:taiyuan_wang_1_mou ?= { save_scope_as = hd_hb_father }
+		character:qixian_wang_017 ?= { save_scope_as = hd_hb_father }
 		house:taiyuan_wang_1 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = taiyuan_wang_1_mou_2 }
 		scope:hd_hb_person ?= {
@@ -56887,19 +56822,6 @@ hd_hb_s_1415907_effect = {
 		hd_hb_spawn_effect = { ID = 1415907 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_1415907 value = yes }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 240 生
-hd_hb_s_1801893_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1801893 has_global_variable = hd_hb_d_1801893 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801892 } global_var:hd_hb_p_1801892 ?= { save_scope_as = hd_hb_father } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1801893 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1801893 value = this }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -71123,8 +71045,8 @@ hd_hb_s_taiyuan_wang_347_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_347 has_global_variable = hd_hb_d_taiyuan_wang_347 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_346 } global_var:hd_hb_p_taiyuan_wang_346 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_347 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house }
+		hd_hb_spawn_effect = { ID = xiapi_wang_001 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_347 value = this }
 		}
@@ -77034,19 +76956,6 @@ hd_hb_s_1406132_effect = {
 	}
 }
 # 300 生
-hd_hb_s_1801894_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1801894 has_global_variable = hd_hb_d_1801894 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801893 } global_var:hd_hb_p_1801893 ?= { save_scope_as = hd_hb_father } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1801894 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1801894 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 300 生
 hd_hb_s_bacong_li_023_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_bacong_li_023 has_global_variable = hd_hb_d_bacong_li_023 } }
@@ -82371,7 +82280,8 @@ hd_hb_s_1409095_effect = {
 hd_hb_s_anshangli_liu_000_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_anshangli_liu_000 has_global_variable = hd_hb_d_anshangli_liu_000 } }
-		house:house_anshangli_liu ?= { save_scope_as = hd_hb_house }
+		if = { limit = { has_global_variable = hd_hb_p_anshangli_liu_mou10 } global_var:hd_hb_p_anshangli_liu_mou10 ?= { save_scope_as = hd_hb_father } } # 2026-12-13 修复包补世系
+		house:house_anshangli_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = anshangli_liu_000 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_anshangli_liu_000 value = this }
@@ -90974,8 +90884,8 @@ hd_hb_s_taiyuan_wang_358_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_358 has_global_variable = hd_hb_d_taiyuan_wang_358 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_347 } global_var:hd_hb_p_taiyuan_wang_347 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_358 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_008 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_358 value = this }
 		}
@@ -92278,8 +92188,8 @@ hd_hb_s_taiyuan_wang_348_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_348 has_global_variable = hd_hb_d_taiyuan_wang_348 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_347 } global_var:hd_hb_p_taiyuan_wang_347 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_348 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_002 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_348 value = this }
 		}
@@ -97824,19 +97734,6 @@ hd_hb_s_1415865_effect = {
 	}
 }
 # 355 生
-hd_hb_s_1801895_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1801895 has_global_variable = hd_hb_d_1801895 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801894 } global_var:hd_hb_p_1801894 ?= { save_scope_as = hd_hb_father } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1801895 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1801895 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 355 生
 hd_hb_s_anding_zhang_021_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_anding_zhang_021 has_global_variable = hd_hb_d_anding_zhang_021 } }
@@ -100344,8 +100241,8 @@ hd_hb_s_taiyuan_wang_359_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_359 has_global_variable = hd_hb_d_taiyuan_wang_359 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_358 } global_var:hd_hb_p_taiyuan_wang_358 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_359 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_009 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_359 value = this }
 		}
@@ -101621,8 +101518,8 @@ hd_hb_s_taiyuan_wang_362_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_362 has_global_variable = hd_hb_d_taiyuan_wang_362 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_358 } global_var:hd_hb_p_taiyuan_wang_358 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_362 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_012 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_362 value = this }
 		}
@@ -102487,8 +102384,8 @@ hd_hb_s_taiyuan_wang_349_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_349 has_global_variable = hd_hb_d_taiyuan_wang_349 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_348 } global_var:hd_hb_p_taiyuan_wang_348 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_349 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_003 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_349 value = this }
 		}
@@ -111473,19 +111370,6 @@ hd_hb_s_1417035_effect = {
 	}
 }
 # 385 生
-hd_hb_s_1801896_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1801896 has_global_variable = hd_hb_d_1801896 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801895 } global_var:hd_hb_p_1801895 ?= { save_scope_as = hd_hb_father } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1801896 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1801896 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 385 生
 hd_hb_s_1802575_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_1802575 has_global_variable = hd_hb_d_1802575 } }
@@ -112834,8 +112718,8 @@ hd_hb_s_taiyuan_wang_350_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_350 has_global_variable = hd_hb_d_taiyuan_wang_350 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_349 } global_var:hd_hb_p_taiyuan_wang_349 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_350 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_004 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_350 value = this }
 		}
@@ -114556,8 +114440,8 @@ hd_hb_s_taiyuan_wang_351_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_351 has_global_variable = hd_hb_d_taiyuan_wang_351 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_349 } global_var:hd_hb_p_taiyuan_wang_349 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_351 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_005 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_351 value = this }
 		}
@@ -117259,8 +117143,8 @@ hd_hb_s_taiyuan_wang_363_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_363 has_global_variable = hd_hb_d_taiyuan_wang_363 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_362 } global_var:hd_hb_p_taiyuan_wang_362 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_363 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_013 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_363 value = yes }
 		}
@@ -123073,8 +122957,8 @@ hd_hb_s_taiyuan_wang_360_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_360 has_global_variable = hd_hb_d_taiyuan_wang_360 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_359 } global_var:hd_hb_p_taiyuan_wang_359 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_360 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_010 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_360 value = yes }
 		}
@@ -123326,19 +123210,6 @@ hd_hb_s_1801296_effect = {
 		hd_hb_spawn_effect = { ID = 1801296 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_1801296 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 410 生
-hd_hb_s_1801897_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1801897 has_global_variable = hd_hb_d_1801897 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801896 } global_var:hd_hb_p_1801896 ?= { save_scope_as = hd_hb_father } }
-		house:house_wuhuan_wang ?= { save_scope_as = hd_hb_house }
-		hd_hb_spawn_effect = { ID = 1801897 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1801897 value = this }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -123937,8 +123808,8 @@ hd_hb_s_taiyuan_wang_352_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_352 has_global_variable = hd_hb_d_taiyuan_wang_352 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_351 } global_var:hd_hb_p_taiyuan_wang_351 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_352 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_006 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_taiyuan_wang_352 value = this }
 		}
@@ -126657,8 +126528,8 @@ hd_hb_s_taiyuan_wang_365_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_365 has_global_variable = hd_hb_d_taiyuan_wang_365 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_350 } global_var:hd_hb_p_taiyuan_wang_350 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_365 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_015 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_365 value = yes }
 		}
@@ -126962,8 +126833,8 @@ hd_hb_s_taiyuan_wang_367_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_367 has_global_variable = hd_hb_d_taiyuan_wang_367 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_350 } global_var:hd_hb_p_taiyuan_wang_350 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_367 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_016 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_367 value = yes }
 		}
@@ -129536,8 +129407,8 @@ hd_hb_s_taiyuan_wang_368_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_368 has_global_variable = hd_hb_d_taiyuan_wang_368 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_350 } global_var:hd_hb_p_taiyuan_wang_350 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_368 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_017 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_368 value = yes }
 		}
@@ -131026,8 +130897,8 @@ hd_hb_s_taiyuan_wang_364_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_364 has_global_variable = hd_hb_d_taiyuan_wang_364 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_350 } global_var:hd_hb_p_taiyuan_wang_350 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_364 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_014 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_364 value = yes }
 		}
@@ -131595,8 +131466,8 @@ hd_hb_s_taiyuan_wang_361_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_361 has_global_variable = hd_hb_d_taiyuan_wang_361 } }
 		if = { limit = { has_global_variable = hd_hb_p_taiyuan_wang_359 } global_var:hd_hb_p_taiyuan_wang_359 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_361 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = xiapi_wang_011 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_361 value = yes }
 		}
@@ -132073,7 +131944,7 @@ hd_hb_s_wuwan_017_effect = {
 		hd_hb_spawn_effect = { ID = wuwan_017 }
 		scope:hd_hb_person ?= {
 			if = { limit = { NOT = { exists = character:wuwan_017 } } set_sexuality = heterosexual }
-			set_global_variable = { name = hd_hb_d_wuwan_017 value = yes }
+			set_global_variable = { name = hd_hb_p_wuwan_017 value = this } # 2026-12-13 改留指针：1801898 改挂其下
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -134360,7 +134231,7 @@ hd_hb_s_1801144_effect = {
 hd_hb_s_1801904_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_1801904 has_global_variable = hd_hb_d_1801904 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801897 } global_var:hd_hb_p_1801897 ?= { save_scope_as = hd_hb_father } }
+		if = { limit = { has_global_variable = hd_hb_p_wuwan_016 } global_var:hd_hb_p_wuwan_016 ?= { save_scope_as = hd_hb_father } }
 		house:house_wuhuan_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = 1801904 }
 		scope:hd_hb_person ?= {
@@ -135368,8 +135239,8 @@ hd_hb_s_taiyuan_wang_357_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_taiyuan_wang_357 has_global_variable = hd_hb_d_taiyuan_wang_357 } }
 		if = { limit = { has_global_variable = hd_hb_p_langya_wang_121 } global_var:hd_hb_p_langya_wang_121 ?= { save_scope_as = hd_hb_father } }
-		house:house_xiapi_wang ?= { save_scope_as = hd_hb_house }
-		hd_hb_spawn_effect = { ID = taiyuan_wang_357 }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house }
+		hd_hb_spawn_effect = { ID = xiapi_wang_007 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_d_taiyuan_wang_357 value = yes }
 		}
@@ -144811,7 +144682,7 @@ hd_hb_s_1801734_effect = {
 hd_hb_s_1801898_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_1801898 has_global_variable = hd_hb_d_1801898 } }
-		if = { limit = { has_global_variable = hd_hb_p_1801897 } global_var:hd_hb_p_1801897 ?= { save_scope_as = hd_hb_father } }
+		if = { limit = { has_global_variable = hd_hb_p_wuwan_017 } global_var:hd_hb_p_wuwan_017 ?= { save_scope_as = hd_hb_father } }
 		house:house_wuhuan_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_hb_spawn_effect = { ID = 1801898 }
 		scope:hd_hb_person ?= {
@@ -242010,18 +241881,6 @@ hd_hb_s_247869_effect = {
 	}
 }
 # 597 生
-hd_hb_s_247902_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_247902 has_global_variable = hd_hb_d_247902 } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 247902 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_247902 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 597 生
 hd_hb_s_anding_liang_y15_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_anding_liang_y15 has_global_variable = hd_hb_d_anding_liang_y15 } }
@@ -262930,21 +262789,6 @@ hd_hb_s_1900282_effect = {
 	}
 }
 # 628 生
-hd_hb_s_247903_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_247903 has_global_variable = hd_hb_d_247903 } }
-		if = { limit = { has_global_variable = hd_hb_p_247902 } global_var:hd_hb_p_247902 ?= { save_scope_as = hd_hb_father } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 247903 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_247903 value = this }
-			if = { limit = { has_global_variable = hd_hb_p_han_538 } global_var:hd_hb_p_han_538 ?= { save_scope_as = hd_hb_spouse } }
-			hd_hb_try_marry_effect = yes
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 628 生
 hd_hb_s_ashina_064_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_ashina_064 has_global_variable = hd_hb_d_ashina_064 } }
@@ -263061,8 +262905,6 @@ hd_hb_s_han_538_effect = {
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_hb_p_han_538 value = this }
 			if = { limit = { has_global_variable = hd_hb_p_han_518 } global_var:hd_hb_p_han_518 ?= { save_scope_as = hd_hb_spouse } }
-			hd_hb_try_marry_effect = yes
-			if = { limit = { has_global_variable = hd_hb_p_247903 } global_var:hd_hb_p_247903 ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
 			if = { limit = { has_global_variable = hd_hb_p_247904 } global_var:hd_hb_p_247904 ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
@@ -293070,18 +292912,6 @@ hd_hb_s_1400965_effect = {
 	}
 }
 # 668 生
-hd_hb_s_1401141_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1401141 has_global_variable = hd_hb_d_1401141 } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1401141 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_p_1401141 value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 668 生
 hd_hb_s_1405002_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_1405002 has_global_variable = hd_hb_d_1405002 } }
@@ -316092,19 +315922,6 @@ hd_hb_s_1400867_effect = {
 	}
 }
 # 694 生
-hd_hb_s_1401142_effect = {
-	if = {
-		limit = { NOR = { has_global_variable = hd_hb_p_1401142 has_global_variable = hd_hb_d_1401142 } }
-		if = { limit = { has_global_variable = hd_hb_p_1401141 } global_var:hd_hb_p_1401141 ?= { save_scope_as = hd_hb_father } }
-		hd_hb_dynasty_house_effect = { DYN = taiyuan_wang_dyn }
-		hd_hb_spawn_effect = { ID = 1401142 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_hb_d_1401142 value = yes }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 694 生
 hd_hb_s_1402368_effect = {
 	if = {
 		limit = { NOR = { has_global_variable = hd_hb_p_1402368 has_global_variable = hd_hb_d_1402368 } }
@@ -322552,6 +322369,98 @@ hd_hb_m_1800916_effect = {
 				else = { clear_saved_scope = hd_hb_spouse }
 			}
 		}
+	}
+}
+
+# 185 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_anzhong_liu_017_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_anzhong_liu_017 has_global_variable = hd_hb_d_anzhong_liu_017 } }
+		character:anzhong_liu_015 ?= { save_scope_as = hd_hb_father }
+		house:anzhong_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = anzhong_liu_017 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_p_anzhong_liu_017 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 190 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_anshangli_liu_mou7_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_anshangli_liu_mou7 has_global_variable = hd_hb_d_anshangli_liu_mou7 } }
+		character:anshangli_liu_mou6 ?= { save_scope_as = hd_hb_father }
+		house:house_anshangli_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = anshangli_liu_mou7 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_p_anshangli_liu_mou7 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 216 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_qixian_wang_032_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_qixian_wang_032 has_global_variable = hd_hb_d_qixian_wang_032 } }
+		character:qixian_wang_031 ?= { save_scope_as = hd_hb_father }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = qixian_wang_032 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_p_qixian_wang_032 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 220 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_anshangli_liu_mou8_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_anshangli_liu_mou8 has_global_variable = hd_hb_d_anshangli_liu_mou8 } }
+		if = { limit = { has_global_variable = hd_hb_p_anshangli_liu_mou7 } global_var:hd_hb_p_anshangli_liu_mou7 ?= { save_scope_as = hd_hb_father } }
+		house:house_anshangli_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = anshangli_liu_mou8 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_p_anshangli_liu_mou8 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 248 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_anshangli_liu_mou9_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_anshangli_liu_mou9 has_global_variable = hd_hb_d_anshangli_liu_mou9 } }
+		if = { limit = { has_global_variable = hd_hb_p_anshangli_liu_mou8 } global_var:hd_hb_p_anshangli_liu_mou8 ?= { save_scope_as = hd_hb_father } }
+		house:house_anshangli_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = anshangli_liu_mou9 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_p_anshangli_liu_mou9 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 250 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_qixian_wang_033_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_qixian_wang_033 has_global_variable = hd_hb_d_qixian_wang_033 } }
+		if = { limit = { has_global_variable = hd_hb_p_qixian_wang_032 } global_var:hd_hb_p_qixian_wang_032 ?= { save_scope_as = hd_hb_father } }
+		house:xiapi_wang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = qixian_wang_033 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_d_qixian_wang_033 value = yes }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 278 生（2026-12-13 手补：修复包新增人物）
+hd_hb_s_anshangli_liu_mou10_effect = {
+	if = {
+		limit = { NOR = { has_global_variable = hd_hb_p_anshangli_liu_mou10 has_global_variable = hd_hb_d_anshangli_liu_mou10 } }
+		if = { limit = { has_global_variable = hd_hb_p_anshangli_liu_mou9 } global_var:hd_hb_p_anshangli_liu_mou9 ?= { save_scope_as = hd_hb_father } }
+		house:house_anshangli_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_hb_spawn_effect = { ID = anshangli_liu_mou10 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_hb_p_anshangli_liu_mou10 value = this }
+		}
+		hd_hb_clear_effect = yes
 	}
 }
 
@@ -330564,6 +330473,7 @@ hd_hb_c201_effect = {
 	hd_hb_s_peifengyi_liu_067_effect = yes
 	hd_hb_s_hd_ff_wang_furen_wu_effect = yes # hd_ff
 	hd_hb_s_hd_ff_shi_xi_effect = yes # hd_ff
+	hd_hb_s_anzhong_liu_017_effect = yes
 }
 hd_hb_c202_effect = {
 	hd_hb_s_1404496_effect = yes
@@ -330621,7 +330531,6 @@ hd_hb_c203_effect = {
 hd_hb_c204_effect = {
 	hd_hb_s_fanyang_zu_013_effect = yes
 	hd_hb_s_feng_yuan_effect = yes
-	hd_hb_s_fufeng_ma_058_effect = yes
 	hd_hb_s_lean_sun_006_effect = yes
 	hd_hb_s_runan_zhou_mou_4_effect = yes
 	hd_hb_s_wujun_lu_037_effect = yes
@@ -330644,8 +330553,6 @@ hd_hb_c204_effect = {
 	hd_hb_s_jiang_xiu_effect = yes
 	hd_hb_s_li_ji_effect = yes
 	hd_hb_s_liu_feng_effect = yes
-	hd_hb_s_liu_min_effect = yes
-	hd_hb_s_liu_xian_4_effect = yes
 	hd_hb_s_lv_chang_effect = yes
 	hd_hb_s_lv_yi_effect = yes
 	hd_hb_s_peng_dan_effect = yes
@@ -331203,6 +331110,7 @@ hd_hb_c206_effect = {
 	hd_hb_s_hd_ff_ji_mu_effect = yes # hd_ff
 	hd_hb_s_hd_ff_cao_mao_effect = yes # hd_ff
 	hd_hb_s_hd_ff_zhu_zan_effect = yes # hd_ff
+	hd_hb_s_anshangli_liu_mou7_effect = yes
 }
 hd_hb_c207_effect = {
 	hd_hb_s_guiyang_luo_yan_effect = yes
@@ -333027,7 +332935,6 @@ hd_hb_c211_effect = {
 	hd_hb_s_wang_liang_2_effect = yes
 	hd_hb_s_wang_liang_4_effect = yes
 	hd_hb_s_wang_lie_effect = yes
-	hd_hb_s_wang_ling_2_effect = yes
 	hd_hb_s_wang_ling_3_effect = yes
 	hd_hb_s_wang_mai_effect = yes
 	hd_hb_s_wang_mao_effect = yes
@@ -334257,7 +334164,6 @@ hd_hb_c218_effect = {
 hd_hb_c219_effect = {
 	hd_hb_s_1403632_effect = yes
 	hd_hb_s_1407827_effect = yes
-	hd_hb_s_1801892_effect = yes
 	hd_hb_s_dongzu_cui_006_effect = yes
 	hd_hb_s_peifengyi_liu_069_effect = yes
 	hd_hb_s_taiyuan_wen_003_effect = yes
@@ -334621,6 +334527,7 @@ hd_hb_c232_effect = {
 	hd_hb_s_wang_sui_2_effect = yes
 	hd_hb_s_wu_gang_effect = yes
 	hd_hb_s_yingchuan_guo_017_effect = yes
+	hd_hb_s_qixian_wang_032_effect = yes
 }
 hd_hb_c233_effect = {
 	hd_hb_s_1407863_effect = yes
@@ -334730,6 +334637,7 @@ hd_hb_c236_effect = {
 	hd_hb_s_yang_xin_effect = yes
 	hd_hb_s_yingchuan_guo_018_effect = yes
 	hd_hb_s_hd_ff_sun_xie_effect = yes # hd_ff
+	hd_hb_s_anshangli_liu_mou8_effect = yes
 }
 hd_hb_c237_effect = {
 	hd_hb_s_1403633_effect = yes
@@ -335267,7 +335175,6 @@ hd_hb_c256_effect = {
 	hd_hb_s_1408829_effect = yes
 	hd_hb_s_1409118_effect = yes
 	hd_hb_s_1415907_effect = yes
-	hd_hb_s_1801893_effect = yes
 	hd_hb_s_1802155_effect = yes
 	hd_hb_s_1802338_effect = yes
 	hd_hb_s_1804178_effect = yes
@@ -335498,6 +335405,7 @@ hd_hb_c264_effect = {
 	hd_hb_s_xiangxian_liu_008_effect = yes
 	hd_hb_s_yingchuan_yu_008_effect = yes
 	hd_hb_s_pingyi_li_005_effect = yes
+	hd_hb_s_anshangli_liu_mou9_effect = yes
 }
 hd_hb_c265_effect = {
 	hd_hb_s_congtingli_liu_004_effect = yes
@@ -335592,6 +335500,7 @@ hd_hb_c266_effect = {
 	hd_hb_s_yu_pu_effect = yes
 	hd_hb_s_zhang_chang_3_effect = yes
 	hd_hb_s_zuo_si_effect = yes
+	hd_hb_s_qixian_wang_033_effect = yes
 }
 hd_hb_c267_effect = {
 	hd_hb_s_1403640_effect = yes
@@ -336375,6 +336284,7 @@ hd_hb_c294_effect = {
 	hd_hb_s_runan_zhou_040_effect = yes
 	hd_hb_s_henei_sima_056_effect = yes
 	hd_hb_s_nanyang_han_022_effect = yes
+	hd_hb_s_anshangli_liu_mou10_effect = yes
 }
 hd_hb_c295_effect = {
 	hd_hb_s_1404295_effect = yes
@@ -336958,7 +336868,6 @@ hd_hb_c315_effect = {
 hd_hb_c316_effect = {
 	hd_hb_s_1405239_effect = yes
 	hd_hb_s_1406132_effect = yes
-	hd_hb_s_1801894_effect = yes
 	hd_hb_s_bacong_li_023_effect = yes
 	hd_hb_s_bacong_li_037_effect = yes
 	hd_hb_s_changli_murong_010_effect = yes
@@ -338649,7 +338558,6 @@ hd_hb_c370_effect = {
 hd_hb_c371_effect = {
 	hd_hb_s_1406137_effect = yes
 	hd_hb_s_1415865_effect = yes
-	hd_hb_s_1801895_effect = yes
 	hd_hb_s_anding_zhang_021_effect = yes
 	hd_hb_s_bohai_qiu_004_effect = yes
 	hd_hb_s_boling_cui_liufang2_effect = yes
@@ -339748,7 +339656,6 @@ hd_hb_c401_effect = {
 	hd_hb_s_1415201_effect = yes
 	hd_hb_s_1415831_effect = yes
 	hd_hb_s_1417035_effect = yes
-	hd_hb_s_1801896_effect = yes
 	hd_hb_s_1802575_effect = yes
 	hd_hb_s_changli_murong_031_effect = yes
 	hd_hb_s_changli_murong_058_effect = yes
@@ -340702,7 +340609,6 @@ hd_hb_c426_effect = {
 	hd_hb_s_1801156_effect = yes
 	hd_hb_s_1801160_effect = yes
 	hd_hb_s_1801296_effect = yes
-	hd_hb_s_1801897_effect = yes
 	hd_hb_s_1802160_effect = yes
 	hd_hb_s_1802503_effect = yes
 	hd_hb_s_1900035_effect = yes
@@ -350064,7 +349970,6 @@ hd_hb_c613_effect = {
 	hd_hb_s_1900244_effect = yes
 	hd_hb_s_247804_effect = yes
 	hd_hb_s_247869_effect = yes
-	hd_hb_s_247902_effect = yes
 	hd_hb_s_anding_liang_y15_effect = yes
 	hd_hb_s_beiyan_0082_effect = yes
 	hd_hb_s_bulugu_072_effect = yes
@@ -351709,7 +351614,6 @@ hd_hb_c644_effect = {
 	hd_hb_s_1803935_effect = yes
 	hd_hb_s_1803983_effect = yes
 	hd_hb_s_1900282_effect = yes
-	hd_hb_s_247903_effect = yes
 	hd_hb_s_ashina_064_effect = yes
 	hd_hb_s_beiyan_0088_effect = yes
 	hd_hb_s_changli_doulu_029_effect = yes
@@ -354077,7 +353981,6 @@ hd_hb_c683_effect = {
 }
 hd_hb_c684_effect = {
 	hd_hb_s_1400965_effect = yes
-	hd_hb_s_1401141_effect = yes
 	hd_hb_s_1405002_effect = yes
 	hd_hb_s_1406410_effect = yes
 	hd_hb_s_1406975_effect = yes
@@ -355879,7 +355782,6 @@ hd_hb_c709_effect = {
 }
 hd_hb_c710_effect = {
 	hd_hb_s_1400867_effect = yes
-	hd_hb_s_1401142_effect = yes
 	hd_hb_s_1402368_effect = yes
 	hd_hb_s_1402643_effect = yes
 	hd_hb_s_1403207_effect = yes
@@ -359919,6 +359821,13 @@ hd_hb_dispatch_now_effect = {
 hd_hb_validator_marks_effect = {
 	if = {
 		limit = { always = no }
+		set_global_variable = { name = hd_hb_d_anzhong_liu_017 value = scope:hd_hb_person }
+		set_global_variable = { name = hd_hb_d_anshangli_liu_mou7 value = scope:hd_hb_person }
+		set_global_variable = { name = hd_hb_d_qixian_wang_032 value = scope:hd_hb_person }
+		set_global_variable = { name = hd_hb_d_anshangli_liu_mou8 value = scope:hd_hb_person }
+		set_global_variable = { name = hd_hb_d_anshangli_liu_mou9 value = scope:hd_hb_person }
+		set_global_variable = { name = hd_hb_p_qixian_wang_033 value = scope:hd_hb_person }
+		set_global_variable = { name = hd_hb_d_anshangli_liu_mou10 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_10147002 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_10147007 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_10147008 value = scope:hd_hb_person }
@@ -359992,7 +359901,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_d_1400962 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1400963 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1400964 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1401141 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1401367 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1401417 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1401418 value = scope:hd_hb_person }
@@ -361823,12 +361731,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_d_1801778 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1801779 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1801780 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1801892 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1801893 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1801894 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1801895 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1801896 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_1801897 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1801898 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1801899 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_1801904 value = scope:hd_hb_person }
@@ -362561,8 +362463,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_d_247897 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_247900 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_247901 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_247902 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_d_247903 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_247904 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_247905 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_d_247924 value = scope:hd_hb_person }
@@ -371854,7 +371754,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_1400952 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_1400965 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_1400966 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_p_1401142 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_1401368 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_1401419 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_1401778 value = scope:hd_hb_person }
@@ -376288,7 +376187,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_fufeng_lu_006 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_fufeng_ma_052 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_fufeng_ma_054 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_p_fufeng_ma_058 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_fufeng_ma_072 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_fufeng_ma_079 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_fufeng_ma_080 value = scope:hd_hb_person }
@@ -379613,7 +379511,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_liu_mao_3 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_meng value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_mi_2 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_p_liu_min value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_mu_2 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_nan_he value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_ning value = scope:hd_hb_person }
@@ -379646,7 +379543,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_liu_wu value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_xia value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_xia_2 value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_p_liu_xian_4 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_xian_5 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_xian_6 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_liu_xian_7 value = scope:hd_hb_person }
@@ -382308,7 +382204,6 @@ hd_hb_validator_marks_effect = {
 		set_global_variable = { name = hd_hb_p_wang_liang_2 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_wang_liang_4 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_wang_lie value = scope:hd_hb_person }
-		set_global_variable = { name = hd_hb_p_wang_ling_2 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_wang_ling_3 value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_wang_mai value = scope:hd_hb_person }
 		set_global_variable = { name = hd_hb_p_wang_mao value = scope:hd_hb_person }

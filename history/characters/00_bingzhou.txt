@@ -1,5 +1,5 @@
 ﻿##并州
-#1.太原高氏 2.太原郭氏 3.太原晋阳王氏 4.太原祁县王氏 5.太原温氏 6.太原孙氏 7.五原吕氏 8.云中张氏
+#1.太原高氏 2.太原郭氏 3.太原晋阳王氏 4.太原祁县王氏（下邳王氏） 5.太原温氏 6.太原孙氏 7.五原吕氏 8.云中张氏
 
 #太原高氏
 
@@ -56,7 +56,6 @@ taiyuan_guo_003 = { #郭淮，字伯济 征西将军，都督雍凉诸军事 车
 	trait = diligent
 	trait = patient
 	trait = brave
-	195.1.1 = { add_spouse = taiyuan_wang_1_wang_shi } #并自 guo_huai
 }
 taiyuan_guo_004 = {#郭配，字仲南 曹魏城阳太守
 	dynasty_house = taiyuan_guo #太原郭氏
@@ -547,7 +546,7 @@ qixian_wang_003 = { #王弘/隗 字长文 弘农太守
 	}
 }
 wang_duan={#王段
-	name="uuii_book_wang_duan_name" #段
+	name="段" #段
 	trait = historical_character
 	dynasty_house="qixian_wang" #太原祁县王氏
 	father = qixian_wang_002
@@ -645,7 +644,7 @@ qixian_wang_008 = { #王晨
 	trait = historical_character
 	culture = bingzhou
 	rite = jingxue
-	father = wang_duan
+	father = qixian_wang_003
 	#birth and death dates unknown
 	160.1.1 = { birth = yes }
 	241.1.1 = { death = yes }
@@ -662,7 +661,7 @@ qixian_wang_009 = { #王凌 魏扬州刺史
 	trait = historical_character
 	culture = bingzhou
 	rite = jingxue
-	father = wang_duan
+	father = qixian_wang_003
 	trait = education_martial_3
 	trait = ambitious
 	trait = brave
@@ -678,7 +677,7 @@ qixian_wang_010 = { #王氏
 	trait = historical_character
 	culture = bingzhou
 	rite = jingxue
-	father = wang_duan
+	father = qixian_wang_003
 	#spouse = 太原郭淮
 	female = yes
 	#birth and death dates unknown
@@ -917,13 +916,232 @@ qixian_wang_030 = { #王氏 令狐愚母
 	trait = historical_character
 	culture = bingzhou
 	rite = jingxue
-	father = wang_duan
+	father = qixian_wang_003
 	#spouse = 太原令狐某
 	female = yes
 	#birth and death dates unknown
 	177.1.1 = { birth = yes }
 	222.1.1 = { death = yes }
 }
+# 下邳王氏
+#王玄谟字彦德，太原祁人也。六世祖宏，河东太守、绵竹侯，以从叔司徒允之难，弃官北居新兴，仍为新兴、雁门太守。
+qixian_wang_031 = { #王宏 河东太守、绵竹侯
+	dynasty_house = xiapi_wang #下邳王氏
+	name = "Hong_5B8F"
+	trait = historical_character
+	culture = bingzhou
+	rite = jingxue
+	father = wang_duan
+	#birth and death dates unknown
+	176.1.1 = { birth = yes }
+	228.1.1 = { death = yes }
+}
+qixian_wang_032 = { #王某
+	dynasty_house = xiapi_wang #下邳王氏
+	name = "Huo_66D3" #随机
+	trait = historical_character
+	culture = bingzhou
+	rite = jingxue
+	father = qixian_wang_031
+	#birth and death dates unknown
+	216.1.1 = { birth = yes }
+	261.1.1 = { death = yes }
+}
+qixian_wang_033 = { #王某
+	dynasty_house = xiapi_wang #下邳王氏
+	name = "Li_9E97" #随机
+	trait = historical_character
+	culture = bingzhou
+	rite = jingxue
+	father = qixian_wang_032
+	#birth and death dates unknown
+	250.1.1 = { birth = yes }
+	301.1.1 = { death = yes }
+}
+xiapi_wang_001 = { # 王寓
+	name = "Yu_5BD3"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = taiyuan_wang_346
+	trait = historical_character
+	281.1.1 = { birth = yes }
+	337.1.1 = { death = yes }
+}
+xiapi_wang_002 = { # 王罕 上谷太守
+	name = "Han_7F55"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_001
+	trait = historical_character
+	314.1.1 = { birth = yes }
+	390.1.1 = { death = yes }
+}
+xiapi_wang_003 = { # 王秀
+	name = "Xiu_79C0"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_002
+	trait = historical_character
+	346.1.1 = { birth = yes }
+	403.1.1 = { death = yes }
+}
+xiapi_wang_004 = { # 王玄谟字彦德
+	name = "Xuanmo_7384_8B28"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_003
+	trait = historical_character
+	388.1.1 = { birth = yes }
+	468.4.7 = { death = yes }
+}
+
+xiapi_wang_005 = { # 王玄则 Wang Xuanze, courtesy name 王彦法 Wang Yanfa. Second son of Wang Xiu. (中说/文中子世家) 太仆、国子博士 during Liu Song. (中说/文中子世家)
+	name = "Xuanze_7384_5247"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_003
+	trait = historical_character
+	391.1.1 = { birth = yes }
+	455.1.1 = { death = yes }
+}
+
+xiapi_wang_006 = { # 王焕 Wang Huan. Son of Wang Xuanze. (中说/文中子世家) 江州刺史 at some point. (中说/文中子世家)
+	name = "Huan_7165"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_005
+	trait = historical_character
+	410.1.1 = { birth = yes }
+	476.1.1 = { death = yes }
+}
+
+xiapi_wang_007 = { # 王缋 Wang Hui. Eldest son of Wang Shen, succeeded grandfather. (宋书/卷76)
+	name = "Hui_7E62"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = langya_wang_121
+	trait = historical_character
+	432.1.1 = { birth = yes }
+	481.1.1 = { death = yes }
+}
+
+xiapi_wang_008 = { # 王宰 Wang Zai. Father of Wang Rui. (南齐书/卷27) 北地太守 during Southern Yan. (南齐书/卷27)
+	name = "Zai_5BB0"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_001
+	trait = historical_character
+	337.1.1 = { birth = yes }
+	401.1.1 = { death = yes }
+}
+
+xiapi_wang_009 = { # 王蕤 Wang Rui. Son of Wang Zai. (南齐书/卷27) Older uncle of Wang Xuanmo. (宋书/卷76) 东莞太守 at some point. (南齐书/卷27)
+	name = "Rui_8564"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_008
+	trait = historical_character
+	360.1.1 = { birth = yes }
+	430.1.1 = { death = yes }
+}
+
+xiapi_wang_010 = { # 王玄载 Wang Xuanzai, courtesy name 王彦休 Wang Yanxiu. Son of Wang Rui. (南齐书/卷27) In 467.5.16 made 徐州刺史. (宋书/卷8) Later made 山阳、东海二郡太守. (南齐书/卷27) In 469 made 督青、兖二州刺史, 东海郡太守. (南齐书/卷27) In 471 made 徐州，督徐兖二州、钟离太守. (南齐书/卷27) Later made 历阳太守. (南齐书/卷27) 历阳太守 until 472.1.9, on that day made 南豫州刺史. (宋书/卷8) 抚军司马 until 473.11.14, on that day made 梁、南秦二州刺史. (宋书/卷9) 梁、南秦二州刺史 until 476.3.3, on that day made 益州刺史 and 建宁太守. (宋书/卷9 and 南齐书/卷27) In 479 made 左民尚书. (南齐书/卷27) Later made 行南兖州事. 光禄大夫 until 482.3.10, on that day made 兖州刺史. (南齐书/卷3)
+	name = "Xuanzai_7384_8F09"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_009
+	trait = historical_character
+	409.1.1 = { birth = yes }
+	484.1.1 = { death = yes }
+}
+
+xiapi_wang_011 = { # 王玄邈 Wang Xuanmiao, courtesy name 王彦远 Wang Yanyuan. Younger brother of Wang Xuanzai. (南齐书/卷27) In 466 made 清河广川二郡太守，幽州刺史. (南齐书/卷27) When Shen Wenxiu rebelled (466.2.8) made 青州刺史. (南齐书/卷27) In 升明 era made 太山太守. (南齐书/卷27) In 479.2.15 made 梁、南秦二州刺史. (宋书/卷76) Later made 长沙王后军司马、南东海太守. (南齐书/卷27) On Shizu's enthronment made 豫章王太尉司马、临川内史. (南齐书/卷27) In 489.4.19 made 兖州刺史. (南齐书/卷3) In 490 made 徐州刺史. (南齐书/卷27) 徐州刺史 until 492. (南齐书/卷27)  右衞将军 until 492.2.14, on that day made 北徐州刺史. (南齐书/卷3) On Zhaoye's enthronment (493.8.27) made 历阳南谯二郡太守. (南齐书/卷27) On Zhaoye's enthronment (493.8.27) made 历阳南谯二郡太守. (南齐书/卷27) until 494. (南齐书/卷27) In 494.12.5 made 南兖州刺史. (南齐书/卷6)
+	name = "Xuanmiao_7384_9088"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_009
+	trait = historical_character
+	426.1.1 = { birth = yes }
+	497.1.1 = { death = yes }
+}
+
+xiapi_wang_012 = { # unnamed father of Wang Xuanxiang
+	name = "Biao_6A19"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_008
+	trait = historical_character
+	363.1.1 = { birth = yes }
+	417.1.1 = { death = yes }
+}
+
+xiapi_wang_013 = { # 王玄象 Wang Xuanxiang. 从弟 of Wang Xuanmo. (南史/卷16) 下邳太守 at some point. (南史/卷16)
+	name = "Xuanxiang_7384_8C61"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_012
+	trait = historical_character
+	397.1.1 = { birth = yes }
+	465.1.1 = { death = yes }
+}
+
+xiapi_wang_014 = { # 王昙善 Wang Tanshan. Son of Wang Xuanmo. (资治通鉴/卷131)
+	name = "Tanshan_66C7_5584"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_004
+	trait = historical_character
+	425.1.1 = { birth = yes }
+	473.1.1 = { death = yes }
+}
+
+xiapi_wang_015 = { # 太原王氏 Lady Wang. Daughter of Wang Xuanmo, married 韦希真. (宋书/卷571)
+	name = "hdvm_777F" # 原名「某」，2026-11-29 按词库补名
+	female = yes
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_004
+	416.1.1 = { birth = yes }
+	466.1.1 = { death = yes }
+}
+
+xiapi_wang_016 = { # 王宽 Wang Kuan. Older brother of Wang Zhan. (南齐书/卷27) In 466 made 随郡太守. (南史/卷16)
+	name = "Kuan_5BEC"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_004
+	trait = historical_character
+	417.1.1 = { birth = yes }
+	485.1.1 = { death = yes }
+}
+
+xiapi_wang_017 = { # 王瞻 Wang Zhan, courtesy name 王明远 Wang Mingyuan or 王叔鸾 Wang Shuluan. Son of Wang Xuanmo. (南齐书/卷27) In 479 made 永嘉太守. (南齐书/卷27)
+	name = "Zhan_77BB"
+	dynasty_house = xiapi_wang #下邳王氏
+	culture = han
+	rite = jingxue
+	father = xiapi_wang_004
+	trait = historical_character
+	422.1.1 = { birth = yes }
+	481.1.1 = { death = yes }
+}
+
 ##太原晋阳王氏
 #《晋书·王昶传》：其为兄子及子作名字，皆依谦实，以见其意，故兄子默字处静，沈字处道，其子浑字玄冲，深字道冲
 #王默应为王沈早逝兄长，即王柔之子

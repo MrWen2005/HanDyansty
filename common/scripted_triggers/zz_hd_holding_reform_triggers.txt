@@ -1,0 +1,61 @@
+﻿# HD 2026-12-13 地产大修（hd_hr_）：封建化默认城市、伯爵领首都城市可改建城堡、天朝下城市封臣跟随领主政体
+# 用户定案：只对能有效持有城市的政体生效（天朝及其他行政制）；封建、宗族、部落等照原版
+
+# Scope：角色。能有效持有城市地产的政体（天朝制 mechanic_type = administrative；原版行政制、科举制、草原行政、律令同属此类，valid_holdings 都含 city_holding）
+hd_hr_city_valid_holder_trigger = {
+	government_has_mechanic = administrative
+}
+
+# Scope：角色。天朝领主手下、以城市为主头衔治所的共和制封臣（引擎按城市给新领主共和制，登封世族刷屏存档已证实）
+hd_hr_city_vassal_needs_liege_gov_trigger = {
+	is_ruler = yes
+	has_government = republic_government
+	is_independent_ruler = no
+	exists = liege
+	liege = { government_has_flag = government_is_celestial }
+	highest_held_title_tier <= tier_county
+	primary_title ?= {
+		is_noble_family_title = no
+		title_province ?= { has_holding_type = city_holding }
+	}
+}
+
+# Scope：伯爵领头衔。可由「地产封建化」改建为城堡的城市：伯爵领首都为城市
+hd_hr_city_capital_convertible_trigger = {
+	tier = tier_county
+	title_province ?= { has_holding_type = city_holding }
+}
+
+# Scope：伯爵领头衔。AI 改建堡垒的候选：首都为城市，且本县尚无城堡
+hd_hr_ai_fortress_candidate_trigger = {
+	hd_hr_city_capital_convertible_trigger = yes
+	NOT = {
+		any_county_province = { has_holding_type = castle_holding }
+	}
+}
+
+# Scope：伯爵领头衔。边境：与外国接壤
+hd_hr_ai_border_county_trigger = {
+	any_neighboring_county = {
+		NOT = { holder.top_liege ?= $RULER$.top_liege }
+	}
+}
+
+# Scope：伯爵领头衔。前线：与交战中的敌国接壤
+hd_hr_ai_frontline_county_trigger = {
+	$RULER$ = { is_at_war = yes }
+	any_neighboring_county = {
+		holder.top_liege ?= { is_at_war_with = $RULER$.top_liege }
+	}
+}
+
+# Scope：伯爵领头衔。险要地形（首都所在省）
+hd_hr_ai_rugged_county_trigger = {
+	title_province = {
+		OR = {
+			terrain = mountains
+			terrain = desert_mountains
+			terrain = hills
+		}
+	}
+}

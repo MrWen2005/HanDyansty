@@ -1339,7 +1339,14 @@ minister_project_culture = {
 							}
 						}
 						title_province = {
-							set_holding_type = castle_holding
+							# HD 2026-12-13 地产大修：持有人为天朝等行政制时改城市，其余照原版改城堡
+							if = {
+								limit = { barony.holder ?= { hd_hr_city_valid_holder_trigger = yes } }
+								set_holding_type = city_holding
+							}
+							else = {
+								set_holding_type = castle_holding
+							}
 						}
 					}
 				}

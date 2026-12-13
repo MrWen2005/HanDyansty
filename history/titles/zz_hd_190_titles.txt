@@ -46,7 +46,7 @@ d_changshan = { 190.1.1 = { holder = zhang_yan_7 liege = 0 } } # 常山
 d_chemou = { 190.1.1 = { holder = wj_184_county_c_uuii_p_176 } } # 车牟
 d_chenguo = { 190.1.1 = { holder = luo_jun liege = 0 government = celestial_government } } # 陈国
 d_chengyang = { 190.1.1 = { liege = 0 } } # 城阳
-d_chenliu = { 190.1.1 = { holder = 0 liege = 0 } } # 济阳
+d_chenliu = { 190.1.1 = { liege = 0 } } # 济阳
 d_chenliu_yuzhou = { 190.1.1 = { liege = 0 } } # 陈留
 d_daifang = { 190.1.1 = { liege = 0 } } # 带方
 d_daijun = { 190.1.1 = { holder = 0 liege = 0 } } # 代
@@ -84,7 +84,7 @@ d_hepu = { 190.1.1 = { holder = shi_xie liege = k_uuii_jiaozhou } } # 合浦
 d_hepu_jiaozhou = { 190.1.1 = { holder = shi_xie } } # 宁海
 d_hexixianbei_liangzhou = { 190.1.1 = { liege = 0 } } # 河西鲜卑
 d_huainan = { 190.1.1 = { holder = chen_wen } } # 淮南
-d_huainan_yuzhou = { 190.1.1 = { holder = 0 liege = 0 } } # 淮北
+d_huainan_yuzhou = { 190.1.1 = { liege = 0 } } # 淮北
 d_huaiyin = { 190.1.1 = { liege = 0 } } # 淮阴
 d_jianan = { 190.1.1 = { holder = 0 liege = 0 } } # 建安
 d_jianan_yangzhou = { 190.1.1 = { holder = 0 liege = 0 } } # 建安
@@ -107,7 +107,7 @@ d_lelang = { 190.1.1 = { holder = gong_sun_du liege = 0 } } # 乐浪
 d_leling = { 190.1.1 = { holder = yuan_shao liege = 0 } } # 无棣
 d_leling_qingzhou = { 190.1.1 = { liege = 0 } } # 乐陵
 d_leping_jizhou = { 190.1.1 = { holder = zhang_yan_7 liege = 0 } } # 乐平
-d_liangguo = { 190.1.1 = { holder = 0 liege = 0 } } # 梁
+d_liangguo = { 190.1.1 = { holder = hd_fictional_governor_d_hexixianbei_184 liege = 0 } } # 梁
 d_liaodong = { 190.1.1 = { holder = gong_sun_du liege = 0 } } # 辽东
 d_liaoxi = { 190.1.1 = { holder = gong_sun_zan liege = 0 } }
 d_linchuan = { 190.1.1 = { holder = 0 liege = 0 } } # 临川
@@ -125,6 +125,7 @@ d_lujun = { 190.1.1 = { holder = hd_fill_190_d_lujun liege = 0 } } # 鲁
 d_luling = { 190.1.1 = { holder = hd_fill_190_d_luling liege = 0 } } # 庐陵
 d_luoyang = { 190.1.1 = { holder = liu_xie } } # 洛阳
 d_nanan = { 190.1.1 = { holder = 0 liege = 0 } } # 南安
+d_nandun = { 190.1.1 = { holder = hd_fictional_governor_d_zangke_jingzhou_184 } } # 南顿
 d_nanhai = { 190.1.1 = { holder = zhu_fu liege = k_uuii_jiaozhou } } # 南海
 d_nanhai_jiangzhou = { 190.1.1 = { holder = 0 liege = 0 } } # 揭阳
 d_nanjun = { 190.1.1 = { holder = liu_biao } } # 南
@@ -143,7 +144,10 @@ d_qianwei = { 190.1.1 = { holder = 0 liege = 0 } } # 犍为
 d_qiaojun = { 190.1.1 = { holder = hd_fictional_governor_d_henan_yanzhou_184 liege = 0 } } # 谯
 d_qichun = { 190.1.1 = { holder = 0 liege = 0 } } # 蕲春
 d_qiguo = { 190.1.1 = { liege = 0 } } # 齐
-d_runan = { 190.1.1 = { holder = 0 liege = 0 } } # 汝南
+d_rongyang = { 190.1.1 = { holder = ren_jun liege = h_china } } # 荣阳
+d_runan = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1662 liege = 0 } } # 汝南
+d_ruyang = { 190.1.1 = { holder = hd_fictional_governor_d_yinping_184 } } # 汝阳
+d_ruyin = { 190.1.1 = { holder = hd_fictional_governor_d_xinggu_184 } } # 汝阴
 d_shangdang = { 190.1.1 = { liege = 0 } } # 上党
 d_shangdang_sili = { 190.1.1 = { liege = 0 } } # 阳阿
 d_shanggu = { 190.1.1 = { holder = 0 liege = 0 } } # 上谷
@@ -411,10 +415,10 @@ c_uuii_p_1599 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1599 liege = 0 } } #
 c_uuii_p_1611 = { 190.1.1 = { holder = kong_zhou } } # 阳翟
 c_uuii_p_1613 = { 190.1.1 = { holder = kong_zhou liege = d_xiangcheng } } # 襄城
 c_uuii_p_1619 = { 190.1.1 = { holder = kong_zhou liege = d_xiangcheng } } # 西华
-c_uuii_p_1620 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1620 liege = 0 } } # 召陵
-c_uuii_p_1623 = { 190.1.1 = { liege = 0 } } # 征羌
-c_uuii_p_1624 = { 190.1.1 = { liege = 0 } } # 汝阳
-c_uuii_p_1626 = { 190.1.1 = { liege = 0 } } # 上蔡
+c_uuii_p_1620 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1620 liege = d_ruyang } } # 召陵
+c_uuii_p_1623 = { 190.1.1 = { liege = d_ruyang } } # 征羌
+c_uuii_p_1624 = { 190.1.1 = { liege = d_ruyang } } # 汝阳
+c_uuii_p_1626 = { 190.1.1 = { liege = d_ruyang } } # 上蔡
 c_uuii_p_1632 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1632 } } # 梁
 c_uuii_p_1636 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1636 } } # 鲁阳
 c_uuii_p_1638 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1638 } } # 舞阳
@@ -422,23 +426,15 @@ c_uuii_p_1642 = { 190.1.1 = { holder = yuan_shu } } # 犨
 c_uuii_p_1644 = { 190.1.1 = { holder = yuan_shu } } # 叶
 c_uuii_p_1646 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1646 } } # 昆阳
 c_uuii_p_1651 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1651 } } # 郾
-c_uuii_p_1656 = { 190.1.1 = { liege = 0 } } # 定颍
-c_uuii_p_1659 = { 190.1.1 = { liege = 0 } } # 灈阳
 c_uuii_p_166 = { 190.1.1 = { liege = 0 } } # 布山
-c_uuii_p_1661 = { 190.1.1 = { liege = 0 } } # 吴房
-c_uuii_p_1662 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1662 liege = 0 } } # 阳安
-c_uuii_p_1664 = { 190.1.1 = { liege = 0 } } # 西平
-c_uuii_p_1667 = { 190.1.1 = { liege = 0 } } # 富陂
-c_uuii_p_1677 = { 190.1.1 = { liege = 0 } } # 固始
-c_uuii_p_1680 = { 190.1.1 = { liege = 0 } } # 平舆
+c_uuii_p_1662 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1662 } } # 阳安
+c_uuii_p_1667 = { 190.1.1 = { liege = d_ruyin } } # 富陂
+c_uuii_p_1677 = { 190.1.1 = { liege = d_ruyin } } # 固始
+c_uuii_p_1680 = { 190.1.1 = { liege = d_nandun } } # 平舆
 c_uuii_p_1681 = { 190.1.1 = { holder = liu_pi liege = d_xincai } } # 新蔡
 c_uuii_p_1686 = { 190.1.1 = { holder = liu_pi liege = d_xincai } } # 褒信
 c_uuii_p_1688 = { 190.1.1 = { holder = liu_pi liege = d_xincai } } # 新息
-c_uuii_p_1690 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1690 liege = 0 } } # 安成
-c_uuii_p_1691 = { 190.1.1 = { liege = 0 } } # 安阳
-c_uuii_p_1693 = { 190.1.1 = { liege = 0 } } # 慎阳
-c_uuii_p_1696 = { 190.1.1 = { liege = 0 } } # 北宜春
-c_uuii_p_1699 = { 190.1.1 = { liege = 0 } } # 朗陵
+c_uuii_p_1690 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_1690 } } # 安成
 c_uuii_p_170 = { 190.1.1 = { liege = d_chemou } } # 牟平
 c_uuii_p_1706 = { 190.1.1 = { holder = yuan_shu } } # 堵阳
 c_uuii_p_1707 = { 190.1.1 = { holder = yuan_shu } } # 雉
@@ -562,17 +558,14 @@ c_uuii_p_2262 = { 190.1.1 = { holder = zhang_chao } } # 海安
 c_uuii_p_2277 = { 190.1.1 = { holder = runan_ying_012 } } # 梁甫
 c_uuii_p_2278 = { 190.1.1 = { holder = runan_ying_012 } } # 卞
 c_uuii_p_2289 = { 190.1.1 = { holder = tao_qian liege = d_lanling } } # 襄贵
-c_uuii_p_2292 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2292 liege = 0 } } # 仲奿
+c_uuii_p_2292 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2292 } } # 仲奿
 c_uuii_p_2297 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2297 liege = d_longkang } } # 太丘
 c_uuii_p_2314 = { 190.1.1 = { holder = hd_fictional_governor_d_peiguo_184 } } # 丰
-c_uuii_p_2317 = { 190.1.1 = { liege = 0 } } # 蒙
+c_uuii_p_2317 = { 190.1.1 = { liege = d_liangguo } } # 蒙
 c_uuii_p_2322 = { 190.1.1 = { liege = 0 } } # 房陵
-c_uuii_p_2323 = { 190.1.1 = { liege = 0 } } # 东昏
 c_uuii_p_2339 = { 190.1.1 = { holder = zhang_miao } } # 尉氏
 c_uuii_p_2340 = { 190.1.1 = { holder = kong_zhou } } # 长平
 c_uuii_p_2342 = { 190.1.1 = { holder = zhang_miao } } # 圉
-c_uuii_p_2356 = { 190.1.1 = { liege = 0 } } # 思善
-c_uuii_p_2359 = { 190.1.1 = { liege = 0 } } # 慎
 c_uuii_p_2371 = { 190.1.1 = { holder = cao_cao liege = 0 } } # 己吾
 c_uuii_p_2372 = { 190.1.1 = { liege = d_longkang } } # 拓
 c_uuii_p_2373 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2373 liege = d_longkang } } # 鄢
@@ -580,8 +573,9 @@ c_uuii_p_2376 = { 190.1.1 = { liege = d_longkang } } # 苦
 c_uuii_p_238 = { 190.1.1 = { holder = zhang_yan_7 } } # 井泾
 c_uuii_p_239 = { 190.1.1 = { holder = zhang_yan_7 } } # 蒲吾
 c_uuii_p_2425 = { 190.1.1 = { liege = d_zhongli } } # 东阳
-c_uuii_p_2430 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2430 } } # 京
-c_uuii_p_2432 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2432 liege = 0 } } # 冤句
+c_uuii_p_2430 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2430 liege = d_rongyang } } # 京
+c_uuii_p_2432 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2432 } } # 冤句
+c_uuii_p_2442 = { 190.1.1 = { liege = d_rongyang } } # 索
 c_uuii_p_2448 = { 190.1.1 = { holder = hd_fictional_governor_d_xiabeidi_184 } } # 富平
 c_uuii_p_2453 = { 190.1.1 = { holder = niu_fu } } # 闻喜
 c_uuii_p_2457 = { 190.1.1 = { holder = guo_da_xian } } # 蒲子
@@ -638,12 +632,11 @@ c_uuii_p_2835 = { 190.1.1 = { holder = runan_ying_012 } } # 华
 c_uuii_p_284 = { 190.1.1 = { holder = ze_rong liege = d_xiapei } } # 下邳
 c_uuii_p_2840 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2840 } } # 掖
 c_uuii_p_2843 = { 190.1.1 = { holder = yingchuan_li_009 } } # 刚
-c_uuii_p_2846 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2846 liege = 0 } } # 太寿
+c_uuii_p_2846 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2846 } } # 太寿
 c_uuii_p_2345 = { 190.1.1 = { holder = liu_chong_4 liege = d_chenguo government = celestial_government } } # 阳夏
 c_uuii_p_2847 = { 190.1.1 = { holder = luo_jun } } # 宁平
 c_uuii_p_285 = { 190.1.1 = { holder = ze_rong } } # 取虑
 c_uuii_p_2850 = { 190.1.1 = { liege = d_pingchang } } # 夷安
-c_uuii_p_2859 = { 190.1.1 = { liege = 0 } } # 睢阳
 c_uuii_p_2862 = { 190.1.1 = { liege = d_changguang } } # 观阳
 c_uuii_p_2863 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_2863 liege = d_liyang } } # 江都
 c_uuii_p_287 = { 190.1.1 = { holder = du_zhang } } # 奕城
@@ -778,7 +771,7 @@ c_uuii_p_391 = { 190.1.1 = { holder = runan_ying_012 } } # 南城
 c_uuii_p_399 = { 190.1.1 = { holder = tao_qian liege = d_lanling } } # 昌虑
 c_uuii_p_3990 = { 190.1.1 = { holder = zang_ba } } # 阳都
 c_uuii_p_3996 = { 190.1.1 = { holder = zang_ba } } # 莒南
-c_uuii_p_3997 = { 190.1.1 = { liege = 0 } } # 南顿
+c_uuii_p_3997 = { 190.1.1 = { liege = d_nandun } } # 南顿
 c_uuii_p_4009 = { 190.1.1 = { holder = ze_rong } } # 徐
 c_uuii_p_402 = { 190.1.1 = { holder = tao_qian liege = d_lanling } } # 阴平
 c_uuii_p_4027 = { 190.1.1 = { holder = ze_rong } } # 睢陵
@@ -788,17 +781,15 @@ c_uuii_p_407 = { 190.1.1 = { holder = hd_fill_190_d_zhongshan } } # 卢奴
 c_uuii_p_4071 = { 190.1.1 = { holder = chen_wen liege = d_zhongli } } # 高山
 c_uuii_p_4087 = { 190.1.1 = { holder = ze_rong } } # 凌
 c_uuii_p_4101 = { 190.1.1 = { holder = ze_rong } } # 吕
-c_uuii_p_4109 = { 190.1.1 = { liege = 0 } } # 乐嘉
+c_uuii_p_4109 = { 190.1.1 = { liege = d_nandun } } # 乐嘉
 c_uuii_p_411 = { 190.1.1 = { holder = ze_rong } } # 广戚
 c_uuii_p_412 = { 190.1.1 = { holder = zhang_yan_7 } } # 上曲阳
 c_uuii_p_4126 = { 190.1.1 = { holder = yuan_shao } } # 南皮
 c_uuii_p_4128 = { 190.1.1 = { holder = liu_pi liege = d_xincai } } # 鲍阳
 c_uuii_p_4133 = { 190.1.1 = { holder = chen_wen } } # 西曲阳
-c_uuii_p_4135 = { 190.1.1 = { liege = 0 } } # 细阳
 c_uuii_p_4138 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_4138 liege = d_linhuan } } # 义成
 c_uuii_p_4144 = { 190.1.1 = { holder = sheng_xian } } # 嘉兴
 c_uuii_p_4163 = { 190.1.1 = { holder = kong_rong } } # 胶东
-c_uuii_p_4167 = { 190.1.1 = { liege = 0 } } # 虞
 c_uuii_p_4168 = { 190.1.1 = { holder = chen_wen } } # 全椒
 c_uuii_p_4170 = { 190.1.1 = { liege = d_changguang } } # 不其
 c_uuii_p_421 = { 190.1.1 = { holder = hd_fill_190_d_lujun } } # 蕃
@@ -808,14 +799,13 @@ c_uuii_p_4223 = { 190.1.1 = { liege = d_linhuan } } # 蔪
 c_uuii_p_4226 = { 190.1.1 = { holder = hd_fill_190_d_anping } } # 信都
 c_uuii_p_4235 = { 190.1.1 = { holder = kong_rong } } # 营陵
 c_uuii_p_4238 = { 190.1.1 = { holder = luo_jun liege = d_chenguo } } # 百尺
-c_uuii_p_4244 = { 190.1.1 = { liege = 0 } } # 项
+c_uuii_p_4244 = { 190.1.1 = { liege = d_nandun } } # 项
 c_uuii_p_4258 = { 190.1.1 = { holder = zhang_lei_gong } } # 高邑
 c_uuii_p_426 = { 190.1.1 = { holder = yuan_yi liege = d_shanyang } } # 南平阳
 c_uuii_p_4263 = { 190.1.1 = { holder = zang_ba } } # 临沂
 c_uuii_p_4282 = { 190.1.1 = { holder = liu_yan_5 liege = k_uuii_yizhou } } # 成都
 c_uuii_p_4295 = { 190.1.1 = { holder = yuan_shao } } # 新乐
 c_uuii_p_4300 = { 190.1.1 = { holder = kong_zhou liege = d_xiangcheng } } # 繁阳
-c_uuii_p_4304 = { 190.1.1 = { liege = 0 } } # 公丘
 c_uuii_p_4307 = { 190.1.1 = { holder = ze_rong } } # 良成
 c_uuii_p_4313 = { 190.1.1 = { holder = kong_rong } } # 剧县
 c_uuii_p_4318 = { 190.1.1 = { holder = kong_zhou liege = d_xiangcheng } } # 濦彊
@@ -836,14 +826,13 @@ c_uuii_p_4490 = { 190.1.1 = { holder = chen_wen liege = d_zhongli } } # 淮陵
 c_uuii_p_4496 = { 190.1.1 = { holder = cao_cao liege = 0 } } # 襄邑
 c_uuii_p_4497 = { 190.1.1 = { liege = d_dunqiu } } # 郓城
 c_uuii_p_4510 = { 190.1.1 = { holder = zhang_chao } } # 射阳
-c_uuii_p_4513 = { 190.1.1 = { liege = 0 } } # 毂熟
 c_uuii_p_4515 = { 190.1.1 = { holder = tao_qian liege = d_lanling } } # 合乡
 c_uuii_p_4517 = { 190.1.1 = { holder = ze_rong } } # 留
 c_uuii_p_4530 = { 190.1.1 = { holder = zang_ba } } # 临沐
 c_uuii_p_4543 = { 190.1.1 = { liege = d_pingchang } } # 安丘
 c_uuii_p_4544 = { 190.1.1 = { liege = d_linhuan } } # 符离
 c_uuii_p_456 = { 190.1.1 = { holder = yuan_yi } } # 方与
-c_uuii_p_4575 = { 190.1.1 = { liege = 0 } } # 汝阴
+c_uuii_p_4575 = { 190.1.1 = { liege = d_ruyin } } # 汝阴
 c_uuii_p_460 = { 190.1.1 = { holder = yuan_yi } } # 昌邑
 c_uuii_p_4642 = { 190.1.1 = { holder = kong_rong } } # 下密
 c_uuii_p_4645 = { 190.1.1 = { holder = bao_xin } } # 须昌
@@ -872,7 +861,6 @@ c_uuii_p_4838 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_4838 liege = 0 } } #
 c_uuii_p_484 = { 190.1.1 = { holder = ze_rong } } # 梧
 c_uuii_p_4843 = { 190.1.1 = { holder = donghai_wang_002 } } # 鄞
 c_uuii_p_4846 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_4846 liege = 0 } } # 象山
-c_uuii_p_486 = { 190.1.1 = { liege = 0 } } # 下邑
 c_uuii_p_4863 = { 190.1.1 = { liege = 0 } } # 建平
 c_uuii_p_4865 = { 190.1.1 = { liege = 0 } } # 蒲城
 c_uuii_p_487 = { 190.1.1 = { liege = d_fanyang } } # 蒲阴
@@ -890,7 +878,6 @@ c_uuii_p_4899 = { 190.1.1 = { liege = 0 } } # 晋江
 c_uuii_p_4912 = { 190.1.1 = { liege = 0 } } # 龙岩
 c_uuii_p_494 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_494 liege = d_longkang } } # 建平
 c_uuii_p_4948 = { 190.1.1 = { liege = 0 } } # 南城
-c_uuii_p_495 = { 190.1.1 = { liege = 0 } } # 砀
 c_uuii_p_4953 = { 190.1.1 = { liege = 0 } } # 乐安
 c_uuii_p_4954 = { 190.1.1 = { liege = 0 } } # 玉山
 c_uuii_p_4974 = { 190.1.1 = { holder = zhou_shu } } # 永修
@@ -953,7 +940,6 @@ c_uuii_p_5270 = { 190.1.1 = { liege = 0 } } # 如赖
 c_uuii_p_5276 = { 190.1.1 = { liege = 0 } } # 都救
 c_uuii_p_5283 = { 190.1.1 = { liege = 0 } } # 瀼江
 c_uuii_p_5287 = { 190.1.1 = { holder = shi_xie } } # 扶南
-c_uuii_p_529 = { 190.1.1 = { liege = 0 } } # 楚丘
 c_uuii_p_5299 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_5299 liege = 0 } } # 姑且兰
 c_uuii_p_5302 = { 190.1.1 = { liege = 0 } } # 乐古
 c_uuii_p_5319 = { 190.1.1 = { liege = 0 } } # 广都
@@ -972,17 +958,15 @@ c_uuii_p_5467 = { 190.1.1 = { liege = 0 } } # 鄱阳
 c_uuii_p_547 = { 190.1.1 = { holder = zhang_chong } } # 薄
 c_uuii_p_5476 = { 190.1.1 = { holder = zhu_fu } } # 鄣平
 c_uuii_p_5479 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_5479 liege = 0 } } # 郯
-c_uuii_p_548 = { 190.1.1 = { liege = 0 } } # 济阳
 c_uuii_p_5484 = { 190.1.1 = { holder = cao_yin liege = 0 } } # 迁陵
 c_uuii_p_5496 = { 190.1.1 = { liege = 0 } } # 领方
 c_uuii_p_5507 = { 190.1.1 = { liege = 0 } } # 耒阳
 c_uuii_p_5513 = { 190.1.1 = { liege = 0 } } # 营浦
-c_uuii_p_553 = { 190.1.1 = { liege = 0 } } # 外黄
 c_uuii_p_5531 = { 190.1.1 = { liege = 0 } } # 闽
 c_uuii_p_5538 = { 190.1.1 = { liege = 0 } } # 揭阳
 c_uuii_p_5544 = { 190.1.1 = { holder = su_dai } } # 刘阳
 c_uuii_p_5551 = { 190.1.1 = { liege = 0 } } # 古田
-c_uuii_p_556 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_556 liege = 0 } } # 考诚
+c_uuii_p_556 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_556 } } # 考诚
 c_uuii_p_5561 = { 190.1.1 = { holder = zu_lang_2 liege = 0 } } # 陵阳
 c_uuii_p_5570 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_5570 } } # 遂兴
 c_uuii_p_5571 = { 190.1.1 = { liege = 0 } } # 郁平
@@ -991,7 +975,6 @@ c_uuii_p_5593 = { 190.1.1 = { liege = 0 } } # 观阳
 c_uuii_p_5596 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_5596 liege = 0 } } # 郴
 c_uuii_p_5607 = { 190.1.1 = { liege = 0 } } # 大宾
 c_uuii_p_5615 = { 190.1.1 = { liege = d_ancheng } } # 平都
-c_uuii_p_562 = { 190.1.1 = { liege = 0 } } # 宁陵
 c_uuii_p_5622 = { 190.1.1 = { liege = 0 } } # 馀汗
 c_uuii_p_5634 = { 190.1.1 = { holder = shi_xie } } # 西于
 c_uuii_p_5641 = { 190.1.1 = { liege = 0 } } # 兴宁
@@ -1007,7 +990,6 @@ c_uuii_p_5689 = { 190.1.1 = { holder = zhu_fu } } # 新兴
 c_uuii_p_5691 = { 190.1.1 = { liege = 0 } } # 余干
 c_uuii_p_5700 = { 190.1.1 = { liege = d_ancheng } } # 新榆
 c_uuii_p_5708 = { 190.1.1 = { liege = 0 } } # 歙
-c_uuii_p_572 = { 190.1.1 = { liege = 0 } } # 仓垣
 c_uuii_p_5725 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_5725 liege = 0 } } # 缙云
 c_uuii_p_5727 = { 190.1.1 = { liege = 0 } } # 漳浦
 c_uuii_p_5731 = { 190.1.1 = { liege = 0 } } # 上饶
@@ -1017,11 +999,9 @@ c_uuii_p_5752 = { 190.1.1 = { liege = 0 } } # 婺源
 c_uuii_p_5761 = { 190.1.1 = { holder = zhu_fu } } # 四会
 c_uuii_p_5763 = { 190.1.1 = { liege = 0 } } # 临贺
 c_uuii_p_5768 = { 190.1.1 = { liege = 0 } } # 钟陵
-c_uuii_p_577 = { 190.1.1 = { liege = 0 } } # 封丘
 c_uuii_p_5773 = { 190.1.1 = { liege = 0 } } # 汕头
 c_uuii_p_5778 = { 190.1.1 = { holder = donghai_wang_002 } } # 余姚
 c_uuii_p_5784 = { 190.1.1 = { liege = 0 } } # 安广
-c_uuii_p_579 = { 190.1.1 = { liege = 0 } } # 小黄
 c_uuii_p_5793 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_5793 } } # 永新
 c_uuii_p_5796 = { 190.1.1 = { liege = 0 } } # 武林
 c_uuii_p_5807 = { 190.1.1 = { holder = su_dai } } # 醴陵
@@ -1061,7 +1041,6 @@ c_uuii_p_6053 = { 190.1.1 = { holder = hd_fill_190_d_luling } } # 西昌
 c_uuii_p_606 = { 190.1.1 = { holder = luo_jun } } # 新阳
 c_uuii_p_6060 = { 190.1.1 = { holder = zu_lang_2 liege = 0 } } # 泾
 c_uuii_p_6065 = { 190.1.1 = { liege = 0 } } # 长汀
-c_uuii_p_607 = { 190.1.1 = { liege = 0 } } # 宋
 c_uuii_p_6072 = { 190.1.1 = { liege = 0 } } # 深圳
 c_uuii_p_6076 = { 190.1.1 = { holder = zhu_fu liege = d_nanhai } } # 翁源
 c_uuii_p_6084 = { 190.1.1 = { holder = donghai_wang_002 } } # 固陵
@@ -1078,7 +1057,6 @@ c_uuii_p_6134 = { 190.1.1 = { holder = zhu_fu } } # 新会
 c_uuii_p_6136 = { 190.1.1 = { liege = 0 } } # 黟
 c_uuii_p_6154 = { 190.1.1 = { liege = 0 } } # 遂安
 c_uuii_p_6157 = { 190.1.1 = { holder = zhu_fu } } # 番禺
-c_uuii_p_616 = { 190.1.1 = { liege = 0 } } # 下蔡
 c_uuii_p_6163 = { 190.1.1 = { liege = 0 } } # 岭西
 c_uuii_p_6173 = { 190.1.1 = { liege = 0 } } # 罗阳
 c_uuii_p_6191 = { 190.1.1 = { liege = 0 } } # 龙平
@@ -1128,10 +1106,8 @@ c_uuii_p_6428 = { 190.1.1 = { liege = 0 } } # 南丰
 c_uuii_p_6434 = { 190.1.1 = { liege = 0 } } # 桂林
 c_uuii_p_6436 = { 190.1.1 = { holder = zhu_fu } } # 博罗
 c_uuii_p_6439 = { 190.1.1 = { holder = bei_yu } } # 零阳
-c_uuii_p_644 = { 190.1.1 = { liege = 0 } } # 浚仪
 c_uuii_p_6443 = { 190.1.1 = { liege = 0 } } # 望海
 c_uuii_p_6444 = { 190.1.1 = { liege = 0 } } # 修德
-c_uuii_p_645 = { 190.1.1 = { liege = 0 } } # 鸿沟
 c_uuii_p_6451 = { 190.1.1 = { holder = zhou_shu } } # 赣水
 c_uuii_p_6477 = { 190.1.1 = { holder = shi_xie } } # 铜蔡
 c_uuii_p_6487 = { 190.1.1 = { liege = 0 } } # 海阳
@@ -1171,7 +1147,6 @@ c_uuii_p_6715 = { 190.1.1 = { liege = 0 } } # 新安
 c_uuii_p_6731 = { 190.1.1 = { liege = 0 } } # 惠州
 c_uuii_p_6732 = { 190.1.1 = { holder = zhu_fu } } # 平兴
 c_uuii_p_6737 = { 190.1.1 = { holder = zhou_shu } } # 新吴
-c_uuii_p_674 = { 190.1.1 = { liege = 0 } } # 平丘
 c_uuii_p_6742 = { 190.1.1 = { liege = 0 } } # 银山
 c_uuii_p_6755 = { 190.1.1 = { holder = zhu_fu } } # 端溪
 c_uuii_p_6768 = { 190.1.1 = { holder = bei_yu } } # 临沅
@@ -1194,7 +1169,6 @@ c_uuii_p_686 = { 190.1.1 = { holder = qiao_mao } } # 濮阳
 c_uuii_p_6860 = { 190.1.1 = { liege = 0 } } # 曲江
 c_uuii_p_6861 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_6861 liege = 0 } } # 屋兰
 c_uuii_p_6878 = { 190.1.1 = { holder = ze_rong } } # 夏丘
-c_uuii_p_6886 = { 190.1.1 = { liege = 0 } } # 蒙城
 c_uuii_p_689 = { 190.1.1 = { holder = hd_fill_190_c_uuii_p_689 liege = d_dunqiu } } # 鄄城
 c_uuii_p_6895 = { 190.1.1 = { holder = luo_jun } } # 谯
 c_uuii_p_6900 = { 190.1.1 = { holder = tao_qian liege = d_lanling } } # 咸
@@ -1218,17 +1192,15 @@ c_uuii_p_7007 = { 190.1.1 = { holder = wang_dang } } # 柏人
 c_uuii_p_7009 = { 190.1.1 = { holder = ze_rong } } # 武原
 c_uuii_p_701 = { 190.1.1 = { liege = d_dunqiu } } # 成阳
 c_uuii_p_7015 = { 190.1.1 = { holder = zang_ba } } # 沂源
-c_uuii_p_7035 = { 190.1.1 = { liege = 0 } } # 城父
 c_uuii_p_7045 = { 190.1.1 = { holder = kong_rong } } # 朱虚
 c_uuii_p_7052 = { 190.1.1 = { holder = guan_hai } } # 蓼城
 c_uuii_p_7059 = { 190.1.1 = { holder = ze_rong } } # 竹邑
 c_uuii_p_7061 = { 190.1.1 = { liege = d_pingchang } } # 姑慕
 c_uuii_p_7062 = { 190.1.1 = { holder = zhang_chao } } # 广陵
-c_uuii_p_7064 = { 190.1.1 = { liege = 0 } } # 原鹿
+c_uuii_p_7064 = { 190.1.1 = { liege = d_ruyin } } # 原鹿
 c_uuii_p_7087 = { 190.1.1 = { holder = zhang_chong } } # 己氏
 c_uuii_p_7092 = { 190.1.1 = { holder = luo_jun liege = d_chenguo } } # 陈
 c_uuii_p_7098 = { 190.1.1 = { liege = d_pencheng } } # 相
-c_uuii_p_7104 = { 190.1.1 = { liege = 0 } } # 平阿
 c_uuii_p_7111 = { 190.1.1 = { holder = sun_qing liege = d_xiangguo } } # 平乡
 c_uuii_p_7113 = { 190.1.1 = { holder = zang_ba } } # 东安
 c_uuii_p_7114 = { 190.1.1 = { holder = yan_bai_hu liege = d_wuxing } } # 明陵
@@ -1238,7 +1210,9 @@ c_uuii_p_740 = { 190.1.1 = { holder = kong_zhou } } # 临颍
 c_uuii_p_745 = { 190.1.1 = { holder = kong_zhou } } # 颍阴
 c_uuii_p_746 = { 190.1.1 = { holder = kong_zhou } } # 高阳里
 c_uuii_p_747 = { 190.1.1 = { holder = kong_zhou } } # 颍阳
+c_uuii_p_757 = { 190.1.1 = { liege = d_rongyang } } # 成皋
 c_uuii_p_758 = { 190.1.1 = { holder = dong_zhuo_2 } } # 虎牢
+c_uuii_p_761 = { 190.1.1 = { liege = d_rongyang } } # 荣阳
 c_uuii_p_774 = { 190.1.1 = { holder = dong_zhuo_2 } } # 伊阙
 c_uuii_p_775 = { 190.1.1 = { holder = dong_zhuo_2 } } # 缑氏
 c_uuii_p_776 = { 190.1.1 = { holder = dong_zhuo_2 } } # 巩

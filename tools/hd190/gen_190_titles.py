@@ -419,6 +419,16 @@ for _d in DUCHY_UNIT_INDEP_1127:
     DUCHY_UNIT_INDEP[_d] = '0'
     if _d not in CIRCLED and _d not in SPLIT_1023:
         CIRCLED.append(_d)
+# 2026-12-12 boki：第三批整郡独立（郡守规则同上）。均为已逐县独立的郡（济阳/汝南/南顿/汝阳/淮北在 CIRCLED，梁/汝阴在 SPLIT_1023）；
+#   陈留郡里曹操的己吾/襄邑/雍丘不动。沛郡脱离出来的仲奿、公丘两县挂回沛郡（PEIGUO_REJOIN_1212）。
+DUCHY_UNIT_INDEP_1212 = [
+    'd_chenliu', 'd_liangguo', 'd_huainan_yuzhou', 'd_nandun', 'd_runan', 'd_ruyang', 'd_ruyin',
+]
+for _d in DUCHY_UNIT_INDEP_1212:
+    DUCHY_UNIT_INDEP[_d] = '0'
+    if _d not in CIRCLED and _d not in SPLIT_1023:
+        CIRCLED.append(_d)
+PEIGUO_REJOIN_1212 = ['c_uuii_p_2292', 'c_uuii_p_4304']   # 仲奿、公丘
 # 2026-11-28 boki：九真（虞歆）、奠边脱离交州独立，持有人不动
 DUCHY_LIEGE_ONLY_INDEP = ['d_jiuzhen', 'd_dianbian']
 # 2026-11-27 boki：武都全郡逐县独立（原为刘焉下的虚构郡守）
@@ -1185,7 +1195,7 @@ for d, dlg in DUCHY_UNIT_INDEP.items():
     h = cur(cap_, 'holder')
     outside = [x for x in _held_u.get(h, ()) if x not in mem and x != d]
     # 2026-11-27：第二批整郡里首府县令是本次拆县补的占位人物时直接升郡守（否则旧占位人物落空）
-    _ok = alive(h) or (d in DUCHY_UNIT_INDEP_1127 and h in filler_chars)
+    _ok = alive(h) or ((d in DUCHY_UNIT_INDEP_1127 or d in DUCHY_UNIT_INDEP_1212) and h in filler_chars)
     if not _ok or h in court_people or h in protected_ids or outside:
         h = make_filler(d, culture_near(d))
         setf(cap_, holder=h, gov=cur(cap_, 'gov') or CEL)
@@ -1195,6 +1205,13 @@ for d, dlg in DUCHY_UNIT_INDEP.items():
     UNIT_LOG.append(f'  整郡 {d}({zh(d)}) 郡守={h} 首府={cap_}({zh(cap_)}) {len(mem)}县 liege={dlg}')
 for c in WEIXING_TO_HANZHONG:
     setf(c, liege='d_hanzhong')
+for c in PEIGUO_REJOIN_1212:
+    setf(c, liege='d_peiguo')
+# 2026-12-12 boki：荥阳郡由首府荥阳县令任峻任郡守，仍属汉帝；京（原独立）、成皋、索三县令留任作其封臣
+assert cur('c_uuii_p_761', 'holder') == 'ren_jun' and alive('ren_jun'), cur('c_uuii_p_761', 'holder')
+setf('d_rongyang', holder='ren_jun', liege='h_china', gov=CEL)
+for c in ['c_uuii_p_761', 'c_uuii_p_2430', 'c_uuii_p_757', 'c_uuii_p_2442']:   # 荥阳(首府)、京、成皋、索
+    setf(c, liege='d_rongyang')
 # 2026-11-28 boki：九真、奠边整郡独立，郡守与各县沿用底板，只改宗主
 for d in DUCHY_LIEGE_ONLY_INDEP:
     setf(d, liege='0')

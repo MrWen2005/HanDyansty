@@ -1290,11 +1290,31 @@ end_war_attacker_white_peace_interaction = {
 
 			add = 100
 		}
+
+		# 2026-12-13 boki：本方战分 ≥25 的 AI 不主动提无条件和平（原版「欠债」一条会让占优方也提）
+		modifier = {
+			OR = {
+				scope:war = { primary_attacker = root attacker_war_score >= 25 }
+				scope:war = { primary_defender = root defender_war_score >= 25 }
+			}
+			factor = 0
+		}
 	}
 
 	ai_accept = {
 		WJ_dd_jie_acceptance_modifier = yes
 		base = -30
+		# 2026-12-13 boki：本方战分 ≥25 的 AI 不接受无条件和平（原版「完全破产」一条会让占优的守方也接受）
+		modifier = {
+			trigger = {
+				OR = {
+					scope:war = { primary_attacker = scope:recipient attacker_war_score >= 25 }
+					scope:war = { primary_defender = scope:recipient defender_war_score >= 25 }
+				}
+			}
+			add = -1000
+			desc = HD_WHITE_PEACE_WINNING_SIDE
+		}
 		compare_modifier = {
 			trigger = {
 				scope:war.casus_belli = {

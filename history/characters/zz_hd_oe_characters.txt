@@ -11959,15 +11959,6 @@ tangxian_mao_015 = { # Fourth generation ancestor of Mao Rang. (毛璋墓志铭)
 	597.1.1 = { birth = yes }
 	665.1.1 = { death = yes }
 }
-247902 = { # 王仁佑 Wang Renyou
-	name = "Renyou_4EC1_4F51"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	trait = historical_character
-	597.1.1 = { birth = yes }
-	659.1.1 = { death = yes }
-}
 247870 = { # 阴妃 Consort Yin
 	name = "Fei_5983"
 	female = yes
@@ -12226,17 +12217,6 @@ tangxian_mao_015 = { # Fourth generation ancestor of Mao Rang. (毛璋墓志铭)
 	627.1.1 = { birth = yes }
 	644.2.1 = { add_spouse = han_538 }
 	652.1.1 = { death = yes }
-}
-247903 = { # 王皇后 Empress Wang
-	name = "Xianyuan_5BAA_5AC4" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 247902
-	628.1.1 = { birth = yes }
-	644.1.1 = { add_spouse = han_538 }
-	655.11.27 = { death = { death_reason = death_execution killer = han_518 } }
 }
 247926 = { # 上官庭芝 Shangguan Tingzhi
 	name = "Tingzhi_5EAD_829D"
@@ -41710,210 +41690,8 @@ jingzhao_zu_012 = { # 祖咏 Zu Yong. Son of Zu Yin. (元和姓纂/卷6) In 724 
 	746.1.1 = { death = yes }
 }
 
-# ---- OE history/characters/fufeng_ma.txt
-fufeng_ma_044 = { # 马氏 Lady Ma. Elder sister of Ma Yuan. Gave birth to 曹训. (后汉书/卷24)
-	name = "Huiyi_6689_5100" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = ma_zhong
-	1.10.3 = { birth = yes }
-	37.1.1 = { death = yes }
-}
-fufeng_ma_045 = { # 马氏 Lady Ma. Niece of Ma Yuan. Married 王磐. (后汉书/卷24)
-	name = "Huiyuan_60E0_5A9B" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_yuan
-	5.1.1 = { birth = yes }
-	78.1.1 = { death = yes }
-}
-fufeng_ma_035 = { # 马固 Ma Gu. Eldest son of Ma Yan. (新唐书/卷072下)
-	name = "Gu_56FA"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = ma_yan_2
-	trait = historical_character
-	35.1.1 = { birth = yes }
-	107.1.1 = { death = yes }
-}
-fufeng_ma_036 = { # 马伉 Ma Kang. Second son of Ma Yan. (新唐书/卷072下)
-	name = "Kang_4F09"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = ma_yan_2
-	trait = historical_character
-	38.1.1 = { birth = yes }
-	75.1.1 = { death = yes }
-}
-fufeng_ma_019 = { # 明德马皇后 Empress Mingde. Daughter of Ma Yuan, married 刘庄. (后汉书/卷10上) 贵人 until 60.4.8, on that day made 皇后. (后汉书/卷2) In 75.9.5 made 皇太后. (后汉书/卷2) In 79.8.16 died.  (后汉书/卷3)
-	name = "Mingde_660E_5FB7"
-	female = yes
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = ma_yuan
-	trait = historical_character
-	40.1.1 = { birth = yes }
-	56.1.1 = { add_spouse = liu_yang }
-	79.8.16 = { death = yes }
-}
-fufeng_ma_046 = { # unnamed son
-	name = "yan5" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufengma_dun
-	43.1.1 = { birth = yes }
-	107.1.1 = { death = yes }
-}
-fufeng_ma_027 = { # 马康 Ma Kang. Son of Ma Guang. (后汉书/卷24)
-	name = "Kang_5EB7"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_guang
-	trait = historical_character
-	61.1.1 = { birth = yes }
-	94.1.1 = { death = { death_reason = death_suicide } }
-}
-fufeng_ma_038 = { # 马𫚋 Ma Zhuan. Fourth son of Ma Yan. (新唐书/卷072下)
-	name = "Zhuan_9C44"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = ma_yan_2
-	trait = historical_character
-	62.1.1 = { birth = yes }
-	106.1.1 = { death = yes }
-}
-fufeng_ma_022 = { # 马遵 Ma Zun. Son of Ma Yu. (后汉书/卷24)
-	name = "Zun_9075"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_yu_1
-	trait = historical_character
-	79.1.1 = { birth = yes }
-	130.1.1 = { death = yes }
-}
-fufeng_ma_047 = { # unnamed grandson
-	name = "hdvm_7545" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_046
-	79.1.1 = { birth = yes }
-	152.1.1 = { death = yes }
-}
-fufeng_ma_025 = { # 马度 Ma Du. Grandson of Ma Liao. (后汉书/卷24) In 116 made 颍阳侯. (后汉书/卷24)
-	name = "Du_5EA6"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_yu_1
-	trait = historical_character
-	85.1.1 = { birth = yes }
-	135.1.1 = { death = yes }
-}
-fufeng_ma_105 = { # unnamed ancestor of Ma Hanjie
-	name = "kuan1" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_ju
-	89.1.1 = { birth = yes }
-	150.1.1 = { death = yes }
-}
-fufeng_ma_059 = { # first generation descendant of Ma Xin.
-	name = "bo2" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_xin
-	90.1.1 = { birth = yes }
-	153.1.1 = { death = yes }
-}
-fufeng_ma_199 = { # unnamed ancestor of Ma Rongzhi
-	name = "nanming134" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = ma_rong
-	107.1.1 = { birth = yes }
-	171.1.1 = { death = yes }
-}
-fufeng_ma_049 = { # 马平 Ma Ping. Descendant of Ma Yuan. (三国志/卷36)
-	name = "Ping_5E73"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_025
-	trait = historical_character
-	115.1.1 = { birth = yes }
-	174.1.1 = { death = yes }
-}
-fufeng_ma_048 = { # 马日䃅 Ma Midi. 族孙 of Ma Rong. (后汉书/卷60上)
-	diplomacy = 15 # 2026-12-12 名人补属性
-	martial = 3
-	stewardship = 10
-	intrigue = 6
-	learning = 17
-	prowess = 3
-	name = "Ridi_65E5_78FE"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_047
-	trait = education_diplomacy_4
-	trait = historical_character
-	trait = honest
-	trait = humble
-	trait = fickle
-	120.1.1 = { birth = yes }
-	194.1.1 = { death = yes }
-}
-fufeng_ma_060 = { # second generation descendant of Ma Xin.
-	name = "jia1" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_059
-	120.1.1 = { birth = yes }
-	185.1.1 = { death = yes }
-}
-fufeng_ma_106 = { # unnamed ancestor of Ma Hanjie
-	name = "hdvm_8000" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_105
-	126.1.1 = { birth = yes }
-	181.1.1 = { death = yes }
-}
-fufeng_ma_200 = { # unnamed ancestor of Ma Rongzhi
-	name = "ce2" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_199
-	135.1.1 = { birth = yes }
-	202.1.1 = { death = yes }
-}
-fufeng_ma_061 = { # third generation descendant of Ma Xin.
-	name = "nanming744" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_060
-	153.1.1 = { birth = yes }
-	224.1.1 = { death = yes }
-}
+
+
 fufeng_ma_107 = { # 马汉杰 Ma Hanjie. Descendant of Ma Yuan, ancestor of Ma Zhou. Active in 建安 era (196-220). (朝请大夫行侍御史知桂州军州事上柱国赠礼部尚书扶风马公墓志铭)
 	name = "Hanjie_6F22_5091"
 	dynasty_house = house_qinghe_ma
@@ -41924,24 +41702,6 @@ fufeng_ma_107 = { # 马汉杰 Ma Hanjie. Descendant of Ma Yuan, ancestor of Ma Z
 	153.1.1 = { birth = yes }
 	211.1.1 = { death = yes }
 }
-fufeng_ma_057 = { # unnamed brother of Ma Teng, father of Ma Dai
-	name = "nanming348" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_049
-	162.1.1 = { birth = yes }
-	201.1.1 = { death = yes }
-}
-fufeng_ma_201 = { # unnamed ancestor of Ma Rongzhi
-	name = "gui4" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_200
-	181.1.1 = { birth = yes }
-	245.1.1 = { death = yes }
-}
 fufeng_ma_108 = { # unnamed ancestor of Ma Xian.
 	name = "ying7" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -41950,26 +41710,6 @@ fufeng_ma_108 = { # unnamed ancestor of Ma Xian.
 	father = fufeng_ma_107
 	187.1.1 = { birth = yes }
 	251.1.1 = { death = yes }
-}
-fufeng_ma_058 = { # 马岱 Ma Dai. 从弟 of Ma Teng. (三国志/卷36)
-	diplomacy = 8 # 2026-12-12 名人补属性
-	martial = 15
-	stewardship = 7
-	intrigue = 9
-	learning = 6
-	prowess = 15
-	trait = education_martial_3
-	name = "Dai_5CB1"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_057
-	trait = historical_character
-	trait = brave
-	trait = chaste
-	trait = honest
-	188.1.1 = { birth = yes }
-	240.1.1 = { death = yes }
 }
 fufeng_ma_052 = { # 马秋 Ma Qiu. Son of Ma Chao. (三国志/卷36)
 	name = "Qiu_79CB"
@@ -41983,24 +41723,6 @@ fufeng_ma_052 = { # 马秋 Ma Qiu. Son of Ma Chao. (三国志/卷36)
 	trait = honest
 	193.1.1 = { birth = yes }
 	215.1.1 = { death = { death_reason = death_murder } }
-}
-fufeng_ma_062 = { # fourth generation descendant of Ma Xin.
-	name = "tuo1" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_061
-	194.1.1 = { birth = yes }
-	261.1.1 = { death = yes }
-}
-fufeng_ma_202 = { # unnamed ancestor of Ma Rongzhi
-	name = "uuii_book_du_jing_wen_name" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_201
-	207.1.1 = { birth = yes }
-	268.1.1 = { death = yes }
 }
 fufeng_ma_053 = { # 马氏 Lady Ma. Daughter of Ma Chao. Married 安平王刘理. (三国志/卷36)
 	name = "nvming107" # 原名「某」，2026-11-29 按词库补名
@@ -42035,24 +41757,6 @@ fufeng_ma_054 = { # 马承 Ma Cheng. Son of Ma Chao. (三国志/卷36)
 	216.1.1 = { birth = yes }
 	293.1.1 = { death = yes }
 }
-fufeng_ma_063 = { # fifth generation descendant of Ma Xin.
-	name = "hdvm_8303" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_062
-	224.1.1 = { birth = yes }
-	282.1.1 = { death = yes }
-}
-fufeng_ma_203 = { # unnamed ancestor of Ma Rongzhi
-	name = "nanming345" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_202
-	239.1.1 = { birth = yes }
-	294.1.1 = { death = yes }
-}
 fufeng_ma_110 = { # unnamed ancestor of Ma Xian.
 	name = "jijian" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -42061,15 +41765,6 @@ fufeng_ma_110 = { # unnamed ancestor of Ma Xian.
 	father = fufeng_ma_109
 	242.1.1 = { birth = yes }
 	307.1.1 = { death = yes }
-}
-fufeng_ma_064 = { # sixth generation descendant of Ma Xin.
-	name = "heng" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_063
-	271.1.1 = { birth = yes }
-	337.1.1 = { death = yes }
 }
 fufeng_ma_111 = { # unnamed ancestor of Ma Xian.
 	name = "hdvm_5B66" # 原名「某」，2026-11-29 按词库补名
@@ -42080,24 +41775,6 @@ fufeng_ma_111 = { # unnamed ancestor of Ma Xian.
 	273.1.1 = { birth = yes }
 	333.1.1 = { death = yes }
 }
-fufeng_ma_204 = { # unnamed ancestor of Ma Rongzhi
-	name = "ji1" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_203
-	275.1.1 = { birth = yes }
-	331.1.1 = { death = yes }
-}
-fufeng_ma_065 = { # seventh generation descendant of Ma Xin.
-	name = "hong" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_064
-	301.1.1 = { birth = yes }
-	363.1.1 = { death = yes }
-}
 fufeng_ma_112 = { # unnamed ancestor of Ma Xian.
 	name = "nanming698" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -42106,24 +41783,6 @@ fufeng_ma_112 = { # unnamed ancestor of Ma Xian.
 	father = fufeng_ma_111
 	301.1.1 = { birth = yes }
 	365.1.1 = { death = yes }
-}
-fufeng_ma_205 = { # unnamed ancestor of Ma Rongzhi
-	name = "hdvm_8FD0" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_204
-	302.1.1 = { birth = yes }
-	367.1.1 = { death = yes }
-}
-fufeng_ma_206 = { # unnamed ancestor of Ma Rongzhi
-	name = "hdvm_6B66" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_205
-	331.1.1 = { birth = yes }
-	402.1.1 = { death = yes }
 }
 fufeng_ma_113 = { # unnamed ancestor of Ma Xian.
 	name = "hdvm_68F1" # 原名「某」，2026-11-29 按词库补名
@@ -42134,15 +41793,6 @@ fufeng_ma_113 = { # unnamed ancestor of Ma Xian.
 	333.1.1 = { birth = yes }
 	401.1.1 = { death = yes }
 }
-fufeng_ma_066 = { # eighth generation descendant of Ma Xin.
-	name = "xie" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_065
-	335.1.1 = { birth = yes }
-	389.1.1 = { death = yes }
-}
 fufeng_ma_114 = { # unnamed ancestor of Ma Xian.
 	name = "nanming857" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -42151,33 +41801,6 @@ fufeng_ma_114 = { # unnamed ancestor of Ma Xian.
 	father = fufeng_ma_113
 	362.1.1 = { birth = yes }
 	422.1.1 = { death = yes }
-}
-fufeng_ma_207 = { # unnamed ancestor of Ma Rongzhi
-	name = "nanming932" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_206
-	368.1.1 = { birth = yes }
-	435.1.1 = { death = yes }
-}
-fufeng_ma_067 = { # ninth generation descendant of Ma Xin.
-	name = "quan2" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_066
-	371.1.1 = { birth = yes }
-	440.1.1 = { death = yes }
-}
-fufeng_ma_084 = { # ninth generation descendant of Ma Xin.
-	name = "guang" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_066
-	375.1.1 = { birth = yes }
-	432.1.1 = { death = yes }
 }
 fufeng_ma_115 = { # unnamed ancestor of Ma Xian.
 	name = "nanming843" # 原名「某」，2026-11-29 按词库补名
@@ -42188,42 +41811,6 @@ fufeng_ma_115 = { # unnamed ancestor of Ma Xian.
 	394.1.1 = { birth = yes }
 	453.1.1 = { death = yes }
 }
-fufeng_ma_208 = { # unnamed ancestor of Ma Rongzhi
-	name = "wei4" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_207
-	395.1.1 = { birth = yes }
-	454.1.1 = { death = yes }
-}
-fufeng_ma_068 = { # tenth generation descendant of Ma Xin.
-	name = "yun5" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_067
-	402.1.1 = { birth = yes }
-	463.1.1 = { death = yes }
-}
-fufeng_ma_085 = { # tenth generation descendant of Ma Xin.
-	name = "Zhitui_4E4B_63A8" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_084
-	410.1.1 = { birth = yes }
-	473.1.1 = { death = yes }
-}
-fufeng_ma_209 = { # unnamed ancestor of Ma Rongzhi
-	name = "nanming506" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_208
-	420.1.1 = { birth = yes }
-	478.1.1 = { death = yes }
-}
 fufeng_ma_116 = { # unnamed ancestor of Ma Xian.
 	name = "hdvm_8BAE" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -42232,34 +41819,6 @@ fufeng_ma_116 = { # unnamed ancestor of Ma Xian.
 	father = fufeng_ma_115
 	421.1.1 = { birth = yes }
 	475.1.1 = { death = yes }
-}
-fufeng_ma_069 = { # 马默 Ma Mo. Eleventh generation descendant of Ma Xin. (新唐书/卷072下)
-	name = "Mo_9ED8"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_068
-	trait = historical_character
-	431.1.1 = { birth = yes }
-	497.1.1 = { death = yes }
-}
-fufeng_ma_086 = { # eleventh generation descendant of Ma Xin.
-	name = "xuan" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_085
-	445.1.1 = { birth = yes }
-	502.1.1 = { death = yes }
-}
-fufeng_ma_210 = { # unnamed ancestor of Ma Rongzhi
-	name = "Yuanjing_5143_666F" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_209
-	451.1.1 = { birth = yes }
-	504.1.1 = { death = yes }
 }
 fufeng_ma_117 = { # unnamed ancestor of Ma Xian.
 	name = "yu6" # 原名「某」，2026-11-29 按词库补名
@@ -42270,26 +41829,6 @@ fufeng_ma_117 = { # unnamed ancestor of Ma Xian.
 	455.1.1 = { birth = yes }
 	502.1.1 = { death = yes }
 }
-fufeng_ma_070 = { # 马思欢 Ma Sihuan. Son of Ma Mo. (新唐书/卷072下)
-	name = "Sihuan_601D_6B61"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_069
-	trait = historical_character
-	465.1.1 = { birth = yes }
-	523.1.1 = { death = yes }
-}
-fufeng_ma_074 = { # 马归权 Ma Guiquan. Great-great-grandfather of Ma Kezhong. 汾州刺史 at some point. (洛阳尉赐朝散大夫马府君碑)
-	name = "Guiquan_6B78_6B0A"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_069
-	trait = historical_character
-	480.1.1 = { birth = yes }
-	532.1.1 = { death = yes }
-}
 fufeng_ma_118 = { # unnamed ancestor of Ma Xian.
 	name = "nanming472" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -42299,35 +41838,6 @@ fufeng_ma_118 = { # unnamed ancestor of Ma Xian.
 	482.1.1 = { birth = yes }
 	551.1.1 = { death = yes }
 }
-fufeng_ma_211 = { # unnamed ancestor of Ma Rongzhi
-	name = "nanming329" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_210
-	484.1.1 = { birth = yes }
-	553.1.1 = { death = yes }
-}
-fufeng_ma_087 = { # 马岫 Ma Xiu. Twelth generation descendant of Ma Xin. In 550.2.2 surrendered 安陆 to Western Wei. (周书/卷02) Western Wei 安州刺史 in 550. (梁书/卷29) 荆州刺史 during Later Zhou. (新唐书/卷072下)
-	name = "Xiu_5CAB"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_086
-	trait = historical_character
-	498.1.1 = { birth = yes }
-	562.1.1 = { death = yes }
-}
-fufeng_ma_212 = { # 马荣之 Ma Rongzhi. Descendant of Ma Rong. 平州刺史 during Northern Wei. (元和姓纂/卷7)
-	name = "Rongzhi_69AE_4E4B"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_211
-	trait = historical_character
-	505.1.1 = { birth = yes }
-	567.1.1 = { death = yes }
-}
 fufeng_ma_119 = { # unnamed ancestor of Ma Xian.
 	name = "nanming589" # 原名「某」，2026-11-29 按词库补名
 	dynasty_house = house_qinghe_ma
@@ -42336,55 +41846,6 @@ fufeng_ma_119 = { # unnamed ancestor of Ma Xian.
 	father = fufeng_ma_118
 	507.1.1 = { birth = yes }
 	570.1.1 = { death = yes }
-}
-fufeng_ma_071 = { # 马祚 Ma Zuo. Son of Ma Sihuan. (新唐书/卷072下)
-	name = "Zuo_795A"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_070
-	trait = historical_character
-	511.1.1 = { birth = yes }
-	585.1.1 = { death = yes }
-}
-fufeng_ma_075 = { # unnamed great-grandfather of Ma Kezhong. (洛阳尉赐朝散大夫马府君碑)
-	name = "bing" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_074
-	511.1.1 = { birth = yes }
-	564.1.1 = { death = yes }
-}
-fufeng_ma_088 = { # 马伯符 Ma Bofu. Son of Ma Xiu. 义阳太守 until 549.12.5, on that day surrendered to Western Wei. (资治通鉴/卷162)
-	name = "Bofu_4F2F_7B26"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_087
-	trait = historical_character
-	518.1.1 = { birth = yes }
-	571.1.1 = { death = yes }
-}
-fufeng_ma_089 = { # 马乔卿 Ma Qiaoqing. Son of Ma Xiu. (唐故赠绛州刺史马府君行状)
-	name = "Qiaoqing_55AC_537F"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_087
-	trait = historical_character
-	531.1.1 = { birth = yes }
-	598.1.1 = { death = yes }
-}
-fufeng_ma_213 = { # 马熙 Ma Xi. Son of Ma Rongzhi. (元和姓纂/卷7)
-	name = "Xi_7199"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_212
-	trait = historical_character
-	531.1.1 = { birth = yes }
-	584.1.1 = { death = yes }
 }
 fufeng_ma_120 = { # 马暹 Ma Xian. Grandfather of Ma Zhou. 茌平令 during Northern Qi. (新唐书/卷072下)
 	name = "Xian_66B9"
@@ -42396,36 +41857,6 @@ fufeng_ma_120 = { # 马暹 Ma Xian. Grandfather of Ma Zhou. 茌平令 during Nor
 	534.1.1 = { birth = yes }
 	601.1.1 = { death = yes }
 }
-fufeng_ma_076 = { # 马士干 Ma Shigan. Grandfather of Ma Kezhong. (洛阳尉赐朝散大夫马府君碑)
-	name = "Shigan_58EB_5E79"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_075
-	trait = historical_character
-	542.1.1 = { birth = yes }
-	589.1.1 = { death = yes }
-}
-fufeng_ma_072 = { # 马匡武 Ma Kuangwu. First son of Ma Zuo. (新唐书/卷072下) 瀛州刺史 until 622.10.10, on that day killed by 刘黑闼. (资治通鉴/卷190)
-	name = "Kuangwu_5321_6B66"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_071
-	trait = historical_character
-	562.1.1 = { birth = yes }
-	622.10.10 = { death = { death_reason = death_battle } }
-}
-fufeng_ma_073 = { # 马匡俭 Ma Kuangjian. Second son of Ma Zuo. (新唐书/卷072下)
-	name = "Kuangjian_5321_5109"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_071
-	trait = historical_character
-	563.1.1 = { birth = yes }
-	622.1.1 = { death = yes }
-}
 fufeng_ma_121 = { # 马瑗 Ma Yuan. Son of Ma Xian. (新唐书/卷072下)
 	name = "Yuan_7457"
 	dynasty_house = house_qinghe_ma
@@ -42435,65 +41866,6 @@ fufeng_ma_121 = { # 马瑗 Ma Yuan. Son of Ma Xian. (新唐书/卷072下)
 	trait = historical_character
 	563.1.1 = { birth = yes }
 	611.1.1 = { death = yes }
-}
-fufeng_ma_090 = { # 马君才 Ma Juncai. Son of Ma Qiaoqing. At the end of Sui made 蓟令. (唐故赠绛州刺史马府君行状)
-	name = "Juncai_541B_624D"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_089
-	trait = historical_character
-	568.1.1 = { birth = yes }
-	628.1.1 = { death = yes }
-}
-fufeng_ma_214 = { # 马亮 Ma Liang. Son of Ma Xi. (元和姓纂/卷7)
-	name = "Liang_4EAE"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_213
-	trait = historical_character
-	568.1.1 = { birth = yes }
-	625.1.1 = { death = yes }
-}
-fufeng_ma_077 = { # 马果济 Ma Guoji. Father of Ma Kezhong. 获嘉县令 at some point. (洛阳尉赐朝散大夫马府君碑)
-	name = "Guoji_679C_6FDF"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_076
-	trait = historical_character
-	570.1.1 = { birth = yes }
-	632.1.1 = { death = yes }
-}
-fufeng_ma_243 = { # 马恪 Ma Ke. Nephew of Ma Kuangwu. (唐故白州龙豪县令呼延府君墓志铭)
-	name = "Ke_606A"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_073
-	trait = historical_character
-	588.1.1 = { birth = yes }
-	635.1.1 = { death = yes }
-}
-fufeng_ma_237 = { # 马琮 Ma Cong. Son of Ma Liang. (元和姓纂/卷7)
-	name = "Cong_742E"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_214
-	trait = historical_character
-	591.1.1 = { birth = yes }
-	645.1.1 = { death = yes }
-}
-fufeng_ma_215 = { # unnamed grandfather of Ma Zhao
-	name = "hdvm_90C1" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_214
-	593.1.1 = { birth = yes }
-	667.1.1 = { death = yes }
 }
 fufeng_ma_122 = { # 马周 Ma Zhou. Son of Ma Yuan. (新唐书/卷072下) (大唐故中书令高唐马公之碑)
 	name = "Zhou_5468"
@@ -42507,64 +41879,6 @@ fufeng_ma_122 = { # 马周 Ma Zhou. Son of Ma Yuan. (新唐书/卷072下) (大�
 	trait = historical_character
 	601.1.1 = { birth = yes }
 	648.2.7 = { death = yes }
-}
-fufeng_ma_244 = { # 扶风县太君马氏 Lady Ma. Grand-niece of Ma Kuangwu, daughter of Ma Ke. Married 呼延章. (唐故白州龙豪县令呼延府君墓志铭)
-	name = "Lingqu_4EE4_74A9" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_243
-	608.1.1 = { birth = yes }
-	692.3.17 = { death = yes }
-}
-fufeng_ma_091 = { # 马瑉 Ma Min. Son of Ma Juncai. (唐故赠绛州刺史马府君行状)
-	name = "Min_7449"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_090
-	trait = historical_character
-	610.1.1 = { birth = yes }
-	680.1.1 = { death = yes }
-}
-fufeng_ma_157 = { # 马懿 Ma Yi. Second son of Ma Juncai. 均州刺史 at some point. (新唐书/卷072下)
-	name = "Yi_61FF"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_090
-	trait = historical_character
-	616.1.1 = { birth = yes }
-	675.1.1 = { death = yes }
-}
-fufeng_ma_216 = { # unnamed father of Ma Zhao
-	name = "yan9" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_215
-	620.1.1 = { birth = yes }
-	684.1.1 = { death = yes }
-}
-fufeng_ma_238 = { # unnamed son of Ma Cong
-	name = "biao" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_237
-	620.1.1 = { birth = yes }
-	675.1.1 = { death = yes }
-}
-fufeng_ma_078 = { # 马克忠 Ma Kezhong. Son of Ma Kuangjing (新唐书/卷072下) or son of Ma Guoji. (洛阳尉赐朝散大夫马府君碑)
-	name = "Kezhong_514B_5FE0"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_077
-	trait = historical_character
-	623.1.1 = { birth = yes }
-	689.1.1 = { death = yes }
 }
 fufeng_ma_123 = { # 马载 Ma Zai. Eldest son of Ma Zhou. (新唐书/卷072下)
 	name = "Zai_8F09"
@@ -42586,45 +41900,6 @@ fufeng_ma_128 = { # 马恂 Ma Xun. Second son of Ma Zhou. 丹州刺史 at some p
 	632.1.1 = { birth = yes }
 	701.1.1 = { death = yes }
 }
-fufeng_ma_239 = { # unnamed grandson of Ma Cong
-	name = "nanming618" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_238
-	647.1.1 = { birth = yes }
-	703.1.1 = { death = yes }
-}
-fufeng_ma_217 = { # 马昭 Ma Zhao. Great-grandfather of Ma Lin. 新丰县令 at some point. (大唐故四镇北庭行营节度兼泾原颖郑等节度观察使尚书左仆射扶风郡王赐司徒马府君墓志铭)
-	name = "Zhao_662D"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_216
-	trait = historical_character
-	652.1.1 = { birth = yes }
-	701.1.1 = { death = yes }
-}
-fufeng_ma_245 = { # 马搆 Ma Gou. Eldest son of Ma Kezhong. (唐故白州龙豪县令呼延府君墓志铭) 湖州刺史 at some point. (元和姓纂/卷7)
-	name = "Gou_6406"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_078
-	trait = historical_character
-	652.1.1 = { birth = yes }
-	720.1.1 = { death = yes }
-}
-fufeng_ma_079 = { # 马㩀 Ma Ji or 马措 Ma Cuo. Second son of Ma Kezhong. (唐故白州龙豪县令呼延府君墓志铭)
-	name = "Ju_3A40"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_078
-	trait = historical_character
-	655.1.1 = { birth = yes }
-	703.1.1 = { death = yes }
-}
 fufeng_ma_124 = { # 马观 Ma Guan. Eldest son of Ma Zai. (新唐书/卷072下)
 	name = "Guan_89C0"
 	dynasty_house = house_qinghe_ma
@@ -42644,56 +41919,6 @@ fufeng_ma_125 = { # 马觊 Ma Ji. Second son of Ma Zai. (新唐书/卷072下)
 	trait = historical_character
 	669.1.1 = { birth = yes }
 	750.1.1 = { death = yes }
-}
-fufeng_ma_092 = { # 马季龙 Ma Jilong. Son of Ma Min. At some point made 岚州刺史. (唐故赠绛州刺史马府君行状)
-	name = "Jilong_5B63_9F8D"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_091
-	trait = historical_character
-	670.1.1 = { birth = yes }
-	740.1.1 = { death = yes }
-}
-fufeng_ma_080 = { # 马择 Ma Ze. Third son of Ma Kezhong. (唐故白州龙豪县令呼延府君墓志铭) 河间太守 at some point. (新唐书/卷072下)
-	name = "Ze_64C7"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_078
-	trait = historical_character
-	671.1.1 = { birth = yes }
-	734.1.1 = { death = yes }
-}
-fufeng_ma_218 = { # 马正会/马正㑹 Ma Zhenghui. Grandfather of Ma Lin. 松, 安, 巂,鄯四府都督, 陇西节度. (武陵郡王马公神道碑) 嘉州刺史, 眉州刺史, 鄜州刺史 at some point. (大唐故四镇北庭行营节度兼泾原颖郑等节度观察使尚书左仆射扶风郡王赐司徒马府君墓志铭)
-	name = "Zhenghui_6B63_6703"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_217
-	trait = historical_character
-	676.1.1 = { birth = yes }
-	743.1.1 = { death = yes }
-}
-fufeng_ma_240 = { # 马知亷 Ma Zhiqian. Great-grandson of Ma Cong. (元和姓纂/卷7)
-	name = "Zhilian_77E5_4EB7"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_239
-	trait = historical_character
-	682.1.1 = { birth = yes }
-	743.1.1 = { death = yes }
-}
-fufeng_ma_246 = { # 马曾 Ma Zeng. Son of Ma Gou. (新唐书/卷072下)
-	name = "Ceng_66FE"
-	dynasty_house = house_fufeng_ma
-	culture = han
-	rite = jingxue
-	father = fufeng_ma_245
-	trait = historical_character
-	689.1.1 = { birth = yes }
-	732.1.1 = { death = yes }
 }
 fufeng_ma_126 = { # 马元振 Ma Yuanzhen. Eldest son of Ma Ji. (新唐书/卷072下)
 	name = "Yuanzhen_5143_632F"
@@ -107521,32 +106746,6 @@ cao_shao = { # 曹邵（魏略作秦邵） 曹操族弟 曹真之父 响应曹�
 }
 
 # ---- OE history/characters/taiyuan_langya_wang.txt
-1801864 = { # 王殷 Wang Yin. Eldest son of Wang Ba. 中山太守 during Eastern Han. (新唐书/卷072中) 云中太守 at some point, 18th generation ancestor of Wang Tong. (全唐文/卷135/文中子世家)
-	name = "Yin_6BB7"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	trait = historical_character
-	1.1.1 = { birth = yes }
-	57.1.1 = { death = yes }
-}
-1801866 = { # unnamed second generation descendant
-	name = "hdvm_6653" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	4.1.1 = { birth = yes }
-	53.1.1 = { death = yes }
-}
-1801867 = { # unnamed third generation descendant
-	name = "yi9" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801866
-	25.1.1 = { birth = yes }
-	63.1.1 = { death = yes }
-}
 oe_langya_wang_010 = { # 王旹 Wang Shi. Eldest son of Wang Zun. (新唐书/卷072中) | OE原ID langya_wang_010
 	name = "Shi_65F9"
 	dynasty = langya_wang_dyn
@@ -107556,24 +106755,6 @@ oe_langya_wang_010 = { # 王旹 Wang Shi. Eldest son of Wang Zun. (新唐书/卷
 	trait = historical_character
 	31.1.1 = { birth = yes }
 	80.1.1 = { death = yes }
-}
-1801868 = { # unnamed fourth generation descendant
-	name = "hdvm_82E5" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801867
-	47.1.1 = { birth = yes }
-	91.1.1 = { death = yes }
-}
-1801874 = { # unnamed son of Wang Yin
-	name = "nanming506" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801864
-	50.1.1 = { birth = yes }
-	103.1.1 = { death = yes }
 }
 oe_langya_wang_011 = { # 王音 Wang Yin. Second son of Wang Zun. (新唐书/卷072中) | OE原ID langya_wang_011
 	name = "Yin_97F3"
@@ -107585,33 +106766,6 @@ oe_langya_wang_011 = { # 王音 Wang Yin. Second son of Wang Zun. (新唐书/卷
 	51.1.1 = { birth = yes }
 	116.1.1 = { death = yes }
 }
-1801869 = { # unnamed fifth generation descendant
-	name = "nanming932" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801868
-	68.1.1 = { birth = yes }
-	92.1.1 = { death = yes }
-}
-1801870 = { # unnamed sixth generation descendant
-	name = "Yilong_7FA9_9686" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801869
-	90.1.1 = { birth = yes }
-	135.1.1 = { death = yes }
-}
-1801871 = { # unnamed seventh generation descendant
-	name = "lan" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801870
-	111.1.1 = { birth = yes }
-	155.1.1 = { death = yes }
-}
 oe_langya_wang_013 = { # 王谊 Wang Yi. Eldest son of Wang Yin. (新唐书/卷072中) | OE原ID langya_wang_013
 	name = "Yi_8ABC"
 	dynasty = langya_wang_dyn
@@ -107621,25 +106775,6 @@ oe_langya_wang_013 = { # 王谊 Wang Yi. Eldest son of Wang Yin. (新唐书/卷0
 	trait = historical_character
 	128.1.1 = { birth = yes }
 	170.1.1 = { death = yes }
-}
-1801872 = { # unnamed eighth generation descendant
-	name = "nanming382" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801871
-	131.1.1 = { birth = yes }
-	180.1.1 = { death = yes }
-}
-1801890 = { # 王隗 Wang Wei. Son of Wang Shi. (新唐书/卷072中)
-	name = "Kui_9697"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = qixian_wang_002
-	trait = historical_character
-	140.1.1 = { birth = yes }
-	197.1.1 = { death = yes }
 }
 oe_langya_wang_015 = { # 王典 Wang Dian. Third son of Wang Yin. (新唐书/卷072中) | OE原ID langya_wang_015
 	name = "Dian_5178"
@@ -107651,82 +106786,8 @@ oe_langya_wang_015 = { # 王典 Wang Dian. Third son of Wang Yin. (新唐书/卷
 	140.1.1 = { birth = yes }
 	191.1.1 = { death = yes }
 }
-1801873 = { # unnamed ninth generation descendant
-	name = "chao" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801872
-	150.1.1 = { birth = yes }
-	202.1.1 = { death = yes }
-}
-1801891 = { # 王懋 Wang Mao. Son of Wang Shi. 幽州刺史 during Eastern Han. (新唐书/卷072中)
-	name = "Mao_61CB"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = qixian_wang_002
-	trait = historical_character
-	160.1.1 = { birth = yes }
-	223.1.1 = { death = yes }
-}
-1802244 = { # 王氏 Lady Wang. Mother of 令狐愚. (三国志/卷28)
-	name = "shu2" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = qixian_wang_003
-	165.1.1 = { birth = yes }
-	210.1.1 = { death = yes }
-}
-1407527 = { # 王泽 Wang Ze. 鴈门太守/代郡太守 at some point. (新唐书/卷072中)
-	name = "Ze_6FA4"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801873
-	trait = historical_character
-	170.1.1 = { birth = yes }
-	236.1.1 = { death = yes }
-}
-1801884 = { # 王氏 Lady Wang. Younger sister of Wang Ling. married 郭淮. (三国志/卷28)
-	name = "hdvm_83BA" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = qixian_wang_003
-	175.1.1 = { birth = yes }
-	243.1.1 = { death = yes }
-}
-1801892 = { # first generation descendant of Wang Mao. (新唐书/卷072中)
-	name = "qiu4" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801891
-	203.1.1 = { birth = yes }
-	265.1.1 = { death = yes }
-}
-taiyuan_wang_346 = { # 10th generation ancestor of Wang Tong. (中说/文中子世家)
-	name = "li2" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = qixian_wang_008
-	231.1.1 = { birth = yes }
-	312.1.1 = { death = yes }
-}
-1801893 = { # second generation descendant of Wang Mao. (新唐书/卷072中)
-	name = "hdvm_7ECF" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801892
-	240.1.1 = { birth = yes }
-	320.1.1 = { death = yes }
-}
+
+
 langya_wang_342 = { # 王万 Wang Wan or 王绥 Wang Suo. Son of Wang Rong. (晋书/卷043) Died being 19. (晋书/卷043)
 	name = "Wan_842C"
 	dynasty = langya_wang_dyn
@@ -107769,16 +106830,16 @@ langya_wang_351 = { # 王愔 Wang Yin. 从弟 of Wang Rong. (晋书/卷043)
 	274.1.1 = { birth = yes }
 	341.1.1 = { death = yes }
 }
-taiyuan_wang_347 = { # 王寓 Wang Yu. 9th generation ancestor of Wang Tong. (中说/文中子世家) Lived during Yongjia disaster and moved south. (中说/文中子世家)
-	name = "Yu_5BD3"
-	dynasty_house = house_xiapi_wang
+taiyuan_wang_346 = { # 10th generation ancestor of Wang Tong. (中说/文中子世家)
+	name = "li2" # 原名「某」，2026-11-29 按词库补名
+	dynasty = taiyuan_wang_dyn
 	culture = han
 	rite = jingxue
-	father = taiyuan_wang_346
-	trait = historical_character
-	280.1.1 = { birth = yes }
-	367.1.1 = { death = yes }
+	father = qixian_wang_008
+	231.1.1 = { birth = yes }
+	312.1.1 = { death = yes }
 }
+
 langya_wang_781 = { # 竺道潜 Tiandao Qian. Younger brother of Wang Dun. (梁高僧传/卷4)
 	name = "Qian_6F5B"
 	dynasty = langya_wang_dyn
@@ -107808,15 +106869,6 @@ langya_wang_350 = { # 琅邪王氏 Lady Wang. Daughter of Wang Xu, married 温�
 	father = langya_wang_085
 	299.1.1 = { birth = yes }
 	350.1.1 = { death = yes }
-}
-1801894 = { # third generation descendat of Wang Mao. (新唐书/卷072中)
-	name = "yi12" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801893
-	300.1.1 = { birth = yes }
-	371.1.1 = { death = yes }
 }
 langya_wang_336 = { # 琅邪王氏 Lady Wang. Daughter of Wang Yizhi, married 谢瑶. (宋故散骑常侍扬州丹杨郡秣陵县谢公墓志)
 	name = "Lanying_5170_82F1" # 原名「某」，2026-11-29 按词库补名
@@ -107848,26 +106900,6 @@ langya_wang_271 = { # 王伟之 Wang Weizhi. Son Wang Xianzhi. (宋书/卷60)
 	334.1.1 = { birth = yes }
 	399.1.1 = { death = yes }
 }
-taiyuan_wang_358 = { # 王宰 Wang Zai. Father of Wang Rui. (南齐书/卷27) 北地太守 during Southern Yan. (南齐书/卷27)
-	name = "Zai_5BB0"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_347
-	trait = historical_character
-	337.1.1 = { birth = yes }
-	401.1.1 = { death = yes }
-}
-taiyuan_wang_348 = { # 王罕 Wang Han or 王牢 Wu Lao. Son of Wang Yu. (中说/文中子世家) Served at Souther Yan as 上谷太守, after 慕容德's death (405.1.1) settled in 青州. (宋书/卷76)
-	name = "Han_7F55"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_347
-	trait = historical_character
-	340.1.1 = { birth = yes }
-	410.1.1 = { death = yes }
-}
 langya_wang_288 = { # 王陋之 Wang Louzhi. Son of Wang Kunzhi. (晋书/卷076)
 	name = "Louzhi_964B_4E4B"
 	dynasty = langya_wang_dyn
@@ -107878,15 +106910,7 @@ langya_wang_288 = { # 王陋之 Wang Louzhi. Son of Wang Kunzhi. (晋书/卷076)
 	345.1.1 = { birth = yes }
 	401.1.1 = { death = yes }
 }
-1801895 = { # fourth generation descendat of Wang Mao. (新唐书/卷072中)
-	name = "nanming813" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801894
-	355.1.1 = { birth = yes }
-	404.1.1 = { death = yes }
-}
+
 oe_langya_wang_205 = { # 王稚容 Wang Zhirong. Only daughter of Wang Minzhi. (王兴之夫妇墓志铭) | OE原ID langya_wang_205
 	name = "Zhirong_7A1A_5BB9"
 	female = yes
@@ -107918,16 +106942,6 @@ langya_wang_783 = { # 王蕴之 Wang Yunzhi. Eldest son of Wang Ningzhi. (source
 	trait = historical_character
 	360.1.1 = { birth = yes }
 	399.12.15 = { death = { death_reason = death_execution } }
-}
-taiyuan_wang_359 = { # 王蕤 Wang Rui. Son of Wang Zai. (南齐书/卷27) Older uncle of Wang Xuanmo. (宋书/卷76) 东莞太守 at some point. (南齐书/卷27)
-	name = "Rui_8564"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_358
-	trait = historical_character
-	360.1.1 = { birth = yes }
-	430.1.1 = { death = yes }
 }
 langya_wang_789 = { # 王淳之 Wang Chunzhi. Son of Wang Huanzhi. (source?)
 	name = "Chunzhi_6DF3_4E4B"
@@ -107980,26 +106994,6 @@ langya_wang_820 = { # 王德光 Wang Deguang. Daughter of Wang Huanzhi, married 
 	363.1.1 = { birth = yes }
 	380.1.1 = { add_spouse = oe_chenjun_xie_035 }
 	416.7.14 = { death = yes }
-}
-taiyuan_wang_362 = { # unnamed father of Wang Xuanxiang
-	name = "Biao_6A19"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_358
-	trait = historical_character
-	363.1.1 = { birth = yes }
-	417.1.1 = { death = yes }
-}
-taiyuan_wang_349 = { # 王秀 Wang Xiu. Son of Wang Han. (中说/文中子世家) Died young. (宋书/卷76)
-	name = "Xiu_79C0"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_348
-	trait = historical_character
-	365.1.1 = { birth = yes }
-	403.1.1 = { death = yes }
 }
 langya_wang_785 = { # 王亨之 Wang Hengzhi. Third son of Wang Ningzhi. (source?) On 399.12.15 executed by 孙恩. (资治通鉴/卷111)
 	name = "Hengzhi_4EA8_4E4B"
@@ -108065,18 +107059,6 @@ langya_wang_257 = { # 王准之 Wang Zhunzhi. Son of Wang Nezhi. (宋书/卷60) 
 	378.1.1 = { birth = yes }
 	433.1.1 = { death = yes }
 }
-1407557 = { # 琅邪王妃 Lady Langya. Was supposed to marry Emperor Xiaowu, but he died before that could happen.
-	name = "Langxie_7405_90AA"
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_061
-	mother = chenjun_xie_047
-	trait = historical_character
-	380.1.1 = { birth = yes }
-	416.1.1 = { death = yes }
-}
 langya_wang_272 = { # 王韶之 Wang Shaozhi. Son of Wang Weizhi. (宋书/卷60) In 423 made 吴兴太守. (宋书/卷60) In 433 made 祠部尚书. (宋书/卷60) In 435 made again 吴兴太守. (宋书/卷60) In that year died. (宋书/卷60)
 	name = "Shaozhi_97F6_4E4B"
 	dynasty = langya_wang_dyn
@@ -108108,15 +107090,6 @@ oe_langya_wang_076 = { # 琅牙王氏 Wang Hua. Daughter of Wang Xin who was lea
 	383.1.1 = { birth = yes }
 	431.1.1 = { death = yes }
 }
-1801896 = { # fifth generation descendat of Wang Mao. (新唐书/卷072中)
-	name = "hui5" # 原名「某」，2026-11-29 按词库补名
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1801895
-	385.1.1 = { birth = yes }
-	440.1.1 = { death = yes }
-}
 langya_wang_266 = { # 王泰之 Wang Taizhi. Son of Wang Wangzhi. (南史/卷24)
 	name = "Taizhi_6CF0_4E4B"
 	dynasty = langya_wang_dyn
@@ -108126,16 +107099,6 @@ langya_wang_266 = { # 王泰之 Wang Taizhi. Son of Wang Wangzhi. (南史/卷24)
 	trait = historical_character
 	387.1.1 = { birth = yes }
 	465.1.1 = { death = yes }
-}
-taiyuan_wang_350 = { # 王玄谟 Wang Xuanmo. Eldest son of Wang Xiu. (中说/文中子世家) When 谢晦 was made 荆州刺史 Xuanmo was made 武宁太守. (宋书/卷76) During 元嘉 era served under 长沙王义欣 as 汝阴太守. (宋书/卷76) In 453.6.30 made 徐州刺史. (宋书/卷6) In 454.4.7 made 豫州刺史. (宋书/卷6) 曲江县侯 in 455.7.20, on that day again made 豫州刺史. (宋书/卷6) 豫州刺史 until 455.9.20, on that day made 青、冀二州刺史. (宋书/卷6) 青、冀二州刺史 until 455.11.25, on that day made 雍州刺史. (宋书/卷6) In 549.9.10 made 郢州刺史. (宋书/卷6) 太常 until 462.2.13, on that day made 徐州刺史. (宋书/卷6) 徐州刺史 until 464.2.28. (宋书/卷6) Un 464.9.17 made 青冀二州刺史. (宋书/卷7) 青冀二州刺史 until 465.9.20. (宋书/卷7) In 466.2.4 made 江州刺史. (宋书/卷8) 江州刺史 until 466.10.8, on that day made 左光禄大夫、开府仪同三司、护军将军. (宋书/卷8) 左光禄大夫、开府仪同三司 until 466.12.1, on that day made 南豫州刺史. (宋书/卷8) 南豫州刺史 until 467.7.7, on that day made 左光禄大夫、开府仪同三司. (宋书/卷8) 左光禄大夫、开府仪同三司 until 467.8.18, on that day made 特进、左光禄大夫、护军将军. (宋书/卷8) 右光禄大夫、车骑将军、护军将军 until 468.4.7, on that day died. (宋书/卷8)
-	name = "Xuanmo_7384_8B28"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_349
-	trait = historical_character
-	388.1.1 = { birth = yes }
-	468.4.7 = { death = yes }
 }
 langya_wang_269 = { # 王珪之 Wang Guizhi. 从弟 of Wang Junzhi. (南史/卷24)
 	name = "Guizhi_73EA_4E4B"
@@ -108156,16 +107119,6 @@ oe_langya_wang_065 = { # 王鉴 Wang Jian. Eldest son of Wang Mo. (晋书/卷065
 	trait = historical_character
 	391.1.1 = { birth = yes }
 	454.1.1 = { death = yes }
-}
-taiyuan_wang_351 = { # 王玄则 Wang Xuanze, courtesy name 王彦法 Wang Yanfa. Second son of Wang Xiu. (中说/文中子世家) 太仆、国子博士 during Liu Song. (中说/文中子世家)
-	name = "Xuanze_7384_5247"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_349
-	trait = historical_character
-	391.1.1 = { birth = yes }
-	455.1.1 = { death = yes }
 }
 langya_wang_337 = { # 琅邪王氏 Lady Wang. Daughter of Wang Jingzhi, married 谢涛. (宋故散骑常侍扬州丹杨郡秣陵县谢公墓志)
 	name = "hdvm_83B2" # 原名「某」，2026-11-29 按词库补名
@@ -108208,16 +107161,6 @@ oe_langya_wang_066 = { # 王惠 Wang Hui. Second son of Wang Mo. (晋书/卷065)
 	394.1.1 = { birth = yes }
 	449.1.1 = { death = yes }
 }
-taiyuan_wang_363 = { # 王玄象 Wang Xuanxiang. 从弟 of Wang Xuanmo. (南史/卷16) 下邳太守 at some point. (南史/卷16)
-	name = "Xuanxiang_7384_8C61"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_362
-	trait = historical_character
-	397.1.1 = { birth = yes }
-	465.1.1 = { death = yes }
-}
 langya_wang_258 = { # 王舆之 Wang Yuzhi or 王兴之 Wang Xingzhi. Son of Wang Zhunzhi. (宋书/卷60)
 	name = "Yuzhi_8F3F_4E4B"
 	dynasty = langya_wang_dyn
@@ -108249,26 +107192,6 @@ oe_langya_wang_078 = { # 王楷 Wang Kai. Eldest son of Wang Senglang. (宋书/�
 	408.1.1 = { birth = yes }
 	463.1.1 = { death = yes }
 }
-taiyuan_wang_360 = { # 王玄载 Wang Xuanzai, courtesy name 王彦休 Wang Yanxiu. Son of Wang Rui. (南齐书/卷27) In 467.5.16 made 徐州刺史. (宋书/卷8) Later made 山阳、东海二郡太守. (南齐书/卷27) In 469 made 督青、兖二州刺史, 东海郡太守. (南齐书/卷27) In 471 made 徐州，督徐兖二州、钟离太守. (南齐书/卷27) Later made 历阳太守. (南齐书/卷27) 历阳太守 until 472.1.9, on that day made 南豫州刺史. (宋书/卷8) 抚军司马 until 473.11.14, on that day made 梁、南秦二州刺史. (宋书/卷9) 梁、南秦二州刺史 until 476.3.3, on that day made 益州刺史 and 建宁太守. (宋书/卷9 and 南齐书/卷27) In 479 made 左民尚书. (南齐书/卷27) Later made 行南兖州事. 光禄大夫 until 482.3.10, on that day made 兖州刺史. (南齐书/卷3)
-	name = "Xuanzai_7384_8F09"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_359
-	trait = historical_character
-	409.1.1 = { birth = yes }
-	484.1.1 = { death = yes }
-}
-1801897 = { # 王买 Wang Mai. Grandfather of Wang Guang. 并雍二州刺史 at some point. (周故使持节骠骑大将军开府仪同三司大都督侍中上黄郡开国公王君之志铭) According to 新唐书/卷072 王光 was 并州刺史 and, while his son 王冏 was 广阳侯. However, as per the epitath 广阳侯 was the title of 王买 the grandfather of 王光, who is not know to either be 并州刺史 nor 广阳侯. Most likely 王冏 was a son of Wang Mai and not Wang Guang.
-	name = "Mai_8CB7"
-	dynasty_house = house_wuhuan_wang
-	culture = han
-	rite = jingxue
-	father = 1801896
-	trait = historical_character
-	410.1.1 = { birth = yes }
-	485.1.1 = { death = yes }
-}
 oe_langya_wang_080 = { # 王粹 Wang Cui. Elder brother of Wang Jingwen. (南史/卷23) | OE原ID langya_wang_080
 	name = "Cui_7CB9"
 	dynasty = langya_wang_dyn
@@ -108289,16 +107212,6 @@ langya_wang_264 = { # 王逡之 Wang Junzhi. Son of Wang Guizhi. (南史/卷24)
 	trait = historical_character
 	410.1.1 = { birth = yes }
 	495.1.1 = { death = yes }
-}
-taiyuan_wang_352 = { # 王焕 Wang Huan. Son of Wang Xuanze. (中说/文中子世家) 江州刺史 at some point. (中说/文中子世家)
-	name = "Huan_7165"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_351
-	trait = historical_character
-	410.1.1 = { birth = yes }
-	476.1.1 = { death = yes }
 }
 oe_langya_wang_102 = { # 王彧 Wang Yu or 王景文 Wang Jingwen. Son of Wang Senglang. (宋书/卷85) At some point made 南广平太守, later made 宣城太守. (宋书/卷85) After 刘劭's dethronment made 东阳太守. (宋书/卷85) In 461 made 江夏内史，行郢州事. (宋书/卷85) On 前废帝's enthronment made 南平太守. (宋书/卷85) In 465 made 吏部尚书. (宋书/卷85) On Taizu's enthronment made 丹阳尹. (宋书/卷85) In 466.10.4 made 江州刺史. (宋书/卷8) 江州刺史 until 470.7.24, on that day made 扬州刺史. (宋书/卷8) 扬州刺史 until 472.3.31, on that day died. (宋书/卷8) | OE原ID langya_wang_102
 	name = "hd_oe_nm_oe_langya_wang_102"
@@ -108333,73 +107246,12 @@ langya_wang_794 = { # 琅邪王氏 Lady Wang. 堂姊 of 王僧虔, married 刘�
 	434.1.1 = { add_spouse = 1800920 }
 	470.1.1 = { death = yes }
 }
-taiyuan_wang_365 = { # 太原王氏 Lady Wang. Daughter of Wang Xuanmo, married 韦希真. (宋书/卷571)
-	name = "hdvm_777F" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_350
-	416.1.1 = { birth = yes }
-	466.1.1 = { death = yes }
-}
-taiyuan_wang_367 = { # 王宽 Wang Kuan. Older brother of Wang Zhan. (南齐书/卷27) In 466 made 随郡太守. (南史/卷16)
-	name = "Kuan_5BEC"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_350
-	trait = historical_character
-	417.1.1 = { birth = yes }
-	485.1.1 = { death = yes }
-}
-taiyuan_wang_368 = { # 王瞻 Wang Zhan, courtesy name 王明远 Wang Mingyuan or 王叔鸾 Wang Shuluan. Son of Wang Xuanmo. (南齐书/卷27) In 479 made 永嘉太守. (南齐书/卷27)
-	name = "Zhan_77BB"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_350
-	trait = historical_character
-	422.1.1 = { birth = yes }
-	481.1.1 = { death = yes }
-}
-1407563 = { # 王宝兴 Wang Baoxing. Married a daughter of 卢遐. (魏书/卷38)
-	name = "Baoxing_5BF6_8208"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_067
-	mother = 1409726
-	trait = historical_character
-	425.1.1 = { birth = yes }
-	489.1.1 = { death = yes }
-}
-taiyuan_wang_364 = { # 王昙善 Wang Tanshan. Son of Wang Xuanmo. (资治通鉴/卷131)
-	name = "Tanshan_66C7_5584"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_350
-	trait = historical_character
-	425.1.1 = { birth = yes }
-	473.1.1 = { death = yes }
-}
-taiyuan_wang_361 = { # 王玄邈 Wang Xuanmiao, courtesy name 王彦远 Wang Yanyuan. Younger brother of Wang Xuanzai. (南齐书/卷27) In 466 made 清河广川二郡太守，幽州刺史. (南齐书/卷27) When Shen Wenxiu rebelled (466.2.8) made 青州刺史. (南齐书/卷27) In 升明 era made 太山太守. (南齐书/卷27) In 479.2.15 made 梁、南秦二州刺史. (宋书/卷76) Later made 长沙王后军司马、南东海太守. (南齐书/卷27) On Shizu's enthronment made 豫章王太尉司马、临川内史. (南齐书/卷27) In 489.4.19 made 兖州刺史. (南齐书/卷3) In 490 made 徐州刺史. (南齐书/卷27) 徐州刺史 until 492. (南齐书/卷27)  右衞将军 until 492.2.14, on that day made 北徐州刺史. (南齐书/卷3) On Zhaoye's enthronment (493.8.27) made 历阳南谯二郡太守. (南齐书/卷27) On Zhaoye's enthronment (493.8.27) made 历阳南谯二郡太守. (南齐书/卷27) until 494. (南齐书/卷27) In 494.12.5 made 南兖州刺史. (南齐书/卷6)
-	name = "Xuanmiao_7384_9088"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_359
-	trait = historical_character
-	426.1.1 = { birth = yes }
-	497.1.1 = { death = yes }
-}
 taiyuan_wang_353 = { # 王虬 Wang Qiu. Son of Wang Huan. (中说/文中子世家) 并州刺史 during 太和 era. (中说/文中子世家) In 479 moved from Southern Qi to Northern Wei, at the age 52. (中说/录关子明事) Moved to Northern Wei from Qi and settled in 河汾, made 晋阳穆公. (中说/文中子世家 隋故征君文中子碣铭)
 	name = "Qiu_866F_2"
 	dynasty_house = house_hefen_wang
 	culture = han
 	rite = jingxue
-	father = taiyuan_wang_352
+	father = xiapi_wang_006
 	trait = historical_character
 	428.1.1 = { birth = yes }
 	487.1.1 = { death = yes }
@@ -108419,7 +107271,7 @@ langya_wang_776 = { # 王瞻 Wang Zhan. Son of Wang You. (梁书/卷21) At some 
 	dynasty_house = house_wuhuan_wang
 	culture = han
 	rite = mahayana
-	father = 1801897
+	father = wuwan_016
 	trait = historical_character
 	431.1.1 = { birth = yes }
 	490.1.1 = { death = yes }
@@ -108443,28 +107295,6 @@ langya_wang_791 = { # 王僧聪 Wang Sengcong. Son of Wang Shen. (梁桂阳国�
 	trait = historical_character
 	432.1.1 = { birth = yes }
 	501.1.1 = { death = yes }
-}
-taiyuan_wang_357 = { # 王缋 Wang Hui. Eldest son of Wang Shen, succeeded grandfather. (宋书/卷76)
-	name = "Hui_7E62"
-	dynasty_house = house_xiapi_wang
-	culture = han
-	rite = jingxue
-	father = langya_wang_121
-	trait = historical_character
-	432.1.1 = { birth = yes }
-	481.1.1 = { death = yes }
-}
-1407564 = { # 王氏 Lady Wang. Married 李承.
-	name = "Jingsuk_9759_6DD1" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = taiyuan_wang_067
-	mother = 1409726
-	433.1.1 = { birth = yes }
-	450.1.1 = { add_spouse = longxi_li_0049 }
-	494.1.1 = { death = yes }
 }
 langya_wang_270 = { # 王颢 Wang Hao. Son of Wang Guizhi. (南史/卷24) Alive in 491. (南史/卷24)
 	name = "Hao_9865"
@@ -108653,7 +107483,7 @@ oe_langya_wang_112 = { # 王约 Wang Yue. Younger brother of Wang Hui. (南史/�
 	dynasty_house = house_wuhuan_wang
 	culture = han
 	rite = mahayana
-	father = 1801897
+	father = wuwan_017
 	trait = historical_character
 	450.1.1 = { birth = yes }
 	501.1.1 = { death = yes }
@@ -108731,16 +107561,6 @@ langya_wang_274 = { # 王宝明 Wang Baoming, 文安王皇后 Empress Wen'an. Da
 	455.1.1 = { birth = yes }
 	470.1.1 = { add_spouse = 1402474 }
 	512.12.30 = { death = yes }
-}
-1407565 = { # 王琼 Wang Qiong. In 485 made 典寺令. (魏书/卷38) In 492 his daughter became a concubine of Emperor Xiaowen. (魏书/卷38) Between 504 and 508 made 光州刺史. (魏书/卷38) Between 518 and 520 made 兖州刺史. (魏书/卷38) After that returned to court and wasn't promoted for a long time. Died being 74 some time after 527.
-	name = "Qiong_74CA"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1407563
-	trait = historical_character
-	457.1.1 = { birth = yes }
-	530.1.1 = { death = yes }
 }
 taiyuan_wang_354 = { # 王彦 Wang Yan. Son of Wang Qiu. (中说/文中子世家) 同州刺史 at some point. (中说/文中子世家)
 	name = "Yan_5F65"
@@ -108933,17 +107753,6 @@ langya_wang_824 = { # 琅琊王氏 Lady Wang. Daughter of Wang Jian, married 萧
 	490.1.1 = { add_spouse = lanling_xiao_565 }
 	539.1.1 = { death = yes }
 }
-1407571 = { # 王嫔 Consort Wang
-	name = "Jingchuo_666F_5A7C" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1407565
-	mother = longxi_li_1895
-	476.1.1 = { birth = yes }
-	533.1.1 = { death = yes }
-}
 1407568 = { # 王广业 Wang Guangye. 徐州刺史 at some point. (齐骠骑大将军开府仪同三司尚书右仆射冀州刺史安德郡开国公忠简封公妻太原王夫人墓志铭)
 	name = "Guangye_5EE3_696D"
 	dynasty_house = house_erfang_taiyuan_wang
@@ -108984,18 +107793,6 @@ langya_wang_608 = { # 王昙选 Wang Tanxian. Son of Wang Jingxian. (旧唐书/�
 	trait = historical_character
 	479.1.1 = { birth = yes }
 	532.1.1 = { death = yes }
-}
-1407572 = { # 王氏 Lady Wang. Married 卢道亮.
-	name = "hdvm_7434" # 原名「某」，2026-11-29 按词库补名
-	female = yes
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1407565
-	mother = longxi_li_1895
-	481.1.1 = { birth = yes }
-	496.1.1 = { add_spouse = bu_shi_er_zhong }
-	535.1.1 = { death = yes }
 }
 oe_langya_wang_097 = { # 王诵 Wang Song. Son of Wang Rong. (魏书/卷63) At some point made 幽州刺史. (魏书/卷63) At some point made 行幽州事, later made 幽州刺史. (魏故使持节侍中司空尚书左仆射骠骑大将军徐州刺史王公墓志铭) | OE原ID langya_wang_097
 	name = "Song_8AA6"
@@ -111557,15 +110354,6 @@ langya_wang_451 = { # 王延之 Wang Yanzhi. Fourth son of Wang Yin. (新唐书/
 	667.1.1 = { birth = yes }
 	719.1.1 = { death = yes }
 }
-1401141 = { # 王满 Wang Man
-	name = "Man_6EFF"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	trait = historical_character
-	668.1.1 = { birth = yes }
-	730.1.1 = { death = yes }
-}
 langya_wang_659 = { # 王𬀩 Wang Wei. Ninth son of Wang Fangqing. (新唐书/卷072中)
 	name = "Wei_6690_2"
 	dynasty_house = house_xianyang_wang
@@ -112349,16 +111137,6 @@ langya_wang_660 = { # 王佺 Wang Quan. Eldest son of Wang Wei. (新唐书/卷07
 	trait = historical_character
 	693.1.1 = { birth = yes }
 	754.1.1 = { death = yes }
-}
-1401142 = { # 王琎 Wang Jin
-	name = "Jin_74A1"
-	dynasty = taiyuan_wang_dyn
-	culture = han
-	rite = jingxue
-	father = 1401141
-	trait = historical_character
-	694.1.1 = { birth = yes }
-	755.1.1 = { death = yes }
 }
 langya_wang_384 = { # 王纵 Wang Zong. Second son of Wang Sheng. (新唐书/卷072中)
 	name = "Zong_7E31"
@@ -134087,4 +132865,74 @@ xiangxian_liu_066 = { # 刘元质 Liu Yuanzhi. Grandson of Liu Tingxiu. (元和�
 	trait = historical_character
 	699.1.1 = { birth = yes }
 	758.1.1 = { death = yes }
+}
+
+# 2026-12-13 修复包合入时恢复：王慧龙后裔（王宝兴、王琼及其女、李承妻王氏），修复包删除后无替身、子女父母悬空
+1407557 = { # 琅邪王妃 Lady Langya. Was supposed to marry Emperor Xiaowu, but he died before that could happen.
+	name = "Langxie_7405_90AA"
+	female = yes
+	dynasty = taiyuan_wang_dyn
+	culture = han
+	rite = jingxue
+	father = taiyuan_wang_061
+	mother = chenjun_xie_047
+	trait = historical_character
+	380.1.1 = { birth = yes }
+	416.1.1 = { death = yes }
+}
+1407563 = { # 王宝兴 Wang Baoxing. Married a daughter of 卢遐. (魏书/卷38)
+	name = "Baoxing_5BF6_8208"
+	dynasty = taiyuan_wang_dyn
+	culture = han
+	rite = jingxue
+	father = taiyuan_wang_067
+	mother = 1409726
+	trait = historical_character
+	425.1.1 = { birth = yes }
+	489.1.1 = { death = yes }
+}
+1407564 = { # 王氏 Lady Wang. Married 李承.
+	name = "Jingsuk_9759_6DD1" # 原名「某」，2026-11-29 按词库补名
+	female = yes
+	dynasty = taiyuan_wang_dyn
+	culture = han
+	rite = jingxue
+	father = taiyuan_wang_067
+	mother = 1409726
+	433.1.1 = { birth = yes }
+	450.1.1 = { add_spouse = longxi_li_0049 }
+	494.1.1 = { death = yes }
+}
+1407565 = { # 王琼 Wang Qiong. In 485 made 典寺令. (魏书/卷38) In 492 his daughter became a concubine of Emperor Xiaowen. (魏书/卷38) Between 504 and 508 made 光州刺史. (魏书/卷38) Between 518 and 520 made 兖州刺史. (魏书/卷38) After that returned to court and wasn't promoted for a long time. Died being 74 some time after 527.
+	name = "Qiong_74CA"
+	dynasty = taiyuan_wang_dyn
+	culture = han
+	rite = jingxue
+	father = 1407563
+	trait = historical_character
+	457.1.1 = { birth = yes }
+	530.1.1 = { death = yes }
+}
+1407571 = { # 王嫔 Consort Wang
+	name = "Jingchuo_666F_5A7C" # 原名「某」，2026-11-29 按词库补名
+	female = yes
+	dynasty = taiyuan_wang_dyn
+	culture = han
+	rite = jingxue
+	father = 1407565
+	mother = longxi_li_1895
+	476.1.1 = { birth = yes }
+	533.1.1 = { death = yes }
+}
+1407572 = { # 王氏 Lady Wang. Married 卢道亮.
+	name = "hdvm_7434" # 原名「某」，2026-11-29 按词库补名
+	female = yes
+	dynasty = taiyuan_wang_dyn
+	culture = han
+	rite = jingxue
+	father = 1407565
+	mother = longxi_li_1895
+	481.1.1 = { birth = yes }
+	496.1.1 = { add_spouse = bu_shi_er_zhong }
+	535.1.1 = { death = yes }
 }

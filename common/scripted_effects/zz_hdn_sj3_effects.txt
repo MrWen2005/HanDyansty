@@ -94,7 +94,7 @@ hdn_sj3_wl_pulse_effect = {
 # 按位置认人：王凌本人（持淮南郡、淮南所在州，或首府在淮南）→ 淮南郡之主 → 淮南所在州之主（按法理上级取，不写死扬州）
 hdn_sj3_wl_pick_rebel_effect = {
 	title:d_huainan.de_jure_liege ?= { save_scope_as = hdn_sj3_wl_state }
-	hdn_sj3_save_person_effect = { ID = wang_ling_2 NAME = hdn_sj3_p_wangling }
+	hdn_sj3_save_person_effect = { ID = qixian_wang_009 NAME = hdn_sj3_p_wangling }
 	if = {
 		limit = {
 			scope:hdn_sj3_p_wangling ?= {
