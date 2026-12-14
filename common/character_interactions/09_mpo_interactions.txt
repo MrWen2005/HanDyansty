@@ -7250,8 +7250,7 @@ feudalize_nomadic_holding_interaction = {
 				}
 				else = {
 					scope:target.title_province ?= {
-						holding_pre_feudalize_effect = yes
-						set_holding_type = castle_holding
+						hd_hr_feudalize_holding_effect = yes # HD 2026-12-13 地产大修：天朝等行政制改城市，其余照原版改城堡
 					}
 				}
 			}
@@ -7388,8 +7387,7 @@ feudalize_herder_holding_interaction = {
 						NOT = { government_has_flag = government_is_tribal }
 					}
 					scope:target.title_province = {
-						holding_pre_feudalize_effect = yes
-						set_holding_type = castle_holding
+						hd_hr_feudalize_holding_effect = yes # HD 2026-12-13 地产大修：天朝等行政制改城市，其余照原版改城堡
 					}
 				}
 

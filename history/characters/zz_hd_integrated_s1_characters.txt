@@ -7661,23 +7661,6 @@ danyang_zhang_mou_2 = { #张某 # 张某｜丹阳张氏
 	160.1.1 = { birth = yes }
 	200.1.1 = { death = yes }
 }
-
-# 来源1 history\characters\dong_han_shijia.txt:688
-
-# 来源1 history\characters\dong_han_shijia.txt:701
-
-# 来源1 history\characters\dong_han_shijia.txt:718
-taiyuan_wang_1_mou = { #王某 王懋一世孙 # 王某｜祁县王氏
-	dynasty_house = taiyuan_wang_1 #太原祁县王氏
-	name = "uuii_book_guo_yi_gong_name" # 原名「某」，2026-11-29 按词库补名
-	culture = han
-	rite = jingxue
-	father = qixian_wang_016
-	#birth and death dates unknown
-	170.1.1 = { birth = yes }
-	260.1.1 = { death = yes }
-}
-
 # 来源1 history\characters\dong_han_shijia.txt:793
 yingchuan_tang_pang = { #唐滂 # 唐滂｜颍川唐氏
 	dynasty_house = yingchuan_tang #丹阳唐氏
@@ -7690,23 +7673,6 @@ yingchuan_tang_pang = { #唐滂 # 唐滂｜颍川唐氏
 	177.1.1 = { birth = yes }
 	231.1.1 = { death = yes }
 }
-
-# 来源1 history\characters\dong_han_shijia.txt:817
-
-# 来源1 history\characters\dong_han_shijia.txt:830
-taiyuan_wang_1_wang_shi = { #王氏 # 王氏｜祁县王氏
-	dynasty_house = taiyuan_wang_1 #太原祁县王氏
-	name = "Guo_6C0F"
-	culture = han
-	rite = jingxue
-	father = qixian_wang_003
-	#spouse = 太原郭淮
-	female = yes
-	#birth and death dates unknown
-	180.1.1 = { birth = yes }
-	245.1.1 = { death = yes }
-}
-
 # 来源1 history\characters\dong_han_shijia.txt:884
 
 # 来源1 history\characters\dong_han_shijia.txt:931
@@ -7730,7 +7696,7 @@ taiyuan_wang_1_mou_2 = { #王某 王懋二世孙 # 王某｜祁县王氏
 	name = "nanming867" # 原名「某」，2026-11-29 按词库补名
 	culture = han
 	rite = jingxue
-	father = taiyuan_wang_1_mou
+	father = qixian_wang_017 # 2026-12-13 原 taiyuan_wang_1_mou 已并入王珵
 	#birth and death dates unknown
 	210.1.1 = { birth = yes }
 	270.1.1 = { death = yes }

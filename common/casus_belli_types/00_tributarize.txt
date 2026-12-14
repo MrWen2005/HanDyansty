@@ -491,6 +491,13 @@
 		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
 		multiply = zealous_war_on_head_of_faith_ai_score_value
 		multiply = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
+
+		# HD 2026-12-13 boki：AI 不对天下内势力打朝贡战争（法理内应吞并，见 hd_dc_tunbing_cb）。
+		# 头衔分按守方整个疆域算，下面 ai_score 的 -1000 压不住大势力，故倍率直接归零
+		if = {
+			limit = { scope:defender = { hd_dc_in_china_trigger = yes } }
+			multiply = 0
+		}
 	}
 
 	ai_score = {
@@ -535,8 +542,13 @@
 						NOT = { government_has_flag = government_is_mandala }
 					}
 					add = -1000
-				} 
+				}
 			}
+		}
+		# HD 2026-12-13：天下内目标连附加分也压到底（游牧 ×5 后仍可能为正）；须放在上面 value 赋值之后
+		if = {
+			limit = { scope:defender = { hd_dc_in_china_trigger = yes } }
+			add = -100000
 		}
 	}
 }

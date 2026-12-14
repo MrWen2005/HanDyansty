@@ -1,0 +1,18 @@
+﻿# HD 2026-12-13 地产大修：天朝领主手下新得城市的共和制封臣改为天朝制（引擎按城市给新领主共和制）
+# 仿 WJ_contract_privilege_on_actions.txt 的 WJ_celestial_temple_granted（神庙男爵改回天朝制）
+# 只管以后：已在共和制的旧封臣不追溯（用户 12-13 定）
+# on_title_gain：root = 新持有人，scope:title = 头衔；on_baron_found_or_created_for_title：root = 男爵，scope:title = 男爵领
+on_title_gain = { on_actions = { hd_hr_city_vassal_follow_liege } }
+on_baron_found_or_created_for_title = { on_actions = { hd_hr_city_vassal_follow_liege } }
+
+hd_hr_city_vassal_follow_liege = {
+	trigger = {
+		exists = scope:title
+		primary_title = scope:title
+		hd_hr_city_vassal_needs_liege_gov_trigger = yes
+	}
+	effect = {
+		change_government = celestial_government
+		WJ_title_style_reconcile = yes
+	}
+}

@@ -2825,26 +2825,3 @@ hd_22_gov_zitong = {
 	-11.12.12 = { birth = yes }
 	49.4.10 = { death = yes }
 }
-
-### 刘邦后裔迁移校正恢复（严格 father 关系未成立）
-
-hd_22_liu_yong = {
-	name = "hdvm_6C38"
-	dynasty_house = hd_22_liang_liu
-	culture = yuzhou
-	rite = jingxue
-	trait = historical_character
-	-5.1.1 = { birth = yes }
-	27.7.1 = { death = yes }
-}
-
-hd_22_liu_long = {
-	name = "hdvm_9686"
-	dynasty_house = nanyang_liu
-	culture = jingzhou
-	rite = jingxue
-	trait = historical_character
-	trait = education_martial_3
-	-5.1.1 = { birth = yes }
-	57.1.1 = { death = yes }
-}

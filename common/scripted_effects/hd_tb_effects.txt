@@ -106,3 +106,84 @@ hd_tb_annex_start_war_effect = {
 		debug_log = "HD_TB ANNEX WAR_START_FAILED $KIND$"
 	}
 }
+
+# 2026-12-13 boki：讨逆（hdn_sh_taoni_cb）/吞并（hd_dc_tunbing_cb 默认分支）胜利后收编守方直属封臣，两处共用。
+# 原写法与守方头衔放在同一个变更里 change_liege，层级不低于攻方的封臣收编失败（12-13 error.log：吉持 k_uuii_yuzhou，
+# 曹操持 k_uuii_yanzhou，「same or higher tier」），守方失地后这些封臣整批自立。
+# 做法参照原版夺取天命（10_tgp_china_wars.txt）：同级以上的封臣先夺头衔再收编；boki 定为夺其不低于攻方层级的全部头衔。
+# 调用前守方头衔须已转给攻方并 resolve 完毕，这里比较的是攻方得地后的层级。
+# 两步各用一个变更：先夺头衔、resolve 后层级已降，再 change_liege。
+# LIST：临时列表名，装守方直属封臣（调用方在头衔转移前收集）。Scope：CB（须有 scope:attacker）
+hd_tb_absorb_vassals_effect = {
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = hd_tb_absorb_title_change
+		add_claim_on_loss = yes
+	}
+	every_in_list = {
+		list = $LIST$
+		limit = {
+			is_alive = yes
+			NOT = { this = scope:attacker }
+			highest_held_title_tier >= scope:attacker.highest_held_title_tier
+		}
+		# 夺头衔前先记下他的直属封臣：他降级后这些人与他同级，下面一并直接收编（照原版天命 CB 的 every_vassal_or_below 补收）
+		every_vassal = {
+			limit = {
+				is_landed = yes
+				NOT = { government_has_flag = cannot_be_vassal_or_liege }
+			}
+			add_to_temporary_list = hd_tb_absorb_sub
+		}
+		every_held_title = {
+			limit = {
+				tier >= scope:attacker.highest_held_title_tier
+				tier < tier_hegemony
+				is_landless_type_title = no
+				is_noble_family_title = no
+			}
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:hd_tb_absorb_title_change
+				take_baronies = yes
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:hd_tb_absorb_title_change
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = hd_tb_absorb_vassal_change
+		add_claim_on_loss = no
+	}
+	every_in_list = {
+		list = $LIST$
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			NOT = { this = scope:attacker }
+			NOT = { is_vassal_of = scope:attacker }
+			highest_held_title_tier < scope:attacker.highest_held_title_tier
+		}
+		change_liege = {
+			liege = scope:attacker
+			change = scope:hd_tb_absorb_vassal_change
+		}
+	}
+	every_in_list = {
+		list = hd_tb_absorb_sub
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			NOT = { this = scope:attacker }
+			NOT = { is_vassal_of = scope:attacker }
+			highest_held_title_tier < scope:attacker.highest_held_title_tier
+		}
+		change_liege = {
+			liege = scope:attacker
+			change = scope:hd_tb_absorb_vassal_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:hd_tb_absorb_vassal_change
+	debug_log = "HD_TB ABSORB_VASSALS done"
+	debug_log_scopes = yes
+}

@@ -13,6 +13,10 @@
 # - 辖区不足 6 个县（sub_realm_size < 6）不得发起
 # - AI 评估间隔 120 个月
 # - 和平自立或独立战争胜利者 3 年内不主动请求归附（hd_dc_recently_independent 标记，见 hd_petition_actor_trigger）
+# 2026-12-13 用户指定（曹操受封鲁国后向天子要求独立的修复），只改 AI 发起意愿，玩家不受限：
+# - 受实封（持有 wj_rf_rank 封国）、身居中央高位（朝官/丞相、主君议会、主君朝廷朋党领袖、主君共治者）者不发起
+# - 已得利益扣分：爵位每级 -15、与主君同宗 -40、与主君姻亲或朋友 -30（至交不发起）、对主君好感 ×-1.0
+# - 性格主导：基础 -20，野心 +40，知足 -60，忠诚不发起
 
 hd_dc_demand_independence_interaction = {
 	category = interaction_category_vassal
@@ -183,7 +187,7 @@ hd_dc_demand_independence_interaction = {
 
 	# AI 封臣是否发起（root = scope:actor = 封臣）
 	ai_will_do = {
-		base = 0
+		base = -20 # 2026-12-13 原 0：性格中性、无怨无利者默认不走
 		# 2026-10-24 军阀更倾向独立（用户拍板「激进」）；2026-12-01 发起意愿各项加值减半
 		modifier = {
 			add = 30 # 2026-12-01 原 60，用户要求意愿减半
@@ -204,7 +208,7 @@ hd_dc_demand_independence_interaction = {
 		}
 		# 性格：发起 +30
 		modifier = {
-			add = 15 # 2026-12-01 原 30，用户要求意愿减半
+			add = 40 # 2026-12-13 性格主导：野心为首要动机（原 15）
 			has_trait = ambitious
 		}
 		modifier = {
@@ -233,7 +237,7 @@ hd_dc_demand_independence_interaction = {
 		}
 		# 性格：不发起 -30
 		modifier = {
-			add = -30
+			add = -60 # 2026-12-13 知足者安于现状（原 -30）
 			has_trait = content
 		}
 		modifier = {
@@ -260,15 +264,43 @@ hd_dc_demand_independence_interaction = {
 			add = -30
 			has_trait = calm
 		}
+		# 2026-12-13 已得利益：爵位、同宗、姻亲/朋友
 		modifier = {
-			add = -100
-			has_trait = loyal
+			has_variable = wj_peer_rank
+			var:wj_peer_rank >= 1
+			add = {
+				value = var:wj_peer_rank
+				multiply = -15
+			}
 		}
-		# 对领主越不满越想走
+		modifier = {
+			add = -40
+			exists = dynasty
+			dynasty = scope:recipient.dynasty
+		}
+		modifier = {
+			add = -30
+			OR = {
+				has_relation_friend = scope:recipient
+				any_spouse = {
+					OR = {
+						this = scope:recipient
+						is_close_family_of = scope:recipient
+					}
+				}
+				any_child = {
+					any_spouse = { is_close_family_of = scope:recipient }
+				}
+				scope:recipient = {
+					any_spouse = { is_close_family_of = root }
+				}
+			}
+		}
+		# 对领主越不满越想走（2026-12-13 原 ×-0.5，越受厚待越不走）
 		opinion_modifier = {
 			who = scope:actor
 			opinion_target = scope:recipient
-			multiplier = -0.5
+			multiplier = -1.0
 		}
 		# （置于末尾，避免被 add 抵消）
 		# 军力比 < 0.25：怕被讨逆，不发起
@@ -283,6 +315,29 @@ hd_dc_demand_independence_interaction = {
 		modifier = {
 			factor = 0
 			is_obedient_to = scope:recipient
+		}
+		# 2026-12-13：忠诚、与主君为至交者不发起
+		modifier = {
+			factor = 0
+			OR = {
+				has_trait = loyal
+				has_relation_best_friend = scope:recipient
+			}
+		}
+		# 2026-12-13：受实封者（持有 wj_rf_rank 封国，如曹操的鲁国）不发起
+		modifier = {
+			factor = 0
+			WJ_rf_has_fief = yes
+		}
+		# 2026-12-13：身居中央高位者不发起——朝官/丞相、主君议会成员、主君朝廷朋党领袖、主君共治者
+		modifier = {
+			factor = 0
+			OR = {
+				tgp_has_minister_title = yes
+				is_councillor_of = scope:recipient
+				hd_party_is_any_leader_of_court_trigger = { COURT = scope:recipient }
+				is_diarch_of_target = scope:recipient
+			}
 		}
 	}
 }

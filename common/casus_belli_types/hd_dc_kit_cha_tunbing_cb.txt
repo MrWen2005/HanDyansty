@@ -41,7 +41,15 @@ hd_dc_tunbing_cb = {
 	should_show_war_goal_subview = yes
 	mutually_exclusive_titles = { always = yes }
 	ai_only_against_neighbors = yes
-	ai_score_mult = { value = 1 }
+	# 2026-12-13 boki：天下内（法理内）目标 AI 优先吞并，权重 ×3。普通吞并的守方本就限定天下内（allowed_against_character），
+	# 此处仍显式判定，免得将来放宽目标后误抬天下外；脚本宣战（hd_tb_kind）走 start_war，不受此分影响
+	ai_score_mult = {
+		value = 1
+		if = {
+			limit = { scope:defender = { hd_dc_in_china_trigger = yes } }
+			multiply = 3
+		}
+	}
 
 	target_titles = all
 	target_title_tier = all
@@ -552,9 +560,12 @@ hd_dc_tunbing_cb = {
 			}
 			if = {
 				limit = { scope:attacker.var:hd_tb_kind ?= flag:guandu }
-				set_variable = {
-					name = hd_world_war_kind
-					value = flag:guandu
+				# 2026-12-13：原先直接写在 CB 作用域上（日志报错、变量没挂上），改为写到战争上
+				war ?= {
+					set_variable = {
+						name = hd_world_war_kind
+						value = flag:guandu
+					}
 				}
 				set_global_variable = hd_guandu_world_active
 				set_global_variable = hd_hev_184_guandu
@@ -812,14 +823,9 @@ hd_dc_tunbing_cb = {
 					add_to_temporary_list = hd_dc_tunbing_vassals
 				}
 			}
-			every_in_list = {
-				list = hd_dc_tunbing_vassals
-				change_liege = {
-					liege = scope:attacker
-					change = scope:change
-				}
-			}
 			resolve_title_and_vassal_change = scope:change
+			# 2026-12-13 boki：直属封臣改由共用效果收编（同级以上的先夺头衔），免得同级封臣收编失败后整批自立
+			hd_tb_absorb_vassals_effect = { LIST = hd_dc_tunbing_vassals }
 			every_in_list = {
 				list = hd_dc_tunbing_pseudo_empires
 				save_temporary_scope_as = hd_dc_tunbing_pseudo_empire

@@ -331,11 +331,9 @@ hdn_sh_taoni_victory_effect = {
 		list = hdn_sh_tn_titles
 		change_title_holder = { holder = scope:attacker change = scope:change take_baronies = yes }
 	}
-	every_in_list = {
-		list = hdn_sh_tn_vassals
-		change_liege = { liege = scope:attacker change = scope:change }
-	}
 	resolve_title_and_vassal_change = scope:change
+	# 2026-12-13 boki：直属封臣改由共用效果收编（同级以上的先夺头衔），免得同级封臣收编失败后整批自立
+	hd_tb_absorb_vassals_effect = { LIST = hdn_sh_tn_vassals }
 	every_in_list = {
 		list = hdn_sh_tn_pseudo
 		save_temporary_scope_as = hdn_sh_tn_pseudo_empire

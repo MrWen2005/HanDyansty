@@ -7,7 +7,7 @@
 henan_zhong_001 = {#种暠 汉司徒（161）
     name="Gao_66A0"
     trait = historical_character
-	dynasty = "henan_zhong" #河南洛阳种氏
+	dynasty_house = "hd_ff_house_zhong_ji" #河南洛阳种氏
 	#father = 种某 定陶令
 	culture="hd_han_state"
 	rite="jingxue"
@@ -22,7 +22,7 @@ henan_zhong_001 = {#种暠 汉司徒（161）
 henan_zhong_002 = {#种岱字公祖
     name="Dai_5CB1"
     trait = historical_character
-	dynasty = "henan_zhong" #河南洛阳种氏
+	dynasty_house = "hd_ff_house_zhong_ji" #河南洛阳种氏
 	culture="hd_han_state"
 	rite="jingxue"
 	father = henan_zhong_001
@@ -46,7 +46,7 @@ henan_zhong_003 = {#种拂，字颖伯 颍川太守 司空（190）太常（191�
     trait = just
     trait = honest
     trait = diligent
-	dynasty = "henan_zhong" #河南洛阳种氏
+	dynasty_house = "hd_ff_house_zhong_ji" #河南洛阳种氏
 	culture="hd_han_state"
 	rite="jingxue"
 	father = henan_zhong_001
@@ -79,7 +79,7 @@ henan_zhong_004 = {#种劭，字申甫 侍中(190)
 	trait = chaste
 	trait = brave
 	trait = honest
-	dynasty = "henan_zhong" #河南洛阳种氏
+	dynasty_house = "hd_ff_house_zhong_ji" #河南洛阳种氏
 	culture="hd_han_state"
 	rite="jingxue"
 	father = henan_zhong_003
@@ -5577,7 +5577,7 @@ ma_zhong={#马仲 玄武司马
 	dynasty_house="fufeng_ma" #扶风马氏
 	culture = "hd_han_state"
 	rite="jingxue"
-	father = fufeng_ma_ping # HD 2026-12-06：原写马通（前88年已被诛，早于本人出生）；据《后汉书·马援传》改为马宾
+	father = fufeng_ma_ping
 	diplomacy="5"
 	martial="9"
 	stewardship="4"
@@ -5603,7 +5603,7 @@ ma_yuan={#马援字文渊
 	dynasty_house="fufeng_ma" #扶风马氏
 	culture = "hd_han_state"
 	rite="jingxue"
-	father = ma_zhong # HD 2026-12-06：原写马通（前88年已被诛，早于本人出生）；据《后汉书·马援传》改为马仲
+	father = ma_zhong
 	diplomacy="2"
 	martial="3"
 	stewardship="2"
@@ -5624,6 +5624,7 @@ ma_kuang = { #马况字君平 河南太守
 	dynasty_house = fufeng_ma #扶风马氏
 	culture = hd_han_state
 	rite = jingxue
+	father = ma_zhong
 	diplomacy = 8
 	martial = 8
 	stewardship = 5
@@ -5704,7 +5705,7 @@ fufeng_ma_liao={#马廖字敬平
 }
 #及窦宪诛，光坐与厚善，复免就封。后宪奴诬光与宪逆，自杀，家属归本郡。
 ma_fang={#马防字江平 黄门侍郎(69)中郎将(75)城门校尉（76）行车骑将军事（77）光禄勋（80）
-	name="uuii_book_ma_fang_name" #防
+	name="防" #防
 	trait = historical_character
 	trait = education_martial_3 # 原版 han_fufeng_ma_3
 	trait = greedy # 原版 han_fufeng_ma_3
@@ -5727,13 +5728,13 @@ ma_fang={#马防字江平 黄门侍郎(69)中郎将(75)城门校尉（76）行�
 		death= yes #十三年，卒
 	}
 }
-fufeng_ma_kang = {#马康
+fufeng_ma_kang = {#马康 黄门侍郎
 	name="Kang_5EB7"
 	trait = historical_character
 	dynasty_house="fufeng_ma" #扶风马氏
 	culture = "hd_han_state"
 	rite="jingxue"
-	father="ma_fang"
+	father="fufeng_ma_guang"
 	52.7.1={
 		birth=yes
 	}
@@ -5818,9 +5819,8 @@ fufeng_ma_mingde={#明德皇后
 	40.7.1={
 		birth=yes
 	}
-	79.7.1={
-		death=yes 
-	}
+	56.1.1 = { add_spouse = liu_yang }
+	79.8.16 = { death = yes }
 }
 fufeng_ma_jiang={#马姜 《马姜墓记》
 	name=Jiang_59DC_HD
@@ -6084,29 +6084,6 @@ fufeng_ma_zhi = {#马芝
 		death=yes
 	}
 }
-##### 【马广】
-ma_guang={
-	name="uuii_book_ma_guang_name" #广
-	trait = historical_character
-	dynasty_house="fufeng_ma"
-	culture = "hd_han_state"
-	rite="jingxue"
-	diplomacy="7"
-	martial="8"
-	stewardship="7"
-	intrigue="6"
-	learning="7"
-	prowess="5"
-	health=5.5
-	
-	 
-	8.7.1={
-		birth=yes
-	}
-	74.7.1={
-		death=yes
-	}
-}
 ##### 【马俊】
 ma_jun_2={
 	name="uuii_book_ma_jun_2_name" #俊
@@ -6155,8 +6132,8 @@ ma_tu={
 		death=yes
 	}
 }
-##### 【马腾】
-ma_teng={
+#腾字寿成，马援后也。桓帝时，其父字子硕，尝为天水兰干尉。后失官，因留陇西，与羌错居
+ma_teng={#马腾字寿成
 	name="uuii_book_ma_teng_name" #腾
 	dna = hand_ma_teng_dna
 	portrait_override={
@@ -6336,12 +6313,10 @@ ma_ping={
 	learning="5"
 	prowess="4"
 	health=5.5
-	
-	 
-	121.7.1={
+	118.7.1={
 		birth=yes
 	}
-	184.7.1={
+	164.7.1={
 		death=yes
 	}
 }
@@ -6370,20 +6345,38 @@ ma_dang={
 		death=yes
 	}
 }
-
-##### 【马日䃅】
-ma_ri_di={
+fufeng_ma_046 = { # unnamed son
+	name = "yan5" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufengma_dun
+	43.1.1 = { birth = yes }
+	107.1.1 = { death = yes }
+}
+fufeng_ma_047 = { # unnamed grandson
+	name = "hdvm_7545" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_046
+	79.1.1 = { birth = yes }
+	152.1.1 = { death = yes }
+}
+ma_ri_di={#马日䃅
 	name="uuii_book_ma_ri_di_name" #日䃅
 	trait = historical_character
 	dynasty_house="fufeng_ma"
 	culture = "hd_han_state"
+	father = fufeng_ma_047
 	rite="jingxue"
-	diplomacy="5"
-	martial="8"
-	stewardship="6"
-	intrigue="8"
-	learning="5"
-	prowess="8"
+	diplomacy="15"
+	martial="3"
+	stewardship="10"
+	intrigue="6"
+	learning="17"
+	prowess="3" # 2026-12-13 自 fufeng_ma_048 转来 12-12 名人补属性
+	trait = education_diplomacy_4
 	health=5.5
 	
 	 
@@ -6429,9 +6422,9 @@ ma_xu_2={
 	}
 }
 
-##### 【马政】
-ma_zheng={
-	name="uuii_book_ma_zheng_name" #政
+#腾兄翼
+ma_zheng={#翼
+	name="翼" #翼
 	trait = historical_character
 	dynasty_house="fufeng_ma"
 	father="ma_ping"
@@ -6444,9 +6437,7 @@ ma_zheng={
 	learning="5"
 	prowess="5"
 	health=5.5
-	
-	 
-	152.7.1={
+	141.7.1={
 		birth=yes
 	}
 	186.7.1={
@@ -6482,10 +6473,9 @@ ma_wan={
 		death=yes
 	}
 }
-
-##### 【马岱】
-ma_dai={
-	name="uuii_book_ma_dai_name" #岱
+#蜀世谱：“马超从弟岱，字伯瞻，腾兄翼之子也。父翼入许为北军中候，后还凉州，凉州乱，将亲族数十西入。岱弟抗，随翼西入，或至西海。”
+ma_dai={#马岱，字伯瞻
+	name="岱" #岱
 	trait = historical_character
 	dynasty_house="fufeng_ma"
 	father="ma_zheng"
@@ -6972,6 +6962,668 @@ fufeng_lu_006 = {#鲁范 南阳太守
 	440.1.1 = { death = yes }
 }
 
+fufeng_ma_045 = { # 马氏 Lady Ma. Niece of Ma Yuan. Married 王磐. (后汉书/卷24)
+	name = "Huiyuan_60E0_5A9B" # 原名「某」，2026-11-29 按词库补名
+	female = yes
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_yuan
+	5.1.1 = { birth = yes }
+	78.1.1 = { death = yes }
+}
+
+fufeng_ma_105 = { # unnamed ancestor of Ma Hanjie
+	name = "kuan1" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_ju
+	89.1.1 = { birth = yes }
+	150.1.1 = { death = yes }
+}
+
+fufeng_ma_059 = { # first generation descendant of Ma Xin.
+	name = "bo2" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_xin
+	90.1.1 = { birth = yes }
+	153.1.1 = { death = yes }
+}
+
+fufeng_ma_199 = { # unnamed ancestor of Ma Rongzhi
+	name = "nanming134" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = ma_rong
+	107.1.1 = { birth = yes }
+	171.1.1 = { death = yes }
+}
+
+
+fufeng_ma_060 = { # second generation descendant of Ma Xin.
+	name = "jia1" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_059
+	120.1.1 = { birth = yes }
+	185.1.1 = { death = yes }
+}
+
+fufeng_ma_106 = { # unnamed ancestor of Ma Hanjie
+	name = "hdvm_8000" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_105
+	126.1.1 = { birth = yes }
+	181.1.1 = { death = yes }
+}
+
+fufeng_ma_200 = { # unnamed ancestor of Ma Rongzhi
+	name = "ce2" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_199
+	135.1.1 = { birth = yes }
+	202.1.1 = { death = yes }
+}
+
+fufeng_ma_061 = { # third generation descendant of Ma Xin.
+	name = "nanming744" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_060
+	153.1.1 = { birth = yes }
+	224.1.1 = { death = yes }
+}
+
+
+fufeng_ma_201 = { # unnamed ancestor of Ma Rongzhi
+	name = "gui4" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_200
+	181.1.1 = { birth = yes }
+	245.1.1 = { death = yes }
+}
+
+
+fufeng_ma_062 = { # fourth generation descendant of Ma Xin.
+	name = "tuo1" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_061
+	194.1.1 = { birth = yes }
+	261.1.1 = { death = yes }
+}
+
+fufeng_ma_202 = { # unnamed ancestor of Ma Rongzhi
+	name = "uuii_book_du_jing_wen_name" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_201
+	207.1.1 = { birth = yes }
+	268.1.1 = { death = yes }
+}
+
+fufeng_ma_063 = { # fifth generation descendant of Ma Xin.
+	name = "hdvm_8303" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_062
+	224.1.1 = { birth = yes }
+	282.1.1 = { death = yes }
+}
+
+fufeng_ma_203 = { # unnamed ancestor of Ma Rongzhi
+	name = "nanming345" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_202
+	239.1.1 = { birth = yes }
+	294.1.1 = { death = yes }
+}
+
+fufeng_ma_064 = { # sixth generation descendant of Ma Xin.
+	name = "heng" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_063
+	271.1.1 = { birth = yes }
+	337.1.1 = { death = yes }
+}
+
+fufeng_ma_204 = { # unnamed ancestor of Ma Rongzhi
+	name = "ji1" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_203
+	275.1.1 = { birth = yes }
+	331.1.1 = { death = yes }
+}
+
+fufeng_ma_065 = { # seventh generation descendant of Ma Xin.
+	name = "hong" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_064
+	301.1.1 = { birth = yes }
+	363.1.1 = { death = yes }
+}
+
+fufeng_ma_205 = { # unnamed ancestor of Ma Rongzhi
+	name = "hdvm_8FD0" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_204
+	302.1.1 = { birth = yes }
+	367.1.1 = { death = yes }
+}
+
+fufeng_ma_206 = { # unnamed ancestor of Ma Rongzhi
+	name = "hdvm_6B66" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_205
+	331.1.1 = { birth = yes }
+	402.1.1 = { death = yes }
+}
+
+fufeng_ma_066 = { # eighth generation descendant of Ma Xin.
+	name = "xie" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_065
+	335.1.1 = { birth = yes }
+	389.1.1 = { death = yes }
+}
+
+fufeng_ma_207 = { # unnamed ancestor of Ma Rongzhi
+	name = "nanming932" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_206
+	368.1.1 = { birth = yes }
+	435.1.1 = { death = yes }
+}
+
+fufeng_ma_067 = { # ninth generation descendant of Ma Xin.
+	name = "quan2" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_066
+	371.1.1 = { birth = yes }
+	440.1.1 = { death = yes }
+}
+
+fufeng_ma_084 = { # ninth generation descendant of Ma Xin.
+	name = "guang" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_066
+	375.1.1 = { birth = yes }
+	432.1.1 = { death = yes }
+}
+
+fufeng_ma_208 = { # unnamed ancestor of Ma Rongzhi
+	name = "wei4" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_207
+	395.1.1 = { birth = yes }
+	454.1.1 = { death = yes }
+}
+
+fufeng_ma_068 = { # tenth generation descendant of Ma Xin.
+	name = "yun5" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_067
+	402.1.1 = { birth = yes }
+	463.1.1 = { death = yes }
+}
+
+fufeng_ma_085 = { # tenth generation descendant of Ma Xin.
+	name = "Zhitui_4E4B_63A8" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_084
+	410.1.1 = { birth = yes }
+	473.1.1 = { death = yes }
+}
+
+fufeng_ma_209 = { # unnamed ancestor of Ma Rongzhi
+	name = "nanming506" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_208
+	420.1.1 = { birth = yes }
+	478.1.1 = { death = yes }
+}
+
+fufeng_ma_069 = { # 马默 Ma Mo. Eleventh generation descendant of Ma Xin. (新唐书/卷072下)
+	name = "Mo_9ED8"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_068
+	trait = historical_character
+	431.1.1 = { birth = yes }
+	497.1.1 = { death = yes }
+}
+
+fufeng_ma_086 = { # eleventh generation descendant of Ma Xin.
+	name = "xuan" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_085
+	445.1.1 = { birth = yes }
+	502.1.1 = { death = yes }
+}
+
+fufeng_ma_210 = { # unnamed ancestor of Ma Rongzhi
+	name = "Yuanjing_5143_666F" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_209
+	451.1.1 = { birth = yes }
+	504.1.1 = { death = yes }
+}
+
+fufeng_ma_070 = { # 马思欢 Ma Sihuan. Son of Ma Mo. (新唐书/卷072下)
+	name = "Sihuan_601D_6B61"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_069
+	trait = historical_character
+	465.1.1 = { birth = yes }
+	523.1.1 = { death = yes }
+}
+
+fufeng_ma_074 = { # 马归权 Ma Guiquan. Great-great-grandfather of Ma Kezhong. 汾州刺史 at some point. (洛阳尉赐朝散大夫马府君碑)
+	name = "Guiquan_6B78_6B0A"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_069
+	trait = historical_character
+	480.1.1 = { birth = yes }
+	532.1.1 = { death = yes }
+}
+
+fufeng_ma_211 = { # unnamed ancestor of Ma Rongzhi
+	name = "nanming329" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_210
+	484.1.1 = { birth = yes }
+	553.1.1 = { death = yes }
+}
+
+fufeng_ma_087 = { # 马岫 Ma Xiu. Twelth generation descendant of Ma Xin. In 550.2.2 surrendered 安陆 to Western Wei. (周书/卷02) Western Wei 安州刺史 in 550. (梁书/卷29) 荆州刺史 during Later Zhou. (新唐书/卷072下)
+	name = "Xiu_5CAB"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_086
+	trait = historical_character
+	498.1.1 = { birth = yes }
+	562.1.1 = { death = yes }
+}
+
+fufeng_ma_212 = { # 马荣之 Ma Rongzhi. Descendant of Ma Rong. 平州刺史 during Northern Wei. (元和姓纂/卷7)
+	name = "Rongzhi_69AE_4E4B"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_211
+	trait = historical_character
+	505.1.1 = { birth = yes }
+	567.1.1 = { death = yes }
+}
+
+fufeng_ma_071 = { # 马祚 Ma Zuo. Son of Ma Sihuan. (新唐书/卷072下)
+	name = "Zuo_795A"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_070
+	trait = historical_character
+	511.1.1 = { birth = yes }
+	585.1.1 = { death = yes }
+}
+
+fufeng_ma_075 = { # unnamed great-grandfather of Ma Kezhong. (洛阳尉赐朝散大夫马府君碑)
+	name = "bing" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_074
+	511.1.1 = { birth = yes }
+	564.1.1 = { death = yes }
+}
+
+fufeng_ma_088 = { # 马伯符 Ma Bofu. Son of Ma Xiu. 义阳太守 until 549.12.5, on that day surrendered to Western Wei. (资治通鉴/卷162)
+	name = "Bofu_4F2F_7B26"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_087
+	trait = historical_character
+	518.1.1 = { birth = yes }
+	571.1.1 = { death = yes }
+}
+
+fufeng_ma_089 = { # 马乔卿 Ma Qiaoqing. Son of Ma Xiu. (唐故赠绛州刺史马府君行状)
+	name = "Qiaoqing_55AC_537F"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_087
+	trait = historical_character
+	531.1.1 = { birth = yes }
+	598.1.1 = { death = yes }
+}
+
+fufeng_ma_213 = { # 马熙 Ma Xi. Son of Ma Rongzhi. (元和姓纂/卷7)
+	name = "Xi_7199"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_212
+	trait = historical_character
+	531.1.1 = { birth = yes }
+	584.1.1 = { death = yes }
+}
+
+fufeng_ma_076 = { # 马士干 Ma Shigan. Grandfather of Ma Kezhong. (洛阳尉赐朝散大夫马府君碑)
+	name = "Shigan_58EB_5E79"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_075
+	trait = historical_character
+	542.1.1 = { birth = yes }
+	589.1.1 = { death = yes }
+}
+
+fufeng_ma_072 = { # 马匡武 Ma Kuangwu. First son of Ma Zuo. (新唐书/卷072下) 瀛州刺史 until 622.10.10, on that day killed by 刘黑闼. (资治通鉴/卷190)
+	name = "Kuangwu_5321_6B66"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_071
+	trait = historical_character
+	562.1.1 = { birth = yes }
+	622.10.10 = { death = { death_reason = death_battle } }
+}
+
+fufeng_ma_073 = { # 马匡俭 Ma Kuangjian. Second son of Ma Zuo. (新唐书/卷072下)
+	name = "Kuangjian_5321_5109"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_071
+	trait = historical_character
+	563.1.1 = { birth = yes }
+	622.1.1 = { death = yes }
+}
+
+fufeng_ma_090 = { # 马君才 Ma Juncai. Son of Ma Qiaoqing. At the end of Sui made 蓟令. (唐故赠绛州刺史马府君行状)
+	name = "Juncai_541B_624D"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_089
+	trait = historical_character
+	568.1.1 = { birth = yes }
+	628.1.1 = { death = yes }
+}
+
+fufeng_ma_214 = { # 马亮 Ma Liang. Son of Ma Xi. (元和姓纂/卷7)
+	name = "Liang_4EAE"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_213
+	trait = historical_character
+	568.1.1 = { birth = yes }
+	625.1.1 = { death = yes }
+}
+
+fufeng_ma_077 = { # 马果济 Ma Guoji. Father of Ma Kezhong. 获嘉县令 at some point. (洛阳尉赐朝散大夫马府君碑)
+	name = "Guoji_679C_6FDF"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_076
+	trait = historical_character
+	570.1.1 = { birth = yes }
+	632.1.1 = { death = yes }
+}
+
+fufeng_ma_243 = { # 马恪 Ma Ke. Nephew of Ma Kuangwu. (唐故白州龙豪县令呼延府君墓志铭)
+	name = "Ke_606A"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_073
+	trait = historical_character
+	588.1.1 = { birth = yes }
+	635.1.1 = { death = yes }
+}
+
+fufeng_ma_237 = { # 马琮 Ma Cong. Son of Ma Liang. (元和姓纂/卷7)
+	name = "Cong_742E"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_214
+	trait = historical_character
+	591.1.1 = { birth = yes }
+	645.1.1 = { death = yes }
+}
+
+fufeng_ma_215 = { # unnamed grandfather of Ma Zhao
+	name = "hdvm_90C1" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_214
+	593.1.1 = { birth = yes }
+	667.1.1 = { death = yes }
+}
+
+fufeng_ma_244 = { # 扶风县太君马氏 Lady Ma. Grand-niece of Ma Kuangwu, daughter of Ma Ke. Married 呼延章. (唐故白州龙豪县令呼延府君墓志铭)
+	name = "Lingqu_4EE4_74A9" # 原名「某」，2026-11-29 按词库补名
+	female = yes
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_243
+	608.1.1 = { birth = yes }
+	692.3.17 = { death = yes }
+}
+
+fufeng_ma_091 = { # 马瑉 Ma Min. Son of Ma Juncai. (唐故赠绛州刺史马府君行状)
+	name = "Min_7449"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_090
+	trait = historical_character
+	610.1.1 = { birth = yes }
+	680.1.1 = { death = yes }
+}
+
+fufeng_ma_157 = { # 马懿 Ma Yi. Second son of Ma Juncai. 均州刺史 at some point. (新唐书/卷072下)
+	name = "Yi_61FF"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_090
+	trait = historical_character
+	616.1.1 = { birth = yes }
+	675.1.1 = { death = yes }
+}
+
+fufeng_ma_216 = { # unnamed father of Ma Zhao
+	name = "yan9" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_215
+	620.1.1 = { birth = yes }
+	684.1.1 = { death = yes }
+}
+
+fufeng_ma_238 = { # unnamed son of Ma Cong
+	name = "biao" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_237
+	620.1.1 = { birth = yes }
+	675.1.1 = { death = yes }
+}
+
+fufeng_ma_078 = { # 马克忠 Ma Kezhong. Son of Ma Kuangjing (新唐书/卷072下) or son of Ma Guoji. (洛阳尉赐朝散大夫马府君碑)
+	name = "Kezhong_514B_5FE0"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_077
+	trait = historical_character
+	623.1.1 = { birth = yes }
+	689.1.1 = { death = yes }
+}
+
+fufeng_ma_239 = { # unnamed grandson of Ma Cong
+	name = "nanming618" # 原名「某」，2026-11-29 按词库补名
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_238
+	647.1.1 = { birth = yes }
+	703.1.1 = { death = yes }
+}
+
+fufeng_ma_217 = { # 马昭 Ma Zhao. Great-grandfather of Ma Lin. 新丰县令 at some point. (大唐故四镇北庭行营节度兼泾原颖郑等节度观察使尚书左仆射扶风郡王赐司徒马府君墓志铭)
+	name = "Zhao_662D"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_216
+	trait = historical_character
+	652.1.1 = { birth = yes }
+	701.1.1 = { death = yes }
+}
+
+fufeng_ma_245 = { # 马搆 Ma Gou. Eldest son of Ma Kezhong. (唐故白州龙豪县令呼延府君墓志铭) 湖州刺史 at some point. (元和姓纂/卷7)
+	name = "Gou_6406"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_078
+	trait = historical_character
+	652.1.1 = { birth = yes }
+	720.1.1 = { death = yes }
+}
+
+fufeng_ma_079 = { # 马㩀 Ma Ji or 马措 Ma Cuo. Second son of Ma Kezhong. (唐故白州龙豪县令呼延府君墓志铭)
+	name = "Ju_3A40"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_078
+	trait = historical_character
+	655.1.1 = { birth = yes }
+	703.1.1 = { death = yes }
+}
+
+fufeng_ma_092 = { # 马季龙 Ma Jilong. Son of Ma Min. At some point made 岚州刺史. (唐故赠绛州刺史马府君行状)
+	name = "Jilong_5B63_9F8D"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_091
+	trait = historical_character
+	670.1.1 = { birth = yes }
+	740.1.1 = { death = yes }
+}
+
+fufeng_ma_080 = { # 马择 Ma Ze. Third son of Ma Kezhong. (唐故白州龙豪县令呼延府君墓志铭) 河间太守 at some point. (新唐书/卷072下)
+	name = "Ze_64C7"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_078
+	trait = historical_character
+	671.1.1 = { birth = yes }
+	734.1.1 = { death = yes }
+}
+
+fufeng_ma_218 = { # 马正会/马正㑹 Ma Zhenghui. Grandfather of Ma Lin. 松, 安, 巂,鄯四府都督, 陇西节度. (武陵郡王马公神道碑) 嘉州刺史, 眉州刺史, 鄜州刺史 at some point. (大唐故四镇北庭行营节度兼泾原颖郑等节度观察使尚书左仆射扶风郡王赐司徒马府君墓志铭)
+	name = "Zhenghui_6B63_6703"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_217
+	trait = historical_character
+	676.1.1 = { birth = yes }
+	743.1.1 = { death = yes }
+}
+
+fufeng_ma_240 = { # 马知亷 Ma Zhiqian. Great-grandson of Ma Cong. (元和姓纂/卷7)
+	name = "Zhilian_77E5_4EB7"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_239
+	trait = historical_character
+	682.1.1 = { birth = yes }
+	743.1.1 = { death = yes }
+}
+
+fufeng_ma_246 = { # 马曾 Ma Zeng. Son of Ma Gou. (新唐书/卷072下)
+	name = "Ceng_66FE"
+	dynasty_house="fufeng_ma"
+	culture = "hd_han_state"
+	rite = jingxue
+	father = fufeng_ma_245
+	trait = historical_character
+	689.1.1 = { birth = yes }
+	732.1.1 = { death = yes }
+}
 ##河东柳氏
 hedong_liu_000 = {#柳某
 	dynasty_house = hedong_liu #河东柳氏

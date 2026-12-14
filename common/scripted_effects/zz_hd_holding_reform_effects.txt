@@ -1,0 +1,63 @@
+﻿# HD 2026-12-13 地产大修（hd_hr_）效果。触发器见 common/scripted_triggers/zz_hd_holding_reform_triggers.txt
+
+# Scope：省份。封建化部落/游牧/牧民地产：持有人能有效持有城市（天朝等行政制）时改为城市，否则照原版改为城堡
+hd_hr_feudalize_holding_effect = {
+	holding_pre_feudalize_effect = yes
+	if = {
+		limit = {
+			barony.holder ?= { hd_hr_city_valid_holder_trigger = yes }
+		}
+		set_holding_type = city_holding
+	}
+	else = {
+		set_holding_type = castle_holding
+	}
+}
+
+# Scope：省份。城市改建为城堡，主建筑保留原等级（city_0N → castle_0N；写法同 events/test_events/debug.txt）
+hd_hr_city_to_castle_effect = {
+	hidden_effect = {
+		if = {
+			limit = { has_building_or_higher = city_04 }
+			set_variable = { name = hd_hr_main_level value = 4 }
+		}
+		else_if = {
+			limit = { has_building_or_higher = city_03 }
+			set_variable = { name = hd_hr_main_level value = 3 }
+		}
+		else_if = {
+			limit = { has_building_or_higher = city_02 }
+			set_variable = { name = hd_hr_main_level value = 2 }
+		}
+		else = {
+			set_variable = { name = hd_hr_main_level value = 1 }
+		}
+	}
+	set_holding_type = castle_holding
+	hidden_effect = {
+		if = {
+			limit = {
+				var:hd_hr_main_level >= 4
+				NOT = { has_building_or_higher = castle_04 }
+			}
+			holding_district = { add_building = castle_04 }
+		}
+		else_if = {
+			limit = {
+				var:hd_hr_main_level >= 3
+				NOT = { has_building_or_higher = castle_03 }
+			}
+			holding_district = { add_building = castle_03 }
+		}
+		else_if = {
+			limit = {
+				var:hd_hr_main_level >= 2
+				NOT = { has_building_or_higher = castle_02 }
+			}
+			holding_district = { add_building = castle_02 }
+		}
+		remove_variable = hd_hr_main_level
+	}
+	custom_tooltip = hd_hr_city_to_castle_keep_level_tt
+	custom_tooltip = hd_hr_city_to_castle_lose_districts_tt
+}
