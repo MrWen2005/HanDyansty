@@ -463,6 +463,79 @@ hd_hanfl.3113 = {
 	}
 }
 
+# 投壶
+hd_hanfl.3114 = {
+	type = activity_event
+	title = hd_hanfl.3114.t
+	desc = hd_hanfl.3114.desc
+	theme = feast_activity
+	override_background = { reference = tgp_feast_asia }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_hanfl_touhu_bin animation = toast }
+	cooldown = { years = 5 }
+	trigger = {
+		exists = scope:activity
+		scope:activity = {
+			any_attending_character = {
+				NOT = { this = root }
+				is_adult = yes
+			}
+		}
+	}
+	immediate = {
+		scope:activity = {
+			random_attending_character = {
+				limit = {
+					NOT = { this = root }
+					is_adult = yes
+				}
+				save_scope_as = hd_hanfl_touhu_bin
+			}
+		}
+	}
+
+	option = {
+		name = hd_hanfl.3114.a
+		duel = {
+			skill = prowess
+			target = scope:hd_hanfl_touhu_bin
+			50 = {
+				desc = hd_hanfl.3114.a.success
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 }
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = hd_hanfl.3114.a.success
+					left_icon = root
+					add_prestige = minor_prestige_gain
+				}
+			}
+			50 = {
+				desc = hd_hanfl.3114.a.failure
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 }
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = hd_hanfl.3114.a.failure
+					left_icon = root
+					add_prestige = miniscule_prestige_loss
+					add_stress = minor_stress_loss
+				}
+			}
+		}
+		custom_tooltip = hd_hanfl.3114.src
+	}
+	option = {
+		name = hd_hanfl.3114.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_hanfl.3114.t
+			left_icon = root
+			scope:hd_hanfl_touhu_bin = {
+				add_opinion = { target = root modifier = pleased_opinion opinion = 10 }
+			}
+		}
+	}
+}
+
 ############################################################
 # A5 葬礼
 ############################################################
