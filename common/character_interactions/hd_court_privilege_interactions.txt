@@ -4,6 +4,8 @@
 
 # 授军职：沿用 WJ 军号
 hd_court_grant_rank_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = honorary_titles
 	interface_priority = 60
@@ -94,6 +96,7 @@ hd_court_grant_rank_interaction = {
 
 # 遥领某州：受命者得目标所据之州内各郡的宣称
 hd_court_yaoling_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_claim_pressed
 	interface_priority = 59
@@ -127,6 +130,7 @@ hd_court_yaoling_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		exists = scope:secondary_recipient
 		scope:secondary_recipient = {
 			hd_court_warlord_trigger = yes
@@ -195,6 +199,7 @@ hd_court_yaoling_interaction = {
 
 # 令征伐：令受命者讨伐目标，双方均得"奉诏讨伐"CB；拒绝即抗诏
 hd_court_order_campaign_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_coax_to_war
 	interface_priority = 58
@@ -231,6 +236,7 @@ hd_court_order_campaign_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		exists = scope:secondary_recipient
 		scope:secondary_recipient = {
 			hd_court_warlord_trigger = yes
@@ -328,6 +334,7 @@ hd_court_order_campaign_interaction = {
 
 # 令进贡：天子威望隆盛时，令军阀进献钱粮
 hd_court_demand_tribute_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_demand_tribute
 	interface_priority = 57
@@ -347,6 +354,7 @@ hd_court_demand_tribute_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = hd_court_emperor_prestige_tt
 			title:h_china.holder = { prestige_level >= 3 }
@@ -395,6 +403,7 @@ hd_court_demand_tribute_interaction = {
 
 # 求诏讨伐：军阀花威望与影响力，请朝廷授其讨伐某人之权（奉诏讨伐 CB）
 hd_court_request_campaign_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_scheme_generate_claim
 	interface_priority = 56
@@ -429,6 +438,7 @@ hd_court_request_campaign_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		exists = scope:secondary_recipient
 		scope:secondary_recipient = {
 			hd_court_warlord_trigger = yes
@@ -493,6 +503,8 @@ hd_court_request_campaign_interaction = {
 
 # 献地于朝廷：尊汉军阀把领地交还天子，由朝廷按法理另行分封
 hd_court_return_land_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = grant_titles_interaction
 	interface_priority = 55

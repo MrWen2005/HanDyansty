@@ -1,5 +1,6 @@
 ﻿#be aware that the actual granting of the title happens in code!
 grant_titles_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 
 	category = interaction_category_vassal
 	common_interaction = yes
@@ -47,6 +48,7 @@ grant_titles_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_tooltip = {
 				text = can_be_granted_titles_interaction_tt
@@ -1340,6 +1342,7 @@ grant_title_to_new_random_character_interaction = {
 
 #be aware that the actual granting of the title happens in code!
 grant_governorship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = grant_governorship
 	category = interaction_category_vassal
 	common_interaction = yes
@@ -1379,6 +1382,7 @@ grant_governorship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = grant_governorship_interaction_no_title_tt

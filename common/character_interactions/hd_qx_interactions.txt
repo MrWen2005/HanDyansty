@@ -1,0 +1,163 @@
+﻿# 人际关系大修·包 A：「引为亲信」（设计稿 docs/人际关系大修_设计_2026-12-14.md §2）
+# 主对下属（廷臣、封臣/官属）发起；门槛高：对方好感至少 50，且已是朋友、好感至少 80、任内阁或骑士之一，或主握有对其的牵制。
+# 用牵制则对方必须接受；否则对方可拒。AI 只对玩家封臣发起此互动；AI 之间走每年的自然养成（见 hd_qx_on_actions.txt）。
+
+hd_qx_yinwei_qinxin_interaction = {
+	category = interaction_category_friendly
+	icon = icon_scheme_befriend
+	interface_priority = 40
+	desc = hd_qx_yinwei_qinxin_interaction_desc
+	greeting = positive
+	notification_text = hd_qx_yinwei_qinxin_proposal
+	cooldown_against_recipient = { years = 5 }
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = { is_landed = yes }
+		scope:recipient = {
+			OR = {
+				is_courtier_of = scope:actor
+				is_vassal_of = scope:actor
+			}
+		}
+		NOT = { scope:actor = { has_relation_hd_qx_qinxin = scope:recipient } }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { is_imprisoned = no }
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			custom_tooltip = {
+				text = hd_qx_yinwei_has_zhu_tt
+				NOT = { any_relation = { type = hd_qx_zhu } }
+			}
+			custom_tooltip = {
+				text = hd_qx_yinwei_is_my_zhu_tt
+				NOT = { has_relation_hd_qx_qinxin = scope:actor }
+			}
+			custom_tooltip = {
+				text = hd_qx_yinwei_enemy_tt
+				NOR = {
+					has_relation_rival = scope:actor
+					has_relation_nemesis = scope:actor
+				}
+			}
+			NOT = { has_trait = disloyal }
+		}
+	}
+
+	is_valid = {
+		scope:recipient = {
+			opinion = {
+				target = scope:actor
+				value >= 50
+			}
+		}
+		custom_tooltip = {
+			text = hd_qx_yinwei_bond_tt
+			OR = {
+				scope:actor = { has_usable_hook = scope:recipient }
+				scope:recipient = {
+					OR = {
+						has_relation_friend = scope:actor
+						has_relation_best_friend = scope:actor
+						is_councillor_of = scope:actor
+						is_knight_of = scope:actor
+						opinion = {
+							target = scope:actor
+							value >= 80
+						}
+					}
+				}
+			}
+		}
+	}
+
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		flag = hook
+		localization = GENERIC_SPEND_A_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { scope:hook = yes }
+				use_hook = scope:recipient
+			}
+		}
+		hd_qx_form_effect = {
+			ZHU = scope:actor
+			QX = scope:recipient
+			REASON = hd_qx_reason_yinwei
+		}
+	}
+
+	ai_accept = {
+		base = -25
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			add = 30
+			scope:recipient = { has_trait = loyal }
+			desc = hd_qx_ai_loyal_reason
+		}
+		modifier = {
+			add = 30
+			scope:recipient = { has_relation_friend = scope:actor }
+			desc = hd_qx_ai_friend_reason
+		}
+		modifier = {
+			add = 60
+			scope:recipient = { has_relation_best_friend = scope:actor }
+			desc = hd_qx_ai_friend_reason
+		}
+		modifier = {
+			add = -30
+			scope:recipient = {
+				OR = {
+					has_trait = ambitious
+					has_trait = arrogant
+				}
+			}
+			desc = hd_qx_ai_proud_reason
+		}
+	}
+
+	# AI 只对玩家封臣发起（AI 之间走自然养成）；玩家可接受或拒绝
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_frequency = 60
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = { is_ai = no }
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { is_ai = yes }
+		}
+	}
+}

@@ -1,0 +1,110 @@
+﻿l_simp_chinese:
+ # 人际关系大修·包 A：亲信（2026-12-14）
+
+ # ---------------------------------------------------------------- 关系
+ hd_qx_qinxin:0 "亲信"
+ hd_qx_zhu:0 "恩主"
+ hd_qx_reason_ziran:0 "久共事，托以腹心"
+ hd_qx_reason_ziran_corresponding:0 "久随左右，誓效死力"
+ hd_qx_reason_yinwei:0 "引为亲信"
+ hd_qx_reason_yinwei_corresponding:0 "受知遇之恩"
+ hd_qx_beiqi_reason:0 "负我旧恩"
+ hd_qx_shazhu_reason:0 "杀我恩主"
+ hd_qx_qiuzhu_reason:0 "囚我恩主"
+
+ # ---------------------------------------------------------------- 秘密
+ secret_hd_qx:0 "暗结主从"
+ secret_hd_qx_desc:0 "与[TARGET_CHARACTER.GetShortUIName]暗结主从之约"
+ secret_hd_qx_tooltip_desc:0 "该角色与某人暗中结为主从，彼此托以腹心。"
+ secret_hd_qx_type_desc:0 "$secret_hd_qx_tooltip_desc$"
+
+ # ---------------------------------------------------------------- 好感修正
+ hd_qx_beiqi_opinion:0 "背弃旧恩"
+ hd_qx_xinhan_opinion:0 "心寒"
+ hd_qx_shazhu_opinion:0 "杀我恩主"
+ hd_qx_qiuzhu_opinion:0 "囚我恩主"
+ hd_qx_anjie_opinion:0 "暗结外主"
+ hd_qx_yizhi_opinion:0 "先主遗志"
+
+ # ---------------------------------------------------------------- 人物修正
+ hd_qx_fuchou_modifier:0 "誓报主仇"
+ hd_qx_fuchou_modifier_desc:0 "该角色立誓为死去的恩主报仇。"
+ hd_qx_guiyin_modifier:0 "归隐林泉"
+ hd_qx_guiyin_modifier_desc:0 "恩主死后，该角色不再过问世事。"
+
+ # ---------------------------------------------------------------- 背弃
+ hd_qx_other_qinxin_list:0 "你的其余亲信"
+ hd_qx_betrayal_msg_zhu:0 "亲信离心"
+ hd_qx_betrayal_msg_zhu_desc:0 "[hd_qx_b_qx.GetTitledFirstName]不再是你的亲信，并视你为[rival|E]。你的其余亲信也为之心寒。"
+ hd_qx_betrayal_msg_qx:0 "恩断义绝"
+ hd_qx_betrayal_msg_qx_desc:0 "[hd_qx_b_zhu.GetTitledFirstName]负你在先，你不再是[hd_qx_b_zhu.GetHerHis]的亲信，[hd_qx_b_zhu.GetSheHe]成了你的[rival|E]。"
+
+ # ---------------------------------------------------------------- 互动：引为亲信
+ hd_qx_yinwei_qinxin_interaction:0 "引为亲信"
+ hd_qx_yinwei_qinxin_interaction_desc:0 "引[recipient.GetShortUINameNoTooltip]为心腹，托以腹心之任"
+ hd_qx_yinwei_qinxin_proposal:0 "你随我多年，忠勤可鉴。从今往后，我以腹心相托，望你不负，我亦不负你。"
+ hd_qx_yinwei_has_zhu_tt:0 "[recipient.GetShortUIName|U]另有所属"
+ hd_qx_yinwei_is_my_zhu_tt:0 "[recipient.GetShortUIName|U]是你的恩主"
+ hd_qx_yinwei_enemy_tt:0 "[recipient.GetShortUIName|U]与你结有仇怨"
+ hd_qx_yinwei_bond_tt:0 "[recipient.GetShortUIName|U]是你的[friend|E]、[councillor|E]或[knight|E]，对你的[opinion|E]至少为#V 80#!，或你握有对其的[hook|E]"
+ hd_qx_ai_loyal_reason:0 "忠心耿耿：$VALUE|=+0$"
+ hd_qx_ai_friend_reason:0 "交情深厚：$VALUE|=+0$"
+ hd_qx_ai_proud_reason:0 "心高气傲：$VALUE|=+0$"
+
+ # ---------------------------------------------------------------- 其他系统里的理由
+ hd_qx_loyal_interaction_reason:0 "[recipient.GetShortUINameNoTooltip]忠于[actor.GetShortUIName]：$VALUE|=+0$"
+ hd_qx_loyal_ai_reason:0 "[recipient.GetShortUIName|U]忠于[actor.GetShortUIName]：$VALUE|=+0$"
+ hd_qx_call_ally_reason:0 "[recipient.GetShortUIName|U]是你的亲信：$VALUE|=+0$"
+ hd_qx_scheme_unswayable_desc:0 "对方心志坚定"
+
+ # ---------------------------------------------------------------- 事件
+ hd_qx.0001.t:0 "肝胆相照"
+ hd_qx.0001.desc:0 "[hd_qx_qx.GetTitledFirstName]随我左右已有些年头了。议事时直言无隐，临事时不避艰险，夜深人散，往往还留下来同我细说利害。\n\n今日退朝，[hd_qx_qx.GetSheHe]又留在堂下，欲言又止。我知道，只要我开口，此人便会把身家性命一并托付给我。"
+ hd_qx.0001.a:0 "愿与君同生死。"
+ hd_qx.0001.b:0 "君子之交，淡然可也。"
+
+ hd_qx.0101.t:0 "恩主长逝"
+ hd_qx.0101.desc:0 "[hd_qx_zhu.GetTitledFirstName]去了。\n\n当年[hd_qx_zhu.GetSheHe]待我以国士，我也早许[hd_qx_zhu.GetHerHim]以死。如今灵前香火未冷，旧日同僚已在私下揣摩新主的脾气。我站在堂下，竟不知此身该往何处。"
+ hd_qx.0101.desc_killed:0 "[hd_qx_zhu.GetTitledFirstName]死了——死在[hd_qx_killer.GetTitledFirstName]手里。\n\n当年[hd_qx_zhu.GetSheHe]待我以国士，我也早许[hd_qx_zhu.GetHerHim]以死。如今仇人尚在，我若苟且偷生，九泉之下有何面目相见？"
+ hd_qx.0101.a:0 "此仇不共戴天！"
+ hd_qx.0101.b:0 "主亡臣殉，义所当然。"
+ hd_qx.0101.c:0 "从此不问世事。"
+ hd_qx.0101.d:0 "先主之恩，当报于少主。"
+ hd_qx.0101.e:0 "人死不能复生……"
+
+ hd_qx.0201.t:0 "主陷囹圄"
+ hd_qx.0201.desc:0 "消息传来，[hd_qx_zhu.GetTitledFirstName]已被[hd_qx_jailer.GetTitledFirstName]拿下，关进了牢里。\n\n我一夜未眠。恩主待我恩重如山，此时身陷缧绁，我却无力相救。"
+ hd_qx.0201.a:0 "此辱必雪！"
+ hd_qx.0201.b:0 "且隐忍以待时。"
+
+ # ---------------------------------------------------------------- 第二期：亲信 AI 行为（§4.5）
+ hd_qx_qiliege_opinion:0 "弃我而去"
+ hd_qx_shuzhu_opinion:0 "赎命之恩"
+ hd_qx_ai_arrive_msg:0 "故人来投"
+ hd_qx_ai_arrive_msg_desc:0 "[hd_qx_a_qx.GetTitledFirstName]不远千里，前来投奔于你。"
+ hd_qx_ai_left_court_msg:0 "辞别而去"
+ hd_qx_ai_left_court_msg_desc:0 "[hd_qx_a_qx.GetTitledFirstName]辞别了你的宫廷，另投他处。"
+ hd_qx_ai_resign_msg:0 "挂印而去"
+ hd_qx_ai_resign_msg_desc:0 "[hd_qx_a_qx.GetTitledFirstName]辞去官职，交还封地，离你而去。"
+ hd_qx_ai_defect_msg:0 "携地他投"
+ hd_qx_ai_defect_msg_desc:0 "[hd_qx_a_qx.GetTitledFirstName]带着领地改投[hd_qx_a_zhu.GetTitledFirstName]。"
+ hd_qx_ai_bound_reason:0 "心有所属：$VALUE|=+0$"
+ hd_qx_invite_own_reason:0 "[recipient.GetShortUIName|U]是你的亲信：$VALUE|=+0$"
+
+ hd_qx.0201.c:0 "倾尽家财，赎回恩主！"
+
+ hd_qx.0301.t:0 "夜半密告"
+ hd_qx.0301.desc:0 "夜已深了，[hd_qx_a_qx.GetTitledFirstName]却叩门求见。[hd_qx_a_qx.GetSheHe|U]屏退左右，压低了声音：“有人在暗中图谋于你，我已摸清了底细。”\n\n[hd_qx_a_qx.GetSheHe|U]把所知一一道来，说到要紧处，额上见汗。"
+ hd_qx.0301.a:0 "幸有足下！"
+
+ hd_qx.0302.t:0 "直言相劝"
+ hd_qx.0302.desc:0 "近来我寝食难安，脾气也越发暴躁。左右都避着我，唯有[hd_qx_a_qx.GetTitledFirstName]端了一盏茶进来，坐在我对面。\n\n“天下事非一日可定，你若先垮了，跟着你的人又当如何？”[hd_qx_a_qx.GetSheHe]说。"
+ hd_qx.0302.a:0 "君言是也。"
+ hd_qx.0302.b:0 "我自有分寸。"
+
+ hd_qx.0401.t:0 "故主何在"
+ hd_qx.0401.desc_resign:0 "又有书信从[hd_qx_a_zhu.GetTitledFirstName]那里辗转送来，信中只字不提要我前去，却句句都是旧日情分。\n\n我如今身在别家治下，守着这一方小小的封地。印绶就在案上，我看了许久。"
+ hd_qx.0401.desc_defect:0 "[hd_qx_a_zhu.GetTitledFirstName]近在咫尺，我却仍向别人称臣。\n\n帐下诸将都看着我。只要我一声令下，这片土地连同麾下兵马，便可尽数归于故主。"
+ hd_qx.0401.a:0 "挂印封金，往投故主。"
+ hd_qx.0401.b:0 "率众归附故主！"
+ hd_qx.0401.c:0 "时机未至，且留此地。"

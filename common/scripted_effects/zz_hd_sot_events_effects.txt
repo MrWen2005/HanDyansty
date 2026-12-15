@@ -1,0 +1,376 @@
+﻿# 学派·汉晋历史节点（第四期乙）：效果。须与学派 mod（SchoolsOfThought）同开
+# 每个节点只认一个「已发生」全局标记 hd_sot_e_done_<节点>，在事件 immediate 里才打
+
+# 存 scope:sot_school（K 键的历史学派）与 scope:sot_master（其掌门）
+hd_sot_e_setup_school_effect = {
+	global_var:hd_sot_s_$K$ = {
+		save_scope_as = sot_school
+		holder = { save_scope_as = sot_master }
+	}
+}
+
+# 人物（掌门）：取其君主存为 scope:sot_ruler——有地者取最高领主；廷臣取雇主的最高领主；无地冒险者取所在县的最高统治者
+hd_sot_e_find_ruler_effect = {
+	clear_saved_scope = sot_ruler
+	if = {
+		limit = { is_landed = yes }
+		top_liege = { save_scope_as = sot_ruler }
+	}
+	else_if = {
+		limit = { exists = employer }
+		employer.top_liege = { save_scope_as = sot_ruler }
+	}
+	else = {
+		location.county.holder.top_liege ?= { save_scope_as = sot_ruler }
+	}
+}
+
+# K 学派在世时，取掌门与君主，君主另有其人则给君主发事件 EVENT
+hd_sot_e_send_to_ruler_effect = {
+	if = {
+		limit = { hd_sot_e_school_alive_trigger = { K = $K$ } }
+		hd_sot_e_setup_school_effect = { K = $K$ }
+		scope:sot_master = { hd_sot_e_find_ruler_effect = yes }
+		if = {
+			limit = {
+				exists = scope:sot_ruler
+				NOT = { scope:sot_ruler = scope:sot_master }
+			}
+			scope:sot_ruler = {
+				trigger_event = {
+					id = $EVENT$
+					days = { 30 270 }
+				}
+			}
+		}
+	}
+}
+
+# K 学派在世时给掌门发事件 EVENT
+hd_sot_e_send_to_master_effect = {
+	if = {
+		limit = { hd_sot_e_school_alive_trigger = { K = $K$ } }
+		hd_sot_e_setup_school_effect = { K = $K$ }
+		scope:sot_master = {
+			trigger_event = {
+				id = $EVENT$
+				days = { 30 270 }
+			}
+		}
+	}
+}
+
+# 每年一次的节点分发：先判标记和年份，再判学派
+hd_sot_e_dispatch_effect = {
+	# 党锢余波：史实 184–189，184 剧本已废弃，放宽到 192 使 190 开局能遇到
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_danggu }
+			current_year >= 184
+			current_year <= 192
+		}
+		hd_sot_e_send_to_master_effect = { K = zheng EVENT = hd_sot_e.0010 }
+		hd_sot_e_send_to_master_effect = { K = lu EVENT = hd_sot_e.0010 }
+		hd_sot_e_send_to_master_effect = { K = cai EVENT = hd_sot_e.0010 }
+	}
+	# 熹平石经残毁：史实 190
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_shijing }
+			current_year >= 189
+			current_year <= 193
+		}
+		if = {
+			limit = { hd_sot_e_school_alive_trigger = { K = cai } }
+			hd_sot_e_send_to_master_effect = { K = cai EVENT = hd_sot_e.0020 }
+		}
+		# 蔡氏之学不在时，由洛阳的持有者抢救
+		else_if = {
+			limit = { title:c_uuii_p_787.holder ?= { is_alive = yes } }
+			title:c_uuii_p_787.holder = {
+				trigger_event = {
+					id = hd_sot_e.0021
+					days = { 30 270 }
+				}
+			}
+		}
+	}
+	# 于吉之死：史实约 200
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_yuji }
+			current_year >= 196
+			current_year <= 204
+		}
+		hd_sot_e_send_to_ruler_effect = { K = taiping EVENT = hd_sot_e.0030 }
+	}
+	# 华佗：史实 208
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_huatuo }
+			current_year >= 204
+			current_year <= 212
+		}
+		hd_sot_e_send_to_ruler_effect = { K = hua EVENT = hd_sot_e.0040 }
+	}
+	# 正始石经：史实 241，取洛阳之主
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_zhengshi_jing }
+			current_year >= 239
+			current_year <= 245
+			title:c_uuii_p_787.holder.top_liege ?= { hd_sot_e_ruler_has_official_school_trigger = yes }
+		}
+		title:c_uuii_p_787.holder.top_liege = {
+			trigger_event = {
+				id = hd_sot_e.0060
+				days = { 30 270 }
+			}
+		}
+	}
+	# 高平陵之后：史实 249
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_gaopingling }
+			current_year >= 248
+			current_year <= 252
+		}
+		hd_sot_e_send_to_ruler_effect = { K = zhengshi EVENT = hd_sot_e.0070 }
+	}
+	# 嵇康临刑：史实 262–263
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_jikang }
+			current_year >= 258
+			current_year <= 266
+		}
+		hd_sot_e_send_to_ruler_effect = { K = zhulin EVENT = hd_sot_e.0080 }
+	}
+	# 郑王之争：史实 250–280，两派都在世；君主取王学掌门的君主
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_zhengwang }
+			current_year >= 250
+			current_year <= 280
+			hd_sot_e_school_alive_trigger = { K = zheng }
+		}
+		global_var:hd_sot_s_zheng = {
+			save_scope_as = sot_rival_school
+			holder = { save_scope_as = sot_rival_master }
+		}
+		hd_sot_e_send_to_ruler_effect = { K = wangxue EVENT = hd_sot_e.0090 }
+	}
+	# 沙门不敬王者：史实 340（庾冰）、402（桓玄），两度各一次
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_shamen_1 }
+			current_year >= 338
+			current_year <= 345
+		}
+		hd_sot_e_send_shamen_effect = { ROUND = 1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_shamen_2 }
+			current_year >= 400
+			current_year <= 406
+		}
+		hd_sot_e_send_shamen_effect = { ROUND = 2 }
+	}
+	# 太武灭佛：史实 446，由北天师道掌门的君主下诏
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_miefo }
+			current_year >= 444
+			current_year <= 450
+		}
+		hd_sot_e_send_to_ruler_effect = { K = beitianshi EVENT = hd_sot_e.0110 }
+	}
+	# 神灭论之辩：史实 507
+	if = {
+		limit = {
+			NOT = { has_global_variable = hd_sot_e_done_shenmie }
+			current_year >= 503
+			current_year <= 511
+		}
+		hd_sot_e_send_to_ruler_effect = { K = shenmie EVENT = hd_sot_e.0120 }
+	}
+}
+
+# 沙门不敬王者：佛图澄一系掌门有君主时发给掌门；ROUND 记第几度
+hd_sot_e_send_shamen_effect = {
+	if = {
+		limit = { hd_sot_e_school_alive_trigger = { K = fotucheng } }
+		hd_sot_e_setup_school_effect = { K = fotucheng }
+		scope:sot_master = { hd_sot_e_find_ruler_effect = yes }
+		if = {
+			limit = {
+				exists = scope:sot_ruler
+				NOT = { scope:sot_ruler = scope:sot_master }
+			}
+			save_scope_value_as = {
+				name = hd_sot_e_round
+				value = $ROUND$
+			}
+			scope:sot_master = {
+				trigger_event = {
+					id = hd_sot_e.0100
+					days = { 30 270 }
+				}
+			}
+		}
+	}
+}
+
+# 太武灭佛：K 键的佛教历史学派若在世、掌门在 root（下诏君主）境内，记入名单 hd_sot_e_fo_schools
+hd_sot_e_list_fo_school_effect = {
+	if = {
+		limit = {
+			hd_sot_e_school_alive_trigger = { K = $K$ }
+			global_var:hd_sot_s_$K$.holder = {
+				sot_faith_fo_trigger = yes
+				OR = {
+					top_liege = root
+					location.county.holder.top_liege ?= root
+				}
+			}
+		}
+		global_var:hd_sot_s_$K$ = { add_to_list = hd_sot_e_fo_schools }
+	}
+}
+
+#################################
+# 共用结果
+#################################
+
+# 君主 scope:sot_ruler 查禁 scope:sot_school：记入禁令名单，掌门怨恨并照学派 mod 应对禁学（sot_p2.0200）
+hd_sot_e_ban_effect = {
+	custom_tooltip = {
+		text = hd_sot_e_ban_tt
+		scope:sot_school = {
+			if = {
+				limit = {
+					NOT = {
+						is_target_in_variable_list = {
+							name = sot_banned_by
+							target = scope:sot_ruler
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = sot_banned_by
+					target = scope:sot_ruler
+				}
+			}
+		}
+	}
+	scope:sot_master = {
+		add_opinion = {
+			target = scope:sot_ruler
+			modifier = angry_opinion
+			opinion = -30
+		}
+		trigger_event = sot_p2.0200
+	}
+}
+
+# 君主 scope:sot_ruler 立 scope:sot_school 为官学：掌门能任职则任掌门，否则任学识最高的可任门人；掌门得「公开承认」
+hd_sot_e_establish_official_effect = {
+	clear_saved_scope = sot_disciple
+	if = {
+		limit = { scope:sot_master = { sot_p2_summon_candidate_trigger = yes } }
+		scope:sot_master = { save_scope_as = sot_disciple }
+	}
+	else = {
+		scope:sot_school = {
+			ordered_claimant = {
+				limit = {
+					is_alive = yes
+					sot_p2_summon_candidate_trigger = yes
+				}
+				order_by = learning
+				save_scope_as = sot_disciple
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:sot_disciple
+			scope:sot_ruler = { hd_sot_e_ruler_has_vacancy_trigger = yes }
+		}
+		sot_p2_summon_appoint_effect = {
+			RULER = scope:sot_ruler
+			WHO = scope:sot_disciple
+		}
+	}
+	scope:sot_master = {
+		add_character_modifier = {
+			modifier = sot_p2_acknowledged_modifier
+			years = 10
+		}
+	}
+}
+
+# 人物（scope:sot_master）：得一部书，存有 scope:sot_school 时标上该学派；NAME、DESC 为本地化键，QUALITY 为品质
+# 照学派 mod 著书的写法：create_artifact_book_effect 后改名、记 sot_school
+hd_sot_e_book_effect = {
+	save_scope_value_as = {
+		name = quality
+		value = $QUALITY$
+	}
+	save_scope_value_as = {
+		name = wealth
+		value = $QUALITY$
+	}
+	create_artifact_book_effect = {
+		OWNER = scope:sot_master
+		CREATOR = scope:sot_master
+		SET_SUBJECT = flag:learning
+		SET_TOPIC = flag:no
+	}
+	hidden_effect_new_object = {
+		scope:newly_created_artifact = {
+			set_artifact_name = $NAME$
+			set_artifact_description = $DESC$
+			if = {
+				limit = { exists = scope:sot_school }
+				set_variable = {
+					name = sot_school
+					value = scope:sot_school
+				}
+			}
+		}
+	}
+}
+
+# 掌门（scope:sot_master，已存 scope:sot_school）：从所在地的无主之人与当地县主的廷臣里收至多两名门人
+# 照学派 mod 开坛讲学（sot_p1.0200）的人选，但不新造人物
+hd_sot_e_gather_disciples_effect = {
+	scope:sot_master = {
+		every_pool_character = {
+			province = scope:sot_master.location
+			limit = {
+				is_adult = yes
+				is_ai = yes
+				is_imprisoned = no
+				NOT = { sot_in_school_trigger = yes }
+				NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+			}
+			add_to_list = sot_candidates
+		}
+		location.county.holder ?= {
+			every_courtier = {
+				limit = {
+					is_adult = yes
+					is_ai = yes
+					is_imprisoned = no
+					NOT = { sot_in_school_trigger = yes }
+					NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+				}
+				add_to_list = sot_candidates
+			}
+		}
+	}
+	sot_lecture_take_one_effect = yes
+	sot_lecture_take_one_effect = yes
+}

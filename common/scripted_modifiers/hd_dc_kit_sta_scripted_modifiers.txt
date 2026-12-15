@@ -129,6 +129,23 @@ hd_dc_sta_subversion_success_chance_modifier = {
 	# hd_fu_value 团结度对外 开始（被策反者与现主君同一家族时，按该家族团结度：友善 -5、和睦 -10、竞争 +5、敌对 +10）
 	hd_fu_value_subvert_modifiers = yes
 	# hd_fu_value 团结度对外 结束
+	# 2026-12-14 人际关系大修包 A：目标是其主君或最高领主的亲信，成功率压到下限（说明文字不点明亲信，免得说破秘密）
+	modifier = {
+		add = -1000
+		desc = hd_qx_scheme_unswayable_desc
+		scope:target = {
+			OR = {
+				AND = {
+					exists = liege
+					hd_qx_is_qinxin_of_trigger = { ZHU = liege }
+				}
+				AND = {
+					exists = top_liege
+					hd_qx_is_qinxin_of_trigger = { ZHU = top_liege }
+				}
+			}
+		}
+	}
 }
 
 # Scope：策反互动的 ai_will_do（root = scope:actor = 策反者，scope:recipient = 敌国封臣）
@@ -240,6 +257,22 @@ hd_dc_sta_subversion_ai_will_do_modifier = {
 		OR = {
 			hd_dc_phase_is_trigger = { PHASE = stability_expansion }
 			hd_dc_phase_is_trigger = { PHASE = stability_advancement }
+		}
+	}
+	# 2026-12-14 人际关系大修包 A：不去策反主君或最高领主的亲信
+	modifier = {
+		factor = 0
+		scope:recipient = {
+			OR = {
+				AND = {
+					exists = liege
+					hd_qx_is_qinxin_of_trigger = { ZHU = liege }
+				}
+				AND = {
+					exists = top_liege
+					hd_qx_is_qinxin_of_trigger = { ZHU = top_liege }
+				}
+			}
 		}
 	}
 }

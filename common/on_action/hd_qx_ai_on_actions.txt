@@ -1,0 +1,216 @@
+﻿# 人际关系大修·包 A 第二期：亲信 AI 行为的触发点（设计稿 §4.5）
+# 事件驱动：恩主得失头衔（立国、得第一块封地、流亡）、恩主或亲信换领主、开战；平时每年小概率。
+# 一律先判开局闸门 hd_gx_live（包 C），剧本史实回放期间亲信不动。
+# 恩主侧防重入：带期限旗标 hd_qx_ai_zhu_cd（30 天），同一恩主连串得失头衔只排一次检查。
+
+on_title_gain = { on_actions = { hd_qx_ai_on_title_change } }
+on_title_lost = { on_actions = { hd_qx_ai_on_title_change } }
+on_vassal_change = { on_actions = { hd_qx_ai_on_vassal_change } }
+on_war_started = { on_actions = { hd_qx_ai_on_war_started } }
+yearly_playable_pulse = { on_actions = { hd_qx_ai_yearly } }
+
+# 排期：root = 恩主
+hd_qx_ai_zhu_check = {
+	trigger = {
+		is_alive = yes
+		hd_qx_ai_live_trigger = yes
+		any_relation = { type = hd_qx_qinxin }
+	}
+	effect = {
+		hd_qx_ai_zhu_check_effect = yes
+	}
+}
+
+# 恩主得到或失去头衔：次日检查其亲信（得地则无地亲信来投；失地则随主流亡/收留）
+hd_qx_ai_on_title_change = {
+	trigger = {
+		is_alive = yes
+		hd_qx_ai_live_trigger = yes
+		any_relation = { type = hd_qx_qinxin }
+		NOT = { has_character_flag = hd_qx_ai_zhu_cd }
+	}
+	effect = {
+		add_character_flag = {
+			flag = hd_qx_ai_zhu_cd
+			days = 30
+		}
+		trigger_event = {
+			on_action = hd_qx_ai_zhu_check
+			days = 1
+		}
+	}
+}
+
+# 换领主：root 若是恩主（换了最高领主）就检查其亲信；root 若是亲信（自己的领主变了）就检查其恩主那一组
+hd_qx_ai_on_vassal_change = {
+	trigger = {
+		is_alive = yes
+		hd_qx_ai_live_trigger = yes
+		OR = {
+			any_relation = { type = hd_qx_qinxin }
+			any_relation = { type = hd_qx_zhu }
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				any_relation = { type = hd_qx_qinxin }
+				NOT = { has_character_flag = hd_qx_ai_zhu_cd }
+			}
+			add_character_flag = {
+				flag = hd_qx_ai_zhu_cd
+				days = 30
+			}
+			trigger_event = {
+				on_action = hd_qx_ai_zhu_check
+				days = 1
+			}
+		}
+		random_relation = {
+			type = hd_qx_zhu
+			limit = {
+				is_alive = yes
+				NOT = { has_character_flag = hd_qx_ai_zhu_cd }
+			}
+			add_character_flag = {
+				flag = hd_qx_ai_zhu_cd
+				days = 30
+			}
+			trigger_event = {
+				on_action = hd_qx_ai_zhu_check
+				days = 1
+			}
+		}
+	}
+}
+
+# 开战：交战双方若是恩主，宫廷亲信当即出任骑士；次日检查不同主的有地亲信（与恩主之敌同属一国者倒戈或弃官来投），不受 30 天防重入限制
+hd_qx_ai_on_war_started = {
+	trigger = {
+		hd_qx_ai_live_trigger = yes
+		OR = {
+			scope:attacker ?= { any_relation = { type = hd_qx_qinxin } }
+			scope:defender ?= { any_relation = { type = hd_qx_qinxin } }
+		}
+	}
+	effect = {
+		scope:attacker ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					any_relation = { type = hd_qx_qinxin }
+				}
+				save_scope_as = hd_qx_a_zhu
+				hd_qx_ai_war_knights_effect = yes
+				trigger_event = {
+					on_action = hd_qx_ai_zhu_check
+					days = 1
+				}
+			}
+		}
+		scope:defender ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					any_relation = { type = hd_qx_qinxin }
+				}
+				save_scope_as = hd_qx_a_zhu
+				hd_qx_ai_war_knights_effect = yes
+				trigger_event = {
+					on_action = hd_qx_ai_zhu_check
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+# 年度：恩主每年 15% 例行检查其亲信；另有进谏两事（揭发阴谋、规劝减压）
+hd_qx_ai_yearly = {
+	trigger = {
+		hd_qx_ai_live_trigger = yes
+		is_imprisoned = no
+		any_relation = {
+			type = hd_qx_qinxin
+			is_alive = yes
+		}
+	}
+	effect = {
+		random = {
+			chance = 15
+			hd_qx_ai_zhu_check_effect = yes
+		}
+		# 揭发阴谋：有人对恩主暗施敌对阴谋、尚未败露，且有谋略不低的亲信在侧，五成机会揭穿
+		if = {
+			limit = {
+				any_targeting_scheme = {
+					is_scheme_category = hostile
+					is_scheme_exposed = no
+				}
+				any_relation = {
+					type = hd_qx_qinxin
+					is_alive = yes
+					is_imprisoned = no
+					intrigue >= 10
+				}
+			}
+			random = {
+				chance = 50
+				save_scope_as = hd_qx_a_zhu
+				random_relation = {
+					type = hd_qx_qinxin
+					limit = {
+						is_alive = yes
+						is_imprisoned = no
+						intrigue >= 10
+					}
+					save_scope_as = hd_qx_a_qx
+				}
+				random_targeting_scheme = {
+					limit = {
+						is_scheme_category = hostile
+						is_scheme_exposed = no
+					}
+					save_scope_as = hd_qx_a_scheme
+				}
+				if = {
+					limit = { is_ai = yes }
+					scope:hd_qx_a_scheme = { expose_scheme = yes }
+				}
+				else = {
+					trigger_event = hd_qx.0301
+				}
+			}
+		}
+		# 规劝：恩主压力等级至少 2，三成机会由亲信劝解
+		if = {
+			limit = {
+				stress_level >= 2
+				any_relation = {
+					type = hd_qx_qinxin
+					is_alive = yes
+					is_imprisoned = no
+				}
+			}
+			random = {
+				chance = 30
+				save_scope_as = hd_qx_a_zhu
+				random_relation = {
+					type = hd_qx_qinxin
+					limit = {
+						is_alive = yes
+						is_imprisoned = no
+					}
+					save_scope_as = hd_qx_a_qx
+				}
+				if = {
+					limit = { is_ai = yes }
+					add_stress = major_stress_loss
+				}
+				else = {
+					trigger_event = hd_qx.0302
+				}
+			}
+		}
+	}
+}

@@ -102,10 +102,15 @@ hd_ec_unrest_target_value = {
 	max = 100
 }
 
-# 民怨的外部输入读取点（Scope：天子）。现在恒为 0。
-# 后续步骤（张角线）在这里接「太平道礼仪的县数」之类的读数，直接改本值即可，不必动别处。
+# 民怨的外部输入读取点（Scope：天子）。
+# 2026-12-14 张角线：160 开局下接天子治下的太平道县数（每 10 县 +1，至多 +25，见 zz_hd_zj_values.txt 的 hd_zj_ec_unrest_input_value）；
+# 其他开局恒为 0（218、253 等开局地图上仍有底值为太平道的县，不接）。
 hd_ec_unrest_external_value = {
 	value = 0
+	if = {
+		limit = { game_start_date = 160.1.26 }
+		add = hd_zj_ec_unrest_input_value
+	}
 }
 
 # 国用：有国库者读国库负债档与月度盈亏；无国库者读私库负债与月度收支；在战加 5

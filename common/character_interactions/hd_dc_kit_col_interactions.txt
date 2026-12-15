@@ -6,6 +6,7 @@
 # 对方接受后该战争以白和结束；AI 是否接受看战局与好感。
 ############################################################
 hd_dc_col_amnesty_rebels_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = scroll_scales
 	interface_priority = 70
@@ -33,6 +34,7 @@ hd_dc_col_amnesty_rebels_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		scope:recipient = { is_imprisoned = no }
 	}
@@ -211,6 +213,7 @@ hd_dc_col_amnesty_rebels_interaction = {
 # 被授权封臣：兵种上限 +2、征兵 +20%（20 年），对天子好感 +20；代价：天子从该封臣所收的税 −50%（以年度返还实现）。冷却 5 年。
 ############################################################
 hd_dc_col_authorize_militia_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_combat
 	interface_priority = 60
@@ -231,6 +234,7 @@ hd_dc_col_authorize_militia_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		scope:recipient = {
 			is_imprisoned = no

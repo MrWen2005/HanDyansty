@@ -1,0 +1,62 @@
+﻿# 人际关系大修·包 A：亲信相关好感（设计稿 docs/人际关系大修_设计_2026-12-14.md §2）
+# 调用处 add_opinion 都写明 opinion = X，与这里的默认值一致。
+
+# 亲信遭主背弃（监禁、夺爵、杀其近亲）
+hd_qx_beiqi_opinion = {
+	opinion = -60
+	years = 30
+	decaying = yes
+	delay_years = 10
+}
+
+# 主背弃了别的亲信，其余亲信心寒
+hd_qx_xinhan_opinion = {
+	opinion = -25
+	years = 10
+	decaying = yes
+	stacking = yes
+	min = -75
+}
+
+# 杀我主者
+hd_qx_shazhu_opinion = {
+	opinion = -80
+	years = 50
+	decaying = yes
+	delay_years = 20
+}
+
+# 囚我主者
+hd_qx_qiuzhu_opinion = {
+	opinion = -40
+	years = 10
+	decaying = yes
+}
+
+# 暗中效忠外主之事传开
+hd_qx_anjie_opinion = {
+	opinion = -20
+	years = 10
+	decaying = yes
+}
+
+# 第二期：弃官或携地离我而去（给被离开的领主；文字不点破亲信关系）
+hd_qx_qiliege_opinion = {
+	opinion = -30
+	years = 10
+	decaying = yes
+}
+
+# 第二期：亲信倾家赎我出狱
+hd_qx_shuzhu_opinion = {
+	opinion = 40
+	years = 20
+	decaying = yes
+}
+
+# 承先主遗志，转事少主
+hd_qx_yizhi_opinion = {
+	opinion = 30
+	years = 10
+	decaying = yes
+}

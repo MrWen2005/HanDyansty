@@ -1,0 +1,111 @@
+﻿# ============================================================================
+# 立储纷争（hd_lc，2026-12-14）：状态容器。设计稿 docs/立储纷争_设计草案_2026-12-14.md §4；写法照 zz_hd_c2_qiuxian_story.txt。
+# 由 hd_lc_start_effect（年度入口）创建；主人是君主。故事只存状态并定期巡检，剧情靠事件推进：
+#   第一幕 萌发：开端事件（0001~0003）之后第一次巡检进入第二幕
+#   第二幕 结党：每 120~240 天巡检，三路事件池各抽一件；紧张度 ≥60 或巡检满 10 次 → 第三幕，挑一个转折事件
+#   第三幕 激化：等转折事件了结（转折事件回到第二幕时下次巡检重新挑；巡检满 24 次仍未了结则收场）
+#   第四幕 结局与余波：结局后第 3 次巡检出余波，第 5 次巡检收场
+# 任一争储者死亡、被废、出家：剩下的那位得储，按 A 简短收场。君主失去独立或降到王国级以下：收场（被囚、摄政、丧失行为能力不收场）。
+# 变量清单见 common/scripted_effects/zz_hd_lc_effects.txt 文件头。
+# ============================================================================
+story_hd_lc = {
+	visible = yes
+
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/traits/disinherited.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+	visualization = {
+		custom_string_key = "HD_LC_STORY_INFORMATION_STRING"
+		character = { variable_name = "hd_lc_elder" label = "HD_LC_LABEL_ELDER" }
+		character = { variable_name = "hd_lc_rival" label = "HD_LC_LABEL_RIVAL" }
+	}
+
+	on_setup = {
+	}
+
+	on_end = {
+		# 辞让旗标 hd_lc_yielded 是事件间一次性标记，故事结束时一并清掉
+		var:hd_lc_elder ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					has_character_flag = hd_lc_yielded
+				}
+				remove_character_flag = hd_lc_yielded
+			}
+		}
+		var:hd_lc_rival ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					has_character_flag = hd_lc_yielded
+				}
+				remove_character_flag = hd_lc_yielded
+			}
+		}
+		debug_log = "HD_LC STORY_END"
+	}
+
+	# 君主去世：第二、三幕 → D 身后分裂（故事交给继位者）；第四幕 → 交给继位者继续走余波；第一幕 → 收场
+	on_owner_death = {
+		if = {
+			limit = {
+				OR = {
+					var:hd_lc_act = 2
+					var:hd_lc_act = 3
+				}
+			}
+			hd_lc_ending_d_effect = yes
+		}
+		else_if = {
+			limit = {
+				var:hd_lc_act = 4
+				exists = story_owner.primary_heir
+			}
+			make_story_owner = story_owner.primary_heir
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	effect_group = {
+		days = { 120 240 }
+
+		first_valid = {
+			# 君主不再符合条件（第一至三幕）
+			triggered_effect = {
+				trigger = {
+					var:hd_lc_act < 4
+					story_owner = { hd_lc_ruler_continue_trigger = no }
+				}
+				effect = {
+					debug_log = "HD_LC RULER_INVALID"
+					end_story = yes
+				}
+			}
+			# 争储者失格（第一至三幕）：提前结算
+			triggered_effect = {
+				trigger = {
+					var:hd_lc_act < 4
+					hd_lc_st_both_valid_trigger = no
+				}
+				effect = {
+					hd_lc_st_save_scopes_effect = yes
+					hd_lc_st_early_settle_effect = yes
+				}
+			}
+			# 正常巡检
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					hd_lc_st_tick_effect = yes
+				}
+			}
+		}
+	}
+}

@@ -3,6 +3,7 @@
 # 由都督自行择机用宣称战争讨伐（对象可以是独立领主，也可以是别家的封臣）。与"指定征讨"并存，不替换。
 # 目标判定与收件人复用 WJ_conquest_*（common/scripted_triggers/WJ_conquest_triggers.txt）。
 hd_court_dudu_grant_claim_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 79
 	icon = icon_claim_pressed
@@ -62,6 +63,7 @@ hd_court_dudu_grant_claim_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { is_adult = yes }
 	}
 

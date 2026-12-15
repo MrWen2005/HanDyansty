@@ -20,6 +20,7 @@ hd_collapse_warlord_member_trigger = {
 	is_incapable = no
 	opinion = { target = liege value < 0 }
 	NOT = { is_allied_to = liege }
+	NOT = { hd_qx_is_qinxin_of_trigger = { ZHU = liege } }	# 2026-12-14 人际关系大修包 A：亲信不入军阀派系
 	OR = {
 		NOT = { exists = joined_faction }
 		joined_faction = { faction_is_type = hd_collapse_warlord_faction }
@@ -81,12 +82,12 @@ hd_collapse_faction_risk_vassal_trigger = {
 		has_relation_nemesis = liege
 		has_relation_rival = liege
 	}
-	# 不畏惧、不忠顺于上级领主
+	# 不畏惧、不忠于上级领主（亲信/原版忠顺，hd_qx_loyal_to_trigger）
 	NOT = {
 		has_dread_level_towards = {
 			target = liege
 			level = 1
 		}
 	}
-	NOT = { is_obedient_to = liege }
+	NOT = { hd_qx_loyal_to_trigger = { TARGET = liege } }
 }

@@ -52,6 +52,7 @@ hd_hanfl_dewu_prefill_all_effect = {
 		limit = {
 			OR = {
 				game_start_date = 89.1.30
+				game_start_date = 160.1.26
 				game_start_date = 190.1.1
 				game_start_date = 218.1.1
 				game_start_date = 617.6.23
@@ -159,6 +160,7 @@ hd_hanfl_yinsi_seed_effect = {
 			OR = {
 				game_start_date = 22.11.13
 				game_start_date = 89.1.30
+				game_start_date = 160.1.26
 				game_start_date = 190.1.1
 			}
 		}
@@ -168,7 +170,7 @@ hd_hanfl_yinsi_seed_effect = {
 		}
 	}
 	if = {
-		limit = { game_start_date = 190.1.1 }
+		limit = { OR = { game_start_date = 160.1.26 game_start_date = 190.1.1 } }	# 160：曹操 184 年任济南相前，城阳景王祠正盛
 		# 济南：城阳景王祠
 		title:d_jinan = {
 			every_de_jure_county = {

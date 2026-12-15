@@ -692,12 +692,14 @@ on_title_gain = {
 				}
 				destroy_laamp_effect = { ADVENTURER = scope:adventurer }
 				# EP3 - Ensure NF holders are Admin
+				# 2026-12-14 按原版 1.21 同步：旧副本按 government_is_administrative 标记判断并写死行政制，天朝制没有该标记，天朝下的世族家主会被改成行政制
 				if = {
 					limit = {
 						scope:title = { is_noble_family_title = yes }
-						NOT = { government_has_flag = government_is_administrative }
+						NOT = { government_has_mechanic = administrative }
+						top_liege ?= { government_has_mechanic = administrative }
 					}
-					change_government = administrative_government
+					change_government = top_liege.government_type
 				}
 			}
 		}

@@ -1,0 +1,93 @@
+﻿# 「帝国的危机」崩溃路径 P2 民变覆国、P3 州牧割据（2026-12-14）：好感修正。add_opinion 时照写 opinion = N（接口清单第 9 节）。
+
+############################################################
+# P2
+############################################################
+
+# 弃我不救：天子弃守州郡时，失陷县与灾县的持有者对天子（5 年）
+hd_ecp_p2_abandoned_opinion = {
+	opinion = -15
+	years = 5
+}
+
+# 赈济之恩：灾县持有者对天子（5 年）
+hd_ecp_p2_relieved_opinion = {
+	opinion = 10
+	years = 5
+}
+
+# 委以兵柄：受命平乱、驰援的将领或封臣对天子（5 年）
+hd_ecp_p2_trusted_opinion = {
+	opinion = 15
+	years = 5
+}
+
+# 临阵易将：被撤换的将领对天子（10 年）
+hd_ecp_p2_replaced_opinion = {
+	opinion = -20
+	years = 10
+}
+
+# 不杀之恩：旧天子对礼遇自己的民变首领（10 年）
+hd_ecp_p2_spared_opinion = {
+	opinion = 10
+	years = 10
+}
+
+############################################################
+# P3
+############################################################
+
+# 调停之德：交战的州牧对调停的天子（5 年）
+hd_ecp_p3_mediated_opinion = {
+	opinion = 10
+	years = 5
+}
+
+# 左袒于我：天子偏向的州牧（5 年）
+hd_ecp_p3_favored_opinion = {
+	opinion = 20
+	years = 5
+}
+
+# 厚彼薄我：天子冷落的州牧（5 年）
+hd_ecp_p3_slighted_opinion = {
+	opinion = -20
+	years = 5
+}
+
+# 闭门拒我：被拒于京师门外的州牧对天子（10 年）
+hd_ecp_p3_shunned_opinion = {
+	opinion = -30
+	years = 10
+}
+
+# 同盟之约：约盟的两位州牧互相（10 年）
+hd_ecp_p3_pact_opinion = {
+	opinion = 25
+	years = 10
+}
+
+# 斩我使者：来约盟者对斩使之人（15 年）
+hd_ecp_p3_envoy_slain_opinion = {
+	opinion = -40
+	years = 15
+}
+
+# 忠于朝廷：天子对表忠的州牧（10 年）
+hd_ecp_p3_loyal_opinion = {
+	opinion = 25
+	years = 10
+}
+
+# 抗诏不受：天子对辞封拜的州牧（10 年）
+hd_ecp_p3_defiant_opinion = {
+	opinion = -25
+	years = 10
+}
+
+# 封拜之恩：被削藩后又得抚慰的州牧对天子（5 年）
+hd_ecp_p3_honored_opinion = {
+	opinion = 15
+	years = 5
+}

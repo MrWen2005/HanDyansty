@@ -1,6 +1,7 @@
 ﻿# Native frontier commission adapted for Han/Jin; companion override keeps its non-Han path.
 # Requires a real district; no separate conquest privilege or troop transfer.
 WJ_conquest_commission_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 80
 	icon = icon_coax_to_war
@@ -55,6 +56,7 @@ WJ_conquest_commission_interaction = {
 		scope:actor != scope:recipient
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		WJ_conquest_commission_parties_trigger = yes
 		custom_tooltip = {
 			text = WJ_conquest_no_target_tt

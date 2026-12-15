@@ -1,0 +1,932 @@
+﻿# 学派汉晋历史包·甲：十八个历史学派的出场与开宗立派。需与学派 mod（SchoolsOfThought，sot_）同开。
+# 设计见 docs/学派系统_风味内容设计_2026-12-14.md §8.1、§8.4。
+# 每个学派建成后：global_var:hd_sot_s_<键> = 学派头衔，global_var:hd_sot_done_<键> = yes（乙部分只读前者）。
+# 作用域名：学派头衔 scope:sot_school，掌门 scope:sot_master，查到的人 scope:hd_sot_s_found。
+
+########## 取人 ##########
+
+# history 原生的人
+hd_sot_s_find_effect = {
+	clear_saved_scope = hd_sot_s_found
+	character:$ID$ ?= {
+		if = {
+			limit = { is_alive = yes }
+			save_scope_as = hd_sot_s_found
+		}
+	}
+}
+
+# 原生，或按年出场系统留了指针
+hd_sot_s_find_hb_effect = {
+	hd_sot_s_find_effect = { ID = $ID$ }
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_sot_s_found }
+			has_global_variable = hd_hb_p_$ID$
+		}
+		global_var:hd_hb_p_$ID$ = {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_sot_s_found
+			}
+		}
+	}
+}
+
+# 原生，或 160 剧本的出场系统留了指针（160 开局取不到 character:）
+hd_sot_s_find_160_effect = {
+	hd_sot_s_find_effect = { ID = $ID$ }
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_sot_s_found }
+			has_global_variable = hd_160_hb_p_$ID$
+		}
+		global_var:hd_160_hb_p_$ID$ = {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_sot_s_found
+			}
+		}
+	}
+}
+
+# 年龄区间：生于 BIRTH 年的人，元旦时为当年减生年或再少 1 岁
+hd_sot_s_age_band_effect = {
+	save_temporary_scope_value_as = {
+		name = hd_sot_s_age_lo
+		value = {
+			value = current_year
+			subtract = $BIRTH$
+			subtract = 1
+		}
+	}
+	save_temporary_scope_value_as = {
+		name = hd_sot_s_age_hi
+		value = {
+			value = current_year
+			subtract = $BIRTH$
+		}
+	}
+}
+
+# 原生，或按年出场系统只留了 d 标记：在出场时所入的家族里按生年找
+hd_sot_s_find_house_effect = {
+	hd_sot_s_find_effect = { ID = $ID$ }
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_sot_s_found }
+			has_global_variable = hd_hb_d_$ID$
+		}
+		hd_sot_s_age_band_effect = { BIRTH = $BIRTH$ }
+		house:$HOUSE$ ?= {
+			random_house_member = {
+				limit = { hd_sot_s_spawned_trigger = yes }
+				save_scope_as = hd_sot_s_found
+			}
+		}
+	}
+}
+
+# 同上，家族由王朝推出（hd_hb_dynasty_house_effect），在王朝里按生年找
+hd_sot_s_find_dyn_effect = {
+	hd_sot_s_find_effect = { ID = $ID$ }
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_sot_s_found }
+			has_global_variable = hd_hb_d_$ID$
+		}
+		hd_sot_s_age_band_effect = { BIRTH = $BIRTH$ }
+		dynasty:$DYN$ ?= {
+			random_dynasty_member = {
+				limit = { hd_sot_s_spawned_trigger = yes }
+				save_scope_as = hd_sot_s_found
+			}
+		}
+	}
+}
+
+# 上清三人（葛洪、许谧、杨羲）出场时可能没有家族：按模板特征在全体在世者里找，只在 LAST 年以前找
+hd_sot_s_find_sq_fallback_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_sot_s_found }
+			has_global_variable = hd_hb_d_$ID$
+			current_year <= $LAST$
+		}
+		hd_sot_s_age_band_effect = { BIRTH = $BIRTH$ }
+		random_living_character = {
+			limit = {
+				hd_sot_s_spawned_trigger = yes
+				has_trait = theologian
+				has_trait = lifestyle_mystic
+				faith = faith:shangqing_faith
+			}
+			save_scope_as = hd_sot_s_found
+		}
+	}
+}
+
+# 佛教东传生成的高僧
+hd_sot_s_find_fo_effect = {
+	clear_saved_scope = hd_sot_s_found
+	if = {
+		limit = { has_global_variable = hd_fo_p_$ID$ }
+		global_var:hd_fo_p_$ID$ = {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_sot_s_found
+			}
+		}
+	}
+}
+
+# 查到的人不合本派额外条件时作废
+hd_sot_s_drop_found_effect = {
+	clear_saved_scope = hd_sot_s_found
+}
+
+########## 立派与收徒 ##########
+
+# 宗师名单按先后取人：第一个合格的当掌门
+hd_sot_s_pick_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:sot_master }
+			scope:hd_sot_s_found ?= { hd_sot_s_can_lead_trigger = yes }
+		}
+		scope:hd_sot_s_found = { save_scope_as = sot_master }
+	}
+	clear_saved_scope = hd_sot_s_found
+}
+
+# 收入门下；MENTOR = yes 时（宗师链上的后继）与掌门建立导师关系
+hd_sot_s_enroll_effect = {
+	if = {
+		limit = {
+			exists = scope:sot_master
+			scope:hd_sot_s_found ?= {
+				NOT = { this = scope:sot_master }
+				hd_sot_s_can_enroll_trigger = yes
+			}
+		}
+		scope:hd_sot_s_found = {
+			sot_join_school_effect = yes
+			add_character_flag = hd_sot_s_enrolled
+			if = {
+				limit = {
+					always = $MENTOR$
+					NOT = { has_relation_mentor = scope:sot_master }
+				}
+				set_relation_mentor = scope:sot_master
+			}
+		}
+	}
+	clear_saved_scope = hd_sot_s_found
+}
+
+# 立派（照 sot_found_school_decision 的写法）。调用前已存 scope:sot_master
+# 无地、不是统治者的先转为学者营地冒险者（照 sot_on_death），再建学派头衔
+hd_sot_s_found_effect = {
+	scope:sot_master = {
+		if = {
+			limit = { is_ruler = no }
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = this
+			}
+			add_realm_law = camp_purpose_scholars
+		}
+		create_dynamic_title = {
+			tier = county
+			type = title_type_sot_school
+			holder = scope:sot_master
+			name = hd_sot_s_name_$KEY$
+			save_scope_as = sot_school
+		}
+	}
+	if = {
+		limit = { exists = scope:sot_school }
+		scope:sot_school = {
+			set_variable = kuzhu_is_sot_title
+			generate_coa = yes
+			add_title_law = sot_school_elective_succession_law
+			set_variable = { name = sot_code value = flag:$CODE$ }
+			set_variable = { name = sot_virtue value = trait:$VIRTUE$ }
+			set_variable = { name = sot_craft value = trait:$CRAFT$ }
+			set_variable = { name = sot_education value = trait:$EDU$ }
+			set_variable = { name = sot_innovation value = culture_innovation:$THEORY$ }
+			set_variable = { name = sot_tenet value = tenet:$TENET$ }
+		}
+		scope:sot_master = {
+			if = {
+				limit = { NOT = { has_character_modifier = sot_headmaster_modifier } }
+				add_character_modifier = sot_headmaster_modifier
+			}
+		}
+		set_global_variable = { name = hd_sot_s_$KEY$ value = scope:sot_school }
+		set_global_variable = { name = hd_sot_done_$KEY$ value = yes }
+		debug_log = "hd_sot_s: 立派 $KEY$"
+	}
+}
+
+# 已建成的学派：存 scope:sot_school、scope:sot_master，供补收门人
+hd_sot_s_setup_effect = {
+	global_var:hd_sot_s_$KEY$ = {
+		save_scope_as = sot_school
+		holder = { save_scope_as = sot_master }
+	}
+}
+
+hd_sot_s_clear_effect = {
+	clear_saved_scope = sot_school
+	clear_saved_scope = sot_master
+	clear_saved_scope = hd_sot_s_found
+}
+
+# 道教学派：不信道教的宗师改奉相称的道教礼仪（先信仰、后礼仪，照 hd_zj_convert_char_effect）
+hd_sot_s_taoist_rite_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			NOT = { sot_faith_dao_trigger = yes }
+		}
+		set_character_faith = faith:$FAITH$
+		set_character_rite = rite:$RITE$
+		debug_log = "hd_sot_s: 宗师改奉道教礼仪"
+	}
+}
+
+########## 十八个学派 ##########
+# 每年：先判完成标记，再判年份窗口，最后才取人。已建成的在窗口内补收后来出场、成年的宗师与门人。
+
+# 郑学：郑玄
+hd_sot_s_run_zheng_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = zheng }
+			current_year <= 200
+		}
+		hd_sot_s_find_effect = { ID = zheng_xuan }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = zheng CODE = open VIRTUE = diligent CRAFT = erudite EDU = education_learning_4 THEORY = sot_innovation_guwen TENET = tenet_ritual_celebrations }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = zheng }
+			current_year <= 200
+		}
+		hd_sot_s_setup_effect = { KEY = zheng }
+		hd_sot_s_find_160_effect = { ID = dongzu_cui_004 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_160_effect = { ID = guo_yuan }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_effect = { ID = xi_lv }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 卢氏之学：卢植；单人立派，无补收门人
+# 刘备、公孙瓒自有剧情线，不入门（12-14 boki 定：掌门死后不可玩的继任门人会被转成冒险者）
+hd_sot_s_run_lu_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = lu }
+			current_year <= 192
+		}
+		hd_sot_s_find_effect = { ID = lu_zhi }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = lu CODE = lineage VIRTUE = just CRAFT = strategist EDU = education_learning_3 THEORY = sot_innovation_zhangju TENET = tenet_legalism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 蔡氏之学：蔡邕
+hd_sot_s_run_cai_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = cai }
+			current_year <= 192
+		}
+		hd_sot_s_find_effect = { ID = cai_yong }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = cai CODE = lineage VIRTUE = honest CRAFT = lifestyle_poet EDU = education_learning_4 THEORY = sot_innovation_tianren TENET = tenet_astrology }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = cai }
+			current_year <= 192
+		}
+		hd_sot_s_setup_effect = { KEY = cai }
+		hd_sot_s_find_160_effect = { ID = wang_can }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 荆州学：宋忠、司马徽；门人向朗
+# 诸葛亮、庞统、徐庶自有剧情线，不入门（12-14 boki 定：掌门死后不可玩的继任门人会被转成冒险者）
+hd_sot_s_run_jingzhou_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = jingzhou }
+			current_year >= 190
+			current_year <= 208
+		}
+		hd_sot_s_find_effect = { ID = song_zhong }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_160_effect = { ID = si_ma_de_cao }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = jingzhou CODE = open VIRTUE = humble CRAFT = erudite EDU = education_learning_3 THEORY = sot_innovation_zhangju TENET = tenet_esotericism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = jingzhou }
+			current_year <= 208
+		}
+		hd_sot_s_setup_effect = { KEY = jingzhou }
+		hd_sot_s_find_effect = { ID = song_zhong }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_160_effect = { ID = si_ma_de_cao }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_160_effect = { ID = xiang_lang }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 华氏医门：华佗；门人吴普、樊阿（生于 195，190 开局按年出场在 211；history 未来日期的死亡不执行，华佗未必死于 208，补收放宽到 230）
+hd_sot_s_run_hua_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = hua }
+			current_year <= 208
+		}
+		hd_sot_s_find_effect = { ID = hua_tuo }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = hua CODE = practice VIRTUE = compassionate CRAFT = lifestyle_physician EDU = education_learning_3 THEORY = sot_innovation_ziran TENET = tenet_asceticism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = hua }
+			current_year <= 230
+		}
+		hd_sot_s_setup_effect = { KEY = hua }
+		hd_sot_s_find_house_effect = { ID = wu_pu HOUSE = uuii_book_house_fff8dac93185 BIRTH = 195 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_house_effect = { ID = fan_a HOUSE = uuii_book_house_76fa434526cc BIRTH = 195 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 丹鼎一脉：左慈→葛玄→葛洪（郑隐库中无此人，跳过）
+hd_sot_s_run_danding_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = danding }
+			current_year >= 190
+			current_year <= 343
+		}
+		hd_sot_s_find_effect = { ID = zuo_ci }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_160_effect = { ID = taoist_ge_xuan }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_dyn_effect = { ID = taoist_ge_hong DYN = taoist_ge_dyn BIRTH = 283 }
+		hd_sot_s_find_sq_fallback_effect = { ID = taoist_ge_hong BIRTH = 283 LAST = 343 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = danding CODE = lineage VIRTUE = temperate CRAFT = lifestyle_mystic EDU = education_learning_4 THEORY = sot_innovation_jindan TENET = tenet_asceticism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = danding }
+			current_year <= 343
+		}
+		hd_sot_s_setup_effect = { KEY = danding }
+		hd_sot_s_find_effect = { ID = zuo_ci }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_160_effect = { ID = taoist_ge_xuan }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_dyn_effect = { ID = taoist_ge_hong DYN = taoist_ge_dyn BIRTH = 283 }
+		hd_sot_s_find_sq_fallback_effect = { ID = taoist_ge_hong BIRTH = 283 LAST = 343 }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 五斗米道：张鲁。190 开局他 191.3.1 才据汉中自立（hd190_zhang_lu_revolt_effect 要求那时他无地），自立前不立派；192 年起不再等
+hd_sot_s_run_wudoumi_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = wudoumi }
+			current_year >= 191
+			current_year <= 215
+		}
+		hd_sot_s_find_160_effect = { ID = zhang_lu }
+		if = {
+			limit = {
+				game_start_date = 190.1.1
+				current_date < 192.1.1
+				scope:hd_sot_s_found ?= { NOT = { has_character_flag = hd190_zhang_lu_revolted } }
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = wudoumi CODE = practice VIRTUE = generous CRAFT = administrator EDU = education_stewardship_4 THEORY = sot_innovation_fushui TENET = tenet_ritual_celebrations }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 太平遗绪：于吉
+hd_sot_s_run_taiping_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = taiping }
+			current_year <= 200
+		}
+		hd_sot_s_find_effect = { ID = yu_ji }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = taiping CODE = open VIRTUE = zealous CRAFT = lifestyle_mystic EDU = education_learning_3 THEORY = sot_innovation_fushui TENET = tenet_esotericism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 正始玄学：何晏、王弼
+hd_sot_s_run_zhengshi_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = zhengshi }
+			current_year >= 240
+			current_year <= 249
+		}
+		hd_sot_s_find_hb_effect = { ID = he_yan }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_house_effect = { ID = shanyang_wang_008 HOUSE = house_111010008022013 BIRTH = 226 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = zhengshi CODE = debate VIRTUE = gregarious CRAFT = diplomat EDU = education_learning_5 THEORY = sot_innovation_guiwu TENET = tenet_inner_journey }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = zhengshi }
+			current_year <= 249
+		}
+		hd_sot_s_setup_effect = { KEY = zhengshi }
+		hd_sot_s_find_hb_effect = { ID = he_yan }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_house_effect = { ID = shanyang_wang_008 HOUSE = house_111010008022013 BIRTH = 226 }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 竹林：嵇康、阮籍；门人山涛、向秀、刘伶、王戎、阮咸
+hd_sot_s_run_zhulin_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = zhulin }
+			current_year >= 250
+			current_year <= 263
+		}
+		hd_sot_s_find_house_effect = { ID = ji_kang HOUSE = uuii_book_house_50ec966aa926 BIRTH = 223 }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_hb_effect = { ID = chenliu_ruan_006 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = zhulin CODE = debate VIRTUE = content CRAFT = lifestyle_poet EDU = education_learning_3 THEORY = sot_innovation_ziran TENET = tenet_no_mind }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = zhulin }
+			current_year <= 263
+		}
+		hd_sot_s_setup_effect = { KEY = zhulin }
+		hd_sot_s_find_house_effect = { ID = ji_kang HOUSE = uuii_book_house_50ec966aa926 BIRTH = 223 }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_hb_effect = { ID = chenliu_ruan_006 }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_hb_effect = { ID = shan_tao }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_hb_effect = { ID = henei_xiang_015 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_house_effect = { ID = liu_ling HOUSE = uuii_book_house_a67e5786ddf1 BIRTH = 221 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_hb_effect = { ID = wang_rong_2 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_hb_effect = { ID = chenliu_ruan_010 }
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 王学：王肃
+hd_sot_s_run_wangxue_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = wangxue }
+			current_year >= 240
+			current_year <= 256
+		}
+		hd_sot_s_find_hb_effect = { ID = donghai_wang_003 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = wangxue CODE = lineage VIRTUE = just CRAFT = administrator EDU = education_learning_4 THEORY = sot_innovation_mingjiao TENET = tenet_legalism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 佛图澄一系：佛图澄→道安→慧远。高僧在佛教东传事件里会被移入别人宫廷（add_courtier），
+# 转成冒险者后移不动，所以要等此人相关的事件都过去再立派（见 zz_hd_fo_story_effects.txt e21、e25、e26、e28、e31）
+hd_sot_s_run_fotucheng_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = fotucheng }
+			current_year >= 310
+			current_year <= 416
+		}
+		hd_sot_s_find_fo_effect = { ID = fo_tu_cheng }
+		if = {
+			limit = { NOT = { hd_sot_s_fo_past_trigger = { E = e21 YEAR = 312 } } }
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_fo_effect = { ID = dao_an }
+		if = {
+			limit = {
+				OR = {
+					NOT = { hd_sot_s_fo_past_trigger = { E = e25 YEAR = 365 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e26 YEAR = 379 } }
+				}
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_fo_effect = { ID = hui_yuan }
+		if = {
+			limit = {
+				OR = {
+					NOT = { hd_sot_s_fo_past_trigger = { E = e25 YEAR = 365 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e26 YEAR = 379 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e28 YEAR = 386 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e31 YEAR = 402 } }
+				}
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = fotucheng CODE = open VIRTUE = compassionate CRAFT = lifestyle_mystic EDU = education_learning_4 THEORY = sot_innovation_geyi TENET = tenet_vows_of_poverty }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = fotucheng }
+			current_year <= 416
+		}
+		hd_sot_s_setup_effect = { KEY = fotucheng }
+		# 入门即成宣称者，掌门死后会被学派 mod 转成冒险者，所以入门也要等此人的佛教东传事件过去
+		hd_sot_s_find_fo_effect = { ID = dao_an }
+		if = {
+			limit = {
+				OR = {
+					NOT = { hd_sot_s_fo_past_trigger = { E = e25 YEAR = 365 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e26 YEAR = 379 } }
+				}
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_fo_effect = { ID = hui_yuan }
+		if = {
+			limit = {
+				OR = {
+					NOT = { hd_sot_s_fo_past_trigger = { E = e25 YEAR = 365 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e26 YEAR = 379 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e28 YEAR = 386 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e31 YEAR = 402 } }
+				}
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 关中译场：鸠摩罗什；门人僧肇、道生。罗什要等 e27、e30 过去（同上）
+hd_sot_s_run_guanzhong_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = guanzhong }
+			current_year >= 401
+			current_year <= 413
+		}
+		hd_sot_s_find_fo_effect = { ID = jiu_mo_luo_shi }
+		if = {
+			limit = {
+				OR = {
+					NOT = { hd_sot_s_fo_past_trigger = { E = e27 YEAR = 384 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e30 YEAR = 401 } }
+				}
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = guanzhong CODE = lineage VIRTUE = patient CRAFT = theologian EDU = education_learning_5 THEORY = sot_innovation_bore TENET = tenet_pursuit_of_knowledge }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = guanzhong }
+			current_year <= 413
+		}
+		hd_sot_s_setup_effect = { KEY = guanzhong }
+		# 同佛图澄一系：入门要等此人的佛教东传事件过去（道生的 e34a 在 428，窗口内进不了门）
+		hd_sot_s_find_fo_effect = { ID = seng_zhao }
+		if = {
+			limit = { NOT = { hd_sot_s_fo_past_trigger = { E = e30 YEAR = 401 } } }
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_find_fo_effect = { ID = dao_sheng }
+		if = {
+			limit = { NOT = { hd_sot_s_fo_past_trigger = { E = e34a YEAR = 428 } } }
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_enroll_effect = { MENTOR = no }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 上清：杨羲、许谧→陶弘景。陶弘景在主 mod 里信经学，立派或入门时改奉上清
+hd_sot_s_run_shangqing_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = shangqing }
+			current_year >= 364
+			current_year <= 536
+		}
+		hd_sot_s_find_effect = { ID = taoist_yang_xi }
+		hd_sot_s_find_sq_fallback_effect = { ID = taoist_yang_xi BIRTH = 330 LAST = 386 }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_dyn_effect = { ID = taoist_xu_mi DYN = taoist_xu_dyn BIRTH = 305 }
+		hd_sot_s_find_sq_fallback_effect = { ID = taoist_xu_mi BIRTH = 305 LAST = 376 }
+		hd_sot_s_pick_effect = yes
+		hd_sot_s_find_house_effect = { ID = danyang_tao_018 HOUSE = danyang_tao BIRTH = 456 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			scope:sot_master = { hd_sot_s_taoist_rite_effect = { FAITH = shangqing_faith RITE = shangqing } }
+			hd_sot_s_found_effect = { KEY = shangqing CODE = lineage VIRTUE = chaste CRAFT = theologian EDU = education_learning_4 THEORY = sot_innovation_ziran TENET = tenet_asceticism }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+	if = {
+		limit = {
+			hd_sot_s_alive_trigger = { KEY = shangqing }
+			current_year <= 536
+		}
+		hd_sot_s_setup_effect = { KEY = shangqing }
+		hd_sot_s_find_effect = { ID = taoist_yang_xi }
+		hd_sot_s_find_sq_fallback_effect = { ID = taoist_yang_xi BIRTH = 330 LAST = 386 }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_dyn_effect = { ID = taoist_xu_mi DYN = taoist_xu_dyn BIRTH = 305 }
+		hd_sot_s_find_sq_fallback_effect = { ID = taoist_xu_mi BIRTH = 305 LAST = 376 }
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_find_house_effect = { ID = danyang_tao_018 HOUSE = danyang_tao BIRTH = 456 }
+		scope:hd_sot_s_found ?= {
+			if = {
+				limit = { hd_sot_s_can_enroll_trigger = yes }
+				hd_sot_s_taoist_rite_effect = { FAITH = shangqing_faith RITE = shangqing }
+			}
+		}
+		hd_sot_s_enroll_effect = { MENTOR = yes }
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 北天师道：寇谦之。他在主 mod 里信经学，立派时改奉正一
+hd_sot_s_run_beitianshi_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = beitianshi }
+			current_year >= 424
+			current_year <= 448
+		}
+		hd_sot_s_find_dyn_effect = { ID = shanggu_kou_003 DYN = shanggu_kou_dyn BIRTH = 365 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			scope:sot_master = { hd_sot_s_taoist_rite_effect = { FAITH = zhengyi RITE = zhengyi } }
+			hd_sot_s_found_effect = { KEY = beitianshi CODE = lineage VIRTUE = zealous CRAFT = theologian EDU = education_learning_3 THEORY = sot_innovation_fushui TENET = tenet_religious_legal_pronouncements }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 神灭论：范缜
+hd_sot_s_run_shenmie_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = shenmie }
+			current_year >= 489
+			current_year <= 510
+		}
+		hd_sot_s_find_hb_effect = { ID = nanyang_fan_031 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = shenmie CODE = debate VIRTUE = honest CRAFT = diplomat EDU = education_learning_4 THEORY = sot_innovation_mingjiao TENET = tenet_pursuit_of_knowledge }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 天台：智顗。要等 e43a（移居天台）、e44（按他所在宫廷找君主）过去（同上）
+hd_sot_s_run_tiantai_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = tiantai }
+			current_year >= 575
+			current_year <= 597
+		}
+		hd_sot_s_find_fo_effect = { ID = zhi_yi }
+		if = {
+			limit = {
+				OR = {
+					NOT = { hd_sot_s_fo_past_trigger = { E = e43a YEAR = 575 } }
+					NOT = { hd_sot_s_fo_past_trigger = { E = e44 YEAR = 591 } }
+				}
+			}
+			hd_sot_s_drop_found_effect = yes
+		}
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = tiantai CODE = lineage VIRTUE = calm CRAFT = theologian EDU = education_learning_5 THEORY = sot_innovation_chanshu TENET = tenet_no_mind }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 河汾之学：王通
+hd_sot_s_run_hefen_effect = {
+	if = {
+		limit = {
+			hd_sot_s_need_found_trigger = { KEY = hefen }
+			current_year >= 603
+			current_year <= 617
+		}
+		hd_sot_s_find_hb_effect = { ID = 1402331 }
+		hd_sot_s_pick_effect = yes
+		if = {
+			limit = { exists = scope:sot_master }
+			hd_sot_s_found_effect = { KEY = hefen CODE = open VIRTUE = humble CRAFT = administrator EDU = education_learning_4 THEORY = sot_innovation_mingjiao TENET = tenet_mendicant_preachers }
+		}
+		hd_sot_s_clear_effect = yes
+	}
+}
+
+# 总检查：开局（after_lobby）与每年元旦各跑一次
+hd_sot_s_check_all_effect = {
+	hd_sot_s_run_zheng_effect = yes
+	hd_sot_s_run_lu_effect = yes
+	hd_sot_s_run_cai_effect = yes
+	hd_sot_s_run_jingzhou_effect = yes
+	hd_sot_s_run_hua_effect = yes
+	hd_sot_s_run_danding_effect = yes
+	hd_sot_s_run_wudoumi_effect = yes
+	hd_sot_s_run_taiping_effect = yes
+	hd_sot_s_run_zhengshi_effect = yes
+	hd_sot_s_run_zhulin_effect = yes
+	hd_sot_s_run_wangxue_effect = yes
+	hd_sot_s_run_fotucheng_effect = yes
+	hd_sot_s_run_guanzhong_effect = yes
+	hd_sot_s_run_shangqing_effect = yes
+	hd_sot_s_run_beitianshi_effect = yes
+	hd_sot_s_run_shenmie_effect = yes
+	hd_sot_s_run_tiantai_effect = yes
+	hd_sot_s_run_hefen_effect = yes
+}
+
+########## 开宗立派（§8.4） ##########
+
+# 掌门、门人改宗 RITE；调用前已存 scope:sot_master、scope:sot_school
+hd_sot_s_convert_school_effect = {
+	scope:sot_master = {
+		if = {
+			limit = { NOT = { rite = $RITE$ } }
+			set_character_rite_with_conversion = $RITE$
+		}
+	}
+	scope:sot_school = {
+		every_claimant = {
+			limit = {
+				is_alive = yes
+				NOT = { rite = $RITE$ }
+			}
+			set_character_rite = $RITE$
+		}
+	}
+}
+
+# 佛教：按史实先后，提前开放第一个尚未开放的宗派
+hd_sot_s_kaizong_fo_effect = {
+	if = {
+		limit = { hd_sot_s_sect_closed_trigger = { RITE = sukhavati YEAR = 402 } }
+		hd_fo_open_sect_effect = { RITE = sukhavati }
+		hd_sot_s_convert_school_effect = { RITE = rite:sukhavati }
+	}
+	else_if = {
+		limit = { hd_sot_s_sect_closed_trigger = { RITE = dhyana YEAR = 527 } }
+		hd_fo_open_sect_effect = { RITE = dhyana }
+		hd_sot_s_convert_school_effect = { RITE = rite:dhyana }
+	}
+	else_if = {
+		limit = { hd_sot_s_sect_closed_trigger = { RITE = pundarika YEAR = 575 } }
+		hd_fo_open_sect_effect = { RITE = pundarika }
+		hd_sot_s_convert_school_effect = { RITE = rite:pundarika }
+	}
+	else_if = {
+		limit = { hd_sot_s_sect_closed_trigger = { RITE = vinaya YEAR = 9999 } }
+		hd_fo_open_sect_effect = { RITE = vinaya }
+		hd_sot_s_convert_school_effect = { RITE = rite:vinaya }
+	}
+	else_if = {
+		limit = { hd_sot_s_sect_closed_trigger = { RITE = avatamsaka YEAR = 9999 } }
+		hd_fo_open_sect_effect = { RITE = avatamsaka }
+		hd_sot_s_convert_school_effect = { RITE = rite:avatamsaka }
+	}
+	else_if = {
+		limit = { hd_sot_s_sect_closed_trigger = { RITE = yogacara YEAR = 9999 } }
+		hd_fo_open_sect_effect = { RITE = yogacara }
+		hd_sot_s_convert_school_effect = { RITE = rite:yogacara }
+	}
+}
+
+# 道教：从掌门礼仪分出新礼仪（原版 rite_growth_create_rite_effect），换入本派信条，掌门与门人改宗
+# 建礼仪后的两个礼仪变量照原版 rite_growth.0010 补上（create_dynamic_rite 不触发 on_rite_created）
+hd_sot_s_kaizong_dao_effect = {
+	scope:sot_master = {
+		rite_growth_create_rite_effect = { DIVERGENCE = 20 INCLUDE_UNKNOWN = yes OVERRIDE_TENETS_FIRST = yes }
+	}
+	if = {
+		limit = { exists = scope:new_rite }
+		scope:new_rite = {
+			sot_rite_adopt_school_tenet_effect = yes
+			set_variable = {
+				name = pam_rite_founding_window
+				value = yes
+				years = 1
+			}
+			set_variable = {
+				name = pam_rite_grace_period
+				value = yes
+				days = rite_growth_grace_period_days
+			}
+		}
+		hd_sot_s_convert_school_effect = { RITE = scope:new_rite }
+	}
+}

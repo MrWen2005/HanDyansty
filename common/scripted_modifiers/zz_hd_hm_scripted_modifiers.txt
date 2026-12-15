@@ -1,0 +1,22 @@
+﻿# 160 剧本「帝国的危机」第二层：汉末专属事件（hd_hm_）选项的电脑倾向。实施记录 docs/160剧本_实施记录_5_汉末专属事件.md。
+# 史实度规则：开启·电脑只走史实（hd_history_events_on）时只选史实选项；开启·电脑随机（hd_history_events_random）时各选项等权；
+# 关闭时整条线不出事件（hd_hm_valid_trigger 判 hd_history_events_enabled_trigger）。
+# 用法：ai_chance = { base = 0 hd_hm_ai_hist_modifier = yes }（史实选项）/ hd_hm_ai_alt_modifier = yes（其余选项）
+
+hd_hm_ai_hist_modifier = {
+	modifier = {
+		add = 100
+		has_game_rule = hd_history_events_on
+	}
+	modifier = {
+		add = 50
+		has_game_rule = hd_history_events_random
+	}
+}
+
+hd_hm_ai_alt_modifier = {
+	modifier = {
+		add = 50
+		has_game_rule = hd_history_events_random
+	}
+}

@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 invite_to_court_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = guest
 
@@ -20,6 +21,7 @@ invite_to_court_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			scope:recipient = {
 				OR = {
@@ -168,6 +170,17 @@ invite_to_court_interaction = {
 
 	ai_accept = {
 		WJ_dd_jie_acceptance_modifier = yes
+		# 2026-12-14 人际关系大修包 A 第二期：亲信心有所属，不受他人招揽；恩主相召则必至
+		modifier = {
+			add = -1000
+			desc = hd_qx_ai_bound_reason
+			scope:recipient = { hd_qx_ai_bound_elsewhere_trigger = { ACTOR = scope:actor } }
+		}
+		modifier = {
+			add = 1000
+			desc = hd_qx_invite_own_reason
+			scope:recipient = { hd_qx_is_qinxin_of_trigger = { ZHU = scope:actor } }
+		}
  		base = -50
 
  		#Opinions

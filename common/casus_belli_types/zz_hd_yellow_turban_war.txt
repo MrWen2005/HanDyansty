@@ -1,4 +1,7 @@
-﻿# Historical Yellow Turban rebellion CB. It is started only by the 184 opening event.
+﻿# Historical Yellow Turban rebellion CB.
+# 2026-12-14 张角线（hd_zj_）：184 开局入口已删除，现在只由 160 剧本的甲子起事（hd_zj_rising_land_effect）开战。
+# 结算改调 hd_zj_war_victory/defeat/white_peace_effect（common/scripted_effects/zz_hd_zj_effects.txt）；
+# 原三路结算（hd_yellow_turban_mark_primary_war_finished_effect 等）随 184 入口一并删除。主攻方身死改为由继承人接续（inherit）。
 
 hd_yellow_turban_rebellion_war = {
 	icon = peasant_war
@@ -8,7 +11,7 @@ hd_yellow_turban_rebellion_war = {
 	mutually_exclusive_titles = { always = yes }
 	allow_hostages = no
 
-	# The opening event is the only entry point; valid_to_start keeps it out of the UI.
+	# Scripted wars only (160 甲子起事); valid_to_start keeps it out of the UI.
 	allowed_for_character = {}
 	allowed_against_character = {}
 	target_titles = all
@@ -44,8 +47,8 @@ hd_yellow_turban_rebellion_war = {
 		if = {
 			limit = { exists = root.war root.war = { hd_peace_is_scripted_war_trigger = yes } }
 
-		hd_yellow_turban_mark_primary_war_finished_effect = yes
-	
+		hd_zj_war_invalidated_effect = yes
+
 		}
 		else = { hd_peace_cb_invalidated_effect = yes }
 	}
@@ -63,13 +66,12 @@ hd_yellow_turban_rebellion_war = {
 		if = {
 			limit = { exists = root.war root.war = { OR = { hd_peace_is_scripted_war_trigger = yes has_variable = hd_peace_vanilla_surrender } } }
 
-		scope:attacker = { show_pow_release_message_effect = yes }
 		hd_uprising_grant_independence_effect = {
 			WAR = root.war
 		}
 		laamp_as_mercenary_payout_tooltip_effect = yes
 		mandala_war_victory_effects = yes
-		hd_yellow_turban_war_victory_effect = yes
+		hd_zj_war_victory_effect = yes
 	
 		}
 		else = { hd_peace_cb_result_effect = yes }
@@ -97,7 +99,7 @@ hd_yellow_turban_rebellion_war = {
 			}
 		}
 		laamp_as_mercenary_payout_tooltip_effect = yes
-		hd_yellow_turban_mark_primary_war_finished_effect = yes
+		hd_zj_war_white_peace_effect = yes
 	
 		}
 		else = { hd_peace_cb_result_effect = yes }
@@ -118,13 +120,13 @@ hd_yellow_turban_rebellion_war = {
 		scope:defender = { mandala_peacemaker_perk_serenity_effect = yes }
 		laamp_as_mercenary_payout_tooltip_effect = yes
 		mandala_war_defeat_effects = yes
-		hd_yellow_turban_mark_primary_war_finished_effect = yes
+		hd_zj_war_defeat_effect = yes
 	
 		}
 		else = { hd_peace_cb_result_effect = yes }
 	}
 
-	on_primary_attacker_death = invalidate
+	on_primary_attacker_death = inherit	# 2026-12-14 张角线：主事者身死由继承人接续（原为 invalidate）
 	on_primary_defender_death = inherit
 
 	transfer_behavior = transfer

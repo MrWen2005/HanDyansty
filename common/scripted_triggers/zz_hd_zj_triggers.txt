@@ -1,0 +1,137 @@
+﻿# 160 剧本「张角线」（hd_zj_）触发器。实施记录 docs/160剧本_实施记录_4_张角线.md。
+# 全线只在 game_start_date = 160.1.26 下生效；状态一律从地图与头衔读：
+#   太平道县数 = 地图上礼仪为太平道的县；方 = 太平道县占一半以上（且至少 3 县）的郡（公国级法理头衔）；
+#   太平道之主 = 起事前持营地 d_hd_yellow_turbans 且奉太平道者，起事后为 global_var:hd_zj_seat（起事时授给他的郡头衔）的持有者。
+
+# 160 开局
+hd_zj_160_trigger = {
+	game_start_date = 160.1.26
+}
+
+# Scope：县。礼仪为太平道
+hd_zj_tpd_county_trigger = {
+	rite = rite:taipingdao
+}
+
+# Scope：县。可以传道的县：不是太平道；在汉地十三州；有持有人
+hd_zj_convertible_county_trigger = {
+	NOT = { rite = rite:taipingdao }
+	exists = holder
+	OR = {
+		hd_zj_priority_region_trigger = yes
+		title_province = { geographical_region = uuii_han_sili_region }
+		title_province = { geographical_region = uuii_han_bingzhou_region }
+		title_province = { geographical_region = uuii_han_liangzhou_region }
+		title_province = { geographical_region = uuii_han_yizhou_region }
+		title_province = { geographical_region = uuii_han_jiaozhou_region }
+	}
+}
+
+# Scope：县。史实八州（青徐幽冀荆扬兖豫）
+hd_zj_priority_region_trigger = {
+	title_province = {
+		OR = {
+			geographical_region = uuii_han_qingzhou_region
+			geographical_region = uuii_han_xuzhou_region
+			geographical_region = uuii_han_youzhou_region
+			geographical_region = uuii_han_jizhou_region
+			geographical_region = uuii_han_jingzhou_region
+			geographical_region = uuii_han_yangzhou_region
+			geographical_region = uuii_han_yanzhou_region
+			geographical_region = uuii_han_yuzhou_region
+		}
+	}
+}
+
+# Scope：郡（公国级法理头衔）。已立为「方」：太平道县至少 3 个，且不少于该郡县数的一半
+hd_zj_fang_duchy_trigger = {
+	tier = tier_duchy
+	hd_zj_duchy_tpd_value >= 3
+	hd_zj_duchy_tpd_double_value >= hd_zj_duchy_county_value
+}
+
+# 太平道已创立（一次性旗标，T1 设）
+hd_zj_founded_trigger = {
+	hd_zj_160_trigger = yes
+	exists = global_var:hd_zj_founded
+}
+
+# 已经起事（一次性旗标，T4 设）
+hd_zj_risen_trigger = {
+	exists = global_var:hd_zj_risen
+}
+
+# Scope：角色。是太平道之主
+hd_zj_leader_trigger = {
+	is_alive = yes
+	hd_zj_founded_trigger = yes
+	trigger_if = {
+		limit = { hd_zj_risen_trigger = no }
+		title:d_hd_yellow_turbans.holder ?= this
+		rite = rite:taipingdao
+	}
+	trigger_else = {
+		global_var:hd_zj_seat.holder ?= this
+		# 战败后巨鹿郡交还汉廷，其持有人不再是太平道之主
+		NOT = { global_var:hd_zj_outcome ?= flag:defeat }
+	}
+}
+
+# Scope：角色（太平道之主，起事前）。营地所在的县或其邻县可以施符水
+hd_zj_has_fushui_target_trigger = {
+	domicile ?= {
+		domicile_location ?= {
+			county ?= {
+				OR = {
+					hd_zj_convertible_county_trigger = yes
+					any_neighboring_county = { hd_zj_convertible_county_trigger = yes }
+				}
+			}
+		}
+	}
+}
+
+# Scope：角色（太平道之主）。营中有可遣的弟子：成年、未被囚、学识至少 8、不是统治者
+hd_zj_has_disciple_trigger = {
+	any_courtier = { hd_zj_disciple_candidate_trigger = yes }
+}
+hd_zj_disciple_candidate_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	is_ruler = no
+	learning >= 8
+	rite = rite:taipingdao
+}
+
+# Scope：角色。可来投太平道之主：在世、满 16 岁、无地、未被囚、不是太平道之主本人
+hd_zj_recruitable_trigger = {
+	is_alive = yes
+	age >= 16
+	is_ruler = no
+	is_imprisoned = no
+	NOT = { this = scope:hd_zj_leader }
+}
+
+# 起事的门槛：太平道县数与方数都够，且天子在世、不是太平道之主本人
+hd_zj_rise_ready_trigger = {
+	hd_zj_tpd_county_count_value >= hd_zj_rise_county_min_value
+	hd_zj_fang_count_value >= hd_zj_rise_fang_min_value
+	exists = title:h_china.holder
+	title:h_china.holder = {
+		is_alive = yes
+		hd_zj_leader_trigger = no
+	}
+}
+
+# 电脑太平道之主何时起事（门槛已够之外）：帝国的危机里民怨至少 40，或合成指数至少 45；
+# 没有危机故事时看门槛已满月数；门槛已满 24 个月后无论如何起事
+hd_zj_ai_rise_time_trigger = {
+	OR = {
+		title:h_china.holder ?= { hd_ec_value_at_least_trigger = { VALUE = unrest N = 40 } }
+		title:h_china.holder ?= { hd_ec_value_at_least_trigger = { VALUE = index N = 45 } }
+		AND = {
+			exists = global_var:hd_zj_ready_months
+			global_var:hd_zj_ready_months >= 24
+		}
+	}
+}

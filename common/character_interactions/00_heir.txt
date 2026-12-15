@@ -5,6 +5,7 @@
 # Set one of your children as heir
 #This interaction is referenced in code! If it's renamed you have to ping a coder
 designate_heir_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = heir
 
 	category = interaction_category_diplomacy
@@ -112,6 +113,7 @@ designate_heir_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = {
 			limit = { exists = scope:recipient }
 			scope:recipient = {

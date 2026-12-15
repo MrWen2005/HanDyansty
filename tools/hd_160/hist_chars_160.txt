@@ -1,0 +1,78 @@
+# 160 年剧本「苍天已死」新人物（docs/160剧本_甲_开局剧本_计划.md 3.2；前缀 hd_160_）。2026-12-14 手写，由 tools/hd_160/gen_160_chars.py 原样放在输出文件前半。
+# 生卒依据逐条写在各人上方；「自拟」= 史不载，按任职、子女年龄拟定；「约数」= 史载年份、月日未核。
+# 开局日 160.1.26（汉延熹三年正月丙申朔）。5 人都生于 160 年以前、卒于 184.1.1 以前，不在 89.1.30 在世，也不漏进 184 底板；
+# 都生于 160 年以前，不在历史出场系统（hd_hb）的范围内。
+# 宫廷（employer）：具瑗入桓帝宫廷；居车儿、滇那、夫台是有地君主；叔孙无忌开局无主（泰山贼，第二步再定）。
+# 家族：居车儿挂南匈奴刘氏 xiongnu_liu（屠特若尸逐就单于 xiongnu_liu_001 之父）；滇那挂烧当羌 hd_89_shaodang（89 剧本迷唐所在家族）；
+#   夫台挂夫余解氏 buyeo_hae（尉仇台所在家族；两人父子关系史无明文，不连）；叔孙无忌新建王朝 hd_160_shusun_dyn（common/dynasties/zz_hd_160_dynasties.txt）；
+#   具瑗是宦官，无家族。
+
+######## 汉廷 ########
+# 具瑗，魏郡人。延熹二年（159）与单超、徐璜、左悺、唐衡同谋诛梁冀，封东武阳侯，世称「五侯」。
+# 延熹八年（165）坐兄沛相具恭贪赃，贬为都乡侯，卒于家（《后汉书·宦者列传》）。生年自拟 105；卒年取贬黜次年 166（约数）。
+hd_160_ju_yuan = {
+	name = "uuii_book_cui_yuan_name" # 瑗
+	culture = han
+	rite = jingxue
+	trait = historical_character
+	trait = eunuch_1
+	trait = deceitful
+	trait = greedy
+	105.1.1 = { birth = yes }
+	160.1.26 = { employer = liu_zhi }
+	166.1.1 = { death = yes }
+}
+
+######## 南匈奴 ########
+# 伊陵尸逐就单于居车儿：建和元年（147）立，立二十五年薨（熹平元年，172），子屠特若尸逐就单于立（《后汉书·南匈奴列传》）。
+# 生年自拟 105（其子 xiongnu_liu_001 库里 122 年生）；卒年 172（约数）。
+hd_160_ju_che_er = {
+	name = "turkic_xiongnu_nn_68" # 居车儿
+	dynasty_house = xiongnu_liu
+	culture = hd_nan_xiongnu
+	rite = tengri_pagan
+	trait = historical_character
+	105.1.1 = { birth = yes }
+	172.1.1 = { death = yes }
+}
+
+######## 羌 ########
+# 滇那，羌豪。《后汉书·皇甫规传》：延熹五年（162）规持节讨羌，羌人慕其威信，滇那等五六千人诣规降。
+# 种属史不明载，记作 160 年与段颎交战的主力烧当种（挂 89 剧本迷唐的家族 hd_89_shaodang）。生年自拟 115，卒年自拟 175。
+hd_160_dian_na = {
+	name = "Dianna_6EC7_90A3" # 滇那
+	dynasty_house = hd_89_shaodang
+	culture = shaodang
+	rite = xirongfangling
+	trait = historical_character
+	115.1.1 = { birth = yes }
+	175.1.1 = { death = yes }
+}
+
+######## 夫余 ########
+# 夫余王夫台：永康元年（167）将二万余人寇玄菟，玄菟太守公孙域击破之；熹平三年（174）复奉章贡献（《后汉书·东夷列传》，174 年未书王名）。
+# 汉末夫余王尉仇台（jie_wei_chou_tai，库里 130–200）与夫台的关系史无明文，不连父子。生年自拟 110，卒年自拟 178。
+hd_160_fu_tai = {
+	name = "Futai_592B_53F0" # 夫台
+	dynasty_house = buyeo_hae
+	culture = fuyu
+	rite = shamanism
+	trait = historical_character
+	110.1.1 = { birth = yes }
+	178.1.1 = { death = yes }
+}
+
+######## 泰山贼 ########
+# 叔孙无忌：延熹三年（160）十一月，泰山贼叔孙无忌攻杀都尉侯章，遣中郎将宗资讨破之（《后汉书·桓帝纪》）；
+# 延熹四年皇甫规为泰山太守，平其余党（《皇甫规传》）。生年自拟 125；卒年取讨平之后 162（约数）。泰山属兖州，文化取 yanzhou。
+hd_160_shusun_wuji = {
+	name = "uuii_book_liu_wu_ji_name" # 无忌
+	dynasty = hd_160_shusun_dyn
+	culture = yanzhou
+	rite = jingxue
+	trait = historical_character
+	trait = brave
+	trait = wrathful
+	125.1.1 = { birth = yes }
+	162.1.1 = { death = yes }
+}

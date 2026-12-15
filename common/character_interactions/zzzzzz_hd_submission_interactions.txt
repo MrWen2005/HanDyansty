@@ -1,6 +1,7 @@
 ﻿# Genuine diplomatic request; all AI use the same UI/acceptance/settlement path.
 # Automatic polling is disabled here: the existing HD story is the sole scheduler.
 hd_warlord_offer_vassalization_interaction = {
+    use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
     category = interaction_category_vassal
     icon = icon_vassal
     common_interaction = yes
@@ -40,6 +41,7 @@ hd_warlord_offer_vassalization_interaction = {
         }
     }
     is_valid_showing_failures_only = {
+    	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
         scope:recipient = {
             hd_submission_recipient_legal_trigger = { LIEGE = scope:actor }
             custom_tooltip = {

@@ -69,6 +69,11 @@ zgrc_yuyang_tuqi = {
 
 	can_recruit = {
 		zgrc_valid_for_regional_maa_trigger = { PARAMETER = unlock_maa_yuyang_tuqi }
+		# 2026-12-14 骑兵须首都所在市场有马匹盈余（hd_maa_triggers.txt）
+		custom_tooltip = {
+			text = hd_maa_capital_market_has_horses_tt
+			hd_maa_capital_market_has_horses_trigger = yes
+		}
 	}
 
 	buy_cost = { gold = zgrc_yuyang_tuqi_recruitment_cost }
@@ -108,6 +113,11 @@ zgrc_liujun_liangjiazi = {
 
 	can_recruit = {
 		zgrc_valid_for_regional_maa_trigger = { PARAMETER = unlock_maa_liujun_liangjiazi }
+		# 2026-12-14 骑兵须首都所在市场有马匹盈余（hd_maa_triggers.txt）
+		custom_tooltip = {
+			text = hd_maa_capital_market_has_horses_tt
+			hd_maa_capital_market_has_horses_trigger = yes
+		}
 	}
 
 	buy_cost = { gold = zgrc_liujun_liangjiazi_recruitment_cost }
@@ -148,6 +158,11 @@ zgrc_hexi_muqi = {
 
 	can_recruit = {
 		zgrc_valid_for_regional_maa_trigger = { PARAMETER = unlock_maa_hexi_muqi }
+		# 2026-12-14 骑兵须首都所在市场有马匹盈余（hd_maa_triggers.txt）
+		custom_tooltip = {
+			text = hd_maa_capital_market_has_horses_tt
+			hd_maa_capital_market_has_horses_trigger = yes
+		}
 	}
 
 	buy_cost = { gold = zgrc_hexi_muqi_recruitment_cost }

@@ -5,6 +5,7 @@
 
 # Dismantle Trade Post
 dismantle_trade_post_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = dismantle_trade_post_interaction
 	category = interaction_category_vassal
 	desc = dismantle_trade_post_interaction_desc
@@ -60,6 +61,7 @@ dismantle_trade_post_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			trade_post_count >= 1
 		}
@@ -146,6 +148,7 @@ dismantle_trade_post_interaction = {
 
 # Oust from Trade Post
 oust_trade_post_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = oust_from_trade_post_interaction
 	category = interaction_category_diplomacy
 	desc = oust_trade_post_interaction_desc
@@ -181,6 +184,7 @@ oust_trade_post_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_imprisoned = no
@@ -306,6 +310,7 @@ oust_trade_post_interaction = {
 
 # Request Trade Post
 request_trade_post_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = request_trade_post_interaction
 	category = interaction_category_diplomacy
 	desc = request_trade_post_interaction_desc
@@ -344,6 +349,7 @@ request_trade_post_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_imprisoned = no

@@ -14,6 +14,11 @@ hd_rise_roster_trigger = {
 		limit = { game_start_date = 89.1.30 }
 		always = no
 	}
+	# 160 苍天已死剧本：同 89，不给任何人天意青睐（184 一代人开局还是孩子；张角线另议）
+	trigger_else_if = {
+		limit = { game_start_date = 160.1.26 }
+		always = no
+	}
 	trigger_else = { hd_rise_roster_main_trigger = yes }
 }
 hd_rise_roster_main_trigger = {

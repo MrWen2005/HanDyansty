@@ -5,6 +5,7 @@
 ##################
 
 hd_refill_maa_gold_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_soldier_survivor
 	category = interaction_category_uncategorized
 	common_interaction = yes
@@ -25,6 +26,7 @@ hd_refill_maa_gold_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = hd_refill_maa_any_personal_regiment_tt
 			scope:actor = {
@@ -37,6 +39,7 @@ hd_refill_maa_gold_interaction = {
 				any_maa_regiment = {
 					is_personal_maa_regiment = yes
 					maa_regiments_valid_to_refill_trigger = yes
+					hd_maa_regiment_refill_horses_ok_trigger = { PAYER = scope:actor }	# 2026-12-14 首都市场无马匹盈余时骑兵不算
 				}
 			}
 		}
@@ -143,7 +146,10 @@ hd_refill_title_maa_gold_interaction = {
 		scope:target = {
 			custom_tooltip = {
 				text = hd_refill_title_maa_unfull_regiment_tt
-				any_owned_title_maa_regiment = { maa_regiments_valid_to_refill_trigger = yes }
+				any_owned_title_maa_regiment = {
+					maa_regiments_valid_to_refill_trigger = yes
+					hd_maa_regiment_refill_horses_ok_trigger = { PAYER = scope:actor }	# 2026-12-14 首都市场无马匹盈余时骑兵不算
+				}
 			}
 			custom_tooltip = {
 				text = hd_refill_title_maa_cooldown_tt

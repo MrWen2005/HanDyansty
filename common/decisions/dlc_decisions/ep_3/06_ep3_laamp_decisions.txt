@@ -255,11 +255,15 @@ become_landless_adventurer_decision = {
 	ai_will_do = {
 		base = -100	# 2026-11-29：原版 -75
 		modifier = { add = hd_voluntary_laamp_score_value }	# 2026-11-29：本决议专用分值，见 hd_voluntary_laamp_values.txt
-		modifier = {	# 2026-11-29：忠顺或忠信者永不考虑
+		modifier = {	# 2026-11-29：忠顺或忠信者永不考虑；2026-12-14 人际关系大修包 A：加亲信
 			factor = 0
 			OR = {
 				is_obedient = yes
 				has_trait = loyal
+				AND = {
+					exists = liege
+					hd_qx_loyal_to_trigger = { TARGET = liege }
+				}
 			}
 		}
 		modifier = { # If we don't have this, everyone will leave your realm constantly

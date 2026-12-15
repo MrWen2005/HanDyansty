@@ -780,8 +780,8 @@ du_qiao={
 	112.7.1={
 		birth=yes
 	}
-	177.7.1={
-		death=yes
+	147.12.1={ # 2026-12-14 160 剧本改：原 177；建和元年冬与李固同下狱死
+		death = { death_reason = death_dungeon }
 	}
 }
 
@@ -12340,6 +12340,7 @@ tian_sheng={
 	dynasty_house="uuii_book_house_f62526c93c05"
 	culture="han"
 	rite="jingxue"
+	female = yes # 2026-12-14 160 剧本改：田圣是桓帝采女
 	diplomacy="8"
 	martial="7"
 	stewardship="7"
@@ -19270,8 +19271,8 @@ du_zhong={
 	110.7.1={
 		birth=yes
 	}
-	175.7.1={
-		death=yes
+	159.12.1={ # 2026-12-14 160 剧本改：原 175；延熹二年上书愿与李云同日死，下狱死
+		death = { death_reason = death_dungeon }
 	}
 }
 

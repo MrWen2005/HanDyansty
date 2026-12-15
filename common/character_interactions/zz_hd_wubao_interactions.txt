@@ -7,6 +7,7 @@
 #   威望按门第 150/300/500；县主的最高领主「听其所为」期间禁拆，「严禁兼并」期间免威望、不扣世族满意度
 
 hd_wubao_raze_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = oust_from_trade_post_interaction
 	category = interaction_category_diplomacy
 	desc = hd_wubao_raze_interaction_desc
@@ -50,6 +51,7 @@ hd_wubao_raze_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_imprisoned = no
@@ -246,6 +248,8 @@ hd_wubao_raze_interaction = {
 # 坞堡主自拆：对自己使用，选一座坞堡拆掉，无代价（原版拆除/驱逐/索取贸易站的入口已排除坞堡区）
 # AI 段照原版 dismantle_trade_post_interaction：超出贸易站上限时才拆
 hd_wubao_dismantle_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = dismantle_trade_post_interaction
 	category = interaction_category_vassal
 	desc = hd_wubao_dismantle_interaction_desc

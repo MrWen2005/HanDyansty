@@ -1,5 +1,6 @@
 ﻿# Native request with the six actual regency offices; other costs and rules retained.
 declare_me_regent_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 	filter_tags = { admin_liege }
@@ -51,6 +52,7 @@ declare_me_regent_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Can't do if you're already expected to be regent.
 			is_designated_diarch = no
@@ -627,6 +629,8 @@ declare_me_regent_interaction = {
 # Exactly one capital upper title; the protected county and all other titles remain untouched.
 # Superseded by topic-3 paired capital appointment (including AI).
 WJ_grant_capital_titles_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_vassal icon = grant_governorship
  is_shown = { always = no } is_available = { always = no }
  ai_will_do = { base = 0 }

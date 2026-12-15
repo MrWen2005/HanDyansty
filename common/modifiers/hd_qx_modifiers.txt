@@ -1,0 +1,16 @@
+﻿# 人际关系大修·包 A：亲信事件给的人物修正（设计稿 docs/人际关系大修_设计_2026-12-14.md §2）
+
+# 主死于他人之手，亲信誓报此仇（hd_qx.0101 选项 a），十年
+hd_qx_fuchou_modifier = {
+	icon = martial_positive
+	martial = 2
+	prowess = 4
+	hostile_scheme_phase_duration_add = -10
+}
+
+# 主死后归隐（hd_qx.0101 选项 c），十年
+hd_qx_guiyin_modifier = {
+	icon = learning_positive
+	learning = 2
+	stress_loss_mult = 0.2
+}

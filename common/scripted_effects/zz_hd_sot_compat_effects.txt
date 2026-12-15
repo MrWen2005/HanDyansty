@@ -1,0 +1,156 @@
+﻿# 学派与主 mod 系统对接（第四期乙）：效果。须与学派 mod 同开
+
+# 太学：太学持有者宫廷里，官学学派的门人每年多熏陶一次（判定照抄 hd_taixue_yearly_for_effect）
+hd_sot_compat_taixue_effect = {
+	if = {
+		limit = {
+			title:$COUNTY$.holder ?= { is_alive = yes }
+			title:$BARONY$.title_province = { has_building_or_higher = TK_HD_TaiXue_lv1 }
+		}
+		title:$COUNTY$.holder = {
+			save_scope_as = sot_ruler
+			every_court_position_holder = {
+				type = court_tutor_court_position
+				limit = { sot_in_school_trigger = yes }
+				add_to_list = hd_sot_compat_officials_$COUNTY$
+			}
+			every_court_position_holder = {
+				type = court_scholar_court_position
+				limit = { sot_in_school_trigger = yes }
+				add_to_list = hd_sot_compat_officials_$COUNTY$
+			}
+			every_in_list = {
+				list = hd_sot_compat_officials_$COUNTY$
+				every_held_title = {
+					limit = { has_title_law = sot_school_elective_succession_law }
+					add_to_list = hd_sot_compat_schools_$COUNTY$
+				}
+				every_claim = {
+					limit = { has_title_law = sot_school_elective_succession_law }
+					add_to_list = hd_sot_compat_schools_$COUNTY$
+				}
+			}
+			every_in_list = {
+				list = hd_sot_compat_schools_$COUNTY$
+				save_scope_as = sot_school
+				every_claimant = {
+					limit = {
+						is_alive = yes
+						is_courtier_of = scope:sot_ruler
+						sot_imbue_any_pending_trigger = yes
+					}
+					sot_imbue_step_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 朋党：同一宫廷里非被青睐那一党的领袖记入名单；调用方已存 scope:sot_ruler（朝廷君主）
+hd_sot_compat_party_leader_effect = {
+	if = {
+		limit = {
+			scope:sot_ruler = {
+				NOT = { var:hd_party_favored ?= flag:$G$ }
+				exists = var:hd_party_$G$_leader
+			}
+		}
+		scope:sot_ruler.var:hd_party_$G$_leader = {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+				add_to_list = hd_sot_compat_leaders
+			}
+		}
+	}
+}
+
+# 隐士辞谢征辟（WJ_yinshi_refusal_reward_effect 末尾调用）：学派中人收益更高
+hd_sot_compat_hermit_refusal_effect = {
+	if = {
+		limit = { sot_in_school_trigger = yes }
+		add_prestige = medium_prestige_gain
+		if = {
+			limit = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+			}
+			add_character_modifier = {
+				modifier = sot_p2_acknowledged_modifier
+				years = 5
+			}
+		}
+		else = {
+			random_claim = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				holder ?= { add_prestige = minor_prestige_gain }
+			}
+		}
+	}
+}
+
+# 佛教东传：K 键的佛教历史学派若在世、掌门在接纳者（scope:hd_fo_welcomer）的最高领主境内，记入名单
+hd_sot_compat_fo_school_list_effect = {
+	if = {
+		limit = {
+			hd_sot_e_school_alive_trigger = { K = $K$ }
+			global_var:hd_sot_s_$K$.holder = {
+				sot_faith_fo_trigger = yes
+				top_liege = scope:hd_fo_welcomer.top_liege
+			}
+		}
+		global_var:hd_sot_s_$K$ = { add_to_list = hd_sot_compat_fo_schools }
+	}
+}
+
+# 佛教东传（hd_fo_welcome_monk_effect 末尾调用）：本作用域 = 礼遇高僧的接纳者（scope:hd_fo_welcomer），已存 scope:hd_fo_monk
+# 接纳者境内有佛教学派时，高僧有一半机会入其门；整体隐藏，不进礼遇选项的提示
+hd_sot_compat_fo_monk_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				scope:hd_fo_monk = {
+					is_adult = yes
+					NOT = { sot_in_school_trigger = yes }
+				}
+			}
+			hd_sot_compat_fo_school_list_effect = { K = fotucheng }
+			hd_sot_compat_fo_school_list_effect = { K = guanzhong }
+			hd_sot_compat_fo_school_list_effect = { K = tiantai }
+			every_courtier = {
+				limit = { sot_faith_fo_trigger = yes }
+				every_held_title = {
+					limit = { has_title_law = sot_school_elective_succession_law }
+					add_to_list = hd_sot_compat_fo_schools
+				}
+			}
+			if = {
+				limit = {
+					any_in_list = {
+						list = hd_sot_compat_fo_schools
+						NOT = { sot_school_full_trigger = yes }
+					}
+				}
+				random = {
+					chance = 50
+					random_in_list = {
+						list = hd_sot_compat_fo_schools
+						limit = { NOT = { sot_school_full_trigger = yes } }
+						save_scope_as = sot_school
+					}
+					scope:hd_fo_monk = { sot_join_school_effect = yes }
+					if = {
+						limit = { is_ai = no }
+						send_interface_toast = {
+							type = event_toast_effect_good
+							title = hd_sot_compat_fo_join_toast
+							left_icon = scope:hd_fo_monk
+							right_icon = scope:sot_school.holder
+						}
+					}
+				}
+			}
+		}
+	}
+}

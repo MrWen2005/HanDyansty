@@ -1157,8 +1157,8 @@ fan_pang={
 	trait = just
 	trait = honest
 	dynasty_house="uuii_book_house_160940d12d5c"
-	culture="qiang"
-	rite="shamanism"
+	culture="han" # 2026-12-14 160 剧本改：原 qiang；范滂汝南征羌人（征羌是县名）
+	rite="jingxue" # 2026-12-14 160 剧本改：原 shamanism
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -1171,8 +1171,8 @@ fan_pang={
 	137.7.1={
 		birth=yes
 	}
-	202.7.1={
-		death=yes
+	169.11.1={ # 2026-12-14 160 剧本改：原 202；建宁二年党锢，死狱中
+		death = { death_reason = death_dungeon }
 	}
 }
 

@@ -1,0 +1,9 @@
+﻿# 学派汉晋历史包·甲：历史学派出场检查。开局（大厅之后）与每年元旦各跑一次；效果见 zz_hd_sot_schools_effects.txt。
+# 开局在世、按年出场后来生成、佛教东传生成的高僧，三种来路走同一套逻辑。
+
+on_game_start_after_lobby = { on_actions = { hd_sot_s_pulse } }
+yearly_global_pulse = { on_actions = { hd_sot_s_pulse } }
+
+hd_sot_s_pulse = {
+	effect = { hd_sot_s_check_all_effect = yes }
+}

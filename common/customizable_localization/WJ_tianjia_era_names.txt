@@ -549,6 +549,9 @@
     text = { trigger = { has_variable = SG_nianhao_chenzhenming } localization_key = SG_nianhao_chenzhenming }
     text = { trigger = { has_variable = SG_nianhao_houliangtianbao } localization_key = SG_nianhao_houliangtianbao }
     text = { trigger = { has_variable = SG_nianhao_houlianguangyun } localization_key = SG_nianhao_houlianguangyun }
+    # 160 剧本年号（docs/160剧本_实施记录_3_开局剧本第二步.md）：汉桓帝延熹、汉灵帝熹平（拼音键 yanxi 已是蜀汉延熙，另起 hanyanxi；永康、建宁、光和、中平库里已有）
+    text = { trigger = { has_variable = SG_nianhao_hanyanxi } localization_key = SG_nianhao_hanyanxi }
+    text = { trigger = { has_variable = SG_nianhao_xiping } localization_key = SG_nianhao_xiping }
     # 370 剧本年号（docs/370苻坚剧本_计划.md 第 6 节）：燕建熙，前凉升平，代建国，晋咸安
     text = { trigger = { has_variable = SG_nianhao_jianxi } localization_key = SG_nianhao_jianxi }
     text = { trigger = { has_variable = SG_nianhao_shengping } localization_key = SG_nianhao_shengping }
@@ -1124,6 +1127,9 @@ SanGong_NianHao_tt = {#年号名字解释
     text = { trigger = { has_variable = SG_nianhao_chenzhenming } localization_key = SG_nianhao_chenzhenming_tt }
     text = { trigger = { has_variable = SG_nianhao_houliangtianbao } localization_key = SG_nianhao_houliangtianbao_tt }
     text = { trigger = { has_variable = SG_nianhao_houlianguangyun } localization_key = SG_nianhao_houlianguangyun_tt }
+    # 160 剧本年号：汉桓帝延熹、汉灵帝熹平
+    text = { trigger = { has_variable = SG_nianhao_hanyanxi } localization_key = SG_nianhao_hanyanxi_tt }
+    text = { trigger = { has_variable = SG_nianhao_xiping } localization_key = SG_nianhao_xiping_tt }
     # 370 剧本年号：燕建熙，前凉升平，代建国，晋咸安
     text = { trigger = { has_variable = SG_nianhao_jianxi } localization_key = SG_nianhao_jianxi_tt }
     text = { trigger = { has_variable = SG_nianhao_shengping } localization_key = SG_nianhao_shengping_tt }

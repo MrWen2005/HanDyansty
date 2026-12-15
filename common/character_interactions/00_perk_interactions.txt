@@ -47,6 +47,8 @@ claim_throne_interaction = {
 	}
 
 	is_shown = {
+		# 2026-12-14 人际关系大修包 A：亲信不对其主发动此类敌对计谋
+		NOT = { scope:puppet_or_actor ?= { hd_qx_is_qinxin_of_trigger = { ZHU = scope:recipient } } }
 		scope:puppet_or_actor ?= {
 			highest_held_title_tier > tier_barony
 			is_landed = yes
@@ -329,6 +331,7 @@ claim_throne_interaction = {
 # by Petter Vilberg
 ###################
 fabricate_hook_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_fabricate_hook
 	category = interaction_category_hostile
 
@@ -428,6 +431,7 @@ fabricate_hook_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_physically_able_adult = yes
 			can_start_scheme = {
@@ -691,7 +695,7 @@ demand_payment_interaction = {
 	icon = icon_gold
 
 	auto_accept = yes
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	interface_priority = 35
 
 	desc = demand_payment_interaction_desc
@@ -731,6 +735,7 @@ demand_payment_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_physically_able_adult = yes
 			NOT = {
@@ -862,6 +867,7 @@ demand_payment_interaction = {
 # by Petter Vilberg
 ##################
 buy_claim_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = vassal_claim_liege_title_interaction
 
@@ -921,6 +927,7 @@ buy_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = { # Can't request on titles you already have a claim on
 			limit = {
 				scope:target ?= {
@@ -1198,6 +1205,7 @@ buy_claim_interaction = {
 ##################
 
 challenge_to_single_combat_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_combat
 	interface_priority = 30
 	common_interaction = yes
@@ -1274,6 +1282,7 @@ challenge_to_single_combat_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Calc some stuff that might invalidate elsewhere before the bout is sorted.
 		rival_single_combat_shown_and_not_invalid_trigger = yes
 		# Scope:recipient must be able to fight personally.

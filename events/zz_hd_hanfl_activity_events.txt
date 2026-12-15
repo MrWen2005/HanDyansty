@@ -133,7 +133,11 @@ hd_hanfl.3003 = {
 	left_portrait = { character = root animation = thinking }
 	right_portrait = { character = scope:hd_hanfl_kong animation = storyteller }
 	trigger = { exists = scope:activity }
-	immediate = { hd_hanfl_queli_find_kong_effect = yes }
+	immediate = {
+		hd_hanfl_queli_find_kong_effect = yes
+		# 2026-12-14：主办选了「提高正统性」时给原版保底正统性（原版婚礼收尾同法）
+		base_legitimacy_intent_reward = yes
+	}
 
 	option = {
 		name = hd_hanfl.3003.a
@@ -693,6 +697,9 @@ hd_hanfl.3203 = {
 	left_portrait = { character = root animation = personality_honorable }
 	trigger = { exists = scope:activity }
 
+	# 2026-12-14：主办选了「提高正统性」时给原版保底正统性（原版婚礼收尾同法）
+	immediate = { base_legitimacy_intent_reward = yes }
+
 	option = {
 		name = hd_hanfl.3203.a
 		send_interface_toast = {
@@ -942,6 +949,9 @@ hd_hanfl.3303 = {
 	override_background = { reference = tgp_feast_asia }
 	left_portrait = { character = root animation = toast_goblet }
 	trigger = { exists = scope:activity }
+
+	# 2026-12-14：主办选了「提高正统性」时给原版保底正统性（原版婚礼收尾同法）
+	immediate = { base_legitimacy_intent_reward = yes }
 
 	option = {
 		name = hd_hanfl.3303.a

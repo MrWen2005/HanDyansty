@@ -152,6 +152,15 @@ hd_fb_plot_wajiao = {
 		# hd_fu_value 团结度对外 开始（不易被拆散：被挖的成员家族族长所在家族团结度，友善 -5、和睦 -10、竞争 +5、敌对 +10）
 		hd_fu_value_resist_modifiers = { WHO = scope:target }
 		# hd_fu_value 团结度对外 结束
+		# 2026-12-14 人际关系大修包 A：目标是其盟主的亲信，挖不动（说明文字不点明亲信）
+		modifier = {
+			add = -1000
+			desc = hd_qx_scheme_unswayable_desc
+			scope:target = {
+				exists = house.house_confederation.leading_house.house_head
+				hd_qx_is_qinxin_of_trigger = { ZHU = house.house_confederation.leading_house.house_head }
+			}
+		}
 	}
 
 	base_secrecy = {

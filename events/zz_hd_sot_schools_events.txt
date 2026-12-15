@@ -1,0 +1,31 @@
+﻿namespace = hd_sot_s
+
+# 学派汉晋历史包·甲：开宗立派的结果事件（决议 hd_sot_s_kaizong_decision）。scope:sot_school 由决议存好。
+
+hd_sot_s.0001 = {
+	type = character_event
+	title = hd_sot_s.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { sot_faith_fo_trigger = yes }
+				desc = hd_sot_s.0001.desc_fo
+			}
+			triggered_desc = {
+				trigger = { sot_faith_dao_trigger = yes }
+				desc = hd_sot_s.0001.desc_dao
+			}
+			desc = hd_sot_s.0001.desc_ru
+		}
+	}
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	option = {
+		name = hd_sot_s.0001.a
+		add_piety = 100
+	}
+}

@@ -5,6 +5,7 @@
 # by Maxence Voleau
 ##################################################
 share_known_secrets_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = secret
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -47,6 +48,7 @@ share_known_secrets_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = share_known_secrets_interaction.tt.no_secrets_to_share
 			# We try to keep the criteria vague to obfuscate things.
@@ -473,6 +475,7 @@ share_known_secrets_interaction = {
 
 #	Elevate a friendship to become a *best* friendship.
 propose_best_friendship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_personal
 	category = interaction_category_friendly
@@ -501,6 +504,7 @@ propose_best_friendship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available adults.
 		scope:actor = { is_available_adult = yes }
 		scope:recipient = { is_available_adult = yes }
@@ -720,6 +724,7 @@ propose_best_friendship_interaction = {
 
 #	You've already got a best friend, but you feel you should have hooks on each other.
 reaffirm_best_friendship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_personal
 	category = interaction_category_friendly
@@ -753,6 +758,7 @@ reaffirm_best_friendship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available adults.
 		scope:actor = { is_available_adult = yes }
 		scope:recipient = { is_available_adult = yes }
@@ -900,6 +906,7 @@ reaffirm_best_friendship_interaction = {
 
 #	Work together with your best friend to gain bonuses!
 synergise_friendship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_personal
 	category = interaction_category_friendly
@@ -928,6 +935,7 @@ synergise_friendship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available adults.
 		scope:actor = { is_available_adult = yes }
 		scope:recipient = { is_available_adult = yes }
@@ -1082,6 +1090,7 @@ synergise_friendship_interaction = {
 
 #	Play someone at a game of chess, perhaps with a small wager.
 challenge_to_2p_chess_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_gaming
 	category = interaction_category_friendly
@@ -1122,6 +1131,7 @@ challenge_to_2p_chess_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available (adults or old-enough children)
 		scope:actor = { 
 			is_available = yes
@@ -2044,6 +2054,7 @@ challenge_to_2p_chess_interaction = {
 
 # Wars are expensive, so why not purchase a little peace preemptively?
 purchase_truce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_diplomacy
 	common_interaction = yes
@@ -2106,6 +2117,7 @@ purchase_truce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Scope:actor must be an available (adult or child).
 		scope:puppet_or_actor = {
 			trigger_if = {
@@ -2788,6 +2800,7 @@ purchase_truce_interaction = {
 ################################################## Updated for FP3
 
 incite_revolts_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_hostile
 	common_interaction = yes
@@ -2886,6 +2899,7 @@ incite_revolts_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = at_least_one_county_with_neutral_negative_opinion
 			scope:recipient = {
@@ -3311,6 +3325,7 @@ incite_revolts_interaction = {
 ##################################################
 
 contract_assistance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 15
 	common_interaction = yes
@@ -3381,6 +3396,7 @@ contract_assistance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			# Cannot demand gold from allies
 			NOT = { is_allied_to = scope:actor }
@@ -3951,6 +3967,7 @@ contract_assistance_interaction = {
 ##################################################
 
 request_contract_assistance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 15
 	common_interaction = yes
@@ -4044,6 +4061,7 @@ request_contract_assistance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   scope:actor = { WJ_contract_assistance_outside_celestial_hegemony = yes }
 		scope:recipient = {
 			# Cannot demand gold from allies
@@ -4425,6 +4443,7 @@ request_contract_assistance_interaction = {
 ##################################################
 
 enforce_truce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 30
 	common_interaction = yes
@@ -4494,6 +4513,7 @@ enforce_truce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_at_war = yes
 			trigger_if = {
@@ -4924,6 +4944,7 @@ enforce_truce_interaction = {
 ##################################################
 
 bargain_fealty_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	desc = bargain_fealty_interaction_desc
 	interface_priority = 60
@@ -4983,6 +5004,7 @@ bargain_fealty_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = bargain_fealty_interaction_valid_tt
@@ -5233,6 +5255,7 @@ bargain_fealty_interaction = {
 ##################################################
 
 invite_foreign_ruler_to = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_diplomacy
 	common_interaction = yes
@@ -5273,6 +5296,7 @@ invite_foreign_ruler_to = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Scope:actor must be an available adult.
 		scope:actor = { is_available_adult = yes }
 		# Scope:recipient must be at least available.

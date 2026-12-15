@@ -1,0 +1,697 @@
+﻿# 「帝国的危机」崩溃路径（hd_ecp，2026-12-14）：触发器。
+# 设计稿 docs/帝国崩溃路径_设计草案_2026-12-14.md；接口清单 docs/帝国崩溃路径_接口清单.md。
+# 全部从现有状态现读（权臣记录、朝官头衔、利益集团变量、战争、县修正、黄河局势、契约、宗族、文化、家族集团），不另存镜像。
+# 参数 EMP 一律传天子（scope:hd_ecp_emperor 等）；「有没有」类触发器在天子作用域里用，内部自存临时作用域 hd_ecp_t_*。
+
+############################################################
+# 一、故事与路径状态
+############################################################
+
+# 人物（天子）：可以收到崩溃路径的事件。不判 is_ai（电脑天子也收，照汉末专属层）
+hd_ecp_valid_trigger = {
+	is_alive = yes
+	title:h_china.holder ?= this
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		NOT = { has_variable = hd_ec_ending }
+		NOT = { has_variable = hd_ec_handover }
+	}
+}
+
+# 任意：天子在位且故事可用
+hd_ecp_story_ok_trigger = {
+	title:h_china.holder ?= { hd_ecp_valid_trigger = yes }
+}
+
+# 任意：正在走某条路径
+hd_ecp_path_active_trigger = {
+	title:h_china.holder ?= {
+		any_owned_story = {
+			story_type = story_hd_empire_crisis
+			has_variable = hd_ecp_path
+		}
+	}
+}
+
+# 任意：正在走 $PATH$（p1~p5）
+hd_ecp_path_is_trigger = {
+	title:h_china.holder ?= {
+		any_owned_story = {
+			story_type = story_hd_empire_crisis
+			has_variable = hd_ecp_path
+			var:hd_ecp_path = flag:$PATH$
+		}
+	}
+}
+
+# 任意：路径事件 $STEP$ 正是推进器刚发出的这一步（发出时 hd_ecp_step 记为负的节点号）。路径事件的 trigger 必写
+hd_ecp_event_ok_trigger = {
+	title:h_china.holder ?= {
+		is_alive = yes
+		any_owned_story = {
+			story_type = story_hd_empire_crisis
+			NOT = { has_variable = hd_ec_ending }
+			has_variable = hd_ecp_path
+			var:hd_ecp_step = -$STEP$
+		}
+	}
+}
+
+# 人物（天子）：总档位至少为 $N$（1 安 2 忧 3 危 4 乱 5 亡）
+hd_ecp_stage_at_least_trigger = {
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		var:hd_ec_stage >= $N$
+	}
+}
+
+# 故事作用域：正在走路径（骨架季检里「崩解让位」用）
+hd_ecp_st_path_active_trigger = {
+	has_variable = hd_ecp_path
+}
+
+# 故事作用域：$PATH$ 不在冷却中（冷却存年份 hd_ecp_cd_<路径>）
+hd_ecp_st_cd_ok_trigger = {
+	OR = {
+		NOT = { has_variable = hd_ecp_cd_$PATH$ }
+		var:hd_ecp_cd_$PATH$ <= current_year
+	}
+}
+
+# 故事作用域：本步由权臣故事接管的节点（九锡、禅让之议、禅让、受禅、处置旧主）
+hd_ecp_st_qc_node_trigger = {
+	OR = {
+		var:hd_ecp_step = 1006
+		var:hd_ecp_step = 1008
+		var:hd_ecp_step = 1009
+		var:hd_ecp_step = 1011
+		var:hd_ecp_step = 1012
+	}
+}
+
+# 任意：P1 的主角有权臣故事（任何阶段，2026-12-14 总控定），九锡、封国、禅让一组节点由权臣故事接管
+hd_ecp_qc_takeover_trigger = {
+	hd_ecp_path_is_trigger = { PATH = p1 }
+	title:h_china.holder ?= {
+		any_owned_story = {
+			story_type = story_hd_empire_crisis
+			var:hd_ecp_actor ?= { hd_qc_has_story_trigger = yes }
+		}
+	}
+}
+
+# 人物：权臣故事已以篡代收场（结局 d、e；或长期痕迹：已持天子位、带 hd_qc_usurper_modifier、title:h_china.var:hd_court_usurper 是此人）
+hd_ecp_qc_usurped_trigger = {
+	OR = {
+		hd_qc_story_ending_is_trigger = { ENDING = d }
+		hd_qc_story_ending_is_trigger = { ENDING = e }
+		has_title = title:h_china
+		has_character_modifier = hd_qc_usurper_modifier
+		title:h_china.var:hd_court_usurper ?= this
+	}
+}
+
+# 人物：权臣故事已有结局（任一）；只在那边余波窗口内为真（hd_qc_story_ending_is_trigger 由权臣故事提供）
+hd_ecp_qc_ended_trigger = {
+	OR = {
+		hd_qc_story_ending_is_trigger = { ENDING = a }
+		hd_qc_story_ending_is_trigger = { ENDING = b }
+		hd_qc_story_ending_is_trigger = { ENDING = c }
+		hd_qc_story_ending_is_trigger = { ENDING = d }
+		hd_qc_story_ending_is_trigger = { ENDING = e }
+		hd_qc_story_ending_is_trigger = { ENDING = f }
+		hd_ecp_qc_usurped_trigger = yes
+	}
+}
+
+# 人物（天子）：有可倚之藩（废立时「联络外镇」用）：州牧、强藩或边郡守将中，有人对天子好感至少 30，或其家族集团立场为拥君
+hd_ecp_has_loyal_ally_trigger = {
+	save_temporary_scope_as = hd_ecp_t_ally_emp
+	any_vassal = {
+		is_alive = yes
+		is_imprisoned = no
+		hd_court_is_regent_trigger = no
+		OR = {
+			hd_ecp_strong_gov_cand_trigger = { EMP = scope:hd_ecp_t_ally_emp }
+			hd_ecp_border_gov_cand_trigger = { EMP = scope:hd_ecp_t_ally_emp }
+		}
+		OR = {
+			opinion = {
+				target = scope:hd_ecp_t_ally_emp
+				value >= 30
+			}
+			hd_ecp_bloc_loyal_trigger = { WHO = this }
+		}
+	}
+}
+
+# 人物（天子）：正处于立储纷争（有 story_hd_lc）。废立之议不出
+hd_ecp_lc_active_trigger = {
+	owns_story_of_type = story_hd_lc
+}
+
+# 人物（天子）：可以提废立之议：不在立储纷争中，且找得到同王朝的可立之人
+hd_ecp_can_feili_trigger = {
+	hd_ecp_lc_active_trigger = no
+	save_temporary_scope_as = hd_ecp_t_fl_emp
+	exists = dynasty
+	OR = {
+		any_child = { hd_ecp_feili_cand_trigger = { EMP = scope:hd_ecp_t_fl_emp } }
+		any_sibling = { hd_ecp_feili_cand_trigger = { EMP = scope:hd_ecp_t_fl_emp } }
+		dynasty = { any_dynasty_member = { hd_ecp_feili_cand_trigger = { EMP = scope:hd_ecp_t_fl_emp } } }
+	}
+}
+
+# 人物：可被立为新君（同王朝、在世、未囚、不是天子本人、不是统治者以外的流浪者也可）
+hd_ecp_feili_cand_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = $EMP$ }
+	exists = house
+	dynasty ?= $EMP$.dynasty
+	OR = {
+		is_ruler = no
+		liege ?= $EMP$
+	}
+}
+
+############################################################
+# 二、取人：候选判定（人物作用域，EMP = 天子）
+############################################################
+
+# 文化族群不同（华夏与胡、胡与华夏都算）
+hd_ecp_alien_to_trigger = {
+	exists = culture
+	exists = $EMP$.culture
+	culture = { NOT = { has_same_culture_heritage = $EMP$.culture } }
+}
+
+# 人物（天子之外）：是 $EMP$ 的 $G$ 集团领袖，且该集团份额至少 $N$
+hd_ecp_is_party_leader_trigger = {
+	$EMP$ = {
+		hd_party_court_initialized_trigger = yes
+		exists = var:hd_party_$G$_share
+		var:hd_party_$G$_share >= $N$
+	}
+	$EMP$.var:hd_party_$G$_leader ?= this
+}
+
+# 权臣（P1 主角）：挟天子的权臣；或在任丞相（e_WJ_minister_cheng_xiang、e_minister_chancellor）；或宦官、外戚集团份额至少 N 的领袖
+hd_ecp_p1_cand_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = $EMP$ }
+	OR = {
+		hd_court_is_regent_trigger = yes
+		AND = {
+			OR = {
+				has_title = title:e_WJ_minister_cheng_xiang
+				has_title = title:e_minister_chancellor
+			}
+			top_liege ?= $EMP$
+		}
+		hd_ecp_is_party_leader_trigger = { EMP = $EMP$ G = huanguan N = $N$ }
+		hd_ecp_is_party_leader_trigger = { EMP = $EMP$ G = waiqi N = $N$ }
+	}
+}
+
+# 战争作用域：民变战争，主守方是天子或天子的直属封臣（骨架三种战争理由）
+hd_ecp_rebel_war_trigger = {
+	hd_ec_is_peasant_war_trigger = yes
+	primary_attacker ?= { is_alive = yes }
+	OR = {
+		primary_defender = $EMP$
+		primary_defender = { liege ?= $EMP$ }
+	}
+}
+
+# 战争作用域：外族入侵：天子是主守方，主攻方是独立君主且文化族群与天子不同，不是民变
+hd_ecp_invader_war_trigger = {
+	primary_defender = $EMP$
+	hd_ec_is_peasant_war_trigger = no
+	primary_attacker ?= {
+		is_alive = yes
+		is_independent_ruler = yes
+		hd_ecp_alien_to_trigger = { EMP = $EMP$ }
+	}
+}
+
+# 民变首领（P2 主角）：某场民变战争的主攻方
+hd_ecp_rebel_cand_trigger = {
+	is_alive = yes
+	save_temporary_scope_as = hd_ecp_t_rb
+	any_character_war = {
+		primary_attacker = scope:hd_ecp_t_rb
+		hd_ecp_rebel_war_trigger = { EMP = $EMP$ }
+	}
+}
+
+# 州牧、强藩（P3 主角）：有地的直属封臣，带州牧契约，或持有地的州（王国级）以上头衔；权臣另算
+hd_ecp_strong_gov_cand_trigger = {
+	is_alive = yes
+	is_landed = yes
+	liege ?= $EMP$
+	hd_court_is_regent_trigger = no
+	OR = {
+		vassal_contract_has_flag = WJ_zhoumu_granted
+		any_held_title = {
+			tier >= tier_kingdom
+			is_landless_type_title = no
+			is_noble_family_title = no
+		}
+	}
+}
+
+# 边郡守将：有地的直属封臣，首府县与天子一系以外的县相邻（骨架 hd_ec_border_vassal_trigger）
+hd_ecp_border_gov_cand_trigger = {
+	liege ?= $EMP$
+	hd_ec_border_vassal_trigger = { EMP = $EMP$ }
+}
+
+# 实封宗王（P4 主角）：与天子同王朝、持有地的郡（公国级）以上头衔的直属封臣
+hd_ecp_prince_cand_trigger = {
+	is_alive = yes
+	is_landed = yes
+	NOT = { this = $EMP$ }
+	liege ?= $EMP$
+	exists = dynasty
+	dynasty ?= $EMP$.dynasty
+	any_held_title = {
+		tier >= tier_duchy
+		is_landless_type_title = no
+		is_noble_family_title = no
+	}
+}
+
+# 外族君主（边外）：独立、有地、文化族群与天子不同
+hd_ecp_foreign_cand_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	hd_ecp_alien_to_trigger = { EMP = $EMP$ }
+}
+
+# 境内异族：天子治下（任一层）有地、文化族群与天子不同
+hd_ecp_inner_tribe_cand_trigger = {
+	is_alive = yes
+	is_landed = yes
+	top_liege ?= $EMP$
+	NOT = { this = $EMP$ }
+	hd_ecp_alien_to_trigger = { EMP = $EMP$ }
+}
+
+# 得宠近臣（P5 主角）：天子宫中无地的成年廷臣或内阁成员，在世未囚，天子对其好感至少 25
+hd_ecp_favorite_cand_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	is_adult = yes
+	NOT = { this = $EMP$ }
+	OR = {
+		AND = {
+			is_landed = no
+			employer ?= $EMP$
+		}
+		is_councillor_of = $EMP$
+	}
+	save_temporary_scope_as = hd_ecp_t_fv
+	$EMP$ = {
+		opinion = {
+			target = scope:hd_ecp_t_fv
+			value >= 25
+		}
+	}
+}
+
+# 宦官集团领袖可作近臣（不要求好感）：在世未囚，不是天子
+hd_ecp_eunuch_favorite_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { this = $EMP$ }
+	hd_ecp_is_party_leader_trigger = { EMP = $EMP$ G = huanguan N = 10 }
+}
+
+# 人物（天子）：贪暴（贪婪、暴怒、虐待狂、冷酷、专断任一）
+hd_ecp_tyrant_trigger = {
+	OR = {
+		has_trait = greedy
+		has_trait = wrathful
+		has_trait = sadistic
+		has_trait = callous
+		has_trait = arbitrary
+	}
+}
+
+# 人物（天子）：宗室大臣屡遭诛黜的痕迹：恐惧或暴政已到中档，或狱中关着同王朝之人、有地之人或内阁成员
+hd_ecp_purges_trigger = {
+	save_temporary_scope_as = hd_ecp_t_pg
+	OR = {
+		dread >= medium_dread
+		tyranny >= medium_tyranny
+		any_prisoner = {
+			OR = {
+				AND = {
+					exists = dynasty
+					dynasty ?= scope:hd_ecp_t_pg.dynasty
+				}
+				is_landed = yes
+				is_councillor = yes
+			}
+		}
+	}
+}
+
+############################################################
+# 三、路径主角仍在位（三级替身的第一级；人物作用域，EMP = 天子）
+############################################################
+
+hd_ecp_p1_actor_valid_trigger = {
+	hd_ecp_p1_cand_trigger = { EMP = $EMP$ N = 25 }
+}
+hd_ecp_p2_actor_valid_trigger = {
+	hd_ecp_rebel_cand_trigger = { EMP = $EMP$ }
+}
+hd_ecp_p3_actor_valid_trigger = {
+	hd_ecp_strong_gov_cand_trigger = { EMP = $EMP$ }
+}
+hd_ecp_p4_actor_valid_trigger = {
+	OR = {
+		hd_ecp_prince_cand_trigger = { EMP = $EMP$ }
+		AND = {
+			is_alive = yes
+			is_landed = yes
+			exists = dynasty
+			dynasty ?= $EMP$.dynasty
+			is_at_war_with = $EMP$
+		}
+	}
+}
+# 2026-12-14 修订：入径时定下的近臣只要在世、未囚、仍在天子朝中（宦官首领、无地廷臣或内阁成员）就仍算主角，不再看天子好感
+hd_ecp_p5_actor_valid_trigger = {
+	OR = {
+		hd_ecp_eunuch_favorite_trigger = { EMP = $EMP$ }
+		AND = {
+			is_alive = yes
+			is_imprisoned = no
+			NOT = { this = $EMP$ }
+			OR = {
+				AND = {
+					is_landed = no
+					employer ?= $EMP$
+				}
+				is_councillor_of = $EMP$
+			}
+		}
+		AND = {
+			this = $EMP$
+			hd_ecp_tyrant_trigger = yes
+		}
+	}
+}
+
+# 任意：路径主角就是天子本人（P5 天子自专时）
+hd_ecp_actor_is_emperor_trigger = {
+	title:h_china.holder ?= {
+		any_owned_story = {
+			story_type = story_hd_empire_crisis
+			var:hd_ecp_actor ?= title:h_china.holder
+		}
+	}
+}
+
+############################################################
+# 四、「有没有」（天子作用域；与 zz_hd_ecp_effects.txt 的取人效果一一对应）
+############################################################
+
+# 权臣（hd_ecp_regent）
+hd_ecp_has_regent_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	OR = {
+		title:h_china.var:hd_court_regent ?= { hd_ecp_p1_cand_trigger = { EMP = scope:hd_ecp_t_emp N = 35 } }
+		title:e_WJ_minister_cheng_xiang.holder ?= { hd_ecp_p1_cand_trigger = { EMP = scope:hd_ecp_t_emp N = 35 } }
+		title:e_minister_chancellor.holder ?= { hd_ecp_p1_cand_trigger = { EMP = scope:hd_ecp_t_emp N = 35 } }
+		var:hd_party_huanguan_leader ?= { hd_ecp_p1_cand_trigger = { EMP = scope:hd_ecp_t_emp N = 35 } }
+		var:hd_party_waiqi_leader ?= { hd_ecp_p1_cand_trigger = { EMP = scope:hd_ecp_t_emp N = 35 } }
+	}
+}
+
+# 利益集团 $G$ 有领袖，份额至少 $N$（hd_ecp_party_<G>）
+hd_ecp_has_party_leader_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	var:hd_party_$G$_leader ?= {
+		is_alive = yes
+		NOT = { this = scope:hd_ecp_t_emp }
+		hd_ecp_is_party_leader_trigger = { EMP = scope:hd_ecp_t_emp G = $G$ N = $N$ }
+	}
+}
+
+# 得宠近臣（hd_ecp_favorite）
+hd_ecp_has_favorite_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	OR = {
+		var:hd_party_huanguan_leader ?= { hd_ecp_eunuch_favorite_trigger = { EMP = scope:hd_ecp_t_emp } }
+		any_courtier = { hd_ecp_favorite_cand_trigger = { EMP = scope:hd_ecp_t_emp } }
+		any_councillor = { hd_ecp_favorite_cand_trigger = { EMP = scope:hd_ecp_t_emp } }
+	}
+}
+
+# 民变首领（hd_ecp_rebel、hd_ecp_rebel_war）
+hd_ecp_has_rebel_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	OR = {
+		any_character_war = { hd_ecp_rebel_war_trigger = { EMP = scope:hd_ecp_t_emp } }
+		any_vassal = {
+			any_character_war = { hd_ecp_rebel_war_trigger = { EMP = scope:hd_ecp_t_emp } }
+		}
+	}
+}
+
+# 灾区（hd_ecp_famine_county）：饥荒县，或黄河决溢期受灾县，或大疫县
+hd_ecp_has_disaster_trigger = {
+	OR = {
+		any_realm_county = { has_county_modifier = hd_famine_county_modifier }
+		AND = {
+			hd_hh_phase_is_trigger = { PHASE = disaster }
+			any_realm_county = { hd_hh_county_hit_trigger = yes }
+		}
+		any_realm_county = {
+			title_province = {
+				any_province_epidemic = { outbreak_intensity >= major }
+			}
+		}
+	}
+}
+
+# 至少 $N$ 名州牧、强藩（hd_ecp_strong_gov / _2 / _3）
+hd_ecp_has_strong_gov_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	any_vassal = {
+		count >= $N$
+		hd_ecp_strong_gov_cand_trigger = { EMP = scope:hd_ecp_t_emp }
+	}
+}
+
+# 边郡守将（hd_ecp_border_gov）
+hd_ecp_has_border_gov_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	any_vassal = { hd_ecp_border_gov_cand_trigger = { EMP = scope:hd_ecp_t_emp } }
+}
+
+# 至少 $N$ 名实封宗王（hd_ecp_prince_a / _b）
+hd_ecp_has_prince_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	any_vassal = {
+		count >= $N$
+		hd_ecp_prince_cand_trigger = { EMP = scope:hd_ecp_t_emp }
+	}
+}
+
+# 入侵的外族，或与天朝接壤的外族君主（hd_ecp_invader）
+hd_ecp_has_invader_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	OR = {
+		any_character_war = { hd_ecp_invader_war_trigger = { EMP = scope:hd_ecp_t_emp } }
+		any_neighboring_top_liege_realm_owner = { hd_ecp_foreign_cand_trigger = { EMP = scope:hd_ecp_t_emp } }
+	}
+}
+
+# 正在入侵的外族（有战争）
+hd_ecp_has_invader_war_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	any_character_war = { hd_ecp_invader_war_trigger = { EMP = scope:hd_ecp_t_emp } }
+}
+
+# 境内异族（hd_ecp_inner_tribe）
+hd_ecp_has_inner_tribe_trigger = {
+	save_temporary_scope_as = hd_ecp_t_emp
+	any_vassal_or_below = { hd_ecp_inner_tribe_cand_trigger = { EMP = scope:hd_ecp_t_emp } }
+}
+
+# 已失陷的州（hd_ecp_lost_kingdom）：天下法理内的州，法理县至少 3 个，其中三分之二以上不在天子一系手里
+hd_ecp_has_lost_kingdom_trigger = {
+	title:h_china = {
+		any_in_de_jure_hierarchy = {
+			continue = { tier > tier_kingdom }
+			tier = tier_kingdom
+			hd_ecp_kingdom_lost_trigger = yes
+		}
+	}
+}
+
+# 头衔（州）作用域：已失陷
+hd_ecp_kingdom_lost_trigger = {
+	hd_ecp_kingdom_county_count_value >= 3
+	hd_ecp_kingdom_lost_x3_value >= hd_ecp_kingdom_county_x2_value
+}
+
+############################################################
+# 五、入径条件（故事作用域；打分见 zz_hd_ecp_values.txt）
+############################################################
+
+# P1 权臣篡代：朝纲至少 50，且有权臣（或在任丞相、份额至少 35 的宦官或外戚领袖）
+hd_ecp_st_p1_possible_trigger = {
+	var:hd_ec_court >= 50
+	story_owner = { hd_ecp_has_regent_trigger = yes }
+}
+
+# P2 民变覆国：民怨至少 50，且确有民变战争
+hd_ecp_st_p2_possible_trigger = {
+	var:hd_ec_unrest >= 50
+	story_owner = { hd_ecp_has_rebel_trigger = yes }
+}
+
+# P3 州牧割据：边患或朝纲至少 50；至少三名州牧、强藩，合计军力超过天子
+hd_ecp_st_p3_possible_trigger = {
+	OR = {
+		var:hd_ec_frontier >= 50
+		var:hd_ec_court >= 50
+	}
+	story_owner = {
+		hd_ecp_has_strong_gov_trigger = { N = 3 }
+		max_military_strength < hd_ecp_strong_gov_strength_value
+	}
+}
+
+# P4 宗室内战与外族入主：朝纲、边患都至少 45；至少两名实封宗王；境内或边外有异族
+hd_ecp_st_p4_possible_trigger = {
+	var:hd_ec_court >= 45
+	var:hd_ec_frontier >= 45
+	story_owner = {
+		hd_ecp_has_prince_trigger = { N = 2 }
+		OR = {
+			hd_ecp_has_invader_trigger = yes
+			hd_ecp_has_inner_tribe_trigger = yes
+		}
+	}
+}
+
+# P5 苛政速亡：国用、民怨都至少 45；天子贪暴或有得宠近臣；且有诛黜的痕迹
+hd_ecp_st_p5_possible_trigger = {
+	var:hd_ec_fiscal >= 45
+	var:hd_ec_unrest >= 45
+	story_owner = {
+		OR = {
+			hd_ecp_tyrant_trigger = yes
+			hd_ecp_has_favorite_trigger = yes
+		}
+		hd_ecp_purges_trigger = yes
+	}
+}
+
+############################################################
+# 六、结局与余波
+############################################################
+
+# 战争作用域：张角线的太平道起事（160 剧本 P2 的结局读张角线结果，不另写胜负）
+hd_ecp_war_is_zj_trigger = {
+	using_cb = hd_yellow_turban_rebellion_war
+}
+
+# 任意：张角线结局为 $R$（victory / defeat / geju）
+hd_ecp_zj_outcome_is_trigger = {
+	global_var:hd_zj_outcome ?= flag:$R$
+}
+
+# 任意：可以招安：民变首领与其战争都在，且不是张角线的太平道起事
+hd_ecp_can_zhaoan_trigger = {
+	exists = scope:hd_ecp_rebel
+	exists = scope:hd_ecp_rebel_war
+	scope:hd_ecp_rebel = { is_alive = yes }
+	scope:hd_ecp_rebel_war = { hd_ecp_war_is_zj_trigger = no }
+}
+
+# 任意：余波事件 $KIND$（6001~6004）正是余波排期所指
+hd_ecp_after_is_trigger = {
+	exists = scope:hd_ecp_after
+	scope:hd_ecp_after = $KIND$
+}
+
+############################################################
+# 七、家族集团（D1 接口的包装）
+############################################################
+
+# WHO 的家族集团立场为拥君（倾向勤王）
+hd_ecp_bloc_loyal_trigger = {
+	hd_fb_stance_is_trigger = { WHO = $WHO$ STANCE = yongjun }
+}
+
+# WHO 的家族集团立场为抗君（倾向自立或附权臣）
+hd_ecp_bloc_hostile_trigger = {
+	hd_fb_stance_is_trigger = { WHO = $WHO$ STANCE = kangjun }
+}
+
+############################################################
+# 八、P1 接 WJ 现成机制（九锡、实封公王、三辞三让）与讨篡（2026-12-14 修订）
+############################################################
+
+# 人物：已受九锡（WJ 廷议九锡：人物旗标 wj_ty_nine_received；礼成另判 WJ_ty_nine_rites_complete）
+hd_ecp_wj_has_jiuxi_trigger = {
+	has_character_flag = wj_ty_nine_received
+}
+
+# 人物（权臣）：可由天子加九锡（WJ 的资格 WJ_ty_nine_candidate：天子臣属、未受过、居六官之一、尚书台摄政权重至少 90，且无待答之请；天子钱粮至少 1000）
+hd_ecp_wj_can_offer_jiuxi_trigger = {
+	WJ_ty_nine_candidate = yes
+	title:h_china.holder ?= { WJ_ty_nine_funds = yes }
+}
+
+# 人物：已受实封，等级至少 $RANK$（1 = 公，2 = 王；WJ 实封头衔变量 wj_rf_rank）
+hd_ecp_wj_fief_rank_trigger = {
+	any_held_title = {
+		has_variable = wj_rf_rank
+		var:wj_rf_rank >= $RANK$
+	}
+}
+
+# 人物（权臣）：WJ 三辞三让可以启动（WJ_ty_abdicate_candidate：成年未囚、天子臣属、郡国制、九锡礼成且合继承性别、加冕法未关、无进行中的禅让或封爵；
+# 天子身上也没有待受禅之人）。不满足时禅让结局退回地基自写的天命交接（日志 HD_ECP SHANRANG WJ_FALLBACK）
+hd_ecp_wj_shanrang_ready_trigger = {
+	WJ_ty_abdicate_candidate = yes
+	title:h_china.holder ?= { NOT = { exists = var:wj_ab_successor } }
+}
+
+# 人物：有资格讨篡（需 scope:hd_ecp_tc_usurper 新君、scope:hd_ecp_tc_old 旧天子）：
+# 在世成年未囚的有地独立君主、天下内郡国制（讨篡 CB 的攻方条件 hd_court_warlord_trigger）；
+# 持奉诏之名、或立场尊汉、或对旧天子好感至少 30；军力至少新君的三成；尚未与新君交战；电脑受战争上限约束
+hd_ecp_taocuan_eligible_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_independent_ruler = yes
+	NOT = { this = scope:hd_ecp_tc_usurper }
+	hd_court_warlord_trigger = yes
+	OR = {
+		var:hd_court_fengzhao_target ?= scope:hd_ecp_tc_usurper
+		hd_court_stance_zunhan_trigger = yes
+		AND = {
+			exists = scope:hd_ecp_tc_old
+			scope:hd_ecp_tc_old = { is_alive = yes }
+			opinion = {
+				target = scope:hd_ecp_tc_old
+				value >= 30
+			}
+		}
+	}
+	max_military_strength >= hd_ecp_taocuan_min_strength_value
+	NOT = { is_at_war_with = scope:hd_ecp_tc_usurper }
+	hd_war_cap_ai_may_declare_trigger = yes
+}

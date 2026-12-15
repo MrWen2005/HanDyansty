@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 gift_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_gold
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -88,6 +89,7 @@ gift_interaction = {
 	highlighted_reason = HIGHLIGHTED_FAMILY_RATING
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor.gold >= gift_value
 		scope:recipient = {
 			NOT = { is_imprisoned_by = scope:puppet_or_actor }

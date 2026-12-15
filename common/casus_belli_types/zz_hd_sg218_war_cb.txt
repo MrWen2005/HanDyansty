@@ -159,7 +159,9 @@ hd_sg218_baiyi_cb = {
 
 	on_victory_desc = { desc = hd_sg218_war_victory_desc }
 	# 白衣渡江改边境战争（boki 10-18）：孙权只打荆州持有者关羽，胜后荆州王国头衔、
-	# 守方在荆州法理内持有的郡县、守方名下全部封臣一并归孙权
+	# 守方在荆州法理内持有的郡县、守方名下首府在荆州法理内的封臣一并归孙权。
+	# 2026-12-14 boki：封臣一律只转荆州法理内的。原先不加限制，关羽战死由刘备继承战争、
+	# 或开战时荆州已在刘备手里，守方就是刘备，胜后蜀汉全部封臣归吴
 	on_victory = {
 		# HD peace: the old payload belongs only to an authorized scripted war.
 		if = {
@@ -168,6 +170,7 @@ hd_sg218_baiyi_cb = {
 		create_title_and_vassal_change = { type = conquest save_scope_as = hd_sg218_conquest_change add_claim_on_loss = no }
 		scope:defender = {
 			every_vassal = {
+				limit = { capital_county ?= { target_is_de_jure_liege_or_above = title:k_uuii_jingzhou } }
 				change_liege = { liege = scope:attacker change = scope:hd_sg218_conquest_change }
 			}
 		}

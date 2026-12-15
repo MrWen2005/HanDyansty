@@ -1,5 +1,6 @@
 ﻿# Override only this main-mod interaction; all native/base-mod options and effects preserved.
 celestial_ask_to_switch_movements_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = scroll_scales
 	category = interaction_category_friendly
 	send_name = celestial_ask_to_switch_movements_interaction_send_name
@@ -24,6 +25,7 @@ celestial_ask_to_switch_movements_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# The hegemon can only ask characters not in the pro dynasty movement
 		trigger_if = {
 			limit = {

@@ -1,0 +1,38 @@
+﻿# 学派与主 mod 系统对接（第四期乙）：触发器。须与学派 mod 同开
+
+# 人物：持有建成太学的郡（判定照抄 hd_taixue_yearly_for_effect）
+hd_sot_compat_taixue_holder_trigger = {
+	OR = {
+		AND = {
+			title:c_uuii_p_787.holder ?= this
+			title:b_uuii_p_785.title_province = { has_building_or_higher = TK_HD_TaiXue_lv1 }
+		}
+		AND = {
+			title:c_uuii_p_867.holder ?= this
+			title:b_uuii_p_866.title_province = { has_building_or_higher = TK_HD_TaiXue_lv1 }
+		}
+	}
+}
+
+# 宝物：汉晋典籍（hd_bk_* 15 件与旧有的太平经、伤寒论两件；见 zz_hd_bk_artifacts_effects.txt）
+hd_sot_compat_is_classic_trigger = {
+	OR = {
+		has_variable = hd_bk_simin_yueling
+		has_variable = hd_bk_shuowen
+		has_variable = han_artifact_taiping_qingling_dao
+		has_variable = hd_bk_sanli_zhu
+		has_variable = hd_bk_shennong
+		has_variable = hd_bk_wuqinxi
+		has_variable = han_artifact_shanghan_zabing_lun
+		has_variable = hd_bk_sunzi_luejie
+		has_variable = hd_bk_chushibiao
+		has_variable = hd_bk_maijing
+		has_variable = hd_bk_sanguozhi
+		has_variable = hd_bk_hanjin_chunqiu
+		has_variable = hd_bk_fahua
+		has_variable = hd_bk_shishuo
+		has_variable = hd_bk_bencao_jizhu
+		has_variable = hd_bk_shuijing_zhu
+		has_variable = hd_bk_qimin_yaoshu
+	}
+}

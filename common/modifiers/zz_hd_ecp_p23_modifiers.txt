@@ -1,0 +1,44 @@
+﻿# 「帝国的危机」崩溃路径 P2 民变覆国、P3 州牧割据（hd_ecp_p2_ / hd_ecp_p3_，2026-12-14）：人物修正。
+# 接口清单 docs/帝国崩溃路径_接口清单.md。时长在 add_character_modifier 处给出。
+
+############################################################
+# P2：民变首领入京后的称号（2011，10 年）。不新建头衔，称号只作风味修正
+############################################################
+
+# 僭号天子
+hd_ecp_p2_zunhao_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	general_opinion = -10
+}
+
+# 自号为王
+hd_ecp_p2_chengwang_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	general_opinion = -5
+}
+
+# 不称尊号
+hd_ecp_p2_jiangjun_modifier = {
+	icon = social_positive
+	general_opinion = 5
+}
+
+############################################################
+# P3：州牧
+############################################################
+
+# 抗诏不受（3010 辞封拜，5 年）
+hd_ecp_p3_kangzhao_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	vassal_opinion = 5
+}
+
+# 辅政之功（3012 辅政而还镇，5 年）
+hd_ecp_p3_fuzheng_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	general_opinion = 5
+}

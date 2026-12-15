@@ -7,6 +7,7 @@
 # 订立 / 续订盟好：盟主对同朝另一集团的盟主，需对方同意。无代价；期限 5 年；剩余不足 1 年时可续订
 ############################################################
 hd_fb_ally_propose_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = {
@@ -36,6 +37,7 @@ hd_fb_ally_propose_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		scope:recipient = { is_imprisoned = no }
 		scope:actor = {
@@ -135,6 +137,7 @@ hd_fb_ally_propose_interaction = {
 #   recipient = 盟好集团盟主（应答者），secondary_recipient = 目标集团盟主
 ############################################################
 hd_fb_ally_joint_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = icon_hostile
 	desc = hd_fb_ally_joint_interaction_desc
@@ -166,6 +169,7 @@ hd_fb_ally_joint_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		scope:recipient = { is_imprisoned = no }
 		custom_description = {
@@ -250,6 +254,7 @@ hd_fb_ally_joint_interaction = {
 # 背约：盟主单方面撕毁盟约，无需对方同意
 ############################################################
 hd_fb_ally_betray_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = icon_hostile
 	desc = hd_fb_ally_betray_interaction_desc
@@ -266,6 +271,7 @@ hd_fb_ally_betray_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 	}
 
@@ -284,6 +290,7 @@ hd_fb_ally_betray_interaction = {
 # 可附加三项：利诱（付金）、把柄（弱把柄加接受度，强把柄必成）、威逼（加接受度，但不论成败关系 -0.3，被拒即成政敌）。
 ############################################################
 hd_fb_ally_merge_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = hd_fb_ally_merge_interaction_desc
@@ -301,6 +308,7 @@ hd_fb_ally_merge_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		scope:recipient = { is_imprisoned = no }
 		scope:actor = {

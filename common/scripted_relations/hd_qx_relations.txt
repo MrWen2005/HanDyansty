@@ -1,0 +1,31 @@
+﻿# 人际关系大修·包 A：亲信（设计稿 docs/人际关系大修_设计_2026-12-14.md §1、§2）
+# 主从单向：主持有 hd_qx_qinxin（对方是我的亲信），亲信持有 hd_qx_zhu（对方是我的主），互为 corresponding。
+# 秘密关系：两条都挂 secret_hd_qx，外人须得知该秘密才能看到（同原版 lover / secret_lover）。
+# opinion 是持有者对对方的好感：亲信→主 高，主→亲信 中。
+# 主的亲信人数不设上限，所以主持有的 hd_qx_qinxin 不挂 modifier（否则按人数叠加）。
+# title_grant_target：主（或其上级）持有此关系时，无地亲信更可能被 AI 分封——引擎代办「分封偏好亲信」。
+
+hd_qx_qinxin = {
+	corresponding = hd_qx_zhu
+	secret = secret_hd_qx
+	title_grant_target = yes
+	opinion = 25
+	opposites = { rival nemesis }
+}
+
+hd_qx_zhu = {
+	corresponding = hd_qx_qinxin
+	secret = secret_hd_qx
+	opinion = 50
+	opposites = { rival nemesis }
+	# 任用加成：只挂在亲信一侧（一人只认一个主，不会叠加）。亲信任内阁、将领、官属时，
+	# 主借其多出的才干受益——不另写「任职即刷新修正」的同步脚本。
+	modifier = {
+		diplomacy = 1
+		martial = 1
+		stewardship = 1
+		intrigue = 1
+		learning = 1
+		prowess = 2
+	}
+}

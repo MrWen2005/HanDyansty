@@ -1,0 +1,240 @@
+﻿# 160 剧本「帝国的危机」第二层：汉末专属事件（hd_hm_）效果。实施记录 docs/160剧本_实施记录_5_汉末专属事件.md。
+# 数值只经骨架的 hd_ec_change_effect = { VALUE DIR N } 改动（N = 3/5/8/10/15）。
+# 长期态势由现有系统读出：朋党势力与满意度（hd_dc_kit_adv_party_nudge_effect）、党锢（hd_dc_kit_ten_prohibition_*）、
+# 凉州局势诱因（hd_lz_fire_catalyst_effect）、太平道（hd_zj_lie_low_effect）。不另建影子状态。
+
+############################################################
+# 通用
+############################################################
+
+# 一次性旗标（不带时限）
+hd_hm_done_effect = {
+	set_global_variable = { name = hd_hm_done_$K$ value = yes }
+}
+
+# 可重复事件：$N$ 年后才能再出（存年份，不用带时限的变量）
+hd_hm_next_effect = {
+	set_global_variable = {
+		name = hd_hm_next_$K$
+		value = {
+			value = current_year
+			add = $N$
+		}
+	}
+}
+
+# Scope：天子。$G$ 集团满意度与势力增减（现成接口 hd_dc_kit_adv_party_nudge_effect），提示用朋党现成的四句
+# $TT$ = pleased / soothed / resent / dominant
+hd_hm_party_effect = {
+	custom_tooltip = hd_party_tt_$G$_$TT$
+	hidden_effect = {
+		hd_dc_kit_adv_party_nudge_effect = { G = $G$ SAT = $SAT$ POWER = $POWER$ }
+	}
+}
+
+# Scope：天子。凉州局势诱因（局势不存在时静默跳过）；胡方取局势现任胡人领袖
+hd_hm_lz_effect = {
+	situation:hd_lz_liangzhou ?= {
+		var:hd_lz_hu_leader_char ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_hm_hu
+			}
+		}
+	}
+	hd_lz_fire_catalyst_effect = { KEY = $KEY$ HAN = root HU = scope:hd_hm_hu }
+}
+
+# Scope：天子。罢官并下狱 $WHO$（在世、未被囚、不是天子本人才动）。不写死亡
+hd_hm_imprison_effect = {
+	clear_saved_scope = hd_hm_prisoner
+	$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_imprisoned = no
+				NOT = { this = root }
+			}
+			save_scope_as = hd_hm_prisoner
+			hd_dc_kit_ten_strip_office_effect = yes
+			add_character_flag = hd_hm_partisan
+		}
+	}
+	if = {
+		limit = { exists = scope:hd_hm_prisoner }
+		hd_dc_kit_ten_emperor_imprison_effect = { TARGET = scope:hd_hm_prisoner }
+	}
+}
+
+# Scope：天子。罢官（灾异策免三公等）
+hd_hm_dismiss_effect = {
+	$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { this = root }
+			}
+			hd_dc_kit_ten_strip_office_effect = yes
+		}
+	}
+}
+
+############################################################
+# 立嗣：迎立解渎亭侯刘宏（Scope：天子）
+############################################################
+# set_designated_heir 只接受直系后代（PAM 注释），所以不是天子之子先收养，再指定继承人。不新建头衔
+hd_hm_adopt_heir_effect = {
+	clear_saved_scope = hd_hm_heir
+	character:liu_hong_3 ?= {
+		if = {
+			limit = { is_alive = yes }
+			save_scope_as = hd_hm_heir
+		}
+	}
+	if = {
+		limit = { exists = scope:hd_hm_heir }
+		if = {
+			limit = {
+				scope:hd_hm_heir = {
+					is_ruler = no
+					NOT = { is_courtier_of = root }
+				}
+			}
+			add_courtier = scope:hd_hm_heir
+		}
+		if = {
+			limit = {
+				NOT = { scope:hd_hm_heir = { is_child_of = root } }
+			}
+			adopt = scope:hd_hm_heir
+		}
+		set_designated_heir = scope:hd_hm_heir
+		debug_log = "HD_HM HEIR LIU_HONG_DESIGNATED"
+		debug_log_date = yes
+	}
+}
+
+############################################################
+# 废后立后（Scope：天子）：废邓氏，纳窦氏
+############################################################
+hd_hm_depose_empress_effect = {
+	character:xingye_deng_038 ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_spouse_of = root
+			}
+			save_scope_as = hd_hm_old_empress
+		}
+	}
+	scope:hd_hm_old_empress ?= {
+		root = { divorce = scope:hd_hm_old_empress }
+	}
+	character:hd_ff_dou_miao ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				is_married = no
+				age >= 14
+			}
+			save_scope_as = hd_hm_new_empress
+		}
+	}
+	scope:hd_hm_new_empress ?= {
+		root = { marry = scope:hd_hm_new_empress }
+	}
+	# 窦武以后父入外戚（朋党现成的身份效果）
+	character:hd_ff_dou_wu ?= {
+		if = {
+			limit = { is_alive = yes }
+			hd_party_184_identity_effect = { FLAG = pro_hegemon }
+		}
+	}
+	# 邓氏诸父下狱（邓万世）
+	hd_hm_imprison_effect = { WHO = character:xingye_deng_036 }
+}
+
+# Scope：天子。何氏入掖庭：何进之妹（he_huang_hou，史实 175 年入宫的婚事写在开局之后、不会执行）在世未婚则纳为嫔妃。
+# 朋党的外戚认定从后妃的王朝与兄弟姐妹读（hd_party_waiqi_dynasties / hd_party_waiqi_kin，每年重算），何进由此成为外戚
+hd_hm_he_consort_effect = {
+	character:he_huang_hou ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				is_adult = yes
+				is_married = no
+				is_concubine = no
+			}
+			save_scope_as = hd_hm_he_consort
+		}
+	}
+	scope:hd_hm_he_consort ?= {
+		root = { make_concubine = scope:hd_hm_he_consort }
+	}
+}
+
+############################################################
+# 党锢（Scope：天子）：用天朝循环现成的禁锢 / 一网打尽
+############################################################
+# 第一次党锢：寒门（清议）禁锢十年，李膺（或寒门领袖）下狱
+hd_hm_danggu_first_effect = {
+	hd_dc_kit_ten_prohibition_ban_effect = { G = hanmen }
+	hd_hm_imprison_effect = { WHO = scope:hd_hm_actor2 }
+}
+
+# 第二次党锢：寒门、世族两组都禁锢，寒门领袖下狱
+hd_hm_danggu_second_effect = {
+	hd_dc_kit_ten_prohibition_ban_effect = { G = hanmen }
+	hd_dc_kit_ten_prohibition_ban_effect = { G = shizu }
+	hd_hm_imprison_effect = { WHO = var:hd_party_hanmen_leader }
+}
+
+# 解党锢：去掉禁锢旗标与「一网打尽」的势力锁，释放党锢中下狱的人
+hd_hm_pardon_effect = {
+	every_living_character = {
+		limit = { has_character_flag = hd_dc_ten_office_banned }
+		remove_character_flag = hd_dc_ten_office_banned
+	}
+	every_prisoner = {
+		limit = { has_character_flag = hd_hm_partisan }
+		release_from_prison = yes
+		remove_character_flag = hd_hm_partisan
+	}
+	remove_variable = hd_dc_ten_purged_hanmen
+	remove_variable = hd_dc_ten_purged_shizu
+	debug_log = "HD_HM PARDON_PARTISANS"
+	debug_log_date = yes
+}
+
+############################################################
+# 太平道（Scope：天子）：交给张角线现成的「官府大索」（hd_zj_lie_low_effect：
+# 司隶、豫、兖三州约四成太平道县改回经学，起事门槛已满月数清零，太平道之主挂两年「官府大索」）
+############################################################
+hd_hm_suppress_tpd_effect = {
+	hd_zj_save_leader_effect = yes
+	scope:hd_zj_leader ?= {
+		hd_zj_lie_low_effect = yes
+	}
+	debug_log = "HD_HM SUPPRESS_TPD"
+	debug_log_date = yes
+}
+
+############################################################
+# 黄巾起后遣将（Scope：天子）：在京城生成三中郎将所部事件兵
+############################################################
+hd_hm_sanjiang_troops_effect = {
+	capital_province ?= { save_scope_as = hd_hm_prov }
+	if = {
+		limit = { exists = scope:hd_hm_prov }
+		spawn_army = {
+			name = hd_hm_sanjiang_troops
+			levies = hd_hm_sanjiang_levies_value
+			location = scope:hd_hm_prov
+			origin = scope:hd_hm_prov
+			uses_supply = yes
+			inheritable = yes
+		}
+	}
+}

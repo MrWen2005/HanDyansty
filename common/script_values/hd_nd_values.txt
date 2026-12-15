@@ -1,0 +1,48 @@
+﻿# 更多自然灾害（hd_nd）数值。设计见 docs/更多自然灾害_设计_2026-12-14.md §5。
+
+# 王朝循环阶段系数：局势紧张 ×1.25；天下崩坏、群雄逐鹿 ×1.5；其余 ×1。无作用域。
+hd_nd_cycle_factor_value = {
+	value = 1
+	if = {
+		limit = {
+			situation:dynastic_cycle ?= {
+				OR = {
+					situation_current_phase = situation_dynastic_cycle_phase_hd_collapse
+					situation_current_phase = situation_dynastic_cycle_phase_chaos
+				}
+			}
+		}
+		value = 1.5
+	}
+	else_if = {
+		limit = {
+			situation:dynastic_cycle ?= {
+				OR = {
+					situation_current_phase = situation_dynastic_cycle_phase_instability
+					situation_current_phase = situation_dynastic_cycle_phase_instability_conquest
+				}
+			}
+		}
+		value = 1.25
+	}
+}
+
+# 新灾害的总频率系数 = 规则系数 × 阶段系数。无作用域。
+hd_nd_frequency_factor_value = {
+	value = hd_nd_cycle_factor_value
+	if = {
+		limit = { has_game_rule = hd_nd_more_disasters_few }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { has_game_rule = hd_nd_more_disasters_disabled }
+		multiply = 0
+	}
+}
+
+# 原版地震、洪水在衰乱期加掷一次的概率（%）：局势紧张 25，天下崩坏、群雄逐鹿 50。
+hd_nd_vanilla_extra_roll_chance_value = {
+	value = hd_nd_cycle_factor_value
+	subtract = 1
+	multiply = 100
+}

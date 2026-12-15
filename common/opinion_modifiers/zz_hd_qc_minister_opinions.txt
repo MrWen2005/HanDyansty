@@ -1,0 +1,95 @@
+﻿# 权臣（hd_qc，2026-12-14）：秉政·权臣池（hd_qc.1001–1024、1102）用的好感修正。add_opinion 时一律另写 opinion = N。
+
+# 1002 君主对把自己迁居别宫的权臣
+hd_qc_min_banished_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1102 君主对迎自己还宫的权臣
+hd_qc_min_welcomed_back_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1001、1016 君主对当廷数落、入宫诘责自己的权臣
+hd_qc_min_confronted_opinion = {
+	opinion = -20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1004 外镇对遣使抚慰的权臣
+hd_qc_min_appeased_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1004 外镇对专擅朝政的权臣
+hd_qc_min_usurping_minister_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1005 太后与权臣结为一党
+hd_qc_min_court_ally_opinion = {
+	opinion = 25
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1007 君主对强配婚事的权臣
+hd_qc_min_forced_match_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1008 被约束的家人对权臣 / 被庇护的家人对权臣
+hd_qc_min_reproved_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+hd_qc_min_shielded_opinion = {
+	opinion = 15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1013、1024 受权臣礼遇、厚养者
+hd_qc_min_patronized_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1014、1015、1020 进言被斥者
+hd_qc_min_rebuked_opinion = {
+	opinion = -20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 1019 争位中被冷落的一方
+hd_qc_min_slighted_opinion = {
+	opinion = -20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}

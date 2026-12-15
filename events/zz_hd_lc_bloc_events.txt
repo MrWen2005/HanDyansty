@@ -1,0 +1,1930 @@
+﻿namespace = hd_lc
+
+# 立储纷争（hd_lc）· 盟主池 3001–3010（2026-12-14）。设计稿 docs/立储纷争_设计草案_2026-12-14.md §5、§6；接口清单 docs/立储纷争_接口清单.md。
+# root = 「盟主」：君主国内的家族集团盟主（集团模式，hd_lc_bloc_mode_trigger），或国内没有集团盟主时顶替的重臣（重臣模式）。
+# 重臣模式只动好感、声势、家族关系（君主家族与 root 家族），不调任何 hd_fb_* 接口；只在集团模式有意义的 3002、3003、3008 用 trigger 限定集团模式。
+# 故事数据一律经 hd_lc_* 接口读写；拥立者名单只读（hd_lc_bloc_foe_backs_trigger、hd_lc_bloc_find_foe_effect）。
+# 本文件自建作用域：hd_lc_bloc_mine / theirs（root 所拥一方与对方争储者）、foe（押在对面的政敌盟主）、visitor（来访者）、
+#   dupe（两头应承过的另一方）、praised / scorned / critic（清议）、dissenter（盟中异议者）。
+# 事件间短期标记：人物变量 hd_lc_bloc_double_with（3004 两头应承 → 3005 败露，4 年，只作条件与取人用，败露即删）。
+
+############################################################
+# 辅助触发器与效果（只读故事数据；必须写在事件之前）
+############################################################
+
+# 人物作用域（root）：集团模式
+scripted_trigger hd_lc_bloc_mode_trigger = {
+	hd_fb_is_leader_trigger = yes
+	hd_fb_in_bloc_trigger = yes
+}
+
+# 人物作用域（root）：盟主仍可收事件：在世、成年、未被囚、不是君主也不是争储者、仍在君主国内
+scripted_trigger hd_lc_bloc_patron_ok_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { this = scope:hd_lc_ruler }
+	NOT = { hd_lc_is_contender_trigger = { WHO = root } }
+	OR = {
+		top_liege ?= scope:hd_lc_ruler
+		liege ?= scope:hd_lc_ruler
+	}
+}
+
+# 两位争储者都在世、未被囚
+scripted_trigger hd_lc_bloc_both_free_trigger = {
+	scope:hd_lc_elder = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+	scope:hd_lc_rival = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
+
+# 人物作用域（争储者之母或妻）：与 root 有利害之亲——同家族、同集团、或两家关系在和睦以上
+scripted_trigger hd_lc_bloc_tied_to_root_trigger = {
+	exists = house
+	exists = root.house
+	OR = {
+		house = root.house
+		hd_fb_same_bloc_trigger = { A = this B = root }
+		hd_fr_at_least_cordial_trigger = { A = this B = root }
+	}
+}
+
+# 人物作用域（争储者之母或妻）：与 root 两家不睦以下
+scripted_trigger hd_lc_bloc_hostile_to_root_trigger = {
+	exists = house
+	exists = root.house
+	hd_fr_at_most_quarrel_trigger = { A = this B = root }
+}
+
+# SON = 争储者：其母族或妻族与 root 有利害之亲（设计稿 §6「中立看利益」）
+scripted_trigger hd_lc_bloc_interest_trigger = {
+	OR = {
+		$SON$.mother ?= { hd_lc_bloc_tied_to_root_trigger = yes }
+		$SON$.primary_spouse ?= { hd_lc_bloc_tied_to_root_trigger = yes }
+	}
+}
+
+# SON = 争储者：其母族与 root 两家不睦
+scripted_trigger hd_lc_bloc_disfavor_trigger = {
+	$SON$.mother ?= { hd_lc_bloc_hostile_to_root_trigger = yes }
+}
+
+# SIDE = elder / rival：该方拥立者名单里有 root 集团的政敌盟主（只读名单）
+scripted_trigger hd_lc_bloc_foe_backs_trigger = {
+	exists = scope:hd_lc_story
+	scope:hd_lc_story = {
+		any_in_list = {
+			variable = hd_lc_backers_$SIDE$
+			save_temporary_scope_as = hd_lc_bloc_t_foe
+			is_alive = yes
+			hd_fb_is_leader_trigger = yes
+			hd_fb_rival_blocs_trigger = { A = scope:hd_lc_bloc_t_foe B = root }
+		}
+	}
+}
+
+# WHO = 争储者：root 集团的政敌盟主正拥立 WHO 一方
+scripted_trigger hd_lc_bloc_foe_backs_who_trigger = {
+	OR = {
+		AND = {
+			hd_lc_is_elder_trigger = { WHO = $WHO$ }
+			hd_lc_bloc_foe_backs_trigger = { SIDE = elder }
+		}
+		AND = {
+			hd_lc_is_rival_trigger = { WHO = $WHO$ }
+			hd_lc_bloc_foe_backs_trigger = { SIDE = rival }
+		}
+	}
+}
+
+# root 的政敌盟主押在对面（root 已择主）
+scripted_trigger hd_lc_bloc_foe_opposite_trigger = {
+	OR = {
+		AND = {
+			hd_lc_side_is_trigger = { WHO = root SIDE = elder }
+			hd_lc_bloc_foe_backs_trigger = { SIDE = rival }
+		}
+		AND = {
+			hd_lc_side_is_trigger = { WHO = root SIDE = rival }
+			hd_lc_bloc_foe_backs_trigger = { SIDE = elder }
+		}
+	}
+}
+
+# 君主家族团结度处于和睦（辞让、和解类选项电脑权重 ×2）
+scripted_trigger hd_lc_bloc_harmonious_trigger = {
+	scope:hd_lc_ruler.house ?= { hd_fu_unity_stage_trigger = { STAGE = harmonious } }
+}
+
+# 存 root 所拥一方（scope:hd_lc_bloc_mine）与对方（scope:hd_lc_bloc_theirs）；root 未择主时两者都不存
+scripted_effect hd_lc_bloc_save_sides_effect = {
+	clear_saved_scope = hd_lc_bloc_mine
+	clear_saved_scope = hd_lc_bloc_theirs
+	if = {
+		limit = { hd_lc_side_is_trigger = { WHO = root SIDE = elder } }
+		scope:hd_lc_elder = { save_scope_as = hd_lc_bloc_mine }
+		scope:hd_lc_rival = { save_scope_as = hd_lc_bloc_theirs }
+	}
+	else_if = {
+		limit = { hd_lc_side_is_trigger = { WHO = root SIDE = rival } }
+		scope:hd_lc_rival = { save_scope_as = hd_lc_bloc_mine }
+		scope:hd_lc_elder = { save_scope_as = hd_lc_bloc_theirs }
+	}
+}
+
+# 从 SIDE 一方拥立者名单里取一位 root 集团的政敌盟主，存 scope:hd_lc_bloc_foe（只读名单）
+scripted_effect hd_lc_bloc_find_foe_effect = {
+	scope:hd_lc_story = {
+		random_in_list = {
+			variable = hd_lc_backers_$SIDE$
+			limit = {
+				save_temporary_scope_as = hd_lc_bloc_t_foe
+				is_alive = yes
+				hd_fb_is_leader_trigger = yes
+				hd_fb_rival_blocs_trigger = { A = scope:hd_lc_bloc_t_foe B = root }
+			}
+			save_scope_as = hd_lc_bloc_foe
+		}
+	}
+}
+
+# WHO = 争储者：其一方声势 + VALUE（VALUE 为正），附地基提示键
+scripted_effect hd_lc_bloc_power_up_effect = {
+	if = {
+		limit = { hd_lc_is_elder_trigger = { WHO = $WHO$ } }
+		custom_tooltip = hd_lc_tt_power_up_elder
+	}
+	else = {
+		custom_tooltip = hd_lc_tt_power_up_rival
+	}
+	hd_lc_change_power_effect = { WHO = $WHO$ VALUE = $VALUE$ }
+}
+
+# WHO = 争储者：其一方声势 + VALUE（VALUE 写负数），附地基提示键
+scripted_effect hd_lc_bloc_power_down_effect = {
+	if = {
+		limit = { hd_lc_is_elder_trigger = { WHO = $WHO$ } }
+		custom_tooltip = hd_lc_tt_power_down_elder
+	}
+	else = {
+		custom_tooltip = hd_lc_tt_power_down_rival
+	}
+	hd_lc_change_power_effect = { WHO = $WHO$ VALUE = $VALUE$ }
+}
+
+# TOWARD = 争储者：君主心意向其一方移 VALUE（正数）。地基 favor 提示是君主视角，盟主视角另用本文件的键
+scripted_effect hd_lc_bloc_favor_effect = {
+	if = {
+		limit = { hd_lc_is_elder_trigger = { WHO = $TOWARD$ } }
+		custom_tooltip = hd_lc_bloc_tt_favor_elder
+	}
+	else = {
+		custom_tooltip = hd_lc_bloc_tt_favor_rival
+	}
+	hd_lc_change_favor_effect = { TOWARD = $TOWARD$ VALUE = $VALUE$ }
+}
+
+# TOWARD = 争储者：君主心意离其一方远 VALUE（VALUE 写负数）
+scripted_effect hd_lc_bloc_disfavor_effect = {
+	if = {
+		limit = { hd_lc_is_elder_trigger = { WHO = $TOWARD$ } }
+		custom_tooltip = hd_lc_bloc_tt_cool_elder
+	}
+	else = {
+		custom_tooltip = hd_lc_bloc_tt_cool_rival
+	}
+	hd_lc_change_favor_effect = { TOWARD = $TOWARD$ VALUE = $VALUE$ }
+}
+
+# 紧张度上升（VALUE 正数）
+scripted_effect hd_lc_bloc_tension_up_effect = {
+	custom_tooltip = hd_lc_tt_tension_up
+	hd_lc_change_tension_effect = { VALUE = $VALUE$ }
+}
+
+# 紧张度缓和（VALUE 写负数）
+scripted_effect hd_lc_bloc_tension_down_effect = {
+	custom_tooltip = hd_lc_tt_tension_down
+	hd_lc_change_tension_effect = { VALUE = $VALUE$ }
+}
+
+# root 拥立 FOR（root 尚未择主时用）
+scripted_effect hd_lc_bloc_back_effect = {
+	if = {
+		limit = { hd_lc_is_elder_trigger = { WHO = $FOR$ } }
+		custom_tooltip = hd_lc_tt_back_elder
+	}
+	else = {
+		custom_tooltip = hd_lc_tt_back_rival
+	}
+	hd_lc_add_backer_effect = { WHO = root FOR = $FOR$ }
+}
+
+# root 从 OLD 一方改拥 FOR。hd_lc_add_backer_effect 换边时不撤原主身上的「拥立我」，这里撤掉，再加背弃之怨 DESERT（负数）
+scripted_effect hd_lc_bloc_switch_effect = {
+	hd_lc_bloc_back_effect = { FOR = $FOR$ }
+	$OLD$ = {
+		if = {
+			limit = { has_opinion_modifier = { target = root modifier = hd_lc_backed_me_opinion } }
+			remove_opinion = { target = root modifier = hd_lc_backed_me_opinion }
+		}
+		add_opinion = { target = root modifier = hd_lc_bloc_deserted_opinion opinion = $DESERT$ }
+	}
+}
+
+# root 撤出拥立，不再站任何一方。OLD = 原主
+scripted_effect hd_lc_bloc_withdraw_effect = {
+	custom_tooltip = hd_lc_tt_back_withdraw
+	hd_lc_remove_backer_effect = { WHO = root }
+	$OLD$ = {
+		if = {
+			limit = { has_opinion_modifier = { target = root modifier = hd_lc_backed_me_opinion } }
+			remove_opinion = { target = root modifier = hd_lc_backed_me_opinion }
+		}
+		add_opinion = { target = root modifier = hd_lc_bloc_deserted_opinion opinion = $DESERT$ }
+	}
+}
+
+# root 家族与 OTHER 家族之间关系 + VALUE（双向），家族关系接口 hd_fr_change_mutual_effect。同一家族或无家族时跳过
+# 副作用：改写 scope:char、scope:target_char、scope:hd_fr_*
+scripted_effect hd_lc_bloc_house_pair_effect = {
+	if = {
+		limit = {
+			exists = root.house
+			exists = $OTHER$.house
+			NOT = { root.house = $OTHER$.house }
+		}
+		root.house = {
+			hd_fr_change_mutual_effect = {
+				HOUSE = $OTHER$.house
+				VALUE = $VALUE$
+				REASON = $REASON$
+				CHAR = root
+				TARGET_CHAR = $OTHER$
+			}
+		}
+	}
+}
+
+# 君主垂询（3006）直言 FOR 一方：君主是否采纳按倾向与对 root 的好感加权
+#   采纳：倾向移向 FOR 一方、君主家族与 root 家族关系 +0.1（hd_lc_counsel_taken）、君主好感 +10
+#   不采纳：君主好感 -15
+scripted_effect hd_lc_bloc_counsel_effect = {
+	random_list = {
+		50 = {
+			desc = hd_lc_bloc_counsel_taken
+			modifier = {
+				add = 40
+				hd_lc_favor_tier_trigger = { TIER = $TIER$ }
+			}
+			modifier = {
+				add = -30
+				hd_lc_favor_tier_trigger = { TIER = $OTHER_TIER$ }
+			}
+			modifier = {
+				add = 20
+				scope:hd_lc_ruler = { opinion = { target = root value >= 40 } }
+			}
+			modifier = {
+				add = -20
+				scope:hd_lc_ruler = { opinion = { target = root value < 0 } }
+			}
+			hd_lc_bloc_favor_effect = { TOWARD = $FOR$ VALUE = 10 }
+			hd_lc_house_relation_effect = { WHO = root VALUE = 0.1 REASON = hd_lc_counsel_taken }
+			scope:hd_lc_ruler = {
+				add_opinion = { target = root modifier = hd_lc_bloc_good_counsel_opinion opinion = 10 }
+			}
+		}
+		50 = {
+			desc = hd_lc_bloc_counsel_rebuffed
+			modifier = {
+				add = 40
+				hd_lc_favor_tier_trigger = { TIER = $OTHER_TIER$ }
+			}
+			modifier = {
+				add = -30
+				hd_lc_favor_tier_trigger = { TIER = $TIER$ }
+			}
+			scope:hd_lc_ruler = {
+				add_opinion = { target = root modifier = hd_lc_bloc_unwelcome_counsel_opinion opinion = -15 }
+			}
+		}
+	}
+}
+
+############################################################
+# 3001 择主：拥长 / 拥幼 / 观望
+############################################################
+hd_lc.3001 = {
+	type = character_event
+	title = hd_lc.3001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lc_bloc_mode_trigger = yes }
+				desc = hd_lc.3001.desc_bloc
+			}
+			desc = hd_lc.3001.desc_minister
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_lc_bloc_foe }
+				desc = hd_lc.3001.desc_foe
+			}
+			desc = hd_lc.3001.desc_end
+		}
+	}
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_lc_elder animation = personality_honorable }
+	lower_right_portrait = scope:hd_lc_rival
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		NOT = { hd_lc_is_backer_trigger = { WHO = root } }
+	}
+
+	# 地基收尾（12-14 总控定）：进入第二幕时已向每位盟主排期一次择主，池内权重恢复普通
+	weight_multiplier = {
+		base = 1
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		clear_saved_scope = hd_lc_bloc_foe
+		hd_lc_bloc_find_foe_effect = { SIDE = rival }
+		if = {
+			limit = { NOT = { exists = scope:hd_lc_bloc_foe } }
+			hd_lc_bloc_find_foe_effect = { SIDE = elder }
+		}
+	}
+
+	# 拥长
+	option = {
+		name = hd_lc.3001.a
+		hd_lc_bloc_back_effect = { FOR = scope:hd_lc_elder }
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 30
+			# 拥君随君主倾向，抗君反其道
+			modifier = {
+				add = 60
+				hd_fb_stance_active_trigger = { WHO = root STANCE = yongjun }
+				hd_lc_favor_tier_trigger = { TIER = elder }
+			}
+			modifier = {
+				add = -20
+				hd_fb_stance_active_trigger = { WHO = root STANCE = yongjun }
+				hd_lc_favor_tier_trigger = { TIER = rival }
+			}
+			modifier = {
+				add = 60
+				hd_fb_stance_active_trigger = { WHO = root STANCE = kangjun }
+				hd_lc_favor_tier_trigger = { TIER = rival }
+			}
+			modifier = {
+				add = -20
+				hd_fb_stance_active_trigger = { WHO = root STANCE = kangjun }
+				hd_lc_favor_tier_trigger = { TIER = elder }
+			}
+			# 重臣顺君意
+			modifier = {
+				add = 20
+				hd_lc_bloc_mode_trigger = no
+				hd_lc_favor_tier_trigger = { TIER = elder }
+			}
+			# 利害：母族妻族
+			modifier = {
+				add = 50
+				hd_lc_bloc_interest_trigger = { SON = scope:hd_lc_elder }
+			}
+			modifier = {
+				add = -25
+				hd_lc_bloc_disfavor_trigger = { SON = scope:hd_lc_elder }
+			}
+			# 政敌已押一边：押另一边
+			modifier = {
+				add = 100
+				hd_lc_bloc_foe_backs_trigger = { SIDE = rival }
+			}
+			modifier = {
+				add = -25
+				hd_lc_bloc_foe_backs_trigger = { SIDE = elder }
+			}
+			modifier = {
+				add = 15
+				hd_lc_power_tier_trigger = { TIER = elder_ahead }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = just
+					has_trait = stubborn
+				}
+			}
+		}
+	}
+
+	# 拥幼
+	option = {
+		name = hd_lc.3001.b
+		hd_lc_bloc_back_effect = { FOR = scope:hd_lc_rival }
+		hd_lc_bloc_tension_up_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 60
+				hd_fb_stance_active_trigger = { WHO = root STANCE = yongjun }
+				hd_lc_favor_tier_trigger = { TIER = rival }
+			}
+			modifier = {
+				add = -20
+				hd_fb_stance_active_trigger = { WHO = root STANCE = yongjun }
+				hd_lc_favor_tier_trigger = { TIER = elder }
+			}
+			modifier = {
+				add = 60
+				hd_fb_stance_active_trigger = { WHO = root STANCE = kangjun }
+				hd_lc_favor_tier_trigger = { TIER = elder }
+			}
+			modifier = {
+				add = -20
+				hd_fb_stance_active_trigger = { WHO = root STANCE = kangjun }
+				hd_lc_favor_tier_trigger = { TIER = rival }
+			}
+			modifier = {
+				add = 20
+				hd_lc_bloc_mode_trigger = no
+				hd_lc_favor_tier_trigger = { TIER = rival }
+			}
+			modifier = {
+				add = 50
+				hd_lc_bloc_interest_trigger = { SON = scope:hd_lc_rival }
+			}
+			modifier = {
+				add = -25
+				hd_lc_bloc_disfavor_trigger = { SON = scope:hd_lc_rival }
+			}
+			modifier = {
+				add = 100
+				hd_lc_bloc_foe_backs_trigger = { SIDE = elder }
+			}
+			modifier = {
+				add = -25
+				hd_lc_bloc_foe_backs_trigger = { SIDE = rival }
+			}
+			modifier = {
+				add = 15
+				hd_lc_power_tier_trigger = { TIER = rival_ahead }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = ambitious
+					has_trait = arbitrary
+				}
+			}
+		}
+	}
+
+	# 观望
+	option = {
+		name = hd_lc.3001.c
+		scope:hd_lc_elder = {
+			add_opinion = { target = root modifier = hd_lc_bloc_fence_sitter_opinion opinion = -5 }
+		}
+		scope:hd_lc_rival = {
+			add_opinion = { target = root modifier = hd_lc_bloc_fence_sitter_opinion opinion = -5 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 20
+				has_trait = content
+			}
+			modifier = {
+				add = 15
+				has_trait = craven
+			}
+			modifier = {
+				add = -15
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 15
+				hd_lc_power_tier_trigger = { TIER = even }
+			}
+		}
+	}
+}
+
+############################################################
+# 3002 联名请立（仅集团模式）
+############################################################
+hd_lc.3002 = {
+	type = character_event
+	title = hd_lc.3002.t
+	desc = hd_lc.3002.desc
+	theme = realm
+	override_background = { reference = study }
+	left_portrait = { character = root animation = scheme }
+	right_portrait = { character = scope:hd_lc_bloc_mine animation = personality_honorable }
+	lower_right_portrait = scope:hd_lc_ruler
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_mode_trigger = yes
+		hd_lc_is_backer_trigger = { WHO = root }
+		hd_lc_bloc_both_free_trigger = yes
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+	}
+
+	# 领衔联署：付代价（影响力 100 或威望 100、凝聚力 2），联署家数折成声势，多寡分档
+	option = {
+		name = hd_lc.3002.a
+		trigger = {
+			hd_fb_can_pay_cost_trigger = { INFLUENCE = 100 COHESION = 2 }
+		}
+		hd_fb_pay_cost_effect = { INFLUENCE = 100 COHESION = 2 }
+		custom_tooltip = hd_lc_bloc_tt_cosign
+		hidden_effect = {
+			hd_lc_cosign_effect = { LEADER = root FOR = scope:hd_lc_bloc_mine }
+			if = {
+				limit = { scope:hd_lc_cosign_n >= 5 }
+				hd_lc_change_favor_effect = { TOWARD = scope:hd_lc_bloc_mine VALUE = 12 }
+				hd_lc_change_tension_effect = { VALUE = 8 }
+				hd_fb_action_result_effect = { RESULT = success }
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = hd_lc_bloc_cosign_many_toast
+						left_icon = scope:hd_lc_bloc_mine
+					}
+				}
+			}
+			else_if = {
+				limit = { scope:hd_lc_cosign_n >= 3 }
+				hd_lc_change_favor_effect = { TOWARD = scope:hd_lc_bloc_mine VALUE = 5 }
+				hd_lc_change_tension_effect = { VALUE = 5 }
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = hd_lc_bloc_cosign_some_toast
+						left_icon = scope:hd_lc_bloc_mine
+					}
+				}
+			}
+			else = {
+				hd_lc_change_favor_effect = { TOWARD = scope:hd_lc_bloc_mine VALUE = -5 }
+				hd_lc_change_tension_effect = { VALUE = 3 }
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = hd_lc_bloc_cosign_few_toast
+						left_icon = scope:hd_lc_bloc_mine
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 20
+				hd_fb_cohesion_at_least_trigger = { WHO = root VALUE = 50 }
+			}
+			modifier = {
+				add = 15
+				hd_lc_favored_side_trigger = { WHO = root }
+			}
+			modifier = {
+				add = -15
+				has_trait = content
+			}
+		}
+	}
+
+	# 独自上表
+	option = {
+		name = hd_lc.3002.b
+		hd_lc_bloc_favor_effect = { TOWARD = scope:hd_lc_bloc_mine VALUE = 5 }
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 15
+				has_trait = shy
+			}
+			modifier = {
+				add = 10
+				has_trait = humble
+			}
+		}
+	}
+
+	# 暂缓
+	option = {
+		name = hd_lc.3002.c
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 20
+				has_trait = content
+			}
+			modifier = {
+				add = 15
+				has_trait = patient
+			}
+			modifier = {
+				factor = 2
+				hd_lc_bloc_harmonious_trigger = yes
+			}
+		}
+	}
+}
+
+############################################################
+# 3003 政敌已押对面（仅集团模式）
+############################################################
+hd_lc.3003 = {
+	type = character_event
+	title = hd_lc.3003.t
+	desc = hd_lc.3003.desc
+	theme = intrigue
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:hd_lc_bloc_foe animation = scheme }
+	lower_right_portrait = scope:hd_lc_bloc_theirs
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_mode_trigger = yes
+		hd_lc_is_backer_trigger = { WHO = root }
+		hd_lc_bloc_foe_opposite_trigger = yes
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+		clear_saved_scope = hd_lc_bloc_foe
+		if = {
+			limit = { hd_lc_side_is_trigger = { WHO = root SIDE = elder } }
+			hd_lc_bloc_find_foe_effect = { SIDE = rival }
+		}
+		else = {
+			hd_lc_bloc_find_foe_effect = { SIDE = elder }
+		}
+	}
+
+	# 针锋相对。两盟已是政敌，hd_fb_register_attack_effect 对政敌静默不动作，故不调用，改记两家结怨
+	option = {
+		name = hd_lc.3003.a
+		hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 8 }
+		hd_lc_bloc_tension_up_effect = { VALUE = 6 }
+		scope:hd_lc_bloc_foe = {
+			add_opinion = { target = root modifier = hd_lc_bloc_confronted_opinion opinion = -15 }
+		}
+		hd_lc_bloc_house_pair_effect = { OTHER = scope:hd_lc_bloc_foe VALUE = -0.1 REASON = hd_lc_strife }
+		ai_chance = {
+			base = 35
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = wrathful
+					has_trait = vengeful
+				}
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = brave
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				add = 15
+				hd_lc_side_ahead_trigger = { WHO = root }
+			}
+		}
+	}
+
+	# 暂避锋芒
+	option = {
+		name = hd_lc.3003.b
+		hd_lc_bloc_power_down_effect = { WHO = scope:hd_lc_bloc_mine VALUE = -3 }
+		hd_lc_bloc_tension_down_effect = { VALUE = -3 }
+		scope:hd_lc_bloc_mine = {
+			add_opinion = { target = root modifier = hd_lc_bloc_timid_opinion opinion = -10 }
+		}
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = 15
+				hd_lc_side_behind_trigger = { WHO = root }
+			}
+		}
+	}
+
+	# 借机求和（D1 未公开议和接口，以两家家族关系、好感与紧张度表达）
+	option = {
+		name = hd_lc.3003.c
+		hd_lc_bloc_tension_down_effect = { VALUE = -5 }
+		scope:hd_lc_bloc_foe = {
+			add_opinion = { target = root modifier = hd_lc_bloc_overture_opinion opinion = 15 }
+		}
+		scope:hd_lc_bloc_mine = {
+			add_opinion = { target = root modifier = hd_lc_bloc_timid_opinion opinion = -5 }
+		}
+		hd_lc_bloc_house_pair_effect = { OTHER = scope:hd_lc_bloc_foe VALUE = 0.1 REASON = hd_lc_amity }
+		stress_and_fulfillment_impact = {
+			vengeful = medium_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = forgiving
+					has_trait = calm
+					has_trait = compassionate
+				}
+			}
+			modifier = {
+				add = -10
+				has_trait = vengeful
+			}
+			modifier = {
+				factor = 2
+				hd_lc_bloc_harmonious_trigger = yes
+			}
+		}
+	}
+}
+
+############################################################
+# 3004 公子登门：一位争储者来访许诺
+############################################################
+hd_lc.3004 = {
+	type = character_event
+	title = hd_lc.3004.t
+	desc = {
+		desc = hd_lc.3004.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_lc_bloc_mine }
+				desc = hd_lc.3004.desc_backer
+			}
+			triggered_desc = {
+				trigger = { hd_lc_bloc_mode_trigger = yes }
+				desc = hd_lc.3004.desc_bloc
+			}
+			desc = hd_lc.3004.desc_minister
+		}
+	}
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_lc_bloc_visitor animation = scheme }
+	lower_right_portrait = {
+		character = scope:hd_lc_bloc_mine
+		trigger = { exists = scope:hd_lc_bloc_mine }
+	}
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		NOT = { has_variable = hd_lc_bloc_double_with }
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+		clear_saved_scope = hd_lc_bloc_visitor
+		if = {
+			limit = { exists = scope:hd_lc_bloc_theirs }
+			scope:hd_lc_bloc_theirs = { save_scope_as = hd_lc_bloc_visitor }
+		}
+		else = {
+			random_list = {
+				50 = {
+					modifier = {
+						add = 30
+						hd_lc_power_tier_trigger = { TIER = rival_ahead }
+					}
+					scope:hd_lc_elder = { save_scope_as = hd_lc_bloc_visitor }
+				}
+				50 = {
+					modifier = {
+						add = 30
+						hd_lc_power_tier_trigger = { TIER = elder_ahead }
+					}
+					scope:hd_lc_rival = { save_scope_as = hd_lc_bloc_visitor }
+				}
+			}
+		}
+	}
+
+	# 应允：拥立来访者（已有所拥则改换门庭）
+	option = {
+		name = hd_lc.3004.a
+		if = {
+			limit = { exists = scope:hd_lc_bloc_mine }
+			hd_lc_bloc_switch_effect = { FOR = scope:hd_lc_bloc_visitor OLD = scope:hd_lc_bloc_mine DESERT = -10 }
+		}
+		else = {
+			hd_lc_bloc_back_effect = { FOR = scope:hd_lc_bloc_visitor }
+		}
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				hd_lc_bloc_interest_trigger = { SON = scope:hd_lc_bloc_visitor }
+			}
+			modifier = {
+				add = 30
+				exists = scope:hd_lc_bloc_mine
+				hd_lc_side_behind_trigger = { WHO = root }
+			}
+			modifier = {
+				add = -60
+				hd_lc_bloc_foe_backs_who_trigger = { WHO = scope:hd_lc_bloc_visitor }
+			}
+			modifier = {
+				add = -20
+				exists = scope:hd_lc_bloc_mine
+				NOT = { hd_lc_side_behind_trigger = { WHO = root } }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+					has_trait = fickle
+				}
+			}
+			modifier = {
+				add = -15
+				exists = scope:hd_lc_bloc_mine
+				OR = {
+					has_trait = just
+					has_trait = honest
+				}
+			}
+		}
+	}
+
+	# 谢绝
+	option = {
+		name = hd_lc.3004.b
+		scope:hd_lc_bloc_visitor = {
+			add_opinion = { target = root modifier = hd_lc_bloc_rebuffed_opinion opinion = -10 }
+		}
+		if = {
+			limit = { exists = scope:hd_lc_bloc_mine }
+			scope:hd_lc_bloc_mine = {
+				add_opinion = { target = root modifier = hd_lc_bloc_steadfast_opinion opinion = 10 }
+			}
+			hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 3 }
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				add = 25
+				exists = scope:hd_lc_bloc_mine
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = just
+					has_trait = stubborn
+					has_trait = honest
+				}
+			}
+			modifier = {
+				add = 30
+				hd_lc_bloc_foe_backs_who_trigger = { WHO = scope:hd_lc_bloc_visitor }
+			}
+		}
+	}
+
+	# 两头应承：留 4 年标记给 3005；另有小概率不久即败露
+	option = {
+		name = hd_lc.3004.c
+		scope:hd_lc_bloc_visitor = {
+			add_opinion = { target = root modifier = hd_lc_bloc_courted_opinion opinion = 10 }
+		}
+		custom_tooltip = hd_lc_bloc_tt_double
+		hidden_effect = {
+			set_variable = {
+				name = hd_lc_bloc_double_with
+				value = scope:hd_lc_bloc_visitor
+				years = 4
+			}
+			if = {
+				limit = { exists = scope:hd_lc_bloc_mine }
+				random = {
+					chance = 25
+					trigger_event = { id = hd_lc.3005 days = { 90 300 } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 35
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 15
+				has_trait = fickle
+			}
+			modifier = {
+				add = -10
+				has_trait = honest
+			}
+		}
+	}
+}
+
+############################################################
+# 3005 两头下注败露（需 3004 两头应承的标记，且 root 后来站在了另一边）
+############################################################
+hd_lc.3005 = {
+	type = character_event
+	title = hd_lc.3005.t
+	desc = {
+		desc = hd_lc.3005.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lc_bloc_mode_trigger = yes }
+				desc = hd_lc.3005.desc_bloc
+			}
+			desc = hd_lc.3005.desc_minister
+		}
+	}
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:hd_lc_bloc_mine animation = anger }
+	lower_right_portrait = scope:hd_lc_bloc_dupe
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		exists = var:hd_lc_bloc_double_with
+		var:hd_lc_bloc_double_with = { is_alive = yes }
+		hd_lc_is_contender_trigger = { WHO = var:hd_lc_bloc_double_with }
+		hd_lc_is_backer_trigger = { WHO = root }
+		NOT = { hd_lc_same_side_trigger = { WHO = root OTHER = var:hd_lc_bloc_double_with } }
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+		var:hd_lc_bloc_double_with = { save_scope_as = hd_lc_bloc_dupe }
+		remove_variable = hd_lc_bloc_double_with
+	}
+
+	# 矢口否认：谋略定成败
+	option = {
+		name = hd_lc.3005.a
+		random_list = {
+			40 = {
+				desc = hd_lc.3005.a.success
+				modifier = {
+					add = 20
+					intrigue >= 12
+				}
+				modifier = {
+					add = 20
+					has_trait = deceitful
+				}
+				scope:hd_lc_bloc_dupe = {
+					add_opinion = { target = root modifier = hd_lc_bloc_two_faced_opinion opinion = -10 }
+				}
+			}
+			60 = {
+				desc = hd_lc.3005.a.failure
+				modifier = {
+					add = -20
+					intrigue >= 16
+				}
+				scope:hd_lc_bloc_mine = {
+					add_opinion = { target = root modifier = hd_lc_bloc_two_faced_opinion opinion = -25 }
+				}
+				scope:hd_lc_bloc_dupe = {
+					add_opinion = { target = root modifier = hd_lc_bloc_two_faced_opinion opinion = -20 }
+				}
+				hd_lc_bloc_power_down_effect = { WHO = scope:hd_lc_bloc_mine VALUE = -5 }
+				hd_lc_house_relation_effect = { WHO = root VALUE = -0.1 REASON = hd_lc_strife }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				has_trait = deceitful
+			}
+			modifier = {
+				add = 20
+				intrigue >= 14
+			}
+			modifier = {
+				add = -20
+				has_trait = honest
+			}
+		}
+	}
+
+	# 负荆请罪
+	option = {
+		name = hd_lc.3005.b
+		scope:hd_lc_bloc_mine = {
+			add_opinion = { target = root modifier = hd_lc_bloc_two_faced_opinion opinion = -10 }
+		}
+		scope:hd_lc_bloc_dupe = {
+			add_opinion = { target = root modifier = hd_lc_bloc_two_faced_opinion opinion = -20 }
+		}
+		hd_lc_bloc_power_down_effect = { WHO = scope:hd_lc_bloc_mine VALUE = -3 }
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = honest
+					has_trait = humble
+				}
+			}
+			modifier = {
+				add = -15
+				has_trait = arrogant
+			}
+		}
+	}
+
+	# 索性倒向两头应承过的那一方
+	option = {
+		name = hd_lc.3005.c
+		hd_lc_bloc_switch_effect = { FOR = scope:hd_lc_bloc_dupe OLD = scope:hd_lc_bloc_mine DESERT = -25 }
+		hd_lc_house_relation_effect = { WHO = root VALUE = -0.1 REASON = hd_lc_strife }
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 40
+				hd_lc_side_behind_trigger = { WHO = root }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = fickle
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				add = -40
+				hd_lc_bloc_foe_backs_who_trigger = { WHO = scope:hd_lc_bloc_dupe }
+			}
+		}
+	}
+}
+
+############################################################
+# 3006 君主垂询：直言 / 含糊 / 反问
+############################################################
+hd_lc.3006 = {
+	type = character_event
+	title = hd_lc.3006.t
+	desc = {
+		desc = hd_lc.3006.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lc_favor_tier_trigger = { TIER = elder } }
+				desc = hd_lc.3006.desc_elder
+			}
+			triggered_desc = {
+				trigger = { hd_lc_favor_tier_trigger = { TIER = rival } }
+				desc = hd_lc.3006.desc_rival
+			}
+			desc = hd_lc.3006.desc_none
+		}
+	}
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:hd_lc_ruler animation = thinking }
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		scope:hd_lc_ruler = {
+			is_imprisoned = no
+			NOT = { has_trait = incapable }
+		}
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+	}
+
+	# 直言立长
+	option = {
+		name = hd_lc.3006.a
+		trigger = {
+			NOT = { hd_lc_side_is_trigger = { WHO = root SIDE = rival } }
+		}
+		hd_lc_bloc_counsel_effect = { FOR = scope:hd_lc_elder TIER = elder OTHER_TIER = rival }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 40
+				hd_lc_side_is_trigger = { WHO = root SIDE = elder }
+			}
+			modifier = {
+				add = 20
+				hd_lc_favor_tier_trigger = { TIER = elder }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = honest
+					has_trait = just
+				}
+			}
+		}
+	}
+
+	# 直言立幼
+	option = {
+		name = hd_lc.3006.b
+		trigger = {
+			NOT = { hd_lc_side_is_trigger = { WHO = root SIDE = elder } }
+		}
+		hd_lc_bloc_counsel_effect = { FOR = scope:hd_lc_rival TIER = rival OTHER_TIER = elder }
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				hd_lc_side_is_trigger = { WHO = root SIDE = rival }
+			}
+			modifier = {
+				add = 20
+				hd_lc_favor_tier_trigger = { TIER = rival }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = honest
+					has_trait = ambitious
+				}
+			}
+		}
+	}
+
+	# 反问：善辞令者可行，不担风险，所得也少
+	option = {
+		name = hd_lc.3006.d
+		trigger = {
+			diplomacy >= 12
+		}
+		skill = diplomacy
+		if = {
+			limit = { exists = scope:hd_lc_bloc_mine }
+			hd_lc_bloc_favor_effect = { TOWARD = scope:hd_lc_bloc_mine VALUE = 4 }
+		}
+		hd_lc_bloc_tension_down_effect = { VALUE = -2 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = deceitful
+					has_trait = patient
+				}
+			}
+			modifier = {
+				add = -15
+				has_trait = honest
+			}
+		}
+	}
+
+	# 含糊其辞
+	option = {
+		name = hd_lc.3006.c
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = craven
+					has_trait = content
+					has_trait = shy
+				}
+			}
+		}
+	}
+}
+
+############################################################
+# 3007 清议风向：名士品评诸子（root 须已择主）
+############################################################
+hd_lc.3007 = {
+	type = character_event
+	title = hd_lc.3007.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_lc_bloc_critic }
+				desc = hd_lc.3007.desc_critic
+			}
+			desc = hd_lc.3007.desc_rumor
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_lc_bloc_praised = scope:hd_lc_bloc_mine }
+				desc = hd_lc.3007.desc_with
+			}
+			desc = hd_lc.3007.desc_against
+		}
+	}
+	theme = realm
+	override_background = { reference = feast }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_lc_bloc_praised animation = happiness }
+	lower_right_portrait = {
+		character = scope:hd_lc_bloc_critic
+		trigger = { exists = scope:hd_lc_bloc_critic }
+	}
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		hd_lc_is_backer_trigger = { WHO = root }
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+		# 风向：学识、口才、威望高者占先
+		clear_saved_scope = hd_lc_bloc_praised
+		clear_saved_scope = hd_lc_bloc_scorned
+		random_list = {
+			50 = {
+				modifier = {
+					add = 25
+					scope:hd_lc_elder = { learning > scope:hd_lc_rival.learning }
+				}
+				modifier = {
+					add = 15
+					scope:hd_lc_elder = { diplomacy > scope:hd_lc_rival.diplomacy }
+				}
+				modifier = {
+					add = 15
+					scope:hd_lc_elder = { prestige_level > scope:hd_lc_rival.prestige_level }
+				}
+				scope:hd_lc_elder = { save_scope_as = hd_lc_bloc_praised }
+				scope:hd_lc_rival = { save_scope_as = hd_lc_bloc_scorned }
+			}
+			50 = {
+				modifier = {
+					add = 25
+					scope:hd_lc_rival = { learning > scope:hd_lc_elder.learning }
+				}
+				modifier = {
+					add = 15
+					scope:hd_lc_rival = { diplomacy > scope:hd_lc_elder.diplomacy }
+				}
+				modifier = {
+					add = 15
+					scope:hd_lc_rival = { prestige_level > scope:hd_lc_elder.prestige_level }
+				}
+				scope:hd_lc_rival = { save_scope_as = hd_lc_bloc_praised }
+				scope:hd_lc_elder = { save_scope_as = hd_lc_bloc_scorned }
+			}
+		}
+		# 品题之人：国中有月旦名士（特质 hd_yuedan_mingshi）则取一位，没有则只是坊间风评
+		clear_saved_scope = hd_lc_bloc_critic
+		scope:hd_lc_ruler = {
+			random_courtier = {
+				limit = {
+					has_trait = hd_yuedan_mingshi
+					NOT = { this = root }
+					NOT = { hd_lc_is_contender_trigger = { WHO = this } }
+				}
+				save_scope_as = hd_lc_bloc_critic
+			}
+			if = {
+				limit = { NOT = { exists = scope:hd_lc_bloc_critic } }
+				random_vassal = {
+					limit = {
+						has_trait = hd_yuedan_mingshi
+						NOT = { this = root }
+						NOT = { hd_lc_is_contender_trigger = { WHO = this } }
+					}
+					save_scope_as = hd_lc_bloc_critic
+				}
+			}
+		}
+	}
+
+	# 推波助澜（风向于我有利）：出钱延誉
+	option = {
+		name = hd_lc.3007.a
+		trigger = {
+			scope:hd_lc_bloc_praised = scope:hd_lc_bloc_mine
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		if = {
+			limit = {
+				OR = {
+					has_trait = hd_yuedan_mingshi
+					learning >= 14
+				}
+			}
+			hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 14 }
+		}
+		else = {
+			hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 10 }
+		}
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+			modifier = {
+				add = -25
+				has_trait = greedy
+			}
+		}
+	}
+
+	# 驳其所论（风向于我不利）
+	option = {
+		name = hd_lc.3007.b
+		trigger = {
+			NOT = { scope:hd_lc_bloc_praised = scope:hd_lc_bloc_mine }
+		}
+		hd_lc_bloc_power_down_effect = { WHO = scope:hd_lc_bloc_theirs VALUE = -6 }
+		hd_lc_bloc_tension_up_effect = { VALUE = 5 }
+		if = {
+			limit = { exists = scope:hd_lc_bloc_critic }
+			scope:hd_lc_bloc_critic = {
+				add_opinion = { target = root modifier = hd_lc_bloc_disputed_opinion opinion = -15 }
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = wrathful
+					has_trait = arrogant
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				add = 15
+				learning >= 14
+			}
+		}
+	}
+
+	# 置身事外：风向自成
+	option = {
+		name = hd_lc.3007.c
+		hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_praised VALUE = 4 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = content
+					has_trait = humble
+					has_trait = calm
+				}
+			}
+		}
+	}
+}
+
+############################################################
+# 3008 盟中异议（仅集团模式）：成员家族主张改拥另一方
+############################################################
+hd_lc.3008 = {
+	type = character_event
+	title = hd_lc.3008.t
+	desc = hd_lc.3008.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = disapproval }
+	right_portrait = { character = scope:hd_lc_bloc_dissenter animation = anger }
+	lower_right_portrait = scope:hd_lc_bloc_theirs
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_mode_trigger = yes
+		hd_lc_is_backer_trigger = { WHO = root }
+		hd_lc_bloc_both_free_trigger = yes
+		house.house_confederation ?= {
+			any_confederation_member_house = {
+				NOT = { this = root.house }
+				NOT = { this = scope:hd_lc_ruler.house }
+				house_head ?= {
+					is_alive = yes
+					is_ai = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { hd_lc_is_backer_trigger = { WHO = this } }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+		clear_saved_scope = hd_lc_bloc_dissenter
+		house.house_confederation ?= {
+			random_confederation_member_house = {
+				# 优先：母族或妻族与对方争储者相连的家族
+				limit = {
+					NOT = { this = root.house }
+					NOT = { this = scope:hd_lc_ruler.house }
+					house_head ?= {
+						is_alive = yes
+						is_ai = yes
+						is_adult = yes
+						is_imprisoned = no
+						NOT = { hd_lc_is_backer_trigger = { WHO = this } }
+					}
+					save_temporary_scope_as = hd_lc_bloc_t_h
+					OR = {
+						scope:hd_lc_bloc_theirs.mother ?= { house ?= scope:hd_lc_bloc_t_h }
+						scope:hd_lc_bloc_theirs.primary_spouse ?= { house ?= scope:hd_lc_bloc_t_h }
+					}
+				}
+				alternative_limit = {
+					NOT = { this = root.house }
+					NOT = { this = scope:hd_lc_ruler.house }
+					house_head ?= {
+						is_alive = yes
+						is_ai = yes
+						is_adult = yes
+						is_imprisoned = no
+						NOT = { hd_lc_is_backer_trigger = { WHO = this } }
+					}
+				}
+				house_head = { save_scope_as = hd_lc_bloc_dissenter }
+			}
+		}
+	}
+
+	# 压服：付代价（影响力 50 或威望 50、凝聚力 3）
+	option = {
+		name = hd_lc.3008.a
+		trigger = {
+			hd_fb_can_pay_cost_trigger = { INFLUENCE = 50 COHESION = 3 }
+		}
+		hd_fb_pay_cost_effect = { INFLUENCE = 50 COHESION = 3 }
+		scope:hd_lc_bloc_dissenter = {
+			add_opinion = { target = root modifier = hd_lc_bloc_overruled_opinion opinion = -15 }
+		}
+		hd_lc_bloc_house_pair_effect = { OTHER = scope:hd_lc_bloc_dissenter VALUE = -0.1 REASON = hd_lc_strife }
+		ai_chance = {
+			base = 35
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = arrogant
+					has_trait = stubborn
+					has_trait = wrathful
+				}
+			}
+			modifier = {
+				add = 15
+				hd_lc_side_ahead_trigger = { WHO = root }
+			}
+		}
+	}
+
+	# 让步，改拥另一方
+	option = {
+		name = hd_lc.3008.b
+		hd_lc_bloc_switch_effect = { FOR = scope:hd_lc_bloc_theirs OLD = scope:hd_lc_bloc_mine DESERT = -10 }
+		scope:hd_lc_bloc_dissenter = {
+			add_opinion = { target = root modifier = hd_lc_bloc_heeded_opinion opinion = 15 }
+		}
+		hd_fb_action_result_effect = { RESULT = success }
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 40
+				hd_lc_side_behind_trigger = { WHO = root }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = humble
+					has_trait = fickle
+				}
+			}
+			modifier = {
+				add = -40
+				hd_lc_bloc_foe_backs_who_trigger = { WHO = scope:hd_lc_bloc_theirs }
+			}
+			modifier = {
+				factor = 2
+				hd_lc_bloc_harmonious_trigger = yes
+			}
+		}
+	}
+
+	# 各行其是：异议者自拥另一方，集团人心稍散
+	option = {
+		name = hd_lc.3008.c
+		if = {
+			limit = { hd_lc_is_elder_trigger = { WHO = scope:hd_lc_bloc_theirs } }
+			custom_tooltip = hd_lc_bloc_tt_dissenter_backs_elder
+		}
+		else = {
+			custom_tooltip = hd_lc_bloc_tt_dissenter_backs_rival
+		}
+		hd_lc_add_backer_effect = { WHO = scope:hd_lc_bloc_dissenter FOR = scope:hd_lc_bloc_theirs }
+		hd_lc_bloc_house_pair_effect = { OTHER = scope:hd_lc_bloc_dissenter VALUE = -0.1 REASON = hd_lc_strife }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = content
+					has_trait = calm
+					has_trait = trusting
+				}
+			}
+		}
+	}
+}
+
+############################################################
+# 3009 加码：出钱或出人
+############################################################
+hd_lc.3009 = {
+	type = character_event
+	title = hd_lc.3009.t
+	desc = {
+		desc = hd_lc.3009.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lc_side_behind_trigger = { WHO = root } }
+				desc = hd_lc.3009.desc_behind
+			}
+			triggered_desc = {
+				trigger = { hd_lc_side_ahead_trigger = { WHO = root } }
+				desc = hd_lc.3009.desc_ahead
+			}
+			desc = hd_lc.3009.desc_even
+		}
+	}
+	theme = realm
+	override_background = { reference = study }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_lc_bloc_mine animation = personality_honorable }
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		hd_lc_is_backer_trigger = { WHO = root }
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+	}
+
+	# 出钱（原版 medium_gold_value，约半年收入）
+	option = {
+		name = hd_lc.3009.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 10 }
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				has_trait = generous
+			}
+			modifier = {
+				add = -30
+				has_trait = greedy
+			}
+			modifier = {
+				add = 20
+				NOT = { hd_lc_side_ahead_trigger = { WHO = root } }
+			}
+		}
+	}
+
+	# 出人（集团模式）：盟中子弟入府宿卫，付影响力 75 或威望 75、凝聚力 3
+	option = {
+		name = hd_lc.3009.b
+		trigger = {
+			hd_lc_bloc_mode_trigger = yes
+			hd_fb_can_pay_cost_trigger = { INFLUENCE = 75 COHESION = 3 }
+		}
+		hd_fb_pay_cost_effect = { INFLUENCE = 75 COHESION = 3 }
+		hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 12 }
+		hd_lc_bloc_tension_up_effect = { VALUE = 3 }
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 20
+				NOT = { hd_lc_side_ahead_trigger = { WHO = root } }
+			}
+		}
+	}
+
+	# 出人（重臣模式）：分遣部曲宿卫，三年征兵 -15%
+	option = {
+		name = hd_lc.3009.c
+		trigger = {
+			hd_lc_bloc_mode_trigger = no
+			is_landed = yes
+		}
+		add_character_modifier = {
+			modifier = hd_lc_bloc_retainers_lent_modifier
+			years = 3
+		}
+		hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 10 }
+		hd_lc_bloc_tension_up_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = brave
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				add = 20
+				NOT = { hd_lc_side_ahead_trigger = { WHO = root } }
+			}
+			modifier = {
+				add = -20
+				is_at_war = yes
+			}
+		}
+	}
+
+	# 量力而止
+	option = {
+		name = hd_lc.3009.d
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = content
+					has_trait = greedy
+				}
+			}
+			modifier = {
+				add = 15
+				hd_lc_side_ahead_trigger = { WHO = root }
+			}
+		}
+	}
+}
+
+############################################################
+# 3010 改换门庭：改拥另一方或抽身；占下风时更常出、电脑更愿走
+############################################################
+hd_lc.3010 = {
+	type = character_event
+	title = hd_lc.3010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lc_side_behind_trigger = { WHO = root } }
+				desc = hd_lc.3010.desc_behind
+			}
+			desc = hd_lc.3010.desc_uncertain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lc_bloc_mode_trigger = yes }
+				desc = hd_lc.3010.desc_bloc
+			}
+			desc = hd_lc.3010.desc_minister
+		}
+	}
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:hd_lc_bloc_mine animation = worry }
+	lower_right_portrait = scope:hd_lc_bloc_theirs
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_lc_story_ok_trigger = yes
+		hd_lc_act_is_trigger = { ACT = 2 }
+		hd_lc_bloc_patron_ok_trigger = yes
+		hd_lc_bloc_both_free_trigger = yes
+		hd_lc_is_backer_trigger = { WHO = root }
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 3
+			hd_lc_side_behind_trigger = { WHO = root }
+		}
+		modifier = {
+			factor = 0.3
+			hd_lc_side_ahead_trigger = { WHO = root }
+		}
+	}
+
+	immediate = {
+		hd_lc_load_effect = yes
+		hd_lc_bloc_save_sides_effect = yes
+	}
+
+	# 改拥另一方：原主怀恨，君主家族与本家关系受损
+	option = {
+		name = hd_lc.3010.a
+		hd_lc_bloc_switch_effect = { FOR = scope:hd_lc_bloc_theirs OLD = scope:hd_lc_bloc_mine DESERT = -15 }
+		hd_lc_house_relation_effect = { WHO = root VALUE = -0.1 REASON = hd_lc_strife }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 50
+				hd_lc_side_behind_trigger = { WHO = root }
+			}
+			modifier = {
+				add = 20
+				hd_lc_bloc_interest_trigger = { SON = scope:hd_lc_bloc_theirs }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = fickle
+					has_trait = ambitious
+					has_trait = deceitful
+				}
+			}
+			modifier = {
+				add = -60
+				hd_lc_bloc_foe_backs_who_trigger = { WHO = scope:hd_lc_bloc_theirs }
+			}
+			modifier = {
+				add = -15
+				OR = {
+					has_trait = just
+					has_trait = honest
+				}
+			}
+		}
+	}
+
+	# 抽身而退，两不相帮
+	option = {
+		name = hd_lc.3010.b
+		hd_lc_bloc_withdraw_effect = { OLD = scope:hd_lc_bloc_mine DESERT = -15 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				hd_lc_side_behind_trigger = { WHO = root }
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+		}
+	}
+
+	# 始终如一
+	option = {
+		name = hd_lc.3010.c
+		scope:hd_lc_bloc_mine = {
+			add_opinion = { target = root modifier = hd_lc_bloc_steadfast_opinion opinion = 15 }
+		}
+		hd_lc_bloc_power_up_effect = { WHO = scope:hd_lc_bloc_mine VALUE = 3 }
+		stress_and_fulfillment_impact = {
+			fickle = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				NOT = { hd_lc_side_behind_trigger = { WHO = root } }
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = honest
+					has_trait = stubborn
+					has_trait = brave
+				}
+			}
+		}
+	}
+}

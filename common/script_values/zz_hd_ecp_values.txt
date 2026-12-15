@@ -1,0 +1,371 @@
+﻿# 「帝国的危机」崩溃路径（hd_ecp，2026-12-14）：数值。接口清单 docs/帝国崩溃路径_接口清单.md。
+# 全部现读，不存镜像。
+
+# 当前月序（年 × 12 + 月；照 hd_fb_ally_now_value）。平息起算、看门狗用
+hd_ecp_now_value = {
+	value = current_year
+	multiply = 12
+	add = current_month
+}
+
+# 故事作用域：本步排期或发出以来的月数（看门狗）
+hd_ecp_since_months_value = {
+	value = hd_ecp_now_value
+	subtract = var:hd_ecp_since
+}
+
+# 故事作用域：四条数值回落到 45 以下以来的月数（平息）
+hd_ecp_calm_months_value = {
+	value = hd_ecp_now_value
+	subtract = var:hd_ecp_calm_since
+}
+
+# 人物：废立新君的排序（男子优先，越年少越靠前）
+hd_ecp_new_ruler_order_value = {
+	value = 100
+	subtract = age
+	if = {
+		limit = { is_male = yes }
+		add = 1000
+	}
+}
+
+############################################################
+# 入径打分（故事作用域；只在对应的 hd_ecp_st_pN_possible_trigger 成立时算）
+############################################################
+
+# P1：朝纲；有挟天子的权臣 +15
+hd_ecp_p1_score_value = {
+	value = var:hd_ec_court
+	if = {
+		limit = { hd_court_has_regent_trigger = yes }
+		add = 15
+	}
+}
+
+# P2：民怨；天子本人是民变战争主守方 +10
+hd_ecp_p2_score_value = {
+	value = var:hd_ec_unrest
+	if = {
+		limit = {
+			story_owner = {
+				any_character_war = {
+					primary_defender = prev
+					hd_ec_is_peasant_war_trigger = yes
+				}
+			}
+		}
+		add = 10
+	}
+}
+
+# P3：边患与朝纲中较高者；强藩每多一名 +5（至多 +15）
+hd_ecp_p3_score_value = {
+	value = var:hd_ec_frontier
+	min = var:hd_ec_court
+	story_owner = {
+		add = {
+			value = hd_ecp_strong_gov_count_value
+			subtract = 3
+			multiply = 5
+			min = 0
+			max = 15
+		}
+	}
+}
+
+# P4：朝纲与边患的平均；正有外族入侵 +10
+hd_ecp_p4_score_value = {
+	value = var:hd_ec_court
+	add = var:hd_ec_frontier
+	divide = 2
+	if = {
+		limit = { story_owner = { hd_ecp_has_invader_war_trigger = yes } }
+		add = 10
+	}
+}
+
+# P5：国用与民怨的平均；天子贪暴 +10
+hd_ecp_p5_score_value = {
+	value = var:hd_ec_fiscal
+	add = var:hd_ec_unrest
+	divide = 2
+	if = {
+		limit = { story_owner = { hd_ecp_tyrant_trigger = yes } }
+		add = 10
+	}
+}
+
+############################################################
+# 局面计数（天子作用域）
+############################################################
+
+# 州牧、强藩人数
+hd_ecp_strong_gov_count_value = {
+	value = 0
+	save_temporary_scope_as = hd_ecp_t_v_emp
+	every_vassal = {
+		limit = { hd_ecp_strong_gov_cand_trigger = { EMP = scope:hd_ecp_t_v_emp } }
+		add = 1
+	}
+}
+
+# 州牧、强藩合计军力
+hd_ecp_strong_gov_strength_value = {
+	value = 0
+	save_temporary_scope_as = hd_ecp_t_v_emp
+	every_vassal = {
+		limit = { hd_ecp_strong_gov_cand_trigger = { EMP = scope:hd_ecp_t_v_emp } }
+		add = max_military_strength
+	}
+}
+
+# 治下饥荒县数
+hd_ecp_famine_count_value = {
+	value = 0
+	every_realm_county = {
+		limit = { has_county_modifier = hd_famine_county_modifier }
+		add = 1
+	}
+}
+
+# 实封宗王人数
+hd_ecp_prince_count_value = {
+	value = 0
+	save_temporary_scope_as = hd_ecp_t_v_emp
+	every_vassal = {
+		limit = { hd_ecp_prince_cand_trigger = { EMP = scope:hd_ecp_t_v_emp } }
+		add = 1
+	}
+}
+
+############################################################
+# 失陷的州（头衔作用域：王国级）。天子一系 = title:h_china 的持有者及其治下
+############################################################
+hd_ecp_kingdom_county_count_value = {
+	value = 0
+	every_de_jure_county = { add = 1 }
+}
+hd_ecp_kingdom_county_x2_value = {
+	value = hd_ecp_kingdom_county_count_value
+	multiply = 2
+}
+hd_ecp_kingdom_lost_count_value = {
+	value = 0
+	every_de_jure_county = {
+		limit = {
+			NOT = {
+				holder ?= {
+					OR = {
+						this = title:h_china.holder
+						top_liege = title:h_china.holder
+					}
+				}
+			}
+		}
+		add = 1
+	}
+}
+hd_ecp_kingdom_lost_x3_value = {
+	value = hd_ecp_kingdom_lost_count_value
+	multiply = 3
+}
+
+############################################################
+# 弑君与废立（需 scope:hd_ecp_rg_* / hd_ecp_fl_* 已存，见 zz_hd_ecp_effects.txt）
+############################################################
+
+# 人物（天子）：身边忠于自己的宿卫重臣。挟天子系统的政变同党（hd_court_coup_supporters，在世、在本宫、未囚）每人 1；
+# 天子好感至少 40、反过来也至少 40 的骑士（勇士）每人 1；均至多 4
+hd_ecp_loyal_guard_value = {
+	value = 0
+	save_temporary_scope_as = hd_ecp_t_guard_lord
+	if = {
+		limit = { has_variable_list = hd_court_coup_supporters }
+		every_in_list = {
+			variable = hd_court_coup_supporters
+			limit = {
+				is_alive = yes
+				is_imprisoned = no
+				employer ?= scope:hd_ecp_t_guard_lord
+			}
+			add = 1
+		}
+	}
+	every_knight = {
+		limit = {
+			is_alive = yes
+			is_imprisoned = no
+			opinion = {
+				target = scope:hd_ecp_t_guard_lord
+				value >= 40
+			}
+			reverse_opinion = {
+				target = scope:hd_ecp_t_guard_lord
+				value >= 40
+			}
+		}
+		add = 1
+	}
+	max = 4
+}
+
+# 弑君成功率（不给保底，0~60）：底 5；刺客谋略 ×1.5、武勇 ×0.5；能近身（同宫或内阁）+10；
+# 天子谋略 ×1、武勇 ×0.5 扣除；每名宿卫重臣 −8（身在囚中时不算宿卫，改 +15，被刺客本人收押再 +30）；
+# 天子的应对：增宿卫 −20、移居 −10、先发未成 +10；囚中：示弱乞命 −10、暗通旧部 −20（无可倚之藩 −5）、慨然就死 +20
+hd_ecp_regicide_chance_value = {
+	value = 5
+	scope:hd_ecp_rg_killer = {
+		add = {
+			value = intrigue
+			multiply = 1.5
+		}
+		add = {
+			value = prowess
+			multiply = 0.5
+		}
+		if = {
+			limit = {
+				OR = {
+					employer ?= scope:hd_ecp_rg_victim
+					is_councillor_of = scope:hd_ecp_rg_victim
+				}
+			}
+			add = 10
+		}
+	}
+	scope:hd_ecp_rg_victim = {
+		subtract = intrigue
+		subtract = {
+			value = prowess
+			multiply = 0.5
+		}
+		# 身在囚中：宿卫不在身边，另 +15；正被刺客本人收押再 +30（2026-12-14 修订）
+		if = {
+			limit = { is_imprisoned = no }
+			subtract = {
+				value = hd_ecp_loyal_guard_value
+				multiply = 8
+			}
+		}
+		else = {
+			add = 15
+			if = {
+				limit = { imprisoner ?= scope:hd_ecp_rg_killer }
+				add = 30
+			}
+		}
+	}
+	if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:guard }
+		add = -20
+	}
+	else_if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:beg }
+		add = -10
+	}
+	else_if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:secret_ally }
+		add = -20
+	}
+	else_if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:secret_none }
+		add = -5
+	}
+	else_if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:accept }
+		add = 20
+	}
+	else_if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:flee }
+		add = -10
+	}
+	else_if = {
+		limit = { scope:hd_ecp_rg_resp ?= flag:strike_failed }
+		add = 10
+	}
+	min = 0
+	max = 60
+}
+
+# 先发制人（收捕刺客）成功率 5~75：底 15；天子谋略 ×2；每名宿卫重臣 +8；刺客谋略 ×1.5 扣除
+hd_ecp_arrest_chance_value = {
+	value = 15
+	scope:hd_ecp_rg_victim = {
+		add = {
+			value = intrigue
+			multiply = 2
+		}
+		add = {
+			value = hd_ecp_loyal_guard_value
+			multiply = 8
+		}
+	}
+	scope:hd_ecp_rg_killer = {
+		subtract = {
+			value = intrigue
+			multiply = 1.5
+		}
+	}
+	min = 5
+	max = 75
+}
+
+# 废立成功率 5~90：底 35；发起者是挟天子的权臣 +20；朝纲至少 70 +10；每名宿卫重臣 −5；天子成年且威望等级至少 3 −10；
+# 天子的应对：服软 +30、联络外镇（有可倚之藩 −30，无则 −5）、抗拒 −20
+hd_ecp_feili_chance_value = {
+	value = 35
+	scope:hd_ecp_fl_deposer = {
+		if = {
+			limit = { hd_court_is_regent_trigger = yes }
+			add = 20
+		}
+	}
+	scope:hd_ecp_fl_emperor = {
+		if = {
+			limit = { hd_ec_value_at_least_trigger = { VALUE = court N = 70 } }
+			add = 10
+		}
+		subtract = {
+			value = hd_ecp_loyal_guard_value
+			multiply = 5
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				prestige_level >= 3
+			}
+			add = -10
+		}
+	}
+	if = {
+		limit = { scope:hd_ecp_fl_resp ?= flag:submit }
+		add = 30
+	}
+	else_if = {
+		limit = { scope:hd_ecp_fl_resp ?= flag:ally }
+		add = -30
+	}
+	else_if = {
+		limit = { scope:hd_ecp_fl_resp ?= flag:ally_none }
+		add = -5
+	}
+	else_if = {
+		limit = { scope:hd_ecp_fl_resp ?= flag:resist }
+		add = -20
+	}
+	min = 5
+	max = 90
+}
+
+# 讨篡的军力门槛：新君军力的三成（需 scope:hd_ecp_tc_usurper）
+hd_ecp_taocuan_min_strength_value = {
+	value = scope:hd_ecp_tc_usurper.max_military_strength
+	multiply = 0.3
+}
+
+# 故事作用域：上一条路径收场以来的月数（入径间隔）
+hd_ecp_end_months_value = {
+	value = hd_ecp_now_value
+	subtract = var:hd_ecp_last_end
+}

@@ -1,0 +1,52 @@
+﻿# 权臣（hd_qc，2026-12-14）：秉政·权臣池（hd_qc.1001–1024、1102）用的人物修正。
+# 本地化在 localization/simp_chinese/zz_hd_qc_minister_l_simp_chinese.yml。
+
+# 1002 放君思过：君主迁居别宫（2 年，到期自行消失；1102 迎还时提前移除）
+hd_qc_min_banished_modifier = {
+	icon = prestige_negative
+	diplomacy = -2
+	monthly_prestige = -0.5
+	vassal_opinion = -5
+}
+
+# 1004 外镇起兵：忠于君主的封臣以勤王为名整军（3 年）
+hd_qc_min_qinjun_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+	monthly_prestige = 0.3
+}
+
+# 1006 养士：门客盈门（5 年）
+hd_qc_min_retainers_modifier = {
+	icon = intrigue_positive
+	intrigue = 1
+	diplomacy = 1
+	monthly_prestige = 0.3
+}
+
+# 1006 著书：一家之言（10 年）
+hd_qc_min_treatise_modifier = {
+	icon = learning_positive
+	learning = 1
+	monthly_prestige = 0.5
+}
+
+# 1008 家人骄纵：子弟受责（3 年，挂在被责的家人身上）
+hd_qc_min_reproved_modifier = {
+	icon = prestige_negative
+	monthly_prestige = -0.3
+}
+
+# 1012 出征立威：巡边讲武（3 年）
+hd_qc_min_drilled_modifier = {
+	icon = martial_positive
+	martial = 1
+	monthly_prestige = 0.3
+}
+
+# 1024 旧主遗孤：被权臣厚养于府中（5 年，挂在遗孤身上）
+hd_qc_min_kept_heir_modifier = {
+	icon = intrigue_negative
+	intrigue = -1
+	diplomacy = -1
+}

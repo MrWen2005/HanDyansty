@@ -7,6 +7,7 @@ hd_recommended_starting_resources_effect = {
 			OR = {
 				AND = { game_start_date = 22.11.13 current_date = 22.11.13 }
 				AND = { game_start_date = 89.1.30 current_date = 89.1.30 }
+				AND = { game_start_date = 160.1.26 current_date = 160.1.26 }
 				AND = { game_start_date = 190.1.1 current_date = 190.1.1 }
 				AND = { game_start_date = 218.1.1 current_date = 218.1.1 }
 				AND = { game_start_date = 253.3.1 current_date = 253.3.1 }
@@ -44,6 +45,18 @@ hd_recommended_starting_resources_effect = {
 			hd_character_starting_resource_floors_effect = { WHO = xingye_deng_005 FAME = 2 PRESTIGE = 450 INFLUENCE = 180 }
 			hd_character_starting_resource_floors_effect = { WHO = mi_tang FAME = 1 PRESTIGE = 300 INFLUENCE = 120 }
 			hd_character_starting_resource_floors_effect = { WHO = korean_go_goguryeo_39 FAME = 2 PRESTIGE = 600 INFLUENCE = 240 }
+		}
+		else_if = {
+			limit = { game_start_date = 160.1.26 }
+			# 160 苍天已死剧本：可选四人在前，其余顶层君主在后（2026-12-14 按 160 局面拟）。张角是冒险者，影响力不适用会写日志
+			hd_character_starting_resource_floors_effect = { WHO = liu_zhi FAME = 4 PRESTIGE = 1800 INFLUENCE = 600 }           # 汉桓帝
+			hd_character_starting_resource_floors_effect = { WHO = tan_shi_huai FAME = 3 PRESTIGE = 1500 INFLUENCE = 600 }      # 檀石槐
+			hd_character_starting_resource_floors_effect = { WHO = duan_jiong_2 FAME = 2 PRESTIGE = 600 INFLUENCE = 240 }      # 段颎
+			hd_character_starting_resource_floors_effect = { WHO = zhang_jiao FAME = 1 PRESTIGE = 200 INFLUENCE = 0 }         # 张角
+			hd_character_starting_resource_floors_effect = { WHO = hd_160_ju_che_er FAME = 2 PRESTIGE = 500 INFLUENCE = 200 }  # 居车儿
+			hd_character_starting_resource_floors_effect = { WHO = hd_160_fu_tai FAME = 2 PRESTIGE = 500 INFLUENCE = 200 }     # 夫台
+			hd_character_starting_resource_floors_effect = { WHO = korean_go_goguryeo_35 FAME = 2 PRESTIGE = 500 INFLUENCE = 200 } # 遂成
+			hd_character_starting_resource_floors_effect = { WHO = hd_160_dian_na FAME = 1 PRESTIGE = 300 INFLUENCE = 120 }    # 滇那
 		}
 		else_if = {
 			limit = { game_start_date = 190.1.1 }

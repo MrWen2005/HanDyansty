@@ -1,0 +1,206 @@
+﻿# 人际关系大修·包 B：互动距离按关系分五档（设计稿 docs/人际关系大修_设计_2026-12-14.md §3）
+#
+# 五档：
+#   0 档 君臣（含上级领主链）、宗藩、交战双方、同一宫廷（含客居、囚犯）、对自己 —— 不限（交给引擎，维持原版）
+#   4 档 挚友、结义、亲信/恩主、配偶、爱人/灵魂伴侣、死敌                    —— 不限（引擎也不查）
+#   3 档 近亲、朋友、宿敌、师生（含监护、门下）、世交、客将/主公、盟友；或任一方威望等级 >= 3 —— 700（固定键按 700 判；互动里交给引擎外交距离，不重复查）
+#   2 档 同一最高领主、同一王朝、相识（潜在朋友/潜在宿敌/潜在爱人、任一方握有对方牵制）、领地接壤的统治者；或任一方威望等级 >= 2 —— 350
+#   1 档 陌生人（且双方都声名不显）                                            —— 120
+#
+# 威望即知名度（12-14 boki 定）：取双方中较高的威望等级，2 级起至少按 2 档、3 级起至少按 3 档。
+#   阈值依据见 docs/人际关系大修_实施记录_B.md：本 mod 开局几乎人人停在 1 级，2 级以上只有曹操、袁绍等少数名人。
+#
+# 距离：双方的首都省份，无首都者取所在地；用 squared_distance（地图像素的平方，见原版 script_values/00_distance_values.txt）。
+#   120² = 14400，350² = 122500，700² = 490000。互动里 3 档由引擎外交距离（上限 define 700）把关，包装触发器不再重复算。
+# 关系只看 ACTOR 与 RECIPIENT 两人之间，提示只说远近、不说是哪种关系，不会把亲信等秘密关系透露给第三方。
+# 所有链式取值都用 ?=：这些触发器被 AI 高频求值，一处报错就会刷满日志。
+# 调用：hd_gx_in_range_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient }
+
+# 0 档：维持原版行为（不限距离）
+hd_gx_range_tier0_trigger = {
+	OR = {
+		$ACTOR$ = $RECIPIENT$
+		$ACTOR$ = { target_is_liege_or_above = $RECIPIENT$ }
+		$ACTOR$ = { target_is_vassal_or_below = $RECIPIENT$ }
+		$ACTOR$ = { is_tributary_of_suzerain_or_above = $RECIPIENT$ }
+		$RECIPIENT$ = { is_tributary_of_suzerain_or_above = $ACTOR$ }
+		$ACTOR$ = { is_at_war_with = $RECIPIENT$ }
+		$ACTOR$ = { is_courtier_of = $RECIPIENT$ }
+		$RECIPIENT$ = { is_courtier_of = $ACTOR$ }
+		AND = {
+			exists = $ACTOR$.court_owner
+			$RECIPIENT$.court_owner ?= $ACTOR$.court_owner
+		}
+		$ACTOR$ = { is_foreign_court_or_pool_guest_of = $RECIPIENT$ }
+		$RECIPIENT$ = { is_foreign_court_or_pool_guest_of = $ACTOR$ }
+		$ACTOR$ = { is_imprisoned_by = $RECIPIENT$ }
+		$RECIPIENT$ = { is_imprisoned_by = $ACTOR$ }
+	}
+}
+
+# 4 档：不限距离，且不查引擎外交距离（use_diplomatic_range 用它）
+hd_gx_range_tier4_trigger = {
+	$ACTOR$ = {
+		OR = {
+			has_relation_best_friend = $RECIPIENT$
+			has_relation_blood_brother = $RECIPIENT$
+			has_relation_hd_qx_qinxin = $RECIPIENT$
+			has_relation_hd_qx_zhu = $RECIPIENT$
+			is_consort_of = $RECIPIENT$
+			has_relation_lover = $RECIPIENT$
+			has_relation_soulmate = $RECIPIENT$
+			has_relation_nemesis = $RECIPIENT$
+		}
+	}
+}
+
+# 3 档：700（引擎上限）
+hd_gx_range_tier3_trigger = {
+	OR = {
+		$ACTOR$ = { prestige_level >= 3 }
+		$RECIPIENT$ = { prestige_level >= 3 }
+		hd_gx_range_tier3_rel_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+	}
+}
+
+hd_gx_range_tier3_rel_trigger = {
+	$ACTOR$ = {
+		OR = {
+			is_close_family_of = $RECIPIENT$
+			has_relation_friend = $RECIPIENT$
+			has_relation_rival = $RECIPIENT$
+			has_relation_mentor = $RECIPIENT$
+			has_relation_student = $RECIPIENT$
+			has_relation_guardian = $RECIPIENT$
+			has_relation_ward = $RECIPIENT$
+			has_relation_disciple = $RECIPIENT$
+			has_relation_elder = $RECIPIENT$
+			has_relation_intrigue_mentor = $RECIPIENT$
+			has_relation_intrigue_student = $RECIPIENT$
+			has_relation_hd_gx_shijiao = $RECIPIENT$
+			has_relation_hd_adv_kejiang = $RECIPIENT$
+			has_relation_hd_adv_zhugong = $RECIPIENT$
+			is_allied_to = $RECIPIENT$
+		}
+	}
+}
+
+# 2 档：350
+hd_gx_range_tier2_trigger = {
+	OR = {
+		$ACTOR$ = { prestige_level >= 2 }
+		$RECIPIENT$ = { prestige_level >= 2 }
+		$ACTOR$.top_liege ?= $RECIPIENT$.top_liege
+		AND = {
+			exists = $ACTOR$.dynasty
+			$ACTOR$.dynasty ?= $RECIPIENT$.dynasty
+		}
+		$ACTOR$ = {
+			OR = {
+				has_relation_potential_friend = $RECIPIENT$
+				has_relation_potential_rival = $RECIPIENT$
+				has_relation_potential_lover = $RECIPIENT$
+				has_hook = $RECIPIENT$
+			}
+		}
+		$RECIPIENT$ = { has_hook = $ACTOR$ }
+		# 领地接壤（放最后：引擎判定，比上面几条贵）。陆上接壤；同一领主下的相邻封臣已被「同一最高领主」覆盖
+		AND = {
+			$ACTOR$ = { is_landed = yes }
+			$RECIPIENT$ = { is_landed = yes }
+			$ACTOR$ = { character_is_land_realm_neighbor = $RECIPIENT$ }
+		}
+	}
+}
+
+# 双方锚点省份距离的平方 <= $SQ$。有地者取首都（OR 先判首都），否则取所在地；取不到锚点时判真（宁放勿挡，避免误伤与报错）。
+hd_gx_range_within_trigger = {
+	trigger_if = {
+		limit = {
+			$ACTOR$ = {
+				OR = {
+					AND = {
+						is_landed = yes
+						capital_province ?= { save_temporary_scope_as = hd_gx_rp_a }
+					}
+					location ?= { save_temporary_scope_as = hd_gx_rp_a }
+				}
+			}
+			$RECIPIENT$ = {
+				OR = {
+					AND = {
+						is_landed = yes
+						capital_province ?= { save_temporary_scope_as = hd_gx_rp_r }
+					}
+					location ?= { save_temporary_scope_as = hd_gx_rp_r }
+				}
+			}
+		}
+		scope:hd_gx_rp_a = {
+			squared_distance = {
+				target = scope:hd_gx_rp_r
+				value <= $SQ$
+			}
+		}
+	}
+}
+
+# 统一判定（固定键名）：两人是否在按关系定的距离之内（0/4 档不限；3 档 700；2 档 350；1 档 120）
+hd_gx_in_range_trigger = {
+	trigger_if = {
+		limit = {
+			OR = {
+				hd_gx_range_tier0_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+				hd_gx_range_tier4_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+			}
+		}
+		always = yes
+	}
+	trigger_else_if = {
+		limit = { hd_gx_range_tier3_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+		hd_gx_range_within_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ SQ = 490000 }
+	}
+	trigger_else_if = {
+		limit = { hd_gx_range_tier2_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+		hd_gx_range_within_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ SQ = 122500 }
+	}
+	trigger_else = {
+		hd_gx_range_within_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ SQ = 14400 }
+	}
+}
+
+# 互动 use_diplomatic_range 用：为真时查引擎外交距离（4 档关系不查）。取不到接收者时照常查（原版行为）。
+hd_gx_range_use_engine_trigger = {
+	trigger_if = {
+		limit = { exists = $RECIPIENT$ }
+		NOT = { hd_gx_range_tier4_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+	}
+}
+
+# 互动 is_valid_showing_failures_only 用：失败时只出一行原因，不展开条件（不透露关系种类）。
+# 0/4/3 档直接通过（3 档的 700 由引擎外交距离把关，不重复查）；2 档、1 档调固定键判定。
+hd_gx_range_valid_trigger = {
+	trigger_if = {
+		limit = {
+			exists = $RECIPIENT$
+			NOR = {
+				hd_gx_range_tier0_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+				hd_gx_range_tier4_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+				hd_gx_range_tier3_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+			}
+		}
+		trigger_if = {
+			limit = { hd_gx_range_tier2_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+			custom_tooltip = {
+				text = hd_gx_range_fail_acquaint_tt
+				hd_gx_in_range_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = hd_gx_range_fail_stranger_tt
+				hd_gx_in_range_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+			}
+		}
+	}
+}

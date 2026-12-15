@@ -2157,6 +2157,12 @@ hd_fo_dispatch_spawns_effect = {
 # 开局摆放（docs/佛教东传_开局推导表.md，开局即在的高僧）。
 hd_fo_startup_monks_effect = {
 	if = {
+		limit = { game_start_date = 160.1.26 }
+		# 安世高
+		title:e_han.holder ?= { save_scope_as = hd_fo_receiver }
+		hd_fo_place_monk_effect = { ID = an_shi_gao PLACE = c_luoyang AGE = 42 }
+	}
+	if = {
 		limit = { game_start_date = 190.1.1 }
 		# 安玄
 		title:e_han.holder ?= { save_scope_as = hd_fo_receiver }

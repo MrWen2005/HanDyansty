@@ -109,7 +109,7 @@ murder_scheme_maintenance.1 = {
 				}
 				modifier = {
 					add = -100
-					is_obedient_to = root
+					hd_qx_loyal_to_trigger = { TARGET = root }
 				}
 				modifier = {
 					add = root.ai_vengefulness

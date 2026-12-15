@@ -1210,6 +1210,10 @@ hd_fo_startup_buildings_effect = {
 		hd_fo_start_baimasi_effect = yes # 白马寺
 	}
 	if = {
+		limit = { game_start_date = 160.1.26 }
+		hd_fo_start_baimasi_effect = yes # 白马寺
+	}
+	if = {
 		limit = { game_start_date = 190.1.1 }
 		hd_fo_start_baimasi_effect = yes # 白马寺
 		hd_fo_start_famensi_effect = yes # 法门寺

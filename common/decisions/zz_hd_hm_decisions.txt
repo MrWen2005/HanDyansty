@@ -1,0 +1,141 @@
+﻿# 160 剧本「帝国的危机」第二层：汉末专属事件（hd_hm_）的大节点决议，只给玩家天子。实施记录 docs/160剧本_实施记录_5_汉末专属事件.md。
+# 同一节点也会经年度抽签出事件（电脑天子走那条路，按史实选）；决议让玩家自己挑时机。党锢用天朝循环现成的决议，不另做。
+
+# 诛除宦官（窦武、陈蕃之谋）→ hd_hm.0105
+hd_hm_zhu_huanguan_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	desc = hd_hm_zhu_huanguan_decision_desc
+	selection_tooltip = hd_hm_zhu_huanguan_decision_tooltip
+	confirm_text = hd_hm_zhu_huanguan_decision_confirm
+	sort_order = 80
+
+	is_shown = {
+		game_start_date = 160.1.26
+		is_ai = no
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = zhu }
+		hd_hm_years_trigger = { A = 166 B = 180 }	# 与 hd_hm.0105 的窗口一致
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = hd_hm_zhu_huanguan_tt
+			hd_ec_party_leader_ok_trigger = { G = huanguan N = 15 }
+		}
+		custom_tooltip = {
+			text = hd_hm_zhu_ally_tt
+			OR = {
+				hd_hm_leader_ok_trigger = { G = waiqi }
+				hd_hm_leader_ok_trigger = { G = shizu }
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	effect = {
+		custom_tooltip = hd_hm_zhu_huanguan_decision_effect_tt
+		hidden_effect = {
+			save_scope_value_as = { name = hd_hm_by_decision value = yes }
+			trigger_event = hd_hm.0105
+		}
+	}
+
+	ai_check_interval = 0
+	ai_potential = {
+		always = no
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+# 三道出塞（击鲜卑）→ hd_hm.0303
+hd_hm_chusai_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds"
+	}
+	desc = hd_hm_chusai_decision_desc
+	selection_tooltip = hd_hm_chusai_decision_tooltip
+	confirm_text = hd_hm_chusai_decision_confirm
+	sort_order = 79
+
+	is_shown = {
+		game_start_date = 160.1.26
+		is_ai = no
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = chusai }
+		hd_hm_years_trigger = { A = 170 B = 182 }	# 与 hd_hm.0303 的窗口一致
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = hd_hm_chusai_xianbei_tt
+			hd_hm_xianbei_ok_trigger = yes
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	effect = {
+		custom_tooltip = hd_hm_chusai_decision_effect_tt
+		hidden_effect = {
+			save_scope_value_as = { name = hd_hm_by_decision value = yes }
+			trigger_event = hd_hm.0303
+		}
+	}
+
+	ai_check_interval = 0
+	ai_potential = {
+		always = no
+	}
+	ai_will_do = {
+		base = 0
+	}
+}
+
+# 禁断太平道：直接交给张角线现成的「官府大索」（hd_zj_lie_low_effect）
+hd_hm_jin_tpd_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_prison.dds"
+	}
+	desc = hd_hm_jin_tpd_decision_desc
+	selection_tooltip = hd_hm_jin_tpd_decision_tooltip
+	confirm_text = hd_hm_jin_tpd_decision_confirm
+	sort_order = 78
+	cooldown = { years = 5 }
+
+	is_shown = {
+		game_start_date = 160.1.26
+		is_ai = no
+		hd_hm_valid_trigger = yes
+		hd_zj_founded_trigger = yes
+		hd_zj_risen_trigger = no
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = hd_hm_jin_tpd_counties_tt
+			hd_zj_tpd_county_count_value >= 30
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	effect = {
+		custom_tooltip = hd_hm_suppress_tpd_tt
+		hidden_effect = { hd_hm_suppress_tpd_effect = yes }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 3 }
+	}
+
+	ai_check_interval = 0
+	ai_potential = {
+		always = no
+	}
+	ai_will_do = {
+		base = 0
+	}
+}

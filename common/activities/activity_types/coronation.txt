@@ -1974,7 +1974,7 @@
 										}
 										is_allied_to = scope:host
 										has_any_good_relationship_with_character_trigger = { CHARACTER = scope:host }
-										is_obedient_to = scope:host
+										hd_qx_loyal_to_trigger = { TARGET = scope:host }
 									}
 									opinion = {
 										target = scope:host

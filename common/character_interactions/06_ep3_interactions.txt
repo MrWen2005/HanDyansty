@@ -1,5 +1,6 @@
 ﻿# PLAYER ONLY - AI uses the two separate interactions below this ( Promote/Harm Candidacy)
 influence_candidacy_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = support_candidacy
 	category = interaction_category_succession
 	common_interaction = yes
@@ -94,6 +95,7 @@ influence_candidacy_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { government_has_mechanic = administrative }
 		trigger_if = {
 			limit = {
@@ -1763,6 +1765,7 @@ harm_candidacy_interaction = {
 
 # Ask to Influence Candidacy/request support from another character
 request_appointment_support = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_succession
 	common_interaction = no
 	interface_priority = 175
@@ -1880,6 +1883,7 @@ request_appointment_support = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_in_civil_war = no
 		}
@@ -2569,6 +2573,7 @@ request_appointment_support = {
 # Demand that a vassal switches to admin
 # Note: Do not rename or delete this interaction as its directly referred to in code
 demand_admin_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = demand_admin_interaction
 
@@ -2630,6 +2635,7 @@ demand_admin_interaction = {
 	cooldown_against_recipient = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			NOT = { has_strong_hook = scope:actor }
 			is_at_war = no
@@ -2794,6 +2800,7 @@ demand_admin_interaction = {
 
 # Contest the appointment of another character to a title you have a claim on - AKA Request Re-Appointment
 contest_appointment_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	filter_tags = { admin_governor }
 	common_interaction = yes
@@ -2866,6 +2873,7 @@ contest_appointment_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = { # Stop AI sending this too often
 			limit = {
 				scope:actor = { is_ai = yes }
@@ -3550,6 +3558,7 @@ contest_appointment_interaction = {
 
 # Request a council position from your liege in exchange for influence
 request_council_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface_priority = 119 #listed right after force_onto_council
 	icon = council
@@ -3617,6 +3626,7 @@ request_council_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			NOT = {
@@ -4060,6 +4070,7 @@ request_council_interaction = {
 
 # Transfer a single county (not belonging to a theme) to an already existing governor
 transfer_county_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_transfer_county
 	category = interaction_category_vassal
 	filter_tags = { admin_governor }
@@ -4092,6 +4103,7 @@ transfer_county_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_at_war = no }
 		scope:recipient = {
 			is_adult = yes
@@ -4491,6 +4503,7 @@ transfer_county_interaction = {
 
 # Demand that a family member be made a eunuch
 castrate_child_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = eunuch
 	common_interaction = yes
@@ -4547,6 +4560,7 @@ castrate_child_interaction = {
 	cooldown_against_recipient = { years = 1 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			employs_court_position = court_physician_court_position
 		}
@@ -5036,6 +5050,7 @@ castrate_child_interaction = {
 # recipient = receiver
 # secondary_actor = eunuch
 offer_eunuch_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	ai_min_reply_days = 4
 	ai_max_reply_days = 9
@@ -5082,6 +5097,7 @@ offer_eunuch_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Must be available
 		NOT = {
 			# Must be at peace
@@ -5340,6 +5356,7 @@ offer_eunuch_interaction = {
 
 # Add artifact to Cabinet of Curiosities
 cabinet_of_curiosities_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	common_interaction = yes
 	interface_priority = 60
@@ -5373,6 +5390,7 @@ cabinet_of_curiosities_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# needs to have an artifact to give away
 		scope:actor = {
 			has_any_artifact = yes
@@ -5552,6 +5570,7 @@ cabinet_of_curiosities_interaction = {
 
 # Send an acknowledgment and reward for a governor's good performance
 acknowledge_governor_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	filter_tags = { admin_governor }
 
@@ -5593,6 +5612,7 @@ acknowledge_governor_interaction = {
 	cooldown_against_recipient = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			NOT = {
@@ -5735,6 +5755,7 @@ acknowledge_governor_interaction = {
 
 # Affect Governor's performance / Bolster Governance
 boost_efficiency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	filter_tags = { admin_governor }
 	icon = icon_boost_efficiency
@@ -5772,6 +5793,7 @@ boost_efficiency_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			NOT = { is_at_war_with = scope:recipient }
@@ -6007,6 +6029,7 @@ boost_efficiency_interaction = {
 
 # Affect Governor's performance
 damage_efficiency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	filter_tags = { admin_governor }
 
@@ -6043,6 +6066,7 @@ damage_efficiency_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			NOT = { is_at_war_with = scope:recipient }
@@ -6279,6 +6303,7 @@ damage_efficiency_interaction = {
 
 # Emperor fires Governor - AKA Depose Governor/depose_governor
 governor_removal_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_succession
 	filter_tags = { admin_governor }
 	icon = icon_governor_removal
@@ -6305,6 +6330,7 @@ governor_removal_interaction = {
 	}
 
 is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = { text = WJ_ty_local_deliberation_required scope:recipient = { NOT = { WJ_ty_local_requires_deliberation = { ACTOR = scope:actor } } } }
 		scope:recipient = { WJ_tenure_can_dismiss = { ACTOR = scope:actor } }
 		scope:actor = {
@@ -6802,6 +6828,7 @@ on_accept = {
 
 # Demand Emperor/liege fires target Governor - AKA Request Retirement/request_retirement
 force_governor_removal_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	name = {
 		first_valid = {
 			triggered_desc = {
@@ -6853,6 +6880,7 @@ force_governor_removal_interaction = {
 	}
 
 is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = { text = WJ_ty_local_deliberation_required scope:secondary_recipient = { NOT = { WJ_ty_local_requires_deliberation = { ACTOR = scope:actor } } } }
 		scope:secondary_recipient = { WJ_tenure_can_dismiss = { ACTOR = scope:actor } }
 		scope:actor = {
@@ -7593,6 +7621,7 @@ on_accept = {
 
 # Force Step Down - AKA Force Retirement
 force_step_down_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_force_to_step_down
 	common_interaction = no
 	interface_priority = 135
@@ -7674,6 +7703,7 @@ force_step_down_interaction = {
 	highlighted_reason = HIGHLIGHTED_FORCE_STEP_DOWN_HEIR
 
 is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { WJ_tenure_can_dismiss = { ACTOR = scope:actor } }
 		scope:actor = {
 			is_adult = yes
@@ -8144,6 +8174,7 @@ on_accept = {
 
 # Ask for Governorship / Request a governorship from your liege
 request_governorship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_request_governorship
 	desc = {
@@ -8297,6 +8328,7 @@ request_governorship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_landed = no
@@ -8862,7 +8894,7 @@ noble_family_adoption_interaction = {
 	interface_priority = 25
 
 	desc = noble_family_adoption_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	ai_min_reply_days = 4
 	ai_max_reply_days = 9
@@ -8894,6 +8926,7 @@ noble_family_adoption_interaction = {
 	is_valid = {}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 		}
@@ -10279,7 +10312,7 @@ request_raid_remit_interaction = {
 	interface_priority = 90
 
 	desc = request_raid_remit_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	ai_min_reply_days = 4
 	ai_max_reply_days = 9
@@ -10312,6 +10345,7 @@ request_raid_remit_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			custom_tooltip = {
@@ -10659,6 +10693,7 @@ request_raid_remit_interaction = {
 
 # Request to become co-emperor
 request_co_emperor_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_declare_me_co_emperor
 
@@ -10748,6 +10783,7 @@ request_co_emperor_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			valid_co_emperor_candidate_trigger = { LIEGE = scope:recipient }
 			NOT = { is_at_war_with = scope:recipient }
@@ -11175,6 +11211,7 @@ request_co_emperor_interaction = {
 
 # Request a character to fight a war on your behalf - AKA Summon to War/summon_to_war
 frontier_influence_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 80
 	icon = icon_coax_to_war
@@ -11322,6 +11359,7 @@ frontier_influence_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor != scope:recipient
 		scope:recipient = {
 			is_at_war = no
@@ -11669,6 +11707,7 @@ frontier_influence_war_interaction = {
 
 # House Head requests to landed family member - AKA Request as House Head
 house_head_request_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = house_head_request_interaction
 	category = interaction_category_friendly
 	common_interaction = no
@@ -11725,6 +11764,7 @@ house_head_request_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
 		}
@@ -12243,6 +12283,7 @@ house_head_request_interaction = {
 
 # Request Clergy Support / request_clergy_support
 ep3_hof_ask_for_influence_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_influence_01
 	category = interaction_category_religion
 
@@ -12305,6 +12346,7 @@ ep3_hof_ask_for_influence_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			spiritual_hof_or_realm_priest_superior_recipient_trigger = yes
 			piety >= massive_piety_value
@@ -12960,6 +13002,7 @@ ep3_hof_ask_for_influence_interaction = {
 
 # Ask non-participating governor to join ongoing Faction War
 ep3_join_faction_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = join_faction_war_interaction
 	category = interaction_category_diplomacy
 	common_interaction = yes
@@ -13003,6 +13046,7 @@ ep3_join_faction_war_interaction = {
 	cost = { influence = 150 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_imprisoned = no
 			NOT = { is_at_war_with = liege }
@@ -13211,6 +13255,7 @@ ep3_join_faction_war_interaction = {
 
 # Ask governor to switch sides in ongoing Faction War
 ep3_switch_faction_war_sides_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = switch_faction_war_sides_interaction
 	category = interaction_category_diplomacy
 	common_interaction = yes
@@ -13283,6 +13328,7 @@ ep3_switch_faction_war_sides_interaction = {
 	cost = { influence = 300 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_imprisoned = no
 			is_at_war = yes
@@ -13579,6 +13625,7 @@ ep3_switch_faction_war_sides_interaction = {
 
 # Request Permission to Wage War
 ep3_governor_request_war_permission_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = invasion
 	category = interaction_category_vassal
 	filter_tags = { admin_liege }
@@ -13625,6 +13672,7 @@ ep3_governor_request_war_permission_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { NOT = { has_strong_hook = scope:actor } }
 		scope:actor = {
 			is_at_war = no
@@ -13852,6 +13900,7 @@ ep3_governor_request_war_permission_interaction = {
 
 # Order Mass Arrests
 ep3_mass_arrests_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_abduct
 	category = interaction_category_hostile
 	filter_tags = { admin_house_head }
@@ -13895,6 +13944,7 @@ ep3_mass_arrests_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { exists = involved_activity }
 			is_imprisoned = no

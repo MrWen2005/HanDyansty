@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 call_ally_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	desc = call_ally_interaction_desc
 	interface_priority = 60
@@ -137,6 +138,7 @@ call_ally_interaction = {
 
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 
 		scope:recipient = {
 			is_ruler = yes
@@ -539,6 +541,12 @@ call_ally_interaction = {
 		# hd_fr 家族关系 结束
 		# hd_fu 家族团结度（B1 定义：同族且号召者为族长时按团结度阶段加参战意愿）
 		hd_fu_call_to_arms_modifiers = yes
+		# 2026-12-14 人际关系大修包 A：亲信必应主召
+		modifier = {
+			add = 1000
+			desc = hd_qx_call_ally_reason
+			scope:recipient = { hd_qx_is_qinxin_of_trigger = { ZHU = scope:actor } }
+		}
 
 		modifier = {  # Conquerors do not help anyone but themselves
 			add = -1000
@@ -1114,6 +1122,7 @@ call_ally_interaction = {
 }
 
 join_vassal_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface = interfere_in_war
 	special_interaction = interfere_in_war_interaction
@@ -1158,6 +1167,7 @@ join_vassal_war_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_at_war = no }
 	}
 
@@ -1418,6 +1428,7 @@ join_vassal_war_interaction = {
 }
 
 join_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface = interfere_in_war
 	special_interaction = interfere_in_war_interaction
@@ -1440,6 +1451,7 @@ join_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 
 		# recipient is not in (any) war against your liege(s) or suzerain(s)
 		trigger_if = {
@@ -2021,6 +2033,7 @@ join_war_interaction = {
 	}
 }
 negotiate_alliance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	ai_min_reply_days = 4
 	ai_max_reply_days = 9
@@ -2077,6 +2090,7 @@ negotiate_alliance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_playable_character = yes
 			is_imprisoned = no
@@ -2783,6 +2797,7 @@ negotiate_alliance_interaction = {
 	}
 }
 perk_alliance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	ai_min_reply_days = 4
 	ai_max_reply_days = 9
@@ -2832,6 +2847,7 @@ perk_alliance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor ?= {
 			is_landless_adventurer = no
 		}

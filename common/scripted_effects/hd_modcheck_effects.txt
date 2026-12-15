@@ -32,6 +32,10 @@ hd_modcheck_scan_effect = {
 		limit = { hd_mc_mark_tr_zz_hd_yiguan_triggers_trigger = yes }
 		set_global_variable = hd_mc_ok_tr_zz_hd_yiguan_triggers
 	}
+	if = {	# 10_tgp_natural_disaster_triggers.txt
+		limit = { hd_mc_mark_tr_10_tgp_natural_disaster_triggers_trigger = yes }
+		set_global_variable = hd_mc_ok_tr_10_tgp_natural_disaster_triggers
+	}
 	set_global_variable = { name = hd_mc_tmp_sv_10_tgp_dynastic_cycle_values value = hd_mc_mark_sv_10_tgp_dynastic_cycle_values_value }	# 10_tgp_dynastic_cycle_values.txt
 	if = {
 		limit = { global_var:hd_mc_tmp_sv_10_tgp_dynastic_cycle_values >= 1 }
@@ -56,4 +60,10 @@ hd_modcheck_scan_effect = {
 		set_global_variable = hd_mc_ok_sv_hd_peace_peace_deal_values
 	}
 	remove_global_variable = hd_mc_tmp_sv_hd_peace_peace_deal_values
+	set_global_variable = { name = hd_mc_tmp_sv_tgp_natural_disaster_values value = hd_mc_mark_sv_tgp_natural_disaster_values_value }	# tgp_natural_disaster_values.txt
+	if = {
+		limit = { global_var:hd_mc_tmp_sv_tgp_natural_disaster_values >= 1 }
+		set_global_variable = hd_mc_ok_sv_tgp_natural_disaster_values
+	}
+	remove_global_variable = hd_mc_tmp_sv_tgp_natural_disaster_values
 }

@@ -8,6 +8,7 @@
 
 # A.45/A.46 replacement; costs use request-maocai / native movement bribes.
 wj_request_bizhao_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  icon = mentor
  category = interaction_category_friendly
  interface_priority = 30
@@ -28,7 +29,7 @@ wj_request_bizhao_interaction = {
   scope:actor = { WJ_mufu_owner_eligible = yes }
   scope:recipient = { this != scope:actor is_adult = yes is_female = no WJ_mufu_same_realm = { HOST = scope:actor } }
  }
- is_valid_showing_failures_only = { WJ_mufu_request_valid = yes }
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } WJ_mufu_request_valid = yes } # hd_gx_range was: is_valid_showing_failures_only = { WJ_mufu_request_valid = yes }
  can_send = {
   WJ_mufu_request_valid = yes
   WJ_mufu_selected_empty = yes

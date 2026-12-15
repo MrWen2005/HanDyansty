@@ -1,0 +1,109 @@
+﻿# 学派与主 mod 系统对接（第四期乙）：入口。须与学派 mod 同开
+
+yearly_global_pulse = {
+	on_actions = { hd_sot_compat_yearly }
+}
+
+random_yearly_everyone_pulse = {
+	on_actions = { hd_sot_compat_member_yearly }
+}
+
+# 清议会期事件池：主人、宾客各追加一个子 on_action（主池每项权重 100）
+WJ_qingyi_host_event_selection = {
+	on_actions = { hd_sot_compat_qingyi_events }
+}
+
+WJ_qingyi_guest_event_selection = {
+	on_actions = { hd_sot_compat_qingyi_events }
+}
+
+# 太学两处
+hd_sot_compat_yearly = {
+	effect = {
+		hd_sot_compat_taixue_effect = { COUNTY = c_uuii_p_787 BARONY = b_uuii_p_785 }
+		hd_sot_compat_taixue_effect = { COUNTY = c_uuii_p_867 BARONY = b_uuii_p_866 }
+	}
+}
+
+# 学派中人每年：典籍标学派、月旦评当选的掌门得公开承认、被查禁学派的门人与在野朋党走近
+hd_sot_compat_member_yearly = {
+	trigger = {
+		sot_in_school_trigger = yes
+	}
+	effect = {
+		if = {
+			limit = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+			}
+			sot_master_setup_effect = yes
+		}
+		else = {
+			sot_disciple_setup_effect = yes
+		}
+		# 汉晋典籍记入所在学派的著作
+		every_character_artifact = {
+			limit = {
+				hd_sot_compat_is_classic_trigger = yes
+				NOT = { var:sot_school ?= scope:sot_school }
+			}
+			set_variable = {
+				name = sot_school
+				value = scope:sot_school
+			}
+		}
+		# 月旦评：当选记忆不满一年的掌门
+		if = {
+			limit = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_memory = {
+					has_memory_type = wj_life_yuedan
+					memory_age_years < 1
+				}
+			}
+			add_character_modifier = {
+				modifier = sot_p2_acknowledged_modifier
+				years = 10
+			}
+		}
+		# 朋党：本派被所在朝廷的君主查禁、该朝廷有被青睐之党
+		if = {
+			limit = {
+				exists = var:hd_party_my_court
+				NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+				var:hd_party_my_court = {
+					exists = var:hd_party_favored
+					sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school }
+				}
+			}
+			var:hd_party_my_court = { save_scope_as = sot_ruler }
+			hd_sot_compat_party_leader_effect = { G = huanguan }
+			hd_sot_compat_party_leader_effect = { G = waiqi }
+			hd_sot_compat_party_leader_effect = { G = wuxun }
+			hd_sot_compat_party_leader_effect = { G = shizu }
+			hd_sot_compat_party_leader_effect = { G = hanmen }
+			if = {
+				limit = { any_in_list = { list = hd_sot_compat_leaders } }
+				random_in_list = {
+					list = hd_sot_compat_leaders
+					save_scope_as = hd_sot_compat_leader
+				}
+				random = {
+					chance = 25
+					trigger_event = {
+						id = hd_sot_e.0200
+						days = { 30 300 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# 0 表示本次不出学派事件
+hd_sot_compat_qingyi_events = {
+	random_events = {
+		400 = 0
+		20 = hd_sot_e.0300
+		20 = hd_sot_e.0301
+	}
+}

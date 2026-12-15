@@ -1,4 +1,5 @@
 ﻿sworn_brotherhood_interaction = {
+    use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
     category = interaction_category_diplomacy
     icon = blood_brother
     desc = sworn_brotherhood_interaction_desc
@@ -40,6 +41,7 @@
 
 
     is_valid_showing_failures_only = {
+    	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
         scope:actor = {
             is_imprisoned = no
             is_incapable = no

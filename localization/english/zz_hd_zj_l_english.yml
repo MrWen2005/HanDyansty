@@ -1,0 +1,103 @@
+﻿l_english:
+ # 160 scenario: Zhang Jiao line (hd_zj_). See docs/160剧本_实施记录_4_张角线.md
+
+ hd_zj_camp_taipingdao: "Way of Great Peace"
+ hd_zj_camp_taipingdao_adj: "Way of Great Peace"
+ dynn_title_hd_zj_taiping: "Taiping"
+ dynn_title_hd_zj_taiping_adj: "Taiping"
+
+ camp_purpose_hd_zj_chuandao: "Preachers"
+ camp_purpose_hd_zj_chuandao_effects: "$EFFECT_LIST_BULLET$Discover more [learning|E] [task_contracts|E]\n$EFFECT_LIST_BULLET$Discover slightly more [diplomacy|E] [task_contracts|E]\n$EFFECT_LIST_BULLET$Allows “Healing with Talisman Water” and “Send Disciples to Preach”\n$EFFECT_LIST_BULLET$Unlocks [camp_buildings|E]:\n$BULLET_WITH_TAB$#high [GetDomicileBuilding('baggage_train_scribes').GetName]#!\n$BULLET_WITH_TAB$#high [GetDomicileBuilding('baggage_train_ascetics').GetName]#!\n$BULLET_WITH_TAB$#high [GetDomicileBuilding('camp_fire_nightly_debates').GetName]#!\n\n#WEAK Teach the realm the good Way; let the sick kneel, confess, and drink the talisman water.#!"
+
+ hd_zj_qushuai_modifier: "Taiping Commander"
+ hd_zj_qushuai_modifier_desc: "This character leads a division of the faithful at the command of the Great and Worthy Teacher."
+ hd_zj_dasuo_modifier: "Great Search"
+ hd_zj_dasuo_modifier_desc: "Since the plot was exposed, the commanderies hunt for followers of the Way of Great Peace."
+
+ hd_zj_shoushu_decision: "Receive the Scripture of Great Peace"
+ hd_zj_shoushu_decision_desc: "I still remember that book. I declined it once, thinking the time was not right. Now, seeing the plague and the refugees in the villages, I think it is time to take it up."
+ hd_zj_shoushu_decision_tooltip: "Receive the Scripture of Great Peace and found the Way of Great Peace"
+ hd_zj_shoushu_decision_confirm: "I accept it!"
+ hd_zj_found_tt: "You convert to the Way of Great Peace and gain the Scripture of Great Peace and the nickname “Great and Worthy Teacher”\nYour camp is renamed “Way of Great Peace” and its [camp_purpose|E] becomes “Preachers”\nThe county where your camp stands converts to the Way of Great Peace"
+
+ hd_zj_fushui_decision: "Healing with Talisman Water"
+ hd_zj_fushui_decision_desc: "The sick kneel, confess their faults, and drink the talisman water. Those who recover say it was their faith; those who do not are told their faith was not firm enough. Word spreads, and more come to the camp gate each day."
+ hd_zj_fushui_decision_tooltip: "Offer talisman water in the county where your camp stands, converting it to the Way of Great Peace"
+ hd_zj_fushui_decision_confirm: "Offer the water!"
+ hd_zj_fushui_target_tt: "The county where your camp stands, or a neighboring county, does not yet follow the Way of Great Peace"
+ hd_zj_fushui_effect_tt: "The county where your camp stands (or a neighboring county, if it already converted) may convert to the Way of Great Peace\nLow [popular_opinion|E], low [control|E], famine or a major epidemic make success more likely"
+ hd_zj_fushui_ok_toast: "[hd_zj_target.GetNameNoTier] Converts to the Way of Great Peace"
+ hd_zj_fushui_fail_toast: "[hd_zj_target.GetNameNoTier] Rejects the Talisman Water"
+
+ hd_zj_dizi_decision: "Send Disciples to Preach"
+ hd_zj_dizi_decision_desc: "One man can only walk through so many villages. I choose disciples who speak well and send them out in every direction, teaching them how to heal and how to preach the good Way."
+ hd_zj_dizi_decision_tooltip: "Send a disciple to preach in a county near your camp"
+ hd_zj_dizi_decision_confirm: "Go."
+ hd_zj_dizi_disciple_tt: "Your camp has an adult disciple of the Way of Great Peace with at least #V 8#! [learning|E]"
+ hd_zj_dizi_target_tt: "There is a county near your camp that does not yet follow the Way of Great Peace"
+ hd_zj_dizi_effect_tt: "A disciple travels to a county near your camp and reports back in two to four months\nLow [popular_opinion|E], low [control|E], famine or a major epidemic make success more likely"
+ hd_zj_dizi_ok_toast: "[hd_zj_target.GetNameNoTier] Converts to the Way of Great Peace"
+ hd_zj_dizi_fail_toast: "[hd_zj_target.GetNameNoTier] Turns the Disciple Away"
+ hd_zj_dizi_lost_toast: "The Disciple Returns Empty-Handed"
+
+ hd_zj_qishi_decision: "The Azure Heaven Is Dead"
+ hd_zj_qishi_decision_desc: "The thirty-six divisions are in place and their commanders await the word. Officials in the capital and the provinces fight over power while the starving have nowhere left to go. “The Azure Heaven is dead; the Yellow Heaven shall rise. In the year jiazi, the realm shall know great fortune.” It is time the whole realm heard it."
+ hd_zj_qishi_decision_tooltip: "Rise in arms against the [GetTitleByKey('h_china').GetNameNoTierNoTooltip] Son of Heaven"
+ hd_zj_qishi_decision_confirm: "The Yellow Heaven shall rise!"
+ hd_zj_qishi_county_tt: "At least #V 240#! counties of the realm follow the Way of Great Peace"
+ hd_zj_qishi_fang_tt: "At least #V 36#! divisions have been established (a commandery where the Way of Great Peace holds at least half the counties, and at least #V 3#!, forms a division)"
+ hd_zj_qishi_emperor_tt: "The Son of Heaven is alive and is not you"
+ hd_zj_qishi_effect_tt: "You seize Julu and the Way of Great Peace counties of the Jizhou divisions; your camp disbands and you adopt [celestial_government|E]\nYour realm is named “Taiping”\nThe division commanders each take the Way of Great Peace counties of their division and become your [vassal|E]s\nYou go to war against the Son of Heaven, and every division receives an [army|E]"
+
+ hd_zj.0001.t: "The Book of Great Peace"
+ hd_zj.0001.desc_yuji: "The Daoist stood outside the camp gate a long while before anyone announced him. He called himself [hd_zj_yuji.GetFirstName] of Langya, and said he had walked from the eastern sea with a book for someone able to practice its Way.\n\nHe spread it before me. The silk was old, the clerical script neat. It spoke of Heaven and Earth, yin and yang, of how to make a state flourish, and of how to heal with talisman water. I had read only a few lines when he said, “The book is in your hands; the Way is in you.”\n\nOutside, people were still waiting in line to be healed. I closed the book and thought about how to answer him."
+ hd_zj.0001.desc_self: "The book was found among the belongings of a wandering Daoist. No one knew who he was, only that before he died he kept murmuring the words “great peace.”\n\nThe silk was old, the clerical script neat. It spoke of Heaven and Earth, yin and yang, of how to make a state flourish, and of how to heal with talisman water. I read through the night. At dawn, someone was again at the gate, holding up a sick man.\n\nIt feels as if someone has been waiting for me to decide."
+ hd_zj.0001.a: "I accept it, to teach the realm the good Way."
+ hd_zj.0001.b: "The time is not yet; let it wait."
+ hd_zj.0001.b.tt: "You may later receive the book through the decision “Receive the Scripture of Great Peace”"
+
+ hd_zj.0201.t: "The Clerk at the Gate"
+ hd_zj.0201.desc: "The talisman water cured a few of the sick, and the news spread faster than I expected. This morning a clerk of [hd_zj_target.GetNameNoTier] came to the camp with two runners, saying [hd_zj_official.GetTitledFirstName] had sent him to see what sort of people were gathering here.\n\nHe spoke politely, but his eyes kept straying into the camp. Behind me the disciples were silent, waiting for me to speak."
+ hd_zj.0201.a: "A gift will keep the peace between us."
+ hd_zj.0201.b: "We move the camp and avoid him."
+
+ hd_zj.0301.t: "Establishing the Divisions"
+ hd_zj.0301.desc: "In one commandery, more than half the households now follow the Way. When the villages have a problem, they ask the Way's people first and the county officials second.\n\nI agreed with my disciples to organize the faithful by place: a great division of ten thousand, a lesser one of six or seven thousand, each under its own commander. From now on the faithful are no longer scattered sick and refugees, but people with leaders of their own."
+ hd_zj.0301.a: "So begin the thirty-six divisions."
+ hd_zj.0301.a.tt: "From now on, any commandery where the Way of Great Peace holds at least half the counties (and at least #V 3#!) forms a division; historical commanders join once their division is established"
+
+ hd_zj.0302.t: "A Commander Arrives"
+ hd_zj.0302.desc_fang: "[hd_zj_qs.GetFirstName] came from [hd_zj_qs_fang.GetNameNoTier] with several village elders behind him. He said more than half the households there follow the Way, and they had chosen him to serve the Great and Worthy Teacher.\n\nFrom the way he bowed, I could tell his word carried weight back home."
+ hd_zj.0302.desc_plain: "[hd_zj_qs.GetFirstName] came to the camp and offered to follow the Great and Worthy Teacher and run errands across the land for me.\n\nHe said little, but his manners were impeccable. The camp has one more man I can trust."
+ hd_zj.0302.a: "Good. Walk the good Way with me."
+
+ hd_zj.0401.t: "Tang Zhou's Memorial"
+ hd_zj.0401.desc_open: "The urgent letter from Luoyang arrived at night. I read only the first line and knew something had gone wrong: someone had memorialized the throne and exposed the Way's plans. The informer was [hd_zj_tangzhou.GetFirstName], a disciple from my own camp."
+ hd_zj.0401.desc_ma: "\n\n[hd_zj_mayuanyi.GetFirstName] has been arrested and thrown into prison in Luoyang, and the commanderies are hunting the faithful from the registers. The appointed day has not yet come, but the authorities will not wait."
+ hd_zj.0401.desc_noma: "\n\nThe commanderies are hunting the faithful from the registers. The appointed day has not yet come, but the authorities will not wait."
+ hd_zj.0401.a: "We are exposed. We rise today!"
+ hd_zj.0401.a.tt: "You rise in haste: the [army|E] each division receives is only three-fifths of what was planned"
+ hd_zj.0401.b: "Cut the threads and bide our time."
+ hd_zj.0401.b.tt: "About two-fifths of the Way of Great Peace counties around the capital and in Yuzhou and Yanzhou are purged and return to Classicism\nPreparations for the uprising start over"
+
+ hd_zj.0402.t: "The Yellow Heaven Shall Rise"
+ hd_zj.0402.desc: "On the day the order went out, the faithful of every division bound yellow cloth around their heads. The villagers say it is the color of Earth: the Azure Heaven is dead, and the Yellow Heaven will take its place.\n\nI stood before the camp and watched the disciples raise the banners one by one. From today, the Way of Great Peace is no longer only a way of healing. It will contend with the court for the realm."
+ hd_zj.0402.desc_hasty: "We have been exposed and cannot wait for the appointed day. The order went out overnight, and the faithful hastily bound on their yellow turbans; in some places the soldiers arrived before the people had gathered.\n\nI stood before the camp and watched the disciples raise the banners one by one. Hasty or not, from today the Way of Great Peace will contend with the court for the realm."
+ hd_zj.0402.a: "The Azure Heaven is dead; the Yellow Heaven shall rise!"
+ hd_zj.0402.a.tt: "In two days your camp disbands; you become lord of Julu, your realm is named “Taiping”, and you go to war against the Son of Heaven"
+
+ hd_zj.0404.t: "The Yellow Turbans Rise"
+ hd_zj.0404.desc: "Urgent reports arrive one after another. [hd_news_a.GetTitledFirstName] has raised the faithful of the Way of Great Peace. Everywhere they rose on the same day with yellow cloth on their heads, storming towns and burning offices, and most local officials have fled their posts.\n\nThe messenger says they chant, “The Azure Heaven is dead; the Yellow Heaven shall rise.” I set the report down and remember the villagers who drank talisman water a few years ago."
+ hd_zj.0404.a: "The realm will know much turmoil from this day."
+
+ hd_zj.0501.t: "The Fall of the Han"
+ hd_zj.0501.desc: "The imperial army has lost. Once word spread that [hd_news_b.GetTitledFirstName] had yielded to [hd_news_a.GetTitledFirstName], the provinces stopped waiting for the court's edicts and looked to their own defense. Wherever the Way of Great Peace was followed, yellow banners now fly.\n\nPeople say the Han's virtue of Fire has burned out. Who the realm will belong to next, no one can say."
+ hd_zj.0501.a: "Heaven's Mandate is not constant."
+
+ hd_zj.0502.t: "The Yellow Turbans Scatter"
+ hd_zj.0502.desc: "The army of [hd_news_a.GetTitledFirstName] has been defeated. The imperial troops retake town after town, the commanderies again hunt the faithful from the registers, and overnight the yellow turbans vanish from the villages.\n\nThe court announces a great victory. But the fields lie waste and the people are fewer, and no one can say where the scattered faithful have gone."
+ hd_zj.0502.a: "The rebellion is quelled; its wounds remain."
+
+ hd_zj.0503.t: "The Yellow Turbans Hold Their Ground"
+ hd_zj.0503.desc: "The war dragged on and neither side could destroy the other. At last the court laid down its arms; [hd_news_a.GetTitledFirstName] still holds the counties he seized, and the yellow turbans come and go as before.\n\nThe provincial officials no longer speak of extermination, only of holding their own walls. The realm now has a corner the court cannot reach."
+ hd_zj.0503.a: "The realm is breaking apart."

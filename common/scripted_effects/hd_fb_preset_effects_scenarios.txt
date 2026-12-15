@@ -2167,6 +2167,25 @@ hd_fb_preset_89_effect = {
 	debug_log = HD_FB_PRESET.DONE.89
 }
 
+# ── 160 剧本（开局 160.1.26）──
+hd_fb_preset_160_effect = {
+	# 2026-12-14 按 160 局面拟，宁缺毋滥：不建同盟。同盟的盟主家族须由在世的统治者当族长（hd_fb_preset_leader_house_ok_trigger），
+	# 160 开局汉廷的史实人物几乎都无地（郡守都是虚构人物），五侯、清流、邓氏都凑不成同盟
+	debug_log = HD_FB_PRESET.BLOC_NOT_PLANNED.160_a1
+	# 开局联姻的两家设和睦
+	hd_fb_preset_marriage_effect = yes
+	# 史实家族关系（不满足原版建立门槛的静默跳过，日志可查）
+	# 160_r1 汝南陈氏（陈蕃）— 单超家：敌对（清流与宦官；两家族长多半无地，多半跳过）
+	hd_fb_preset_rel_pick_effect = { SIDE = a WHO = chen_fan_2 }
+	hd_fb_preset_rel_pick_effect = { SIDE = b WHO = shan_chao }
+	hd_fb_preset_rel_set_effect = { RID = 160_r1 LEVEL = rivalry REASON = hd_fb_preset_bad }
+	# 160_r2 段颎家 — 烧当羌（滇那）：敌对
+	hd_fb_preset_rel_pick_effect = { SIDE = a WHO = duan_jiong_2 }
+	hd_fb_preset_rel_pick_effect = { SIDE = b WHO = hd_160_dian_na }
+	hd_fb_preset_rel_set_effect = { RID = 160_r2 LEVEL = rivalry REASON = hd_fb_preset_bad }
+	debug_log = HD_FB_PRESET.DONE.160
+}
+
 # ── 466 剧本（开局 466.1.9）──
 hd_fb_preset_466_effect = {
 	# 2026-12-09 按 466 局面拟，宁缺毋滥：两盟两关系。盟主与成员都取 466 头衔文件里的庄园持有人；族长不在同一顶层君主之下的家族会被静默跳过（日志可查）

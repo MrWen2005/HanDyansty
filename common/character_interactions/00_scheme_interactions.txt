@@ -1,6 +1,7 @@
 ﻿#Character interactions relating to schemes
 
 start_murder_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_murder
 	common_interaction = yes
 	interface_priority = 90
@@ -13,6 +14,8 @@ start_murder_interaction = {
 	send_name = START_SCHEME
 
 	is_shown = {
+		# 2026-12-14 人际关系大修包 A：亲信不对其主发动此类敌对计谋
+		NOT = { scope:puppet_or_actor ?= { hd_qx_is_qinxin_of_trigger = { ZHU = scope:recipient } } }
 		exists = scope:puppet_or_actor
 		scope:recipient != scope:puppet_or_actor
 
@@ -46,6 +49,7 @@ start_murder_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			can_start_scheme = {
 				type = murder
@@ -249,6 +253,7 @@ start_murder_interaction = {
 }
 
 start_abduct = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_abduct
 	interface_priority = 70
 	category = interaction_category_hostile
@@ -268,6 +273,8 @@ start_abduct = {
 	}
 
 	is_shown = {
+		# 2026-12-14 人际关系大修包 A：亲信不对其主发动此类敌对计谋
+		NOT = { scope:puppet_or_actor ?= { hd_qx_is_qinxin_of_trigger = { ZHU = scope:recipient } } }
 		scope:puppet_or_actor ?= {
 			OR = {
 				has_perk = kidnapper_perk  # Scheme unlocked by the Kidnapper Perk
@@ -320,6 +327,7 @@ start_abduct = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			can_start_scheme = {
 				type = abduct
@@ -613,6 +621,7 @@ end_scheme = {
 }
 
 befriend_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_befriend
 	category = interaction_category_friendly
 
@@ -686,6 +695,7 @@ befriend_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			can_start_scheme = {
 				type = befriend
@@ -1064,6 +1074,7 @@ befriend_interaction = {
 }
 
 seduce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_seduce
 	category = interaction_category_friendly
 	interface_priority = 45
@@ -1246,6 +1257,7 @@ seduce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			NOT = { is_at_war_with = scope:recipient }
 			can_start_scheme = {
@@ -1726,6 +1738,7 @@ seduce_interaction = {
 }
 
 court_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_romance
 	category = interaction_category_friendly
 
@@ -1914,6 +1927,7 @@ court_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			NOT = { is_at_war_with = scope:recipient }
 			can_start_scheme = {
@@ -2229,6 +2243,7 @@ court_interaction = {
 }
 
 sway_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_sway
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -2344,6 +2359,7 @@ sway_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			can_start_scheme = {
 				type = sway
@@ -2596,6 +2612,7 @@ sway_interaction = {
 }
 
 learn_language_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_learn_language
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -2661,6 +2678,7 @@ learn_language_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			can_start_scheme = {
 				type = learn_language
@@ -3028,6 +3046,7 @@ learn_language_interaction = {
 
 
 study_faith_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_study_faith
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -3085,6 +3104,7 @@ study_faith_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = {
 			limit = {
 				scope:is_puppet_action ?= yes

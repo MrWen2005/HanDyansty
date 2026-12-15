@@ -1,4 +1,5 @@
 ﻿# Monthly-readiness triggers for the nine historical regional revolts (phase 1).
+# 2026-12-14：160 剧本下窗口改为「起事后第 N 个月」（hd_historical_revolt_window_trigger），其他开局不变。
 #
 # A revolt fires when: the Yellow Turban uprising has begun, its global fired flag is absent,
 # the current date is inside the fixed window, and at least one candidate duchy has a living
@@ -10,6 +11,22 @@ hd_historical_revolt_yellow_turban_started_trigger = {
 	OR = {
 		character:zhang_jiao = { has_character_flag = hd_yellow_turban_rebellion_started }
 		game_start_date >= 184.3.1
+		exists = global_var:hd_zj_qishi_months	# 2026-12-14 160 剧本：太平道已起事（起事者不一定是张角本人）
+	}
+}
+
+# 开窗：160 开局按起事后的月数（global_var:hd_zj_qishi_months，张角线月脉冲递增），偏移 = 原窗口相对 184 年 2 月起事；
+# 其他开局照旧按固定日期（与改动前逐字相同）。2026-12-14 张角线
+hd_historical_revolt_window_trigger = {
+	trigger_if = {
+		limit = { game_start_date = 160.1.26 }
+		exists = global_var:hd_zj_qishi_months
+		global_var:hd_zj_qishi_months >= $FROM$
+		global_var:hd_zj_qishi_months <= $TO$
+	}
+	trigger_else = {
+		current_date >= $START$
+		current_date <= $END$
 	}
 }
 
@@ -18,8 +35,7 @@ hd_historical_revolt_jiaozhi_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_jiaozhi_fired }
 	NOT = { exists = global_var:hd_revolt_jiaozhi_committed }
-	current_date >= 184.6.1
-	current_date <= 186.12.31
+	hd_historical_revolt_window_trigger = { START = 184.6.1 END = 186.12.31 FROM = 4 TO = 34 }
 	exists = title:d_jiaozhi.holder
 	title:d_jiaozhi.holder = { is_alive = yes }
 }
@@ -29,8 +45,7 @@ hd_historical_revolt_beigong_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_beigong_fired }
 	NOT = { exists = global_var:hd_revolt_beigong_committed }
-	current_date >= 184.10.1
-	current_date <= 186.12.31
+	hd_historical_revolt_window_trigger = { START = 184.10.1 END = 186.12.31 FROM = 8 TO = 34 }
 	OR = {
 		exists = title:d_jincheng.holder
 		title:d_jincheng.holder = { is_alive = yes }
@@ -44,8 +59,7 @@ hd_historical_revolt_heishan_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_heishan_fired }
 	NOT = { exists = global_var:hd_revolt_heishan_committed }
-	current_date >= 185.2.1
-	current_date <= 188.12.31
+	hd_historical_revolt_window_trigger = { START = 185.2.1 END = 188.12.31 FROM = 12 TO = 58 }
 	OR = {
 		exists = title:d_changshan.holder
 		title:d_changshan.holder = { is_alive = yes }
@@ -59,8 +73,7 @@ hd_historical_revolt_jiangxia_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_jiangxia_fired }
 	NOT = { exists = global_var:hd_revolt_jiangxia_committed }
-	current_date >= 185.4.1
-	current_date <= 187.12.31
+	hd_historical_revolt_window_trigger = { START = 185.4.1 END = 187.12.31 FROM = 14 TO = 46 }
 	exists = title:d_jiangxia.holder
 	title:d_jiangxia.holder = { is_alive = yes }
 }
@@ -70,8 +83,7 @@ hd_historical_revolt_wangguo_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_wangguo_fired }
 	NOT = { exists = global_var:hd_revolt_wangguo_committed }
-	current_date >= 187.4.1
-	current_date <= 189.12.31
+	hd_historical_revolt_window_trigger = { START = 187.4.1 END = 189.12.31 FROM = 38 TO = 70 }
 	exists = title:d_fufeng.holder
 	title:d_fufeng.holder = { is_alive = yes }
 }
@@ -81,8 +93,7 @@ hd_historical_revolt_zhangchun_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_zhangchun_fired }
 	NOT = { exists = global_var:hd_revolt_zhangchun_committed }
-	current_date >= 187.6.1
-	current_date <= 189.12.31
+	hd_historical_revolt_window_trigger = { START = 187.6.1 END = 189.12.31 FROM = 40 TO = 70 }
 	OR = {
 		exists = title:d_youbeiping.holder
 		title:d_youbeiping.holder = { is_alive = yes }
@@ -98,8 +109,7 @@ hd_historical_revolt_bingzhou_hu_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_bingzhou_hu_fired }
 	NOT = { exists = global_var:hd_revolt_bingzhou_hu_committed }
-	current_date >= 188.3.1
-	current_date <= 190.12.31
+	hd_historical_revolt_window_trigger = { START = 188.3.1 END = 190.12.31 FROM = 49 TO = 82 }
 	OR = {
 		exists = title:d_xihe.holder
 		title:d_xihe.holder = { is_alive = yes }
@@ -113,8 +123,7 @@ hd_historical_revolt_maxiang_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_maxiang_fired }
 	NOT = { exists = global_var:hd_revolt_maxiang_committed }
-	current_date >= 188.6.1
-	current_date <= 190.12.31
+	hd_historical_revolt_window_trigger = { START = 188.6.1 END = 190.12.31 FROM = 52 TO = 82 }
 	OR = {
 		exists = title:d_guanghan.holder
 		title:d_guanghan.holder = { is_alive = yes }
@@ -130,8 +139,7 @@ hd_historical_revolt_yanbaihu_ready_trigger = {
 	hd_historical_revolt_yellow_turban_started_trigger = yes
 	NOT = { exists = global_var:hd_revolt_yanbaihu_fired }
 	NOT = { exists = global_var:hd_revolt_yanbaihu_committed }
-	current_date >= 196.1.1
-	current_date <= 199.12.31
+	hd_historical_revolt_window_trigger = { START = 196.1.1 END = 199.12.31 FROM = 143 TO = 190 }
 	exists = title:d_wujun.holder
 	title:d_wujun.holder = { is_alive = yes }
 }

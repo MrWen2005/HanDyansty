@@ -11,6 +11,7 @@ arrange_marriage_interaction = {
 	special_interaction = arrange_marriage_interaction
 	interface = marriage
 	use_diplomatic_range = {
+		hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = {
 			limit = { exists = scope:secondary_actor.betrothed }
 			NOT = {
@@ -413,6 +414,7 @@ arrange_marriage_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		trigger_if = { limit = { trigger_if = { limit = { exists = scope:secondary_actor.betrothed } NOT = { scope:secondary_actor = { betrothed = scope:secondary_recipient } } } } hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 		#If we're opening this interaction through the interaction menu (i.e. not all scopes exist yet)
 		#This was giving double-warnings about a marry-able character existing so it's commented out for now
 		#custom_description = {
@@ -1194,6 +1196,7 @@ arrange_marriage_interaction = {
 }
 
 marry_off_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_marriage
 	category = interaction_category_diplomacy
 	common_interaction = yes
@@ -1453,6 +1456,7 @@ marry_off_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		#Diplomatic availability & prison
 		scope:secondary_actor = {
 			is_imprisoned = no

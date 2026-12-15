@@ -1,0 +1,143 @@
+﻿# 权臣（hd_qc，2026-12-14）：君主池与余波用的好感修正。add_opinion 时一律另写 opinion = N（这里的 opinion 只作默认值）。
+
+############################################################
+# 君主池
+############################################################
+
+# 权臣对当面发作、反唇相讥的君主
+hd_qc_lord_outburst_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对密谋败露的君主（2002、2003、2006、2009、2012）
+hd_qc_lord_plot_exposed_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对亲自出讨的君主（2008）
+hd_qc_lord_sortie_opinion = {
+	opinion = -40
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}
+
+# 近臣、外镇对倚重自己的君主（2002、2003）
+hd_qc_lord_trusted_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对亲来探病、恳请于他的君主（2007、2010）
+hd_qc_lord_kindness_opinion = {
+	opinion = 15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对冷落、辞婚的君主（2005、2010）
+hd_qc_lord_rebuffed_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣之女（后妃）对君主（2005）
+hd_qc_lord_consort_favor_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+hd_qc_lord_consort_cold_opinion = {
+	opinion = -20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣的接班人对君主（2011）
+hd_qc_lord_promised_opinion = {
+	opinion = 25
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+hd_qc_lord_denied_opinion = {
+	opinion = -25
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+############################################################
+# 余波
+############################################################
+
+# 起兵者对新君（6004）
+hd_qc_after_rebel_opinion = {
+	opinion = -40
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}
+
+# 受新君优容、安抚者对新君（6003、6004）
+hd_qc_after_courted_opinion = {
+	opinion = 25
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 被新君罢斥的旧臣（6003）
+hd_qc_after_dismissed_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 起兵者对旧君（6004 分化）
+hd_qc_after_divided_opinion = {
+	opinion = -20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 旧君对新君（6005）
+hd_qc_after_honored_opinion = {
+	opinion = 30
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}
+hd_qc_after_slighted_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+hd_qc_after_watched_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+hd_qc_after_exiled_opinion = {
+	opinion = -25
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}

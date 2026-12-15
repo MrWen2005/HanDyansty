@@ -1,4 +1,5 @@
 ﻿WJ_fief_designate_duke_heir_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy
  common_interaction = yes icon = heir auto_accept = yes
  needs_confirmation = { always = no }
@@ -6,6 +7,7 @@
  desc = WJ_fief_designate_heir_desc
  is_shown = { WJ_fief_designation_shown = { RANK = 1 } }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   scope:actor.var:wj_rf_owned_title = { WJ_fief_designation_vacant = { RANK = 1 } }
  }
  on_accept = {
@@ -18,6 +20,7 @@
 }
 
 WJ_fief_designate_king_heir_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy
  common_interaction = yes icon = heir auto_accept = yes
  needs_confirmation = { always = no }
@@ -25,6 +28,7 @@ WJ_fief_designate_king_heir_interaction = {
  desc = WJ_fief_designate_heir_desc
  is_shown = { WJ_fief_designation_shown = { RANK = 2 } }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   scope:actor.var:wj_rf_owned_title = { WJ_fief_designation_vacant = { RANK = 2 } }
  }
  on_accept = {
@@ -37,6 +41,7 @@ WJ_fief_designate_king_heir_interaction = {
 }
 
 WJ_fief_dismiss_heir_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy
  common_interaction = yes
  icon = icon_dynasty
@@ -52,7 +57,7 @@ WJ_fief_dismiss_heir_interaction = {
  }
  desc = WJ_fief_dismiss_heir_desc
  is_shown = { WJ_fief_may_dismiss_heir = yes }
- is_valid_showing_failures_only = { WJ_fief_may_dismiss_heir = yes }
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } WJ_fief_may_dismiss_heir = yes } # hd_gx_range was: is_valid_showing_failures_only = { WJ_fief_may_dismiss_heir = yes }
  cost = { prestige = medium_prestige_value influence = major_influence_value }
  on_accept = {
   if = { limit = { WJ_fief_may_dismiss_heir = yes }

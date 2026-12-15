@@ -4,6 +4,7 @@
 # 发射：catalyst_hd_investiture（行为人 = 天子）、catalyst_hd_tributary_gained（全局）
 
 hd_dc_exp_investiture_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = demand_tributary_interaction
 	desc = hd_dc_exp_investiture_interaction_desc
@@ -31,6 +32,7 @@ hd_dc_exp_investiture_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			gold >= hd_dc_exp_investiture_gold
 			NOT = { is_at_war_with = scope:recipient }

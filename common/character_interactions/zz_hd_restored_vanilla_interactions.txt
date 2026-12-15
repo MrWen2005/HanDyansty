@@ -1,6 +1,7 @@
 ﻿# 从原版恢复的交互
 
 study_faith_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_study_faith
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -58,6 +59,7 @@ study_faith_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = {
 			limit = {
 				scope:is_puppet_action ?= yes
@@ -502,6 +504,7 @@ study_faith_interaction = {
 }
 
 purchase_sacred_land_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	icon = purchase_land_interaction
 
@@ -636,6 +639,7 @@ purchase_sacred_land_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			top_liege = this
 			piety_level >= 3

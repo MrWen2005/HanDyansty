@@ -142,7 +142,7 @@ hd_warlord_declare_decision = {
 		}
 		modifier = {
 			factor = 0
-			is_obedient_to = liege
+			hd_qx_loyal_to_trigger = { TARGET = liege }
 		}
 	}
 }

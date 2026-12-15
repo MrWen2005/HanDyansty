@@ -1,0 +1,253 @@
+﻿# 更多自然灾害（hd_nd）效果。设计见 docs/更多自然灾害_设计_2026-12-14.md。
+# $TYPE$：bushfire / landslide / snowstorm / sandstorm / avalanche / coastal_earthquake / volcanic_eruption
+# 局势键 natural_disaster_$TYPE$、进行中列表 ongoing_$TYPE$s、区域 hd_nd_$TYPE$_*_region 都按这个拼接。
+
+# 在该灾害的区域里挑震中县并生成局势。选县照原版 spawn_earthquake_in_region_effect。
+hd_nd_spawn_in_region_effect = {
+	random_county_in_region = {
+		region = hd_nd_$TYPE$_region
+		limit = {
+			prosperity_level >= 10
+			NOT = { any_county_situation = { situation_type = natural_disaster_$TYPE$ } }
+		}
+		alternative_limit = {
+			prosperity_level >= 5
+			NOT = { any_county_situation = { situation_type = natural_disaster_$TYPE$ } }
+		}
+		alternative_limit = {
+			prosperity_level >= 2
+			NOT = { any_county_situation = { situation_type = natural_disaster_$TYPE$ } }
+		}
+		alternative_limit = {
+			NOT = { any_county_situation = { situation_type = natural_disaster_$TYPE$ } }
+		}
+		weight = {
+			base = 1
+			# 野火按地形加权（其他灾害这三个区域为空）
+			modifier = {
+				title_province = { geographical_region = hd_nd_$TYPE$_w15_region }
+				factor = 1.5
+			}
+			modifier = {
+				title_province = { geographical_region = hd_nd_$TYPE$_w075_region }
+				factor = 0.75
+			}
+			modifier = {
+				title_province = { geographical_region = hd_nd_$TYPE$_w05_region }
+				factor = 0.5
+			}
+			# 分散：同王国、同公爵领、同县已有同类灾害时降低
+			modifier = {
+				save_temporary_scope_as = county_temp
+				any_in_global_list = {
+					variable = ongoing_$TYPE$s
+					var:epicenter_county.kingdom ?= scope:county_temp.kingdom
+				}
+				factor = 0.5
+			}
+			modifier = {
+				save_temporary_scope_as = county_temp
+				any_in_global_list = {
+					variable = ongoing_$TYPE$s
+					var:epicenter_county.duchy ?= scope:county_temp.duchy
+				}
+				factor = 0.5
+			}
+			modifier = {
+				save_temporary_scope_as = county_temp
+				any_in_global_list = {
+					variable = ongoing_$TYPE$s
+					var:epicenter_county ?= scope:county_temp
+				}
+				factor = 0.1
+			}
+		}
+		hd_nd_spawn_in_county_effect = { TYPE = $TYPE$ COUNTY = this }
+	}
+}
+
+# 在指定县生成局势：震中加相邻县，严重度 1–3，受重区（下限 2）和轻区（上限 2）约束。
+# 照原版 spawn_earthquake_in_county_effect。
+hd_nd_spawn_in_county_effect = {
+	$COUNTY$ = { save_scope_as = epicenter_county }
+
+	start_situation = {
+		type = natural_disaster_$TYPE$
+		save_scope_as = situation
+	}
+
+	scope:situation ?= {
+		set_situation_center_province = scope:epicenter_county.title_province
+		add_to_global_variable_list = {
+			name = ongoing_$TYPE$s
+			target = this
+		}
+		set_variable = {
+			name = fatalities
+			value = 0
+		}
+		save_scope_value_as = {
+			name = min_severity
+			value = {
+				value = 1
+				if = {
+					limit = { scope:epicenter_county.title_province = { geographical_region = hd_nd_$TYPE$_heavy_region } }
+					value = 2
+				}
+			}
+		}
+		save_scope_value_as = {
+			name = max_severity
+			value = {
+				value = 3
+				if = {
+					limit = { scope:epicenter_county.title_province = { geographical_region = hd_nd_$TYPE$_light_region } }
+					value = 2
+				}
+			}
+		}
+		set_variable = {
+			name = severity
+			value = {
+				add = {
+					fixed_range = {
+						min = 1
+						max = 3
+					}
+					min = scope:min_severity
+					max = scope:max_severity
+				}
+			}
+		}
+		set_variable = {
+			name = epicenter_county
+			value = scope:epicenter_county
+		}
+
+		situation_sub_region:disaster_area = { add_dejure_title_to_sub_region = scope:epicenter_county }
+		scope:epicenter_county = {
+			every_neighboring_county = {
+				save_temporary_scope_as = neighbouring_county
+				scope:situation.situation_sub_region:disaster_area = { add_dejure_title_to_sub_region = scope:neighbouring_county }
+				clear_saved_scope = neighbouring_county
+			}
+		}
+		log_natural_disaster = "started"
+	}
+}
+
+# 冲击：给灾区各县加修正、扣控制力和省份规模。照原版 natural_disaster_impact_effect 的地震分支。
+# 由 10_dlc_tgp_natural_disaster_scripted_effects.txt 的 natural_disaster_impact_effect 按类型调用。
+hd_nd_impact_effect = {
+	every_situation_county = {
+		custom = every_disaster_county_custom
+		change_county_control = natural_disaster_earthquake_control_loss_value
+		every_county_province = {
+			limit = { has_holding = yes }
+			change_province_size_progress = natural_disaster_province_size_loss_value
+		}
+		if = {
+			limit = { scope:situation.var:severity >= 2.5 }
+			add_county_modifier = {
+				modifier = hd_nd_$TYPE$_3_county_modifier
+				duration_desc = until_the_disaster_is_over
+				years = 25
+			}
+			hidden_effect = {
+				title_province.barony.trade_market = {
+					add_trade_market_modifier = {
+						modifier = gdp_natural_disaster_3_trade_modifier
+						duration_desc = until_the_disaster_is_over
+						years = 25
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:situation.var:severity >= 1.5 }
+			add_county_modifier = {
+				modifier = hd_nd_$TYPE$_2_county_modifier
+				duration_desc = until_the_disaster_is_over
+				years = 25
+			}
+			hidden_effect = {
+				title_province.barony.trade_market = {
+					add_trade_market_modifier = {
+						modifier = gdp_natural_disaster_2_trade_modifier
+						duration_desc = until_the_disaster_is_over
+						years = 25
+					}
+				}
+			}
+		}
+		else = {
+			add_county_modifier = {
+				modifier = hd_nd_$TYPE$_1_county_modifier
+				duration_desc = until_the_disaster_is_over
+				years = 25
+			}
+			hidden_effect = {
+				title_province.barony.trade_market = {
+					add_trade_market_modifier = {
+						modifier = gdp_natural_disaster_1_trade_modifier
+						duration_desc = until_the_disaster_is_over
+						years = 25
+					}
+				}
+			}
+		}
+	}
+}
+
+# 去掉某县身上全部 21 个新灾害修正（离开灾区、汉晋救灾清灾用）。作用域：县。
+hd_nd_remove_county_modifiers_effect = {
+	remove_county_modifier = hd_nd_bushfire_1_county_modifier
+	remove_county_modifier = hd_nd_bushfire_2_county_modifier
+	remove_county_modifier = hd_nd_bushfire_3_county_modifier
+	remove_county_modifier = hd_nd_landslide_1_county_modifier
+	remove_county_modifier = hd_nd_landslide_2_county_modifier
+	remove_county_modifier = hd_nd_landslide_3_county_modifier
+	remove_county_modifier = hd_nd_snowstorm_1_county_modifier
+	remove_county_modifier = hd_nd_snowstorm_2_county_modifier
+	remove_county_modifier = hd_nd_snowstorm_3_county_modifier
+	remove_county_modifier = hd_nd_sandstorm_1_county_modifier
+	remove_county_modifier = hd_nd_sandstorm_2_county_modifier
+	remove_county_modifier = hd_nd_sandstorm_3_county_modifier
+	remove_county_modifier = hd_nd_avalanche_1_county_modifier
+	remove_county_modifier = hd_nd_avalanche_2_county_modifier
+	remove_county_modifier = hd_nd_avalanche_3_county_modifier
+	remove_county_modifier = hd_nd_coastal_earthquake_1_county_modifier
+	remove_county_modifier = hd_nd_coastal_earthquake_2_county_modifier
+	remove_county_modifier = hd_nd_coastal_earthquake_3_county_modifier
+	remove_county_modifier = hd_nd_volcanic_eruption_1_county_modifier
+	remove_county_modifier = hd_nd_volcanic_eruption_2_county_modifier
+	remove_county_modifier = hd_nd_volcanic_eruption_3_county_modifier
+}
+
+# 重灾引发饥荒（设计 §7.3）。在局势冲击阶段 on_start 里调用（scope:situation 已由引擎给出）。
+# $HEAVY$：严重度 ≥2.5 时的概率；$MEDIUM$：≥1.5 时的概率。饥荒用汉晋现成的 spawn_famine_in_kingdom_effect。
+hd_nd_famine_roll_effect = {
+	scope:situation = {
+		if = {
+			limit = { var:severity >= 2.5 }
+			random = {
+				chance = $HEAVY$
+				hd_nd_start_famine_effect = yes
+			}
+		}
+		else_if = {
+			limit = { var:severity >= 1.5 }
+			random = {
+				chance = $MEDIUM$
+				hd_nd_start_famine_effect = yes
+			}
+		}
+	}
+}
+
+hd_nd_start_famine_effect = {
+	var:epicenter_county.kingdom ?= {
+		save_scope_as = hd_nd_famine_kingdom
+		spawn_famine_in_kingdom_effect = { KINGDOM = scope:hd_nd_famine_kingdom }
+	}
+}

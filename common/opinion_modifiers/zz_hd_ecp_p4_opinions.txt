@@ -1,0 +1,124 @@
+﻿# 「帝国的危机」崩溃路径 P4（hd_ecp_p4_）与余波（hd_ecp_after_）：好感修正。2026-12-14。
+# add_opinion 时照写 opinion = N（见接口清单）；这里的数值只是默认。
+
+############################################################
+# P4
+############################################################
+
+# 召之入京：被天子召入京师的宗王对天子（4001，5 年）
+hd_ecp_p4_summoned_opinion = {
+	opinion = 20
+	years = 5
+}
+
+# 见疏于朝：未被召、或被切责的宗王对天子（4001、4004，5 年）
+hd_ecp_p4_slighted_opinion = {
+	opinion = -15
+	years = 5
+}
+
+# 擅入京师：另一王对入京秉政之王（4012，10 年）
+hd_ecp_p4_usurped_court_opinion = {
+	opinion = -20
+	years = 10
+}
+
+# 殊礼之恩：受天子殊礼或援手的宗王对天子（4002、4003，5 年）
+hd_ecp_p4_honored_opinion = {
+	opinion = 20
+	years = 5
+}
+
+# 密诏之托：奉天子密诏起兵的宗王对天子（4002，5 年）
+hd_ecp_p4_secret_edict_opinion = {
+	opinion = 20
+	years = 5
+}
+
+# 天子弃我：天子转助对手时，被弃的宗王对天子（4003，10 年）。4004、4013 据此认定引异族兵为援的是谁
+hd_ecp_p4_betrayed_opinion = {
+	opinion = -30
+	years = 10
+}
+
+# 削我属籍：被宣告交通异族的宗王对天子（4004，15 年）
+hd_ecp_p4_disowned_opinion = {
+	opinion = -40
+	years = 15
+}
+
+# 遣使相结：异族君主对来结援的宗王或天子（4004，5 年）
+hd_ecp_p4_courted_opinion = {
+	opinion = 20
+	years = 5
+}
+
+# 应召之援：宗王对应召助战的异族君主（4013，10 年）
+hd_ecp_p4_ally_opinion = {
+	opinion = 25
+	years = 10
+}
+
+# 册封之恩：受天子册封羁縻的异族君主对天子（4005，5 年）
+hd_ecp_p4_recognized_opinion = {
+	opinion = 15
+	years = 5
+}
+
+# 扶立之德：被异族君主扶立的宗王对其（4014，10 年）
+hd_ecp_p4_installed_opinion = {
+	opinion = 30
+	years = 10
+}
+
+# 逊位之诏：入主的宗王对逊位的旧天子（4011，10 年）
+hd_ecp_p4_abdicated_opinion = {
+	opinion = 20
+	years = 10
+}
+
+############################################################
+# 余波
+############################################################
+
+# 不绝其祀：前朝宗室对新朝天子（6001，15 年）
+hd_ecp_after_spared_opinion = {
+	opinion = 20
+	years = 15
+}
+
+# 监护居之：前朝宗室对新朝天子（6001，10 年）
+hd_ecp_after_watched_opinion = {
+	opinion = -15
+	years = 10
+}
+
+# 厚礼相留：旧臣对留用他的君主（6002，10 年）
+hd_ecp_after_retained_opinion = {
+	opinion = 20
+	years = 10
+}
+
+# 罢黜不用：旧臣对罢黜他的君主（6002，10 年）
+hd_ecp_after_dismissed_opinion = {
+	opinion = -20
+	years = 10
+}
+
+# 遣使通好：北方之主对偏安的天子（6003，5 年）
+hd_ecp_after_envoy_opinion = {
+	opinion = 15
+	years = 5
+}
+
+# 论功行赏：受赏之臣对天子（6004，5 年）
+hd_ecp_after_rewarded_opinion = {
+	opinion = 15
+	years = 5
+}
+
+# 严加督责：受督责之臣对天子（6004，5 年）
+hd_ecp_after_reproved_opinion = {
+	opinion = -10
+	years = 5
+}

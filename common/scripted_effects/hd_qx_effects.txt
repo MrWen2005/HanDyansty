@@ -1,0 +1,115 @@
+﻿# 人际关系大修·包 A：亲信效果（设计稿 docs/人际关系大修_设计_2026-12-14.md §2）
+# 参数一律传具名作用域（scope:xxx），不要传 root/prev/this：效果内部会切换作用域。
+
+# 结成亲信：$ZHU$ 引 $QX$ 为亲信。设关系后双方各持一份秘密（照原版 00_debug_interactions 的 lover_secret 写法）。
+# $REASON$：关系理由键（hd_qx_reason_ziran / hd_qx_reason_yinwei）。
+hd_qx_form_effect = {
+	$ZHU$ = {
+		set_relation_hd_qx_qinxin = {
+			target = $QX$
+			reason = $REASON$
+		}
+	}
+	hidden_effect = {
+		$QX$ = {
+			if = {
+				limit = {
+					NOT = {
+						any_secret = {
+							type = secret_hd_qx
+							secret_target = $ZHU$
+						}
+					}
+				}
+				add_secret = {
+					type = secret_hd_qx
+					target = $ZHU$
+				}
+			}
+		}
+		$ZHU$ = {
+			if = {
+				limit = {
+					NOT = {
+						any_secret = {
+							type = secret_hd_qx
+							secret_target = $QX$
+						}
+					}
+				}
+				add_secret = {
+					type = secret_hd_qx
+					target = $QX$
+				}
+			}
+		}
+	}
+}
+
+# 心寒：$ZHU$ 背弃了亲信 $QX$，其余亲信对主好感下降。$QX$ 正在死去（被主处决、杀死）时只做这一步。
+hd_qx_xinhan_effect = {
+	$ZHU$ = {
+		every_relation = {
+			type = hd_qx_qinxin
+			limit = {
+				this != $QX$
+				this != root	# on_death 里 root 是正在死去的人
+				is_alive = yes
+			}
+			custom = hd_qx_other_qinxin_list
+			add_opinion = {
+				target = $ZHU$
+				modifier = hd_qx_xinhan_opinion
+				opinion = -25
+			}
+		}
+	}
+}
+
+# 主的背弃：$ZHU$ 监禁、夺爵 $QX$，或杀其近亲（$QX$ 在世）。
+# 关系解除（秘密随之失效）；亲信转为宿敌并记恨；主的其余亲信心寒；双方收到消息。
+# 消息文本读 scope:hd_qx_b_zhu / scope:hd_qx_b_qx，由本效果自己存。
+hd_qx_betrayal_effect = {
+	$ZHU$ = { save_scope_as = hd_qx_b_zhu }
+	$QX$ = { save_scope_as = hd_qx_b_qx }
+	hd_qx_xinhan_effect = {
+		ZHU = scope:hd_qx_b_zhu
+		QX = scope:hd_qx_b_qx
+	}
+	scope:hd_qx_b_zhu = {
+		if = {
+			limit = { has_relation_hd_qx_qinxin = scope:hd_qx_b_qx }
+			remove_relation_hd_qx_qinxin = scope:hd_qx_b_qx
+		}
+	}
+	scope:hd_qx_b_qx = {
+		add_opinion = {
+			target = scope:hd_qx_b_zhu
+			modifier = hd_qx_beiqi_opinion
+			opinion = -60
+		}
+		if = {
+			limit = { can_set_relation_rival_trigger = { CHARACTER = scope:hd_qx_b_zhu } }
+			set_relation_rival = {
+				target = scope:hd_qx_b_zhu
+				reason = hd_qx_beiqi_reason
+			}
+		}
+	}
+	scope:hd_qx_b_zhu = {
+		send_interface_message = {
+			type = event_generic_bad_text
+			title = hd_qx_betrayal_msg_zhu
+			desc = hd_qx_betrayal_msg_zhu_desc
+			left_icon = scope:hd_qx_b_qx
+		}
+	}
+	scope:hd_qx_b_qx = {
+		send_interface_message = {
+			type = event_generic_bad_text
+			title = hd_qx_betrayal_msg_qx
+			desc = hd_qx_betrayal_msg_qx_desc
+			left_icon = scope:hd_qx_b_zhu
+		}
+	}
+}

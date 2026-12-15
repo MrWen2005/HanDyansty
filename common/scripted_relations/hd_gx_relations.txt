@@ -1,0 +1,9 @@
+﻿# 人际关系大修·包 C：世交（设计稿 docs/人际关系大修_设计_2026-12-14.md §1、§4）
+# 双向公开关系。朋友（含挚友）的近亲自动与之结为世交；朋友关系解除、朋友去世后世交仍在。
+# 好感直接写在关系上（持有者对对方），不另设好感修正。
+# 结成与延续见 common/scripted_effects/hd_gx_effects.txt；成为宿敌/死敌时由 on_action 解除。
+
+hd_gx_shijiao = {
+	corresponding = hd_gx_shijiao
+	opinion = 10
+}

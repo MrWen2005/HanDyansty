@@ -1,0 +1,215 @@
+﻿# 人际关系大修·包 A：亲信的养成、主死/被囚反应、主的背弃（设计稿 docs/人际关系大修_设计_2026-12-14.md §2）
+# 监禁、夺爵、处决的挂接全走这里，不改 00_prison_effects.txt。
+
+yearly_playable_pulse = { on_actions = { hd_qx_yearly_pulse } }
+on_death = { on_actions = { hd_qx_on_death } }
+on_imprison = { on_actions = { hd_qx_on_imprison } }
+on_title_lost = { on_actions = { hd_qx_on_title_lost } }
+
+# 自然养成：玩家与郡级以上统治者每年 20% 机会，从廷臣、封臣（含官属）里抽一名合格者结为亲信。
+# 「同朝共事满若干年」原版无数据可读：用任内阁/任骑士/身为封臣或已是朋友作代理条件，年限由低命中率体现（期望约五年）。
+# 先掷骰再扫名单，八成年份不扫。AI 主直接结成；玩家为主时出事件让玩家选。候选人只取 AI。
+hd_qx_yearly_pulse = {
+	trigger = {
+		is_landed = yes
+		OR = {
+			is_ai = no
+			highest_held_title_tier >= tier_duchy
+		}
+		is_imprisoned = no
+	}
+	effect = {
+		random = {
+			chance = 20
+			save_scope_as = hd_qx_zhu
+			every_courtier = {
+				limit = { hd_qx_natural_candidate_trigger = { ZHU = scope:hd_qx_zhu } }
+				add_to_temporary_list = hd_qx_cands
+			}
+			every_vassal = {
+				limit = { hd_qx_natural_candidate_trigger = { ZHU = scope:hd_qx_zhu } }
+				add_to_temporary_list = hd_qx_cands
+			}
+			random_in_list = {
+				list = hd_qx_cands
+				weight = {
+					base = 1
+					modifier = {
+						add = 2
+						has_trait = loyal
+					}
+					modifier = {
+						add = 1
+						OR = {
+							has_trait = honest
+							has_trait = just
+						}
+					}
+					modifier = {
+						add = 2
+						has_relation_friend = scope:hd_qx_zhu
+					}
+					modifier = {
+						add = 4
+						has_relation_best_friend = scope:hd_qx_zhu
+					}
+					modifier = {
+						factor = 0.5
+						OR = {
+							has_trait = ambitious
+							has_trait = deceitful
+						}
+					}
+				}
+				save_scope_as = hd_qx_qx
+			}
+			if = {
+				limit = { exists = scope:hd_qx_qx }
+				if = {
+					limit = { is_ai = yes }
+					hd_qx_form_effect = {
+						ZHU = scope:hd_qx_zhu
+						QX = scope:hd_qx_qx
+						REASON = hd_qx_reason_ziran
+					}
+				}
+				else = {
+					trigger_event = hd_qx.0001
+				}
+			}
+		}
+	}
+}
+
+# 死亡：
+# 1. 死者是主 —— 每名在世亲信（凶手本人除外）数日后出反应事件 hd_qx.0101。
+# 2. 凶手是主 —— 死者是其亲信：其余亲信心寒；死者是某亲信的近亲：该亲信与主决裂。
+hd_qx_on_death = {
+	trigger = {
+		OR = {
+			any_relation = { type = hd_qx_qinxin }
+			scope:killer ?= { any_relation = { type = hd_qx_qinxin } }
+		}
+	}
+	effect = {
+		if = {
+			limit = { any_relation = { type = hd_qx_qinxin } }
+			save_scope_as = hd_qx_zhu
+			if = {
+				limit = {
+					exists = scope:killer
+					scope:killer != root
+				}
+				scope:killer = { save_scope_as = hd_qx_killer }
+			}
+			primary_heir ?= { save_scope_as = hd_qx_heir }	# 「转事少主」选项用；死后再取会落空
+			every_relation = {
+				type = hd_qx_qinxin
+				limit = {
+					is_alive = yes
+					NOT = { scope:hd_qx_killer ?= this }
+				}
+				trigger_event = {
+					id = hd_qx.0101
+					days = { 3 7 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:killer
+				scope:killer != root
+				scope:killer = {
+					is_alive = yes
+					any_relation = { type = hd_qx_qinxin }
+				}
+			}
+			# 近亲被主所杀的亲信与主决裂（先做，此时死者的关系尚在，下一步心寒不会重复算到死者）
+			scope:killer = {
+				every_relation = {
+					type = hd_qx_qinxin
+					limit = {
+						is_alive = yes
+						this != root
+						save_temporary_scope_as = hd_qx_kin_check
+						root = { hd_qx_is_near_kin_of_trigger = { QX = scope:hd_qx_kin_check } }
+					}
+					save_scope_as = hd_qx_k_qx
+					hd_qx_betrayal_effect = {
+						ZHU = scope:killer
+						QX = scope:hd_qx_k_qx
+					}
+				}
+			}
+			# 被主亲手处死的亲信：其余亲信心寒（死者的关系随死亡由引擎清除）
+			if = {
+				limit = { has_relation_hd_qx_zhu = scope:killer }
+				save_scope_as = hd_qx_d_qx
+				hd_qx_xinhan_effect = {
+					ZHU = scope:killer
+					QX = scope:hd_qx_d_qx
+				}
+			}
+		}
+	}
+}
+
+# 监禁：
+# 1. 被主所囚的亲信与主决裂。
+# 2. 被囚者是主 —— 每名在世亲信（监禁者本人除外）出反应事件 hd_qx.0201。
+hd_qx_on_imprison = {
+	trigger = {
+		exists = scope:imprisoner
+		OR = {
+			has_relation_hd_qx_zhu = scope:imprisoner
+			any_relation = { type = hd_qx_qinxin }
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_relation_hd_qx_zhu = scope:imprisoner }
+			save_scope_as = hd_qx_i_qx
+			hd_qx_betrayal_effect = {
+				ZHU = scope:imprisoner
+				QX = scope:hd_qx_i_qx
+			}
+		}
+		if = {
+			limit = { any_relation = { type = hd_qx_qinxin } }
+			save_scope_as = hd_qx_zhu
+			scope:imprisoner = { save_scope_as = hd_qx_jailer }
+			every_relation = {
+				type = hd_qx_qinxin
+				limit = {
+					is_alive = yes
+					this != scope:hd_qx_jailer
+				}
+				trigger_event = {
+					id = hd_qx.0201
+					days = { 3 7 }
+				}
+			}
+		}
+	}
+}
+
+# 夺爵：亲信在世时被收回郡县以上头衔（引擎给的 scope:transfer_type = flag:revoked），收回者正是其主。
+# 原版 title_on_actions.txt 文件头注明本文件的 on_action 都提供 scope:transfer_type；任期轮换（term_end）、交还（returned）等不算。
+hd_qx_on_title_lost = {
+	trigger = {
+		scope:transfer_type ?= flag:revoked
+		has_global_variable = hd_gx_live	# 第二期：剧本史实回放大量用 type = revoked 转移头衔，开局闸门打开前不算
+		exists = scope:new_holder
+		is_alive = yes
+		has_relation_hd_qx_zhu = scope:new_holder
+		liege ?= scope:new_holder	# 同包 C：失爵者此时的主君须是收回者
+		scope:title = { tier >= tier_county }
+	}
+	effect = {
+		save_scope_as = hd_qx_t_qx
+		hd_qx_betrayal_effect = {
+			ZHU = scope:new_holder
+			QX = scope:hd_qx_t_qx
+		}
+	}
+}

@@ -4,6 +4,7 @@
 ##################
 
 purchase_land_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	icon = purchase_land_interaction
 	desc = purchase_land_interaction_desc
@@ -128,6 +129,7 @@ purchase_land_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			top_liege = this
 			prestige_level >= 2
@@ -679,6 +681,7 @@ request_laamp_invasion_sponsorship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			top_liege = this
 			custom_tooltip = {
@@ -879,7 +882,7 @@ request_laamp_invasion_sponsorship_interaction = {
 		scope:actor = { trigger_event = ep3_laamps.0201 }
 	}
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	ai_accept = {
 		base = -25
@@ -1093,6 +1096,7 @@ request_laamp_invasion_sponsorship_interaction = {
 ##################
 
 negotiate_settlement_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	common_interaction = yes
 	category = interaction_category_diplomacy
 	icon = negotiate_settlement_interaction
@@ -1287,6 +1291,7 @@ negotiate_settlement_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_tooltip = {
 				text = negotiate_settlement_target_tt
@@ -2277,6 +2282,7 @@ negotiate_settlement_interaction = {
 ##################
 
 trade_oath_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = hook_icon
 	category = interaction_category_laamp
 	interface_priority = 10
@@ -2306,6 +2312,7 @@ trade_oath_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_at_war = no
 			is_imprisoned = no
@@ -2401,6 +2408,7 @@ trade_oath_interaction = {
 ##################
 
 pawn_gear_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = artisan_inspiration
 	category = interaction_category_laamp
 	interface_priority = 10
@@ -2422,6 +2430,7 @@ pawn_gear_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_at_war = no
 			is_imprisoned = no
@@ -2663,6 +2672,7 @@ complete_task_contract_interaction = {
 ##################
 
 contact_list_request_interaction = { # make a request, make_a_request
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	interface_priority = 110
 	icon = icon_scheme_befriend
@@ -2691,6 +2701,7 @@ contact_list_request_interaction = { # make a request, make_a_request
 		scope:actor != scope:recipient
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_adult = yes
 			is_imprisoned = no
@@ -4218,6 +4229,7 @@ contact_list_request_interaction = { # make a request, make_a_request
 ##################
 
 seize_realm_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_seizure
 	category = interaction_category_laamp
 	interface_priority = 10
@@ -4238,6 +4250,7 @@ seize_realm_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = seize_realm
@@ -4395,6 +4408,7 @@ seize_realm_interaction = {
 ##################
 
 reinforce_soldiers_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = owner_in_debt
 	category = interaction_category_laamp
 	interface_priority = 10
@@ -4417,6 +4431,7 @@ reinforce_soldiers_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = reinforce_soldiers_any_regiment_tt
 			scope:actor.maa_regiments_count >= 1
@@ -4646,6 +4661,7 @@ reinforce_soldiers_interaction = {
 ##################
 
 hire_laamp_mercenaries_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = hire_laamp_mercenaries_interaction_desc
@@ -4712,6 +4728,7 @@ hire_laamp_mercenaries_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_travelling = no
 			is_at_war = no
@@ -5418,6 +5435,7 @@ hire_laamp_mercenaries_interaction = {
 ##################
 
 refill_maa_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_soldier_survivor
 	category = interaction_category_laamp
 	interface_priority = 20
@@ -5440,6 +5458,7 @@ refill_maa_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = reinforce_soldiers_any_regiment_tt
 			scope:actor.maa_regiments_count >= 1
@@ -5561,6 +5580,7 @@ refill_maa_interaction = {
 ##################
 
 evict_adventurer_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	common_interaction = yes
 	category = interaction_category_diplomacy
 	cooldown_against_recipient = { years = 5 }
@@ -5595,6 +5615,7 @@ evict_adventurer_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_at_war = no
 			NOR = {
@@ -5880,6 +5901,7 @@ evict_adventurer_interaction = {
 
 #Become landless admin from laamp
 procure_estate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	icon = powerful_family_shield
 
@@ -5930,6 +5952,7 @@ procure_estate_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			top_liege = this
 			prestige_level >= 2
@@ -6611,6 +6634,7 @@ request_laamp_legitimist_support = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		NOR = { #so legitimist AI can get lucky. It looks ugly but formats the tooltip correctly
 			NOT = {
 				ep3_laamp_diplo_range_trigger = {
@@ -6706,7 +6730,7 @@ request_laamp_legitimist_support = {
 
 	}
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	ai_accept = {
 		base = -60
@@ -6849,6 +6873,7 @@ relocate_camp_to_interaction = {
 
 #
 task_contract_train_knight_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	interface_priority = 120
 	common_interaction = yes
@@ -6884,6 +6909,7 @@ task_contract_train_knight_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 	}
 
 	redirect = {
@@ -7018,6 +7044,7 @@ task_contract_train_knight_interaction = {
 
 #landless adventurer are allowed to change allegiances mid-war
 laamp_war_change_sides_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	icon = alliance
 	desc = laamp_war_change_sides_interaction_desc
@@ -7057,6 +7084,7 @@ laamp_war_change_sides_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			trigger_if = {
 				limit = {
@@ -7506,6 +7534,7 @@ laamp_war_change_sides_interaction = {
 
 #landless adventurer are allowed to leave the war outright
 laamp_leave_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	icon = alliance
 	desc = laamp_leave_war_interaction_desc
@@ -7538,6 +7567,7 @@ laamp_leave_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			any_character_war = {
 				is_participant = scope:recipient

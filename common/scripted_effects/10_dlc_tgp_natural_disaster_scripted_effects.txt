@@ -296,6 +296,27 @@ natural_disaster_ruler_start_effect = {
 			natural_disaster_flood = {
 				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = flood } }
 			}
+			natural_disaster_bushfire = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = bushfire } }
+			}
+			natural_disaster_landslide = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = landslide } }
+			}
+			natural_disaster_snowstorm = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = snowstorm } }
+			}
+			natural_disaster_sandstorm = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = sandstorm } }
+			}
+			natural_disaster_avalanche = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = avalanche } }
+			}
+			natural_disaster_coastal_earthquake = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = coastal_earthquake } }
+			}
+			natural_disaster_volcanic_eruption = {	# hd_nd
+				scope:ruler = { natural_disaster_start_great_project_effect = { TYPE = volcanic_eruption } }
+			}
 		}
 	}
 	scope:great_project ?= {
@@ -443,6 +464,13 @@ great_projects_ensure_unique_disaster_recovery_projects_effect = {
 				OR = {
 					great_project_type = great_project_earthquake
 					great_project_type = great_project_flood
+					great_project_type = great_project_bushfire	# hd_nd
+					great_project_type = great_project_landslide	# hd_nd
+					great_project_type = great_project_snowstorm	# hd_nd
+					great_project_type = great_project_sandstorm	# hd_nd
+					great_project_type = great_project_avalanche	# hd_nd
+					great_project_type = great_project_coastal_earthquake	# hd_nd
+					great_project_type = great_project_volcanic_eruption	# hd_nd
 				}
 				great_project_owner = scope:title_holder
 				var:situation = prev
@@ -810,6 +838,48 @@ natural_disaster_survival_memory_effect = {
 							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
 						}
 					}
+					natural_disaster_bushfire = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:bushfire }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
+					natural_disaster_landslide = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:landslide }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
+					natural_disaster_snowstorm = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:snowstorm }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
+					natural_disaster_sandstorm = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:sandstorm }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
+					natural_disaster_avalanche = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:avalanche }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
+					natural_disaster_coastal_earthquake = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:coastal_earthquake }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
+					natural_disaster_volcanic_eruption = {	# hd_nd
+						scope:memory = {
+							set_variable = { name = disaster value = flag:volcanic_eruption }
+							set_variable = { name = epicenter_county value = scope:situation.situation_center_province.county }
+						}
+					}
 				}
 			}
 			set_variable = { name = location value = memory_owner.location }
@@ -834,6 +904,41 @@ natural_disaster_death_effect = {
 			natural_disaster_flood = {
 				$VICTIM$ = {
 					death = { death_reason = death_swept_away_by_flash_flood }
+				}
+			}
+			natural_disaster_bushfire = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_bushfire }
+				}
+			}
+			natural_disaster_landslide = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_landslide }
+				}
+			}
+			natural_disaster_snowstorm = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_snowstorm }
+				}
+			}
+			natural_disaster_sandstorm = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_sandstorm }
+				}
+			}
+			natural_disaster_avalanche = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_avalanche }
+				}
+			}
+			natural_disaster_coastal_earthquake = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_coastal_earthquake }
+				}
+			}
+			natural_disaster_volcanic_eruption = {	# hd_nd
+				$VICTIM$ = {
+					death = { death_reason = hd_nd_death_volcanic_eruption }
 				}
 			}
 		}
@@ -997,6 +1102,13 @@ natural_disaster_impact_effect = {
 					}
 				}
 			}
+			natural_disaster_bushfire = { hd_nd_impact_effect = { TYPE = bushfire } }	# hd_nd
+			natural_disaster_landslide = { hd_nd_impact_effect = { TYPE = landslide } }	# hd_nd
+			natural_disaster_snowstorm = { hd_nd_impact_effect = { TYPE = snowstorm } }	# hd_nd
+			natural_disaster_sandstorm = { hd_nd_impact_effect = { TYPE = sandstorm } }	# hd_nd
+			natural_disaster_avalanche = { hd_nd_impact_effect = { TYPE = avalanche } }	# hd_nd
+			natural_disaster_coastal_earthquake = { hd_nd_impact_effect = { TYPE = coastal_earthquake } }	# hd_nd
+			natural_disaster_volcanic_eruption = { hd_nd_impact_effect = { TYPE = volcanic_eruption } }	# hd_nd
 		}
 	}
 }

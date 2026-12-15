@@ -710,6 +710,7 @@ disinherit_children_interaction = {
 }
 
 restore_inheritance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_friendly
 	desc = restore_inheritance_interaction_desc
@@ -728,6 +729,7 @@ restore_inheritance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.dynasty ={
 			dynasty_prestige >= miniscule_dynasty_prestige_value
 		}
@@ -841,6 +843,7 @@ restore_inheritance_interaction = {
 }
 
 denounce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_hostile
 	interface_priority = 59 #after disinherit
@@ -862,6 +865,7 @@ denounce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.dynasty = {
 			dynasty_prestige >= minor_dynasty_prestige_value
 		}
@@ -1101,6 +1105,7 @@ denounce_interaction = {
 }
 
 forgive_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_friendly
 	interface_priority = 60
@@ -1120,6 +1125,7 @@ forgive_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.dynasty = {
 			dynasty_prestige >= miniscule_dynasty_prestige_value
 		}
@@ -1233,6 +1239,7 @@ forgive_interaction = {
 }
 
 call_dynasty_member_to_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_diplomacy
 	interface_priority = 60
@@ -1285,6 +1292,7 @@ call_dynasty_member_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.dynasty = { dynasty_prestige >= medium_dynasty_prestige_value }
 		scope:recipient = {
 			NOT = { government_has_flag = government_is_mercenary }
@@ -1563,6 +1571,7 @@ call_dynasty_member_to_war_interaction = {
 }
 
 dynast_claim_title_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_diplomacy
 	interface_priority = 34 #right after HoF Request Claim
@@ -1608,6 +1617,7 @@ dynast_claim_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			scope:recipient = {
 				any_held_title = {
@@ -1697,6 +1707,7 @@ dynast_claim_title_interaction = {
 }
 
 dynast_end_dynasty_wars_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_diplomacy
 	desc = dynast_end_dynasty_wars_interaction_desc
@@ -1721,6 +1732,7 @@ dynast_end_dynasty_wars_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.dynasty = {
 			dynasty_prestige >= medium_dynasty_prestige_value
 		}
@@ -1758,6 +1770,8 @@ dynast_end_dynasty_wars_interaction = {
 }
 
 dynast_legitimize_bastard_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_diplomacy
 	desc = dynast_legitimize_bastard_interaction_desc

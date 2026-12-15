@@ -1,0 +1,53 @@
+﻿# 权臣（hd_qc）· 对手与重臣池 3001–3008 的人物修正（2026-12-14）。事件见 events/zz_hd_qc_rival_events.txt。数值暂拟。
+
+# 3003 出镇：离朝就镇，身家无虞，朝中说话却没了分量
+hd_qc_riv_outpost_modifier = {
+	icon = martial_mixed
+	enemy_hostile_scheme_success_chance_add = -15
+	levy_reinforcement_rate = 0.1
+	monthly_prestige_gain_mult = -0.1
+}
+
+# 3003 留朝：与权臣同朝抗衡，声名日起，身边也多了眼线
+hd_qc_riv_peril_modifier = {
+	icon = intrigue_negative
+	enemy_hostile_scheme_success_chance_add = 10
+	monthly_prestige = 0.5
+}
+
+# 3003 称病闭门
+hd_qc_riv_shut_modifier = {
+	icon = social_negative
+	stress_loss_mult = 0.1
+	monthly_prestige_gain_mult = -0.15
+}
+
+# 3004 传檄讨逆
+hd_qc_riv_taoni_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	levy_reinforcement_rate = 0.15
+}
+
+# 3008 闭门著书
+hd_qc_riv_writing_modifier = {
+	icon = learning_positive
+	learning = 2
+	monthly_learning_lifestyle_xp_gain_mult = 0.2
+	stress_loss_mult = 0.1
+}
+
+# 3008 暗结旧部
+hd_qc_riv_old_ties_modifier = {
+	icon = intrigue_positive
+	owned_hostile_scheme_success_chance_add = 10
+	intrigue = 1
+}
+
+# 3008 彻底归隐
+hd_qc_riv_retired_modifier = {
+	icon = health_positive
+	stress_gain_mult = -0.2
+	health = 0.25
+	monthly_prestige_gain_mult = -0.2
+}

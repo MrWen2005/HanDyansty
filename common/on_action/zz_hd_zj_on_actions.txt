@@ -1,0 +1,50 @@
+﻿# 160 剧本「张角线」（hd_zj_）的入口与脉冲。实施记录 docs/160剧本_实施记录_4_张角线.md。全部带 160 闸门。
+
+# T1：出大厅后约一个月，于吉授书（一次性延迟事件）
+on_game_start_after_lobby = {
+	on_actions = { hd_zj_after_lobby }
+}
+
+hd_zj_after_lobby = {
+	trigger = {
+		game_start_date = 160.1.26
+		current_date = 160.1.26
+	}
+	effect = {
+		character:zhang_jiao ?= {
+			if = {
+				limit = { is_alive = yes }
+				trigger_event = { id = hd_zj.0001 days = 30 }
+			}
+		}
+	}
+}
+
+# 月脉冲：电脑传道、渠帅来投、起事门槛与唐周告密、起事后月数（九场地方叛乱读它）。
+# 挂在本 mod 的全局月心跳 dynastic_cycle_monthly_pulse 上（同 zz_hd_historical_revolt_on_actions.txt）
+dynastic_cycle_monthly_pulse = {
+	on_actions = { hd_zj_monthly_pulse }
+}
+
+hd_zj_monthly_pulse = {
+	trigger = {
+		hd_zj_founded_trigger = yes
+	}
+	effect = {
+		hd_zj_monthly_effect = yes
+	}
+}
+
+# 年脉冲：营地继承人、电脑张角减寿、县数日志
+yearly_global_pulse = {
+	on_actions = { hd_zj_yearly_pulse }
+}
+
+hd_zj_yearly_pulse = {
+	trigger = {
+		hd_zj_founded_trigger = yes
+	}
+	effect = {
+		hd_zj_yearly_effect = yes
+	}
+}

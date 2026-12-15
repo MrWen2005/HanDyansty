@@ -163,13 +163,13 @@ hd_yz_war_bond_trigger = {
 	}
 }
 
-# 忠诚特质，或原版意义上对 $S$ 忠顺（is_obedient_to），或自算忠顺分达到门槛：叛变/拒绝收编概率压到极小。
+# 忠诚特质，或忠于 $S$（hd_qx_loyal_to_trigger：亲信，或游牧/草原行政的原版忠顺），或自算忠顺分达到门槛：叛变/拒绝收编概率压到极小。
 # Scope：远征将或其继承人。自算分读 scope:hd_yz_s，所以调用时 $S$ 必须就是 scope:hd_yz_s
 # （三处调用：年度背叛 hd_yz_betray_check_effect、拒绝收编 hd_yz_refuse_chance_value、继承人去留 hd_yz.0310，均已存 scope:hd_yz_s）
 hd_yz_loyal_to_trigger = {
 	OR = {
 		has_trait = loyal
-		is_obedient_to = $S$
+		hd_qx_loyal_to_trigger = { TARGET = $S$ }
 		AND = {
 			exists = scope:hd_yz_s
 			hd_yz_loyalty_score_value >= hd_yz_loyalty_threshold_value

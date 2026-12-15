@@ -3,9 +3,10 @@ hd_dc_request_royal_support_interaction = {
 	category = interaction_category_vassal
 	icon = scroll_scales
 	desc = hd_dc_request_royal_support_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	is_shown = { hd_dc_royal_offer_pair_trigger = yes }
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		hd_dc_royal_offer_pair_trigger = yes
 		scope:actor = {
 			gold >= hd_dc_g1_gold

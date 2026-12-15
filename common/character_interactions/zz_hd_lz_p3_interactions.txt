@@ -7,6 +7,7 @@
 # 招抚
 ############################################################
 hd_lz_p3_zhaofu_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = recruit_partisan_guelph_interaction
 	category = interaction_category_situation
 	common_interaction = yes
@@ -30,6 +31,7 @@ hd_lz_p3_zhaofu_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_imprisoned = no
@@ -228,6 +230,7 @@ hd_lz_p3_zhaofu_interaction = {
 # 拉拢（照搬原版招揽）
 ############################################################
 hd_lz_p3_lalong_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = {
 		trigger = { scope:actor = { hd_lz_is_han_side_trigger = yes } }
 		reference = recruit_partisan_guelph_interaction
@@ -262,6 +265,7 @@ hd_lz_p3_lalong_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 		}
@@ -495,6 +499,7 @@ hd_lz_p3_lalong_interaction = {
 # 汉人领袖、汉人军阀、内附胡人向朝廷（霸权领主）求援：事件兵或金钱二选一；欠朝廷一个人情；每人 5 年冷却（存日期）
 ############################################################
 hd_lz_p3_qiuyuan_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = recruit_partisan_guelph_interaction
 	category = interaction_category_situation
 	common_interaction = yes
@@ -518,6 +523,7 @@ hd_lz_p3_qiuyuan_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			custom_tooltip = {

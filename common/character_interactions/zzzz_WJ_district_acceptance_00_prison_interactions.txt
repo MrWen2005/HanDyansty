@@ -2470,6 +2470,7 @@ ransom_me_interaction = {
 	}
 }
 release_from_prison_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  can_send = { custom_tooltip = { text = WJ_ty_native_banish_deliberation OR = { NOT = { scope:banish = yes } WJ_ty_private_banish_allowed = yes } } }
 	interface_priority = 30
 	common_interaction = yes
@@ -2520,6 +2521,7 @@ release_from_prison_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_description = {
 				text = "currently_being_tortured"

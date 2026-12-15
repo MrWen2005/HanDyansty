@@ -1,6 +1,8 @@
 ﻿# As a Supporter, demand that a Muslim ruler recognize your authority
 # Success makes the Strengthen the Caliphate struggle decision easier to take
 fp3_demand_submission_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = demand_submission
 	category = interaction_category_religion
 	popup_on_receive = yes
@@ -344,6 +346,8 @@ fp3_demand_submission_interaction = {
 # By Hugo Cortell
 ###################################
 fp3_request_turkic_invasion_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = request_mercenary
 	category = interaction_category_hostile
 	is_shown = { always = no }
@@ -910,6 +914,8 @@ fp3_challenge_house_head_interaction = {
 # Change struggle allegiance
 ###################################
 fp3_change_allegiance = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = change_allegiance
 	interface_priority = 30
 	category = interaction_category_diplomacy
@@ -924,6 +930,8 @@ fp3_change_allegiance = {
 # Request honorary titles
 ###################################
 fp3_request_honorary_titles_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_religion
 	common_interaction = yes
@@ -1185,6 +1193,8 @@ fp3_request_honorary_titles_interaction = {
 # Request house unity interference
 ###################################
 fp3_request_house_unity_change_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_religion
 	common_interaction = yes

@@ -5,6 +5,7 @@
 # 宣布政敌：盟主对同朝另一同盟的盟主，50 影响力（无影响力政体折 50 威望）
 ############################################################
 hd_fb_declare_rival_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = icon_hostile
 	desc = hd_fb_declare_rival_interaction_desc
@@ -40,6 +41,7 @@ hd_fb_declare_rival_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = hd_fb_already_rivals_tt
 			NOT = { hd_fb_rival_blocs_trigger = { A = scope:actor B = scope:recipient } }
@@ -153,6 +155,7 @@ hd_fb_declare_rival_interaction = {
 # 议和：盟主对政敌同盟的盟主，需对方同意；成功后 5 年内不再为政敌（自拟）
 ############################################################
 hd_fb_make_peace_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = hd_fb_make_peace_interaction_desc
@@ -169,6 +172,7 @@ hd_fb_make_peace_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		scope:recipient = { is_imprisoned = no }
 	}

@@ -1,0 +1,282 @@
+﻿# 人际关系大修·包 C：关系波及、世交、行为牵连、关系传承的挂接
+# 设计稿 docs/人际关系大修_设计_2026-12-14.md §4；效果在 common/scripted_effects/hd_gx_effects.txt
+# 全部用 on_actions 追加，不覆盖原版/本 mod 已有的 on_action（relation_on_actions、death、title_on_actions、war_on_actions 等 mod 都有覆盖副本）。
+# 囚禁、处决、拷掠、谋杀不在这里挂：分别并入 00_prison_effects.txt、00_interaction_effects.txt、00_murder_effects.txt，
+# 这样互动的效果提示里也能看到牵连。
+
+########################################################################
+# 关系变动：共同关系好感、世交
+########################################################################
+
+on_set_relation_friend = { on_actions = { hd_gx_on_set_friend } }
+on_set_relation_best_friend = { on_actions = { hd_gx_on_set_friend } }
+on_set_relation_rival = { on_actions = { hd_gx_on_set_rival } }
+on_set_relation_nemesis = { on_actions = { hd_gx_on_set_rival } }
+
+on_remove_relation_friend = { on_actions = { hd_gx_on_remove_relation } }
+on_remove_relation_best_friend = { on_actions = { hd_gx_on_remove_relation } }
+on_remove_relation_rival = { on_actions = { hd_gx_on_remove_relation } }
+on_remove_relation_nemesis = { on_actions = { hd_gx_on_remove_relation } }
+
+on_death_relation_friend = { on_actions = { hd_gx_on_death_relation } }
+on_death_relation_best_friend = { on_actions = { hd_gx_on_death_relation } }
+on_death_relation_rival = { on_actions = { hd_gx_on_death_relation } }
+on_death_relation_nemesis = { on_actions = { hd_gx_on_death_relation } }
+
+on_birth_child = { on_actions = { hd_gx_on_birth_child } }
+
+# root 与 scope:target 结为朋友/挚友
+hd_gx_on_set_friend = {
+	trigger = {
+		is_alive = yes
+		exists = scope:target
+		scope:target = { is_alive = yes }
+	}
+	effect = {
+		hd_gx_web_on_set_effect = yes
+		hd_gx_shijiao_on_friend_effect = yes
+	}
+}
+
+# root 与 scope:target 结为宿敌/死敌：世交断绝
+hd_gx_on_set_rival = {
+	trigger = {
+		is_alive = yes
+		exists = scope:target
+		scope:target = { is_alive = yes }
+	}
+	effect = {
+		hd_gx_shijiao_on_rival_effect = yes
+		hd_gx_web_on_set_effect = yes
+	}
+}
+
+hd_gx_on_remove_relation = {
+	trigger = {
+		is_alive = yes
+		exists = scope:target
+		scope:target = { is_alive = yes }
+	}
+	effect = {
+		hd_gx_web_on_remove_effect = yes
+	}
+}
+
+# root 将死，scope:target 是这条关系的另一方
+hd_gx_on_death_relation = {
+	trigger = {
+		exists = scope:target
+		scope:target = { is_alive = yes }
+	}
+	effect = {
+		hd_gx_web_on_death_effect = yes
+	}
+}
+
+# scope:child 是新生儿
+hd_gx_on_birth_child = {
+	trigger = {
+		exists = scope:child
+		scope:child = { is_alive = yes }
+		OR = {
+			scope:mother ?= { any_relation = { type = friend } }
+			scope:father ?= { any_relation = { type = friend } }
+		}
+	}
+	effect = {
+		hd_gx_shijiao_on_birth_effect = yes
+	}
+}
+
+########################################################################
+# 行为牵连：宣战、参战、夺爵、收回封臣、封赏
+########################################################################
+
+on_war_started = { on_actions = { hd_gx_on_war_started } }
+on_join_war_as_secondary = { on_actions = { hd_gx_on_join_war } }
+on_title_lost = { on_actions = { hd_gx_on_title_revoked } }
+on_vassal_change = { on_actions = { hd_gx_on_vassal_retracted } }
+on_title_gain = { on_actions = { hd_gx_on_title_granted } }
+
+# 被宣战者的亲友、仇敌 → 宣战者
+hd_gx_on_war_started = {
+	trigger = {
+		has_global_variable = hd_gx_live
+		exists = scope:attacker
+		exists = scope:defender
+	}
+	effect = {
+		hd_gx_ripple_full_effect = { VICTIM = scope:defender ACTOR = scope:attacker ACT = war }
+	}
+}
+
+# 参战者（root）加入一方：对方主帅的亲友、仇敌 → 参战者
+hd_gx_on_join_war = {
+	trigger = {
+		has_global_variable = hd_gx_live
+		exists = scope:war
+	}
+	effect = {
+		save_temporary_scope_as = hd_gx_joiner
+		scope:war = {
+			if = {
+				limit = { is_attacker = scope:hd_gx_joiner }
+				primary_defender = { save_temporary_scope_as = hd_gx_war_enemy }
+			}
+			else = {
+				primary_attacker = { save_temporary_scope_as = hd_gx_war_enemy }
+			}
+		}
+		if = {
+			limit = { exists = scope:hd_gx_war_enemy }
+			hd_gx_ripple_full_effect = { VICTIM = scope:hd_gx_war_enemy ACTOR = scope:hd_gx_joiner ACT = joinwar }
+		}
+	}
+}
+
+# 夺爵：root 失去头衔，scope:new_holder 是收回者。按头衔逐个触发，修正不叠加。
+hd_gx_on_title_revoked = {
+	trigger = {
+		has_global_variable = hd_gx_live
+		exists = scope:transfer_type
+		scope:transfer_type = flag:revoked
+		exists = scope:new_holder
+		scope:title ?= { tier >= tier_county }
+		# 归属护栏：失爵者此时的主君须是收回者，排除剧本史实回放等脚本转移（mod 里大量 create_title_and_vassal_change type = revoked）
+		liege ?= scope:new_holder
+	}
+	effect = {
+		hd_gx_ripple_full_effect = { VICTIM = root ACTOR = scope:new_holder ACT = revoke }
+	}
+}
+
+# 收回封臣：root 是被收走的封臣，scope:old_liege 是失去封臣的人，root 的新主君是收回者。
+# 原版收回封臣互动用 create_title_and_vassal_change = { type = revoked }，所以 transfer_type 是 flag:revoked。
+hd_gx_on_vassal_retracted = {
+	trigger = {
+		has_global_variable = hd_gx_live
+		exists = scope:transfer_type
+		scope:transfer_type = flag:revoked
+		exists = scope:old_liege
+		exists = liege
+		scope:old_liege = { is_alive = yes }
+		NOT = { liege = scope:old_liege }
+		# 归属护栏：收回者须是原主君的主君（原版收回封臣的情形），排除脚本转移
+		scope:old_liege = { liege ?= root.liege }
+	}
+	effect = {
+		liege = { save_temporary_scope_as = hd_gx_new_liege }
+		hd_gx_ripple_full_effect = { VICTIM = scope:old_liege ACTOR = scope:hd_gx_new_liege ACT = retract }
+	}
+}
+
+# 封赏：root 受封，scope:previous_holder 是封赏者。封给自己近亲视为家事，不牵连。
+hd_gx_on_title_granted = {
+	trigger = {
+		has_global_variable = hd_gx_live
+		exists = scope:transfer_type
+		scope:transfer_type = flag:granted
+		exists = scope:previous_holder
+		scope:previous_holder = {
+			is_alive = yes
+			NOT = { this = root }
+		}
+		NOT = { is_close_family_of = scope:previous_holder }
+		scope:title ?= { tier >= tier_county }
+		# 归属护栏：受封者此时须是封赏者的封臣，排除剧本史实回放等脚本转移
+		liege ?= scope:previous_holder
+	}
+	effect = {
+		hd_gx_ripple_full_effect = { VICTIM = root ACTOR = scope:previous_holder ACT = grant }
+	}
+}
+
+########################################################################
+# 关系传承：有地者去世，主要继承人承接
+########################################################################
+
+on_death = { on_actions = { hd_gx_on_death } }
+
+hd_gx_on_death = {
+	trigger = {
+		is_landed = yes
+		exists = primary_heir
+	}
+	effect = {
+		hd_gx_inherit_relations_effect = yes
+	}
+}
+
+########################################################################
+# 开局闸门 hd_gx_live
+########################################################################
+# on_game_start 记 hd_gx_boot_pending；出大厅后 30 天由一名玩家（无玩家时一名独立统治者）触发 hd_gx_boot_finish 打开闸门。
+# 旧存档没有经过开局：每年 1 月 1 日的全局脉冲发现两个变量都没有，就直接打开。
+# 若负责触发的人物 30 天内死去导致 boot_finish 没跑，pending 计数到第二次年度脉冲时兜底打开。
+# 全局变量不带 days（带 days 的全局变量实测约一半时间到期）。
+
+on_game_start = { on_actions = { hd_gx_boot_start } }
+on_game_start_after_lobby = { on_actions = { hd_gx_boot_schedule } }
+yearly_global_pulse = { on_actions = { hd_gx_boot_fallback } }
+
+hd_gx_boot_start = {
+	effect = {
+		set_global_variable = {
+			name = hd_gx_boot_pending
+			value = 0
+		}
+	}
+}
+
+hd_gx_boot_schedule = {
+	effect = {
+		if = {
+			limit = { any_player = { is_alive = yes } }
+			random_player = {
+				trigger_event = {
+					on_action = hd_gx_boot_finish
+					days = 30
+				}
+			}
+		}
+		else = {
+			random_independent_ruler = {
+				trigger_event = {
+					on_action = hd_gx_boot_finish
+					days = 30
+				}
+			}
+		}
+	}
+}
+
+hd_gx_boot_finish = {
+	trigger = {
+		NOT = { has_global_variable = hd_gx_live }
+	}
+	effect = {
+		hd_gx_boot_open_effect = yes
+	}
+}
+
+hd_gx_boot_fallback = {
+	trigger = {
+		NOT = { has_global_variable = hd_gx_live }
+	}
+	effect = {
+		if = {
+			limit = { has_global_variable = hd_gx_boot_pending }
+			change_global_variable = {
+				name = hd_gx_boot_pending
+				add = 1
+			}
+			if = {
+				limit = { global_var:hd_gx_boot_pending >= 2 }
+				hd_gx_boot_open_effect = yes
+			}
+		}
+		else = {
+			hd_gx_boot_open_effect = yes
+		}
+	}
+}

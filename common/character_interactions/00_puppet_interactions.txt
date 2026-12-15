@@ -1,4 +1,5 @@
 ﻿make_clerical_puppet_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = {
 		trigger = {
@@ -43,6 +44,7 @@
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = pam_already_have_clerical_puppet_tt
@@ -662,6 +664,7 @@ make_external_clerical_puppet_interaction = {
 }
 
 make_external_ruler_puppet_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = external_ruler_puppet
 	common_interaction = yes
@@ -700,6 +703,7 @@ make_external_ruler_puppet_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			age >= 6
 			is_ai = yes
@@ -1167,6 +1171,7 @@ make_external_ruler_puppet_interaction = {
 
 
 fire_puppet_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = fire_puppet_interaction
 	interface_priority = 51
@@ -1184,6 +1189,7 @@ fire_puppet_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_incapable = no }
 	}
 

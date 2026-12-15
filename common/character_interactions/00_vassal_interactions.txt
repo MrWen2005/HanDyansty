@@ -1,6 +1,7 @@
 ﻿#Interactions relating to vassals
 
 grant_vassal_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	common_interaction = no
 	interface = transfer_vassal
@@ -48,6 +49,7 @@ grant_vassal_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_landed = yes # Landless rulers should not have Vassals
 			# Gallivanters won't accept additional responsibilities.
@@ -337,6 +339,7 @@ grant_vassal_interaction = {
 }
 
 retract_vassal_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	special_interaction = retract_vassal_interaction
 	interface = transfer_vassal
@@ -374,6 +377,7 @@ retract_vassal_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		vassal_retraction_standard_valid_showing_failures_only_trigger = yes
 		# Make sure this exactly matches "can_be_picked" section below
 		scope:recipient = {
@@ -1102,6 +1106,7 @@ retract_vassal_interaction = {
 }
 
 start_independence_faction_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = independence
 	category = interaction_category_vassal
 	desc = start_independence_faction_interaction_desc
@@ -1128,6 +1133,7 @@ start_independence_faction_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_create_faction = {
 				target = scope:recipient
@@ -1165,6 +1171,7 @@ start_independence_faction_interaction = {
 }
 
 join_independence_faction_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = independence
 	category = interaction_category_vassal
 	desc = join_independence_faction_interaction_desc
@@ -1188,6 +1195,7 @@ join_independence_faction_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_description = {
 				text = "basic_independence_faction_at_war"
@@ -1702,6 +1710,7 @@ invite_to_council_position_interaction = {
 }
 
 force_onto_council = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface_priority = 120
 	icon = council
@@ -1747,6 +1756,7 @@ force_onto_council = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_description = {
 				text = "has_usable_hook_or_council_rights_through_vassal_contract"
@@ -2111,6 +2121,7 @@ force_onto_council = {
 }
 
 stop_attacker_vassal_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface = interfere_in_war
 	special_interaction = interfere_in_war_interaction
@@ -2152,6 +2163,7 @@ stop_attacker_vassal_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = cannot_stop_war_when_already_fighting
 			object = scope:recipient
@@ -2253,6 +2265,7 @@ stop_attacker_vassal_war_interaction = {
 }
 
 stop_defender_vassal_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface = interfere_in_war
 	special_interaction = interfere_in_war_interaction
@@ -2293,6 +2306,7 @@ stop_defender_vassal_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = cannot_stop_war_when_already_fighting
 			object = scope:recipient
@@ -2379,6 +2393,7 @@ stop_defender_vassal_war_interaction = {
 }
 
 ask_for_pardon_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = scroll_scales
 
@@ -2411,6 +2426,7 @@ ask_for_pardon_interaction = {
 
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
 			NOT = { is_imprisoned_by = scope:recipient }#Then you use the regular ransom interactions
@@ -2635,6 +2651,7 @@ ask_for_pardon_interaction = {
 }
 
 pardon_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = scroll_scales
 
@@ -2698,6 +2715,7 @@ pardon_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = {
 			limit = { scope:is_puppet_action ?= yes }
 			scope:puppet_or_actor = {
@@ -3014,6 +3032,7 @@ pardon_interaction = {
 }
 
 vassal_claim_liege_title_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface_priority = 269 # after Start Claimant Faction
 	desc = vassal_claim_liege_title_interaction_desc
@@ -3292,6 +3311,7 @@ vassal_claim_liege_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			scope:recipient = {
 				any_held_title = {
@@ -3546,6 +3566,7 @@ vassal_claim_liege_title_interaction = {
 }
 
 give_vassal_directive_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_scheme_challenge_status
 	interface_priority = 60
@@ -3584,6 +3605,7 @@ give_vassal_directive_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		vassal_follows_directive_valid_trigger = { VASSAL = scope:recipient LIEGE = scope:puppet_or_actor }
 		scope:recipient = { is_physically_able = yes }
 	}
@@ -4031,6 +4053,7 @@ give_vassal_directive_interaction = {
 
 
 request_court_position = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface_priority = 120
 	icon = seneschal_court_position
@@ -4053,6 +4076,7 @@ request_court_position = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			tgp_is_ceremonial_liege_trigger = no
 		}
@@ -4119,6 +4143,7 @@ request_court_position = {
 }
 
 grant_court_position = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	interface_priority = 120
 	icon = seneschal_court_position
@@ -4139,6 +4164,7 @@ grant_court_position = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			NOT = {
 				is_imprisoned_by = scope:actor

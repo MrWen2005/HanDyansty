@@ -1,0 +1,478 @@
+﻿# 160 年剧本「苍天已死」开局效果（160.1.26，汉延熹三年正月丙申朔）。
+# 只由 common/on_action/zz_hd_160_startup.txt 调用，调用处已带 160.1.26 闸门。计划见 docs/160剧本_甲_开局剧本_计划.md 第 5、8.1 节，
+# 实施记录 docs/160剧本_实施记录_3_开局剧本第二步.md。复用的 nbc 效果都是不分开局日期的通用效果
+# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_minister_effect）。scripted effect 里不写 root，人物一律用 character:ID。
+# 不设 hd_anti_regent_chain_resolved：汉一统、尚未乱世，招降与请求归附两套系统照 89 不开。
+
+############################################################
+# on_game_start
+############################################################
+hd_160_game_start_effect = {
+	# 宗教：太平道县份改经学（复用 22/89 校正脚本拆出的一段）、后世道佛礼仪的在世人物改经学、张陵一系统一为五斗米道；西域大乘保留
+	hd_eh_taipingdao_county_effect = yes
+	hd_160_character_rite_effect = yes
+	hd_160_gov_fix_effect = yes
+	# 皇甫嵩、袁术、朱儁、卢植的人物历史里写着无日期的 184 年以后将军号，160 开局摘掉
+	hd_160_strip_rank_effect = { WHO = huang_fu_song TRAIT = WJ_mr_zhonglang_zuo }
+	hd_160_strip_rank_effect = { WHO = yuan_shu TRAIT = WJ_mr_zhonglang_huben }
+	hd_160_strip_rank_effect = { WHO = zhu_juan TRAIT = WJ_mr_zhonglang_you }
+	hd_160_strip_rank_effect = { WHO = lu_zhi TRAIT = WJ_mr_zhonglang_bei }
+	# 檀石槐直辖的牧民地产改游牧地产（照 89 北单于）
+	character:tan_shi_huai ?= {
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				title_province = { has_holding_type = herder_holding }
+			}
+			title_province = { set_holding_type = nomad_holding }
+		}
+	}
+	# 天子京城：洛阳
+	title:h_china = {
+		set_capital_county = title:c_luoyang
+		set_variable = { name = hd_court_capital_county value = title:c_luoyang }
+	}
+	# 传国玉玺归桓帝。设 hd_han_treasures_initialized，184 的宝物脚本不会补发
+	character:liu_zhi ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { exists = global_var:hd_han_treasures_initialized }
+			}
+			hd_han_create_imperial_seal_effect = { OWNER = this }
+			set_global_variable = hd_han_treasures_initialized
+		}
+	}
+	hd_160_zhang_jiao_camp_effect = yes
+	hd_160_shusun_wuji_effect = yes
+	hd_160_dynastic_cycle_effect = yes
+	hd_160_protect_effect = yes
+	# 国号放在大厅前，after_lobby 再调一次保底。汉由 h_china 历史 25.8.5 的 effect 设好，不重复
+	hd_160_realm_display_effect = yes
+	debug_log = "HD_160 STAGE GAME_START"
+}
+
+# 在世人物的礼仪（人物库是共用文件，不改文件，只在 160 开局里改）：
+# 1. 张陵一系（家族 house_111010024044013 与 OE 的 fengxian_zhang_dyn）信道教各礼仪的，统一为五斗米道；
+# 2. 于吉保留太平道（授书者）；庄周照 22/89 保留原礼仪；
+# 3. 其余信太平道、正一、五斗米道、上清、理学、禅宗、全真的，一律改经学（张角、张宝、张梁及诸渠帅都在此列）。
+# 大乘、上座部等佛教礼仪不动（160 年佛教已入洛阳，西域大乘县保留）。
+hd_160_character_rite_effect = {
+	character:yu_ji ?= { add_character_flag = hd_160_keep_rite }
+	character:zhuang_zhou ?= { add_character_flag = hd_160_keep_rite }
+	every_living_character = {
+		limit = {
+			NOT = { has_character_flag = hd_160_keep_rite }
+			OR = {
+				house ?= house:house_111010024044013
+				dynasty ?= dynasty:fengxian_zhang_dyn
+			}
+			OR = {
+				rite = rite:zhengyi
+				rite = rite:wudoumidao
+				rite = rite:taipingdao
+				rite = rite:shangqing
+			}
+		}
+		if = {
+			limit = { NOT = { rite = rite:wudoumidao } }
+			set_character_rite = rite:wudoumidao
+		}
+		add_character_flag = hd_160_keep_rite
+	}
+	every_living_character = {
+		limit = {
+			NOT = { has_character_flag = hd_160_keep_rite }
+			OR = {
+				rite = rite:shangqing
+				rite = rite:zhengyi
+				rite = rite:daoxue
+				rite = rite:dhyana
+				rite = rite:quanzhen
+				rite = rite:taipingdao
+				rite = rite:wudoumidao
+			}
+		}
+		set_character_rite = rite:jingxue
+	}
+	every_living_character = {
+		limit = { has_character_flag = hd_160_keep_rite }
+		remove_character_flag = hd_160_keep_rite
+	}
+	debug_log = "HD_160 RELIGION DONE"
+}
+
+hd_160_strip_rank_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = { has_trait = $TRAIT$ }
+			remove_trait = $TRAIT$
+		}
+	}
+}
+
+# 政体：160 头衔文件里没写政体的三个外围首领照 89 补设；疏勒王的两县一写封建一写游牧，照 89 疏勒王成大取游牧
+hd_160_gov_fix_one_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { has_government = $GOV$ }
+			}
+			change_government = $GOV$
+		}
+	}
+}
+hd_160_gov_fix_effect = {
+	character:liu_zhi ?= {
+		if = {
+			limit = { is_alive = yes NOT = { has_government = celestial_government } }
+			change_government = celestial_government
+		}
+	}
+	hd_160_gov_fix_one_effect = { WHO = hd_160_chief_BAL_cheolli GOV = tribal_government }
+	hd_160_gov_fix_one_effect = { WHO = hd_160_chief_BAL_yeojintang GOV = tribal_government }
+	hd_160_gov_fix_one_effect = { WHO = hd_160_chief_SW_qingxingan GOV = tribal_government }
+	hd_160_gov_fix_one_effect = { WHO = hd_160_chief_shule GOV = nomad_government }
+}
+
+# 张角：持黄巾主营 d_hd_yellow_turbans 的冒险者（营地头衔由 history/titles/zz_hd_160_special_titles.txt 给出）。
+# 营地用途取原版的「学者」（同 190 开局 zz_hd_184_adventurers_startup.txt 给张角的写法）；「传道」法律留给张角线。
+# 两个弟弟（11 岁、6 岁）随兄长入营，不设骑士
+hd_160_zhang_jiao_camp_effect = {
+	character:zhang_jiao ?= {
+		if = {
+			limit = { is_alive = yes has_government = landless_adventurer_government }
+			add_realm_law_skip_effects = camp_purpose_scholars
+			debug_log = "HD_160 ZHANG_JIAO CAMP OK"
+		}
+		else = { debug_log = "HD_160 ZHANG_JIAO CAMP NOT_ADVENTURER" }
+	}
+	hd_160_follow_zhang_jiao_effect = { WHO = zhang_bao }
+	hd_160_follow_zhang_jiao_effect = { WHO = zhang_liang }
+}
+hd_160_follow_zhang_jiao_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = no
+				character:zhang_jiao ?= { is_alive = yes is_ruler = yes }
+				NOT = { is_courtier_of = character:zhang_jiao }
+			}
+			set_employer = character:zhang_jiao
+		}
+	}
+}
+
+# 叔孙无忌：泰山贼，160 年攻杀都尉。不新建营地头衔，只放进泰山郡治的人才池，留给后续步骤
+hd_160_shusun_wuji_effect = {
+	character:hd_160_shusun_wuji ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = no
+				NOT = { exists = employer }
+				exists = title:d_taishan.title_capital_county.title_province
+			}
+			if = {
+				limit = { NOT = { is_in_pool_at = title:d_taishan.title_capital_county.title_province } }
+				move_to_pool_at = title:d_taishan.title_capital_county.title_province
+			}
+		}
+	}
+}
+
+# 天朝循环：局势紧张开局、东汉火德、通往崩坏（与政通人和）的进度清零（照 22 与 saas_game_start.txt 的 190 分支）
+hd_160_dynastic_cycle_effect = {
+	if = {
+		limit = {
+			has_tgp_dlc_trigger = yes
+			exists = title:h_china.holder
+			NOT = { exists = situation:dynastic_cycle }
+		}
+		start_situation = {
+			type = dynastic_cycle
+			start_phase = situation_dynastic_cycle_phase_instability
+		}
+	}
+	if = {
+		limit = {
+			has_tgp_dlc_trigger = yes
+			exists = situation:dynastic_cycle
+			NOT = { exists = global_var:saas_dynastic_cycle_initialized }
+		}
+		situation:dynastic_cycle = {
+			title:h_china = {
+				set_variable = { name = years_since_imperial_examination value = 0 }
+			}
+			title:h_china.holder ?= {
+				if = {
+					limit = { legitimacy < legitimacy_level_6 }
+					add_legitimacy = {
+						value = legitimacy_level_6
+						subtract = legitimacy
+					}
+				}
+			}
+			tgp_set_wuking_element_effect = { ELEMENT = fire }
+			every_situation_participant = {
+				recalculate_participant_group = situation:dynastic_cycle
+			}
+			hd_dc_zero_start_progress_effect = yes
+			trigger_event = { on_action = hd_160_dc_zero_progress days = 2 }
+		}
+		set_global_variable = {
+			name = saas_dynastic_cycle_initialized
+			value = yes
+		}
+		debug_log = "HD_160 DYNASTIC_CYCLE INSTABILITY FIRE"
+	}
+}
+
+# 开局人口清除不选中下面这些无地史实人物（入朝、入营、朋党领袖）
+hd_160_protect_one_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = { is_alive = yes }
+			add_character_flag = hd_popclean_protect
+		}
+	}
+}
+hd_160_protect_effect = {
+	hd_160_protect_one_effect = { WHO = shan_chao }
+	hd_160_protect_one_effect = { WHO = xu_huang_2 }
+	hd_160_protect_one_effect = { WHO = zuo_guan }
+	hd_160_protect_one_effect = { WHO = yingchuan_tang_003 }
+	hd_160_protect_one_effect = { WHO = hd_160_ju_yuan }
+	hd_160_protect_one_effect = { WHO = hou_lan }
+	hd_160_protect_one_effect = { WHO = cao_jie }
+	hd_160_protect_one_effect = { WHO = huang_qiong }
+	hd_160_protect_one_effect = { WHO = zhu_tian }
+	hd_160_protect_one_effect = { WHO = sheng_yun }
+	hd_160_protect_one_effect = { WHO = chen_fan_2 }
+	hd_160_protect_one_effect = { WHO = yingchuan_li_006 }
+	hd_160_protect_one_effect = { WHO = yang_bing }
+	hd_160_protect_one_effect = { WHO = hu_guang_2 }
+	hd_160_protect_one_effect = { WHO = henan_zhong_001 }
+	hd_160_protect_one_effect = { WHO = liu_ju_3 }
+	hd_160_protect_one_effect = { WHO = anding_huangfu_025 }
+	hd_160_protect_one_effect = { WHO = zhang_huan_2 }
+	hd_160_protect_one_effect = { WHO = zhu_mu }
+	hd_160_protect_one_effect = { WHO = chen_qiu }
+	hd_160_protect_one_effect = { WHO = yin_xun }
+	hd_160_protect_one_effect = { WHO = xingye_deng_036 }
+	hd_160_protect_one_effect = { WHO = hd_ff_dou_wu }
+	hd_160_protect_one_effect = { WHO = feng_gun }
+	hd_160_protect_one_effect = { WHO = hd_ff_qiao_xuan }
+	hd_160_protect_one_effect = { WHO = hd_ff_du_shang }
+	hd_160_protect_one_effect = { WHO = du_mi }
+	hd_160_protect_one_effect = { WHO = shanyang_wang_002 }
+	hd_160_protect_one_effect = { WHO = chen_shi }
+	hd_160_protect_one_effect = { WHO = zhang_bao }
+	hd_160_protect_one_effect = { WHO = zhang_liang }
+	hd_160_protect_one_effect = { WHO = yu_ji }
+}
+
+# 国号。一律不记到王朝上（FIXED = no）：檀石槐（主头衔 e_mongolia）称鲜卑，南单于居车儿（主头衔西河郡）称南匈奴
+hd_160_realm_display_effect = {
+	hd_nbc_realm_name_effect = { WHO = tan_shi_huai NAME = dynn_title_hd_hi_xianbei FIXED = no }
+	hd_nbc_realm_name_effect = { WHO = hd_160_ju_che_er NAME = dynn_title_hd_89_nan_xiongnu FIXED = no }
+}
+
+############################################################
+# on_game_start_after_lobby
+############################################################
+hd_160_after_lobby_effect = {
+	hd_160_capitals_effect = yes
+	character:tan_shi_huai ?= {
+		# 与原版游牧开局相同，先确保游牧头衔及营帐存在，再设置牧群总量（照 89 北单于）
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { any_held_title = { is_nomad_title = yes } }
+			}
+			create_nomad_title = {
+				name = nomad_title_name
+				holder = character:tan_shi_huai
+				government = nomad_government
+				save_scope_as = hd_160_tan_shi_huai_nomad_title
+			}
+		}
+		domicile ?= {
+			change_herd = {
+				value = 20000
+				subtract = herd
+			}
+		}
+	}
+	# 先授朝官，再安排宫廷；朝官没授到的席位由 WJ 补位系统（zz_uuii_WJ_ministry_seat_on_actions.txt，160 未排除）随后补满
+	hd_160_ministers_effect = yes
+	hd_160_courtiers_effect = yes
+	hd_160_tributary_effect = yes
+	hd_160_era_effect = yes
+	hd_160_realm_display_effect = yes
+	# 「帝国的危机」故事：指定初值启动（必须在大厅后调用，玩家天子才收得到开场事件）
+	title:h_china.holder ?= {
+		hd_ec_start_effect = { COURT = 40 UNREST = 20 FISCAL = 25 FRONTIER = 30 }
+	}
+	debug_log = "HD_160 STAGE AFTER_LOBBY"
+	hd_recommended_starting_resources_effect = yes
+}
+
+# 治所
+hd_160_capital_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				title:$COUNTY$.holder ?= this
+			}
+			set_realm_capital = title:$COUNTY$
+		}
+	}
+}
+hd_160_capitals_effect = {
+	hd_160_capital_effect = { WHO = liu_zhi COUNTY = c_luoyang }                # 洛阳
+	hd_160_capital_effect = { WHO = tan_shi_huai COUNTY = c_uuii_p_1340 }       # 弹汗山
+	hd_160_capital_effect = { WHO = hd_160_ju_che_er COUNTY = c_uuii_p_1589 }   # 美稷
+}
+
+# 朝官（照 hd_nbc_minister_effect）。延熹二年八月诛梁冀后，以太常黄琼为太尉、光禄大夫祝恬为司徒、大鸿胪盛允为司空，到 160 年正月未改。
+# 陈蕃（时为光禄勋）、李膺（时为河南尹）的官职在尚书台九席里没有对应，各取最接近的一席：
+# 朋党的手动参与者须有官职才不被年度重判移出，否则二人当不了领袖（见实施记录）
+hd_160_ministers_effect = {
+	title:h_china.holder ?= {
+		save_scope_as = councillor_liege
+		hd_nbc_minister_effect = { WHO = huang_qiong TITLE = e_minister_of_war POS = councillor_marshal }             # 黄琼 太尉
+		hd_nbc_minister_effect = { WHO = zhu_tian TITLE = e_minister_chancellor POS = councillor_chancellor }         # 祝恬 司徒
+		hd_nbc_minister_effect = { WHO = sheng_yun TITLE = e_minister_censor POS = councillor_spymaster }             # 盛允 司空
+		hd_nbc_minister_effect = { WHO = chen_fan_2 TITLE = e_minister_of_rites POS = councillor_court_chaplain }     # 陈蕃 光禄勋→太常寺
+		hd_nbc_minister_effect = { WHO = yingchuan_li_006 TITLE = e_minister_of_justice POS = minister_justice }       # 李膺 河南尹→廷尉寺
+	}
+}
+
+# 无地的史实人物进宫廷。有地的不动；具瑗已由人物文件 160.1.26 的 employer 安排
+hd_160_courtier_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_landed = no
+				is_ruler = no
+				character:$COURT$ ?= { is_alive = yes is_landed = yes }
+				NOT = { employer ?= character:$COURT$ }
+			}
+			character:$COURT$ = { add_courtier = character:$WHO$ }
+		}
+	}
+}
+hd_160_courtiers_effect = {
+	# 宦官：五侯（单超、徐璜、左悺、唐衡、具瑗）与侯览、曹节
+	hd_160_courtier_effect = { WHO = shan_chao COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = xu_huang_2 COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = zuo_guan COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = yingchuan_tang_003 COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = hou_lan COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = cao_jie COURT = liu_zhi }
+	# 公卿与清流
+	hd_160_courtier_effect = { WHO = yang_bing COURT = liu_zhi }          # 杨秉
+	hd_160_courtier_effect = { WHO = hu_guang_2 COURT = liu_zhi }         # 胡广（159 年坐梁冀免，旋复起）
+	hd_160_courtier_effect = { WHO = henan_zhong_001 COURT = liu_zhi }    # 种暠
+	hd_160_courtier_effect = { WHO = liu_ju_3 COURT = liu_zhi }           # 刘矩
+	hd_160_courtier_effect = { WHO = zhu_mu COURT = liu_zhi }             # 朱穆
+	hd_160_courtier_effect = { WHO = yin_xun COURT = liu_zhi }            # 尹勋
+	hd_160_courtier_effect = { WHO = du_mi COURT = liu_zhi }              # 杜密
+	hd_160_courtier_effect = { WHO = shanyang_wang_002 COURT = liu_zhi }  # 王畅
+	hd_160_courtier_effect = { WHO = chen_qiu COURT = liu_zhi }           # 陈球
+	hd_160_courtier_effect = { WHO = hd_ff_qiao_xuan COURT = liu_zhi }    # 桥玄
+	hd_160_courtier_effect = { WHO = hd_ff_dou_wu COURT = liu_zhi }       # 窦武
+	hd_160_courtier_effect = { WHO = chen_shi COURT = liu_zhi }           # 陈寔
+	# 外戚：邓皇后之叔邓万世
+	hd_160_courtier_effect = { WHO = xingye_deng_036 COURT = liu_zhi }
+	# 将帅：皇甫规、张奂（禁锢中，仍入朝待用）、冯绲、度尚
+	hd_160_courtier_effect = { WHO = anding_huangfu_025 COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = zhang_huan_2 COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = feng_gun COURT = liu_zhi }
+	hd_160_courtier_effect = { WHO = hd_ff_du_shang COURT = liu_zhi }
+}
+
+# 西域诸国与夫余奉桓帝为宗主（天朝朝贡合同：只有纳贡、册封，无参战义务）。
+# 不调 start_tributary_interaction_effect：它结尾会给双方加 25 年停战，写法照 89
+hd_160_tributary_one_effect = {
+	character:$WHO$ ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				is_independent_ruler = yes
+				is_tributary = no
+				exists = title:h_china.holder
+				NOT = { this = title:h_china.holder }
+			}
+			start_tributary = {
+				contract_group = tributary_celestial
+				suzerain = title:h_china.holder
+			}
+			if = {
+				limit = { is_tributary = yes }
+				hidden_effect = {
+					tributary_contract_set_obligation_level = { type = celestial_tribute_gold level = 1 }
+					tributary_contract_set_obligation_level = { type = celestial_tribute_prestige level = 1 }
+				}
+				add_subject_standing = 10
+				debug_log = "HD_160 TRIBUTARY OK $WHO$"
+			}
+			else = { debug_log = "HD_160 TRIBUTARY FAILED $WHO$" }
+		}
+	}
+}
+hd_160_tributary_effect = {
+	hd_160_tributary_one_effect = { WHO = hd_160_chief_shule }                # 疏勒
+	hd_160_tributary_one_effect = { WHO = hd_160_chief_yutian }               # 于阗
+	hd_160_tributary_one_effect = { WHO = hd_160_chief_shanshan }             # 鄯善
+	hd_160_tributary_one_effect = { WHO = hd_160_chief_qiuci_tianshanbeilu }  # 龟兹
+	hd_160_tributary_one_effect = { WHO = hd_160_chief_yanqi }                # 焉耆
+	hd_160_tributary_one_effect = { WHO = hd_160_fu_tai }                     # 夫余
+}
+
+# 年号：延熹三年（拼音键 yanxi 已是蜀汉延熙，另起 hanyanxi）
+hd_160_era_effect = {
+	hd_nbc_set_era_effect = { WHO = liu_zhi KEY = hanyanxi YEAR = 3 }
+}
+
+############################################################
+# 朋党（由 hd_party_action_effects.txt 的开局两步在 160 开局下调用，仿 184 那套）
+############################################################
+# 第一步（开局第 3 天）：宦官补阉人特质并入宫，归宦官；各集团领袖归入对应身份
+hd_160_party_setup_identities_effect = {
+	character:shan_chao ?= { hd_party_184_eunuch_effect = yes }
+	character:xu_huang_2 ?= { hd_party_184_eunuch_effect = yes }
+	character:zuo_guan ?= { hd_party_184_eunuch_effect = yes }
+	character:yingchuan_tang_003 ?= { hd_party_184_eunuch_effect = yes }
+	character:hd_160_ju_yuan ?= { hd_party_184_eunuch_effect = yes }
+	character:hou_lan ?= { hd_party_184_eunuch_effect = yes }
+	character:cao_jie ?= { hd_party_184_eunuch_effect = yes }
+	character:xingye_deng_036 ?= { hd_party_184_identity_effect = { FLAG = pro_hegemon } }     # 外戚：邓万世
+	character:chen_fan_2 ?= { hd_party_184_identity_effect = { FLAG = conservative } }        # 世族：陈蕃
+	character:huang_qiong ?= { hd_party_184_identity_effect = { FLAG = conservative } }
+	character:yang_bing ?= { hd_party_184_identity_effect = { FLAG = conservative } }
+	character:yingchuan_li_006 ?= { hd_party_184_identity_effect = { FLAG = advancement } }   # 寒门（清议）：李膺
+	character:duan_jiong_2 ?= { hd_party_184_identity_effect = { FLAG = expansion } }         # 武勋：段颎
+}
+
+# 第二步（开局第 6 天，年度结算之后）。Scope：天子（汉桓帝）。领袖、青睐：五侯新以诛梁冀封侯，宦官得宠
+hd_160_party_setup_court_effect = {
+	save_scope_as = hd_party_court
+	if = {
+		limit = { NOT = { has_variable = hd_party_court } }
+		hd_party_init_court_effect = yes
+	}
+	hd_party_184_force_leader_effect = { G = huanguan KEY = undecided_movement CHAR = character:shan_chao }
+	hd_party_184_force_leader_effect = { G = waiqi KEY = pro_hegemon_movement CHAR = character:xingye_deng_036 }
+	hd_party_184_force_leader_effect = { G = shizu KEY = conservative_movement CHAR = character:chen_fan_2 }
+	hd_party_184_force_leader_effect = { G = hanmen KEY = advancement_movement CHAR = character:yingchuan_li_006 }
+	hd_party_184_force_leader_effect = { G = wuxun KEY = expansion_movement CHAR = character:duan_jiong_2 }
+	hd_party_set_favored_effect = { G = huanguan }
+	debug_log = "HD_160 PARTY COURT SET"
+}

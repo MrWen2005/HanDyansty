@@ -1,5 +1,7 @@
 ﻿# Source royal rules; character menu supports the existing East Palace page without a new window.
 CeLi_taizi_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy common_interaction = yes icon = heir auto_accept = yes
  is_shown = { scope:actor = { NOT = { has_title = title:h_china } }
   scope:actor = { WJ_inner_emperor_trigger = yes NOT = { any_child = { is_alive = yes WJ_has_crown_heir_trait = yes } } }
@@ -12,12 +14,13 @@ CeLi_taizi_interaction = {
  ai_will_do = 0
 }
 FeiChu_taizi_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy common_interaction = yes icon = heir auto_accept = yes
  is_shown = { scope:actor = { NOT = { has_title = title:h_china } }
   scope:actor = { WJ_inner_emperor_trigger = yes }
   scope:recipient = { WJ_royal_crown_prince = yes var:WJ_royal_patron = scope:actor }
  }
- is_valid_showing_failures_only = { scope:actor = { has_imprisonment_reason = scope:recipient } }
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } scope:actor = { has_imprisonment_reason = scope:recipient } } # hd_gx_range was: is_valid_showing_failures_only = { scope:actor = { has_imprisonment_reason = scope:recipient } }
  on_accept = { scope:recipient = { save_scope_as = taizi } scope:actor = { if = { limit = { has_imprisonment_reason = scope:taizi } WJ_royal_depose_prince_effect = yes } } }
  ai_will_do = 0
 }

@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 celestial_demand_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	category = interaction_category_vassal
 	send_name = celestial_demand_treasury_interaction_send_name
@@ -45,6 +46,7 @@ celestial_demand_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			treasury > 100
 			NOT = {
@@ -414,6 +416,7 @@ celestial_demand_treasury_interaction = {
 }
 
 celestial_give_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	category = interaction_category_vassal
 	send_name = celestial_give_treasury_interaction_send_name
@@ -440,6 +443,7 @@ celestial_give_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			treasury >= give_treasury_value
 			NOT = { is_at_war_with = scope:recipient }
@@ -689,6 +693,7 @@ celestial_give_treasury_interaction = {
 }
 
 celestial_request_commander_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = request_maa_interaction
 	interface_priority = 58
 	category = interaction_category_vassal
@@ -731,6 +736,7 @@ celestial_request_commander_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Is not at war with anyone important
 			is_at_war_with_liege = no
@@ -1087,6 +1093,8 @@ celestial_request_commander_interaction = {
 	}
 }
 celestial_request_elders_support_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_befriend
 	interface_priority = 50
 	category = interaction_category_friendly
@@ -2141,6 +2149,7 @@ celestial_request_elders_support_interaction = {
 }
 
 celestial_request_examination_support_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = provincial_examination
 	interface_priority = 57
 	category = interaction_category_vassal
@@ -2174,6 +2183,7 @@ celestial_request_examination_support_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { NOT = { government_has_flag = government_is_celestial } }
 		scope:actor = {
 			# Is not at war with anyone important
@@ -2529,6 +2539,7 @@ celestial_request_examination_support_interaction = {
 }
 
 celestial_request_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	interface_priority = 61
 	category = interaction_category_vassal
@@ -2645,6 +2656,7 @@ celestial_request_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Is not at war with anyone important
 			is_at_war_with_liege = no
@@ -3024,6 +3036,7 @@ celestial_request_treasury_interaction = {
 }
 
 request_mentoring_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = mentor
 	interface_priority = 20
 	category = interaction_category_friendly
@@ -3068,6 +3081,7 @@ request_mentoring_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Cannot be at war
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }

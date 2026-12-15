@@ -7,6 +7,8 @@
 # 割地求和
 ##################################################
 hd_dc_sta_cede_land_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_retreat
 	interface_priority = 50
@@ -225,6 +227,7 @@ hd_dc_sta_cede_land_interaction = {
 # 策反（三种阴谋的发起互动）
 ##################################################
 hd_dc_sta_incite_independence_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_seizure
 	category = interaction_category_hostile
 	send_name = START_SCHEME
@@ -252,6 +255,7 @@ hd_dc_sta_incite_independence_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = hd_dc_sta_incite_independence
@@ -306,6 +310,7 @@ hd_dc_sta_incite_independence_interaction = {
 }
 
 hd_dc_sta_incite_defection_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_sway
 	category = interaction_category_hostile
 	send_name = START_SCHEME
@@ -345,6 +350,7 @@ hd_dc_sta_incite_defection_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = hd_dc_sta_incite_defection
@@ -495,6 +501,7 @@ hd_dc_sta_incite_defection_interaction = {
 }
 
 hd_dc_sta_incite_faction_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_depose
 	category = interaction_category_hostile
 	send_name = START_SCHEME
@@ -522,6 +529,7 @@ hd_dc_sta_incite_faction_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = hd_dc_sta_incite_faction

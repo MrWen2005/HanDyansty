@@ -111,11 +111,24 @@ hd_refill_maa_pay_value = {
 ##################
 
 # 角色作用域：私兵缺员合计
+# 2026-12-14 首都所在市场无马匹盈余时不计骑兵（与 hd_refill_personal_maa_effect 一致）
 hd_refill_personal_maa_missing_tt_value = {
 	value = 0
-	every_maa_regiment = {
-		limit = { is_personal_maa_regiment = yes }
-		add = hd_refill_maa_missing_value
+	if = {
+		limit = { hd_maa_capital_market_has_horses_trigger = yes }
+		every_maa_regiment = {
+			limit = { is_personal_maa_regiment = yes }
+			add = hd_refill_maa_missing_value
+		}
+	}
+	else = {
+		every_maa_regiment = {
+			limit = {
+				is_personal_maa_regiment = yes
+				hd_maa_regiment_is_horse_cavalry_trigger = no
+			}
+			add = hd_refill_maa_missing_value
+		}
 	}
 }
 
@@ -141,10 +154,22 @@ hd_refill_personal_maa_cost_tt_value = {
 }
 
 # 头衔作用域：本头衔头衔兵（含借出的）缺员合计；付款人为头衔持有者
+# 2026-12-14 持有者首都所在市场无马匹盈余时不计骑兵（与 hd_refill_title_maa_effect 一致）
 hd_refill_title_maa_missing_tt_value = {
 	value = 0
-	every_owned_title_maa_regiment = {
-		add = hd_refill_maa_missing_value
+	if = {
+		limit = {
+			holder ?= { hd_maa_capital_market_has_horses_trigger = yes }
+		}
+		every_owned_title_maa_regiment = {
+			add = hd_refill_maa_missing_value
+		}
+	}
+	else = {
+		every_owned_title_maa_regiment = {
+			limit = { hd_maa_regiment_is_horse_cavalry_trigger = no }
+			add = hd_refill_maa_missing_value
+		}
 	}
 }
 

@@ -1,0 +1,450 @@
+﻿# 人际关系大修·包 A：亲信事件（设计稿 docs/人际关系大修_设计_2026-12-14.md §2）
+# 触发：common/on_action/hd_qx_on_actions.txt
+#   hd_qx.0001 自然养成，玩家为主时选择是否结为亲信（scope:hd_qx_zhu = 玩家，scope:hd_qx_qx = 候选人）
+#   hd_qx.0101 主死，亲信的反应（scope:hd_qx_zhu 已故之主，scope:hd_qx_killer 凶手可无，scope:hd_qx_heir 主生前的首要继承人可无）
+#   hd_qx.0201 主被他人所囚，亲信的反应（scope:hd_qx_zhu 主，scope:hd_qx_jailer 监禁者）；第二期加「倾家赎主」
+#   第二期（§4.5）：hd_qx.0301 密告阴谋、hd_qx.0302 规劝（玩家为恩主），hd_qx.0401 投奔恩主（玩家为亲信）
+# 殉节是玩家/AI 自选的选项，不是定时死亡。
+
+namespace = hd_qx
+
+#################################################################
+# 0001 自然养成：引为亲信？
+#################################################################
+hd_qx.0001 = {
+	type = character_event
+	title = hd_qx.0001.t
+	desc = hd_qx.0001.desc
+	theme = friendly
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:hd_qx_qx
+		animation = admiration
+	}
+
+	trigger = {
+		exists = scope:hd_qx_qx
+		scope:hd_qx_qx = { hd_qx_candidate_trigger = { ZHU = root } }
+	}
+
+	option = {
+		name = hd_qx.0001.a
+		hd_qx_form_effect = {
+			ZHU = scope:hd_qx_zhu
+			QX = scope:hd_qx_qx
+			REASON = hd_qx_reason_ziran
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_qx.0001.b
+		ai_chance = { base = 0 }
+	}
+}
+
+#################################################################
+# 0101 主死
+#################################################################
+hd_qx.0101 = {
+	type = character_event
+	title = hd_qx.0101.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_qx_killer }
+				desc = hd_qx.0101.desc_killed
+			}
+			desc = hd_qx.0101.desc
+		}
+	}
+	theme = death
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_qx_killer }
+		character = scope:hd_qx_killer
+		animation = schadenfreude
+	}
+
+	trigger = {
+		is_alive = yes
+		exists = scope:hd_qx_zhu
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				exists = scope:hd_qx_killer
+				scope:hd_qx_killer = {
+					is_alive = yes
+					this != root
+				}
+			}
+			add_opinion = {
+				target = scope:hd_qx_killer
+				modifier = hd_qx_shazhu_opinion
+				opinion = -80
+			}
+			if = {
+				limit = { can_set_relation_rival_trigger = { CHARACTER = scope:hd_qx_killer } }
+				set_relation_rival = {
+					target = scope:hd_qx_killer
+					reason = hd_qx_shazhu_reason
+				}
+			}
+		}
+	}
+
+	# 誓报此仇
+	option = {
+		name = hd_qx.0101.a
+		trigger = {
+			exists = scope:hd_qx_killer
+			scope:hd_qx_killer = {
+				is_alive = yes
+				this != root
+			}
+		}
+		add_character_modifier = {
+			modifier = hd_qx_fuchou_modifier
+			years = 10
+		}
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 40
+				OR = {
+					has_trait = vengeful
+					has_trait = wrathful
+				}
+			}
+			modifier = {
+				add = 20
+				has_trait = brave
+			}
+			modifier = {
+				factor = 0.25
+				OR = {
+					has_trait = forgiving
+					has_trait = craven
+				}
+			}
+		}
+	}
+
+	# 殉节
+	option = {
+		name = hd_qx.0101.b
+		add_internal_flag = dangerous
+		dynasty ?= { add_dynasty_prestige = 150 }
+		death = { death_reason = death_suicide }
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 3
+				has_trait = loyal
+			}
+			modifier = {
+				add = 2
+				OR = {
+					has_trait = zealous
+					has_trait = honest
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					is_ai = no
+					has_trait = craven
+					has_trait = ambitious
+					is_landed = yes
+				}
+			}
+		}
+	}
+
+	# 归隐
+	option = {
+		name = hd_qx.0101.c
+		trigger = { is_landed = no }
+		add_character_modifier = {
+			modifier = hd_qx_guiyin_modifier
+			years = 10
+		}
+		if = {
+			limit = { exists = liege }
+			move_to_pool = yes
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = content
+					has_trait = humble
+					has_trait = shy
+				}
+			}
+			modifier = {
+				factor = 0.25
+				has_trait = ambitious
+			}
+		}
+	}
+
+	# 转事少主
+	option = {
+		name = hd_qx.0101.d
+		trigger = {
+			exists = scope:hd_qx_heir
+			scope:hd_qx_heir = {
+				is_alive = yes
+				this != root
+			}
+		}
+		add_opinion = {
+			target = scope:hd_qx_heir
+			modifier = hd_qx_yizhi_opinion
+			opinion = 30
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 20
+				has_trait = loyal
+			}
+		}
+	}
+
+	# 保底：节哀
+	option = {
+		name = hd_qx.0101.e
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+#################################################################
+# 0201 主被他人所囚
+#################################################################
+hd_qx.0201 = {
+	type = character_event
+	title = hd_qx.0201.t
+	desc = hd_qx.0201.desc
+	theme = dungeon
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_qx_jailer
+		animation = scheme
+	}
+
+	trigger = {
+		is_alive = yes
+		exists = scope:hd_qx_zhu
+		exists = scope:hd_qx_jailer
+		scope:hd_qx_zhu = { is_imprisoned = yes }
+	}
+
+	immediate = {
+		add_opinion = {
+			target = scope:hd_qx_jailer
+			modifier = hd_qx_qiuzhu_opinion
+			opinion = -40
+		}
+	}
+
+	option = {
+		name = hd_qx.0201.a
+		trigger = {
+			can_set_relation_rival_trigger = { CHARACTER = scope:hd_qx_jailer }
+		}
+		set_relation_rival = {
+			target = scope:hd_qx_jailer
+			reason = hd_qx_qiuzhu_reason
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = vengeful
+					has_trait = wrathful
+				}
+			}
+		}
+	}
+
+	# 第二期：倾家赎主（监禁者是 AI、与恩主不在交战中，且我拿得出赎金；战俘仍按原版拿战分、要赎金）
+	option = {
+		name = hd_qx.0201.c
+		trigger = {
+			scope:hd_qx_jailer = {
+				is_ai = yes
+				NOT = { is_at_war_with = scope:hd_qx_zhu }
+			}
+			gold >= scope:hd_qx_zhu.ransom_cost_value
+		}
+		pay_short_term_gold = {
+			target = scope:hd_qx_jailer
+			gold = scope:hd_qx_zhu.ransom_cost_value
+		}
+		scope:hd_qx_zhu = {
+			release_from_prison = yes
+			add_opinion = {
+				target = root
+				modifier = hd_qx_shuzhu_opinion
+				opinion = 40
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = hd_qx.0201.b
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+#################################################################
+# 0301 第二期·密告：亲信揭穿针对恩主的阴谋（玩家为恩主）
+# scope:hd_qx_a_zhu = 玩家，scope:hd_qx_a_qx = 亲信，scope:hd_qx_a_scheme = 阴谋
+#################################################################
+hd_qx.0301 = {
+	type = character_event
+	title = hd_qx.0301.t
+	desc = hd_qx.0301.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_qx_a_qx
+		animation = scheme
+	}
+
+	trigger = {
+		exists = scope:hd_qx_a_qx
+		exists = scope:hd_qx_a_scheme
+		scope:hd_qx_a_scheme = { is_scheme_exposed = no }
+	}
+
+	option = {
+		name = hd_qx.0301.a
+		scope:hd_qx_a_scheme = { expose_scheme = yes }
+	}
+}
+
+#################################################################
+# 0302 第二期·规劝：恩主压力过重，亲信直言相劝（玩家为恩主）
+#################################################################
+hd_qx.0302 = {
+	type = character_event
+	title = hd_qx.0302.t
+	desc = hd_qx.0302.desc
+	theme = mental_health
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:hd_qx_a_qx
+		animation = personality_compassionate
+	}
+
+	trigger = {
+		exists = scope:hd_qx_a_qx
+		scope:hd_qx_a_qx = { is_alive = yes }
+	}
+
+	option = {
+		name = hd_qx.0302.a
+		add_stress = major_stress_loss
+	}
+
+	option = {
+		name = hd_qx.0302.b
+		add_stress = minor_stress_loss
+	}
+}
+
+#################################################################
+# 0401 第二期·投奔恩主？（玩家为亲信）
+# scope:hd_qx_a_zhu = 恩主；情形二弃官投奔 / 情形三带地归附
+#################################################################
+hd_qx.0401 = {
+	type = character_event
+	title = hd_qx.0401.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_qx_ai_resign_case_trigger = { ZHU = scope:hd_qx_a_zhu } }
+				desc = hd_qx.0401.desc_resign
+			}
+			desc = hd_qx.0401.desc_defect
+		}
+	}
+	theme = vassal
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_qx_a_zhu
+		animation = personality_honorable
+	}
+
+	trigger = {
+		exists = scope:hd_qx_a_zhu
+		has_relation_hd_qx_zhu = scope:hd_qx_a_zhu
+		scope:hd_qx_a_zhu = {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+
+	immediate = {
+		save_scope_as = hd_qx_a_qx
+	}
+
+	# 弃官投奔
+	option = {
+		name = hd_qx.0401.a
+		trigger = { hd_qx_ai_resign_case_trigger = { ZHU = scope:hd_qx_a_zhu } }
+		hd_qx_ai_resign_effect = yes
+	}
+
+	# 带地归附
+	option = {
+		name = hd_qx.0401.b
+		trigger = {
+			NOT = { hd_qx_ai_resign_case_trigger = { ZHU = scope:hd_qx_a_zhu } }
+			hd_qx_ai_defect_case_trigger = { ZHU = scope:hd_qx_a_zhu }
+		}
+		hd_qx_ai_defect_effect = yes
+	}
+
+	# 留下
+	option = {
+		name = hd_qx.0401.c
+	}
+}

@@ -1,0 +1,171 @@
+﻿# 160 剧本「张角线」（hd_zj_）数值。实施记录 docs/160剧本_实施记录_4_张角线.md。
+# 门槛与速率都在这里，首测后只改本文件即可。
+
+############################################################
+# 门槛
+############################################################
+# 起事：太平道县数（八州共 988 县，地图底值的史实足迹 392 县）
+hd_zj_rise_county_min_value = 240
+# 起事：方数（三十六方）
+hd_zj_rise_fang_min_value = 36
+# 大方马元义来投所需的方数；唐周来投所需的方数
+hd_zj_ma_yuanyi_fang_value = 12
+hd_zj_tang_zhou_fang_value = 6
+# 电脑每月「遣弟子」（天下前沿）的次数（另有符水一次）
+hd_zj_ai_frontier_tries_value = 2
+
+############################################################
+# 读数（全部现数，不存计数器）
+############################################################
+# 太平道县数：天下（h_china 法理）礼仪为太平道的县
+hd_zj_tpd_county_count_value = {
+	value = 0
+	title:h_china = {
+		every_de_jure_county = {
+			limit = { hd_zj_tpd_county_trigger = yes }
+			add = 1
+		}
+	}
+}
+
+# 方数：天下法理内已成「方」的郡
+hd_zj_fang_count_value = {
+	value = 0
+	title:h_china = {
+		every_in_de_jure_hierarchy = {
+			continue = { tier > tier_duchy }
+			limit = {
+				tier = tier_duchy
+				hd_zj_fang_duchy_trigger = yes
+			}
+			add = 1
+		}
+	}
+}
+
+# Scope：郡。太平道县数、其两倍、全郡县数
+hd_zj_duchy_tpd_value = {
+	value = 0
+	every_de_jure_county = {
+		limit = { hd_zj_tpd_county_trigger = yes }
+		add = 1
+	}
+}
+hd_zj_duchy_tpd_double_value = {
+	value = hd_zj_duchy_tpd_value
+	multiply = 2
+}
+hd_zj_duchy_county_value = {
+	value = list_size:de_jure_county
+}
+
+############################################################
+# 传道成功率（Scope：县，百分数，5~90）
+# 底 35；八州 +15；邻县已奉太平道 +10；民心低 +10/+20；控制度低 +10；饥荒 +15；大疫 +10；司隶 -15
+############################################################
+hd_zj_convert_chance_value = {
+	value = 35
+	if = {
+		limit = { hd_zj_priority_region_trigger = yes }
+		add = 15
+	}
+	if = {
+		limit = { any_neighboring_county = { hd_zj_tpd_county_trigger = yes } }
+		add = 10
+	}
+	if = {
+		limit = { popular_opinion < -20 }
+		add = 20
+	}
+	else_if = {
+		limit = { popular_opinion < 0 }
+		add = 10
+	}
+	if = {
+		limit = { county_control < 60 }
+		add = 10
+	}
+	if = {
+		limit = { has_county_modifier = hd_famine_county_modifier }
+		add = 15
+	}
+	if = {
+		limit = {
+			title_province = {
+				any_province_epidemic = { outbreak_intensity >= major }
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = { title_province = { geographical_region = uuii_han_sili_region } }
+		add = -15
+	}
+	min = 5
+	max = 90
+}
+
+############################################################
+# 唐周告密（每月一掷，百分数）：门槛已满的月数的一半，加上超出县数门槛的部分每 20 县 1 点；1~20
+############################################################
+hd_zj_leak_chance_value = {
+	value = 0
+	if = {
+		limit = { exists = global_var:hd_zj_ready_months }
+		add = global_var:hd_zj_ready_months
+		multiply = 0.5
+	}
+	add = {
+		value = hd_zj_tpd_county_count_value
+		subtract = hd_zj_rise_county_min_value
+		divide = 20
+		min = 0
+	}
+	min = 1
+	max = 20
+}
+
+############################################################
+# 起事的事件兵（spawn_army 的 levies 在持有人作用域求值）
+############################################################
+# 太平道之主：3000 + 每个太平道县 40，至多 15000；仓促起事打六折
+hd_zj_leader_levies_value = {
+	value = hd_zj_tpd_county_count_value
+	multiply = 40
+	add = 3000
+	max = 15000
+	if = {
+		limit = { exists = global_var:hd_zj_hasty }
+		multiply = 0.6
+	}
+	floor = yes
+}
+# 渠帅：1000 + 本人每县 200；仓促起事打六折（全部渠帅受地时合计约三万，与旧 184 三路合计 3.2 万相当）
+hd_zj_qushuai_levies_value = {
+	value = 0
+	every_held_title = {
+		limit = { tier = tier_county }
+		add = 200
+	}
+	add = 1000
+	if = {
+		limit = { exists = global_var:hd_zj_hasty }
+		multiply = 0.6
+	}
+	floor = yes
+}
+
+############################################################
+# 帝国的危机：民怨的外部输入（Scope：天子）
+# 天子治下每 10 个太平道县 +1，至多 +25。由 hd_ec_unrest_external_value 在 160 开局下读取
+############################################################
+hd_zj_ec_unrest_input_value = {
+	value = 0
+	every_realm_county = {
+		limit = { hd_zj_tpd_county_trigger = yes }
+		add = 1
+	}
+	divide = 10
+	floor = yes
+	max = 25
+}

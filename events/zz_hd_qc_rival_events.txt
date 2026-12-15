@@ -1,0 +1,1710 @@
+﻿namespace = hd_qc
+
+# 权臣（hd_qc）· 对手与重臣池 3001–3008（2026-12-14）。设计稿 docs/权臣故事_设计草案_2026-12-14.md §5、§6；接口清单 docs/权臣故事_接口清单.md 2.2。
+# 由故事巡检经 on_action hd_qc_rival_pool 发出（第 3 阶段）。root = 「对手」：君主朝中的议员或直属封臣（反对派重臣，或玩家）。
+# 两种身份：集团盟主（hd_fb_is_leader_trigger）与普通重臣。普通重臣不调任何 hd_fb_* 效果接口；只对盟主有意义的 3006 用 trigger 限定。
+# 故事数据只经 hd_qc_* 接口读写；集团数据只经 hd_fb_* 接口读写（唯一例外：3006 读立场冷却 hd_fb_stance_cd，D1 没有具名接口，照 hd_fb_choose_stance_decision 的写法）。
+# 本文件自建作用域：hd_qc_riv_mode（flag:bloc / flag:minister）、hd_qc_riv_stance（flag:yongjun / zhongli / kangjun / none）、
+#   hd_qc_riv_foe（yes/no，与权臣集团互为政敌）、hd_qc_riv_hooked（yes/no，3005）、hd_qc_riv_critic（3007 名士）、
+#   hd_qc_riv_chance / hd_qc_riv_win（3002 判定）。
+# 事件间短期标记：人物变量 hd_qc_riv_feint（3001 虚与委蛇 → 3005，值为权臣，4 年；3005 用后即删）。
+# 痕迹另用原版状态：对权臣的好感 hd_qc_riv_bought_opinion（3001 受之）、权臣对 root 的把柄（has_hook）、罢官归第修正 hdl_zq_guidi_modifier（3008）。
+# 本池不杀人、不罢官（原版 fire_councillor 会经 on_fired_from_council 判盟主所在集团败北，牵连过大）。
+
+############################################################
+# 辅助触发器与效果（必须写在事件之前）
+############################################################
+
+# root 仍可作对手：在世、成年、未被囚，不是权臣或君主，是君主的议员或直属封臣
+scripted_trigger hd_qc_riv_root_ok_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	exists = scope:hd_qc_minister
+	exists = scope:hd_qc_lord
+	NOT = { this = scope:hd_qc_minister }
+	NOT = { this = scope:hd_qc_lord }
+	# hd_qc 地基 12-14：与地基发放口径统一——君主的议员，或有地的直属封臣
+	OR = {
+		is_councillor_of = scope:hd_qc_lord
+		AND = {
+			is_landed = yes
+			liege ?= scope:hd_qc_lord
+		}
+	}
+}
+
+# root 与权臣同家族或同集团（这种人不算对手，示好、弹劾之类不出）
+scripted_trigger hd_qc_riv_kin_of_minister_trigger = {
+	OR = {
+		AND = {
+			exists = house
+			exists = scope:hd_qc_minister.house
+			house = scope:hd_qc_minister.house
+		}
+		hd_fb_same_bloc_trigger = { A = root B = scope:hd_qc_minister }
+	}
+}
+
+# 天然的反对者：拥君集团（盟主或成员）、与权臣集团互为政敌、或对权臣好感低于 -20（只读，普通重臣也可用）
+scripted_trigger hd_qc_riv_anti_trigger = {
+	OR = {
+		hd_fb_stance_is_trigger = { WHO = root STANCE = yongjun }
+		hd_fb_rival_blocs_trigger = { A = root B = scope:hd_qc_minister }
+		opinion = { target = scope:hd_qc_minister value < -20 }
+	}
+}
+
+# 天然的盟友：抗君集团、与权臣同家族或同集团、或对权臣好感至少 40
+scripted_trigger hd_qc_riv_pro_trigger = {
+	OR = {
+		hd_fb_stance_is_trigger = { WHO = root STANCE = kangjun }
+		hd_qc_riv_kin_of_minister_trigger = yes
+		opinion = { target = scope:hd_qc_minister value >= 40 }
+	}
+}
+
+# immediate 里定下的身份：集团盟主
+scripted_trigger hd_qc_riv_is_bloc_trigger = {
+	exists = scope:hd_qc_riv_mode
+	scope:hd_qc_riv_mode = flag:bloc
+}
+
+# 3006：立场可改（不在锁定期，也不在 3 年冷却里）。冷却没有具名接口，照 hd_fb_choose_stance_decision 直接读
+scripted_trigger hd_qc_riv_stance_free_trigger = {
+	NOT = { hd_fb_stance_locked_trigger = { WHO = root } }
+	NOT = { house.house_confederation ?= { has_variable = hd_fb_stance_cd } }
+}
+
+# 判定 root 的身份，存成本文件的作用域（root 作用域）
+scripted_effect hd_qc_riv_identify_effect = {
+	if = {
+		limit = { hd_fb_is_leader_trigger = yes }
+		save_scope_value_as = { name = hd_qc_riv_mode value = flag:bloc }
+	}
+	else = {
+		save_scope_value_as = { name = hd_qc_riv_mode value = flag:minister }
+	}
+	if = {
+		limit = { hd_fb_stance_is_trigger = { WHO = root STANCE = yongjun } }
+		save_scope_value_as = { name = hd_qc_riv_stance value = flag:yongjun }
+	}
+	else_if = {
+		limit = { hd_fb_stance_is_trigger = { WHO = root STANCE = kangjun } }
+		save_scope_value_as = { name = hd_qc_riv_stance value = flag:kangjun }
+	}
+	else_if = {
+		limit = { hd_fb_stance_is_trigger = { WHO = root STANCE = zhongli } }
+		save_scope_value_as = { name = hd_qc_riv_stance value = flag:zhongli }
+	}
+	else = {
+		save_scope_value_as = { name = hd_qc_riv_stance value = flag:none }
+	}
+	if = {
+		limit = { hd_fb_rival_blocs_trigger = { A = root B = scope:hd_qc_minister } }
+		save_scope_value_as = { name = hd_qc_riv_foe value = yes }
+	}
+	else = {
+		save_scope_value_as = { name = hd_qc_riv_foe value = no }
+	}
+}
+
+# 3002 弹劾得行（root 作用域）。集团的成败与抨击登记由调用方另写
+scripted_effect hd_qc_riv_impeach_win_effect = {
+	custom_tooltip = hd_qc_tt_minister_power_down
+	hd_qc_change_power_effect = { VALUE = -10 }
+	custom_tooltip = hd_qc_tt_minister_repute_down
+	hd_qc_change_repute_effect = { VALUE = -10 }
+	custom_tooltip = hd_qc_riv_tt_lord_grudge_up
+	hd_qc_change_grudge_effect = { VALUE = 5 }
+	add_prestige = minor_prestige_gain
+	scope:hd_qc_lord = {
+		add_opinion = { target = root modifier = hd_qc_riv_spoke_out_opinion opinion = 15 }
+	}
+	scope:hd_qc_minister = {
+		add_opinion = { target = root modifier = hd_qc_riv_impeached_opinion opinion = -20 }
+	}
+}
+
+# 3002 弹劾不行（root 作用域）：权臣记恨、自己失威望；不罢官
+scripted_effect hd_qc_riv_impeach_lose_effect = {
+	custom_tooltip = hd_qc_tt_minister_power_up
+	hd_qc_change_power_effect = { VALUE = 5 }
+	add_prestige = medium_prestige_loss
+	scope:hd_qc_minister = {
+		add_opinion = { target = root modifier = hd_qc_riv_impeached_opinion opinion = -40 }
+	}
+}
+
+# 3002 结算：读 scope:hd_qc_riv_chance 掷骰，存 scope:hd_qc_riv_win；玩家收 toast 看到结果
+scripted_effect hd_qc_riv_impeach_roll_effect = {
+	random = {
+		chance = scope:hd_qc_riv_chance
+		save_scope_value_as = { name = hd_qc_riv_win value = yes }
+	}
+	if = {
+		limit = { scope:hd_qc_riv_win ?= yes }
+		debug_log = "HD_QC_RIV 3002 IMPEACH WIN"
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_qc_riv_impeach_win_toast
+				left_icon = scope:hd_qc_minister
+				hd_qc_riv_impeach_win_effect = yes
+			}
+		}
+		else = { hd_qc_riv_impeach_win_effect = yes }
+	}
+	else = {
+		debug_log = "HD_QC_RIV 3002 IMPEACH LOSE"
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = hd_qc_riv_impeach_lose_toast
+				left_icon = scope:hd_qc_minister
+				hd_qc_riv_impeach_lose_effect = yes
+			}
+		}
+		else = { hd_qc_riv_impeach_lose_effect = yes }
+	}
+}
+
+# 3004 传檄天下（root 作用域）：得讨伐之名，权臣权势、人望受挫，君主更忌恨权臣、感念 root；实际起兵交给派系与电脑
+scripted_effect hd_qc_riv_taoni_effect = {
+	add_character_modifier = { modifier = hd_qc_riv_taoni_modifier years = 5 }
+	custom_tooltip = hd_qc_tt_minister_power_down
+	hd_qc_change_power_effect = { VALUE = -8 }
+	custom_tooltip = hd_qc_tt_minister_repute_down
+	hd_qc_change_repute_effect = { VALUE = -5 }
+	custom_tooltip = hd_qc_riv_tt_lord_grudge_up
+	hd_qc_change_grudge_effect = { VALUE = 5 }
+	scope:hd_qc_lord = {
+		add_opinion = { target = root modifier = hd_qc_riv_righteous_opinion opinion = 20 }
+	}
+	scope:hd_qc_minister = {
+		add_opinion = { target = root modifier = hd_qc_riv_denounced_opinion opinion = -40 }
+	}
+	hd_qc_house_relation_between_effect = { A = root B = scope:hd_qc_minister VALUE = -0.2 REASON = hd_qc_strife }
+}
+
+############################################################
+# 3001 权臣遣人示好：受之 / 拒之 / 虚与委蛇
+############################################################
+hd_qc.3001 = {
+	type = character_event
+	title = hd_qc.3001.t
+	desc = {
+		desc = hd_qc.3001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_qc_riv_is_bloc_trigger = yes }
+				desc = hd_qc.3001.desc_bloc
+			}
+			desc = hd_qc.3001.desc_minister
+		}
+	}
+	theme = intrigue
+	override_background = { reference = feast }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_qc_minister animation = personality_cynical }
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		hd_qc_riv_kin_of_minister_trigger = no
+		NOT = { has_opinion_modifier = { target = scope:hd_qc_minister modifier = hd_qc_riv_bought_opinion } }
+		NOT = { has_variable = hd_qc_riv_feint }
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 1.5
+			hd_qc_power_tier_trigger = { TIER = high }
+		}
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+	}
+
+	# 受之
+	option = {
+		name = hd_qc.3001.a
+		if = {
+			# 权臣是玩家时不替他花钱，改给威望（玩家永远自己选）
+			limit = {
+				scope:hd_qc_minister = {
+					is_ai = yes
+					gold >= medium_gold_value
+				}
+			}
+			scope:hd_qc_minister = {
+				pay_short_term_gold = {
+					target = root
+					gold = medium_gold_value
+				}
+			}
+		}
+		else = {
+			add_prestige = medium_prestige_gain
+		}
+		add_opinion = { target = scope:hd_qc_minister modifier = hd_qc_riv_bought_opinion opinion = 20 }
+		custom_tooltip = hd_qc_tt_minister_power_up
+		hd_qc_change_power_effect = { VALUE = 5 }
+		# 拥君集团的盟主受了权臣的好处，盟中离心；其余人得罪的是君主
+		if = {
+			limit = {
+				hd_qc_riv_is_bloc_trigger = yes
+				scope:hd_qc_riv_stance ?= flag:yongjun
+				hd_fb_can_pay_cost_trigger = { INFLUENCE = 0 COHESION = 3 }
+			}
+			custom_tooltip = hd_qc_riv_tt_cohesion_down
+			hidden_effect = {
+				hd_fb_pay_cost_effect = { INFLUENCE = 0 COHESION = 3 }
+			}
+		}
+		else = {
+			scope:hd_qc_lord = {
+				add_opinion = { target = root modifier = hd_qc_riv_sided_opinion opinion = -15 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				hd_qc_riv_pro_trigger = yes
+			}
+			modifier = {
+				add = 25
+				has_trait = greedy
+			}
+			modifier = {
+				add = 15
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+			modifier = {
+				factor = 0.2
+				hd_qc_riv_anti_trigger = yes
+			}
+		}
+	}
+
+	# 拒之
+	option = {
+		name = hd_qc.3001.b
+		add_prestige = minor_prestige_gain
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_spurned_opinion opinion = -25 }
+		}
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_loyal_opinion opinion = 15 }
+		}
+		hd_qc_house_relation_between_effect = { A = root B = scope:hd_qc_minister VALUE = -0.1 REASON = hd_qc_strife }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 50
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = honest
+				}
+			}
+			modifier = {
+				factor = 0.3
+				hd_qc_riv_pro_trigger = yes
+			}
+		}
+	}
+
+	# 虚与委蛇
+	option = {
+		name = hd_qc.3001.c
+		custom_tooltip = hd_qc_riv_tt_feint
+		hidden_effect = {
+			set_variable = { name = hd_qc_riv_feint value = scope:hd_qc_minister years = 4 }
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_courted_opinion opinion = 10 }
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = deceitful
+					has_trait = schemer
+				}
+			}
+			modifier = {
+				add = 15
+				intrigue >= 14
+			}
+			modifier = {
+				factor = 0.3
+				has_trait = honest
+			}
+		}
+	}
+}
+
+############################################################
+# 3002 联名弹劾：盟主领衔联署（D1 联署接口）/ 独自上书 / 隐忍不发
+############################################################
+hd_qc.3002 = {
+	type = character_event
+	title = hd_qc.3002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_qc_riv_is_bloc_trigger = yes }
+				desc = hd_qc.3002.desc_bloc
+			}
+			desc = hd_qc.3002.desc
+		}
+		triggered_desc = {
+			trigger = { hd_qc_repute_tier_trigger = { TIER = low } }
+			desc = hd_qc.3002.desc_low_repute
+		}
+		desc = hd_qc.3002.desc_end
+	}
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = scheme }
+	right_portrait = { character = scope:hd_qc_minister animation = personality_bold }
+	lower_right_portrait = scope:hd_qc_lord
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		hd_qc_riv_kin_of_minister_trigger = no
+		opinion = { target = scope:hd_qc_minister value < 30 }
+		# 出镇、闭门的人期内不预朝议
+		NOT = { has_character_modifier = hd_qc_riv_outpost_modifier }
+		NOT = { has_character_modifier = hd_qc_riv_shut_modifier }
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 2
+			hd_qc_riv_anti_trigger = yes
+		}
+		modifier = {
+			factor = 1.5
+			hd_qc_repute_tier_trigger = { TIER = low }
+		}
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+		# 独自上书的把握：外交、学识取高者，减权臣谋略；物议沸腾、君主忌恨深时易成，权臣威震人主时难成（10~75）
+		save_scope_value_as = {
+			name = hd_qc_riv_chance
+			value = {
+				value = 20
+				if = {
+					limit = { diplomacy >= root.learning }
+					add = { value = diplomacy multiply = 2 }
+				}
+				else = {
+					add = { value = learning multiply = 2 }
+				}
+				subtract = scope:hd_qc_minister.intrigue
+				if = {
+					limit = { hd_qc_repute_tier_trigger = { TIER = low } }
+					add = 10
+				}
+				if = {
+					limit = { hd_qc_grudge_tier_trigger = { TIER = high } }
+					add = 10
+				}
+				if = {
+					limit = { hd_qc_power_tier_trigger = { TIER = high } }
+					subtract = 15
+				}
+				min = 10
+				max = 75
+			}
+		}
+	}
+
+	# 领衔联署（仅盟主）：付代价，联署家数越多越易成；成则记一次抨击
+	option = {
+		name = hd_qc.3002.a
+		trigger = {
+			hd_qc_riv_is_bloc_trigger = yes
+			hd_fb_can_pay_cost_trigger = { INFLUENCE = 100 COHESION = 3 }
+		}
+		hd_fb_pay_cost_effect = { INFLUENCE = 100 COHESION = 3 }
+		custom_tooltip = hd_qc_riv_tt_cosign
+		custom_tooltip = hd_qc_riv_tt_impeach_if_win
+		custom_tooltip = hd_qc_riv_tt_impeach_if_lose
+		hidden_effect = {
+			hd_fb_cosign_effect = { LEADER = root TARGET = scope:hd_qc_minister }
+			# 把握：25 + 联署强度（盟主 2 + 联署家数）× 8，并按局势增减（10~85）
+			save_scope_value_as = {
+				name = hd_qc_riv_chance
+				value = {
+					value = 25
+					add = { value = scope:hd_fb_n multiply = 8 }
+					if = {
+						limit = { hd_qc_repute_tier_trigger = { TIER = low } }
+						add = 10
+					}
+					if = {
+						limit = { hd_qc_power_tier_trigger = { TIER = high } }
+						subtract = 15
+					}
+					min = 10
+					max = 85
+				}
+			}
+			hd_qc_riv_impeach_roll_effect = yes
+			if = {
+				limit = { scope:hd_qc_riv_win ?= yes }
+				# 抨击登记：两人须在不同集团；同集团、已是政敌、互为盟好、权臣不在集团时静默不动作
+				hd_fb_register_attack_effect = { ATTACKER = root VICTIM = scope:hd_qc_minister KIND = pingji }
+				hd_fb_action_result_effect = { RESULT = success }
+			}
+			else = {
+				# 凝聚力 -5 可能使集团解散，放最后一步
+				hd_fb_action_result_effect = { RESULT = fail }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 40
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				hd_fb_cohesion_at_least_trigger = { WHO = root VALUE = 50 }
+			}
+			modifier = {
+				add = 15
+				has_trait = ambitious
+			}
+			modifier = {
+				factor = 0.3
+				hd_qc_power_tier_trigger = { TIER = high }
+				NOT = { has_trait = brave }
+			}
+		}
+	}
+
+	# 独自上书
+	option = {
+		name = hd_qc.3002.b
+		custom_tooltip = hd_qc_riv_tt_memo_skill
+		custom_tooltip = hd_qc_riv_tt_impeach_if_win
+		custom_tooltip = hd_qc_riv_tt_impeach_if_lose
+		hidden_effect = {
+			hd_qc_riv_impeach_roll_effect = yes
+		}
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 30
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = honest
+					has_trait = brave
+				}
+			}
+			modifier = {
+				add = 15
+				OR = {
+					diplomacy >= 14
+					learning >= 14
+				}
+			}
+			modifier = {
+				factor = 0.5
+				hd_qc_riv_is_bloc_trigger = yes
+			}
+		}
+	}
+
+	# 隐忍不发
+	option = {
+		name = hd_qc.3002.c
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = craven
+					has_trait = patient
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = 20
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+			modifier = {
+				factor = 0.5
+				hd_qc_riv_anti_trigger = yes
+			}
+		}
+	}
+}
+
+############################################################
+# 3003 出镇避祸还是留朝：出镇（须有封地）/ 留朝抗衡 / 称病闭门
+############################################################
+hd_qc.3003 = {
+	type = character_event
+	title = hd_qc.3003.t
+	desc = {
+		desc = hd_qc.3003.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_landed = yes }
+				desc = hd_qc.3003.desc_landed
+			}
+			desc = hd_qc.3003.desc_landless
+		}
+	}
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:hd_qc_minister animation = scheme }
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		hd_qc_riv_pro_trigger = no
+		is_councillor_of = scope:hd_qc_lord
+		NOT = { has_character_modifier = hd_qc_riv_outpost_modifier }
+		NOT = { has_character_modifier = hd_qc_riv_shut_modifier }
+		OR = {
+			hd_qc_riv_anti_trigger = yes
+			hd_qc_power_tier_trigger = { TIER = high }
+			scope:hd_qc_minister = { opinion = { target = root value < 0 } }
+		}
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+	}
+
+	# 出镇
+	option = {
+		name = hd_qc.3003.a
+		trigger = { is_landed = yes }
+		add_character_modifier = { modifier = hd_qc_riv_outpost_modifier years = 5 }
+		custom_tooltip = hd_qc_tt_minister_power_up
+		hd_qc_change_power_effect = { VALUE = 5 }
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_harmless_opinion opinion = 10 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_gain
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = 20
+				scope:hd_qc_minister = { opinion = { target = root value < -20 } }
+			}
+		}
+	}
+
+	# 留朝抗衡
+	option = {
+		name = hd_qc.3003.b
+		add_character_modifier = { modifier = hd_qc_riv_peril_modifier years = 3 }
+		custom_tooltip = hd_qc_tt_minister_power_down
+		hd_qc_change_power_effect = { VALUE = -3 }
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_loyal_opinion opinion = 15 }
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_obstacle_opinion opinion = -15 }
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = brave
+					has_trait = ambitious
+					has_trait = stubborn
+				}
+			}
+			modifier = {
+				factor = 0.5
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+		}
+	}
+
+	# 称病闭门
+	option = {
+		name = hd_qc.3003.c
+		add_character_modifier = { modifier = hd_qc_riv_shut_modifier years = 3 }
+		custom_tooltip = hd_qc_tt_minister_power_up
+		hd_qc_change_power_effect = { VALUE = 3 }
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_harmless_opinion opinion = 10 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain
+			shy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = shy
+					has_trait = craven
+					has_trait = lazy
+				}
+			}
+			modifier = {
+				add = 15
+				is_landed = no
+			}
+		}
+	}
+}
+
+############################################################
+# 3004 举兵讨伐：天子朝廷起兵清君侧（现成 CB hd_dc_ten_qingjunce_cb）/ 传檄天下 / 按兵观望
+############################################################
+hd_qc.3004 = {
+	type = character_event
+	title = hd_qc.3004.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_qc_is_tianzi_court_trigger = yes }
+				desc = hd_qc.3004.desc_tianzi
+			}
+			desc = hd_qc.3004.desc
+		}
+		triggered_desc = {
+			trigger = { hd_qc_grudge_tier_trigger = { TIER = high } }
+			desc = hd_qc.3004.desc_grudge
+		}
+		desc = hd_qc.3004.desc_end
+	}
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:hd_qc_minister animation = personality_bold }
+	lower_right_portrait = scope:hd_qc_lord
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		hd_qc_riv_pro_trigger = no
+		is_landed = yes
+		is_at_war = no
+		scope:hd_qc_minister = { is_imprisoned = no }
+		# 军力不弱：至少权臣的一半（写法照原版 00_artifact_interactions.txt）
+		max_military_strength >= {
+			value = {
+				value = scope:hd_qc_minister.max_military_strength
+				multiply = 0.5
+			}
+		}
+		OR = {
+			is_ai = no
+			hd_qc_riv_anti_trigger = yes
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.5
+			hd_qc_grudge_tier_trigger = { TIER = low }
+		}
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+	}
+
+	# 起兵清君侧（天子朝廷，root 是天子的直属封臣）：调现成的清君侧 CB，攻天子以诛权臣
+	option = {
+		name = hd_qc.3004.a
+		trigger = {
+			hd_qc_is_tianzi_court_trigger = yes
+			exists = title:h_china.holder
+			liege ?= title:h_china.holder
+			NOT = { has_title = title:h_china }
+			NOT = { is_at_war_with = title:h_china.holder }
+		}
+		custom_tooltip = hd_qc_riv_tt_qjc
+		hd_qc_house_relation_between_effect = { A = root B = scope:hd_qc_minister VALUE = -0.3 REASON = hd_qc_strife }
+		hidden_effect = {
+			hd_dc_kit_ten_start_qingjunce_effect = { TARGET = scope:hd_qc_minister }
+			if = {
+				limit = {
+					any_character_war = {
+						using_cb = hd_dc_ten_qingjunce_cb
+						primary_attacker = root
+					}
+				}
+				debug_log = "HD_QC_RIV 3004 QJC WAR_OK"
+				debug_log_scopes = yes
+				# hd_qc 地基 12-14：标为剧情战争，否则清君侧的胜负结算（罢权臣、立终身辅政）被本 mod 的议和系统接管而不执行（照 hdl_zq_rival_flee_war_effect）
+				random_character_war = {
+					limit = {
+						using_cb = hd_dc_ten_qingjunce_cb
+						primary_attacker = root
+					}
+					set_variable = { name = hd_peace_scripted_war value = 1 }
+				}
+			}
+			else = {
+				debug_log = "HD_QC_RIV 3004 QJC WAR_FAILED"
+				debug_log_scopes = yes
+				# 开战没成：撤掉本次调用设下的清君侧指名（30 天期限，留着会让这个 CB 对 root 一直可用），改按传檄处理
+				if = {
+					limit = { has_variable = hd_dc_ten_qjc_target }
+					remove_variable = hd_dc_ten_qjc_target
+				}
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = hd_qc_riv_qjc_failed_toast
+						left_icon = scope:hd_qc_minister
+						hd_qc_riv_taoni_effect = yes
+					}
+				}
+				else = { hd_qc_riv_taoni_effect = yes }
+			}
+		}
+		add_internal_flag = dangerous
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			content = medium_stress_impact_gain
+			wrathful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 10
+				hd_qc_riv_anti_trigger = yes
+				OR = {
+					has_trait = brave
+					has_trait = wrathful
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				add = 10
+				hd_qc_riv_anti_trigger = yes
+				max_military_strength >= scope:hd_qc_minister.max_military_strength
+			}
+			modifier = {
+				add = 5
+				hd_qc_grudge_tier_trigger = { TIER = high }
+			}
+		}
+	}
+
+	# 传檄天下：得讨伐之名，实际起兵交给派系与电脑
+	option = {
+		name = hd_qc.3004.b
+		hd_qc_riv_taoni_effect = yes
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 30
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = zealous
+					has_trait = vengeful
+				}
+			}
+			modifier = {
+				add = 10
+				hd_qc_grudge_tier_trigger = { TIER = high }
+			}
+		}
+	}
+
+	# 按兵观望
+	option = {
+		name = hd_qc.3004.c
+		stress_and_fulfillment_impact = {
+			wrathful = minor_stress_impact_gain
+			vengeful = minor_stress_impact_gain
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = craven
+					has_trait = content
+					has_trait = patient
+				}
+			}
+			modifier = {
+				add = 20
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+		}
+	}
+}
+
+############################################################
+# 3005 为权臣所收：受过好处或把柄在人手，被要求公开站队
+############################################################
+hd_qc.3005 = {
+	type = character_event
+	title = hd_qc.3005.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_qc_riv_hooked ?= yes }
+				desc = hd_qc.3005.desc_hook
+			}
+			triggered_desc = {
+				trigger = { var:hd_qc_riv_feint ?= scope:hd_qc_minister }
+				desc = hd_qc.3005.desc_feint
+			}
+			desc = hd_qc.3005.desc
+		}
+		desc = hd_qc.3005.desc_end
+	}
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = { character = root animation = stress }
+	right_portrait = { character = scope:hd_qc_minister animation = scheme }
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		NOT = { house ?= scope:hd_qc_minister.house }
+		OR = {
+			has_opinion_modifier = { target = scope:hd_qc_minister modifier = hd_qc_riv_bought_opinion }
+			var:hd_qc_riv_feint ?= scope:hd_qc_minister
+			scope:hd_qc_minister = { has_hook = root }
+		}
+	}
+
+	weight_multiplier = {
+		base = 3
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+		if = {
+			limit = { scope:hd_qc_minister = { has_hook = root } }
+			save_scope_value_as = { name = hd_qc_riv_hooked value = yes }
+		}
+		else = {
+			save_scope_value_as = { name = hd_qc_riv_hooked value = no }
+		}
+	}
+
+	# 公开附之
+	option = {
+		name = hd_qc.3005.a
+		hidden_effect = {
+			if = {
+				limit = { has_variable = hd_qc_riv_feint }
+				remove_variable = hd_qc_riv_feint
+			}
+		}
+		custom_tooltip = hd_qc_tt_minister_power_up
+		hd_qc_change_power_effect = { VALUE = 8 }
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_ally_opinion opinion = 20 }
+		}
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_sided_opinion opinion = -20 }
+		}
+		hd_qc_house_relation_between_effect = { A = root B = scope:hd_qc_minister VALUE = 0.2 REASON = hd_qc_amity }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				hd_qc_riv_pro_trigger = yes
+			}
+			modifier = {
+				add = 30
+				scope:hd_qc_riv_hooked ?= yes
+			}
+			modifier = {
+				add = 20
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = greedy
+					has_trait = ambitious
+				}
+			}
+			modifier = {
+				factor = 0.3
+				hd_qc_riv_anti_trigger = yes
+			}
+		}
+	}
+
+	# 严词拒之：退还厚赠，把柄由他抖出
+	option = {
+		name = hd_qc.3005.b
+		hidden_effect = {
+			if = {
+				limit = { has_variable = hd_qc_riv_feint }
+				remove_variable = hd_qc_riv_feint
+			}
+		}
+		if = {
+			limit = { has_opinion_modifier = { target = scope:hd_qc_minister modifier = hd_qc_riv_bought_opinion } }
+			remove_opinion = { target = scope:hd_qc_minister modifier = hd_qc_riv_bought_opinion }
+		}
+		if = {
+			limit = { scope:hd_qc_riv_hooked ?= yes }
+			add_prestige = major_prestige_loss
+			scope:hd_qc_minister = { remove_hook = { target = root } }
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_spurned_opinion opinion = -30 }
+		}
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_loyal_opinion opinion = 15 }
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+			craven = medium_stress_impact_gain
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 40
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = honest
+					has_trait = brave
+				}
+			}
+			modifier = {
+				factor = 0.5
+				scope:hd_qc_riv_hooked ?= yes
+			}
+		}
+	}
+
+	# 依违两可
+	option = {
+		name = hd_qc.3005.c
+		hidden_effect = {
+			if = {
+				limit = { has_variable = hd_qc_riv_feint }
+				remove_variable = hd_qc_riv_feint
+			}
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_wavering_opinion opinion = -10 }
+		}
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_wavering_opinion opinion = -10 }
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = deceitful
+					has_trait = craven
+					has_trait = fickle
+				}
+			}
+		}
+	}
+}
+
+############################################################
+# 3006 集团盟主的去就（仅盟主）：拥君 / 中立 / 抗君 / 不改初衷
+############################################################
+hd_qc.3006 = {
+	type = character_event
+	title = hd_qc.3006.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_qc_riv_stance ?= flag:yongjun }
+				desc = hd_qc.3006.desc_yongjun
+			}
+			triggered_desc = {
+				trigger = { scope:hd_qc_riv_stance ?= flag:kangjun }
+				desc = hd_qc.3006.desc_kangjun
+			}
+			desc = hd_qc.3006.desc_zhongli
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_qc_power_tier_trigger = { TIER = high } }
+				desc = hd_qc.3006.desc_power_high
+			}
+			triggered_desc = {
+				trigger = { hd_qc_power_tier_trigger = { TIER = low } }
+				desc = hd_qc.3006.desc_power_low
+			}
+			desc = hd_qc.3006.desc_power_mid
+		}
+	}
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_qc_minister animation = personality_cynical }
+	lower_right_portrait = scope:hd_qc_lord
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		hd_fb_is_leader_trigger = yes
+		hd_qc_riv_kin_of_minister_trigger = no
+		hd_qc_riv_stance_free_trigger = yes
+	}
+
+	weight_multiplier = {
+		base = 2
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+	}
+
+	# 奉君拒权门（转拥君）
+	option = {
+		name = hd_qc.3006.a
+		trigger = {
+			NOT = { hd_fb_stance_is_trigger = { WHO = root STANCE = yongjun } }
+		}
+		hd_fb_set_stance_effect = { STANCE = yongjun }
+		custom_tooltip = hd_qc_tt_minister_power_down
+		hd_qc_change_power_effect = { VALUE = -5 }
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_loyal_opinion opinion = 15 }
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_obstacle_opinion opinion = -20 }
+		}
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 40
+				hd_qc_power_tier_trigger = { TIER = low }
+			}
+			modifier = {
+				add = 25
+				opinion = { target = scope:hd_qc_minister value < -20 }
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = honest
+					has_trait = zealous
+				}
+			}
+			modifier = {
+				add = 20
+				scope:hd_qc_riv_foe ?= yes
+			}
+			modifier = {
+				factor = 0.3
+				hd_qc_power_tier_trigger = { TIER = high }
+				NOT = { has_trait = brave }
+			}
+		}
+	}
+
+	# 闭门观望（转中立）
+	option = {
+		name = hd_qc.3006.b
+		trigger = {
+			NOT = { hd_fb_stance_is_trigger = { WHO = root STANCE = zhongli } }
+		}
+		hd_fb_set_stance_effect = { STANCE = zhongli }
+		if = {
+			limit = { scope:hd_qc_riv_stance ?= flag:kangjun }
+			custom_tooltip = hd_qc_tt_minister_power_down
+			hd_qc_change_power_effect = { VALUE = -3 }
+		}
+		else = {
+			custom_tooltip = hd_qc_tt_minister_power_up
+			hd_qc_change_power_effect = { VALUE = 3 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 30
+				scope:hd_qc_riv_stance ?= flag:yongjun
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+			modifier = {
+				add = 25
+				scope:hd_qc_riv_stance ?= flag:kangjun
+				hd_qc_power_tier_trigger = { TIER = low }
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+		}
+	}
+
+	# 依附权门（转抗君）
+	option = {
+		name = hd_qc.3006.c
+		trigger = {
+			NOT = { hd_fb_stance_is_trigger = { WHO = root STANCE = kangjun } }
+		}
+		hd_fb_set_stance_effect = { STANCE = kangjun }
+		custom_tooltip = hd_qc_tt_minister_power_up
+		hd_qc_change_power_effect = { VALUE = 8 }
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_ally_opinion opinion = 20 }
+		}
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_sided_opinion opinion = -20 }
+		}
+		hd_qc_house_relation_between_effect = { A = root B = scope:hd_qc_minister VALUE = 0.2 REASON = hd_qc_amity }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 40
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+			modifier = {
+				add = 25
+				opinion = { target = scope:hd_qc_minister value >= 20 }
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+					has_trait = arbitrary
+				}
+			}
+			modifier = {
+				factor = 0.1
+				OR = {
+					scope:hd_qc_riv_foe ?= yes
+					opinion = { target = scope:hd_qc_minister value < -20 }
+				}
+			}
+		}
+	}
+
+	# 不改初衷（保底）
+	option = {
+		name = {
+			trigger = { scope:hd_qc_riv_stance ?= flag:yongjun }
+			text = hd_qc.3006.d_yongjun
+		}
+		name = {
+			trigger = { scope:hd_qc_riv_stance ?= flag:kangjun }
+			text = hd_qc.3006.d_kangjun
+		}
+		name = {
+			trigger = {
+				NOR = {
+					scope:hd_qc_riv_stance ?= flag:yongjun
+					scope:hd_qc_riv_stance ?= flag:kangjun
+				}
+			}
+			text = hd_qc.3006.d_zhongli
+		}
+		if = {
+			limit = { scope:hd_qc_riv_stance ?= flag:yongjun }
+			custom_tooltip = hd_qc_tt_minister_power_down
+			hd_qc_change_power_effect = { VALUE = -2 }
+		}
+		else_if = {
+			limit = { scope:hd_qc_riv_stance ?= flag:kangjun }
+			custom_tooltip = hd_qc_tt_minister_power_up
+			hd_qc_change_power_effect = { VALUE = 2 }
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = stubborn
+					has_trait = patient
+				}
+			}
+		}
+	}
+}
+
+############################################################
+# 3007 清议抨击：延请名士 / 亲执清议 / 盟中联名（盟主，D1 抨击登记）/ 缄口不言
+############################################################
+hd_qc.3007 = {
+	type = character_event
+	title = hd_qc.3007.t
+	desc = {
+		desc = hd_qc.3007.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_trait = hd_yuedan_mingshi }
+				desc = hd_qc.3007.desc_self
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_qc_riv_critic }
+				desc = hd_qc.3007.desc_critic
+			}
+			desc = hd_qc.3007.desc_none
+		}
+	}
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = { character = root animation = personality_honorable }
+	right_portrait = { character = scope:hd_qc_minister animation = personality_cynical }
+	lower_right_portrait = {
+		character = scope:hd_qc_riv_critic
+		trigger = { exists = scope:hd_qc_riv_critic }
+	}
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		hd_qc_riv_pro_trigger = no
+		OR = {
+			has_trait = hd_yuedan_mingshi
+			learning >= 10
+			hd_fb_is_leader_trigger = yes
+		}
+		# 出镇、闭门的人期内不预朝议
+		NOT = { has_character_modifier = hd_qc_riv_outpost_modifier }
+		NOT = { has_character_modifier = hd_qc_riv_shut_modifier }
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 1.5
+			hd_qc_repute_tier_trigger = { TIER = low }
+		}
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+		# 品题之人：自己不是名士时，在君主的廷臣与封臣里取一位月旦名士（特质 hd_yuedan_mingshi）
+		clear_saved_scope = hd_qc_riv_critic
+		if = {
+			limit = { NOT = { has_trait = hd_yuedan_mingshi } }
+			scope:hd_qc_lord = {
+				random_courtier = {
+					limit = {
+						has_trait = hd_yuedan_mingshi
+						is_imprisoned = no
+						NOT = { this = root }
+						NOT = { this = scope:hd_qc_minister }
+					}
+					save_scope_as = hd_qc_riv_critic
+				}
+				if = {
+					limit = { NOT = { exists = scope:hd_qc_riv_critic } }
+					random_vassal = {
+						limit = {
+							has_trait = hd_yuedan_mingshi
+							is_imprisoned = no
+							NOT = { this = root }
+							NOT = { this = scope:hd_qc_minister }
+						}
+						save_scope_as = hd_qc_riv_critic
+					}
+				}
+			}
+		}
+	}
+
+	# 延请名士品题
+	option = {
+		name = hd_qc.3007.a
+		trigger = {
+			exists = scope:hd_qc_riv_critic
+			gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = hd_qc_tt_minister_repute_down
+		hd_qc_change_repute_effect = { VALUE = -10 }
+		scope:hd_qc_riv_critic = {
+			add_opinion = { target = root modifier = hd_qc_riv_kindred_opinion opinion = 15 }
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_criticized_opinion opinion = -15 }
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = gregarious
+					has_trait = generous
+				}
+			}
+		}
+	}
+
+	# 亲执清议
+	option = {
+		name = hd_qc.3007.b
+		trigger = {
+			OR = {
+				has_trait = hd_yuedan_mingshi
+				learning >= 12
+			}
+		}
+		if = {
+			limit = { has_trait = hd_yuedan_mingshi }
+			custom_tooltip = hd_qc_tt_minister_repute_down
+			hd_qc_change_repute_effect = { VALUE = -12 }
+		}
+		else = {
+			custom_tooltip = hd_qc_tt_minister_repute_down
+			hd_qc_change_repute_effect = { VALUE = -8 }
+		}
+		add_prestige = minor_prestige_gain
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_criticized_opinion opinion = -25 }
+		}
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = hd_yuedan_mingshi
+					has_trait = just
+					has_trait = honest
+				}
+			}
+			modifier = {
+				factor = 0.5
+				hd_qc_power_tier_trigger = { TIER = high }
+				NOT = { has_trait = brave }
+			}
+		}
+	}
+
+	# 盟中联名（仅盟主）：付代价，记一次抨击
+	option = {
+		name = hd_qc.3007.c
+		trigger = {
+			hd_qc_riv_is_bloc_trigger = yes
+			hd_fb_can_pay_cost_trigger = { INFLUENCE = 50 COHESION = 2 }
+		}
+		hd_fb_pay_cost_effect = { INFLUENCE = 50 COHESION = 2 }
+		custom_tooltip = hd_qc_tt_minister_repute_down
+		hd_qc_change_repute_effect = { VALUE = -10 }
+		custom_tooltip = hd_qc_tt_minister_power_down
+		hd_qc_change_power_effect = { VALUE = -3 }
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_criticized_opinion opinion = -20 }
+		}
+		custom_tooltip = hd_qc_riv_tt_pingji
+		hidden_effect = {
+			# 抨击登记：两人须在不同集团；同集团、已是政敌、互为盟好、权臣不在集团时静默不动作
+			hd_fb_register_attack_effect = { ATTACKER = root VICTIM = scope:hd_qc_minister KIND = pingji }
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				hd_fb_cohesion_at_least_trigger = { WHO = root VALUE = 50 }
+			}
+		}
+	}
+
+	# 缄口不言
+	option = {
+		name = hd_qc.3007.d
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = craven
+					has_trait = shy
+					has_trait = content
+				}
+			}
+			modifier = {
+				add = 20
+				hd_qc_power_tier_trigger = { TIER = high }
+			}
+		}
+	}
+}
+
+############################################################
+# 3008 被罢归第之后：闭门著书 / 暗结旧部 / 彻底归隐（只在身上有罢官归第修正时出）
+############################################################
+hd_qc.3008 = {
+	type = character_event
+	title = hd_qc.3008.t
+	desc = hd_qc.3008.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = scope:hd_qc_minister animation = personality_cynical }
+	cooldown = { years = 4 }
+
+	trigger = {
+		hd_qc_story_ok_trigger = yes
+		hd_qc_phase_is_trigger = { PHASE = 3 }
+		hd_qc_riv_root_ok_trigger = yes
+		has_character_modifier = hdl_zq_guidi_modifier
+		NOT = { has_character_modifier = hd_qc_riv_writing_modifier }
+		NOT = { has_character_modifier = hd_qc_riv_old_ties_modifier }
+		NOT = { has_character_modifier = hd_qc_riv_retired_modifier }
+	}
+
+	weight_multiplier = {
+		base = 3
+	}
+
+	immediate = {
+		hd_qc_load_effect = yes
+		hd_qc_riv_identify_effect = yes
+	}
+
+	# 闭门著书
+	option = {
+		name = hd_qc.3008.a
+		add_character_modifier = { modifier = hd_qc_riv_writing_modifier years = 5 }
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_harmless_opinion opinion = 10 }
+		}
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_loss
+			shy = minor_stress_impact_loss
+			ambitious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			modifier = {
+				add = 25
+				learning >= 12
+			}
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = diligent
+					has_trait = patient
+				}
+			}
+		}
+	}
+
+	# 暗结旧部
+	option = {
+		name = hd_qc.3008.b
+		trigger = {
+			OR = {
+				intrigue >= 10
+				is_landed = yes
+			}
+		}
+		add_character_modifier = { modifier = hd_qc_riv_old_ties_modifier years = 5 }
+		custom_tooltip = hd_qc_tt_minister_power_down
+		hd_qc_change_power_effect = { VALUE = -5 }
+		scope:hd_qc_lord = {
+			add_opinion = { target = root modifier = hd_qc_riv_loyal_opinion opinion = 10 }
+		}
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_obstacle_opinion opinion = -15 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+			vengeful = minor_stress_impact_loss
+			content = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 35
+				hd_qc_riv_anti_trigger = yes
+			}
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = ambitious
+					has_trait = vengeful
+					has_trait = schemer
+				}
+			}
+		}
+	}
+
+	# 彻底归隐
+	option = {
+		name = hd_qc.3008.c
+		add_character_modifier = { modifier = hd_qc_riv_retired_modifier years = 10 }
+		add_prestige = minor_prestige_loss
+		scope:hd_qc_minister = {
+			add_opinion = { target = root modifier = hd_qc_riv_harmless_opinion opinion = 20 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain
+			content = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = content
+					has_trait = humble
+					has_trait = craven
+				}
+			}
+			modifier = {
+				factor = 0.4
+				has_trait = ambitious
+			}
+		}
+	}
+}

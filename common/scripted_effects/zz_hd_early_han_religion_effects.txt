@@ -1,5 +1,6 @@
 ﻿# 东汉早期（22、89 开局）县份与人物宗教校正。由 /mnt/project-files/东汉早期宗教调研/脚本/gen.py 生成。
 # 只由 hd_22_game_start_effect、hd_89_game_start_effect 调用（on_game_start，大厅前生效），其余开局不受影响。
+# 2026-12-14：太平道县份一段拆成 hd_eh_taipingdao_county_effect，160 开局只调这一段（西域大乘等 B–F 段不用）。
 
 hd_eh_religion_effect = {
 	debug_log = "HD-EH 东汉早期宗教校正已执行"
@@ -46,7 +47,13 @@ hd_eh_22_frontier_effect = {
 }
 
 hd_eh_county_rite_effect = {
-	# A 太平道改回经学（太平道 170 年代才出现）：392 县
+	# A 太平道改回经学：392 县，拆成 hd_eh_taipingdao_county_effect，160 开局也调它（2026-12-14）
+	hd_eh_taipingdao_county_effect = yes
+	hd_eh_county_rite_rest_effect = yes
+}
+
+# A 太平道改回经学（太平道 170 年代才出现）：392 县。22、89 经 hd_eh_county_rite_effect 调用；160 开局（zz_hd_160_startup_effects.txt）单独调用
+hd_eh_taipingdao_county_effect = {
 	title:c_uuii_p_1949 ?= { set_county_rite = rite:jingxue } # 荆州 寿春 安丰（汝南）太平道→经学
 	title:c_uuii_p_1950 ?= { set_county_rite = rite:jingxue } # 荆州 寿春 蓼（汝南）太平道→经学
 	title:c_uuii_p_1900 ?= { set_county_rite = rite:jingxue } # 荆州 章陵 鄳（南阳）太平道→经学
@@ -439,6 +446,10 @@ hd_eh_county_rite_effect = {
 	title:c_uuii_p_1651 ?= { set_county_rite = rite:jingxue } # 豫州 舞阳 郾（南阳）太平道→经学
 	title:c_uuii_p_4319 ?= { set_county_rite = rite:jingxue } # 豫州 舞阳 定陵（韩）太平道→经学
 	title:c_uuii_p_7005 ?= { set_county_rite = rite:jingxue } # 豫州 舞阳 父城（韩）太平道→经学
+}
+
+# B–F：只有 22、89 用
+hd_eh_county_rite_rest_effect = {
 	# B 西域撤掉大乘佛教：47 县
 	title:c_uuii_p_5057 ?= { set_county_rite = rite:mazdayasna } # 北匈奴 车师后国 车师（车师）大乘佛教→马兹达
 	title:c_uuii_p_6619 ?= { set_county_rite = rite:mazdayasna } # 北匈奴 车师后国 点劫（车师）大乘佛教→马兹达

@@ -1,0 +1,68 @@
+﻿# ============================================================================
+# 权臣（hd_qc，2026-12-14）：状态容器。设计稿 docs/权臣故事_设计草案_2026-12-14.md §4；写法照立储纷争 zz_hd_lc_story.txt。
+# 主人是权臣（或谋求专权的人）。故事只存状态并定期巡检，剧情靠事件推进：
+#   第 1 阶段 蓄势（只有玩家从入口一进来才有）：每 150~300 天巡检，时机成立发 0010，否则蓄势池一件
+#   第 2 阶段 发难：等发难链了结（成 → 第 3 阶段；败 → 结局 F；作废 → 玩家回第 1 阶段，电脑收场）
+#   第 3 阶段 秉政：每 150~300 天巡检，权臣池、君主池各一件，对手与重臣池发给反对派重臣与朝中玩家；局面合于 C 时另发 5006
+#   第 4 阶段 结局与余波：第 3 次巡检出余波，第 5 次巡检收场
+# 权臣去世见 hd_qc_st_owner_death_effect。变量清单见 common/scripted_effects/zz_hd_qc_effects.txt 文件头。
+# ============================================================================
+story_hd_qc = {
+	visible = yes
+
+	icon = {
+		trigger = { always = yes }
+		reference = "gfx/interface/icons/traits/ambitious.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+	visualization = {
+		custom_string_key = "HD_QC_STORY_INFORMATION_STRING"
+		character = { variable_name = "hd_qc_lord" label = "HD_QC_LABEL_LORD" }
+	}
+
+	on_setup = {
+	}
+
+	on_end = {
+		# 玩家在蓄势期称病（0005）用的是专权链的称病状态；玩家不走梯子维护，故事结束时在这里清掉
+		story_owner ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ai = no
+				}
+				hdl_zq_chengbing_leave_effect = { WHY = QC_END }
+			}
+		}
+		debug_log = "HD_QC STORY_END"
+	}
+
+	on_owner_death = {
+		hd_qc_st_owner_death_effect = yes
+	}
+
+	effect_group = {
+		days = { 150 300 }
+
+		first_valid = {
+			# 主人被囚（第 1~3 阶段）：不巡检，等出狱
+			triggered_effect = {
+				trigger = {
+					var:hd_qc_phase < 4
+					story_owner = { is_imprisoned = yes }
+				}
+				effect = {
+					debug_log = "HD_QC TICK SKIPPED IMPRISONED"
+				}
+			}
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					hd_qc_st_tick_effect = yes
+				}
+			}
+		}
+	}
+}

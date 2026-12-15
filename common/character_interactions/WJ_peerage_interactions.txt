@@ -1,4 +1,5 @@
 ﻿WJ_peer_grant_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  redirect = { WJ_edict_select_emperor = yes }
  icon = support_candidacy
@@ -6,6 +7,7 @@
   WJ_peer_ordinary_grant_entry = yes
  }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   WJ_peer_ordinary_grant_entry = yes
   scope:actor = scope:secondary_actor
   scope:actor = { NOR = { exists = var:wj_peer_target has_variable = wj_ty_award_author } }
@@ -26,6 +28,7 @@
  ai_will_do = 0
 }
 WJ_peer_revoke_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  redirect = { WJ_edict_select_emperor = yes }
  icon = revoke_title
@@ -34,6 +37,7 @@ WJ_peer_revoke_interaction = {
   trigger_else = { WJ_peer_ordinary_revoke_entry = { CROWN = scope:actor.top_liege } }
  }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   WJ_peer_ordinary_revoke_entry = { CROWN = scope:secondary_actor }
   WJ_peer_revoke_allowed_for = { CROWN = scope:secondary_actor }
   WJ_peer_revoke_sponsor_ready = yes
@@ -75,6 +79,7 @@ WJ_peer_revoke_interaction = {
 
 # The Han dynasty's royal appointment stays in its own card menu.
 WJ_royal_peer_grant_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  filter_tags = { wj_clan_card }
  hidden = no
  name = WJ_peer_appoint_royal
@@ -86,6 +91,7 @@ WJ_royal_peer_grant_interaction = {
   scope:recipient = { WJ_peer_base_candidate = { EMPEROR = scope:actor } }
  }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   scope:actor = { WJ_peer_royal_grant_crown = { CANDIDATE = scope:recipient } }
   scope:actor = scope:secondary_actor
   scope:actor = { NOR = { exists = var:wj_peer_target has_variable = wj_ty_award_author } }
@@ -108,6 +114,7 @@ WJ_royal_peer_grant_interaction = {
  ai_will_do = 0
 }
 WJ_royal_peer_revoke_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  filter_tags = { wj_clan_card }
  name = WJ_peer_revoke_interaction
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
@@ -118,6 +125,7 @@ WJ_royal_peer_revoke_interaction = {
   trigger_else = { WJ_peer_royal_revoke_entry = { CROWN = scope:actor.top_liege } }
  }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   WJ_peer_royal_revoke_entry = { CROWN = scope:secondary_actor }
   WJ_peer_revoke_allowed_for = { CROWN = scope:secondary_actor }
   WJ_peer_revoke_sponsor_ready = yes

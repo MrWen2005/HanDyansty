@@ -1,0 +1,142 @@
+﻿# 160 剧本：160–183 年出生的史实人物按年出场（hd_160_hb）手写核心。160 开局专用（调用处 zz_hd_160_startup.txt 的 hd_160_hb_pulse 带 160.1.26 闸门）。
+# 原版不生成开局后出生的 history 人物；hd_hb 只管 184 年以后出生者，这里补 160–183 年这一段，做法照 zz_hd_hbirth_core_effects.txt，
+# 并复用它的通用帮手效果与临时作用域名。逐人出场块、排期、分派由 tools/hd_160/gen_160_hbirth.py 生成到 zz_hd_160_hbirth_generated_effects.txt。
+# 每人出场后留指针 global_var:hd_160_hb_p_<id>；后续步骤（张角线等）认这一代人请用指针，character:<id> 在 160 开局下取不到他们。
+
+# 年份游标：每年元旦推进到今年（开局 after_lobby 也跑一次，排 160 年本年）。当年的人按季排随机延迟事件；
+# 游标落后（读旧档等）的过去年份立即出场；次年元旦对上一年名单补跑一次。最后一批 199 年出场，200 年补跑完就不再做事
+hd_160_hb_yearly_effect = {
+	if = {
+		limit = { current_year <= 200 }
+		if = {
+			limit = { NOT = { has_global_variable = hd_160_hb_cursor } }
+			set_global_variable = { name = hd_160_hb_cursor value = 159 }
+		}
+		set_global_variable = { name = hd_160_hb_now value = current_year }
+		while = {
+			limit = { global_var:hd_160_hb_cursor < global_var:hd_160_hb_now }
+			change_global_variable = { name = hd_160_hb_cursor add = 1 }
+			if = {
+				limit = { global_var:hd_160_hb_cursor < global_var:hd_160_hb_now }
+				set_global_variable = { name = hd_160_hb_sweep value = global_var:hd_160_hb_cursor }
+				hd_160_hb_dispatch_now_effect = yes
+			}
+			else = {
+				# 先补上一年漏掉的人，再给今年的人排期
+				set_global_variable = { name = hd_160_hb_sweep value = global_var:hd_160_hb_cursor }
+				change_global_variable = { name = hd_160_hb_sweep add = -1 }
+				hd_160_hb_dispatch_now_effect = yes
+				hd_hb_pick_carrier_effect = yes
+				hd_160_hb_dispatch_schedule_effect = yes
+				clear_saved_scope = hd_hb_carrier
+			}
+		}
+	}
+}
+
+# 本局 history 已原生此人（万一引擎生成了）就直接沿用，否则按模板生成
+hd_160_hb_spawn_effect = {
+	character:$ID$ ?= {
+		save_scope_as = hd_hb_person
+		if = { limit = { is_alive = yes } add_character_flag = hd_popclean_protect }
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_hb_person } }
+		hd_160_hb_spawn_new_effect = { ID = $ID$ }
+	}
+}
+
+# 照 hd_hb_spawn_new_effect，只把模板换成 hd_160_hb_t_<id>
+hd_160_hb_spawn_new_effect = {
+	scope:hd_hb_father ?= {
+		if = { limit = { is_alive = yes } hd_hb_save_court_effect = yes }
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_hb_employer } }
+		scope:hd_hb_mother ?= {
+			if = { limit = { is_alive = yes } hd_hb_save_court_effect = yes }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_hb_employer } }
+		scope:hd_hb_house.house_head ?= {
+			if = { limit = { is_alive = yes } hd_hb_save_court_effect = yes }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_hb_employer } }
+		scope:hd_hb_father ?= {
+			if = { limit = { is_alive = yes exists = location } location = { save_scope_as = hd_hb_province } }
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_hb_province } }
+			scope:hd_hb_mother ?= {
+				if = { limit = { is_alive = yes exists = location } location = { save_scope_as = hd_hb_province } }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_hb_province } }
+			scope:hd_hb_house.house_head ?= {
+				if = { limit = { is_alive = yes exists = location } location = { save_scope_as = hd_hb_province } }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_hb_province } }
+			title:c_luoyang.title_province ?= { save_scope_as = hd_hb_province }
+		}
+	}
+	if = {
+		limit = { exists = scope:hd_hb_employer }
+		scope:hd_hb_employer = {
+			create_character = {
+				template = hd_160_hb_t_$ID$
+				dynasty = none
+				employer = this
+				save_scope_as = hd_hb_person
+			}
+		}
+	}
+	else = {
+		scope:hd_hb_province ?= {
+			create_character = {
+				template = hd_160_hb_t_$ID$
+				dynasty = none
+				location = this
+				save_scope_as = hd_hb_person
+			}
+		}
+	}
+	scope:hd_hb_person ?= {
+		add_character_flag = hd_popclean_protect # 人口清除不选历史人物
+		if = {
+			limit = { hd_fo_has_closed_sect_now_trigger = yes }
+			set_character_rite = rite:mahayana
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				number_of_personality_traits >= 1
+			}
+			hd_hb_fill_personality_effect = yes
+			hd_hb_fill_education_effect = yes
+		}
+		scope:hd_hb_father ?= { if = { limit = { is_male = yes } scope:hd_hb_person = { set_father = scope:hd_hb_father } } }
+		scope:hd_hb_mother ?= { if = { limit = { is_female = yes } scope:hd_hb_person = { set_mother = scope:hd_hb_mother } } }
+		if = {
+			limit = {
+				exists = scope:hd_hb_follow
+				scope:hd_hb_father ?= { exists = house dynasty = scope:hd_hb_house.house_dynasty }
+			}
+			set_house = scope:hd_hb_father.house
+		}
+		else_if = {
+			limit = { exists = scope:hd_hb_house }
+			set_house = scope:hd_hb_house
+		}
+		if = {
+			limit = { exists = scope:hd_hb_employer }
+			if = { limit = { NOT = { is_courtier_of = scope:hd_hb_employer } } set_employer = scope:hd_hb_employer }
+		}
+		else_if = { limit = { exists = scope:hd_hb_province NOT = { is_in_pool_at = scope:hd_hb_province } } move_to_pool_at = scope:hd_hb_province }
+	}
+}

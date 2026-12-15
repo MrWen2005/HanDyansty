@@ -2,6 +2,7 @@
 # 仅由 hd_petition_try_effect（每年一次）发出；玩家自己投靠请用原版“宣誓效忠”。
 # actor = 投靠者，recipient = 被投靠者；结算沿用原版 offer_fealty_interaction_effect。
 hd_petition_vassalage_interaction = {
+    use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
     category = interaction_category_vassal
     icon = icon_liege
     common_interaction = no
@@ -38,6 +39,7 @@ hd_petition_vassalage_interaction = {
         }
     }
     is_valid_showing_failures_only = {
+    	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
         scope:actor = {
             hd_submission_recipient_legal_trigger = { LIEGE = scope:recipient }
             NOT = { hd_submission_ai_refuses_trigger = { LIEGE = scope:recipient } }

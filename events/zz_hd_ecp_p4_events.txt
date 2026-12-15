@@ -1,0 +1,2178 @@
+﻿namespace = hd_ecp
+
+# 「帝国的危机」崩溃路径 P4 宗室内战与外族入主（hd_ecp.4001–4014，2026-12-14）。
+# 设计稿 docs/帝国崩溃路径_设计草案_2026-12-14.md；接口清单 docs/帝国崩溃路径_接口清单.md（第 2、3、5、6、7 节）。
+# 收件人：4001~4011 天子（root = 天子，玩家、电脑都收）；4012 主角（root = 领头的宗王）；4013、4014 异族君主（root = scope:hd_ecp_hu）。
+# 本文件自存的作用域一律以 hd_ecp_p4_ 开头，每个事件在 immediate 里按当下局面重取，不依赖上一步留下的值
+# （唯一例外 hd_ecp_p4_hu_keep：4013、4014 的收件人与 4013「自立」者，让下一步优先读同一位异族君主；它丢了就退回 hd_ecp_hu）。
+# 谁在京师秉政、谁被天子所弃，一律读真实的修正与好感（hd_ecp_p4_bingzheng_modifier、hd_ecp_p4_betrayed_opinion），不另记变量。
+# 不开新战争：正文只读现有战争（宗王与天子、两王之间、异族与天子的 is_at_war_with）与京师县的实控者（county_controller）。
+#
+# 节点走向（选项 → 下一步）：
+#   4001 → 4012（三个选项都交给宗王抉择，只是后果不同）
+#   4012 宗王：入京秉政 → 4002；据守封国 → 4004；谢罪罢兵 → 平息
+#   4002：倚为柱石 → 4003；密诏另一王 → 4003（3~10 天）；以大位让之 → 4011
+#   4003：助另一王 → 4004；助秉政之王 → 4004；诏二王罢兵 → 平息；坐观成败 → 秉政之王占上风则 4011，否则 4004
+#   4004：（有异族君主）→ 4013；（没有）→ 4006
+#   4013 异族：应召助战 → 4006；举兵自立 → 4005；按兵观望 → 4006
+#   4005：讨之 → 4006；羁縻 → 4008；委宗王御之 → 4011
+#   4006：坚守 / 赈饥 → 4007；移跸 → 4008；迎宗王入卫 → 4011
+#   4007：城破被俘 → 异族所俘 4014、宗王所俘 4011；出奔 → 有异族 4014、否则 4008；死守 → 有异族 4014、否则 4011
+#   4014 异族：屠掠 / 受降 → 4009；扶立宗王 → 4011；弑之 → 弑君入口（失手 4009）；退兵 → 4008
+#   4008：南渡 → 4010；依宗王 → 4011；死守 → 4009
+#   4009 京师陷落、4010 南渡偏安、4011 宗王入主：结局效果
+
+############################################################
+# 本文件用的触发器与效果（须写在用它的事件之前）
+############################################################
+
+# 领头的宗王在世有地
+scripted_trigger hd_ecp_p4_lead_ok_trigger = {
+	exists = scope:hd_ecp_p4_lead
+	scope:hd_ecp_p4_lead = {
+		is_alive = yes
+		is_landed = yes
+	}
+}
+
+# 另一王在世、未囚
+scripted_trigger hd_ecp_p4_rival_ok_trigger = {
+	exists = scope:hd_ecp_p4_rival
+	scope:hd_ecp_p4_rival = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
+
+# 异族君主在世
+scripted_trigger hd_ecp_p4_hu_ok_trigger = {
+	exists = scope:hd_ecp_p4_hu
+	scope:hd_ecp_p4_hu = { is_alive = yes }
+}
+
+# 推进器取的异族君主（4013、4014 的收件人）在世。凡要交给异族君主的路由都判这个，不判 hd_ecp_p4_hu
+scripted_trigger hd_ecp_p4_route_hu_ok_trigger = {
+	exists = scope:hd_ecp_hu
+	scope:hd_ecp_hu = { is_alive = yes }
+}
+
+# 京师（hd_ecp_p4_jing）可以点名说「陷落」：天子已离开故都（首府不在此县，即已出奔），或实控者已不在天子一系
+# （2026-12-14 地基修订：故都改读地基的 hd_ecp_capital，原 hd_ecp_p4_old_capital 不再使用）
+scripted_trigger hd_ecp_p4_jing_fallen_trigger = {
+	exists = scope:hd_ecp_p4_jing
+	OR = {
+		scope:hd_ecp_emperor ?= { NOT = { capital_county ?= scope:hd_ecp_p4_jing } }
+		scope:hd_ecp_p4_jing = {
+			NOT = { county_controller = scope:hd_ecp_emperor }
+			NOT = { county_controller ?= { top_liege = scope:hd_ecp_emperor } }
+		}
+	}
+}
+
+# 宗王入主可以执行（同 hd_ecp_end_zongwang_effect 的前置：主角在世有地、尚未持天子位）。不满足时 4011 改以「中止」收场，免得停住一年
+scripted_trigger hd_ecp_p4_zongwang_ok_trigger = {
+	exists = scope:hd_ecp_actor
+	scope:hd_ecp_actor = {
+		is_alive = yes
+		is_landed = yes
+		NOT = { has_title = title:h_china }
+	}
+}
+
+# 领头的宗王正与天子交战
+scripted_trigger hd_ecp_p4_lead_at_war_trigger = {
+	exists = scope:hd_ecp_p4_lead
+	scope:hd_ecp_p4_lead = { is_at_war_with = scope:hd_ecp_emperor }
+}
+
+# 两王正在交战
+scripted_trigger hd_ecp_p4_princes_at_war_trigger = {
+	exists = scope:hd_ecp_p4_lead
+	exists = scope:hd_ecp_p4_rival
+	scope:hd_ecp_p4_lead = { is_at_war_with = scope:hd_ecp_p4_rival }
+}
+
+# 异族君主正与天子交战
+scripted_trigger hd_ecp_p4_hu_war_trigger = {
+	exists = scope:hd_ecp_p4_hu
+	scope:hd_ecp_p4_hu = { is_at_war_with = scope:hd_ecp_emperor }
+}
+
+# 异族君主是天子治下的封臣（境内异族）
+scripted_trigger hd_ecp_p4_hu_inner_trigger = {
+	exists = scope:hd_ecp_p4_hu
+	scope:hd_ecp_p4_hu = {
+		is_independent_ruler = no
+		top_liege ?= scope:hd_ecp_emperor
+	}
+}
+
+# 领头的宗王在京师秉政
+scripted_trigger hd_ecp_p4_lead_regent_trigger = {
+	exists = scope:hd_ecp_p4_lead
+	scope:hd_ecp_p4_lead = { has_character_modifier = hd_ecp_p4_bingzheng_modifier }
+}
+
+
+
+# 天子另有一个有地县（不是京师），出奔有处可去
+scripted_trigger hd_ecp_p4_can_flee_trigger = {
+	scope:hd_ecp_emperor = {
+		is_imprisoned = no
+		any_held_title = {
+			tier = tier_county
+			is_landless_type_title = no
+			NOT = { scope:hd_ecp_capital ?= this }
+		}
+	}
+}
+
+# 南渡可行：天子未被囚，京师不在荆扬，且天子在荆扬另有有地县（已存为 scope:hd_ecp_p4_south）
+scripted_trigger hd_ecp_p4_can_nandu_trigger = {
+	exists = scope:hd_ecp_p4_south
+	scope:hd_ecp_emperor = { is_imprisoned = no }
+	NOT = { scope:hd_ecp_capital ?= { hd_yiguan_county_in_south_trigger = yes } }
+}
+
+# 领头的宗王可以受托（在世有地，未与天子交战）
+scripted_trigger hd_ecp_p4_lead_loyal_trigger = {
+	hd_ecp_p4_lead_ok_trigger = yes
+	NOT = { hd_ecp_p4_lead_at_war_trigger = yes }
+}
+
+# 取 P4 的人与地（任意作用域；先 hd_ecp_load_effect）：
+#   hd_ecp_p4_lead = 路径主角（领头的宗王），主角缺失时退回 hd_ecp_prince_a
+#   hd_ecp_p4_rival = prince_a / prince_b 中第一个不是领头者的人（主角可能正是 prince_b，也可能已与天子开战、不在两个名额里）
+#   hd_ecp_p4_hu = hd_ecp_p4_hu_keep（在世有地时）→ hd_ecp_hu
+#   以及三人的首府县与异族君主的文化
+scripted_effect hd_ecp_p4_load_effect = {
+	clear_saved_scope = hd_ecp_p4_lead
+	clear_saved_scope = hd_ecp_p4_rival
+	clear_saved_scope = hd_ecp_p4_hu
+	clear_saved_scope = hd_ecp_p4_hu_culture
+	clear_saved_scope = hd_ecp_p4_lead_seat
+	clear_saved_scope = hd_ecp_p4_rival_seat
+	clear_saved_scope = hd_ecp_p4_hu_seat
+	if = {
+		limit = { scope:hd_ecp_actor ?= { is_alive = yes } }
+		scope:hd_ecp_actor = { save_scope_as = hd_ecp_p4_lead }
+	}
+	else_if = {
+		limit = { scope:hd_ecp_prince_a ?= { is_alive = yes } }
+		scope:hd_ecp_prince_a = { save_scope_as = hd_ecp_p4_lead }
+	}
+	if = {
+		limit = {
+			scope:hd_ecp_prince_a ?= { is_alive = yes }
+			NOT = { scope:hd_ecp_p4_lead ?= scope:hd_ecp_prince_a }
+		}
+		scope:hd_ecp_prince_a = { save_scope_as = hd_ecp_p4_rival }
+	}
+	else_if = {
+		limit = {
+			scope:hd_ecp_prince_b ?= { is_alive = yes }
+			NOT = { scope:hd_ecp_p4_lead ?= scope:hd_ecp_prince_b }
+		}
+		scope:hd_ecp_prince_b = { save_scope_as = hd_ecp_p4_rival }
+	}
+	if = {
+		limit = {
+			scope:hd_ecp_p4_hu_keep ?= {
+				is_alive = yes
+				is_landed = yes
+			}
+		}
+		scope:hd_ecp_p4_hu_keep = { save_scope_as = hd_ecp_p4_hu }
+	}
+	else_if = {
+		limit = { scope:hd_ecp_hu ?= { is_alive = yes } }
+		scope:hd_ecp_hu = { save_scope_as = hd_ecp_p4_hu }
+	}
+	scope:hd_ecp_p4_lead ?= {
+		capital_county ?= { save_scope_as = hd_ecp_p4_lead_seat }
+	}
+	scope:hd_ecp_p4_rival ?= {
+		capital_county ?= { save_scope_as = hd_ecp_p4_rival_seat }
+	}
+	scope:hd_ecp_p4_hu ?= {
+		capital_county ?= { save_scope_as = hd_ecp_p4_hu_seat }
+		culture ?= { save_scope_as = hd_ecp_p4_hu_culture }
+	}
+}
+
+# 京师 hd_ecp_p4_jing = 地基的 hd_ecp_capital（2026-12-14 地基修订：路径进行中它就是入径时记下的故都，天子出奔、迁都后仍指故都）
+scripted_effect hd_ecp_p4_pick_jing_effect = {
+	clear_saved_scope = hd_ecp_p4_jing
+	scope:hd_ecp_capital ?= { save_scope_as = hd_ecp_p4_jing }
+}
+
+# 引异族兵为援的宗王 hd_ecp_p4_inviter：被天子所弃的那一位（4003 天子转助对手时对天子记了 hd_ecp_p4_betrayed_opinion）；
+# 只有另一王被弃而领头者没有时取另一王，其余情况取领头者
+scripted_effect hd_ecp_p4_pick_inviter_effect = {
+	clear_saved_scope = hd_ecp_p4_inviter
+	clear_saved_scope = hd_ecp_p4_inviter_seat
+	if = {
+		limit = {
+			scope:hd_ecp_p4_rival ?= {
+				is_alive = yes
+				has_opinion_modifier = {
+					target = scope:hd_ecp_emperor
+					modifier = hd_ecp_p4_betrayed_opinion
+				}
+			}
+			NOT = {
+				scope:hd_ecp_p4_lead ?= {
+					has_opinion_modifier = {
+						target = scope:hd_ecp_emperor
+						modifier = hd_ecp_p4_betrayed_opinion
+					}
+				}
+			}
+		}
+		scope:hd_ecp_p4_rival = { save_scope_as = hd_ecp_p4_inviter }
+	}
+	else_if = {
+		limit = { scope:hd_ecp_p4_lead ?= { is_alive = yes } }
+		scope:hd_ecp_p4_lead = { save_scope_as = hd_ecp_p4_inviter }
+	}
+	scope:hd_ecp_p4_inviter ?= {
+		capital_county ?= { save_scope_as = hd_ecp_p4_inviter_seat }
+	}
+}
+
+# 南渡去处 hd_ecp_p4_south（县）与 hd_ecp_p4_south_kingdom（州）：天子在荆扬持有、不是京师的有地县。
+# 结局效果 hd_ecp_end_nandu_effect 降级时自己另取一县迁都，两者可能不是同一县
+scripted_effect hd_ecp_p4_pick_south_effect = {
+	clear_saved_scope = hd_ecp_p4_south
+	clear_saved_scope = hd_ecp_p4_south_kingdom
+	scope:hd_ecp_emperor ?= {
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				is_landless_type_title = no
+				hd_yiguan_county_in_south_trigger = yes
+				NOT = { scope:hd_ecp_capital ?= this }
+			}
+			save_scope_as = hd_ecp_p4_south
+		}
+	}
+	scope:hd_ecp_p4_south ?= {
+		kingdom ?= { save_scope_as = hd_ecp_p4_south_kingdom }
+	}
+}
+
+# 破城俘君者 hd_ecp_p4_captor：京师县的实控者，且正与天子交战——异族君主优先，其次领头的宗王。
+# 异族一方只认推进器取的 scope:hd_ecp_hu（4014 发给的就是此人），不认 hd_ecp_p4_hu_keep
+scripted_effect hd_ecp_p4_pick_captor_effect = {
+	clear_saved_scope = hd_ecp_p4_captor
+	if = {
+		limit = {
+			scope:hd_ecp_hu ?= {
+				is_alive = yes
+				is_ruler = yes
+				is_imprisoned = no
+				is_at_war_with = scope:hd_ecp_emperor
+			}
+			scope:hd_ecp_capital ?= { county_controller = scope:hd_ecp_hu }
+		}
+		scope:hd_ecp_hu = { save_scope_as = hd_ecp_p4_captor }
+	}
+	else_if = {
+		limit = {
+			scope:hd_ecp_p4_lead ?= {
+				is_alive = yes
+				is_ruler = yes
+				is_imprisoned = no
+				is_at_war_with = scope:hd_ecp_emperor
+			}
+			scope:hd_ecp_capital ?= { county_controller = scope:hd_ecp_p4_lead }
+		}
+		scope:hd_ecp_p4_lead = { save_scope_as = hd_ecp_p4_captor }
+	}
+}
+
+# 交给异族君主抉择（4013）；取不到异族君主时转到京师粮尽（4006），免得推进器因无收件人中止
+scripted_effect hd_ecp_p4_goto_hu_effect = {
+	if = {
+		limit = { hd_ecp_p4_route_hu_ok_trigger = yes }
+		custom_tooltip = hd_ecp_p4_tt_hu_decides
+		hd_ecp_goto_effect = { STEP = 4013 }
+	}
+	else = {
+		hd_ecp_goto_effect = { STEP = 4006 }
+	}
+}
+
+# 利益集团推拉（天子作用域；朋党未初始化时不出提示也不动作）
+scripted_effect hd_ecp_p4_party_effect = {
+	if = {
+		limit = { hd_party_court_initialized_trigger = yes }
+		custom_tooltip = hd_party_tt_$G$_$TT$
+		hd_dc_kit_adv_party_nudge_effect = { G = $G$ SAT = $SAT$ POWER = $POWER$ }
+	}
+}
+
+############################################################
+# 4001 入径：诸王并起（天子）
+############################################################
+hd_ecp.4001 = {
+	type = character_event
+	title = hd_ecp.4001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_at_war_trigger = yes }
+				desc = hd_ecp.4001.desc_war_me
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_princes_at_war_trigger = yes }
+				desc = hd_ecp.4001.desc_war_rival
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_rival_ok_trigger = yes }
+				desc = hd_ecp.4001.desc_rival
+			}
+			desc = hd_ecp.4001.desc_alone
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_war_trigger = yes }
+				desc = hd_ecp.4001.desc_hu_war
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_inner_trigger = yes }
+				desc = hd_ecp.4001.desc_hu_inner
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_ok_trigger = yes }
+				desc = hd_ecp.4001.desc_hu_watch
+			}
+			desc = hd_ecp.4001.desc_hu_none
+		}
+	}
+	theme = family
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_rival
+		trigger = { exists = scope:hd_ecp_p4_rival }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4001 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+	}
+
+	# 召之入京，委以朝政。
+	option = {
+		name = hd_ecp.4001.a
+		trigger = { hd_ecp_p4_lead_loyal_trigger = yes }
+		scope:hd_ecp_p4_lead = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_summoned_opinion
+				opinion = 20
+			}
+		}
+		if = {
+			limit = { hd_ecp_p4_rival_ok_trigger = yes }
+			scope:hd_ecp_p4_rival = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_slighted_opinion
+					opinion = -15
+				}
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		custom_tooltip = hd_ecp_p4_tt_lead_decides
+		hd_ecp_goto_soon_effect = { STEP = 4012 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 25 has_trait = trusting }
+			modifier = { add = 20 has_trait = lazy }
+			modifier = { add = 15 has_trait = content }
+			modifier = { add = 15 is_adult = no }
+		}
+	}
+
+	# 召另一王入卫，以为牵制。
+	option = {
+		name = hd_ecp.4001.b
+		trigger = { hd_ecp_p4_rival_ok_trigger = yes }
+		scope:hd_ecp_p4_rival = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_summoned_opinion
+				opinion = 20
+			}
+		}
+		if = {
+			limit = { hd_ecp_p4_lead_ok_trigger = yes }
+			scope:hd_ecp_p4_lead = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_slighted_opinion
+					opinion = -20
+				}
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		custom_tooltip = hd_ecp_p4_tt_lead_decides
+		hd_ecp_goto_effect = { STEP = 4012 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = paranoid }
+			modifier = { add = 20 has_trait = deceitful }
+			modifier = { add = 15 intrigue >= 12 }
+		}
+	}
+
+	# 诏诸王各守封国。
+	option = {
+		name = hd_ecp.4001.c
+		add_prestige = minor_prestige_loss
+		if = {
+			limit = { hd_ecp_p4_lead_ok_trigger = yes }
+			scope:hd_ecp_p4_lead = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_slighted_opinion
+					opinion = -15
+				}
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		custom_tooltip = hd_ecp_p4_tt_lead_decides
+		hd_ecp_goto_effect = { STEP = 4012 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = just }
+			modifier = { add = 20 has_trait = stubborn }
+			modifier = { add = 15 has_trait = diligent }
+		}
+	}
+}
+
+############################################################
+# 4012 宗王视角：入京秉政还是据守封国（root = 领头的宗王）
+############################################################
+hd_ecp.4012 = {
+	type = character_event
+	title = hd_ecp.4012.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_at_war_trigger = yes }
+				desc = hd_ecp.4012.desc_war
+			}
+			triggered_desc = {
+				trigger = {
+					has_opinion_modifier = {
+						target = scope:hd_ecp_emperor
+						modifier = hd_ecp_p4_summoned_opinion
+					}
+				}
+				desc = hd_ecp.4012.desc_summoned
+			}
+			triggered_desc = {
+				trigger = {
+					hd_ecp_p4_rival_ok_trigger = yes
+					scope:hd_ecp_p4_rival = {
+						has_opinion_modifier = {
+							target = scope:hd_ecp_emperor
+							modifier = hd_ecp_p4_summoned_opinion
+						}
+					}
+				}
+				desc = hd_ecp.4012.desc_rival_summoned
+			}
+			desc = hd_ecp.4012.desc_edict
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ecp_emperor
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_rival
+		trigger = { exists = scope:hd_ecp_p4_rival }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4012 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+		save_scope_as = hd_ecp_p4_lead
+		capital_county ?= { save_scope_as = hd_ecp_p4_lead_seat }
+	}
+
+	# 入京秉政，以安社稷。
+	option = {
+		name = hd_ecp.4012.a
+		add_character_modifier = {
+			modifier = hd_ecp_p4_bingzheng_modifier
+			years = 5
+		}
+		add_prestige = medium_prestige_gain
+		if = {
+			limit = { hd_ecp_p4_rival_ok_trigger = yes }
+			scope:hd_ecp_p4_rival = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_usurped_court_opinion
+					opinion = -20
+				}
+			}
+		}
+		scope:hd_ecp_emperor = {
+			hd_ecp_p4_party_effect = { G = wuxun TT = pleased SAT = 10 POWER = 20 }
+			hd_ecp_p4_party_effect = { G = waiqi TT = resent SAT = -10 POWER = 0 }
+		}
+		hd_ecp_bloc_ascend_effect = { WHO = root }
+		hd_ecp_change_effect = { VALUE = court DIR = up N = 8 }
+		hd_ecp_goto_effect = { STEP = 4002 }
+		ai_chance = {
+			base = 40
+			modifier = { add = 30 has_trait = ambitious }
+			modifier = { add = 15 has_trait = arrogant }
+			modifier = { add = 10 has_trait = greedy }
+			modifier = {
+				add = 20
+				has_opinion_modifier = {
+					target = scope:hd_ecp_emperor
+					modifier = hd_ecp_p4_summoned_opinion
+				}
+			}
+		}
+	}
+
+	# 据守封国，厉兵秣马。
+	option = {
+		name = hd_ecp.4012.b
+		add_character_modifier = {
+			modifier = hd_ecp_p4_yongbing_modifier
+			years = 5
+		}
+		hd_ecp_change_effect = { VALUE = frontier DIR = up N = 3 }
+		custom_tooltip = hd_ecp_p4_tt_seek_aid
+		hd_ecp_goto_effect = { STEP = 4004 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 has_trait = paranoid }
+			modifier = { add = 15 has_trait = patient }
+		}
+	}
+
+	# 上表谢罪，罢兵归藩。
+	option = {
+		name = hd_ecp.4012.c
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+		hd_ecp_end_calm_effect = yes
+		ai_chance = {
+			base = 5
+			modifier = { add = 20 has_trait = content }
+			modifier = { add = 15 has_trait = humble }
+			modifier = { add = 10 has_trait = honest }
+		}
+	}
+}
+
+############################################################
+# 4002 一王入京秉政（天子）
+############################################################
+hd_ecp.4002 = {
+	type = character_event
+	title = hd_ecp.4002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_at_war_trigger = yes }
+				desc = hd_ecp.4002.desc_force
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_regent_trigger = yes }
+				desc = hd_ecp.4002.desc_regent
+			}
+			desc = hd_ecp.4002.desc_plain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_princes_at_war_trigger = yes }
+				desc = hd_ecp.4002.desc_rival_war
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_rival_ok_trigger = yes }
+				desc = hd_ecp.4002.desc_rival_watch
+			}
+			desc = hd_ecp.4002.desc_rival_none
+		}
+	}
+	theme = court
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_rival
+		trigger = { exists = scope:hd_ecp_p4_rival }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4002 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+	}
+
+	# 密诏另一王，讨之。
+	option = {
+		name = hd_ecp.4002.b
+		trigger = { hd_ecp_p4_rival_ok_trigger = yes }
+		scope:hd_ecp_p4_rival = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_secret_edict_opinion
+				opinion = 20
+			}
+			add_character_modifier = {
+				modifier = hd_ecp_p4_qinwang_modifier
+				years = 3
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		custom_tooltip = hd_ecp_p4_tt_rival_rises
+		hd_ecp_goto_soon_effect = { STEP = 4003 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = vengeful }
+			modifier = { add = 20 has_trait = ambitious }
+			modifier = { add = 15 has_trait = deceitful }
+			modifier = { add = 15 intrigue >= 12 }
+		}
+	}
+
+	# 以大位让之。
+	option = {
+		name = hd_ecp.4002.c
+		trigger = { hd_ecp_p4_lead_ok_trigger = yes }
+		add_prestige = major_prestige_loss
+		stress_and_fulfillment_impact = {
+			ambitious = major_stress_impact_gain
+			arrogant = medium_stress_impact_gain
+		}
+		custom_tooltip = hd_ecp_p4_tt_yield_throne
+		hd_ecp_goto_soon_effect = { STEP = 4011 }
+		ai_chance = {
+			base = 5
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 has_trait = content }
+			modifier = { add = 10 has_trait = humble }
+		}
+	}
+
+	# 加以殊礼，倚为柱石。
+	option = {
+		name = hd_ecp.4002.a
+		if = {
+			limit = { hd_ecp_p4_lead_ok_trigger = yes }
+			scope:hd_ecp_p4_lead = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_honored_opinion
+					opinion = 20
+				}
+			}
+		}
+		add_prestige = minor_prestige_loss
+		hd_ecp_p4_party_effect = { G = huanguan TT = resent SAT = -10 POWER = 0 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		custom_tooltip = hd_ecp_p4_tt_princes_rise
+		hd_ecp_goto_effect = { STEP = 4003 }
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = trusting }
+			modifier = { add = 15 has_trait = lazy }
+			modifier = { add = 15 is_adult = no }
+		}
+	}
+}
+
+############################################################
+# 4003 又一王起兵讨之（天子；另一王 hd_ecp_p4_rival）
+############################################################
+hd_ecp.4003 = {
+	type = character_event
+	title = hd_ecp.4003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { hd_ecp_p4_rival_ok_trigger = yes } }
+				desc = hd_ecp.4003.desc_none
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_princes_at_war_trigger = yes }
+				desc = hd_ecp.4003.desc_war
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_p4_rival ?= {
+						has_opinion_modifier = {
+							target = scope:hd_ecp_emperor
+							modifier = hd_ecp_p4_secret_edict_opinion
+						}
+					}
+				}
+				desc = hd_ecp.4003.desc_edict
+			}
+			desc = hd_ecp.4003.desc_rise
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_regent_trigger = yes }
+				desc = hd_ecp.4003.desc_lead_capital
+			}
+			desc = hd_ecp.4003.desc_lead_fief
+		}
+	}
+	theme = war
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_rival
+		animation = anger
+		trigger = { exists = scope:hd_ecp_p4_rival }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4003 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+	}
+
+	# 助讨伐者，以正朝纲。
+	option = {
+		name = hd_ecp.4003.a
+		trigger = {
+			hd_ecp_p4_rival_ok_trigger = yes
+			hd_ecp_p4_lead_ok_trigger = yes
+		}
+		scope:hd_ecp_p4_lead = {
+			remove_character_modifier = hd_ecp_p4_bingzheng_modifier
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_betrayed_opinion
+				opinion = -30
+			}
+		}
+		scope:hd_ecp_p4_rival = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_honored_opinion
+				opinion = 20
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 3 }
+		custom_tooltip = hd_ecp_p4_tt_lead_seeks_hu
+		hd_ecp_goto_effect = { STEP = 4004 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = vengeful }
+			modifier = { add = 20 has_trait = just }
+			modifier = {
+				add = 20
+				scope:hd_ecp_p4_rival ?= {
+					has_opinion_modifier = {
+						target = root
+						modifier = hd_ecp_p4_secret_edict_opinion
+					}
+				}
+			}
+		}
+	}
+
+	# 助秉政之王，拒其来犯。
+	option = {
+		name = hd_ecp.4003.b
+		trigger = {
+			hd_ecp_p4_rival_ok_trigger = yes
+			hd_ecp_p4_lead_ok_trigger = yes
+		}
+		scope:hd_ecp_p4_rival = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_betrayed_opinion
+				opinion = -30
+			}
+		}
+		scope:hd_ecp_p4_lead = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_honored_opinion
+				opinion = 15
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		custom_tooltip = hd_ecp_p4_tt_rival_seeks_hu
+		hd_ecp_goto_effect = { STEP = 4004 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = craven }
+			modifier = { add = 20 has_trait = trusting }
+			modifier = { add = 15 is_adult = no }
+		}
+	}
+
+	# 诏二王罢兵，各归封国。
+	option = {
+		name = hd_ecp.4003.c
+		trigger = {
+			hd_ecp_p4_rival_ok_trigger = yes
+			NOT = { hd_ec_value_at_least_trigger = { VALUE = court N = 70 } }
+		}
+		add_prestige = medium_prestige_loss
+		scope:hd_ecp_p4_rival = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_slighted_opinion
+				opinion = -10
+			}
+		}
+		if = {
+			limit = { hd_ecp_p4_lead_ok_trigger = yes }
+			scope:hd_ecp_p4_lead = {
+				remove_character_modifier = hd_ecp_p4_bingzheng_modifier
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_slighted_opinion
+					opinion = -10
+				}
+			}
+		}
+		hd_ecp_end_calm_effect = yes
+		ai_chance = {
+			base = 15
+			modifier = { add = 20 has_trait = just }
+			modifier = { add = 15 has_trait = forgiving }
+			modifier = { add = 15 diplomacy >= 12 }
+		}
+	}
+
+	# 坐观成败。
+	option = {
+		name = hd_ecp.4003.d
+		if = {
+			limit = { NOT = { hd_ecp_p4_rival_ok_trigger = yes } }
+			custom_tooltip = hd_ecp_p4_tt_lead_prevails
+			hd_ecp_goto_effect = { STEP = 4011 }
+		}
+		else_if = {
+			limit = {
+				scope:hd_ecp_p4_lead ?= { max_military_strength >= scope:hd_ecp_p4_rival.max_military_strength }
+			}
+			custom_tooltip = hd_ecp_p4_tt_lead_prevails
+			hd_ecp_goto_effect = { STEP = 4011 }
+		}
+		else = {
+			custom_tooltip = hd_ecp_p4_tt_war_drags
+			hd_ecp_goto_effect = { STEP = 4004 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 has_trait = lazy }
+			modifier = { add = 15 has_trait = patient }
+		}
+	}
+}
+
+############################################################
+# 4004 引异族兵为援（天子）。引兵者 hd_ecp_p4_inviter：被天子所弃的宗王，默认领头者
+############################################################
+hd_ecp.4004 = {
+	type = character_event
+	title = hd_ecp.4004.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { hd_ecp_p4_hu_ok_trigger = yes } }
+				desc = hd_ecp.4004.desc_nohu
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_war_trigger = yes }
+				desc = hd_ecp.4004.desc_war
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_inner_trigger = yes }
+				desc = hd_ecp.4004.desc_inner
+			}
+			desc = hd_ecp.4004.desc_outer
+		}
+	}
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_inviter
+		animation = scheme
+		trigger = { exists = scope:hd_ecp_p4_inviter }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_hu
+		trigger = { exists = scope:hd_ecp_p4_hu }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4004 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_inviter_effect = yes
+		# 引兵之约已成：异族君主对来结援的宗王生好感
+		if = {
+			limit = {
+				hd_ecp_p4_hu_ok_trigger = yes
+				exists = scope:hd_ecp_p4_inviter
+			}
+			scope:hd_ecp_p4_hu = {
+				add_opinion = {
+					target = scope:hd_ecp_p4_inviter
+					modifier = hd_ecp_p4_courted_opinion
+					opinion = 20
+				}
+			}
+		}
+	}
+
+	# 朝廷亦遣使厚结之。
+	option = {
+		name = hd_ecp.4004.b
+		trigger = { hd_ecp_p4_hu_ok_trigger = yes }
+		remove_treasury_or_gold = medium_gold_value
+		scope:hd_ecp_p4_hu = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_courted_opinion
+				opinion = 20
+			}
+		}
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		hd_ecp_p4_goto_hu_effect = yes
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = craven }
+			modifier = { add = 15 diplomacy >= 12 }
+			modifier = { add = 10 has_trait = generous }
+		}
+	}
+
+	# 削其属籍，宣示通敌之罪！
+	option = {
+		name = hd_ecp.4004.c
+		trigger = { scope:hd_ecp_p4_inviter ?= { is_alive = yes } }
+		scope:hd_ecp_p4_inviter = {
+			add_character_modifier = {
+				modifier = hd_ecp_p4_traitor_modifier
+				years = 10
+			}
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_disowned_opinion
+				opinion = -40
+			}
+		}
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		hd_ecp_p4_goto_hu_effect = yes
+		ai_chance = {
+			base = 25
+			modifier = { add = 25 has_trait = wrathful }
+			modifier = { add = 20 has_trait = vengeful }
+			modifier = { add = 10 has_trait = stubborn }
+		}
+	}
+
+	# 严禁诸王交通异族。
+	option = {
+		name = hd_ecp.4004.a
+		if = {
+			limit = { scope:hd_ecp_p4_inviter ?= { is_alive = yes } }
+			scope:hd_ecp_p4_inviter = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_slighted_opinion
+					opinion = -15
+				}
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		hd_ecp_p4_goto_hu_effect = yes
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = just }
+			modifier = { add = 15 has_trait = diligent }
+		}
+	}
+}
+
+############################################################
+# 4013 异族君主视角：应召助战还是自立（root = 异族君主 scope:hd_ecp_hu）
+############################################################
+hd_ecp.4013 = {
+	type = character_event
+	title = hd_ecp.4013.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { scope:hd_ecp_p4_inviter ?= { is_alive = yes } } }
+				desc = hd_ecp.4013.desc_noenvoy
+			}
+			triggered_desc = {
+				trigger = { is_at_war_with = scope:hd_ecp_emperor }
+				desc = hd_ecp.4013.desc_war
+			}
+			triggered_desc = {
+				trigger = {
+					is_independent_ruler = no
+					top_liege ?= scope:hd_ecp_emperor
+				}
+				desc = hd_ecp.4013.desc_inner
+			}
+			desc = hd_ecp.4013.desc_outer
+		}
+	}
+	theme = war
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_inviter
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_inviter }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_emperor
+		trigger = { exists = scope:hd_ecp_emperor }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4013 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		save_scope_as = hd_ecp_p4_hu_keep
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_inviter_effect = yes
+	}
+
+	# 应召出兵，共图大事。
+	option = {
+		name = hd_ecp.4013.a
+		trigger = {
+			scope:hd_ecp_p4_inviter ?= {
+				is_alive = yes
+				is_landed = yes
+				NOT = { this = root }
+				NOT = { is_at_war_with = root }
+			}
+		}
+		if = {
+			limit = { NOT = { is_allied_to = scope:hd_ecp_p4_inviter } }
+			custom_tooltip = hd_ecp_p4_tt_alliance
+			hidden_effect = {
+				create_alliance = {
+					target = scope:hd_ecp_p4_inviter
+					allied_through_owner = root
+					allied_through_target = scope:hd_ecp_p4_inviter
+				}
+			}
+		}
+		scope:hd_ecp_p4_inviter = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_ally_opinion
+				opinion = 25
+			}
+		}
+		add_prestige = minor_prestige_gain
+		hd_ecp_change_effect = { VALUE = frontier DIR = up N = 5 }
+		hd_ecp_goto_effect = { STEP = 4006 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 15 has_trait = greedy }
+			modifier = { add = 15 has_trait = honest }
+			modifier = {
+				add = 20
+				opinion = {
+					target = scope:hd_ecp_p4_inviter
+					value >= 20
+				}
+			}
+		}
+	}
+
+	# 天下已乱，何不自为一方！
+	option = {
+		name = hd_ecp.4013.b
+		if = {
+			limit = { is_independent_ruler = no }
+			custom_tooltip = hd_ecp_p4_tt_break_away
+			hidden_effect = { hd_ec_make_independent_effect = yes }
+		}
+		add_character_modifier = {
+			modifier = hd_ecp_p4_zili_modifier
+			years = 10
+		}
+		add_prestige = medium_prestige_gain
+		hd_ecp_change_effect = { VALUE = frontier DIR = up N = 8 }
+		hd_ecp_goto_effect = { STEP = 4005 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 30 has_trait = ambitious }
+			modifier = { add = 15 has_trait = arrogant }
+			modifier = { add = 10 has_trait = brave }
+		}
+	}
+
+	# 受其金帛，按兵观望。
+	option = {
+		name = hd_ecp.4013.c
+		if = {
+			limit = { scope:hd_ecp_p4_inviter ?= { is_alive = yes } }
+			scope:hd_ecp_p4_inviter = { remove_short_term_gold = minor_gold_value }
+		}
+		add_gold = minor_gold_value
+		hd_ecp_change_effect = { VALUE = frontier DIR = up N = 3 }
+		hd_ecp_goto_effect = { STEP = 4006 }
+		ai_chance = {
+			base = 25
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 has_trait = patient }
+			modifier = { add = 10 has_trait = greedy }
+		}
+	}
+}
+
+############################################################
+# 4005 异族首领自立（天子）
+############################################################
+hd_ecp.4005 = {
+	type = character_event
+	title = hd_ecp.4005.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { hd_ecp_p4_hu_ok_trigger = yes } }
+				desc = hd_ecp.4005.desc_nohu
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_p4_hu ?= { has_character_modifier = hd_ecp_p4_zili_modifier } }
+				desc = hd_ecp.4005.desc_zili
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_war_trigger = yes }
+				desc = hd_ecp.4005.desc_war
+			}
+			desc = hd_ecp.4005.desc_watch
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_lost_kingdom }
+				desc = hd_ecp.4005.desc_lost
+			}
+			desc = hd_ecp.4005.desc_nolost
+		}
+	}
+	theme = war
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_hu
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_hu }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4005 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+	}
+
+	# 遣使册封，羁縻之。
+	option = {
+		name = hd_ecp.4005.b
+		trigger = { hd_ecp_p4_hu_ok_trigger = yes }
+		add_prestige = medium_prestige_loss
+		scope:hd_ecp_p4_hu = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_recognized_opinion
+				opinion = 15
+			}
+		}
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 8 }
+		custom_tooltip = hd_ecp_p4_tt_nandu_talk
+		hd_ecp_goto_effect = { STEP = 4008 }
+		ai_chance = {
+			base = 25
+			modifier = { add = 25 has_trait = craven }
+			modifier = { add = 15 has_trait = content }
+			modifier = { add = 10 diplomacy >= 12 }
+		}
+	}
+
+	# 委宗王以御侮之任。
+	option = {
+		name = hd_ecp.4005.c
+		trigger = { hd_ecp_p4_lead_loyal_trigger = yes }
+		scope:hd_ecp_p4_lead = {
+			add_character_modifier = {
+				modifier = hd_ecp_p4_yongbing_modifier
+				years = 5
+			}
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_honored_opinion
+				opinion = 15
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		custom_tooltip = hd_ecp_p4_tt_lead_rises
+		hd_ecp_goto_effect = { STEP = 4011 }
+		ai_chance = {
+			base = 25
+			modifier = { add = 20 has_trait = trusting }
+			modifier = { add = 15 has_trait = lazy }
+			modifier = { add = 15 martial <= 8 }
+		}
+	}
+
+	# 发兵讨之！
+	option = {
+		name = hd_ecp.4005.a
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		hd_ecp_goto_effect = { STEP = 4006 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 25 has_trait = brave }
+			modifier = { add = 20 has_trait = wrathful }
+			modifier = { add = 15 martial >= 12 }
+		}
+	}
+}
+
+############################################################
+# 4006 京师粮尽（天子）
+############################################################
+hd_ecp.4006 = {
+	type = character_event
+	title = hd_ecp.4006.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					hd_ecp_p4_hu_ok_trigger = yes
+					scope:hd_ecp_capital ?= { county_controller = scope:hd_ecp_p4_hu }
+				}
+				desc = hd_ecp.4006.desc_hu_holds
+			}
+			triggered_desc = {
+				trigger = {
+					hd_ecp_p4_lead_ok_trigger = yes
+					scope:hd_ecp_capital ?= { county_controller = scope:hd_ecp_p4_lead }
+				}
+				desc = hd_ecp.4006.desc_lead_holds
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:hd_ecp_capital
+					exists = scope:hd_ecp_famine_county
+					exists = scope:hd_ecp_capital_kingdom
+					scope:hd_ecp_famine_kingdom ?= scope:hd_ecp_capital_kingdom
+				}
+				desc = hd_ecp.4006.desc_famine
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_capital }
+				desc = hd_ecp.4006.desc_siege
+			}
+			desc = hd_ecp.4006.desc_plain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_war_trigger = yes }
+				desc = hd_ecp.4006.desc_hu_war
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_princes_at_war_trigger = yes }
+				desc = hd_ecp.4006.desc_princes_war
+			}
+			desc = hd_ecp.4006.desc_quiet
+		}
+	}
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_hu
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_hu }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4006 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+	}
+
+	# 发内库，赈饥民。
+	option = {
+		name = hd_ecp.4006.b
+		remove_treasury_or_gold = medium_gold_value
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 8 }
+		hd_ecp_goto_effect = { STEP = 4007 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = compassionate }
+			modifier = { add = 20 has_trait = generous }
+		}
+	}
+
+	# 移跸就食，再议去留。
+	option = {
+		name = hd_ecp.4006.c
+		trigger = { scope:hd_ecp_emperor = { is_imprisoned = no } }
+		add_prestige = minor_prestige_loss
+		custom_tooltip = hd_ecp_p4_tt_nandu_talk
+		hd_ecp_goto_effect = { STEP = 4008 }
+		ai_chance = {
+			base = 25
+			modifier = { add = 25 has_trait = craven }
+			modifier = { add = 10 has_trait = paranoid }
+		}
+	}
+
+	# 迎宗王入卫京师。
+	option = {
+		name = hd_ecp.4006.d
+		trigger = { hd_ecp_p4_lead_loyal_trigger = yes }
+		scope:hd_ecp_p4_lead = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_honored_opinion
+				opinion = 15
+			}
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 10 }
+		custom_tooltip = hd_ecp_p4_tt_lead_rises
+		hd_ecp_goto_effect = { STEP = 4011 }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 has_trait = trusting }
+			modifier = { add = 15 is_adult = no }
+		}
+	}
+
+	# 闭城坚守，以待援军。
+	option = {
+		name = hd_ecp.4006.a
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 8 }
+		hd_ecp_goto_effect = { STEP = 4007 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = stubborn }
+			modifier = { add = 20 has_trait = brave }
+			modifier = { add = 10 has_trait = callous }
+		}
+	}
+}
+
+############################################################
+# 4007 天子出奔或被俘（天子）。被俘只在京师县的实控者正与天子交战时出现（hd_ecp_p4_captor）
+############################################################
+hd_ecp.4007 = {
+	type = character_event
+	title = hd_ecp.4007.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:hd_ecp_p4_captor
+					scope:hd_ecp_hu ?= scope:hd_ecp_p4_captor
+				}
+				desc = hd_ecp.4007.desc_hu_in
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_p4_captor }
+				desc = hd_ecp.4007.desc_lead_in
+			}
+			triggered_desc = {
+				trigger = {
+					hd_ecp_p4_route_hu_ok_trigger = yes
+					exists = scope:hd_ecp_capital
+				}
+				desc = hd_ecp.4007.desc_hu_near
+			}
+			desc = hd_ecp.4007.desc_alone
+		}
+	}
+	theme = dread
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_captor
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_captor }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_hu
+		trigger = {
+			exists = scope:hd_ecp_hu
+			NOT = { scope:hd_ecp_p4_captor ?= scope:hd_ecp_hu }
+		}
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4007 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_captor_effect = yes
+	}
+
+	# 城已破，无路可走……
+	option = {
+		name = hd_ecp.4007.b
+		trigger = { exists = scope:hd_ecp_p4_captor }
+		add_internal_flag = dangerous
+		hd_ecp_emperor_captured_effect = { CAPTOR = scope:hd_ecp_p4_captor }
+		if = {
+			limit = { scope:hd_ecp_hu ?= scope:hd_ecp_p4_captor }
+			custom_tooltip = hd_ecp_p4_tt_hu_decides_fate
+			hd_ecp_goto_soon_effect = { STEP = 4014 }
+		}
+		else = {
+			custom_tooltip = hd_ecp_p4_tt_lead_rises
+			hd_ecp_goto_soon_effect = { STEP = 4011 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 has_trait = brave }
+		}
+	}
+
+	# 弃城出奔，以图再起。
+	option = {
+		name = hd_ecp.4007.a
+		trigger = { hd_ecp_p4_can_flee_trigger = yes }
+		custom_tooltip = hd_ecp_p4_tt_flee
+		hd_ecp_emperor_flee_effect = yes
+		if = {
+			limit = { hd_ecp_p4_route_hu_ok_trigger = yes }
+			custom_tooltip = hd_ecp_p4_tt_hu_at_gates
+			hd_ecp_goto_effect = { STEP = 4014 }
+		}
+		else = {
+			custom_tooltip = hd_ecp_p4_tt_nandu_talk
+			hd_ecp_goto_effect = { STEP = 4008 }
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 25 has_trait = craven }
+			modifier = { add = 15 has_trait = paranoid }
+		}
+	}
+
+	# 天子守国门，与京师共存亡！
+	option = {
+		name = hd_ecp.4007.c
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+		}
+		if = {
+			limit = { hd_ecp_p4_route_hu_ok_trigger = yes }
+			custom_tooltip = hd_ecp_p4_tt_hu_at_gates
+			hd_ecp_goto_effect = { STEP = 4014 }
+		}
+		else = {
+			custom_tooltip = hd_ecp_p4_tt_lead_rises
+			hd_ecp_goto_effect = { STEP = 4011 }
+		}
+		ai_chance = {
+			base = 25
+			modifier = { add = 25 has_trait = brave }
+			modifier = { add = 20 has_trait = stubborn }
+			modifier = { add = 10 has_trait = zealous }
+		}
+	}
+}
+
+############################################################
+# 4014 异族君主视角：兵临京师（root = 异族君主 scope:hd_ecp_hu）
+############################################################
+hd_ecp.4014 = {
+	type = character_event
+	title = hd_ecp.4014.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_emperor = { is_imprisoned_by = root }
+					exists = scope:hd_ecp_p4_jing
+				}
+				desc = hd_ecp.4014.desc_captive
+			}
+			triggered_desc = {
+				trigger = {
+					is_at_war_with = scope:hd_ecp_emperor
+					exists = scope:hd_ecp_p4_jing
+				}
+				desc = hd_ecp.4014.desc_siege
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_p4_jing }
+				desc = hd_ecp.4014.desc_parley
+			}
+			desc = hd_ecp.4014.desc_plain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					hd_ecp_p4_lead_ok_trigger = yes
+					scope:hd_ecp_p4_lead ?= { is_allied_to = root }
+				}
+				desc = hd_ecp.4014.desc_lead_ally
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_ok_trigger = yes }
+				desc = hd_ecp.4014.desc_lead
+			}
+			desc = hd_ecp.4014.desc_nolead
+		}
+	}
+	theme = war
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:hd_ecp_emperor
+		animation = fear
+		trigger = { exists = scope:hd_ecp_emperor }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4014 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		save_scope_as = hd_ecp_p4_hu_keep
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_jing_effect = yes
+	}
+
+	# 纵兵大掠，以犒将士。
+	option = {
+		name = hd_ecp.4014.a
+		trigger = {
+			OR = {
+				is_at_war_with = scope:hd_ecp_emperor
+				scope:hd_ecp_emperor = { is_imprisoned_by = root }
+			}
+		}
+		add_gold = medium_gold_value
+		add_dread = medium_dread_gain
+		scope:hd_ecp_p4_jing ?= {
+			add_county_modifier = {
+				modifier = hd_ecp_p4_sacked_modifier
+				years = 10
+			}
+		}
+		hd_ecp_change_effect = { VALUE = frontier DIR = up N = 10 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		hd_ecp_goto_soon_effect = { STEP = 4009 }
+		ai_chance = {
+			base = 20
+			modifier = { add = 25 has_trait = sadistic }
+			modifier = { add = 20 has_trait = greedy }
+			modifier = { add = 15 has_trait = callous }
+		}
+	}
+
+	# 受其降，据其城。
+	option = {
+		name = hd_ecp.4014.b
+		trigger = {
+			OR = {
+				is_at_war_with = scope:hd_ecp_emperor
+				scope:hd_ecp_emperor = { is_imprisoned_by = root }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		hd_ecp_change_effect = { VALUE = frontier DIR = up N = 8 }
+		hd_ecp_goto_soon_effect = { STEP = 4009 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = ambitious }
+			modifier = { add = 15 has_trait = just }
+			modifier = { add = 10 stewardship >= 12 }
+		}
+	}
+
+	# 扶立宗王，假其名号。
+	option = {
+		name = hd_ecp.4014.c
+		trigger = {
+			hd_ecp_p4_lead_ok_trigger = yes
+			NOT = { scope:hd_ecp_p4_lead ?= root }
+		}
+		if = {
+			limit = { scope:hd_ecp_emperor = { is_imprisoned_by = root } }
+			scope:hd_ecp_emperor = { release_from_prison = yes }
+		}
+		scope:hd_ecp_p4_lead = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_p4_installed_opinion
+				opinion = 30
+			}
+		}
+		add_prestige = minor_prestige_gain
+		custom_tooltip = hd_ecp_p4_tt_lead_rises
+		hd_ecp_goto_soon_effect = { STEP = 4011 }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 has_trait = deceitful }
+			modifier = { add = 15 diplomacy >= 12 }
+			modifier = {
+				add = 20
+				scope:hd_ecp_p4_lead ?= { is_allied_to = root }
+			}
+		}
+	}
+
+	# 留此人何用？
+	option = {
+		name = hd_ecp.4014.d
+		trigger = {
+			is_imprisoned = no
+			scope:hd_ecp_emperor = {
+				is_alive = yes
+				is_imprisoned_by = root
+			}
+		}
+		add_internal_flag = dangerous
+		custom_tooltip = hd_ecp_p4_tt_regicide
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+		hd_ecp_regicide_start_effect = { KILLER = root FAIL_STEP = 4009 }
+		ai_chance = {
+			base = 0
+			modifier = { add = 10 has_trait = sadistic }
+			modifier = { add = 5 has_trait = callous }
+			modifier = { add = 5 has_trait = wrathful }
+		}
+	}
+
+	# 收兵北还。
+	option = {
+		name = hd_ecp.4014.e
+		if = {
+			limit = { scope:hd_ecp_emperor = { is_imprisoned_by = root } }
+			scope:hd_ecp_emperor = { release_from_prison = yes }
+		}
+		if = {
+			limit = {
+				OR = {
+					is_at_war_with = scope:hd_ecp_emperor
+					scope:hd_ecp_emperor = { is_imprisoned_by = root }
+				}
+			}
+			add_prestige = minor_prestige_loss
+		}
+		else = {
+			add_gold = minor_gold_value
+		}
+		hd_ecp_change_effect = { VALUE = frontier DIR = down N = 5 }
+		custom_tooltip = hd_ecp_p4_tt_nandu_talk
+		hd_ecp_goto_effect = { STEP = 4008 }
+		ai_chance = {
+			base = 15
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 has_trait = content }
+			modifier = { add = 10 has_trait = forgiving }
+		}
+	}
+}
+
+############################################################
+# 4008 南渡之议（天子）
+############################################################
+hd_ecp.4008 = {
+	type = character_event
+	title = hd_ecp.4008.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_ecp_emperor = { is_imprisoned = yes } }
+				desc = hd_ecp.4008.desc_captive
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_can_nandu_trigger = yes }
+				desc = hd_ecp.4008.desc_south
+			}
+			desc = hd_ecp.4008.desc_nowhere
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_lost_kingdom }
+				desc = hd_ecp.4008.desc_lost
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_ok_trigger = yes }
+				desc = hd_ecp.4008.desc_hu
+			}
+			desc = hd_ecp.4008.desc_end
+		}
+	}
+	theme = court
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		animation = worry
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+	lower_right_portrait = {
+		character = scope:hd_ecp_p4_hu
+		trigger = { exists = scope:hd_ecp_p4_hu }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4008 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_jing_effect = yes
+		hd_ecp_p4_pick_south_effect = yes
+	}
+
+	# 衣冠南渡，以存社稷。
+	option = {
+		name = hd_ecp.4008.a
+		trigger = { hd_ecp_p4_can_nandu_trigger = yes }
+		custom_tooltip = hd_ecp_p4_tt_nandu
+		hd_ecp_goto_soon_effect = { STEP = 4010 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 has_trait = patient }
+			modifier = { add = 15 stewardship >= 12 }
+		}
+	}
+
+	# 依宗王以图恢复。
+	option = {
+		name = hd_ecp.4008.b
+		trigger = { hd_ecp_p4_lead_loyal_trigger = yes }
+		custom_tooltip = hd_ecp_p4_tt_lead_rises
+		hd_ecp_goto_soon_effect = { STEP = 4011 }
+		ai_chance = {
+			base = 25
+			modifier = { add = 20 has_trait = trusting }
+			modifier = { add = 15 has_trait = content }
+		}
+	}
+
+	# 宗庙在此，死守不去！
+	option = {
+		name = hd_ecp.4008.c
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+		}
+		hd_ecp_goto_soon_effect = { STEP = 4009 }
+		ai_chance = {
+			base = 20
+			modifier = { add = 25 has_trait = stubborn }
+			modifier = { add = 20 has_trait = brave }
+			modifier = { add = 10 has_trait = zealous }
+		}
+	}
+}
+
+############################################################
+# 4009 结局·京师陷落（天子）。结局效果内部重取 invader，土地只给「正与天子交战并实控县」的那一位，正文据此分段
+############################################################
+hd_ecp.4009 = {
+	type = character_event
+	title = hd_ecp.4009.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:hd_ecp_invader_war
+					exists = scope:hd_ecp_invader
+					any_realm_county = { county_controller = scope:hd_ecp_invader }
+					hd_ecp_p4_jing_fallen_trigger = yes
+				}
+				desc = hd_ecp.4009.desc_occupied
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:hd_ecp_invader
+					hd_ecp_p4_jing_fallen_trigger = yes
+				}
+				desc = hd_ecp.4009.desc_invader
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_jing_fallen_trigger = yes }
+				desc = hd_ecp.4009.desc_chaos
+			}
+			desc = hd_ecp.4009.desc_plain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { is_imprisoned = yes }
+				desc = hd_ecp.4009.desc_captive
+			}
+			desc = hd_ecp.4009.desc_free
+		}
+	}
+	theme = dread
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:hd_ecp_invader
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_invader }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4009 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_jing_effect = yes
+		hd_ecp_pick_invader_effect = yes
+	}
+
+	# 社稷倾覆，罪在朕躬。
+	option = {
+		name = hd_ecp.4009.a
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			ambitious = medium_stress_impact_gain
+		}
+		if = {
+			limit = { hd_ecp_path_is_trigger = { PATH = p4 } }
+			hd_ecp_end_capital_fall_effect = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = humble }
+			modifier = { add = 15 has_trait = honest }
+		}
+	}
+
+	# 收拾余众，再图后举。
+	option = {
+		name = hd_ecp.4009.b
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_gain
+		}
+		if = {
+			limit = { hd_ecp_path_is_trigger = { PATH = p4 } }
+			hd_ecp_end_capital_fall_effect = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = ambitious }
+			modifier = { add = 15 has_trait = stubborn }
+		}
+	}
+}
+
+############################################################
+# 4010 结局·南渡偏安（天子）。衣冠南渡入口开不开由那套系统自判；不开时降级为迁都荆扬（结局效果另取一县）
+############################################################
+hd_ecp.4010 = {
+	type = character_event
+	title = hd_ecp.4010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_p4_south_kingdom }
+				desc = hd_ecp.4010.desc_south
+			}
+			desc = hd_ecp.4010.desc_plain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_ecp_p4_hu_ok_trigger = yes }
+				desc = hd_ecp.4010.desc_hu
+			}
+			desc = hd_ecp.4010.desc_end
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		animation = worry
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4010 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+		hd_ecp_p4_pick_south_effect = yes
+	}
+
+	# 衣冠南渡，以存社稷。
+	option = {
+		name = hd_ecp.4010.a
+		if = {
+			limit = { hd_ecp_path_is_trigger = { PATH = p4 } }
+			hd_ecp_end_nandu_effect = yes
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	# 泣辞宗庙，回首北望。
+	option = {
+		name = hd_ecp.4010.b
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		if = {
+			limit = { hd_ecp_path_is_trigger = { PATH = p4 } }
+			hd_ecp_end_nandu_effect = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 20 has_trait = zealous }
+			modifier = { add = 15 has_trait = compassionate }
+		}
+	}
+}
+
+############################################################
+# 4011 结局·宗王入主（天子）
+############################################################
+hd_ecp.4011 = {
+	type = character_event
+	title = hd_ecp.4011.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { hd_ecp_p4_lead_ok_trigger = yes } }
+				desc = hd_ecp.4011.desc_nolead
+			}
+			triggered_desc = {
+				trigger = {
+					hd_ecp_p4_hu_ok_trigger = yes
+					scope:hd_ecp_p4_lead ?= {
+						has_opinion_modifier = {
+							target = scope:hd_ecp_p4_hu
+							modifier = hd_ecp_p4_installed_opinion
+						}
+					}
+				}
+				desc = hd_ecp.4011.desc_installed
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_at_war_trigger = yes }
+				desc = hd_ecp.4011.desc_war
+			}
+			triggered_desc = {
+				trigger = { hd_ecp_p4_lead_regent_trigger = yes }
+				desc = hd_ecp.4011.desc_regent
+			}
+			desc = hd_ecp.4011.desc_plain
+		}
+	}
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:hd_ecp_p4_lead
+		animation = personality_bold
+		trigger = { exists = scope:hd_ecp_p4_lead }
+	}
+
+	trigger = {
+		hd_ecp_event_ok_trigger = { STEP = 4011 }
+	}
+
+	immediate = {
+		hd_ecp_load_effect = yes
+		hd_ecp_p4_load_effect = yes
+	}
+
+	# 下诏逊位，以全宗庙。
+	option = {
+		name = hd_ecp.4011.a
+		if = {
+			limit = { hd_ecp_p4_lead_ok_trigger = yes }
+			scope:hd_ecp_p4_lead = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_p4_abdicated_opinion
+					opinion = 20
+				}
+			}
+		}
+		if = {
+			limit = {
+				hd_ecp_path_is_trigger = { PATH = p4 }
+				hd_ecp_p4_zongwang_ok_trigger = yes
+			}
+			hd_ecp_end_zongwang_effect = yes	# 宗王的集团得势已在结局效果内部记（2026-12-14 地基修订，删去此处重复调用）
+		}
+		else_if = {
+			limit = { hd_ecp_path_is_trigger = { PATH = p4 } }
+			hd_ecp_end_abort_effect = yes
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = content }
+			modifier = { add = 15 has_trait = humble }
+		}
+	}
+
+	# 天命已去，夫复何言。
+	option = {
+		name = hd_ecp.4011.b
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			ambitious = major_stress_impact_gain
+			arrogant = medium_stress_impact_gain
+		}
+		if = {
+			limit = {
+				hd_ecp_path_is_trigger = { PATH = p4 }
+				hd_ecp_p4_zongwang_ok_trigger = yes
+			}
+			hd_ecp_end_zongwang_effect = yes
+		}
+		else_if = {
+			limit = { hd_ecp_path_is_trigger = { PATH = p4 } }
+			hd_ecp_end_abort_effect = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 20 has_trait = stubborn }
+			modifier = { add = 15 has_trait = arrogant }
+		}
+	}
+}

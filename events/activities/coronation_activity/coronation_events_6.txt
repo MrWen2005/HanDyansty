@@ -14015,7 +14015,7 @@ scripted_trigger coronation_events_6150_neighbor_trigger = {
 scripted_trigger coronation_events_6150_vassal_trigger = {
 	basic_is_available_ai = yes
 	is_vassal_of = root
-	NOT = { is_obedient_to = root }
+	NOT = { hd_qx_loyal_to_trigger = { TARGET = root } }
 	NOR = {
 		scope:advisor ?= this
 		is_in_guest_subset = { name = detractor }

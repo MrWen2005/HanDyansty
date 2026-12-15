@@ -1,0 +1,851 @@
+﻿namespace = hd_ecp
+
+# 「帝国的危机」崩溃路径：余波 hd_ecp.6001–6004（2026-12-14）。接口清单 docs/帝国崩溃路径_接口清单.md 第 5 节余波表。
+# 由隐藏事件 hd_ecp.0020 在结局 1~2 年后发出，不依赖故事（易代、崩解后故事已不在）。
+# 已存作用域只有四个：scope:hd_ecp_after（6001~6004）、scope:hd_ecp_ending（flag:<结局名>）、
+# scope:hd_ecp_old_emperor（结局时的天子，可能已死）、scope:hd_ecp_emperor（发出时的天子）。其余人和地都在 immediate 里现取。
+# 6001 新朝对前朝宗室（shanrang、zili）→ 现任天子
+# 6002 旧臣去就（rebel_capital、geju、capital_fall、zongwang、all_revolt、regicide）→ 旧天子（在世）否则现任天子
+# 6003 偏安朝廷的北望（nandu）→ 现任天子
+# 6004 平息之后（calm、fansha、qc_fall、zhaoan、gongchen、xuefan、zuiji）→ 现任天子
+# 余波只动好感、修正、家族关系、家族集团、威望、正统性与四条数值的小幅回落，不调 goto、不碰路径。
+# 四条数值只在天子仍有危机故事时才动（崩解、易代后故事已结束，hd_ec_change_effect 会只出提示而不生效，所以先判）。
+# 本文件自存的作用域一律以 hd_ecp_after_ 开头。
+
+############################################################
+# 本文件用的触发器与效果（须写在用它的事件之前）
+############################################################
+
+# 人物：可作「前朝宗室」——在世，与 root（新朝天子）不同王朝，落在 root 手里（root 的廷臣、囚犯，或 root 治下未与 root 交战的封臣）
+scripted_trigger hd_ecp_after_kin_cand_trigger = {
+	is_alive = yes
+	NOT = { this = root }
+	NOT = { dynasty ?= root.dynasty }
+	OR = {
+		is_courtier_of = root
+		is_imprisoned_by = root
+		AND = {
+			top_liege ?= root
+			NOT = { is_at_war_with = root }
+		}
+	}
+}
+
+# 人物：可作「旧臣」——在世成年，不是 root、旧天子、现任天子
+scripted_trigger hd_ecp_after_minister_cand_trigger = {
+	is_alive = yes
+	is_adult = yes
+	NOT = { this = root }
+	NOT = { scope:hd_ecp_old_emperor ?= this }
+	NOT = { title:h_china.holder ?= this }
+}
+
+# root：找得到旧臣（旧天子的内阁 → 天朝利益集团首领 → root 的内阁）
+scripted_trigger hd_ecp_after_has_minister_trigger = {
+	OR = {
+		scope:hd_ecp_old_emperor ?= {
+			is_alive = yes
+			any_councillor = { hd_ecp_after_minister_cand_trigger = yes }
+		}
+		title:h_china.holder ?= {
+			OR = {
+				var:hd_party_shizu_leader ?= { hd_ecp_after_minister_cand_trigger = yes }
+				var:hd_party_wuxun_leader ?= { hd_ecp_after_minister_cand_trigger = yes }
+				var:hd_party_hanmen_leader ?= { hd_ecp_after_minister_cand_trigger = yes }
+				var:hd_party_waiqi_leader ?= { hd_ecp_after_minister_cand_trigger = yes }
+				var:hd_party_huanguan_leader ?= { hd_ecp_after_minister_cand_trigger = yes }
+			}
+		}
+		any_councillor = { hd_ecp_after_minister_cand_trigger = yes }
+	}
+}
+
+# 县：在荆扬以北的「北方八州」，且不在 root 一系手里
+scripted_trigger hd_ecp_after_north_lost_county_trigger = {
+	hd_yiguan_county_in_north_trigger = yes
+	holder ?= {
+		NOR = {
+			this = root
+			top_liege = root
+		}
+	}
+}
+
+# root（天子作用域）：四条数值之一小幅回落；只在 title:h_china 的持有者仍有危机故事时生效
+scripted_effect hd_ecp_after_ease_effect = {
+	title:h_china.holder ?= {
+		if = {
+			limit = { hd_ec_has_story_trigger = yes }
+			hd_ec_change_effect = { VALUE = $VALUE$ DIR = down N = $N$ }
+		}
+	}
+}
+
+# root 的家族与 $WHO$ 的家族之间关系 + $VALUE$（两家相同、不存在或关系建立不了时静默跳过，见 hd_fr_effects.txt）
+scripted_effect hd_ecp_after_house_effect = {
+	if = {
+		limit = {
+			exists = root.house
+			exists = $WHO$.house
+			NOT = { root.house = $WHO$.house }
+		}
+		root.house = {
+			hd_fr_change_mutual_effect = {
+				HOUSE = $WHO$.house
+				VALUE = $VALUE$
+				REASON = $REASON$
+				CHAR = root
+				TARGET_CHAR = $WHO$
+			}
+		}
+	}
+}
+
+############################################################
+# 6001 新朝对前朝宗室（root = 现任天子，即受禅或自立的新君）
+############################################################
+# hd_ecp_after_kin = 旧天子的同王朝在世者（旧天子本人在世则优先），落在新君手里；有地、成年者优先
+hd_ecp.6001 = {
+	type = character_event
+	title = hd_ecp.6001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_ending ?= flag:zili
+					scope:hd_ecp_old_emperor ?= scope:hd_ecp_after_kin
+				}
+				desc = hd_ecp.6001.desc_zili_old
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_ending ?= flag:zili }
+				desc = hd_ecp.6001.desc_zili_kin
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_old_emperor ?= scope:hd_ecp_after_kin }
+				desc = hd_ecp.6001.desc_shanrang_old
+			}
+			desc = hd_ecp.6001.desc_shanrang_kin
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_ecp_after_kin = { is_imprisoned_by = root } }
+				desc = hd_ecp.6001.desc_jailed
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_after_kin = { is_landed = yes } }
+				desc = hd_ecp.6001.desc_landed
+			}
+			desc = hd_ecp.6001.desc_court
+		}
+	}
+	theme = dread
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ecp_after_kin
+		animation = fear
+	}
+
+	trigger = {
+		hd_ecp_after_is_trigger = { KIND = 6001 }
+		is_alive = yes
+		exists = dynasty
+		exists = scope:hd_ecp_old_emperor
+		exists = scope:hd_ecp_old_emperor.dynasty
+		NOT = { dynasty = scope:hd_ecp_old_emperor.dynasty }
+		scope:hd_ecp_old_emperor.dynasty = {
+			any_dynasty_member = { hd_ecp_after_kin_cand_trigger = yes }
+		}
+	}
+
+	immediate = {
+		save_scope_as = hd_ecp_after_root
+		scope:hd_ecp_old_emperor.dynasty = {
+			every_dynasty_member = {
+				limit = { hd_ecp_after_kin_cand_trigger = yes }
+				add_to_temporary_list = hd_ecp_after_kin_cands
+			}
+		}
+		ordered_in_list = {
+			list = hd_ecp_after_kin_cands
+			order_by = {
+				value = 0
+				if = {
+					limit = { this = scope:hd_ecp_old_emperor }
+					add = 1000
+				}
+				if = {
+					limit = { is_landed = yes }
+					add = 100
+				}
+				if = {
+					limit = { is_adult = yes }
+					add = 50
+				}
+			}
+			save_scope_as = hd_ecp_after_kin
+		}
+	}
+
+	# 奉其宗祀，不绝其后。
+	option = {
+		name = hd_ecp.6001.a
+		scope:hd_ecp_after_kin = {
+			if = {
+				limit = { is_imprisoned_by = root }
+				release_from_prison = yes
+			}
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_spared_opinion
+				opinion = 20
+			}
+		}
+		add_legitimacy = minor_legitimacy_gain
+		hd_ecp_after_house_effect = { WHO = scope:hd_ecp_after_kin VALUE = 0.2 REASON = hd_ecp_after_spared }
+		hd_ecp_after_ease_effect = { VALUE = court N = 3 }
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_gain
+			forgiving = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 25 has_trait = forgiving }
+			modifier = { add = 20 has_trait = compassionate }
+			modifier = { add = 15 has_trait = just }
+		}
+	}
+
+	# 迁之别处，遣人监护。
+	option = {
+		name = hd_ecp.6001.b
+		scope:hd_ecp_after_kin = {
+			add_character_modifier = {
+				modifier = hd_ecp_after_watched_modifier
+				years = 10
+			}
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_watched_opinion
+				opinion = -15
+			}
+		}
+		hd_ecp_after_house_effect = { WHO = scope:hd_ecp_after_kin VALUE = -0.1 REASON = hd_ecp_after_watched }
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 25 has_trait = paranoid }
+			modifier = { add = 15 has_trait = patient }
+		}
+	}
+
+	# 斩草除根，以绝后患。
+	option = {
+		name = hd_ecp.6001.c
+		trigger = { scope:hd_ecp_after_kin = { hd_ecp_after_kin_cand_trigger = yes } }
+		add_internal_flag = dangerous
+		add_legitimacy = minor_legitimacy_loss
+		hd_ecp_after_house_effect = { WHO = scope:hd_ecp_after_kin VALUE = -0.5 REASON = hd_ecp_after_purged }
+		hd_ecp_kill_effect = { VICTIM = scope:hd_ecp_after_kin KILLER = root }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 0
+			modifier = { add = 10 has_trait = sadistic }
+			modifier = { add = 5 has_trait = callous }
+			modifier = { add = 5 has_trait = paranoid }
+		}
+	}
+}
+
+############################################################
+# 6002 旧臣去就（root = 旧天子，在世时；否则现任天子）
+############################################################
+# hd_ecp_after_minister = 旧天子的内阁成员 → 天朝利益集团首领 → root 的内阁成员（威望最高者）
+hd_ecp.6002 = {
+	type = character_event
+	title = hd_ecp.6002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_old_emperor ?= this
+					scope:hd_ecp_ending ?= flag:capital_fall
+				}
+				desc = hd_ecp.6002.desc_fall
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_old_emperor ?= this
+					scope:hd_ecp_ending ?= flag:rebel_capital
+				}
+				desc = hd_ecp.6002.desc_rebel
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_old_emperor ?= this
+					scope:hd_ecp_ending ?= flag:zongwang
+				}
+				desc = hd_ecp.6002.desc_deposed
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_old_emperor ?= this }
+				desc = hd_ecp.6002.desc_collapse
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_ending ?= flag:regicide }
+				desc = hd_ecp.6002.desc_regicide
+			}
+			desc = hd_ecp.6002.desc_newcourt
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_ecp_after_minister = { is_councillor_of = root } }
+				desc = hd_ecp.6002.desc_min_council
+			}
+			desc = hd_ecp.6002.desc_min_party
+		}
+	}
+	theme = court
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:hd_ecp_after_minister
+		animation = worry
+	}
+
+	trigger = {
+		hd_ecp_after_is_trigger = { KIND = 6002 }
+		is_alive = yes
+		hd_ecp_after_has_minister_trigger = yes
+	}
+
+	immediate = {
+		save_scope_as = hd_ecp_after_root
+		scope:hd_ecp_old_emperor ?= {
+			if = {
+				limit = { is_alive = yes }
+				every_councillor = {
+					limit = { hd_ecp_after_minister_cand_trigger = yes }
+					add_to_temporary_list = hd_ecp_after_min_a
+				}
+			}
+		}
+		ordered_in_list = {
+			list = hd_ecp_after_min_a
+			order_by = prestige
+			save_scope_as = hd_ecp_after_minister
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_ecp_after_minister } }
+			title:h_china.holder ?= {
+				var:hd_party_shizu_leader ?= {
+					if = {
+						limit = { hd_ecp_after_minister_cand_trigger = yes }
+						add_to_temporary_list = hd_ecp_after_min_b
+					}
+				}
+				var:hd_party_wuxun_leader ?= {
+					if = {
+						limit = { hd_ecp_after_minister_cand_trigger = yes }
+						add_to_temporary_list = hd_ecp_after_min_b
+					}
+				}
+				var:hd_party_hanmen_leader ?= {
+					if = {
+						limit = { hd_ecp_after_minister_cand_trigger = yes }
+						add_to_temporary_list = hd_ecp_after_min_b
+					}
+				}
+				var:hd_party_waiqi_leader ?= {
+					if = {
+						limit = { hd_ecp_after_minister_cand_trigger = yes }
+						add_to_temporary_list = hd_ecp_after_min_b
+					}
+				}
+				var:hd_party_huanguan_leader ?= {
+					if = {
+						limit = { hd_ecp_after_minister_cand_trigger = yes }
+						add_to_temporary_list = hd_ecp_after_min_b
+					}
+				}
+			}
+			ordered_in_list = {
+				list = hd_ecp_after_min_b
+				order_by = prestige
+				save_scope_as = hd_ecp_after_minister
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_ecp_after_minister } }
+			every_councillor = {
+				limit = { hd_ecp_after_minister_cand_trigger = yes }
+				add_to_temporary_list = hd_ecp_after_min_c
+			}
+			ordered_in_list = {
+				list = hd_ecp_after_min_c
+				order_by = prestige
+				save_scope_as = hd_ecp_after_minister
+			}
+		}
+	}
+
+	# 厚礼留之。
+	option = {
+		name = hd_ecp.6002.a
+		remove_treasury_or_gold = minor_gold_value
+		scope:hd_ecp_after_minister = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_retained_opinion
+				opinion = 20
+			}
+		}
+		hd_ecp_after_house_effect = { WHO = scope:hd_ecp_after_minister VALUE = 0.2 REASON = hd_ecp_after_retained }
+		hd_ecp_after_ease_effect = { VALUE = unrest N = 3 }
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = generous }
+			modifier = { add = 15 has_trait = trusting }
+			modifier = { add = 15 has_trait = gregarious }
+		}
+	}
+
+	# 听其去留，不相强也。
+	option = {
+		name = hd_ecp.6002.b
+		add_prestige = minor_prestige_gain
+		scope:hd_ecp_after_minister = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_retained_opinion
+				opinion = 10
+			}
+		}
+		hd_ecp_after_house_effect = { WHO = scope:hd_ecp_after_minister VALUE = 0.1 REASON = hd_ecp_after_retained }
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = content }
+			modifier = { add = 15 has_trait = forgiving }
+		}
+	}
+
+	# 罢黜不用。
+	option = {
+		name = hd_ecp.6002.c
+		if = {
+			limit = { scope:hd_ecp_after_minister = { is_councillor_of = root } }
+			fire_councillor = scope:hd_ecp_after_minister
+			scope:hd_ecp_after_minister = {
+				if = {
+					limit = { hd_fb_is_leader_trigger = yes }
+					hd_fb_leader_dismissed_effect = yes
+				}
+			}
+		}
+		scope:hd_ecp_after_minister = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_dismissed_opinion
+				opinion = -20
+			}
+		}
+		hd_ecp_after_house_effect = { WHO = scope:hd_ecp_after_minister VALUE = -0.2 REASON = hd_ecp_after_dismissed }
+		hd_ecp_after_ease_effect = { VALUE = court N = 3 }
+		ai_chance = {
+			base = 25
+			modifier = { add = 20 has_trait = paranoid }
+			modifier = { add = 15 has_trait = vengeful }
+			modifier = { add = 10 has_trait = arbitrary }
+		}
+	}
+}
+
+############################################################
+# 6003 偏安朝廷的北望（root = 现任天子）
+############################################################
+# hd_ecp_after_north = 占着北方失地的最强者（失陷之州里不在 root 一系手里的县，其持有者的最高领主；
+#   没有失陷之州或其不在北方时，扫北方八州）；hd_ecp_after_north_land = 此人治下北方的一州；hd_ecp_after_seat = root 如今的首府县
+hd_ecp.6003 = {
+	type = character_event
+	title = hd_ecp.6003.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = situation:hd_yiguan_nandu }
+				desc = hd_ecp.6003.desc_yiguan
+			}
+			triggered_desc = {
+				trigger = { capital_county ?= { hd_yiguan_county_in_south_trigger = yes } }
+				desc = hd_ecp.6003.desc_moved
+			}
+			desc = hd_ecp.6003.desc_stayed
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_after_north_land }
+				desc = hd_ecp.6003.desc_north_land
+			}
+			desc = hd_ecp.6003.desc_north
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_ecp_after_north
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_ecp_after_is_trigger = { KIND = 6003 }
+		is_alive = yes
+		is_landed = yes
+		exists = capital_county
+		any_county_in_region = {
+			region = hd_yiguan_north_region
+			hd_ecp_after_north_lost_county_trigger = yes
+		}
+	}
+
+	immediate = {
+		save_scope_as = hd_ecp_after_root
+		capital_county = { save_scope_as = hd_ecp_after_seat }
+		hd_ecp_pick_lost_kingdom_effect = yes
+		scope:hd_ecp_lost_kingdom ?= {
+			every_de_jure_county = {
+				limit = { hd_ecp_after_north_lost_county_trigger = yes }
+				holder = {
+					top_liege = { add_to_temporary_list = hd_ecp_after_north_cands }
+				}
+			}
+		}
+		ordered_in_list = {
+			list = hd_ecp_after_north_cands
+			order_by = max_military_strength
+			save_scope_as = hd_ecp_after_north
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_ecp_after_north } }
+			every_county_in_region = {
+				region = hd_yiguan_north_region
+				limit = { hd_ecp_after_north_lost_county_trigger = yes }
+				holder = {
+					top_liege = { add_to_temporary_list = hd_ecp_after_north_cands_b }
+				}
+			}
+			ordered_in_list = {
+				list = hd_ecp_after_north_cands_b
+				order_by = max_military_strength
+				save_scope_as = hd_ecp_after_north
+			}
+		}
+		scope:hd_ecp_after_north ?= {
+			random_realm_county = {
+				limit = { hd_yiguan_county_in_north_trigger = yes }
+				kingdom ?= { save_scope_as = hd_ecp_after_north_land }
+			}
+		}
+	}
+
+	# 遣使通好，暂息兵戈。
+	option = {
+		name = hd_ecp.6003.c
+		trigger = {
+			scope:hd_ecp_after_north ?= {
+				is_alive = yes
+				NOT = { is_at_war_with = root }
+			}
+		}
+		remove_treasury_or_gold = minor_gold_value
+		add_prestige = minor_prestige_loss
+		scope:hd_ecp_after_north = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_envoy_opinion
+				opinion = 15
+			}
+		}
+		hd_ecp_after_ease_effect = { VALUE = frontier N = 3 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 diplomacy >= 12 }
+		}
+	}
+
+	# 厉兵秣马，誓复旧土！
+	option = {
+		name = hd_ecp.6003.a
+		add_character_modifier = {
+			modifier = hd_ecp_after_beiwang_modifier
+			years = 5
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			lazy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 25 has_trait = ambitious }
+			modifier = { add = 20 has_trait = brave }
+			modifier = { add = 15 has_trait = vengeful }
+		}
+	}
+
+	# 保境安民，以待天时。
+	option = {
+		name = hd_ecp.6003.b
+		add_prestige = minor_prestige_loss
+		hd_ecp_after_ease_effect = { VALUE = unrest N = 3 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = content }
+			modifier = { add = 15 has_trait = patient }
+			modifier = { add = 10 stewardship >= 12 }
+		}
+	}
+}
+
+############################################################
+# 6004 平息之后（root = 现任天子）
+############################################################
+# hd_ecp_after_vassal = 按收场取：招安 → 带「招抚之恩」的封臣；功臣坐大 → 带「拔擢之恩」的封臣；削藩 → 带「削我藩镇」的封臣；
+#   其余（或取不到）→ 对 root 好感最高的内阁成员 → 军力最强的直属封臣
+hd_ecp.6004 = {
+	type = character_event
+	title = hd_ecp.6004.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						scope:hd_ecp_ending ?= flag:fansha
+						scope:hd_ecp_ending ?= flag:qc_fall
+					}
+				}
+				desc = hd_ecp.6004.desc_fansha
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_ending ?= flag:zhaoan }
+				desc = hd_ecp.6004.desc_zhaoan
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_ending ?= flag:gongchen }
+				desc = hd_ecp.6004.desc_gongchen
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_ending ?= flag:xuefan }
+				desc = hd_ecp.6004.desc_xuefan
+			}
+			triggered_desc = {
+				trigger = { scope:hd_ecp_ending ?= flag:zuiji }
+				desc = hd_ecp.6004.desc_zuiji
+			}
+			desc = hd_ecp.6004.desc_calm
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_after_vassal = {
+						has_opinion_modifier = {
+							target = root
+							modifier = hd_ecp_pardoned_opinion
+						}
+					}
+				}
+				desc = hd_ecp.6004.desc_v_pardoned
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_after_vassal = {
+						has_opinion_modifier = {
+							target = root
+							modifier = hd_ecp_raised_opinion
+						}
+					}
+				}
+				desc = hd_ecp.6004.desc_v_raised
+			}
+			triggered_desc = {
+				trigger = {
+					scope:hd_ecp_after_vassal = {
+						has_opinion_modifier = {
+							target = root
+							modifier = hd_ecp_xuefan_opinion
+						}
+					}
+				}
+				desc = hd_ecp.6004.desc_v_xuefan
+			}
+			desc = hd_ecp.6004.desc_v_plain
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_lost_kingdom }
+				desc = hd_ecp.6004.desc_lost
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_ecp_capital }
+				desc = hd_ecp.6004.desc_capital
+			}
+			desc = hd_ecp.6004.desc_end
+		}
+	}
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:hd_ecp_after_vassal
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_ecp_after_is_trigger = { KIND = 6004 }
+		is_alive = yes
+		has_title = title:h_china
+		OR = {
+			any_councillor = { is_alive = yes }
+			any_vassal = { is_landed = yes }
+		}
+	}
+
+	immediate = {
+		save_scope_as = hd_ecp_after_root
+		hd_ecp_pick_lost_kingdom_effect = yes
+		hd_ecp_pick_capital_effect = yes
+		if = {
+			limit = { scope:hd_ecp_ending ?= flag:zhaoan }
+			ordered_vassal = {
+				limit = {
+					has_opinion_modifier = {
+						target = root
+						modifier = hd_ecp_pardoned_opinion
+					}
+				}
+				order_by = max_military_strength
+				save_scope_as = hd_ecp_after_vassal
+			}
+		}
+		else_if = {
+			limit = { scope:hd_ecp_ending ?= flag:gongchen }
+			ordered_vassal = {
+				limit = {
+					has_opinion_modifier = {
+						target = root
+						modifier = hd_ecp_raised_opinion
+					}
+				}
+				order_by = max_military_strength
+				save_scope_as = hd_ecp_after_vassal
+			}
+		}
+		else_if = {
+			limit = { scope:hd_ecp_ending ?= flag:xuefan }
+			ordered_vassal = {
+				limit = {
+					has_opinion_modifier = {
+						target = root
+						modifier = hd_ecp_xuefan_opinion
+					}
+				}
+				order_by = max_military_strength
+				save_scope_as = hd_ecp_after_vassal
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_ecp_after_vassal } }
+			every_councillor = {
+				limit = { is_alive = yes }
+				add_to_temporary_list = hd_ecp_after_council
+			}
+			ordered_in_list = {
+				list = hd_ecp_after_council
+				order_by = "opinion(scope:hd_ecp_after_root)"
+				save_scope_as = hd_ecp_after_vassal
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:hd_ecp_after_vassal } }
+			ordered_vassal = {
+				limit = { is_landed = yes }
+				order_by = max_military_strength
+				save_scope_as = hd_ecp_after_vassal
+			}
+		}
+	}
+
+	# 论功行赏，以酬其劳。
+	option = {
+		name = hd_ecp.6004.b
+		trigger = { scope:hd_ecp_after_vassal ?= { is_alive = yes } }
+		remove_treasury_or_gold = minor_gold_value
+		scope:hd_ecp_after_vassal = {
+			add_opinion = {
+				target = root
+				modifier = hd_ecp_after_rewarded_opinion
+				opinion = 15
+			}
+		}
+		hd_ecp_after_ease_effect = { VALUE = court N = 3 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = generous }
+			modifier = { add = 15 has_trait = just }
+		}
+	}
+
+	# 大赦天下，与民更始。
+	option = {
+		name = hd_ecp.6004.a
+		add_legitimacy = minor_legitimacy_gain
+		hd_ecp_after_ease_effect = { VALUE = unrest N = 3 }
+		ai_chance = {
+			base = 35
+			modifier = { add = 20 has_trait = compassionate }
+			modifier = { add = 15 has_trait = forgiving }
+		}
+	}
+
+	# 整饬吏治，严加督责。
+	option = {
+		name = hd_ecp.6004.c
+		add_prestige = minor_prestige_gain
+		if = {
+			limit = { scope:hd_ecp_after_vassal ?= { is_alive = yes } }
+			scope:hd_ecp_after_vassal = {
+				add_opinion = {
+					target = root
+					modifier = hd_ecp_after_reproved_opinion
+					opinion = -10
+				}
+			}
+		}
+		hd_ecp_after_ease_effect = { VALUE = fiscal N = 3 }
+		ai_chance = {
+			base = 30
+			modifier = { add = 20 has_trait = diligent }
+			modifier = { add = 15 has_trait = stubborn }
+			modifier = { add = 10 has_trait = arbitrary }
+		}
+	}
+}

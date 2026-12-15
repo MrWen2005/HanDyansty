@@ -28,6 +28,7 @@ WRITE_TITLES = os.path.join(_OUT_DIR, os.path.basename(OUT_TITLES)) if _OUT_DIR 
 SCENARIOS = [
     ('22', (22, 11, 13)),
     ('89', (89, 1, 30)),
+    ('160', (160, 1, 26)),   # 2026-12-14 160 苍天已死剧本（夹在 89 与 184 底板之间：见下方 UNDO_NEXT_DAY）
     ('190', (190, 1, 1)),
     ('218', (218, 1, 1)),
     ('253', (253, 3, 1)),
@@ -42,6 +43,9 @@ SCENARIOS = [
     ('580', (580, 6, 23)),   # 2026-12-09 580 杨坚辅政剧本
     ('617', (617, 6, 23)),
 ]
+# 2026-12-14：160 开局之后到 190 之间还有 184 底板（不在本表里，本脚本也不写 184），为了让 184.1.1 的回放与加 160 之前逐字相同：
+#   160 的首领卒年封顶 183（184.1.1 以前），并在开局次日写一行撤销，把头衔恢复成本脚本上一开局（89）的同一条目。
+UNDO_NEXT_DAY = {'160': ((160, 1, 27), 183)}
 
 NAME_LISTS = {  # 文化 -> (文件, 名单)
     'wa': ('00_japanese.txt', 'name_list_yamato'),
@@ -236,6 +240,8 @@ for tag, T in SCENARIOS:
         cid = 'hd_jpfill_%s_%s' % (tag, d[2:])
         by = T[0] - rng.randint(32, 55)
         dy = T[0] + rng.randint(12, 30)
+        if tag in UNDO_NEXT_DAY:
+            dy = min(dy, UNDO_NEXT_DAY[tag][1])
         birth = '%d.%d.%d' % (by, rng.randint(1, 12), rng.randint(1, 28))
         death = '%d.%d.%d' % (dy, rng.randint(1, 12), rng.randint(1, 28))
         char_lines += ['# %s %s 郡守（虚构）' % (tag, loc.get(d, d)),
@@ -246,9 +252,23 @@ for tag, T in SCENARIOS:
                        '\t%s = { birth = yes }' % birth,
                        '\t%s = { death = yes }' % death,
                        '}', '']
-        entries[d].append('%s = { holder = %s liege = 0 government = tribal_government }' % (date, cid))
+        new_rows = [(d, '%s = { holder = %s liege = 0 government = tribal_government }' % (date, cid))]
         for c in cs:
-            entries[c].append('%s = { holder = %s liege = %s }' % (date, cid, d))
+            new_rows.append((c, '%s = { holder = %s liege = %s }' % (date, cid, d)))
+        for t, row in new_rows:
+            if tag in UNDO_NEXT_DAY:
+                ud = '%d.%d.%d' % UNDO_NEXT_DAY[tag][0]
+                prev = entries[t][-1] if entries[t] else None
+                if prev is None:
+                    if t.startswith('c_'):
+                        raise SystemExit('%s 在 %s 之前没有本脚本的条目，县不能写 holder = 0' % (t, tag))
+                    undo_row = '%s = { holder = 0 }' % ud
+                else:
+                    undo_row = ud + prev[prev.index(' = {'):]
+                entries[t].append(row)
+                entries[t].append(undo_row)
+            else:
+                entries[t].append(row)
         total += 1
         report.append('%s %s -> %s (%s/%s) 县 %d: %s' % (tag, d, cid, culture, rite, len(cs), ' '.join(cs)))
 

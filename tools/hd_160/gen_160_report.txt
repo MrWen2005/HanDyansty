@@ -1,0 +1,35 @@
+郡 d_longxi（陇西）: hd_160_gov_longxi -> duan_jiong_2  主君 k_uuii_liangzhou；随郡换人的县 5：c_baishi1 c_gnan c_uuii_p_1536 c_uuii_p_3061 c_uuii_p_3062
+COUNTY c_uuii_p_895（美阳）: hd_89_dou_xian -> hd_160_gov_xianyang
+COUNTY c_uuii_p_904（平陵）: hd_89_dou_xian -> hd_160_gov_xianyang
+COUNTY c_uuii_p_906（茂陵）: hd_89_dou_xian -> hd_160_gov_xianyang
+底稿没有、新写入的头衔 k_xianbei（鲜卑）
+SET k_xianbei（鲜卑）: None -> tan_shi_huai  主君 -
+郡 d_xixianbei（西鲜卑）: hd_160_chief_xixianbei -> tan_shi_huai  主君 0；随郡换人的县 4：c_derizhamu c_uuii_p_1340 c_uuii_p_2656 c_uuii_p_3194
+郡 d_orkhon（）: tan_shi_huai -> hd_160_chief_orkhon  主君 e_mongolia；随郡换人的县 6：c_bahantu c_hanhai c_karabalgasun c_karakorum c_khanjargalant c_mumo
+郡 d_xiwuhuan（西乌桓）: hd_160_chief_xiwuhuan -> changli_murong_murong  主君 e_mongolia；随郡换人的县 5：c_uuii_p_2599 c_uuii_p_2635 c_uuii_p_2637 c_uuii_p_2861 c_uuii_p_3242
+郡 d_gobi_ongi（）: hd_160_chief_gobi_ongi -> tuoba_gai  主君 e_mongolia；随郡换人的县 4：c_gobi_ongi_gol c_gobi_ulaan_govi c_gobi_ulaan_nuur c_wulate
+LIEGE d_LIAO_linhuang（）: 0 -> e_mongolia
+LIEGE d_LIAO_shangjing（）: 0 -> e_mongolia
+LIEGE d_gobi_shatuoguo（）: 0 -> e_mongolia
+LIEGE c_gobi_abga（）: None -> e_mongolia
+LIEGE c_gobi_dorngovi（）: None -> e_mongolia
+LIEGE c_gobi_sonkhot（）: None -> e_mongolia
+LIEGE c_gobi_ulaantatar（）: None -> e_mongolia
+LIEGE d_cheshihouguo（车师后国）: e_mongolia -> 0
+LIEGE d_kara_khoja（）: e_mongolia -> 0
+LIEGE d_puchang（蒲昌）: e_mongolia -> 0
+底稿没有、新写入的头衔 k_balhae（）
+SET k_balhae（）: None -> hd_160_fu_tai  主君 -
+LIEGE d_BAL_buyeo（）: 0 -> k_balhae
+COUNTY c_uuii_p_6778（疏勒）: hd_89_ban_chao -> hd_160_chief_shule
+
+== 底稿中由日本补全 / 乐浪新县生成器负责、整行排除的头衔 0 ==
+
+
+== 160.1.25 持有者仍在世、160 不写而沿用的头衔 1 ==
+h_china（）: liu_zhi
+
+== A 类键（160.1.25 无值）3 ==
+d_orkhon（） liege = e_mongolia：(160.1.27, 184.1.1] 同键覆盖，撤销不写
+k_xianbei（鲜卑） holder = tan_shi_huai：撤销写 0
+k_balhae（） holder = hd_160_fu_tai：撤销写 0

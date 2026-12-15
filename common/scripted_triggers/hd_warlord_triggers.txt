@@ -21,11 +21,11 @@ hd_warlord_declare_shown_trigger = {
 	NOT = { hd_warlord_trigger = yes }
 }
 
-# 强力封臣是否支持自请者（2026-10-25 用户指定）：忠顺、朋友/至交、好感 ≥ 70、或对其「畏惧」（威慑 2 级）
+# 强力封臣是否支持自请者（2026-10-25 用户指定）：忠于其人（亲信/原版忠顺，2026-12-14 改）、朋友/至交、好感 ≥ 70、或对其「畏惧」（威慑 2 级）
 # root = 强力封臣；$CANDIDATE$ = 自请为军阀者
 hd_warlord_supporter_trigger = {
 	OR = {
-		is_obedient_to = $CANDIDATE$
+		hd_qx_loyal_to_trigger = { TARGET = $CANDIDATE$ }
 		has_relation_friend = $CANDIDATE$
 		has_relation_best_friend = $CANDIDATE$
 		opinion = {
