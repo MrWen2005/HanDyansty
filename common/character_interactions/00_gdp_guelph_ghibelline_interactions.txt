@@ -2,6 +2,7 @@
 # 这些条件改为 always = no/yes、相关效果段注释停用（各处带「HD 2026-12-06」注释），其余内容与原版一致；原版更新时需重新对照。
 #End 'decision': Compromise?
 gg_compromise_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = gg_compromise_interaction
 	category = interaction_category_situation
 	
@@ -39,6 +40,7 @@ gg_compromise_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		#To show the tooltip for the Situation window when you're neither leader
 		scope:actor = {
 			custom_tooltip = {
@@ -257,6 +259,7 @@ gg_compromise_interaction = {
 
 #Invite Guelph Exiles
 gg_invite_guelph_exiles_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = recruit_partisan_guelph_interaction
 	category = interaction_category_situation
 
@@ -276,6 +279,7 @@ gg_invite_guelph_exiles_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_at_war = no
@@ -390,6 +394,7 @@ gg_invite_guelph_exiles_interaction = {
 
 #Invite Ghibelline Exiles
 gg_invite_ghibelline_exiles_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = recruit_partisan_ghibelline_interaction
 	category = interaction_category_situation
 
@@ -409,6 +414,7 @@ gg_invite_ghibelline_exiles_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_at_war = no
@@ -524,6 +530,7 @@ gg_invite_ghibelline_exiles_interaction = {
 
 #Recruit Partisan
 gg_recruit_partisan_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = {
 		trigger = {
 			scope:actor = { is_guelph_trigger = yes }
@@ -572,6 +579,7 @@ gg_recruit_partisan_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 		}
@@ -878,6 +886,7 @@ gg_recruit_partisan_interaction = {
 }
 
 gg_banish_guelph_ghibelline_family_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_challenge_status
 	category = interaction_category_hostile
 
@@ -915,6 +924,7 @@ gg_banish_guelph_ghibelline_family_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			gdp_republic_proscription_allowed_trigger = { TARGET = scope:recipient }
 			trigger_if = {
@@ -1530,6 +1540,7 @@ gg_banish_guelph_ghibelline_family_interaction = {
 
 #Switch Sides Scheme
 start_gg_switch_sides_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = {
 		trigger = {
 			scope:actor = { is_guelph_trigger = yes }
@@ -1594,6 +1605,7 @@ start_gg_switch_sides_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = gg_switch_sides
@@ -1694,6 +1706,7 @@ start_gg_switch_sides_interaction = {
 
 #Claim Leadership Scheme
 start_gg_claim_leadership_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = {
 		trigger = {
 			scope:actor = { is_guelph_trigger = yes }
@@ -1769,6 +1782,7 @@ start_gg_claim_leadership_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = gg_claim_leadership
@@ -1873,6 +1887,7 @@ start_gg_claim_leadership_interaction = {
 
 #Align Undecided Scheme
 start_gg_align_undecided_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = {
 		trigger = {
 			scope:actor = { is_guelph_trigger = yes }
@@ -1939,6 +1954,7 @@ start_gg_align_undecided_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = gg_align_undecided
@@ -2035,6 +2051,7 @@ start_gg_align_undecided_interaction = {
 
 #Replace Ruler Scheme
 start_gg_replace_ruler_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_depose
 	category = interaction_category_situation
 	common_interaction = yes
@@ -2093,6 +2110,7 @@ start_gg_replace_ruler_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = gg_replace_ruler
@@ -2195,6 +2213,7 @@ start_gg_replace_ruler_interaction = {
 
 #Join Lombard League, post-fact
 join_lombard_league_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = join_lombard_league_interaction
 	category = interaction_category_situation
 
@@ -2225,6 +2244,7 @@ join_lombard_league_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no

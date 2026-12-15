@@ -77,11 +77,7 @@ hd_hanfl_county_not_chuwu_trigger = {
 # Scope：角色。本人是地震、洪水、饥荒局势里的受灾统治者（照原版 10_tgp_natural_disaster_triggers.txt:3）
 hd_hanfl_in_disaster_trigger = {
 	any_character_situation = {
-		OR = {
-			situation_type = natural_disaster_earthquake
-			situation_type = natural_disaster_flood
-			situation_type = natural_disaster_hd_famine
-		}
+		hd_nd_is_any_disaster_trigger = yes	# 地震、洪水、饥荒 + hd_nd 新灾害
 		any_participant_group = {
 			participant_group_type = affected_ruler
 			participant_group_has_character = root

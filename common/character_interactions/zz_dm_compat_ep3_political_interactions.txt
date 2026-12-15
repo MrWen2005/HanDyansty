@@ -3,6 +3,7 @@
 # semiannual political-scheme agent refresh capacity.
 
 start_slander_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_slander
 	interface_priority = 95
 	common_interaction = no
@@ -66,6 +67,7 @@ start_slander_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = slander
@@ -361,6 +363,7 @@ start_slander_interaction = {
 }
 
 start_promote_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_promote
 	interface_priority = 230
 	common_interaction = no
@@ -432,6 +435,7 @@ start_promote_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = promote
@@ -647,6 +651,7 @@ start_promote_interaction = {
 }
 
 start_challenge_status_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_challenge_status
 	interface_priority = 80
 	category = interaction_category_hostile
@@ -699,6 +704,7 @@ start_challenge_status_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_lowborn = no
 		}
@@ -954,6 +960,7 @@ start_challenge_status_interaction = {
 }
 
 start_expand_power_base_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_expand_power_base
 	common_interaction = yes
 	interface_priority = 70
@@ -997,6 +1004,7 @@ start_expand_power_base_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = expand_power_base
@@ -1120,6 +1128,7 @@ start_expand_power_base_interaction = {
 }
 
 start_depose_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_depose
 	interface_priority = 16
 	category = interaction_category_vassal
@@ -1171,6 +1180,7 @@ start_depose_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_imprisoned = no

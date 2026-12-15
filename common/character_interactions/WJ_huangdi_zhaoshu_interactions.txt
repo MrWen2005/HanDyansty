@@ -10,7 +10,7 @@ wj_huangdi_zhaoshu_interaction = {
 	category = interaction_category_diplomacy
 	common_interaction = yes
 	ignores_pending_interaction_block = yes
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	name = wj_huangdi_zhaoshu_interaction
 	desc = wj_huangdi_zhaoshu_interaction_desc
@@ -24,6 +24,7 @@ wj_huangdi_zhaoshu_interaction = {
 }
 send_options_exclusive = yes
 is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
  WJ_edict_actor_valid = yes
  # HD 11-29：is_valid 在 redirect 之前就会求值（互动列表），scope:wj_edict_emperor 此时未存；按 redirect 同一规则直接取
  scope:recipient = { is_alive = yes OR = { trigger_if = { limit = { exists = scope:puppet_or_actor } top_liege = scope:puppet_or_actor } trigger_else = { top_liege = scope:actor } AND = { is_ruler = no is_imprisoned = no NOT = { exists = liege_or_court_owner } } } }

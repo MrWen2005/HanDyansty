@@ -1,4 +1,5 @@
 ﻿revoke_title_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	common_interaction = yes
 	highlighted_reason = HIGHLIGHTED_HAS_REVOKE_TITLE_REASON
@@ -81,6 +82,7 @@
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		WJ_ty_native_local_revoke_allowed = yes
 		title_revocation_standard_valid_showing_failures_only_trigger = yes
 		# Plus make sure there's a legal right to revoke.

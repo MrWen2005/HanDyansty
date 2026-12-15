@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 call_dynasty_member_to_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_dynasty
 	category = interaction_category_diplomacy
 	interface_priority = 60
@@ -53,6 +54,7 @@ call_dynasty_member_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.dynasty = { dynasty_prestige >= medium_dynasty_prestige_value }
 		scope:recipient = {
 			NOT = { government_has_flag = government_is_mercenary }

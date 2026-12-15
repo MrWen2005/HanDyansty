@@ -1,0 +1,49 @@
+﻿# 更多自然灾害（hd_nd）触发器。设计见 docs/更多自然灾害_设计_2026-12-14.md。
+
+# 作用域：局势。是 7 种新灾害之一。
+hd_nd_is_new_disaster_trigger = {
+	OR = {
+		situation_type = natural_disaster_bushfire
+		situation_type = natural_disaster_landslide
+		situation_type = natural_disaster_snowstorm
+		situation_type = natural_disaster_sandstorm
+		situation_type = natural_disaster_avalanche
+		situation_type = natural_disaster_coastal_earthquake
+		situation_type = natural_disaster_volcanic_eruption
+	}
+}
+
+# 作用域：局势。任何天灾：原版地震、洪水，7 种新灾害，汉晋饥荒。供汉晋赈济、天人感应、王朝循环诱因清单用。
+hd_nd_is_any_disaster_trigger = {
+	OR = {
+		tgp_natural_disaster_situation_is_disaster_trigger = yes
+		situation_type = natural_disaster_hd_famine
+	}
+}
+
+# 作用域：县。身上有任一新灾害县修正（汉晋天子赈灾判定用）。
+hd_nd_county_has_disaster_modifier_trigger = {
+	OR = {
+		has_county_modifier = hd_nd_bushfire_1_county_modifier
+		has_county_modifier = hd_nd_bushfire_2_county_modifier
+		has_county_modifier = hd_nd_bushfire_3_county_modifier
+		has_county_modifier = hd_nd_landslide_1_county_modifier
+		has_county_modifier = hd_nd_landslide_2_county_modifier
+		has_county_modifier = hd_nd_landslide_3_county_modifier
+		has_county_modifier = hd_nd_snowstorm_1_county_modifier
+		has_county_modifier = hd_nd_snowstorm_2_county_modifier
+		has_county_modifier = hd_nd_snowstorm_3_county_modifier
+		has_county_modifier = hd_nd_sandstorm_1_county_modifier
+		has_county_modifier = hd_nd_sandstorm_2_county_modifier
+		has_county_modifier = hd_nd_sandstorm_3_county_modifier
+		has_county_modifier = hd_nd_avalanche_1_county_modifier
+		has_county_modifier = hd_nd_avalanche_2_county_modifier
+		has_county_modifier = hd_nd_avalanche_3_county_modifier
+		has_county_modifier = hd_nd_coastal_earthquake_1_county_modifier
+		has_county_modifier = hd_nd_coastal_earthquake_2_county_modifier
+		has_county_modifier = hd_nd_coastal_earthquake_3_county_modifier
+		has_county_modifier = hd_nd_volcanic_eruption_1_county_modifier
+		has_county_modifier = hd_nd_volcanic_eruption_2_county_modifier
+		has_county_modifier = hd_nd_volcanic_eruption_3_county_modifier
+	}
+}

@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 offer_courtier_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	common_interaction = no
 	icon = courtier_interaction
@@ -67,6 +68,7 @@ offer_courtier_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
 		}

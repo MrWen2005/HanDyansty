@@ -13,7 +13,7 @@
 		ai_recipients = scripted_relations
 		max = 30
 	}
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	cooldown = { years = 3 }
 
 	is_shown = {
@@ -39,6 +39,7 @@
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			OR = {
 				is_landless_adventurer = yes

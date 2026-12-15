@@ -1,0 +1,588 @@
+﻿# 权臣（hd_qc，2026-12-14）：触发器。设计稿 docs/权臣故事_设计草案_2026-12-14.md；接口清单 docs/权臣故事_接口清单.md。
+# 「谁是权臣」一律从引擎与挟天子系统派生：挟天子系统登记的权臣（title:h_china.var:hd_court_regent），
+# 或独立（或挟天子权臣）、王国级以上君主的原版摄政（diarchy 类型 regency / temporary_regency 的 diarch）。
+# 故事变量见 common/scripted_effects/zz_hd_qc_effects.txt 文件头。
+
+############################################################
+# 能力条件（boki 12-14：所有人都要过）
+############################################################
+
+# 有「野心勃勃」；五项能力至少三项 ≥15；谋略 ≥20。作用域：人物
+hd_qc_capable_trigger = {
+	has_trait = ambitious
+	intrigue >= hd_qc_req_intrigue
+	calc_true_if = {
+		amount >= 3
+		diplomacy >= hd_qc_req_skill
+		martial >= hd_qc_req_skill
+		stewardship >= hd_qc_req_skill
+		intrigue >= hd_qc_req_skill
+		learning >= hd_qc_req_skill
+	}
+}
+
+############################################################
+# 对崩溃路径（hd_ecp_）提供的三个名字之二（第三个是篡位只在本故事执行一次的约定，见接口清单）
+############################################################
+
+# 此人是某条权臣故事的主人。作用域：人物
+hd_qc_has_story_trigger = {
+	owns_story_of_type = story_hd_qc
+}
+
+# 此人的权臣故事已结局，且为该结局。ENDING = a/b/c/d/e/f。作用域：人物
+# 只在结局后的余波窗口内为真（约五次巡检，之后故事收场、变量随之消失）；长期痕迹见接口清单第 6 节
+hd_qc_story_ending_is_trigger = {
+	any_owned_story = {
+		type = story_hd_qc
+		has_variable = hd_qc_ending
+		var:hd_qc_ending = flag:$ENDING$
+	}
+}
+
+############################################################
+# 身份：权臣与君主
+############################################################
+
+# 君主够格：王国级以上，独立或是挟天子的权臣。作用域：君主
+hd_qc_lord_rank_ok_trigger = {
+	is_alive = yes
+	highest_held_title_tier >= tier_kingdom
+	OR = {
+		is_independent_ruler = yes
+		hd_court_is_regent_trigger = yes
+	}
+}
+
+# 原版摄政：其直属领主有正在进行的 regency / temporary_regency，diarch 就是此人，且领主够格。作用域：人物
+hd_qc_is_diarch_regent_trigger = {
+	save_temporary_scope_as = hd_qc_t_dr
+	liege ?= {
+		NOT = { this = scope:hd_qc_t_dr }
+		has_active_diarchy = yes
+		diarch ?= scope:hd_qc_t_dr
+		OR = {
+			has_diarchy_type = regency
+			has_diarchy_type = temporary_regency
+		}
+		hd_qc_lord_rank_ok_trigger = yes
+	}
+}
+
+# 此人此刻是权臣（挟天子权臣、清君侧终身辅政，或王国级以上君主的摄政）。作用域：人物
+hd_qc_is_minister_trigger = {
+	is_alive = yes
+	OR = {
+		hd_court_is_regent_trigger = yes
+		hd_qc_is_qjc_regent_trigger = yes
+		hd_qc_is_diarch_regent_trigger = yes
+	}
+}
+
+# 清君侧得胜后的终身辅政（12-14 修订）：title:h_china.var:hd_dc_ten_qjc_regent 是此人，且已装上——天子录尚书事的 diarch（hd_dc_ten.0032 授丞相、立尚书台摄政）。
+# 挟天子系统不把他登记为 hd_court_regent，但他事实上执掌朝政，按权臣算。作用域：人物
+hd_qc_is_qjc_regent_trigger = {
+	exists = title:h_china.holder
+	title:h_china.var:hd_dc_ten_qjc_regent ?= this
+	NOT = { has_title = title:h_china }
+	title:h_china.holder = {
+		has_active_diarchy = yes
+		diarch ?= title:h_china.var:hd_dc_ten_qjc_regent
+	}
+}
+
+# 故事的君主是天子（天子一支：废立、篡位走天子的写法）。读 scope:hd_qc_lord。作用域：任意
+hd_qc_is_tianzi_court_trigger = {
+	exists = scope:hd_qc_lord
+	scope:hd_qc_lord = { has_title = title:h_china }
+}
+
+# 君主正处于立储纷争（君主是 story_hd_lc 的主人）：废立不出。读 scope:hd_qc_lord。作用域：任意
+hd_qc_lord_in_succession_strife_trigger = {
+	exists = scope:hd_qc_lord
+	scope:hd_qc_lord = { owns_story_of_type = story_hd_lc }
+}
+
+# 玩家司马懿走旧链（hd_smy_）：旧链已负责的节点（曹爽专权、高平陵、九锡）本故事不出。作用域：人物
+hd_qc_smy_old_chain_trigger = {
+	is_ai = no
+	global_var:hd_zs_p_si_ma_yi ?= this
+}
+
+############################################################
+# 君主年幼、暗弱或朝中另有当权者（玩家入口一的局面条件）
+############################################################
+
+# 作用域：君主；参数 ME = 想发难的人。
+#   天子（12-14 修订，总控定）：照专权链原用的认定 hdl_zq_emperor_weak_trigger——年幼、失能、是别人的傀儡、已被挟天子，
+#     或录尚书事二元统治的权力天平 ≥ hdl_zq_weak_swing_req（首辅压过天子）；不再以「另有任何 diarch」为准（天子几乎总有录尚书事）。
+#   其余君主：年幼、失能、傀儡、暗弱特质，或另有摄政（diarch 不是 ME）
+hd_qc_lord_weak_trigger = {
+	trigger_if = {
+		limit = { has_title = title:h_china }
+		hdl_zq_emperor_weak_trigger = yes
+	}
+	trigger_else = {
+		OR = {
+			is_adult = no
+			is_incapable = yes
+			exists = puppeteer
+			has_trait = imbecile
+			has_trait = dull
+			has_trait = lazy
+			has_trait = infirm
+			AND = {
+				has_active_diarchy = yes
+				exists = diarch
+				NOT = { diarch = $ME$ }
+			}
+		}
+	}
+}
+
+############################################################
+# 玩家入口一：谋求专权
+############################################################
+
+# 天子朝中：任议员、公卿或摄政，天子年幼或暗弱，事成后能立为权臣，朝中没有别的发难。作用域：人物
+hd_qc_tianzi_court_seat_trigger = {
+	exists = title:h_china.holder
+	NOT = { has_title = title:h_china }
+	top_liege ?= title:h_china.holder
+	OR = {
+		is_councillor_of = title:h_china.holder
+		hd_court_is_court_official_trigger = yes
+		is_diarch_of_target = title:h_china.holder
+	}
+}
+
+# 王国级以上君主朝中（非天子）：任其议员或摄政。作用域：人物
+hd_qc_kingdom_court_seat_trigger = {
+	save_temporary_scope_as = hd_qc_t_seat
+	liege ?= {
+		NOT = { has_title = title:h_china }
+		hd_qc_lord_rank_ok_trigger = yes
+		OR = {
+			scope:hd_qc_t_seat = { is_councillor_of = prev }
+			scope:hd_qc_t_seat = { is_diarch_of_target = prev }
+		}
+	}
+}
+
+# 玩家入口一的全部条件（年度检查用，不出提示）。作用域：玩家
+hd_qc_player_entry_trigger = {
+	is_ai = no
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { owns_story_of_type = story_hd_qc }
+	NOT = { has_title = title:h_china }
+	NOT = { has_variable = hdl_zq_chain }
+	NOT = { hd_qc_is_minister_trigger = yes }
+	NOT = { hd_qc_smy_old_chain_trigger = yes }
+	trigger_if = {
+		limit = { has_variable = hd_qc_declined_year }
+		current_year >= hd_qc_declined_until_value
+	}
+	hd_qc_capable_trigger = yes
+	save_temporary_scope_as = hd_qc_t_entry
+	OR = {
+		AND = {
+			hd_qc_tianzi_court_seat_trigger = yes
+			title:h_china.holder = { hd_qc_lord_weak_trigger = { ME = scope:hd_qc_t_entry } }
+			hdl_zq_install_ready_trigger = yes
+			hdl_zq_court_locked_trigger = no
+		}
+		AND = {
+			NOT = { hd_qc_tianzi_court_seat_trigger = yes }
+			hd_qc_kingdom_court_seat_trigger = yes
+			liege = { hd_qc_lord_weak_trigger = { ME = scope:hd_qc_t_entry } }
+		}
+	}
+}
+
+# 入口二：已是权臣或摄政，能力过线，尚无故事。作用域：人物
+hd_qc_minister_entry_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { owns_story_of_type = story_hd_qc }
+	hd_qc_is_minister_trigger = yes
+	hd_qc_capable_trigger = yes
+}
+
+############################################################
+# 故事数据读取（需要 scope:hd_qc_story；取不到时为假）
+############################################################
+
+hd_qc_story_ok_trigger = {
+	exists = scope:hd_qc_story
+	exists = scope:hd_qc_minister
+	exists = scope:hd_qc_lord
+}
+
+# 阶段为 PHASE（1~4）
+hd_qc_phase_is_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = { var:hd_qc_phase = $PHASE$ }
+}
+
+# 三档：权势 TIER = low/mid/high（<40 / 40~79 / ≥80）
+hd_qc_power_tier_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = { hd_qc_st_tier_trigger = { VAR = hd_qc_power TIER = $TIER$ LOW = hd_qc_power_low_line HIGH = hd_qc_power_high_line } }
+}
+# 人望 TIER = low/mid/high（<30 / 30~59 / ≥60）
+hd_qc_repute_tier_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = { hd_qc_st_tier_trigger = { VAR = hd_qc_repute TIER = $TIER$ LOW = hd_qc_repute_low_line HIGH = hd_qc_repute_high_line } }
+}
+# 忌恨 TIER = low/mid/high（<30 / 30~59 / ≥60）
+hd_qc_grudge_tier_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = { hd_qc_st_tier_trigger = { VAR = hd_qc_grudge TIER = $TIER$ LOW = hd_qc_grudge_low_line HIGH = hd_qc_grudge_high_line } }
+}
+
+# 内部（故事作用域）
+hd_qc_st_tier_trigger = {
+	trigger_if = {
+		limit = { flag:$TIER$ = flag:low }
+		var:$VAR$ < $LOW$
+	}
+	trigger_else_if = {
+		limit = { flag:$TIER$ = flag:high }
+		var:$VAR$ >= $HIGH$
+	}
+	trigger_else = {
+		var:$VAR$ >= $LOW$
+		var:$VAR$ < $HIGH$
+	}
+}
+
+# 已传几代 ≥ N
+hd_qc_gen_at_least_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = { var:hd_qc_gen >= $N$ }
+}
+
+# 已结局且为该结局（读 scope:hd_qc_story；余波池用）
+hd_qc_ending_is_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = {
+		has_variable = hd_qc_ending
+		var:hd_qc_ending = flag:$ENDING$
+	}
+}
+
+############################################################
+# 九锡、封国（记录用修正，见 zz_hd_qc_modifiers.txt）。作用域：人物
+############################################################
+# 12-14 修订：天子一支读 WJ 的真实状态——九锡 = 廷议九锡（人物旗标 wj_ty_nine_received，WJ_ty_nine_accept 设）；
+#   辞九锡 = wj_ty_nine_declined（WJ_ty_nine_decline 设）；封公 / 封王 = 持有带 wj_rf_rank 的实封头衔（1 = 公国，2 = 王国，WJ_rf_commit / WJ_rf_promote 建）。
+#   本故事自建的三个修正只在王国一支（没有 WJ 机制）记录。
+hd_qc_has_jiuxi_trigger = {
+	OR = {
+		has_character_flag = wj_ty_nine_received
+		has_character_modifier = hd_qc_jiuxi_modifier
+	}
+}
+hd_qc_declined_jiuxi_trigger = {
+	OR = {
+		has_character_flag = wj_ty_nine_declined
+		has_character_modifier = hd_qc_declined_jiuxi_modifier
+	}
+}
+hd_qc_has_fengguo_trigger = {
+	OR = {
+		WJ_rf_has_fief = yes
+		has_character_modifier = hd_qc_fengguo_modifier
+	}
+}
+# 已是实封王（WJ wj_rf_rank = 2）
+hd_qc_has_fengwang_trigger = {
+	any_held_title = {
+		has_variable = wj_rf_rank
+		var:wj_rf_rank = 2
+	}
+}
+
+# 走 WJ 机制的一支：本人故事的君主是天子；没有故事时按「最高领主是天子、本人不是天子」。作用域：人物
+hd_qc_wj_branch_trigger = {
+	exists = title:h_china.holder
+	NOT = { has_title = title:h_china }
+	trigger_if = {
+		limit = { owns_story_of_type = story_hd_qc }
+		any_owned_story = {
+			type = story_hd_qc
+			var:hd_qc_lord ?= { has_title = title:h_china }
+		}
+	}
+	trigger_else = {
+		top_liege ?= title:h_china.holder
+	}
+}
+
+# 可受封的已有头衔：公国（郡）或王国（州）级、在君主治下或无主、不是君主的主头衔。作用域：头衔；读 scope:hd_qc_lord
+hd_qc_fengguo_title_ok_trigger = {
+	OR = {
+		tier = tier_duchy
+		tier = tier_kingdom
+	}
+	is_landless_type_title = no
+	is_noble_family_title = no
+	NOT = { this = scope:hd_qc_lord.primary_title }
+	trigger_if = {
+		limit = { exists = holder }
+		holder = {
+			OR = {
+				this = scope:hd_qc_lord
+				this = scope:hd_qc_minister
+				top_liege ?= scope:hd_qc_lord.top_liege
+			}
+		}
+	}
+}
+
+############################################################
+# 结局条件（决议、巡检用）。作用域：权臣；读自己的故事
+############################################################
+
+# A 归政：秉政中，君主成年、能视事、未被囚
+hd_qc_can_return_power_trigger = {
+	any_owned_story = {
+		type = story_hd_qc
+		var:hd_qc_phase = 3
+		var:hd_qc_lord ?= {
+			is_alive = yes
+			is_adult = yes
+			is_incapable = no
+			is_imprisoned = no
+		}
+	}
+}
+
+# D 受禅（设计稿 §7）：已传至少一代、权势 ≥80、人望 ≥60，加受禅资格（天子一支 WJ 的含九锡礼成；王国一支已加九锡）。
+# 已封公或王：12-14 boki 定只要求玩家权臣（他能自己去廷议奏请）；电脑权臣封公全靠 WJ 的电脑廷议，不作要求
+hd_qc_shouchan_ready_trigger = {
+	hd_qc_is_minister_trigger = yes
+	any_owned_story = {
+		type = story_hd_qc
+		var:hd_qc_phase = 3
+		var:hd_qc_gen >= 1
+		var:hd_qc_power >= hd_qc_power_high_line
+		var:hd_qc_repute >= hd_qc_repute_high_line
+	}
+	trigger_if = {
+		limit = { is_ai = no }
+		hd_qc_has_fengguo_trigger = yes
+	}
+	trigger_if = {
+		limit = { hd_qc_wj_branch_trigger = yes }
+		# 天子一支（12-14 修订）：受禅资格以 WJ 为准——WJ_ty_abdicate_candidate（含九锡礼成 WJ_ty_nine_rites_complete、
+		# 成年、未囚、郡国制、开启加冕法、无进行中的禅让或封爵流程）；另须实封公或王（boki「受禅接封公封王」）；天子身边没有待受禅者
+		WJ_ty_abdicate_candidate = yes
+		title:h_china.holder = { NOT = { exists = var:wj_ab_successor } }
+	}
+	trigger_else = {
+		hd_qc_has_jiuxi_trigger = yes
+	}
+}
+
+# C 罢相的局面：君主成年能视事、忌恨 ≥60、权势 <40
+hd_qc_dismiss_window_trigger = {
+	any_owned_story = {
+		type = story_hd_qc
+		var:hd_qc_phase = 3
+		var:hd_qc_grudge >= hd_qc_grudge_high_line
+		var:hd_qc_power < hd_qc_power_low_line
+		var:hd_qc_lord ?= {
+			is_alive = yes
+			is_adult = yes
+			is_incapable = no
+			is_imprisoned = no
+		}
+	}
+}
+
+############################################################
+# 王国一支的发难链（专权链只认天子朝廷，王国朝廷另写；借用专权链的人物变量 hdl_zq_chain / hdl_zq_miss / hdl_zq_rival，
+# 但不设 hdl_zq_emperor，以此区分两支）。作用域：发难者
+############################################################
+
+hd_qc_is_tianzi_chain_trigger = {
+	has_variable = hdl_zq_chain
+	has_variable = hdl_zq_emperor
+}
+
+hd_qc_k_chain_valid_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	has_variable = hdl_zq_chain
+	NOT = { has_variable = hdl_zq_emperor }
+	save_temporary_scope_as = hd_qc_t_kc
+	any_owned_story = {
+		type = story_hd_qc
+		var:hd_qc_phase = 2
+		var:hd_qc_lord ?= {
+			is_alive = yes
+			NOT = { this = scope:hd_qc_t_kc }
+			hd_qc_lord_rank_ok_trigger = yes
+			scope:hd_qc_t_kc.liege ?= this
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = hdl_zq_rival }
+		var:hdl_zq_rival = {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+}
+
+# 两支任一的发难链仍成立
+hd_qc_chain_valid_trigger = {
+	OR = {
+		AND = {
+			hd_qc_is_tianzi_chain_trigger = yes
+			hdl_zq_chain_valid_trigger = yes
+		}
+		hd_qc_k_chain_valid_trigger = yes
+	}
+}
+
+############################################################
+# 废立与弑君
+############################################################
+
+# 可以废 LORD、立 NEW：君主在世、未处于立储纷争；NEW 在世、未被囚、与君主同一王朝、不是君主本人、未当王国级以上君主。
+# 天子（秦制）另须 NEW 有家族（WJ_qin_try_abdication 的前置条件之一；其余条件由它自查，不满足时废立作罢）。作用域：任意
+hd_qc_can_depose_trigger = {
+	exists = $LORD$
+	exists = $NEW$
+	$LORD$ = {
+		is_alive = yes
+		NOT = { owns_story_of_type = story_hd_lc }
+		exists = dynasty
+		exists = primary_title
+	}
+	$NEW$ = {
+		is_alive = yes
+		is_imprisoned = no
+		NOT = { this = $LORD$ }
+		exists = dynasty
+		dynasty = $LORD$.dynasty
+		exists = house
+		NOT = { highest_held_title_tier >= tier_kingdom }
+	}
+}
+
+# 宿卫重臣：忠于此人（好感 ≥50）的成年议员或骑士，武勇或军事 ≥12。作用域：人物（被弑者）
+hd_qc_has_loyal_guard_trigger = {
+	save_temporary_scope_as = hd_qc_t_guard_lord
+	OR = {
+		any_councillor = {
+			is_adult = yes
+			is_imprisoned = no
+			opinion = { target = scope:hd_qc_t_guard_lord value >= 50 }
+			OR = {
+				prowess >= 12
+				martial >= 12
+			}
+		}
+		any_knight = {
+			is_imprisoned = no
+			opinion = { target = scope:hd_qc_t_guard_lord value >= 50 }
+			prowess >= 12
+		}
+	}
+}
+
+# 电脑动杀手的性格：残暴、多疑、睚眦必报之一。作用域：人物
+hd_qc_ai_ruthless_trigger = {
+	OR = {
+		has_trait = sadistic
+		has_trait = callous
+		has_trait = paranoid
+		has_trait = vengeful
+	}
+}
+
+############################################################
+# 内部（效果文件用）
+############################################################
+# 可作反对派重臣的人（需 scope:hd_qc_minister、hd_qc_lord）
+hd_qc_opponent_candidate_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { this = scope:hd_qc_minister }
+	NOT = { this = scope:hd_qc_lord }
+	# 12-14 修订：权臣本家、同家族集团、对权臣好感 ≥40 者不作反对派（没有其他候选时宁可不发）
+	NOT = {
+		AND = {
+			exists = house
+			exists = scope:hd_qc_minister.house
+			house = scope:hd_qc_minister.house
+		}
+	}
+	NOT = { hd_fb_same_bloc_trigger = { A = this B = scope:hd_qc_minister } }
+	NOT = { opinion = { target = scope:hd_qc_minister value >= 40 } }
+}
+
+# 身后接班候选合格。DEAD = 死者
+hd_qc_successor_ok_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { owns_story_of_type = story_hd_qc }
+	NOT = { has_title = title:h_china }
+	exists = dynasty
+	$DEAD$ = { exists = dynasty }
+	dynasty = $DEAD$.dynasty
+}
+
+############################################################
+# 内部：蓄势期的时机（作用域：谋求专权者；读自己的故事）
+############################################################
+hd_qc_coup_window_trigger = {
+	save_temporary_scope_as = hd_qc_t_cw
+	any_owned_story = {
+		type = story_hd_qc
+		var:hd_qc_phase = 1
+		var:hd_qc_lord ?= {
+			is_alive = yes
+			hd_qc_lord_weak_trigger = { ME = scope:hd_qc_t_cw }
+		}
+	}
+	OR = {
+		AND = {
+			hd_qc_tianzi_court_seat_trigger = yes
+			hdl_zq_install_ready_trigger = yes
+			hdl_zq_court_locked_trigger = no
+		}
+		AND = {
+			NOT = { hd_qc_tianzi_court_seat_trigger = yes }
+			hd_qc_kingdom_court_seat_trigger = yes
+		}
+	}
+}
+
+# 内部：故事尚无结局
+hd_qc_no_ending_yet_trigger = {
+	exists = scope:hd_qc_story
+	scope:hd_qc_story = { NOT = { has_variable = hd_qc_ending } }
+}
+
+# 废立天子（秦制）前置条件：照抄 WJ_qin_try_abdication 的 limit（需已存 scope:wj_ab_throne / wj_ab_old_emperor / wj_ab_successor）
+hd_qc_qin_abdication_possible_trigger = {
+	scope:wj_ab_throne = title:h_china
+	scope:wj_ab_throne.holder = scope:wj_ab_old_emperor
+	scope:wj_ab_old_emperor = { has_realm_law = WJ_qin_succession_law }
+	scope:wj_ab_successor = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = house
+		WJ_qin_gender_eligible = { CROWN = scope:wj_ab_old_emperor }
+	}
+	scope:wj_ab_old_emperor = { exists = house }
+	WJ_ab_family_handoff_possible = yes
+	NOT = { exists = scope:wj_ab_throne.var:wj_qin_nominee }
+}

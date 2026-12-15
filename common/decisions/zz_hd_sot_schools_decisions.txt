@@ -1,0 +1,97 @@
+﻿# 学派汉晋历史包·甲：开宗立派（设计稿 §8.4）。天下宗师档学派的掌门可用，一派一次（学派头衔上记 hd_sot_s_kaizong）。
+# 佛教：提前开放一个佛教东传尚未开放的宗派，掌门与门人改宗；道教：从掌门礼仪分出带本派信条的新礼仪，掌门与门人改宗；
+# 儒家：不开新礼仪，本派信条直接换入掌门所在礼仪。
+
+hd_sot_s_kaizong_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 120
+
+	is_shown = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			NOT = { has_variable = hd_sot_s_kaizong }
+		}
+		OR = {
+			sot_faith_ru_trigger = yes
+			sot_faith_dao_trigger = yes
+			sot_faith_fo_trigger = yes
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = hd_sot_s_kaizong_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 5 }
+			}
+		}
+		trigger_if = {
+			limit = { sot_faith_fo_trigger = yes }
+			custom_tooltip = {
+				text = hd_sot_s_kaizong_fo_tt
+				hd_sot_s_any_sect_closed_trigger = yes
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = hd_sot_s_kaizong_tenet_tt
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					has_variable = sot_tenet
+					var:sot_tenet = { save_temporary_scope_as = hd_sot_s_tenet }
+				}
+				trigger_if = {
+					limit = { exists = scope:hd_sot_s_tenet }
+					rite = {
+						NOT = { rite_has_tenet = scope:hd_sot_s_tenet }
+					}
+				}
+				trigger_else = { always = no }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		prestige = 500
+		piety = 250
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		if = {
+			limit = { sot_faith_fo_trigger = yes }
+			custom_tooltip = hd_sot_s_kaizong_fo_effect_tt
+			hidden_effect = { hd_sot_s_kaizong_fo_effect = yes }
+		}
+		else_if = {
+			limit = { sot_faith_dao_trigger = yes }
+			custom_tooltip = hd_sot_s_kaizong_dao_effect_tt
+			hidden_effect = { hd_sot_s_kaizong_dao_effect = yes }
+		}
+		else = {
+			custom_tooltip = hd_sot_s_kaizong_ru_effect_tt
+			hidden_effect = {
+				scope:sot_master.rite = { sot_rite_adopt_school_tenet_effect = yes }
+			}
+		}
+		hidden_effect = {
+			scope:sot_school = { set_variable = hd_sot_s_kaizong }
+			debug_log = "hd_sot_s: 开宗立派"
+		}
+		trigger_event = hd_sot_s.0001
+	}
+
+	ai_potential = {
+		is_adult = yes
+	}
+
+	ai_will_do = {
+		base = 50
+	}
+}

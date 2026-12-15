@@ -2,6 +2,7 @@
 # 弹劾（发起阴谋 hd_dc_ten_impeach；2026-12-02 起不限紧张期）；勒兵入朝·清君侧（封臣指名权臣，对天子宣战）
 
 hd_dc_ten_start_impeach_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_slander
 	interface_priority = 90
 	common_interaction = no
@@ -45,6 +46,7 @@ hd_dc_ten_start_impeach_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = hd_dc_ten_impeach_vip_tt
@@ -141,6 +143,7 @@ hd_dc_ten_start_impeach_interaction = {
 }
 
 hd_dc_ten_qingjunce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_declare_me_regent
 	interface_priority = 85
 	common_interaction = no
@@ -172,6 +175,7 @@ hd_dc_ten_qingjunce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { is_imprisoned = no }
 		scope:actor = {
 			custom_tooltip = {

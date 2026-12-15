@@ -1,5 +1,7 @@
 ﻿# Military orders are separate entries in the district interaction category.
 wj_dd_order_force_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  name = WJ_dd_action_force
  desc = wj_dd_command_interaction_desc
  icon = icon_contract_modification_single
@@ -16,6 +18,8 @@ wj_dd_order_force_interaction = {
 }
 
 wj_dd_order_justice_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  name = WJ_dd_action_justice
  desc = wj_dd_command_interaction_desc
  icon = prison
@@ -38,6 +42,8 @@ wj_dd_order_justice_interaction = {
 }
 
 wj_dd_order_self_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  name = WJ_dd_action_self
  desc = wj_dd_command_interaction_desc
  icon = prison
@@ -54,6 +60,8 @@ wj_dd_order_self_interaction = {
 }
 
 wj_dd_order_execute_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  name = WJ_dd_action_execute
  desc = wj_dd_command_interaction_desc
  icon = icon_soldier_survivor

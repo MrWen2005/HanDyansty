@@ -1,6 +1,7 @@
 ﻿# Demand that a vassal switches to admin
 # 苦竹：使下级封臣转为行政制
 kuzhu_demand_follow_vassal_admin_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = provincial_examination
 
@@ -94,6 +95,7 @@ kuzhu_demand_follow_vassal_admin_interaction = {
 	cooldown_against_recipient = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			NOT = { has_strong_hook = scope:actor }
 			is_at_war = no

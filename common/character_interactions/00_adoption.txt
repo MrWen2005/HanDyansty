@@ -6,7 +6,7 @@ adopt_interaction = {
 	interface_priority = 60
 
 	desc = adopt_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	
 	is_shown = {
 		OR = {
@@ -122,7 +122,7 @@ adopt_interaction = {
 
 	is_valid = {}
 
-	is_valid_showing_failures_only = {}
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient }} # hd_gx_range was: is_valid_showing_failures_only = {}
 
 	send_option = { # EP3 Influence
 		is_shown = { # Actor must have a government that uses influence 
@@ -610,7 +610,7 @@ adventurer_adopt_interaction = {
 	cooldown = { years = 2 }
 
 	desc = adventurer_adopt_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	
 	is_shown = {
 		scope:actor = { has_government = landless_adventurer_government }
@@ -624,6 +624,7 @@ adventurer_adopt_interaction = {
 	is_valid = {}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Don't get imprisoned children and so on
 		scope:recipient = {
 			is_available = yes

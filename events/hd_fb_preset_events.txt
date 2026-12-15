@@ -54,6 +54,10 @@ hd_fb_preset.0001 = {
 			hd_fb_preset_89_effect = yes
 		}
 		else_if = {
+			limit = { game_start_date = 160.1.26 }
+			hd_fb_preset_160_effect = yes
+		}
+		else_if = {
 			limit = { game_start_date = 466.1.9 }
 			hd_fb_preset_466_effect = yes
 		}

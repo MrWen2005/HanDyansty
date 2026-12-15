@@ -1,0 +1,110 @@
+﻿# 160 剧本「帝国的危机」第二层：汉末专属事件（hd_hm_）触发器。实施记录 docs/160剧本_实施记录_5_汉末专属事件.md。
+# 全线只在 game_start_date = 160.1.26、历史事件开关开启、天子是刘氏且身上有「帝国的危机」故事时生效。
+# 与骨架的 hd_ec_event_valid_trigger 不同：本层不判 is_ai，电脑天子也收事件，选项按史实度规则偏向史实。
+# 一次性旗标：global_var:hd_hm_done_<键>（不带时限）；可重复事件存下次可出的年份 global_var:hd_hm_next_<键>。
+
+# 160 开局
+hd_hm_160_trigger = {
+	game_start_date = 160.1.26
+}
+
+# Scope：角色（天子）。可以收到汉末专属事件
+hd_hm_valid_trigger = {
+	hd_hm_160_trigger = yes
+	hd_history_events_enabled_trigger = yes
+	is_alive = yes
+	title:h_china.holder ?= this
+	dynasty ?= dynasty:liu
+	any_owned_story = {
+		story_type = story_hd_empire_crisis
+		NOT = { has_variable = hd_ec_ending }
+		NOT = { has_variable = hd_ec_handover }
+	}
+}
+
+# 一次性事件还没出过（$K$ = 事件键）
+hd_hm_once_trigger = {
+	NOT = { exists = global_var:hd_hm_done_$K$ }
+}
+
+# 可重复事件已过冷却（$K$ = 事件键；冷却存的是下次可出的年份）
+hd_hm_next_ok_trigger = {
+	OR = {
+		NOT = { exists = global_var:hd_hm_next_$K$ }
+		global_var:hd_hm_next_$K$ <= current_year
+	}
+}
+
+# 年份窗口（含两端）
+hd_hm_years_trigger = {
+	current_year >= $A$
+	current_year <= $B$
+}
+
+# 史实人物在世、未被囚（取不到就不算）
+hd_hm_char_ok_trigger = {
+	character:$ID$ ?= {
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
+
+# Scope：天子。$G$ 集团有领袖可作事件人物（不要求份额，只要求已有份额变量）
+hd_hm_leader_ok_trigger = {
+	hd_ec_party_leader_ok_trigger = { G = $G$ N = 0 }
+}
+
+# Scope：天子。鲜卑大人在塞外独立：持 e_mongolia 且独立（160 开局为檀石槐）
+hd_hm_xianbei_ok_trigger = {
+	title:e_mongolia.holder ?= {
+		is_alive = yes
+		is_independent_ruler = yes
+		NOT = { this = root }
+	}
+}
+
+# Scope：天子。天子身边没有在世的儿子（议立嗣用）
+hd_hm_no_son_trigger = {
+	NOT = {
+		any_child = {
+			is_alive = yes
+			is_male = yes
+		}
+	}
+}
+
+# Scope：天子。可议立嗣：无子；年过三十三或身体衰弱；刘宏在世、不是天子本人、尚未是天子的子嗣或继承人
+hd_hm_heir_needed_trigger = {
+	hd_hm_no_son_trigger = yes
+	OR = {
+		age >= 33
+		health < 3
+	}
+	character:liu_hong_3 ?= {
+		is_alive = yes
+		NOT = { this = root }
+		dynasty ?= dynasty:liu
+		NOT = { is_child_of = root }
+	}
+	NOT = { primary_heir ?= character:liu_hong_3 }
+}
+
+# Scope：天子。太平道已有相当规模（杨赐上书）：太平道县至少 60，或已立 6 方
+hd_hm_tpd_noticed_trigger = {
+	hd_zj_founded_trigger = yes
+	hd_zj_risen_trigger = no
+	OR = {
+		hd_zj_tpd_county_count_value >= 60
+		hd_zj_fang_count_value >= 6
+	}
+}
+
+# Scope：天子。太平道已遍布州郡（刘陶再奏）：太平道县至少 150，或已立 18 方
+hd_hm_tpd_spread_trigger = {
+	hd_zj_founded_trigger = yes
+	hd_zj_risen_trigger = no
+	OR = {
+		hd_zj_tpd_county_count_value >= 150
+		hd_zj_fang_count_value >= 18
+	}
+}

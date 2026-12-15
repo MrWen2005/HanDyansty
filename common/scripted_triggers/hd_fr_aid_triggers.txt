@@ -199,11 +199,7 @@ hd_fra_t22_scheme_trigger = {
 hd_fra_in_disaster_trigger = {
 	save_temporary_scope_as = hd_fra_tmp_victim
 	any_character_situation = {
-		OR = {
-			situation_type = natural_disaster_earthquake
-			situation_type = natural_disaster_flood
-			situation_type = natural_disaster_hd_famine
-		}
+		hd_nd_is_any_disaster_trigger = yes	# 地震、洪水、饥荒 + hd_nd 新灾害
 		any_participant_group = {
 			participant_group_type = affected_ruler
 			participant_group_has_character = scope:hd_fra_tmp_victim

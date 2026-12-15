@@ -226,7 +226,19 @@ hdl_zq_start_effect = {
 	hdl_zq_chengbing_leave_effect = { WHY = RISE }
 	debug_log = "HDL ZQ START"
 	debug_log_scopes = yes
-	trigger_event = { id = hdl_zq.0101 days = { 3 7 } }
+	# hd_qc 2026-12-14：发难者是玩家时第一拍改走可见事件 hd_qc.0111（对方也是玩家时仍走 0101 等他回话）；电脑照旧发 0101
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { var:hdl_zq_rival ?= { is_ai = no } }
+		}
+		trigger_event = { id = hd_qc.0111 days = { 3 7 } }
+	}
+	else = {
+		trigger_event = { id = hdl_zq.0101 days = { 3 7 } }
+	}
+	# hd_qc 2026-12-14：挂权臣故事（已有故事 → 第 2 阶段；能力过线的电脑 → 开故事）。只动故事，不改链上任何变量与排期
+	hd_qc_on_chain_start_effect = yes
 }
 
 # ===========================================================================
@@ -263,6 +275,11 @@ hdl_zq_next_effect = {
 	if = {
 		limit = { hdl_zq_miss_value >= 2 }
 		hdl_zq_failure_effect = yes
+	}
+	# hd_qc 2026-12-14：发难者是玩家时下一拍改走可见事件（hd_qc_next_0102/0103_effect）；电脑照旧
+	else_if = {
+		limit = { is_ai = no }
+		hd_qc_next_$NEXT$_effect = yes
 	}
 	else = {
 		trigger_event = { id = hdl_zq.$NEXT$ days = { 15 30 } }
@@ -523,6 +540,8 @@ hdl_zq_success_effect = {
 			limit = { has_variable = hdl_zq_install_ok }
 			remove_variable = hdl_zq_install_ok
 			hdl_set_stage_effect = { TRACK = zq LEVEL = 5 }
+			# hd_qc 2026-12-14：挂权臣故事（已有故事 → 秉政；无故事而能力过线 → 开故事）。只动故事
+			hd_qc_on_coup_success_effect = yes
 			title:h_china = {
 				set_variable = { name = hdl_zq_coup_date value = current_date }
 				if = {
@@ -536,7 +555,18 @@ hdl_zq_success_effect = {
 			}
 		}
 		# 5. 处置对方
-		hdl_zq_dispose_rival_effect = yes
+		# hd_qc 2026-12-14：发难者是玩家、对方是电脑时，不按发难者性格自动处置，交给玩家在 hd_qc.0114 自选（罢官归第 / 下狱 / 诛之）；
+		#   发难者是电脑、或对方是玩家（按他在 0201 的回话处置）时照旧
+		if = {
+			limit = {
+				is_ai = no
+				scope:hdl_zq_rival_s ?= { is_alive = yes is_ai = yes }
+			}
+			debug_log = "HDL ZQ DISPOSE RIVAL LEFT_TO_PLAYER"
+		}
+		else = {
+			hdl_zq_dispose_rival_effect = yes
+		}
 		# 6. 通报
 		save_scope_as = hd_news_a
 		if = {
@@ -724,6 +754,8 @@ hdl_zq_failure_effect = {
 		title:h_china.holder = { save_scope_as = hdl_zq_decider }
 	}
 	hdl_zq_clear_chain_effect = yes
+	# hd_qc 2026-12-14：已有权臣故事者记结局 F（无故事者不补开）。只动故事
+	hd_qc_on_coup_failure_effect = yes
 	# 通报
 	save_scope_as = hd_news_a
 	if = {
@@ -1017,6 +1049,8 @@ hdl_zq_heir_install_effect = {
 					limit = { has_variable = hdl_zq_install_ok }
 					remove_variable = hdl_zq_install_ok
 					hdl_set_stage_effect = { TRACK = zq LEVEL = 5 }
+					# hd_qc 2026-12-14：故事随接班传下（先人的故事已在去世时传给其继承人；梯子另选了人时移给接班人）。只动故事
+					hd_qc_on_ladder_heir_effect = yes
 					debug_log = "HDL ZQ SUCC OK"
 					save_scope_as = hd_news_a
 					save_scope_as = hd_news_b

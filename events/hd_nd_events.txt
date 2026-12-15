@@ -1,0 +1,60 @@
+﻿# 更多自然灾害（hd_nd）生成事件。年度脉冲见 common/on_action/hd_nd_on_actions.txt；
+# 预兆事件因要用原版事件文件里的本地效果，放在 events/situation_events/tgp_natural_disaster_events.txt 末尾。
+namespace = hd_nd
+
+hd_nd.0001 = {	# 生成野火
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = bushfire }
+	}
+}
+
+hd_nd.0002 = {	# 生成山崩
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = landslide }
+	}
+}
+
+hd_nd.0003 = {	# 生成雪灾
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = snowstorm }
+	}
+}
+
+hd_nd.0004 = {	# 生成沙暴
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = sandstorm }
+	}
+}
+
+hd_nd.0005 = {	# 生成雪崩
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = avalanche }
+	}
+}
+
+hd_nd.0006 = {	# 生成沿海地震
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = coastal_earthquake }
+	}
+}
+
+hd_nd.0007 = {	# 生成火山
+	hidden = yes
+	scope = none
+	immediate = {
+		hd_nd_spawn_in_region_effect = { TYPE = volcanic_eruption }
+	}
+}
+

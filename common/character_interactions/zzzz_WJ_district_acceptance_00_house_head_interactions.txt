@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 call_house_member_to_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	
@@ -63,6 +64,7 @@ call_house_member_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = "is_already_in_all_wars"
 			scope:actor = {

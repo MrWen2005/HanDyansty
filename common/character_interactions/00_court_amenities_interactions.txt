@@ -2,6 +2,7 @@
 #by James Beaumont
 
 sumptuary_law_debate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	interface_priority = 15
 	desc = sumptuary_law_debate_interaction_desc
@@ -47,6 +48,7 @@ sumptuary_law_debate_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 		}

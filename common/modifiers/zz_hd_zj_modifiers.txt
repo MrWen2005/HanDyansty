@@ -1,0 +1,16 @@
+﻿# 160 剧本「张角线」（hd_zj_）修正。实施记录 docs/160剧本_实施记录_4_张角线.md。
+
+# 渠帅：太平道一方之帅（人物修正，不限期；也是「此人是渠帅」的标记）
+hd_zj_qushuai_modifier = {
+	icon = learning_positive
+	monthly_piety = 0.5
+	martial = 1
+	diplomacy = 1
+}
+
+# 唐周告密后官府大索（太平道之主，隐忍不发时挂，两年）
+hd_zj_dasuo_modifier = {
+	icon = intrigue_negative
+	monthly_piety_gain_mult = -0.25
+	monthly_prestige_gain_mult = -0.25
+}

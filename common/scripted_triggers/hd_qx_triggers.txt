@@ -1,0 +1,96 @@
+﻿# 人际关系大修·包 A：亲信判定（设计稿 docs/人际关系大修_设计_2026-12-14.md §1、§2）
+# 两个统一触发器供其他包调用，键名固定不得改：hd_qx_is_qinxin_of_trigger、hd_qx_loyal_to_trigger。
+# 状态只从关系本身读取（has_relation_hd_qx_zhu / any_relation type = hd_qx_qinxin），不另建变量。
+
+# 本人是 $ZHU$ 的亲信。调用方须保证 $ZHU$ 存在（可能不存在的写法如 liege 先用 exists 挡）。
+hd_qx_is_qinxin_of_trigger = {
+	has_relation_hd_qx_zhu = $ZHU$
+}
+
+# 本人忠于 $TARGET$：是其亲信；或本人处于保留忠顺的政体（游牧、草原行政）且原版意义上忠顺于他。
+# 原版在不用忠顺的人身上也调用 is_obedient_to（冒险者/商人主君、加冕事件的普通封臣、谋杀同谋权重），
+# 据此推断它在汉地政体下恒假且不报错；这里仍先用政体规则挡一道。
+# 原「忠顺」引用（is_obedient_to = X）一律改调本触发器。调用方须保证 $TARGET$ 存在。
+hd_qx_loyal_to_trigger = {
+	OR = {
+		has_relation_hd_qx_zhu = $TARGET$
+		AND = {
+			government_allows = obedience
+			is_obedient_to = $TARGET$
+		}
+	}
+}
+
+# 秘密是否仍有效：任一方向的亲信关系还在。
+hd_qx_secret_is_valid_trigger = {
+	$TARGET$ = {
+		is_alive = yes
+		save_temporary_scope_as = hd_qx_secret_target
+	}
+	$OWNER$ = {
+		is_alive = yes
+		OR = {
+			has_relation_hd_qx_zhu = scope:hd_qx_secret_target
+			has_relation_hd_qx_qinxin = scope:hd_qx_secret_target
+		}
+	}
+}
+
+# 秘密是否为 scope:target 所不齿：亲信现任直属领主不是其主，而 scope:target 正是该领主。
+hd_qx_secret_is_shunned_trigger = {
+	$OWNER$ = {
+		has_relation_hd_qx_zhu = $TARGET$
+		exists = liege
+		liege = scope:target
+	}
+	scope:target != $TARGET$
+}
+
+# 能否成为 $ZHU$ 的亲信（互动与自然养成共用的基本条件）。root = 候选人。
+hd_qx_candidate_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	this != $ZHU$
+	OR = {
+		is_courtier_of = $ZHU$
+		is_vassal_of = $ZHU$
+	}
+	NOT = { any_relation = { type = hd_qx_zhu } }
+	NOT = { has_relation_hd_qx_qinxin = $ZHU$ }
+	NOR = {
+		has_relation_rival = $ZHU$
+		has_relation_nemesis = $ZHU$
+		has_trait = disloyal
+	}
+}
+
+# 自然养成的候选人：基本条件 + 同朝共事（任内阁、任骑士或身为封臣/官属，或已是朋友）+ 双向好感。
+# 原版没有「在朝年限」可读，年限由每年一次的低命中率体现（期望数年），见 hd_qx_on_actions.txt。
+hd_qx_natural_candidate_trigger = {
+	is_ai = yes
+	opinion = {
+		target = $ZHU$
+		value >= 60
+	}
+	reverse_opinion = {
+		target = $ZHU$
+		value >= 30
+	}
+	OR = {
+		is_councillor_of = $ZHU$
+		is_knight_of = $ZHU$
+		is_vassal_of = $ZHU$
+		has_relation_friend = $ZHU$
+		has_relation_best_friend = $ZHU$
+	}
+	hd_qx_candidate_trigger = { ZHU = $ZHU$ }
+}
+
+# 本人是否 $QX$ 的近亲（父母、子女、兄弟姐妹、配偶）——杀之则亲信离心。
+hd_qx_is_near_kin_of_trigger = {
+	OR = {
+		is_close_family_of = $QX$
+		is_spouse_of = $QX$
+	}
+}

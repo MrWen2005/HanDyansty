@@ -1,0 +1,857 @@
+﻿# 人际关系大修·包 C：关系波及第三方、世交、关系传承
+# 设计稿 docs/人际关系大修_设计_2026-12-14.md §4；实施记录 docs/人际关系大修_实施记录_C.md
+#
+# 原则：
+# - 不建影子状态。共同关系好感每次按引擎里当前的朋友/仇敌关系重算（hd_gx_recompute_pair_effect），
+#   不像 SRE 那样另存朋友名单变量；关系怎么变（含挚友升级、反目时引擎经 opposites 静默移除旧关系）都能算对。
+# - 只在事件发生时对当事人的直接关系做一次遍历，不做周期性全人口扫描。
+#   唯一例外是开局闸门打开那一刻的一次性补算（hd_gx_init_history_relations_effect），之后不再扫。
+# - 关系别名：best_friend 别名 friend，nemesis 别名 rival，soulmate 别名 lover（原版 00_scripted_relations）。
+#   所以 type = friend 会同时遍历挚友，分档时要排除 has_relation_best_friend。
+# - 行为牵连只补原版没给的部分：原版处决/谋杀已给近亲、朋友、爱人好感，囚禁/拷掠/谋杀未遂已给近亲好感。
+#
+# 开局闸门：全局变量 hd_gx_live 存在后才执行行为牵连（宣战、参战、囚禁、处决、拷掠、夺爵、收回封臣、封赏、谋杀）。
+# 开局脚本会成批封官、开史实战争，不设闸门会对上万人跑牵连。见 hd_gx_on_actions.txt 的 hd_gx_boot_*。
+
+########################################################################
+# 一、共同关系好感
+########################################################################
+
+# 有该好感修正才移除，避免对空修正 remove_opinion
+hd_gx_clear_opinion_effect = {
+	if = {
+		limit = {
+			has_opinion_modifier = {
+				target = $TARGET$
+				modifier = $MOD$
+			}
+		}
+		remove_opinion = {
+			target = $TARGET$
+			modifier = $MOD$
+		}
+	}
+}
+
+# 按当前关系重算 X 与 Y 之间的四类共同关系好感（双向）。
+# 从 X 的朋友/仇敌出发计数；EXCL 是不计入的人（关系正在解除或将死的一方）；无需排除时传 X 本人。
+# 计数（每人 10，封顶 30）：
+#   共同朋友 m_ff：X 的朋友中也是 Y 朋友者        → X↔Y 都得 hd_gx_common_friend_opinion
+#   共同仇敌 m_rr：X 的仇敌中也是 Y 仇敌者        → X↔Y 都得 hd_gx_common_foe_opinion
+#   n_fr：X 的朋友中是 Y 仇敌者                    → X→Y「与我友人为仇」，Y→X「与我仇人为友」
+#   n_rf：X 的仇敌中是 Y 朋友者                    → X→Y「与我仇人为友」，Y→X「与我友人为仇」
+hd_gx_recompute_pair_effect = {
+	if = {
+		limit = {
+			$X$ = {
+				is_alive = yes
+				NOT = { this = $Y$ }
+			}
+			$Y$ = { is_alive = yes }
+		}
+		$X$ = {
+			hd_gx_clear_opinion_effect = { TARGET = $Y$ MOD = hd_gx_common_friend_opinion }
+			hd_gx_clear_opinion_effect = { TARGET = $Y$ MOD = hd_gx_common_foe_opinion }
+			hd_gx_clear_opinion_effect = { TARGET = $Y$ MOD = hd_gx_foe_of_friend_opinion }
+			hd_gx_clear_opinion_effect = { TARGET = $Y$ MOD = hd_gx_friend_of_foe_opinion }
+		}
+		$Y$ = {
+			hd_gx_clear_opinion_effect = { TARGET = $X$ MOD = hd_gx_common_friend_opinion }
+			hd_gx_clear_opinion_effect = { TARGET = $X$ MOD = hd_gx_common_foe_opinion }
+			hd_gx_clear_opinion_effect = { TARGET = $X$ MOD = hd_gx_foe_of_friend_opinion }
+			hd_gx_clear_opinion_effect = { TARGET = $X$ MOD = hd_gx_friend_of_foe_opinion }
+		}
+		$X$ = {
+			save_temporary_scope_value_as = {
+				name = hd_gx_m_ff
+				value = {
+					value = 0
+					every_relation = {
+						type = friend
+						limit = {
+							is_alive = yes
+							NOR = {
+								this = $Y$
+								this = $EXCL$
+							}
+							has_relation_friend = $Y$
+						}
+						add = 10
+					}
+					max = 30
+				}
+			}
+			save_temporary_scope_value_as = {
+				name = hd_gx_m_rr
+				value = {
+					value = 0
+					every_relation = {
+						type = rival
+						limit = {
+							is_alive = yes
+							NOR = {
+								this = $Y$
+								this = $EXCL$
+							}
+							has_relation_rival = $Y$
+						}
+						add = 10
+					}
+					max = 30
+				}
+			}
+			save_temporary_scope_value_as = {
+				name = hd_gx_n_fr
+				value = {
+					value = 0
+					every_relation = {
+						type = friend
+						limit = {
+							is_alive = yes
+							NOR = {
+								this = $Y$
+								this = $EXCL$
+							}
+							has_relation_rival = $Y$
+						}
+						add = -10
+					}
+					min = -30
+				}
+			}
+			save_temporary_scope_value_as = {
+				name = hd_gx_n_rf
+				value = {
+					value = 0
+					every_relation = {
+						type = rival
+						limit = {
+							is_alive = yes
+							NOR = {
+								this = $Y$
+								this = $EXCL$
+							}
+							has_relation_friend = $Y$
+						}
+						add = -10
+					}
+					min = -30
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_m_ff > 0 }
+				add_opinion = {
+					target = $Y$
+					modifier = hd_gx_common_friend_opinion
+					opinion = scope:hd_gx_m_ff
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_m_rr > 0 }
+				add_opinion = {
+					target = $Y$
+					modifier = hd_gx_common_foe_opinion
+					opinion = scope:hd_gx_m_rr
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_n_fr < 0 }
+				add_opinion = {
+					target = $Y$
+					modifier = hd_gx_foe_of_friend_opinion
+					opinion = scope:hd_gx_n_fr
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_n_rf < 0 }
+				add_opinion = {
+					target = $Y$
+					modifier = hd_gx_friend_of_foe_opinion
+					opinion = scope:hd_gx_n_rf
+				}
+			}
+		}
+		$Y$ = {
+			if = {
+				limit = { scope:hd_gx_m_ff > 0 }
+				add_opinion = {
+					target = $X$
+					modifier = hd_gx_common_friend_opinion
+					opinion = scope:hd_gx_m_ff
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_m_rr > 0 }
+				add_opinion = {
+					target = $X$
+					modifier = hd_gx_common_foe_opinion
+					opinion = scope:hd_gx_m_rr
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_n_fr < 0 }
+				add_opinion = {
+					target = $X$
+					modifier = hd_gx_friend_of_foe_opinion
+					opinion = scope:hd_gx_n_fr
+				}
+			}
+			if = {
+				limit = { scope:hd_gx_n_rf < 0 }
+				add_opinion = {
+					target = $X$
+					modifier = hd_gx_foe_of_friend_opinion
+					opinion = scope:hd_gx_n_rf
+				}
+			}
+		}
+	}
+}
+
+# 关系结成（on_set_relation_friend/best_friend/rival/nemesis）：root 与 scope:target。
+# 受影响的只有「root × target 的各个朋友/仇敌」与「target × root 的各个朋友/仇敌」。
+# 从 root 一侧计数（root 持有的那条关系此刻必已在）；另一组从第三人一侧计数，不依赖 target→root 的对应关系是否已补上。
+hd_gx_web_on_set_effect = {
+	save_temporary_scope_as = hd_gx_web_a
+	scope:target = { save_temporary_scope_as = hd_gx_web_b }
+	scope:hd_gx_web_b = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_a }
+			}
+			save_temporary_scope_as = hd_gx_web_c
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_a Y = scope:hd_gx_web_c EXCL = scope:hd_gx_web_a }
+		}
+		every_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_a }
+			}
+			save_temporary_scope_as = hd_gx_web_c
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_a Y = scope:hd_gx_web_c EXCL = scope:hd_gx_web_a }
+		}
+	}
+	scope:hd_gx_web_a = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_b }
+			}
+			save_temporary_scope_as = hd_gx_web_d
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_d Y = scope:hd_gx_web_b EXCL = scope:hd_gx_web_d }
+		}
+		every_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_b }
+			}
+			save_temporary_scope_as = hd_gx_web_d
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_d Y = scope:hd_gx_web_b EXCL = scope:hd_gx_web_d }
+		}
+	}
+}
+
+# 关系解除（on_remove_relation_*）：root 一侧已移除、target 一侧的对应关系可能还在，故计数时排除对方。
+hd_gx_web_on_remove_effect = {
+	save_temporary_scope_as = hd_gx_web_a
+	scope:target = { save_temporary_scope_as = hd_gx_web_b }
+	scope:hd_gx_web_b = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_a }
+			}
+			save_temporary_scope_as = hd_gx_web_c
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_a Y = scope:hd_gx_web_c EXCL = scope:hd_gx_web_b }
+		}
+		every_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_a }
+			}
+			save_temporary_scope_as = hd_gx_web_c
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_a Y = scope:hd_gx_web_c EXCL = scope:hd_gx_web_b }
+		}
+	}
+	scope:hd_gx_web_a = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_b }
+			}
+			save_temporary_scope_as = hd_gx_web_d
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_d Y = scope:hd_gx_web_b EXCL = scope:hd_gx_web_a }
+		}
+		every_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_web_b }
+			}
+			save_temporary_scope_as = hd_gx_web_d
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_d Y = scope:hd_gx_web_b EXCL = scope:hd_gx_web_a }
+		}
+	}
+}
+
+# 一方将死（on_death_relation_*，root 是将死者，关系此刻还在）：
+# scope:target 与死者其余每个朋友/仇敌之间，原先经由死者结成的共同关系重算，计数排除死者。
+# 死者每条关系各触发一次，所以每对会算两次，结果相同。
+hd_gx_web_on_death_effect = {
+	save_temporary_scope_as = hd_gx_web_a
+	scope:target = { save_temporary_scope_as = hd_gx_web_b }
+	every_relation = {
+		type = friend
+		limit = {
+			is_alive = yes
+			NOT = { this = scope:hd_gx_web_b }
+		}
+		save_temporary_scope_as = hd_gx_web_d
+		hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_b Y = scope:hd_gx_web_d EXCL = scope:hd_gx_web_a }
+	}
+	every_relation = {
+		type = rival
+		limit = {
+			is_alive = yes
+			NOT = { this = scope:hd_gx_web_b }
+		}
+		save_temporary_scope_as = hd_gx_web_d
+		hd_gx_recompute_pair_effect = { X = scope:hd_gx_web_b Y = scope:hd_gx_web_d EXCL = scope:hd_gx_web_a }
+	}
+}
+
+########################################################################
+# 二、世交
+########################################################################
+
+# OWNER 的近亲与 FRIEND（OWNER 的朋友）结为世交。只取近亲，不从世交再向外推，避免连锁扩散。
+hd_gx_shijiao_from_friend_effect = {
+	$OWNER$ = {
+		every_close_family_member = {
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = $FRIEND$
+					is_close_family_of = $FRIEND$
+					has_relation_hd_gx_shijiao = $FRIEND$
+					has_relation_friend = $FRIEND$
+					has_relation_rival = $FRIEND$
+				}
+			}
+			set_relation_hd_gx_shijiao = {
+				target = $FRIEND$
+				reason = hd_gx_shijiao_reason
+				involved_character = $OWNER$
+			}
+		}
+	}
+}
+
+# 结成朋友/挚友时：双方各自的近亲与对方结为世交
+hd_gx_shijiao_on_friend_effect = {
+	save_temporary_scope_as = hd_gx_sj_a
+	scope:target = { save_temporary_scope_as = hd_gx_sj_b }
+	hd_gx_shijiao_from_friend_effect = { OWNER = scope:hd_gx_sj_a FRIEND = scope:hd_gx_sj_b }
+	hd_gx_shijiao_from_friend_effect = { OWNER = scope:hd_gx_sj_b FRIEND = scope:hd_gx_sj_a }
+}
+
+# 新生儿（scope:child）与父母的朋友结为世交——跨代延续靠这一条和继承人承接（见第四节）
+hd_gx_shijiao_child_effect = {
+	$PARENT$ = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = $CHILD$
+					is_close_family_of = $CHILD$
+					has_relation_hd_gx_shijiao = $CHILD$
+				}
+			}
+			save_temporary_scope_as = hd_gx_sj_pf
+			$CHILD$ = {
+				set_relation_hd_gx_shijiao = {
+					target = scope:hd_gx_sj_pf
+					reason = hd_gx_shijiao_reason
+					involved_character = $PARENT$
+				}
+			}
+		}
+	}
+}
+
+hd_gx_shijiao_on_birth_effect = {
+	scope:child = { save_temporary_scope_as = hd_gx_sj_child }
+	if = {
+		limit = {
+			exists = scope:mother
+			scope:mother = { is_alive = yes }
+		}
+		scope:mother = { save_temporary_scope_as = hd_gx_sj_parent }
+		hd_gx_shijiao_child_effect = { CHILD = scope:hd_gx_sj_child PARENT = scope:hd_gx_sj_parent }
+	}
+	if = {
+		limit = {
+			exists = scope:father
+			scope:father = { is_alive = yes }
+		}
+		scope:father = { save_temporary_scope_as = hd_gx_sj_parent }
+		hd_gx_shijiao_child_effect = { CHILD = scope:hd_gx_sj_child PARENT = scope:hd_gx_sj_parent }
+	}
+}
+
+# 反目为宿敌/死敌：世交随之断绝
+hd_gx_shijiao_on_rival_effect = {
+	if = {
+		limit = { has_relation_hd_gx_shijiao = scope:target }
+		remove_relation_hd_gx_shijiao = scope:target
+	}
+}
+
+########################################################################
+# 三、行为牵连
+########################################################################
+# VICTIM 是受害人（被宣战者、被囚者、被处决者……；封赏时是受封者），ACTOR 是做这件事的人。
+# 分四档：
+#   kin   近亲与配偶                     hd_gx_<ACT>_close_opinion（与 close 同一修正）
+#   close 朋友（非挚友）、爱人（非灵魂伴侣），不含近亲与配偶
+#   dear  挚友、灵魂伴侣                 hd_gx_<ACT>_dear_opinion
+#   foe   宿敌、死敌                     hd_gx_<ACT>_foe_opinion（方向与前三档相反）
+# 原版已给某档时不再重复：处决/谋杀只补 dear+foe（deep），囚禁/拷掠/谋杀未遂补 close+dear+foe（nokin），
+# 宣战/参战/夺爵/收回封臣/封赏补全部四档（full）。
+
+hd_gx_ripple_kin_effect = {
+	$VICTIM$ = {
+		every_close_family_member = {
+			limit = {
+				is_alive = yes
+				NOT = { this = $ACTOR$ }
+			}
+			custom = hd_gx_list_close_family
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+		every_spouse = {
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = $ACTOR$
+					is_close_family_of = $VICTIM$
+				}
+			}
+			custom = hd_gx_list_spouses
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+	}
+}
+
+hd_gx_ripple_close_effect = {
+	$VICTIM$ = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = $ACTOR$
+					has_relation_best_friend = $VICTIM$
+					is_close_family_of = $VICTIM$
+					is_spouse_of = $VICTIM$
+				}
+			}
+			custom = hd_gx_list_friends
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+		every_relation = {
+			type = lover
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = $ACTOR$
+					has_relation_soulmate = $VICTIM$
+					has_relation_friend = $VICTIM$
+					is_close_family_of = $VICTIM$
+					is_spouse_of = $VICTIM$
+				}
+			}
+			custom = hd_gx_list_lovers
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+	}
+}
+
+hd_gx_ripple_dear_effect = {
+	$VICTIM$ = {
+		every_relation = {
+			type = best_friend
+			limit = {
+				is_alive = yes
+				NOT = { this = $ACTOR$ }
+			}
+			custom = hd_gx_list_best_friend
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+		every_relation = {
+			type = soulmate
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = $ACTOR$
+					has_relation_best_friend = $VICTIM$
+				}
+			}
+			custom = hd_gx_list_soulmate
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+	}
+}
+
+hd_gx_ripple_foe_effect = {
+	$VICTIM$ = {
+		every_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { this = $ACTOR$ }
+			}
+			custom = hd_gx_list_rivals
+			add_opinion = {
+				target = $ACTOR$
+				modifier = $MOD$
+			}
+		}
+	}
+}
+
+# 四档全补（宣战、参战、夺爵、收回封臣、封赏）
+hd_gx_ripple_full_effect = {
+	if = {
+		limit = {
+			has_global_variable = hd_gx_live
+			$ACTOR$ = { is_alive = yes }
+			$VICTIM$ = { NOT = { this = $ACTOR$ } }
+		}
+		hd_gx_ripple_kin_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_close_opinion }
+		hd_gx_ripple_close_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_close_opinion }
+		hd_gx_ripple_dear_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_dear_opinion }
+		hd_gx_ripple_foe_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_foe_opinion }
+	}
+}
+
+# 不含近亲（囚禁、拷掠、谋杀未遂：原版已给近亲）
+hd_gx_ripple_nokin_effect = {
+	if = {
+		limit = {
+			has_global_variable = hd_gx_live
+			$ACTOR$ = { is_alive = yes }
+			$VICTIM$ = { NOT = { this = $ACTOR$ } }
+		}
+		hd_gx_ripple_close_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_close_opinion }
+		hd_gx_ripple_dear_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_dear_opinion }
+		hd_gx_ripple_foe_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_foe_opinion }
+	}
+}
+
+# 只补挚友/灵魂伴侣与仇敌（处决、谋杀：原版已给近亲、朋友、爱人）
+hd_gx_ripple_deep_effect = {
+	if = {
+		limit = {
+			has_global_variable = hd_gx_live
+			$ACTOR$ = { is_alive = yes }
+			$VICTIM$ = { NOT = { this = $ACTOR$ } }
+		}
+		hd_gx_ripple_dear_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_dear_opinion }
+		hd_gx_ripple_foe_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ MOD = hd_gx_$ACT$_foe_opinion }
+	}
+}
+
+# 以下是并入外部文件时调用的入口（各一行），参数全部显式传入，不读调用方的 scope:imprisoner 等
+
+# 00_prison_effects.txt：各 imprison 分支之后。TYPE = dungeon（下狱）/ arrest（软禁）
+hd_gx_imprison_ripple_effect = {
+	hd_gx_ripple_nokin_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ ACT = $TYPE$ }
+}
+
+# 00_prison_effects.txt：execute_opinion_effect、family_purge_execute_opinion_effect 末尾
+hd_gx_execute_ripple_effect = {
+	hd_gx_ripple_deep_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ ACT = execute }
+}
+
+# 00_interaction_effects.txt：torture_blind_castrate_disfigure_opinion_effect 末尾（拷掠、刺瞎、阉割、毁容共用）
+hd_gx_torture_ripple_effect = {
+	hd_gx_ripple_nokin_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ ACT = torture }
+}
+
+# 00_murder_effects.txt：murder_opinion_effect 末尾（只在谋杀为人所知或败露时被原版调用）
+hd_gx_murder_ripple_effect = {
+	hd_gx_ripple_deep_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ ACT = murder }
+}
+
+# 00_murder_effects.txt：attempted_murder_opinion_effect 末尾
+hd_gx_attempt_ripple_effect = {
+	hd_gx_ripple_nokin_effect = { VICTIM = $VICTIM$ ACTOR = $ACTOR$ ACT = attempt }
+}
+
+########################################################################
+# 四、关系传承（root 将死，主要继承人承接）
+########################################################################
+# - 继承人须是前任的近亲、配偶或同一家族成员，且不是前任的仇敌，才承接朋友与仇怨（同 IR 的「亲近才继承」）。
+# - 朋友：继承人年满 12 岁且双方可结为朋友时结为朋友（挚友降为朋友）；无论结成与否，双方都得 10 年递减好感。
+# - 仇敌：宽宏（forgiving）的继承人不承接；能结为宿敌时结为宿敌（死敌降为宿敌；原版宿敌要求双方成年）；双方得 10 年递减负好感。
+# - 世交：继承人承接前任的世交。
+# - 亲信：前任的亲信对继承人得「托孤旧臣」好感，不自动成为新主的亲信（亲信关系键 hd_qx_qinxin 由包 A 定义）。
+hd_gx_inherit_relations_effect = {
+	primary_heir = { save_scope_as = hd_gx_heir }
+	if = {
+		limit = {
+			scope:hd_gx_heir = {
+				is_alive = yes
+				NOT = { this = root }
+				NOT = { has_relation_rival = root }
+				OR = {
+					is_close_family_of = root
+					is_spouse_of = root
+					AND = {
+						exists = house
+						exists = root.house
+						house = root.house
+					}
+				}
+			}
+		}
+		# 朋友与挚友
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = scope:hd_gx_heir
+					has_relation_rival = scope:hd_gx_heir
+				}
+			}
+			save_scope_as = hd_gx_old_friend
+			if = {
+				limit = {
+					scope:hd_gx_heir = { age >= 12 }
+					can_set_relation_friend_trigger = { CHARACTER = scope:hd_gx_heir }
+				}
+				scope:hd_gx_heir = {
+					set_relation_friend = {
+						target = scope:hd_gx_old_friend
+						reason = hd_gx_inherit_friend_reason
+						involved_character = root
+					}
+				}
+			}
+			if = {
+				limit = { has_relation_best_friend = root }
+				add_opinion = {
+					target = scope:hd_gx_heir
+					modifier = hd_gx_inherit_best_friend_opinion
+				}
+				reverse_add_opinion = {
+					target = scope:hd_gx_heir
+					modifier = hd_gx_inherit_best_friend_opinion
+				}
+			}
+			else = {
+				add_opinion = {
+					target = scope:hd_gx_heir
+					modifier = hd_gx_inherit_friend_opinion
+				}
+				reverse_add_opinion = {
+					target = scope:hd_gx_heir
+					modifier = hd_gx_inherit_friend_opinion
+				}
+			}
+		}
+		# 宿敌与死敌
+		if = {
+			limit = {
+				scope:hd_gx_heir = { NOT = { has_trait = forgiving } }
+			}
+			every_relation = {
+				type = rival
+				limit = {
+					is_alive = yes
+					NOR = {
+						this = scope:hd_gx_heir
+						has_relation_friend = scope:hd_gx_heir
+						has_relation_lover = scope:hd_gx_heir
+						has_relation_hd_qx_qinxin = scope:hd_gx_heir
+						has_relation_hd_qx_zhu = scope:hd_gx_heir
+					}
+				}
+				save_scope_as = hd_gx_old_rival
+				if = {
+					limit = {
+						can_set_relation_rival_trigger = { CHARACTER = scope:hd_gx_heir }
+					}
+					scope:hd_gx_heir = {
+						set_relation_rival = {
+							target = scope:hd_gx_old_rival
+							reason = hd_gx_inherit_rival_reason
+							involved_character = root
+						}
+					}
+				}
+				if = {
+					limit = { has_relation_nemesis = root }
+					add_opinion = {
+						target = scope:hd_gx_heir
+						modifier = hd_gx_inherit_nemesis_opinion
+					}
+					reverse_add_opinion = {
+						target = scope:hd_gx_heir
+						modifier = hd_gx_inherit_nemesis_opinion
+					}
+				}
+				else = {
+					add_opinion = {
+						target = scope:hd_gx_heir
+						modifier = hd_gx_inherit_rival_opinion
+					}
+					reverse_add_opinion = {
+						target = scope:hd_gx_heir
+						modifier = hd_gx_inherit_rival_opinion
+					}
+				}
+			}
+		}
+		# 世交
+		every_relation = {
+			type = hd_gx_shijiao
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = scope:hd_gx_heir
+					is_close_family_of = scope:hd_gx_heir
+					has_relation_hd_gx_shijiao = scope:hd_gx_heir
+					has_relation_rival = scope:hd_gx_heir
+				}
+			}
+			save_scope_as = hd_gx_old_sj
+			scope:hd_gx_heir = {
+				set_relation_hd_gx_shijiao = {
+					target = scope:hd_gx_old_sj
+					reason = hd_gx_shijiao_inherit_reason
+					involved_character = root
+				}
+			}
+		}
+	}
+	# 托孤旧臣：不要求继承人与前任亲近
+	if = {
+		limit = {
+			scope:hd_gx_heir = {
+				is_alive = yes
+				NOT = { this = root }
+			}
+		}
+		every_relation = {
+			type = hd_qx_qinxin
+			limit = {
+				is_alive = yes
+				NOR = {
+					this = scope:hd_gx_heir
+					has_relation_rival = scope:hd_gx_heir
+				}
+			}
+			add_opinion = {
+				target = scope:hd_gx_heir
+				modifier = hd_gx_tuogu_opinion
+			}
+		}
+	}
+}
+
+########################################################################
+# 五、开局闸门打开时的一次性补算
+########################################################################
+# 剧本历史里写定的朋友/仇敌关系不一定经过 on_set_relation_*，闸门打开时对已有关系补一次世交与共同关系。
+# 只此一次（hd_gx_boot_finish / hd_gx_boot_fallback 里 hd_gx_live 尚未设时才进来）。
+
+hd_gx_init_pairs_via_effect = {
+	scope:hd_gx_init_y = {
+		every_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_init_x }
+			}
+			save_temporary_scope_as = hd_gx_init_z
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_init_x Y = scope:hd_gx_init_z EXCL = scope:hd_gx_init_x }
+		}
+		every_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:hd_gx_init_x }
+			}
+			save_temporary_scope_as = hd_gx_init_z
+			hd_gx_recompute_pair_effect = { X = scope:hd_gx_init_x Y = scope:hd_gx_init_z EXCL = scope:hd_gx_init_x }
+		}
+	}
+}
+
+hd_gx_init_history_relations_effect = {
+	every_living_character = {
+		limit = {
+			OR = {
+				any_relation = { type = friend }
+				any_relation = { type = rival }
+			}
+		}
+		save_temporary_scope_as = hd_gx_init_x
+		every_relation = {
+			type = friend
+			limit = { is_alive = yes }
+			save_temporary_scope_as = hd_gx_init_y
+			hd_gx_shijiao_from_friend_effect = { OWNER = scope:hd_gx_init_x FRIEND = scope:hd_gx_init_y }
+			hd_gx_init_pairs_via_effect = yes
+		}
+		every_relation = {
+			type = rival
+			limit = { is_alive = yes }
+			save_temporary_scope_as = hd_gx_init_y
+			hd_gx_init_pairs_via_effect = yes
+		}
+	}
+}
+
+# 打开闸门（on_action hd_gx_boot_finish / hd_gx_boot_fallback 调用）
+hd_gx_boot_open_effect = {
+	if = {
+		limit = { has_global_variable = hd_gx_boot_pending }
+		remove_global_variable = hd_gx_boot_pending
+	}
+	set_global_variable = {
+		name = hd_gx_live
+		value = yes
+	}
+	hd_gx_init_history_relations_effect = yes
+}

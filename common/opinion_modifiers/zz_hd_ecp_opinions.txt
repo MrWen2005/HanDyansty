@@ -1,0 +1,37 @@
+﻿# 「帝国的危机」崩溃路径（hd_ecp，2026-12-14）：好感修正。add_opinion 时照写 opinion = N（见接口清单）。
+
+# 弑君未遂：天子对刺客（20 年）
+hd_ecp_regicide_attempt_opinion = {
+	opinion = -60
+	years = 20
+}
+
+# 废我为君：被废的天子对发起者（30 年）
+hd_ecp_deposed_me_opinion = {
+	opinion = -50
+	years = 30
+}
+
+# 废立未遂：天子对发起者（15 年）
+hd_ecp_feili_attempt_opinion = {
+	opinion = -40
+	years = 15
+}
+
+# 削藩：被削的州牧对天子（10 年）
+hd_ecp_xuefan_opinion = {
+	opinion = -40
+	years = 10
+}
+
+# 招安：受抚的民变首领对天子（10 年）
+hd_ecp_pardoned_opinion = {
+	opinion = 20
+	years = 10
+}
+
+# 拔擢：平叛功臣对天子（5 年）
+hd_ecp_raised_opinion = {
+	opinion = 20
+	years = 5
+}

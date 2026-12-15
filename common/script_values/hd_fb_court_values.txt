@@ -38,7 +38,7 @@ hd_fb_court_loyalty_core_value = {
 			add = { value = 20 desc = hd_fb_court_lc_dread_desc }
 		}
 		if = {
-			limit = { scope:hd_fb_court_target = { is_obedient_to = scope:hd_fb_court_ruler } }
+			limit = { scope:hd_fb_court_target = { hd_qx_loyal_to_trigger = { TARGET = scope:hd_fb_court_ruler } } }
 			add = { value = 20 desc = hd_fb_court_lc_obedient_desc }
 		}
 		add = {

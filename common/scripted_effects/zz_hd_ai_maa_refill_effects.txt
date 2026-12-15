@@ -6,7 +6,10 @@ hd_ai_refill_maa_with_gold_effect = {
 	hd_refill_personal_maa_effect = yes
 	every_held_title = {
 		limit = {
-			any_owned_title_maa_regiment = { maa_regiments_valid_to_refill_trigger = yes }
+			any_owned_title_maa_regiment = {
+				maa_regiments_valid_to_refill_trigger = yes
+				hd_maa_regiment_refill_horses_ok_trigger = { PAYER = scope:hd_refill_payer }	# 2026-12-14 无马匹盈余时只剩骑兵缺员的头衔不补
+			}
 		}
 		hd_refill_title_maa_effect = yes
 	}

@@ -1068,7 +1068,7 @@ hd_sg218_check_baiyi_outcome_effect = {
 # boki 12-01 第二批按位置认人），存为 scope:hd_sg218_def_baiyi
 # 白衣渡江改边境战争（boki 10-18，照汉中之战）：孙权只向荆州持有者关羽宣战，目标整个荆州王国，不走连通筛选；
 # 关羽的宗主（刘备）须满 border_war_grace_period_days（1095 天）才能用「加入封臣战争」下场；孙刘同盟当场撕毁，另互给三年停战。
-# 胜后荆州头衔与关羽名下封臣全部归孙权（hd_sg218_baiyi_cb 的 on_victory）
+# 胜后荆州头衔与守方名下首府在荆州法理内的封臣归孙权（hd_sg218_baiyi_cb 的 on_victory；12-14 起限荆州）
 hd_sg218_baiyi_war_effect = {
 	if = {
 		limit = {

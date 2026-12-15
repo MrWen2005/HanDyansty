@@ -1,0 +1,54 @@
+﻿# 学派·汉晋历史节点（第四期乙）：触发器。须与学派 mod（SchoolsOfThought）同开
+# 历史学派只从甲部分登记的 global_var:hd_sot_s_<键> 取
+
+# 全局：键 K 的历史学派已出场，头衔还在且有在世持有者
+hd_sot_e_school_alive_trigger = {
+	exists = global_var:hd_sot_s_$K$
+	global_var:hd_sot_s_$K$ = {
+		has_title_law = sot_school_elective_succession_law
+		holder ?= { is_alive = yes }
+	}
+}
+
+# 人物（掌门）：在 scope:sot_ruler 能拘捕的范围内（廷臣、下属，或身在其境内）
+hd_sot_e_master_in_reach_trigger = {
+	is_imprisoned = no
+	OR = {
+		is_courtier_of = scope:sot_ruler
+		any_liege_or_above = { this = scope:sot_ruler }
+		location.county.holder ?= {
+			OR = {
+				this = scope:sot_ruler
+				any_liege_or_above = { this = scope:sot_ruler }
+			}
+		}
+	}
+}
+
+# 君主：可以任命宫廷学者或宫廷教师（照学派 mod 征辟互动的判断）
+hd_sot_e_ruler_has_vacancy_trigger = {
+	OR = {
+		AND = {
+			can_employ_court_position_type = court_scholar_court_position
+			NOT = { employs_court_position = court_scholar_court_position }
+		}
+		AND = {
+			can_employ_court_position_type = court_tutor_court_position
+			NOT = { employs_court_position = court_tutor_court_position }
+		}
+	}
+}
+
+# 君主：本人或其宫廷教师、宫廷学者里有学派中人（正始石经用）
+hd_sot_e_ruler_has_official_school_trigger = {
+	OR = {
+		any_court_position_holder = {
+			type = court_tutor_court_position
+			sot_in_school_trigger = yes
+		}
+		any_court_position_holder = {
+			type = court_scholar_court_position
+			sot_in_school_trigger = yes
+		}
+	}
+}

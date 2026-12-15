@@ -10,7 +10,7 @@ hd_yiguan_request_funding_interaction = {
 	category = interaction_category_diplomacy
 	icon = request_funding_interaction
 	desc = hd_yiguan_request_funding_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	is_shown = {
 		hd_yiguan_active_trigger = yes
@@ -19,6 +19,7 @@ hd_yiguan_request_funding_interaction = {
 		scope:recipient = { hd_yiguan_gt_funder_base_trigger = yes }
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { hd_yiguan_gt_fundable_trigger = { FUNDER = scope:recipient } }
 		scope:recipient = { treasury_or_gold >= hd_yiguan_gt_fund_unit_value }	# 国库或金币，写法同原版 00_demand_church_succession_interactions.txt:34
 	}
@@ -176,7 +177,7 @@ hd_yiguan_offer_funding_interaction = {
 	category = interaction_category_friendly
 	icon = icon_gold
 	desc = hd_yiguan_offer_funding_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	auto_accept = yes
 
 	is_shown = {
@@ -186,6 +187,7 @@ hd_yiguan_offer_funding_interaction = {
 		scope:recipient = { hd_yiguan_gt_exile_base_trigger = yes }
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { hd_yiguan_gt_fundable_trigger = { FUNDER = scope:actor } }
 		scope:actor = { treasury_or_gold >= hd_yiguan_gt_fund_unit_value }
 	}
@@ -314,6 +316,7 @@ hd_yiguan_offer_funding_interaction = {
 # 请求侨置授地（侨姓 → 其主君）：非都城直辖县，或可立的侨州（无地者连县一并授）
 ############################################################
 hd_yiguan_request_qiaozhi_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = request_land_interaction
 	desc = hd_yiguan_request_qiaozhi_interaction_desc
@@ -325,6 +328,7 @@ hd_yiguan_request_qiaozhi_interaction = {
 		scope:recipient = { hd_yiguan_gt_qiaozhi_lord_trigger = { LORD = scope:recipient GENTRY = scope:actor } }
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = hd_yiguan_gt_qiaozhi_nothing_tt
 			OR = {
@@ -436,6 +440,7 @@ hd_yiguan_request_qiaozhi_interaction = {
 # 君主授侨置（君主 → 侨姓廷臣或封臣）
 ############################################################
 hd_yiguan_grant_qiaozhi_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = grant_titles_interaction
 	desc = hd_yiguan_grant_qiaozhi_interaction_desc
@@ -448,6 +453,7 @@ hd_yiguan_grant_qiaozhi_interaction = {
 		scope:actor = { hd_yiguan_gt_qiaozhi_lord_trigger = { LORD = scope:actor GENTRY = scope:recipient } }
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = hd_yiguan_gt_qiaozhi_nothing_tt
 			OR = {
@@ -549,7 +555,7 @@ hd_yiguan_qiaowu_marriage_interaction = {
 	category = interaction_category_diplomacy
 	icon = icon_marriage
 	desc = hd_yiguan_qiaowu_marriage_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	is_shown = {
 		hd_yiguan_active_trigger = yes
@@ -568,6 +574,7 @@ hd_yiguan_qiaowu_marriage_interaction = {
 		NOT = { scope:actor.house = scope:recipient.house }
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = hd_yiguan_gt_qiaowu_no_pair_tt
 			hd_yiguan_gt_qiaowu_pair_exists_trigger = { A = scope:actor B = scope:recipient }
@@ -653,7 +660,8 @@ hd_yiguan_request_office_interaction = {
 	category = interaction_category_vassal
 	icon = council
 	desc = hd_yiguan_request_office_interaction_desc
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 
 	is_shown = {
 		NOT = { scope:recipient = { WJ_ty_managed_appointment_employer = yes } }

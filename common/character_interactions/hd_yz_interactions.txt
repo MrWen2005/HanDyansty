@@ -3,6 +3,7 @@
 # 目标无需同意（敌对行动，auto_accept）；玩家不可被选为远征将（人选列表只收 AI）。
 # AI 不经本互动，改由 yearly_playable_pulse 低频起意（hd_yz_ai_try_effect）：AI 不一定会挑 secondary_recipient、勾 send_option。
 hd_yz_expedition_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	common_interaction = no
 	interface_priority = 40
@@ -21,6 +22,7 @@ hd_yz_expedition_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = hd_yz_tt_one_active
@@ -273,6 +275,7 @@ hd_yz_expedition_interaction = {
 # AI 主公按 ai_accept 决定，应允后按默认档出资；玩家主公收到请求时先定可否，应允后再弹事件选档（也可在事件里回绝）。
 # AI 客将不经本互动，改由 yearly_playable_pulse 低频请缨（hd_yz_ai_kejiang_request_effect）。
 hd_yz_request_expedition_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_laamp
 	common_interaction = no
 	interface_priority = 40
@@ -291,6 +294,7 @@ hd_yz_request_expedition_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = hd_yz_tt_kejiang_ready

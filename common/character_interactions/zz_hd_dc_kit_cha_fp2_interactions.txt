@@ -10,6 +10,7 @@
 # 借兵（出兵受雇）：原版 FP2 契约援助，斗争期在天下之内开放
 ##################################################
 contract_assistance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 15
 	common_interaction = yes
@@ -89,6 +90,7 @@ contract_assistance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			# Cannot demand gold from allies
 			NOT = { is_allied_to = scope:actor }
@@ -657,6 +659,7 @@ contract_assistance_interaction = {
 # 借兵（出钱请援）：原版 FP2 请求契约援助，斗争期在天下之内开放（原版 AI 不使用，保持）
 ##################################################
 request_contract_assistance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 15
 	common_interaction = yes
@@ -756,6 +759,7 @@ request_contract_assistance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   scope:actor = { WJ_contract_assistance_outside_celestial_hegemony = yes }
 		scope:recipient = {
 			# Cannot demand gold from allies
@@ -1135,6 +1139,7 @@ request_contract_assistance_interaction = {
 # 改换门庭（带地投靠）：原版 FP2 讨价效忠，斗争期在天下之内开放
 ##################################################
 bargain_fealty_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	desc = bargain_fealty_interaction_desc
 	interface_priority = 60
@@ -1197,6 +1202,7 @@ bargain_fealty_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = bargain_fealty_interaction_valid_tt

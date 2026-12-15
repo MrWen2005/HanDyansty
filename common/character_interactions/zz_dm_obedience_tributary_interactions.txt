@@ -3,6 +3,7 @@
 #tiger-ignore(file, key=deprecated)
 
 demand_courtier_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	common_interaction = no
 	icon = request_courtier_interaction
@@ -145,6 +146,7 @@ demand_courtier_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = demand_courtier_valid_courtier_tt
 			scope:recipient = {

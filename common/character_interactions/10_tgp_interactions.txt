@@ -1,5 +1,6 @@
 ﻿# Siphon Treasury (scheme)
 celestial_siphon_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	category = interaction_category_hostile
 	send_name = START_SCHEME
@@ -59,6 +60,7 @@ celestial_siphon_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# has to have some treasury to steal from
 		scope:recipient = {
 			treasury > 0
@@ -419,6 +421,7 @@ celestial_siphon_treasury_interaction = {
 
 # Requisition Treasury
 celestial_demand_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	category = interaction_category_vassal
 	send_name = celestial_demand_treasury_interaction_send_name
@@ -463,6 +466,7 @@ celestial_demand_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			treasury > 100
 			NOT = {
@@ -824,6 +828,7 @@ celestial_demand_treasury_interaction = {
 
 # Send Treasury
 celestial_give_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	category = interaction_category_vassal
 	send_name = celestial_give_treasury_interaction_send_name
@@ -850,6 +855,7 @@ celestial_give_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			treasury >= give_treasury_value
 			NOT = { is_at_war_with = scope:recipient }
@@ -1099,6 +1105,7 @@ celestial_give_treasury_interaction = {
 
 # Request Mentorship
 request_mentoring_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = mentor
 	interface_priority = 20
 	category = interaction_category_friendly
@@ -1143,6 +1150,7 @@ request_mentoring_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Cannot be at war
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
@@ -2381,6 +2389,7 @@ request_mentoring_interaction = {
 }
 
 change_career_path_for_family_member_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = tgp_send_to_childrens_examination_interaction
 	interface_priority = 8
@@ -2430,6 +2439,7 @@ change_career_path_for_family_member_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_at_war = no
 		}
@@ -2586,6 +2596,7 @@ change_career_path_for_family_member_interaction = {
 }
 
 send_child_to_examination_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = tgp_send_to_childrens_examination_interaction
 	interface_priority = 8
@@ -2634,6 +2645,7 @@ send_child_to_examination_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			age >= child_exam_min_age
 			custom_tooltip = {
@@ -2828,6 +2840,7 @@ send_child_to_examination_interaction = {
 }
 
 celestial_ask_to_switch_movements_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = scroll_scales
 	category = interaction_category_friendly
 	send_name = celestial_ask_to_switch_movements_interaction_send_name
@@ -2852,6 +2865,7 @@ celestial_ask_to_switch_movements_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# The hegemon can only ask characters not in the pro dynasty movement
 		trigger_if = {
 			limit = {
@@ -4141,6 +4155,7 @@ transfer_huge_gold_amount_to_treasury_interaction = {
 # Influence Career
 # Influence the career of a target character's career - Unlike influence_candidacy_interaction, this increases the general score for a character
 influence_meritorious_career_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = support_candidacy
 	category = interaction_category_succession
 	common_interaction = yes
@@ -4167,6 +4182,7 @@ influence_meritorious_career_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			influence >= 0
 			OR = {
@@ -4786,6 +4802,7 @@ influence_meritorious_career_interaction = {
 
 # Request Treasury Funds
 celestial_request_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	interface_priority = 61
 	category = interaction_category_vassal
@@ -4902,6 +4919,7 @@ celestial_request_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Is not at war with anyone important
 			is_at_war_with_liege = no
@@ -5281,6 +5299,7 @@ celestial_request_treasury_interaction = {
 
 # Request a Commander
 celestial_request_commander_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = request_maa_interaction
 	interface_priority = 58
 	category = interaction_category_vassal
@@ -5323,6 +5342,7 @@ celestial_request_commander_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Is not at war with anyone important
 			is_at_war_with_liege = no
@@ -5680,6 +5700,7 @@ celestial_request_commander_interaction = {
 
 # Request Examination Support
 celestial_request_examination_support_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = provincial_examination
 	interface_priority = 57
 	category = interaction_category_vassal
@@ -5713,6 +5734,7 @@ celestial_request_examination_support_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { NOT = { government_has_flag = government_is_celestial } }
 		scope:actor = {
 			# Is not at war with anyone important
@@ -6069,6 +6091,7 @@ celestial_request_examination_support_interaction = {
 # Minister actions
 # Have Military Governor Join War
 celestial_send_military_aid_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_soldier_survivor
 	interface_priority = 70
 	category = interaction_category_vassal
@@ -6126,6 +6149,7 @@ celestial_send_military_aid_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = celestial_request_military_aid_no_military_governors_desc
 			scope:recipient.top_liege = {
@@ -6432,6 +6456,7 @@ celestial_send_military_aid_interaction = {
 
 # Designate Favored Minister
 set_favored_minister_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_boost_efficiency
 	interface_priority = 61
 	category = interaction_category_vassal
@@ -6455,6 +6480,7 @@ set_favored_minister_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Is not at war with anyone important
 			NOT = { is_at_war_with = scope:recipient }
@@ -6577,6 +6603,7 @@ set_favored_minister_interaction = {
 
 # Movement Power Change (scheme)
 celestial_movement_power_promote_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_promote
 	category = interaction_category_diplomacy
 	send_name = START_SCHEME
@@ -6630,6 +6657,7 @@ celestial_movement_power_promote_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = celestial_movement_power_promote
@@ -6837,6 +6865,7 @@ celestial_movement_power_promote_interaction = {
 
 # Movement Power Change (scheme)
 celestial_movement_power_slander_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_slander
 	category = interaction_category_diplomacy
 	send_name = START_SCHEME
@@ -6892,6 +6921,7 @@ celestial_movement_power_slander_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = celestial_movement_power_slander
@@ -7099,6 +7129,8 @@ celestial_movement_power_slander_interaction = {
 
 # Dismiss your Disciple - for Player only
 break_with_disciple = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_cross
 	interface_priority = 50
 	category = interaction_category_hostile
@@ -7129,6 +7161,8 @@ break_with_disciple = {
 }
 
 break_with_elder = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_cross
 	interface_priority = 50
 	category = interaction_category_hostile
@@ -7220,6 +7254,7 @@ break_with_elder = {
 }
 
 find_elder_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = find_elder_interaction
 	interface_priority = 50
 	category = interaction_category_friendly
@@ -7251,6 +7286,7 @@ find_elder_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = find_elder_no_eligible_character
 			scope:recipient = {
@@ -7561,6 +7597,8 @@ find_elder_interaction = {
 }
 # Make a Request to Elder/Movement Leader
 celestial_request_elders_support_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_befriend
 	interface_priority = 50
 	category = interaction_category_friendly
@@ -8976,6 +9014,7 @@ request_great_project_contribution_interaction = {
 }
 
 tgp_mandala_send_missionary_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = religious
 	category = interaction_category_vassal
 	send_name = SEND_MISSIONARY
@@ -8997,6 +9036,7 @@ tgp_mandala_send_missionary_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Cannot be at war
 		NOT = {
 			scope:actor = { is_at_war_with = scope:recipient }
@@ -9260,6 +9300,7 @@ tgp_mandala_send_missionary_interaction = {
 
 # Force Ceremonial Abdication
 force_abdication_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = force_abdication
 	common_interaction = no
 	interface_priority = 135
@@ -9312,6 +9353,7 @@ force_abdication_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_available_adult = yes
 			is_incapable = no
@@ -9989,6 +10031,7 @@ create_ceremonial_claimant_faction_against_interaction = {
 ##################
 
 coup_ceremonial_liege_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_claim_throne
 	category = interaction_category_hostile
 	interface_priority = 10
@@ -10006,6 +10049,7 @@ coup_ceremonial_liege_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = coup_ceremonial_liege
@@ -10153,6 +10197,7 @@ coup_ceremonial_liege_interaction = {
 
 # Secretary Director ability to change their own mandates
 diarch_set_own_mandate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_entrench_regency
 	interface_priority = 50
 	category = interaction_category_diarch
@@ -10165,6 +10210,7 @@ diarch_set_own_mandate_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			has_diarchy_active_parameter = unlock_diarch_set_own_mandate_interaction
 		}
@@ -10217,6 +10263,7 @@ diarch_set_own_mandate_interaction = {
 
 # Secretary Director trains knights - basically a copy of task_contract_train_knight_interaction
 diarch_train_knight_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	interface_priority = 120
 	common_interaction = yes
@@ -10234,6 +10281,7 @@ diarch_train_knight_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 			scope:actor.liege = {
 				has_active_mandate = promote_might
 			}
@@ -10304,6 +10352,7 @@ diarch_train_knight_interaction = {
 
 #Landless administrative can change top liege 
 landless_admin_switch_non_admin_top_liege_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_liege
 	interface_priority = 50
 	category = interaction_category_vassal
@@ -10340,6 +10389,7 @@ landless_admin_switch_non_admin_top_liege_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -10647,6 +10697,7 @@ landless_admin_switch_non_admin_top_liege_interaction = {
 }
 
 censor_find_secrets_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = secret
 	interface_priority = 50
 	category = interaction_category_hostile
@@ -10694,6 +10745,7 @@ censor_find_secrets_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 		}
@@ -10748,6 +10800,7 @@ censor_find_secrets_interaction = {
 }
 
 celestial_extinguish_noble_family_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = extinguish_noble_family
 	category = interaction_category_prison
 	common_interaction = yes
@@ -10798,6 +10851,7 @@ celestial_extinguish_noble_family_interaction = {
 	highlighted_reason = HIGHLIGHTED_HAS_EXECUTION_REASON
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   WJ_ty_private_extinguish_allowed = yes
 		scope:recipient = { NOT = { has_strong_hook = scope:actor } }
 		scope:recipient = {
@@ -11107,6 +11161,7 @@ celestial_extinguish_noble_family_interaction = {
 }
 
 pay_treasury_debt_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_imperial_treasury
 	category = interaction_category_vassal
 	common_interaction = no
@@ -11153,6 +11208,7 @@ pay_treasury_debt_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { treasury <= 0 }
 		scope:actor = {
 			treasury >= {

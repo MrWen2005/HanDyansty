@@ -9,6 +9,7 @@
 # ============================================================================
 
 send_child_to_examination_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = tgp_send_to_childrens_examination_interaction
 	interface_priority = 8
@@ -61,6 +62,7 @@ send_child_to_examination_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			age >= child_exam_min_age
 			custom_tooltip = {

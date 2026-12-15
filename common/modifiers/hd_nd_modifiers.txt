@@ -1,0 +1,305 @@
+﻿# 更多自然灾害（hd_nd）县修正：轻 1 / 中 2 / 重 3。数值见 docs/更多自然灾害_设计_2026-12-14.md §6。
+# 骨架照原版 1.21 common/modifiers/10_tgp_natural_disasters_modifiers.txt 的地震修正。
+
+# 野火
+hd_nd_bushfire_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.35
+	build_speed = 0.3
+	holding_build_speed = 0.3
+	control_baseline_add = -5
+	monthly_control_change_when_above_baseline_add = -0.25
+	popular_opinion_add = -15
+	supply_limit_mult = -0.3
+	travel_danger = 15
+}
+
+hd_nd_bushfire_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.5
+	build_speed = 0.4
+	holding_build_speed = 0.4
+	control_baseline_add = -10
+	monthly_control_change_when_above_baseline_add = -0.4
+	popular_opinion_add = -20
+	supply_limit_mult = -0.4
+	travel_danger = 25
+}
+
+hd_nd_bushfire_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.65
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -15
+	monthly_control_change_when_above_baseline_add = -0.6
+	epidemic_resistance = -3
+	popular_opinion_add = -25
+	supply_limit_mult = -0.5
+	travel_danger = 35
+}
+
+# 山崩
+hd_nd_landslide_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.2
+	build_speed = 0.4
+	holding_build_speed = 0.4
+	control_baseline_add = -5
+	monthly_control_change_when_above_baseline_add = -0.25
+	epidemic_resistance = -3
+	popular_opinion_add = -15
+	supply_limit_mult = -0.3
+	travel_danger = 25
+}
+
+hd_nd_landslide_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.3
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -8
+	monthly_control_change_when_above_baseline_add = -0.4
+	epidemic_resistance = -3
+	popular_opinion_add = -20
+	supply_limit_mult = -0.4
+	travel_danger = 35
+}
+
+hd_nd_landslide_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.4
+	build_speed = 0.6
+	holding_build_speed = 0.6
+	control_baseline_add = -12
+	monthly_control_change_when_above_baseline_add = -0.6
+	epidemic_resistance = -6
+	popular_opinion_add = -25
+	supply_limit_mult = -0.5
+	travel_danger = 45
+}
+
+# 雪灾
+hd_nd_snowstorm_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.3
+	trade_good_meat_production_mult = -0.2
+	trade_good_cheese_production_mult = -0.2
+	build_speed = 0.4
+	holding_build_speed = 0.4
+	control_baseline_add = -5
+	monthly_control_change_when_above_baseline_add = -0.25
+	epidemic_resistance = -6
+	popular_opinion_add = -15
+	supply_limit_mult = -0.5
+	travel_danger = 20
+}
+
+hd_nd_snowstorm_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.4
+	trade_good_meat_production_mult = -0.35
+	trade_good_cheese_production_mult = -0.35
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -10
+	monthly_control_change_when_above_baseline_add = -0.4
+	epidemic_resistance = -9
+	popular_opinion_add = -20
+	supply_limit_mult = -0.7
+	travel_danger = 30
+}
+
+hd_nd_snowstorm_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.5
+	trade_good_meat_production_mult = -0.5
+	trade_good_cheese_production_mult = -0.5
+	build_speed = 0.6
+	holding_build_speed = 0.6
+	control_baseline_add = -15
+	monthly_control_change_when_above_baseline_add = -0.6
+	epidemic_resistance = -12
+	popular_opinion_add = -25
+	supply_limit_mult = -0.9
+	travel_danger = 40
+}
+
+# 沙暴
+hd_nd_sandstorm_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.25
+	build_speed = 0.3
+	holding_build_speed = 0.3
+	control_baseline_add = -5
+	monthly_control_change_when_above_baseline_add = -0.25
+	epidemic_resistance = -3
+	popular_opinion_add = -15
+	supply_limit_mult = -0.4
+	travel_danger = 30
+}
+
+hd_nd_sandstorm_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.35
+	build_speed = 0.4
+	holding_build_speed = 0.4
+	control_baseline_add = -10
+	monthly_control_change_when_above_baseline_add = -0.4
+	epidemic_resistance = -6
+	popular_opinion_add = -20
+	supply_limit_mult = -0.6
+	travel_danger = 45
+}
+
+hd_nd_sandstorm_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.45
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -15
+	monthly_control_change_when_above_baseline_add = -0.6
+	epidemic_resistance = -9
+	popular_opinion_add = -25
+	supply_limit_mult = -0.8
+	travel_danger = 60
+}
+
+# 雪崩
+hd_nd_avalanche_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.2
+	build_speed = 0.3
+	holding_build_speed = 0.3
+	control_baseline_add = -5
+	monthly_control_change_when_above_baseline_add = -0.2
+	popular_opinion_add = -10
+	supply_limit_mult = -0.4
+	travel_danger = 30
+}
+
+hd_nd_avalanche_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.3
+	build_speed = 0.4
+	holding_build_speed = 0.4
+	control_baseline_add = -8
+	monthly_control_change_when_above_baseline_add = -0.3
+	popular_opinion_add = -15
+	supply_limit_mult = -0.5
+	travel_danger = 40
+}
+
+hd_nd_avalanche_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.4
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -10
+	monthly_control_change_when_above_baseline_add = -0.4
+	popular_opinion_add = -20
+	supply_limit_mult = -0.6
+	travel_danger = 50
+}
+
+# 沿海地震
+hd_nd_coastal_earthquake_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.35
+	build_speed = 0.4
+	holding_build_speed = 0.4
+	control_baseline_add = -5
+	monthly_control_change_when_above_baseline_add = -0.25
+	epidemic_resistance = -6
+	popular_opinion_add = -20
+	supply_limit_mult = -0.4
+	travel_danger = 20
+}
+
+hd_nd_coastal_earthquake_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.45
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -10
+	monthly_control_change_when_above_baseline_add = -0.4
+	epidemic_resistance = -9
+	popular_opinion_add = -25
+	supply_limit_mult = -0.5
+	travel_danger = 30
+}
+
+hd_nd_coastal_earthquake_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.6
+	build_speed = 0.6
+	holding_build_speed = 0.6
+	control_baseline_add = -15
+	monthly_control_change_when_above_baseline_add = -0.6
+	epidemic_resistance = -12
+	popular_opinion_add = -30
+	supply_limit_mult = -0.7
+	travel_danger = 40
+}
+
+# 火山
+hd_nd_volcanic_eruption_1_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.4
+	build_speed = 0.5
+	holding_build_speed = 0.5
+	control_baseline_add = -10
+	monthly_control_change_when_above_baseline_add = -0.4
+	epidemic_resistance = -6
+	popular_opinion_add = -25
+	supply_limit_mult = -0.5
+	travel_danger = 30
+}
+
+hd_nd_volcanic_eruption_2_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.55
+	build_speed = 0.7
+	holding_build_speed = 0.7
+	control_baseline_add = -15
+	monthly_control_change_when_above_baseline_add = -0.6
+	epidemic_resistance = -9
+	popular_opinion_add = -30
+	supply_limit_mult = -0.7
+	travel_danger = 45
+}
+
+hd_nd_volcanic_eruption_3_county_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -5
+	trade_category_all_production_mult = -0.7
+	build_speed = 0.9
+	holding_build_speed = 0.9
+	control_baseline_add = -20
+	monthly_control_change_when_above_baseline_add = -0.8
+	epidemic_resistance = -12
+	popular_opinion_add = -40
+	supply_limit_mult = -0.9
+	travel_danger = 60
+}
+

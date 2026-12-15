@@ -1,0 +1,83 @@
+﻿# 权臣（hd_qc，2026-12-14）：三档文字。作用域：权臣（故事主人）。数值不向玩家显示，只给这三档。
+# 用法：事件里 [hd_qc_minister.Custom('HdQcPowerState')]；故事窗口里 [Story.GetOwner.Custom('HdQcPowerState')]。
+
+# 权势
+HdQcPowerState = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_qc
+				hd_qc_st_tier_trigger = { VAR = hd_qc_power TIER = high LOW = hd_qc_power_low_line HIGH = hd_qc_power_high_line }
+			}
+		}
+		localization_key = hd_qc_cl_power_high
+	}
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_qc
+				hd_qc_st_tier_trigger = { VAR = hd_qc_power TIER = low LOW = hd_qc_power_low_line HIGH = hd_qc_power_high_line }
+			}
+		}
+		localization_key = hd_qc_cl_power_low
+	}
+	text = {
+		fallback = yes
+		localization_key = hd_qc_cl_power_mid
+	}
+}
+
+# 人望
+HdQcReputeState = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_qc
+				hd_qc_st_tier_trigger = { VAR = hd_qc_repute TIER = high LOW = hd_qc_repute_low_line HIGH = hd_qc_repute_high_line }
+			}
+		}
+		localization_key = hd_qc_cl_repute_great
+	}
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_qc
+				hd_qc_st_tier_trigger = { VAR = hd_qc_repute TIER = low LOW = hd_qc_repute_low_line HIGH = hd_qc_repute_high_line }
+			}
+		}
+		localization_key = hd_qc_cl_repute_low
+	}
+	text = {
+		fallback = yes
+		localization_key = hd_qc_cl_repute_mid
+	}
+}
+
+# 君主的忌恨
+HdQcGrudgeState = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_qc
+				hd_qc_st_tier_trigger = { VAR = hd_qc_grudge TIER = high LOW = hd_qc_grudge_low_line HIGH = hd_qc_grudge_high_line }
+			}
+		}
+		localization_key = hd_qc_cl_grudge_high
+	}
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_qc
+				hd_qc_st_tier_trigger = { VAR = hd_qc_grudge TIER = low LOW = hd_qc_grudge_low_line HIGH = hd_qc_grudge_high_line }
+			}
+		}
+		localization_key = hd_qc_cl_grudge_low
+	}
+	text = {
+		fallback = yes
+		localization_key = hd_qc_cl_grudge_mid
+	}
+}

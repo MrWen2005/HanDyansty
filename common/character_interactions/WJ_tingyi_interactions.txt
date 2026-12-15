@@ -11,6 +11,8 @@
 }
 
 WJ_ty_route_pardon_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  desc = WJ_ty_route_pardon_interaction_desc
  category = interaction_category_vassal icon = icon_contract_modification_single
  needs_confirmation = { always = no } auto_accept = yes
@@ -32,6 +34,8 @@ WJ_ty_route_pardon_interaction = {
  ai_will_do = { base = 0 }
 }
 WJ_ty_route_request_pardon_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+ is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  desc = WJ_ty_route_request_pardon_interaction_desc
  category = interaction_category_vassal icon = icon_contract_modification_single
  needs_confirmation = { always = no } auto_accept = yes
@@ -77,6 +81,7 @@ WJ_ty_route_arrest_interaction = {
 # Current native imprisonment, narrowly gated for Han. Keep the other native prison interactions loaded.
 # Source: native game/common/character_interactions/00_prison_interactions.txt, imprison_interaction.
 imprison_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 120
 	common_interaction = yes
 	icon = prison
@@ -216,6 +221,7 @@ imprison_interaction = {
 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
  WJ_ty_private_imprison_allowed = yes
  trigger_if = { limit = { WJ_ty_justice_warrant = no }
 		scope:puppet_or_actor = {

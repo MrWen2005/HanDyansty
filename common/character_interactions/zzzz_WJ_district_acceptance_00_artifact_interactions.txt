@@ -9,7 +9,7 @@ challenge_for_artifact_interaction = {
 	ai_max_reply_days = 0
 	popup_on_receive = yes
 	pause_on_receive = yes
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	can_send_despite_rejection = yes
 	desc = challenge_for_artifact_interaction_desc
 
@@ -51,6 +51,7 @@ challenge_for_artifact_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		rival_single_combat_shown_and_not_invalid_trigger = yes
 		scope:recipient = { can_start_single_combat_trigger = yes }
 		scope:recipient = {
@@ -772,7 +773,7 @@ demand_artifact_interaction = {
 	category = interaction_category_diplomacy
 	common_interaction = yes
 	interface_priority = 60
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	desc = demand_artifact_interaction_desc
 	icon = artisan_inspiration
 
@@ -875,6 +876,7 @@ demand_artifact_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		
 		scope:puppet_or_actor = {
 			NOT = {
@@ -1566,6 +1568,7 @@ demand_artifact_interaction = {
 }
 
 gift_artifact_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	common_interaction = no
 	interface_priority = 30
@@ -1654,6 +1657,7 @@ gift_artifact_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# needs to have an artifact to give away
 		scope:actor = {
 			NOT = {

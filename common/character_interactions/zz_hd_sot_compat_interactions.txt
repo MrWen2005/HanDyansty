@@ -1,0 +1,134 @@
+﻿# 学派与主 mod 系统对接（第四期乙）：太学立博士。须与学派 mod 同开
+# 照学派 mod 征辟互动（sot_summon_interaction）写；区别是只有太学持有者可用，用意是立官学
+
+hd_sot_compat_libo_shi_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = council
+	category = interaction_category_diplomacy
+	desc = hd_sot_compat_libo_shi_interaction_desc
+	cooldown_against_recipient = { years = 5 }
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:actor = { hd_sot_compat_taixue_holder_trigger = yes }
+		scope:recipient = {
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+			OR = {
+				any_liege_or_above = { this = scope:actor }
+				is_foreign_court_or_pool_guest_of = scope:actor
+				is_courtier_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		custom_tooltip = {
+			text = sot_summon_no_position_tt
+			scope:actor = { hd_sot_e_ruler_has_vacancy_trigger = yes }
+		}
+		custom_tooltip = {
+			text = sot_summon_no_candidate_tt
+			scope:recipient = {
+				OR = {
+					sot_p2_summon_candidate_trigger = yes
+					any_held_title = {
+						has_title_law = sot_school_elective_succession_law
+						any_claimant = {
+							is_alive = yes
+							sot_p2_summon_candidate_trigger = yes
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_summon_banned_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					NOT = {
+						is_target_in_variable_list = {
+							name = sot_banned_by
+							target = scope:actor
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			save_scope_as = sot_ruler
+			add_prestige = minor_prestige_gain
+		}
+		scope:recipient = {
+			sot_master_setup_effect = yes
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_sot_compat_libo_shi_effect_tt
+		hd_sot_e_establish_official_effect = yes
+	}
+
+	ai_accept = {
+		base = 30
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 1
+			step = 5
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_summon_ambitious
+			scope:recipient = {
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+				}
+			}
+			add = 20
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_summon_content
+			scope:recipient = {
+				OR = {
+					has_trait = content
+					has_trait = humble
+				}
+			}
+			add = -15
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 60
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 30
+			scope:actor = {
+				opinion = {
+					target = scope:recipient
+					value >= 20
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { learning >= 15 }
+		}
+		modifier = {
+			factor = 0
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+	}
+}

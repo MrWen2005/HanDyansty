@@ -1,0 +1,83 @@
+﻿# 立储纷争（hd_lc，2026-12-14）：故事窗口与事件用的三档文字。作用域：君主（故事主人）。
+# 用法：[hd_lc_ruler.Custom('HdLcPowerState')]；故事窗口里 [Story.GetOwner.Custom('HdLcPowerState')]。
+
+# 两方声势
+HdLcPowerState = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_lc
+				hd_lc_st_power_tier_trigger = { TIER = elder_ahead }
+			}
+		}
+		localization_key = hd_lc_cl_power_elder_ahead
+	}
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_lc
+				hd_lc_st_power_tier_trigger = { TIER = rival_ahead }
+			}
+		}
+		localization_key = hd_lc_cl_power_rival_ahead
+	}
+	text = {
+		fallback = yes
+		localization_key = hd_lc_cl_power_even
+	}
+}
+
+# 君主倾向（含糊说法）
+HdLcFavorState = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_lc
+				hd_lc_st_favor_tier_trigger = { TIER = elder }
+			}
+		}
+		localization_key = hd_lc_cl_favor_elder
+	}
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_lc
+				hd_lc_st_favor_tier_trigger = { TIER = rival }
+			}
+		}
+		localization_key = hd_lc_cl_favor_rival
+	}
+	text = {
+		fallback = yes
+		localization_key = hd_lc_cl_favor_none
+	}
+}
+
+# 朝局紧张度
+HdLcTensionState = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_lc
+				hd_lc_st_tension_tier_trigger = { TIER = high }
+			}
+		}
+		localization_key = hd_lc_cl_tension_high
+	}
+	text = {
+		trigger = {
+			any_owned_story = {
+				type = story_hd_lc
+				hd_lc_st_tension_tier_trigger = { TIER = mid }
+			}
+		}
+		localization_key = hd_lc_cl_tension_mid
+	}
+	text = {
+		fallback = yes
+		localization_key = hd_lc_cl_tension_low
+	}
+}

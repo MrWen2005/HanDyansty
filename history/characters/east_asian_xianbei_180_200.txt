@@ -52,36 +52,13 @@ mu_rong_mo_hu_ba={
 	}
 }
 
-##### 【拓拔檀石槐】
-tuo_ba_tan_shi_huai={
-	name="uuii_book_tuo_ba_tan_shi_huai_name" #拔檀石槐
-	trait = historical_character
-	dynasty_house="dai_tuoba"
-	culture="xianbei"
-	rite="tengri_pagan"
-	diplomacy="4"
-	martial="8"
-	stewardship="5"
-	intrigue="8"
-	learning="8"
-	prowess="7"
-	health=5.5
-	
-	 
-	135.7.1={
-		birth=yes
-	}
-	181.7.1={
-		death=yes
-	}
-}
 
 ##### 【拓拔和连】
 tuo_ba_he_lian={
 	name="uuii_book_tuo_ba_he_lian_name" #拔和连
 	trait = historical_character
 	dynasty_house="dai_tuoba"
-	father="tuo_ba_tan_shi_huai"
+	father="tan_shi_huai" # 2026-12-14 160 剧本改：原指重复条目 tuo_ba_tan_shi_huai（已删）
 	culture="xianbei"
 	rite="tengri_pagan"
 	diplomacy="6"

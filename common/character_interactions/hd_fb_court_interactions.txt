@@ -4,6 +4,7 @@
 # 结算时才记冷却（同原流程，选「作罢」不耗冷却）。AI 君主不走本互动，由年度流程 hd_fb_court_yearly 处理。
 
 hd_fb_court_demand_loyalty_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_hostile
 	desc = hd_fb_court_demand_loyalty_interaction_desc
@@ -25,6 +26,7 @@ hd_fb_court_demand_loyalty_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		custom_description = {
 			text = hd_fb_court_loyalty_not_locked_cd

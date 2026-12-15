@@ -1,4 +1,4 @@
-﻿# Synced from CK3 1.20.0.3. The only intentional changes are documented obedience / state_faith rules.
+﻿# Synced from CK3 1.20.0.3. Intentional changes: state_faith rules; 2026-12-14 obedience kept only for nomad / steppe_admin (vanilla), others use hd_qx relations.
 ### Brief: feudal_government
 #
 # This is referenced in code
@@ -10,7 +10,7 @@ feudal_government = {
 		dynasty_named_realms = yes
 		legitimacy = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 		distribution_trade_routes = yes # 1.21.1: moved from flags
 	}
 
@@ -77,7 +77,7 @@ republic_government = {
 	required_county_holdings = { city_holding castle_holding church_holding }
 	government_rules = {
 		inherit_from_dynastic_government = no
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 		create_cadet_branches = yes
 		rulers_should_have_dynasty = yes
 		landless_playable = yes
@@ -164,7 +164,7 @@ clan_government = {
 		dynasty_named_realms = yes
 		always_use_patronym = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 	}
 
 	royal_court = any
@@ -265,7 +265,7 @@ tribal_government = {
 		legitimacy = yes
 		always_use_patronym = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 		affected_by_prosperity = no
 	}
 
@@ -345,7 +345,7 @@ wanua_government = { # "Wanua"
 		regiments_use_barter_goods_as_gold = yes
 		barter = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 		affected_by_prosperity = no
 	}
 
@@ -567,7 +567,7 @@ administrative_government = {
 		treasury_vassal_development = yes
 		replace_gold_cost_by_treasury = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 	}
 
 	royal_court = any
@@ -932,7 +932,7 @@ celestial_government = {
 
 	government_rules = {
 		state_faith = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 		create_cadet_branches = yes
 		rulers_should_have_dynasty = yes
 		dynasty_named_realms = no
@@ -1106,7 +1106,7 @@ mandala_government = {
 		count_tributaries_for_title_requirements = yes
 		radiance = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 	}
 
 	royal_court = any
@@ -1447,7 +1447,7 @@ meritocratic_government = { # e.g. Korea, Dai Viet
 		deny_powerful_vassal = yes
 		disable_regnal_numbers = yes
 		allow_accolades = yes
-		obedience = yes
+		# obedience = yes # 2026-12-14 人际关系大修包 A：汉地政体关掉忠顺，改用亲信（hd_qx）；游牧、草原行政保留
 	}
 
 	royal_court = any

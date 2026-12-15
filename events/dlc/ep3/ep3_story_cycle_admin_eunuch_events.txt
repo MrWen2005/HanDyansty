@@ -613,11 +613,12 @@ ep3_story_cycle_admin_eunuch.1001 = {
 				}
 			}
 			create_noble_family_effect = { GOVERNMENT_GIVER = scope:family_head }
+			# 2026-12-14 按原版 1.21 同步：旧副本写死行政制，天朝下的宦官家族会被改成行政制
 			if = {
 				limit = {
-					NOT = { government_has_flag = government_is_administrative }
+					NOT = { government_has_mechanic = administrative }
 				}
-				hidden_effect = { change_government = administrative_government }
+				hidden_effect = { change_government = root.government_type }
 			}
 		}
 		every_in_list = {

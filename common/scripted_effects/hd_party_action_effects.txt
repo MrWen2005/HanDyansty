@@ -193,6 +193,10 @@ hd_party_game_start_effect = {
 		limit = { hd_party_is_184_start_trigger = yes }
 		hd_party_184_setup_identities_effect = yes
 	}
+	if = {	# 2026-12-14 160 剧本：五侯、外戚邓氏、陈蕃、李膺、段颎（zz_hd_160_startup_effects.txt）
+		limit = { game_start_date = 160.1.26 }
+		hd_160_party_setup_identities_effect = yes
+	}
 	situation:dynastic_cycle ?= {
 		situation_participant_group:hegemon_ruler = {
 			every_situation_group_participant = {
@@ -224,6 +228,10 @@ hd_party_game_start_stage2_effect = {
 	if = {
 		limit = { hd_party_is_184_start_trigger = yes }
 		title:h_china.holder = { hd_party_184_setup_court_effect = yes }
+	}
+	if = {	# 2026-12-14 160 剧本
+		limit = { game_start_date = 160.1.26 }
+		title:h_china.holder ?= { hd_160_party_setup_court_effect = yes }
 	}
 	# 开局立即结算一次（年度流程本身还会在 60 天内再结算一次）
 	every_in_list = {

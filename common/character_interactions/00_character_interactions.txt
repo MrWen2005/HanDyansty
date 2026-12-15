@@ -1,6 +1,7 @@
 ﻿# Add general actions here, if any.
 
 offer_vassalization_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_vassal
 
@@ -95,6 +96,7 @@ offer_vassalization_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			trigger_if = {
 				limit = {
@@ -247,11 +249,11 @@ offer_vassalization_interaction = {
 			add = 20
 		}
 
-		# OBEDIENCE
+		# OBEDIENCE（2026-12-14 人际关系大修包 A：改为亲信/原版忠顺统一判定）
 		modifier = {
-			desc = obedient_interaction_reason
+			desc = hd_qx_loyal_interaction_reason
 			trigger = {
-				is_obedient_to = scope:actor
+				hd_qx_loyal_to_trigger = { TARGET = scope:actor }
 			}
 			add = 20
 		}
@@ -1437,6 +1439,7 @@ offer_vassalization_interaction = {
 	}
 }
 offer_fealty_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_liege
 
@@ -1468,6 +1471,7 @@ offer_fealty_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -2029,6 +2033,7 @@ force_vote_in_succession_election_interaction = {
 }
 
 set_primary_spouse_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	desc = set_primary_spouse_interaction_desc
 	icon = icon_marriage
@@ -2042,6 +2047,7 @@ set_primary_spouse_interaction = {
 		scope:actor.primary_spouse != scope:recipient
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			NOT = {
 				has_trait = incapable
@@ -2195,6 +2201,7 @@ set_primary_spouse_interaction = {
 }
 
 grant_independence_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	force_notification = yes
 	greeting = positive
@@ -2224,6 +2231,7 @@ grant_independence_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		NOT = { scope:puppet_or_actor = { is_at_war_with = scope:recipient } }
 		scope:puppet_or_actor = {
 			top_liege = this
@@ -2544,6 +2552,7 @@ grant_independence_interaction = {
 }
 
 expose_secret_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 120
 	common_interaction = no
 	category = interaction_category_hostile
@@ -2564,6 +2573,7 @@ expose_secret_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 	}
 
 	on_accept = {

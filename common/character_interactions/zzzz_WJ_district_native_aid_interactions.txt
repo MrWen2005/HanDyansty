@@ -1,6 +1,7 @@
 ﻿# Native 10_tgp_interactions military aid only. Restore native entries removed by main mod.
 # Keep vanilla cost, letters, native picker and multi-war effects. Added district access guards.
 celestial_request_military_aid_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_soldier_survivor
 	interface_priority = 60
 	category = interaction_category_vassal
@@ -78,6 +79,7 @@ celestial_request_military_aid_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   WJ_zw_request_aid_valid = yes
   custom_tooltip = {
    text = WJ_dd_central_route_tt
@@ -502,6 +504,7 @@ celestial_request_military_aid_interaction = {
 }
 
 celestial_send_military_aid_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_soldier_survivor
 	interface_priority = 70
 	category = interaction_category_vassal
@@ -570,6 +573,7 @@ celestial_send_military_aid_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
   WJ_zw_send_aid_valid = yes
 		custom_tooltip = {
 			text = celestial_request_military_aid_no_military_governors_desc

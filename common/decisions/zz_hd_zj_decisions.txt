@@ -1,0 +1,174 @@
+﻿# 160 剧本「张角线」决议（hd_zj_）。实施记录 docs/160剧本_实施记录_4_张角线.md。
+# 四个决议都只给玩家：电脑的受书、传道、起事由事件与月脉冲驱动（hd_zj_monthly_effect），结果稳定，所以 ai_check_interval = 0。
+
+# T1 缓行之后再受太平经
+hd_zj_shoushu_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	decision_group_type = adventurer
+	desc = hd_zj_shoushu_decision_desc
+	selection_tooltip = hd_zj_shoushu_decision_tooltip
+	confirm_text = hd_zj_shoushu_decision_confirm
+	sort_order = 210
+
+	is_shown = {
+		game_start_date = 160.1.26
+		has_character_flag = hd_zj_deferred
+		NOT = { exists = global_var:hd_zj_founded }
+		title:d_hd_yellow_turbans.holder ?= this
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	effect = {
+		custom_tooltip = hd_zj_found_tt
+		hidden_effect = { hd_zj_found_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_will_do = { base = 0 }
+}
+
+# T2 符水治病：营地所在的县（或其邻县）改奉太平道，成败看当地民心、控制度、灾疫
+hd_zj_fushui_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	decision_group_type = adventurer
+	desc = hd_zj_fushui_decision_desc
+	selection_tooltip = hd_zj_fushui_decision_tooltip
+	confirm_text = hd_zj_fushui_decision_confirm
+	sort_order = 211
+	cooldown = { months = 1 }
+
+	is_shown = {
+		game_start_date = 160.1.26
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+		government_has_flag = government_is_landless_adventurer
+	}
+	is_valid = {
+		has_realm_law = camp_purpose_hd_zj_chuandao
+		custom_tooltip = {
+			text = hd_zj_fushui_target_tt
+			hd_zj_has_fushui_target_trigger = yes
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { piety = 25 }
+
+	effect = {
+		custom_tooltip = hd_zj_fushui_effect_tt
+		hidden_effect = { hd_zj_fushui_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_will_do = { base = 0 }
+}
+
+# T2 遣弟子传道：派营中弟子去营地周边的县，两到四个月后回报
+hd_zj_dizi_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+	}
+	decision_group_type = adventurer
+	desc = hd_zj_dizi_decision_desc
+	selection_tooltip = hd_zj_dizi_decision_tooltip
+	confirm_text = hd_zj_dizi_decision_confirm
+	sort_order = 212
+	cooldown = { months = 2 }
+
+	is_shown = {
+		game_start_date = 160.1.26
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+		government_has_flag = government_is_landless_adventurer
+	}
+	is_valid = {
+		has_realm_law = camp_purpose_hd_zj_chuandao
+		custom_tooltip = {
+			text = hd_zj_dizi_disciple_tt
+			hd_zj_has_disciple_trigger = yes
+		}
+		custom_tooltip = {
+			text = hd_zj_dizi_target_tt
+			domicile ?= {
+				domicile_location ?= {
+					county ?= {
+						any_neighboring_county = {
+							OR = {
+								hd_zj_convertible_county_trigger = yes
+								any_neighboring_county = { hd_zj_convertible_county_trigger = yes }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { gold = 20 }
+
+	effect = {
+		custom_tooltip = hd_zj_dizi_effect_tt
+		hidden_effect = { hd_zj_dizi_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_will_do = { base = 0 }
+}
+
+# T4 甲子起事（苍天已死）
+hd_zj_qishi_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/independent.dds"
+	}
+	decision_group_type = adventurer
+	desc = hd_zj_qishi_decision_desc
+	selection_tooltip = hd_zj_qishi_decision_tooltip
+	confirm_text = hd_zj_qishi_decision_confirm
+	sort_order = 213
+
+	is_shown = {
+		game_start_date = 160.1.26
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = hd_zj_qishi_county_tt
+			hd_zj_tpd_county_count_value >= hd_zj_rise_county_min_value
+		}
+		custom_tooltip = {
+			text = hd_zj_qishi_fang_tt
+			hd_zj_fang_count_value >= hd_zj_rise_fang_min_value
+		}
+		custom_tooltip = {
+			text = hd_zj_qishi_emperor_tt
+			exists = title:h_china.holder
+			title:h_china.holder = {
+				is_alive = yes
+				NOT = { this = root }
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	effect = {
+		custom_tooltip = hd_zj_qishi_effect_tt
+		hidden_effect = { trigger_event = hd_zj.0402 }
+	}
+
+	ai_check_interval = 0
+	ai_will_do = { base = 0 }
+}

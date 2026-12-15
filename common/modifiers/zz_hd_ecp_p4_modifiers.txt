@@ -1,0 +1,71 @@
+﻿# 「帝国的危机」崩溃路径 P4 宗室内战与外族入主（hd_ecp_p4_）与余波（hd_ecp_after_）：人物与县修正。2026-12-14。
+# 事件见 events/zz_hd_ecp_p4_events.txt、events/zz_hd_ecp_aftermath_events.txt。
+
+############################################################
+# P4 人物修正
+############################################################
+
+# 秉政之王：入京主持朝政的宗王（4012 入京，5 年；4003 天子转助另一王时摘掉）
+hd_ecp_p4_bingzheng_modifier = {
+	icon = diplomacy_positive
+	monthly_prestige = 1
+	diplomacy = 2
+	dynasty_opinion = -10
+}
+
+# 拥兵自固：据守封国、厉兵秣马的宗王（4012，5 年）
+hd_ecp_p4_yongbing_modifier = {
+	icon = martial_positive
+	levy_size = 0.15
+	levy_reinforcement_rate = 0.25
+}
+
+# 奉诏勤王：得天子密诏、起兵讨秉政之王的宗王（4002，3 年）
+hd_ecp_p4_qinwang_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+	monthly_prestige = 0.5
+}
+
+# 交通异族：被天子宣告引异族为援、削去属籍的宗王（4004，10 年）
+hd_ecp_p4_traitor_modifier = {
+	icon = social_negative
+	general_opinion = -10
+	dynasty_opinion = -15
+}
+
+# 据地自立：趁乱自立的异族君主（4013，10 年）
+hd_ecp_p4_zili_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	levy_size = 0.1
+}
+
+############################################################
+# P4 县修正
+############################################################
+
+# 兵燹之后：被异族纵兵大掠的京师县（4014，10 年）
+hd_ecp_p4_sacked_modifier = {
+	icon = county_modifier_prosperity_negative
+	all_tax_mult = -0.25
+	levy_size = -0.25
+}
+
+############################################################
+# 余波人物修正
+############################################################
+
+# 监护居之：新朝遣人看守的前朝宗室（6001，10 年）
+hd_ecp_after_watched_modifier = {
+	icon = intrigue_negative
+	monthly_prestige = -0.3
+	diplomacy = -1
+}
+
+# 北望中原：偏安的天子誓复旧都（6003，5 年）
+hd_ecp_after_beiwang_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+	monthly_prestige = 0.5
+}

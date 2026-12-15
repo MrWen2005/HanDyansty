@@ -61,6 +61,7 @@ hd_refill_personal_maa_effect = {
 		limit = {
 			is_personal_maa_regiment = yes
 			maa_regiments_valid_to_refill_trigger = yes
+			hd_maa_regiment_refill_horses_ok_trigger = { PAYER = scope:hd_refill_payer }	# 2026-12-14 付款人首都市场无马匹盈余则跳过骑兵
 		}
 		hd_refill_one_maa_regiment_effect = yes
 	}
@@ -69,7 +70,10 @@ hd_refill_personal_maa_effect = {
 # 头衔作用域：补本头衔全部头衔兵（含借出的），钱由 scope:hd_refill_payer 出
 hd_refill_title_maa_effect = {
 	every_owned_title_maa_regiment = {
-		limit = { maa_regiments_valid_to_refill_trigger = yes }
+		limit = {
+			maa_regiments_valid_to_refill_trigger = yes
+			hd_maa_regiment_refill_horses_ok_trigger = { PAYER = scope:hd_refill_payer }	# 2026-12-14 同上
+		}
 		hd_refill_one_maa_regiment_effect = yes
 	}
 }

@@ -1,0 +1,69 @@
+﻿# 160 年剧本「苍天已死」（160.1.26，汉延熹三年正月丙申朔）开局。计划见 docs/160剧本_甲_开局剧本_计划.md 第 5、6、8.1 节，
+# 实施记录 docs/160剧本_实施记录_3_开局剧本第二步.md。全部以 game_start_date = 160.1.26 为闸门，其余开局不受影响。
+# 效果写在 common/scripted_effects/zz_hd_160_startup_effects.txt；160–183 年出生者的出场见 zz_hd_160_hbirth_core_effects.txt。
+# 宗教、政体、天朝循环、营地用途、国号在 on_game_start 里做（大厅前就生效）；治所、朝官、宫廷、朝贡、年号、危机故事放在 on_game_start_after_lobby。
+# 开局不写战争；张角线（授书、传道、起事）与汉末专属事件是后续步骤。
+
+on_game_start = {
+	on_actions = {
+		hd_160_on_game_start
+	}
+}
+
+on_game_start_after_lobby = {
+	on_actions = {
+		hd_160_after_lobby
+		hd_160_hb_pulse
+	}
+}
+
+yearly_global_pulse = {
+	on_actions = {
+		hd_160_hb_pulse
+	}
+}
+
+hd_160_on_game_start = {
+	trigger = {
+		game_start_date = 160.1.26
+		current_date = 160.1.26
+		NOT = { exists = global_var:hd_160_startup_done }
+	}
+	effect = {
+		set_global_variable = hd_160_startup_done
+		hd_160_game_start_effect = yes
+	}
+}
+
+hd_160_after_lobby = {
+	trigger = {
+		game_start_date = 160.1.26
+		current_date = 160.1.26
+		NOT = { exists = global_var:hd_160_after_lobby_done }
+	}
+	effect = {
+		hd_160_after_lobby_effect = yes
+		set_global_variable = hd_160_after_lobby_done
+	}
+}
+
+# 开局次日再清一次天朝循环进度（吃掉开局首日事件触发的催化剂），照 22。Situation scope
+hd_160_dc_zero_progress = {
+	trigger = {
+		game_start_date = 160.1.26
+		situation_current_phase = situation_dynastic_cycle_phase_instability
+	}
+	effect = {
+		hd_dc_zero_start_progress_effect = yes
+	}
+}
+
+# 160–183 年出生的史实人物按年出场（160 开局专用；184 年以后出生者仍由 hd_hb 负责，它的闸门也已放行 160）
+hd_160_hb_pulse = {
+	trigger = {
+		game_start_date = 160.1.26
+	}
+	effect = {
+		hd_160_hb_yearly_effect = yes
+	}
+}

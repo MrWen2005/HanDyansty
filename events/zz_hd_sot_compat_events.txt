@@ -1,0 +1,245 @@
+﻿namespace = hd_sot_e
+
+# 学派与主 mod 系统对接（第四期乙）：朋党、清议。须与学派 mod 同开
+
+#################################
+# 0200 朋党：被查禁学派的门人与在野一党走近
+# 由 hd_sot_compat_member_yearly 触发；已存 scope:sot_school、scope:sot_master、scope:sot_ruler、scope:hd_sot_compat_leader
+#################################
+hd_sot_e.0200 = {
+	type = character_event
+	title = hd_sot_e.0200.t
+	desc = hd_sot_e.0200.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_sot_compat_leader animation = scheme }
+
+	trigger = {
+		scope:hd_sot_compat_leader = { is_alive = yes }
+		has_claim_on = scope:sot_school
+	}
+
+	# 同病相怜
+	option = {
+		name = hd_sot_e.0200.a
+		add_opinion = {
+			target = scope:hd_sot_compat_leader
+			modifier = respect_opinion
+			opinion = 15
+		}
+		scope:hd_sot_compat_leader = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = ambitious
+					has_trait = vengeful
+				}
+			}
+		}
+	}
+
+	# 避嫌远之
+	option = {
+		name = hd_sot_e.0200.b
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = craven
+					has_trait = content
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 0300 清议：两派掌门同席论辩
+# 清议会期事件池；scope:host、scope:activity 由清议传入
+#################################
+hd_sot_e.0300 = {
+	type = activity_event
+	title = hd_sot_e.0300.t
+	desc = hd_sot_e.0300.desc
+	theme = feast_activity
+	cooldown = { years = 3 }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:sot_rival_master animation = personality_rational }
+
+	trigger = {
+		scope:activity = { has_activity_type = activity_wj_qingyi }
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		scope:activity = {
+			any_attending_character = {
+				NOT = { this = root }
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+			}
+		}
+	}
+
+	immediate = {
+		sot_master_setup_effect = yes
+		scope:activity = {
+			random_attending_character = {
+				limit = {
+					NOT = { this = root }
+					any_held_title = { has_title_law = sot_school_elective_succession_law }
+				}
+				save_scope_as = sot_rival_master
+				random_held_title = {
+					limit = { has_title_law = sot_school_elective_succession_law }
+					save_scope_as = sot_rival_school
+				}
+			}
+		}
+	}
+
+	# 当众辩难
+	option = {
+		name = hd_sot_e.0300.a
+		duel = {
+			skill = learning
+			target = scope:sot_rival_master
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3
+					min = -49
+				}
+				min = 5
+				desc = hd_sot_e.0300.a.success
+				sot_p2_debate_victory_effect = {
+					WINNER = root
+					LOSER = scope:sot_rival_master
+				}
+				sot_p2_debate_acknowledge_effect = {
+					WINNER = root
+					LOSER = scope:sot_rival_master
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3
+					min = -49
+				}
+				min = 5
+				desc = hd_sot_e.0300.a.failure
+				sot_p2_debate_victory_effect = {
+					WINNER = scope:sot_rival_master
+					LOSER = root
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = arrogant
+					scope:sot_school.var:sot_code ?= flag:debate
+				}
+			}
+		}
+	}
+
+	# 揖让而退
+	option = {
+		name = hd_sot_e.0300.b
+		add_stress = minor_stress_loss
+		scope:sot_rival_master = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 10
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = humble
+					has_trait = calm
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 0301 清议：门人借清议扬名
+#################################
+hd_sot_e.0301 = {
+	type = activity_event
+	title = hd_sot_e.0301.t
+	desc = hd_sot_e.0301.desc
+	theme = feast_activity
+	cooldown = { years = 3 }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:host animation = thinking }
+
+	trigger = {
+		scope:activity = { has_activity_type = activity_wj_qingyi }
+		any_claim = {
+			has_title_law = sot_school_elective_succession_law
+			holder ?= { is_alive = yes }
+		}
+	}
+
+	immediate = {
+		sot_disciple_setup_effect = yes
+	}
+
+	# 称述师说
+	option = {
+		name = hd_sot_e.0301.a
+		add_prestige = minor_prestige_gain
+		scope:sot_master = { add_prestige = minor_prestige_gain }
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				opinion = {
+					target = scope:sot_master
+					value >= 20
+				}
+			}
+		}
+	}
+
+	# 自出新意
+	option = {
+		name = hd_sot_e.0301.b
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+		add_prestige = minor_prestige_gain
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -10
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = ambitious
+					has_trait = arrogant
+				}
+			}
+		}
+	}
+}

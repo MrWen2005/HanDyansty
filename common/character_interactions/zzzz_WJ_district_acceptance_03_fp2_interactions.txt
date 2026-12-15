@@ -1,6 +1,7 @@
 ﻿# Original definitions preserved; only the district acceptance modifier is inserted.
 
 enforce_truce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 30
 	common_interaction = yes
@@ -77,6 +78,7 @@ enforce_truce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_at_war = yes
 			trigger_if = {	# 天朝循环·时代特色：对峙期
@@ -516,6 +518,7 @@ enforce_truce_interaction = {
 }
 
 propose_best_friendship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_personal
 	category = interaction_category_friendly
@@ -540,6 +543,7 @@ propose_best_friendship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available adults.
 		scope:actor = { is_available_adult = yes }
 		scope:recipient = { is_available_adult = yes }
@@ -756,6 +760,7 @@ propose_best_friendship_interaction = {
 }
 
 reaffirm_best_friendship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_personal
 	category = interaction_category_friendly
@@ -785,6 +790,7 @@ reaffirm_best_friendship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available adults.
 		scope:actor = { is_available_adult = yes }
 		scope:recipient = { is_available_adult = yes }
@@ -929,6 +935,7 @@ reaffirm_best_friendship_interaction = {
 }
 
 share_known_secrets_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = secret
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -971,6 +978,7 @@ share_known_secrets_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = share_known_secrets_interaction.tt.no_secrets_to_share
 			# We try to keep the criteria vague to obfuscate things.
@@ -1391,6 +1399,7 @@ share_known_secrets_interaction = {
 }
 
 synergise_friendship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	icon = icon_personal
 	category = interaction_category_friendly
@@ -1415,6 +1424,7 @@ synergise_friendship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Both characters must be available adults.
 		scope:actor = { is_available_adult = yes }
 		scope:recipient = { is_available_adult = yes }

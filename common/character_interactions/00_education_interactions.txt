@@ -3,6 +3,7 @@
 
 # Designate guardian and ward in your own court
 educate_child_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	common_interaction = yes
 	icon = child
@@ -302,6 +303,7 @@ educate_child_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_imprisoned = no
 			is_incapable = no
@@ -835,6 +837,7 @@ educate_child_interaction = {
 #Offer a ward to a landed character
 #This interaction is referenced in code! If it's renamed you have to ping a coder
 offer_ward_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = child
 	interface_priority = 31
@@ -1043,6 +1046,7 @@ offer_ward_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = character_to_guard_exists
 			subject = scope:recipient
@@ -2198,6 +2202,7 @@ offer_ward_interaction = {
 
 # Request guardianship
 offer_guardianship_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	icon = child
 	interface_priority = 32
@@ -2383,6 +2388,7 @@ offer_guardianship_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = character_to_educate_exists
 			object = scope:recipient
@@ -3734,6 +3740,7 @@ remove_guardian_interaction = {
 }
 
 make_child_learn_language_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	common_interaction = yes
 	icon = icon_scheme_learn_language
@@ -3919,6 +3926,7 @@ make_child_learn_language_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_imprisoned = no
 			is_incapable = no

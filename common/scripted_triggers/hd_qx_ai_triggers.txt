@@ -1,0 +1,114 @@
+﻿# 人际关系大修·包 A 第二期：亲信 AI 行为判定（设计稿 §4.5）
+# 时机与情形全从关系和现状读取；唯一的额外状态是短期防重入的带期限人物旗标（hd_qx_ai_cd、hd_qx_ai_zhu_cd）。
+# 参数 $ZHU$ 一律传具名作用域（scope:hd_qx_a_zhu）。
+
+# 总闸：沿用包 C 的开局闸门。剧本史实回放（开局 30 天内）亲信不动。
+hd_qx_ai_live_trigger = {
+	has_global_variable = hd_gx_live
+}
+
+# 亲信本人能否行动。root = 亲信。
+hd_qx_ai_ready_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	is_hostage = no
+	NOT = { has_character_flag = hd_qx_ai_cd }
+	has_relation_hd_qx_zhu = $ZHU$
+	$ZHU$ = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
+
+# 恩主有宫廷或营地可投。root = 恩主。
+hd_qx_ai_zhu_has_court_trigger = {
+	OR = {
+		is_landed = yes
+		is_landless_adventurer = yes
+	}
+}
+
+# 情形一：无地归主。无地、非统治者（不含自己开营的冒险者），尚未在恩主宫廷，不是在任统治者的配偶；
+# 并且流落在外：不是廷臣（在人物池、客居他处），或所在宫廷与恩主不属同一最高领主。
+# 与恩主同在一国朝中（含郡国制任满待任者）不动，免得把人从本国待任人选里拿走。
+hd_qx_ai_gather_case_trigger = {
+	is_ruler = no
+	NOT = { is_courtier_of = $ZHU$ }
+	$ZHU$ = { hd_qx_ai_zhu_has_court_trigger = yes }
+	NOT = { any_spouse = { is_ruler = yes } }
+	OR = {
+		is_courtier = no
+		NOT = { exists = employer }
+		NOT = { exists = $ZHU$.top_liege }
+		employer = {
+			NOT = { top_liege ?= $ZHU$.top_liege }
+		}
+	}
+}
+
+# 情形二：弃官投奔。县级及以下有地封臣，与恩主不属同一最高领主；实封王公、佣兵团不弃。
+hd_qx_ai_resign_case_trigger = {
+	is_landed = yes
+	is_independent_ruler = no
+	exists = liege
+	highest_held_title_tier <= tier_county
+	exists = $ZHU$.top_liege
+	NOT = { top_liege = $ZHU$.top_liege }
+	$ZHU$ = { hd_qx_ai_zhu_has_court_trigger = yes }
+	NOT = { any_held_title = { has_variable = wj_rf_rank } }
+	NOT = { primary_title ?= { is_mercenary_company = yes } }
+}
+
+# 情形三：带地归附。郡级及以上有地封臣，与恩主不属同一最高领主，恩主有地且爵位更高，
+# 并且（与恩主的领地接壤）或（恩主正与其直属领主或最高领主交战）。
+hd_qx_ai_defect_case_trigger = {
+	is_landed = yes
+	is_independent_ruler = no
+	exists = liege
+	highest_held_title_tier >= tier_duchy
+	exists = $ZHU$.top_liege
+	NOT = { top_liege = $ZHU$.top_liege }
+	$ZHU$ = {
+		is_landed = yes
+		NOR = {
+			government_has_flag = cannot_be_vassal_or_liege
+			government_has_flag = government_is_herder
+		}
+	}
+	highest_held_title_tier < $ZHU$.highest_held_title_tier
+	NOR = {
+		government_has_flag = cannot_be_vassal_or_liege
+		government_has_flag = government_is_herder
+	}
+	NOT = { primary_title ?= { is_mercenary_company = yes } }
+	liege = { save_temporary_scope_as = hd_qx_a_liege }
+	top_liege = { save_temporary_scope_as = hd_qx_a_top }
+	OR = {
+		$ZHU$ = {
+			OR = {
+				is_at_war_with = scope:hd_qx_a_liege
+				is_at_war_with = scope:hd_qx_a_top
+			}
+		}
+		any_sub_realm_county = {
+			any_neighboring_county = {
+				holder ?= {
+					OR = {
+						this = $ZHU$
+						is_vassal_or_below_of = $ZHU$
+					}
+				}
+			}
+		}
+	}
+}
+
+# 「心有所属」：本人是别人的亲信（不是 $ACTOR$ 的），用于拒受招揽、联姻笼络。
+hd_qx_ai_bound_elsewhere_trigger = {
+	any_relation = {
+		type = hd_qx_zhu
+		this != $ACTOR$
+	}
+}

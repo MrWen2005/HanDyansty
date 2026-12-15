@@ -1,0 +1,296 @@
+﻿# 人际关系大修·包 C：关系波及、行为牵连、关系传承的好感修正
+# 设计稿 docs/人际关系大修_设计_2026-12-14.md §4；数值表见 docs/人际关系大修_实施记录_C.md
+# 全部 stacking = no：同一事由重复发生只刷新时长，不叠加（夺爵/封赏按头衔逐个触发，也不会多算）。
+# 共同关系四条（common_friend 等）无期限、不衰减，由 hd_gx_recompute_pair_effect 按当前关系重算后
+# 以 add_opinion 的 opinion = 覆盖为实际值（每有一人 ±10，封顶 ±30）；这里写的 opinion 只是缺省值。
+
+# 共同关系
+hd_gx_common_friend_opinion = {
+	opinion = 10
+	decaying = no
+	stacking = no
+}
+
+hd_gx_common_foe_opinion = {
+	opinion = 10
+	decaying = no
+	stacking = no
+}
+
+hd_gx_foe_of_friend_opinion = {
+	opinion = -10
+	decaying = no
+	stacking = no
+}
+
+hd_gx_friend_of_foe_opinion = {
+	opinion = -10
+	decaying = no
+	stacking = no
+}
+
+# 宣战（被宣战者的亲友/仇敌 → 宣战者）
+hd_gx_war_close_opinion = {
+	opinion = -15
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_war_dear_opinion = {
+	opinion = -25
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_war_foe_opinion = {
+	opinion = 10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 参战（敌方主帅的亲友/仇敌 → 参战者）
+hd_gx_joinwar_close_opinion = {
+	opinion = -10
+	years = 3
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_joinwar_dear_opinion = {
+	opinion = -15
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_joinwar_foe_opinion = {
+	opinion = 5
+	years = 3
+	decaying = yes
+	stacking = no
+}
+
+# 下狱
+hd_gx_dungeon_close_opinion = {
+	opinion = -15
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_dungeon_dear_opinion = {
+	opinion = -25
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_dungeon_foe_opinion = {
+	opinion = 10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 软禁
+hd_gx_arrest_close_opinion = {
+	opinion = -5
+	years = 3
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_arrest_dear_opinion = {
+	opinion = -10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_arrest_foe_opinion = {
+	opinion = 5
+	years = 3
+	decaying = yes
+	stacking = no
+}
+
+# 处决（原版已给近亲、宗族、朋友、爱人好感，这里只补挚友/灵魂伴侣与仇敌）
+hd_gx_execute_dear_opinion = {
+	opinion = -30
+	years = 15
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_execute_foe_opinion = {
+	opinion = 15
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+# 谋杀（原版已给近亲、朋友、爱人好感，这里只补挚友/灵魂伴侣与仇敌）
+hd_gx_murder_dear_opinion = {
+	opinion = -30
+	years = 20
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_murder_foe_opinion = {
+	opinion = 15
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+# 谋杀未遂（原版已给本人与近亲好感）
+hd_gx_attempt_close_opinion = {
+	opinion = -15
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_attempt_dear_opinion = {
+	opinion = -25
+	years = 15
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_attempt_foe_opinion = {
+	opinion = 5
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 拷掠及肉刑（原版已给近亲与配偶好感）
+hd_gx_torture_close_opinion = {
+	opinion = -10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_torture_dear_opinion = {
+	opinion = -20
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_torture_foe_opinion = {
+	opinion = 10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 夺爵
+hd_gx_revoke_close_opinion = {
+	opinion = -15
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_revoke_dear_opinion = {
+	opinion = -25
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_revoke_foe_opinion = {
+	opinion = 10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 收回封臣
+hd_gx_retract_close_opinion = {
+	opinion = -10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_retract_dear_opinion = {
+	opinion = -15
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_retract_foe_opinion = {
+	opinion = 5
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 封赏
+hd_gx_grant_close_opinion = {
+	opinion = 10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_grant_dear_opinion = {
+	opinion = 15
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_grant_foe_opinion = {
+	opinion = -10
+	years = 5
+	decaying = yes
+	stacking = no
+}
+
+# 传承：继承人与前任的朋友、仇敌
+hd_gx_inherit_friend_opinion = {
+	opinion = 30
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_inherit_best_friend_opinion = {
+	opinion = 45
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_inherit_rival_opinion = {
+	opinion = -30
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+hd_gx_inherit_nemesis_opinion = {
+	opinion = -45
+	years = 10
+	decaying = yes
+	stacking = no
+}
+
+# 传承：前任亲信对继承人
+hd_gx_tuogu_opinion = {
+	opinion = 50
+	years = 10
+	decaying = yes
+	stacking = no
+}
+

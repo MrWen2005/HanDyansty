@@ -1,0 +1,66 @@
+﻿# 学派汉晋历史包·甲：十八个历史学派的出场与开宗立派。需与学派 mod（SchoolsOfThought，sot_）同开。
+# 设计见 docs/学派系统_风味内容设计_2026-12-14.md §8.1、§8.4。
+
+# 人物：能出任历史学派的掌门（在世、成年、未被囚、不在任何学派）
+hd_sot_s_can_lead_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { sot_in_school_trigger = yes }
+}
+
+# 人物：可以收入历史学派（成年、不在任何学派、此前没被这套脚本收过）
+hd_sot_s_can_enroll_trigger = {
+	is_alive = yes
+	is_adult = yes
+	NOT = { has_character_flag = hd_sot_s_enrolled }
+	NOT = { sot_in_school_trigger = yes }
+}
+
+# 学派 KEY 尚未建成，或已建成但断绝（头衔无人持有）
+hd_sot_s_need_found_trigger = {
+	OR = {
+		NOT = { has_global_variable = hd_sot_done_$KEY$ }
+		NOT = { global_var:hd_sot_s_$KEY$ ?= { exists = holder } }
+	}
+}
+
+# 学派 KEY 已建成且有人持有
+hd_sot_s_alive_trigger = {
+	has_global_variable = hd_sot_done_$KEY$
+	global_var:hd_sot_s_$KEY$ ?= { exists = holder }
+}
+
+# 按年出场的人物：史实人物、受人口清除保护、年龄与生年相符（年龄区间由 hd_sot_s_age_band_effect 先存好）
+hd_sot_s_spawned_trigger = {
+	is_alive = yes
+	has_trait = historical_character
+	has_character_flag = hd_popclean_protect
+	age >= scope:hd_sot_s_age_lo
+	age <= scope:hd_sot_s_age_hi
+}
+
+# 佛教东传的某个史实事件已不会再移动高僧：做过了，或开局晚于该年（hd_fo_due_trigger 的反面）
+hd_sot_s_fo_past_trigger = {
+	OR = {
+		has_global_variable = hd_fo_done_$E$
+		NOT = { game_start_date < $YEAR$.1.1 }
+	}
+}
+
+# 佛教东传尚未开放的宗派（与 hd_fo_has_closed_sect_now_trigger 同一套判断）；律、华严、唯识 YEAR 写 9999
+hd_sot_s_sect_closed_trigger = {
+	NOT = { has_global_variable = hd_fo_open_$RITE$ }
+	game_start_date < $YEAR$.1.1
+}
+
+hd_sot_s_any_sect_closed_trigger = {
+	OR = {
+		hd_sot_s_sect_closed_trigger = { RITE = sukhavati YEAR = 402 }
+		hd_sot_s_sect_closed_trigger = { RITE = dhyana YEAR = 527 }
+		hd_sot_s_sect_closed_trigger = { RITE = pundarika YEAR = 575 }
+		hd_sot_s_sect_closed_trigger = { RITE = vinaya YEAR = 9999 }
+		hd_sot_s_sect_closed_trigger = { RITE = avatamsaka YEAR = 9999 }
+		hd_sot_s_sect_closed_trigger = { RITE = yogacara YEAR = 9999 }
+	}
+}

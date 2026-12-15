@@ -1,0 +1,52 @@
+﻿# 「帝国的危机」崩溃路径（hd_ecp，2026-12-14）：人物修正。接口清单 docs/帝国崩溃路径_接口清单.md。
+
+############################################################
+# 路径名（天子；只作故事窗口里的一行标识，无数值）。
+# 季检时按故事变量 hd_ecp_path 重挂，时长 4 个月（换主后旧主身上的自然过期，不另建同步）
+############################################################
+hd_ecp_path_p1_modifier = {
+	icon = social_negative
+}
+hd_ecp_path_p2_modifier = {
+	icon = social_negative
+}
+hd_ecp_path_p3_modifier = {
+	icon = social_negative
+}
+hd_ecp_path_p4_modifier = {
+	icon = social_negative
+}
+hd_ecp_path_p5_modifier = {
+	icon = social_negative
+}
+
+############################################################
+# 结局与弑君、废立
+############################################################
+
+# 弑君之名（弑君得手者，20 年）
+hd_ecp_regicide_modifier = {
+	icon = intrigue_negative
+	general_opinion = -15
+	dread_baseline_add = 10
+}
+
+# 功高震主（平叛功臣坐大而不得州牧契约时的降级版，10 年）
+hd_ecp_gongchen_modifier = {
+	icon = martial_positive
+	levy_size = 0.15
+	monthly_prestige = 0.5
+}
+
+# 废黜之君（被废的天子，终身）
+hd_ecp_deposed_modifier = {
+	icon = social_negative
+	monthly_prestige = -0.3
+}
+
+# 篡逆之名（不经三辞三让、自立为天子者，10 年）
+hd_ecp_usurper_modifier = {
+	icon = social_negative
+	general_opinion = -10
+	vassal_opinion = -10
+}

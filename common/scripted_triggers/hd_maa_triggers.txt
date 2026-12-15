@@ -270,3 +270,41 @@ hd_xiandeng_ruishi_trainer_trigger = {
 			has_trait = aggressive_attacker
 		}
 }
+
+# --- 2026-12-14 骑兵须马匹：首都所在市场有「马」的盈余（招募 can_recruit 与出钱补员共用） ---
+# 角色作用域。有地者看首都（capital_barony.trade_market，原版 ep5_achievements.txt）；
+# 无地冒险者看营地所在省份（domicile.domicile_location.barony.trade_market，原版 11_gdp_merchant_interactions.txt）；
+# 两者都没有（无地廷臣等）放行。盈余写法同原版 gdp_merchant_trade_opportunity_scripted_effects.txt。
+hd_maa_capital_market_has_horses_trigger = {
+	trigger_if = {
+		limit = { exists = capital_barony }
+		capital_barony.trade_market ?= {
+			any_trade_good_with_surplus = { this = trade_good_type:trade_good_horses }
+		}
+	}
+	trigger_else_if = {
+		limit = { exists = domicile.domicile_location }
+		domicile.domicile_location.barony.trade_market ?= {
+			any_trade_good_with_surplus = { this = trade_good_type:trade_good_horses }
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+# 军团作用域：是轻骑兵/重骑兵/弓骑兵（驼骑、象兵不算）
+hd_maa_regiment_is_horse_cavalry_trigger = {
+	OR = {
+		is_unit_type = light_cavalry
+		is_unit_type = heavy_cavalry
+		is_unit_type = archer_cavalry
+	}
+}
+
+# 军团作用域：出钱补员时这支能不能补。PAYER = 付款人（角色）
+hd_maa_regiment_refill_horses_ok_trigger = {
+	trigger_if = {
+		limit = { hd_maa_regiment_is_horse_cavalry_trigger = yes }
+		$PAYER$ = { hd_maa_capital_market_has_horses_trigger = yes }
+	}
+	trigger_else = { always = yes }
+}

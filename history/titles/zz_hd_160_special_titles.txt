@@ -1,0 +1,48 @@
+﻿# 160 年剧本「苍天已死」的特殊头衔（2026-12-14 手写；计划见 docs/160剧本_甲_开局剧本_计划.md 第 2.2、2.4 节）。
+# 开局日 160.1.26 写整块，次日 160.1.27 清空（holder = 0），开局之后的历史不执行，160 开局读不到次日条目。
+# 1 黄巾主营 d_hd_yellow_turbans：张角以冒险者开局（营地首府廮陶，巨鹿郡）。写法照 zz_hd_184_special_titles.txt 的 184.1.1 条目
+#   与 zz_hd_304_titles.txt 的石勒营地；184.1.1 那条原样保留。
+#   重放核查：190 及以后的开局重放时，本条 effect 也会执行一次——create_landless_adventurer_title_history_effect 只给当时的持有者补继承法
+#   （184.1.1 条目会再补一次），set_variable 由 184.1.1 条目覆盖成同值，destroy_landless_title_no_dlc_effect 有 game_start_date = 160.1.26
+#   的门槛，只在 160 开局生效。随后 160.1.27 清空、184.1.1 重写、190.1.1 再清空，与改动前一致。
+# 2 南阳刘氏家族头衔 c_hd_nf_pengcheng_liu：照 89 剧本（zz_hd_nanyang_liu_estate_fix.txt）由天子本人持有，主君 h_china。
+#   其他世族庄园照 89 不给持有人。
+
+d_hd_yellow_turbans = {
+	160.1.26 = {
+		liege = 0
+		holder = zhang_jiao
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+			create_landless_adventurer_title_history_effect = yes
+			set_variable = {
+				name = adventurer_creation_reason
+				value = flag:historical
+			}
+			destroy_landless_title_no_dlc_effect = {
+				DATE = 160.1.26
+			}
+		}
+	}
+	160.1.27 = {
+		holder = 0
+	}
+}
+
+c_hd_nf_pengcheng_liu = {
+	160.1.26 = { # 汉桓帝刘志（同 89 的和帝刘肇）
+		holder = liu_zhi
+		liege = h_china
+		government = celestial_government
+		succession_laws = { noble_family_succession_law }
+		effect = {
+			destroy_landless_title_no_tgp_dlc_effect = {
+				DATE = 160.1.26
+			}
+		}
+	}
+	160.1.27 = {
+		holder = 0
+	}
+}

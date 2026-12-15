@@ -1,0 +1,1670 @@
+﻿namespace = hd_sot_e
+
+# 学派·汉晋历史节点（第四期乙）。须与学派 mod（SchoolsOfThought）同开
+# 入口见 common/on_action/zz_hd_sot_events_on_actions.txt；共用效果见 zz_hd_sot_events_effects.txt
+# scope 名沿用学派 mod：sot_school、sot_master、sot_disciple、sot_ruler、sot_rival_school、sot_rival_master
+
+#################################
+# 0010 党锢余波（掌门）
+#################################
+hd_sot_e.0010 = {
+	type = character_event
+	title = hd_sot_e.0010.t
+	desc = hd_sot_e.0010.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = { character = root animation = personality_rational }
+
+	trigger = {
+		exists = scope:sot_school
+		scope:sot_school.holder ?= root
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_danggu
+	}
+
+	# 广开门户
+	option = {
+		name = hd_sot_e.0010.a
+		add_character_modifier = {
+			modifier = sot_p2_acknowledged_modifier
+			years = 5
+		}
+		custom_tooltip = hd_sot_e_gather_tt
+		hidden_effect = { hd_sot_e_gather_disciples_effect = yes }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = gregarious
+					has_trait = ambitious
+				}
+			}
+		}
+	}
+
+	# 闭户著述
+	option = {
+		name = hd_sot_e.0010.b
+		add_character_modifier = {
+			modifier = sot_p2_acknowledged_modifier
+			years = 5
+		}
+		hd_sot_e_book_effect = {
+			NAME = hd_sot_e_book_danggu_name
+			DESC = hd_sot_e_book_danggu_desc
+			QUALITY = 40
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = shy
+					has_trait = diligent
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 0020 熹平石经残毁（蔡氏之学掌门）
+#################################
+hd_sot_e.0020 = {
+	type = character_event
+	title = hd_sot_e.0020.t
+	desc = hd_sot_e.0020.desc
+	theme = learning
+	override_background = { reference = burning_building }
+	left_portrait = { character = root animation = worry }
+
+	trigger = {
+		exists = scope:sot_school
+		scope:sot_school.holder ?= root
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_shijing
+	}
+
+	# 冒火拓经
+	option = {
+		name = hd_sot_e.0020.a
+		remove_short_term_gold = minor_gold_value
+		hd_sot_e_book_effect = {
+			NAME = hd_sot_e_book_xiping_name
+			DESC = hd_sot_e_book_xiping_desc
+			QUALITY = 70
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				has_trait = diligent
+			}
+			modifier = {
+				factor = 0.3
+				has_trait = greedy
+			}
+		}
+	}
+
+	# 徒呼奈何
+	option = {
+		name = hd_sot_e.0020.b
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				has_trait = craven
+			}
+		}
+	}
+}
+
+# 0021 熹平石经残毁（蔡氏之学不在时：洛阳的持有者）
+hd_sot_e.0021 = {
+	type = character_event
+	title = hd_sot_e.0020.t
+	desc = hd_sot_e.0021.desc
+	theme = learning
+	override_background = { reference = burning_building }
+	left_portrait = { character = root animation = worry }
+
+	trigger = {
+		title:c_uuii_p_787.holder ?= root
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_shijing
+		# 本人是掌门则书归本派，否则不标学派
+		clear_saved_scope = sot_school
+		if = {
+			limit = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+			sot_master_setup_effect = yes
+		}
+		else = {
+			save_scope_as = sot_master
+		}
+	}
+
+	# 命人拓经
+	option = {
+		name = hd_sot_e.0021.a
+		remove_short_term_gold = minor_gold_value
+		hd_sot_e_book_effect = {
+			NAME = hd_sot_e_book_xiping_name
+			DESC = hd_sot_e_book_xiping_desc
+			QUALITY = 70
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				learning >= 12
+			}
+			modifier = {
+				factor = 0.3
+				has_trait = greedy
+			}
+		}
+	}
+
+	# 无暇顾及
+	option = {
+		name = hd_sot_e.0021.b
+		add_prestige = minor_prestige_loss
+		ai_chance = { base = 50 }
+	}
+}
+
+#################################
+# 0030 于吉之死（掌门的君主）
+#################################
+hd_sot_e.0030 = {
+	type = character_event
+	title = hd_sot_e.0030.t
+	desc = hd_sot_e.0030.desc
+	theme = faith
+	override_background = { reference = throne_room }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = personality_rational }
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_master = { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_yuji
+		save_scope_as = sot_ruler
+	}
+
+	# 禁之
+	option = {
+		name = hd_sot_e.0030.a
+		hd_sot_e_ban_effect = yes
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = zealous
+					has_trait = paranoid
+					has_trait = arrogant
+				}
+			}
+		}
+	}
+
+	# 收系狱中
+	option = {
+		name = hd_sot_e.0030.b
+		trigger = {
+			scope:sot_master = { hd_sot_e_master_in_reach_trigger = yes }
+		}
+		imprison = {
+			target = scope:sot_master
+			type = dungeon
+		}
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 15
+				OR = {
+					has_trait = wrathful
+					has_trait = sadistic
+					has_trait = paranoid
+				}
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+				}
+			}
+		}
+	}
+
+	# 容之
+	option = {
+		name = hd_sot_e.0030.c
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = content
+					has_trait = calm
+					has_trait = cynical
+				}
+			}
+		}
+	}
+
+	# 师事之
+	option = {
+		name = hd_sot_e.0030.d
+		trigger = {
+			NOT = { sot_in_school_trigger = yes }
+		}
+		sot_join_school_effect = yes
+		add_piety = medium_piety_gain
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 40
+				sot_faith_dao_trigger = yes
+			}
+			modifier = {
+				add = 15
+				has_trait = zealous
+				sot_faith_dao_trigger = yes
+			}
+		}
+	}
+}
+
+#################################
+# 0040 征召华佗（掌门的君主）
+#################################
+hd_sot_e.0040 = {
+	type = character_event
+	title = hd_sot_e.0040.t
+	desc = hd_sot_e.0040.desc
+	theme = medicine
+	override_background = { reference = physicians_study }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = personality_rational }
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_master = { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_huatuo
+		save_scope_as = sot_ruler
+	}
+
+	# 召之
+	option = {
+		name = hd_sot_e.0040.a
+		custom_tooltip = hd_sot_e.0040.a.tt
+		scope:sot_master = {
+			trigger_event = {
+				id = hd_sot_e.0041
+				days = { 3 10 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = ill
+					health < 4
+				}
+			}
+		}
+	}
+
+	# 听其自便
+	option = {
+		name = hd_sot_e.0040.b
+		add_piety = minor_piety_gain
+		ai_chance = { base = 50 }
+	}
+}
+
+# 0041 掌门：应召或辞谢
+hd_sot_e.0041 = {
+	type = character_event
+	title = hd_sot_e.0041.t
+	desc = hd_sot_e.0041.desc
+	theme = medicine
+	override_background = { reference = physicians_study }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_ruler animation = personality_dishonorable }
+
+	trigger = {
+		scope:sot_ruler = { is_alive = yes }
+	}
+
+	# 应召
+	option = {
+		name = hd_sot_e.0041.a
+		if = {
+			limit = {
+				sot_p2_summon_candidate_trigger = yes
+				scope:sot_ruler = { hd_sot_e_ruler_has_vacancy_trigger = yes }
+			}
+			sot_p2_summon_appoint_effect = {
+				RULER = scope:sot_ruler
+				WHO = root
+			}
+		}
+		scope:sot_ruler = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 20
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+				}
+			}
+		}
+	}
+
+	# 辞谢
+	option = {
+		name = hd_sot_e.0041.b
+		create_character_memory = {
+			type = sot_p2_declined_summons_memory
+			participants = { ruler = scope:sot_ruler }
+		}
+		add_prestige = medium_prestige_gain
+		custom_tooltip = hd_sot_e.0041.b.tt
+		scope:sot_ruler = {
+			trigger_event = {
+				id = hd_sot_e.0042
+				days = { 30 60 }
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = content
+					has_trait = humble
+					has_trait = stubborn
+				}
+			}
+		}
+	}
+}
+
+# 0042 君主：被辞，怒否
+hd_sot_e.0042 = {
+	type = character_event
+	title = hd_sot_e.0042.t
+	desc = hd_sot_e.0042.desc
+	theme = intrigue
+	override_background = { reference = throne_room }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:sot_master animation = worry }
+
+	trigger = {
+		scope:sot_master = { is_alive = yes }
+	}
+
+	# 收付狱中
+	option = {
+		name = hd_sot_e.0042.a
+		trigger = {
+			scope:sot_master = { hd_sot_e_master_in_reach_trigger = yes }
+		}
+		imprison = {
+			target = scope:sot_master
+			type = dungeon
+		}
+		add_dread = minor_dread_gain
+		custom_tooltip = hd_sot_e.0042.a.tt
+		hidden_effect = {
+			scope:sot_school = {
+				random_claimant = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						is_imprisoned = no
+					}
+					trigger_event = {
+						id = hd_sot_e.0043
+						days = { 7 20 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = wrathful
+					has_trait = paranoid
+					has_trait = sadistic
+				}
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+				}
+			}
+		}
+	}
+
+	# 不足与较
+	option = {
+		name = hd_sot_e.0042.b
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = calm
+					has_trait = forgiving
+				}
+			}
+		}
+	}
+
+	# 禁其术
+	option = {
+		name = hd_sot_e.0042.c
+		hd_sot_e_ban_effect = yes
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 15
+				has_trait = arrogant
+			}
+		}
+	}
+}
+
+# 0043 门人：救师否
+hd_sot_e.0043 = {
+	type = character_event
+	title = hd_sot_e.0043.t
+	desc = hd_sot_e.0043.desc
+	theme = intrigue
+	override_background = { reference = dungeon }
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:sot_master animation = sadness }
+
+	trigger = {
+		scope:sot_master = {
+			is_alive = yes
+			is_imprisoned_by = scope:sot_ruler
+		}
+	}
+
+	# 叩阍请命
+	option = {
+		name = hd_sot_e.0043.a
+		add_prestige = minor_prestige_gain
+		scope:sot_ruler = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -10
+			}
+		}
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		if = {
+			limit = { scope:sot_ruler = { is_ai = yes } }
+			random_list = {
+				40 = {
+					desc = hd_sot_e.0043.a.success
+					scope:sot_master = { release_from_prison = yes }
+				}
+				60 = {
+					desc = hd_sot_e.0043.a.failure
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = brave
+					has_trait = just
+				}
+			}
+		}
+	}
+
+	# 噤口自保
+	option = {
+		name = hd_sot_e.0043.b
+		add_stress = minor_stress_gain
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = betrayal_opinion
+				opinion = -15
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 30
+				has_trait = craven
+			}
+		}
+	}
+}
+
+#################################
+# 0050 荆州学散（掌门；scope:sot_ruler = 荆州新主）
+#################################
+hd_sot_e.0050 = {
+	type = character_event
+	title = hd_sot_e.0050.t
+	desc = hd_sot_e.0050.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = { character = root animation = sadness }
+	right_portrait = { character = scope:sot_ruler animation = personality_rational }
+
+	trigger = {
+		exists = scope:sot_school
+		scope:sot_school.holder ?= root
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_jingzhou
+	}
+
+	# 诸生各从所好
+	option = {
+		name = hd_sot_e.0050.a
+		custom_tooltip = hd_sot_e.0050.a.tt
+		hidden_effect = {
+			scope:sot_school = {
+				every_claimant = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						is_imprisoned = no
+					}
+					random = {
+						chance = 60
+						trigger_event = {
+							id = hd_sot_e.0051
+							days = { 3 30 }
+						}
+					}
+				}
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = { base = 40 }
+	}
+
+	# 率诸生归附新主
+	option = {
+		name = hd_sot_e.0050.b
+		trigger = {
+			scope:sot_ruler = {
+				is_alive = yes
+				NOT = { sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school } }
+			}
+		}
+		hd_sot_e_establish_official_effect = yes
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+				}
+			}
+		}
+	}
+
+	# 负书避地
+	option = {
+		name = hd_sot_e.0050.c
+		hd_sot_e_book_effect = {
+			NAME = hd_sot_e_book_jingzhou_name
+			DESC = hd_sot_e_book_jingzhou_desc
+			QUALITY = 50
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = shy
+					has_trait = content
+				}
+			}
+		}
+	}
+}
+
+# 0051 门人：去留
+hd_sot_e.0051 = {
+	type = character_event
+	title = hd_sot_e.0051.t
+	desc = hd_sot_e.0051.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = sadness }
+
+	trigger = {
+		has_claim_on = scope:sot_school
+	}
+
+	# 仍守师门
+	option = {
+		name = hd_sot_e.0051.a
+		scope:sot_master ?= {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				opinion = {
+					target = scope:sot_master
+					value >= 40
+				}
+			}
+		}
+	}
+
+	# 别寻明主
+	option = {
+		name = hd_sot_e.0051.b
+		sot_remove_from_school_effect = yes
+		add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				has_trait = ambitious
+			}
+		}
+	}
+}
+
+#################################
+# 0060 正始石经（洛阳之主）
+#################################
+hd_sot_e.0060 = {
+	type = character_event
+	title = hd_sot_e.0060.t
+	desc = hd_sot_e.0060.desc
+	theme = learning
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = thinking }
+
+	trigger = {
+		hd_sot_e_ruler_has_official_school_trigger = yes
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_zhengshi_jing
+		# 宫廷教师、宫廷学者所属的学派
+		every_court_position_holder = {
+			type = court_tutor_court_position
+			limit = { sot_in_school_trigger = yes }
+			add_to_list = hd_sot_e_officials
+		}
+		every_court_position_holder = {
+			type = court_scholar_court_position
+			limit = { sot_in_school_trigger = yes }
+			add_to_list = hd_sot_e_officials
+		}
+		every_in_list = {
+			list = hd_sot_e_officials
+			every_held_title = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				add_to_list = hd_sot_e_schools
+			}
+			every_claim = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				add_to_list = hd_sot_e_schools
+			}
+		}
+	}
+
+	# 刊立三体石经
+	option = {
+		name = hd_sot_e.0060.a
+		remove_short_term_gold = medium_gold_value
+		add_prestige = major_prestige_gain
+		custom_tooltip = hd_sot_e.0060.a.tt
+		hidden_effect = {
+			every_in_list = {
+				list = hd_sot_e_schools
+				limit = { holder ?= { is_alive = yes } }
+				save_scope_as = sot_school
+				holder = {
+					save_scope_as = sot_master
+					hd_sot_e_book_effect = {
+						NAME = hd_sot_e_book_santi_name
+						DESC = hd_sot_e_book_santi_desc
+						QUALITY = 80
+					}
+					add_character_modifier = {
+						modifier = sot_p2_acknowledged_modifier
+						years = 10
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0.2
+				gold < medium_gold_value
+			}
+		}
+	}
+
+	# 暂缓
+	option = {
+		name = hd_sot_e.0060.b
+		add_prestige = minor_prestige_loss
+		ai_chance = { base = 30 }
+	}
+}
+
+#################################
+# 0070 高平陵之后（正始玄学掌门的君主）
+#################################
+hd_sot_e.0070 = {
+	type = character_event
+	title = hd_sot_e.0070.t
+	desc = hd_sot_e.0070.desc
+	theme = intrigue
+	override_background = { reference = throne_room }
+	left_portrait = { character = root animation = scheme }
+	right_portrait = { character = scope:sot_master animation = worry }
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_master = { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_gaopingling
+		save_scope_as = sot_ruler
+	}
+
+	# 穷治其党
+	option = {
+		name = hd_sot_e.0070.a
+		hd_sot_e_ban_effect = yes
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = paranoid
+					has_trait = vengeful
+				}
+			}
+		}
+	}
+
+	# 收系首恶
+	option = {
+		name = hd_sot_e.0070.b
+		trigger = {
+			scope:sot_master = { hd_sot_e_master_in_reach_trigger = yes }
+		}
+		imprison = {
+			target = scope:sot_master
+			type = dungeon
+		}
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = wrathful
+					has_trait = sadistic
+					has_trait = paranoid
+				}
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+				}
+			}
+		}
+	}
+
+	# 罪止其身
+	option = {
+		name = hd_sot_e.0070.c
+		scope:sot_school = {
+			every_claimant = {
+				limit = { is_alive = yes }
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 15
+				}
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = forgiving
+					has_trait = calm
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 0080 嵇康临刑：君主视角
+#################################
+hd_sot_e.0080 = {
+	type = character_event
+	title = hd_sot_e.0080.t
+	desc = hd_sot_e.0080.desc
+	theme = intrigue
+	override_background = { reference = throne_room }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = personality_rational }
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_master = { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_jikang
+		save_scope_as = sot_ruler
+	}
+
+	# 顺众意
+	option = {
+		name = hd_sot_e.0080.a
+		scope:sot_master = {
+			add_character_modifier = {
+				modifier = sot_p2_acknowledged_modifier
+				years = 10
+			}
+		}
+		scope:sot_school = {
+			every_claimant = {
+				limit = { is_alive = yes }
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 15
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = compassionate
+					has_trait = just
+					has_trait = forgiving
+				}
+			}
+		}
+	}
+
+	# 下廷尉狱
+	option = {
+		name = hd_sot_e.0080.b
+		trigger = {
+			scope:sot_master = { hd_sot_e_master_in_reach_trigger = yes }
+		}
+		imprison = {
+			target = scope:sot_master
+			type = dungeon
+		}
+		custom_tooltip = hd_sot_e.0080.b.tt
+		hidden_effect = {
+			scope:sot_school = {
+				every_claimant = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						is_imprisoned = no
+					}
+					trigger_event = {
+						id = hd_sot_e.0081
+						days = { 3 10 }
+					}
+				}
+			}
+			trigger_event = {
+				id = hd_sot_e.0082
+				days = { 25 40 }
+			}
+		}
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = paranoid
+					has_trait = wrathful
+					has_trait = arrogant
+				}
+			}
+			modifier = {
+				factor = 0.3
+				has_trait = compassionate
+			}
+		}
+	}
+
+	# 禁其学
+	option = {
+		name = hd_sot_e.0080.c
+		hd_sot_e_ban_effect = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 15
+				has_trait = zealous
+			}
+		}
+	}
+}
+
+# 0081 嵇康临刑：门人视角
+hd_sot_e.0081 = {
+	type = character_event
+	title = hd_sot_e.0081.t
+	desc = hd_sot_e.0081.desc
+	theme = intrigue
+	override_background = { reference = courtyard }
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:sot_master animation = sadness }
+
+	trigger = {
+		scope:sot_master = {
+			is_alive = yes
+			is_imprisoned = yes
+		}
+	}
+
+	# 诣阙请愿
+	option = {
+		name = hd_sot_e.0081.a
+		add_prestige = minor_prestige_gain
+		scope:sot_ruler = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -10
+			}
+		}
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 20
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = brave
+					has_trait = just
+					has_trait = zealous
+				}
+			}
+		}
+	}
+
+	# 闭门不出
+	option = {
+		name = hd_sot_e.0081.b
+		add_stress = minor_stress_gain
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = betrayal_opinion
+				opinion = -10
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = craven
+			}
+		}
+	}
+}
+
+# 0082 嵇康临刑：君主决断
+hd_sot_e.0082 = {
+	type = character_event
+	title = hd_sot_e.0082.t
+	desc = hd_sot_e.0082.desc
+	theme = intrigue
+	override_background = { reference = gallows }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = personality_rational }
+
+	trigger = {
+		scope:sot_master = {
+			is_alive = yes
+			is_imprisoned_by = root
+		}
+	}
+
+	# 斩于东市
+	option = {
+		name = hd_sot_e.0082.a
+		add_internal_flag = dangerous
+		execute_prisoner_effect = {
+			VICTIM = scope:sot_master
+			EXECUTIONER = root
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 25
+				OR = {
+					has_trait = sadistic
+					has_trait = wrathful
+					has_trait = paranoid
+				}
+			}
+			modifier = {
+				add = 15
+				has_relation_rival = scope:sot_master
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+				}
+			}
+		}
+	}
+
+	# 赦之
+	option = {
+		name = hd_sot_e.0082.b
+		scope:sot_master = {
+			release_from_prison = yes
+			add_character_modifier = {
+				modifier = sot_p2_acknowledged_modifier
+				years = 10
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = just
+					has_trait = calm
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 0090 郑王之争（王学掌门的君主；sot_school = 王学，sot_rival_school = 郑学）
+#################################
+hd_sot_e.0090 = {
+	type = character_event
+	title = hd_sot_e.0090.t
+	desc = hd_sot_e.0090.desc
+	theme = learning
+	override_background = { reference = council_chamber }
+	left_portrait = { character = scope:sot_master animation = personality_rational }
+	right_portrait = { character = scope:sot_rival_master animation = personality_rational }
+	lower_center_portrait = root
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_rival_school.holder ?= scope:sot_rival_master
+		scope:sot_master = { is_alive = yes }
+		scope:sot_rival_master = { is_alive = yes }
+		NOT = { scope:sot_rival_master = root }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_zhengwang
+		save_scope_as = sot_ruler
+	}
+
+	# 立王学
+	option = {
+		name = hd_sot_e.0090.a
+		scope:sot_rival_master = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -15
+			}
+		}
+		hd_sot_e_establish_official_effect = yes
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = scope:sot_master.learning
+			}
+		}
+	}
+
+	# 立郑学
+	option = {
+		name = hd_sot_e.0090.b
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -15
+			}
+		}
+		scope:sot_rival_school = { save_scope_as = sot_school }
+		scope:sot_rival_master = { save_scope_as = sot_master }
+		hd_sot_e_establish_official_effect = yes
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = scope:sot_rival_master.learning
+			}
+		}
+	}
+
+	# 令二家廷辩：照论战结算，按争正统、幅度加倍
+	option = {
+		name = hd_sot_e.0090.c
+		save_scope_value_as = {
+			name = sot_debate_orthodoxy
+			value = yes
+		}
+		save_scope_value_as = {
+			name = sot_debate_doubled
+			value = yes
+		}
+		random_list = {
+			50 = {
+				desc = hd_sot_e.0090.c.wang
+				modifier = { add = scope:sot_master.learning }
+				sot_p2_debate_victory_effect = {
+					WINNER = scope:sot_master
+					LOSER = scope:sot_rival_master
+				}
+				sot_p2_debate_acknowledge_effect = {
+					WINNER = scope:sot_master
+					LOSER = scope:sot_rival_master
+				}
+			}
+			50 = {
+				desc = hd_sot_e.0090.c.zheng
+				modifier = { add = scope:sot_rival_master.learning }
+				sot_p2_debate_victory_effect = {
+					WINNER = scope:sot_rival_master
+					LOSER = scope:sot_master
+				}
+				sot_p2_debate_acknowledge_effect = {
+					WINNER = scope:sot_rival_master
+					LOSER = scope:sot_master
+				}
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 30 }
+	}
+}
+
+#################################
+# 0100 沙门不敬王者（佛图澄一系掌门）
+#################################
+hd_sot_e.0100 = {
+	type = character_event
+	title = hd_sot_e.0100.t
+	desc = hd_sot_e.0100.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:sot_ruler animation = personality_dishonorable }
+
+	trigger = {
+		exists = scope:sot_school
+		scope:sot_school.holder ?= root
+		scope:sot_ruler = { is_alive = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { scope:hd_sot_e_round = 1 }
+			set_global_variable = hd_sot_e_done_shamen_1
+		}
+		else = {
+			set_global_variable = hd_sot_e_done_shamen_2
+		}
+	}
+
+	# 沙门不敬王者
+	option = {
+		name = hd_sot_e.0100.a
+		add_prestige = medium_prestige_gain
+		add_piety = medium_piety_gain
+		scope:sot_ruler = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -20
+			}
+		}
+		custom_tooltip = hd_sot_e.0100.a.tt
+		scope:sot_ruler = {
+			trigger_event = {
+				id = hd_sot_e.0101
+				days = { 10 30 }
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = zealous
+					has_trait = stubborn
+					has_trait = brave
+				}
+			}
+		}
+	}
+
+	# 屈节致敬
+	option = {
+		name = hd_sot_e.0100.b
+		add_piety = medium_piety_loss
+		add_prestige = minor_prestige_loss
+		scope:sot_ruler = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 20
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = craven
+					has_trait = humble
+				}
+			}
+		}
+	}
+}
+
+# 0101 君主：沙门抗礼
+hd_sot_e.0101 = {
+	type = character_event
+	title = hd_sot_e.0101.t
+	desc = hd_sot_e.0101.desc
+	theme = faith
+	override_background = { reference = throne_room }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:sot_master animation = personality_rational }
+
+	trigger = {
+		scope:sot_master = { is_alive = yes }
+		scope:sot_school.holder ?= scope:sot_master
+	}
+
+	# 听其自便
+	option = {
+		name = hd_sot_e.0101.a
+		add_piety = minor_piety_gain
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				sot_faith_fo_trigger = yes
+			}
+		}
+	}
+
+	# 禁之
+	option = {
+		name = hd_sot_e.0101.b
+		hd_sot_e_ban_effect = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = arrogant
+					has_trait = wrathful
+				}
+			}
+			modifier = {
+				factor = 0.2
+				sot_faith_fo_trigger = yes
+			}
+		}
+	}
+}
+
+#################################
+# 0110 太武灭佛（北天师道掌门的君主）
+#################################
+hd_sot_e.0110 = {
+	type = character_event
+	title = hd_sot_e.0110.t
+	desc = hd_sot_e.0110.desc
+	theme = faith
+	override_background = { reference = burning_building }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = scheme }
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_master = { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_miefo
+		save_scope_as = sot_ruler
+		# 境内的佛教历史学派
+		hd_sot_e_list_fo_school_effect = { K = fotucheng }
+		hd_sot_e_list_fo_school_effect = { K = guanzhong }
+		hd_sot_e_list_fo_school_effect = { K = tiantai }
+	}
+
+	# 诏罢佛法
+	option = {
+		name = hd_sot_e.0110.a
+		custom_tooltip = hd_sot_e.0110.a.tt
+		hidden_effect = {
+			every_in_list = {
+				list = hd_sot_e_fo_schools
+				save_scope_as = sot_school
+				holder = { save_scope_as = sot_master }
+				hd_sot_e_ban_effect = yes
+			}
+		}
+		hd_sot_e_setup_school_effect = { K = beitianshi }
+		if = {
+			limit = { sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_school } }
+			scope:sot_master = {
+				add_character_modifier = {
+					modifier = sot_p2_acknowledged_modifier
+					years = 10
+				}
+			}
+		}
+		else = {
+			scope:sot_master = { add_prestige = minor_prestige_gain }
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				sot_faith_dao_trigger = yes
+				has_trait = zealous
+			}
+			modifier = {
+				add = 30
+				sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_school }
+			}
+			modifier = {
+				factor = 0
+				sot_faith_fo_trigger = yes
+			}
+		}
+	}
+
+	# 不从其议
+	option = {
+		name = hd_sot_e.0110.b
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -15
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+#################################
+# 0120 神灭论之辩（神灭论掌门的君主）
+#################################
+hd_sot_e.0120 = {
+	type = character_event
+	title = hd_sot_e.0120.t
+	desc = hd_sot_e.0120.desc
+	theme = learning
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:sot_master animation = personality_rational }
+
+	trigger = {
+		scope:sot_school.holder ?= scope:sot_master
+		scope:sot_master = { is_alive = yes }
+	}
+
+	immediate = {
+		set_global_variable = hd_sot_e_done_shenmie
+		save_scope_as = sot_ruler
+	}
+
+	# 集群臣与之辩
+	option = {
+		name = hd_sot_e.0120.a
+		custom_tooltip = hd_sot_e.0120.a.tt
+		scope:sot_master = {
+			trigger_event = {
+				id = hd_sot_e.0121
+				days = { 5 15 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 50 }
+	}
+
+	# 禁其说
+	option = {
+		name = hd_sot_e.0120.b
+		hd_sot_e_ban_effect = yes
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = zealous
+					has_trait = arrogant
+				}
+			}
+		}
+	}
+
+	# 各存其说
+	option = {
+		name = hd_sot_e.0120.c
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = cynical
+					has_trait = calm
+				}
+			}
+		}
+	}
+}
+
+# 0121 掌门：一人对满朝
+hd_sot_e.0121 = {
+	type = character_event
+	title = hd_sot_e.0121.t
+	desc = hd_sot_e.0121.desc
+	theme = learning
+	override_background = { reference = council_chamber }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:sot_ruler animation = thinking }
+
+	trigger = {
+		scope:sot_ruler = { is_alive = yes }
+	}
+
+	# 据理力争
+	option = {
+		name = hd_sot_e.0121.a
+		random_list = {
+			30 = {
+				desc = hd_sot_e.0121.a.success
+				modifier = {
+					add = {
+						value = learning
+						multiply = 2
+					}
+				}
+				modifier = { add = diplomacy }
+				add_character_modifier = {
+					modifier = sot_p2_acknowledged_modifier
+					years = 10
+				}
+				add_prestige = major_prestige_gain
+			}
+			50 = {
+				desc = hd_sot_e.0121.a.failure
+				add_prestige = medium_prestige_loss
+				add_stress = medium_stress_gain
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				add = 20
+				OR = {
+					has_trait = stubborn
+					has_trait = brave
+					has_trait = arrogant
+				}
+			}
+		}
+	}
+
+	# 卖论取官
+	option = {
+		name = hd_sot_e.0121.b
+		if = {
+			limit = {
+				sot_p2_summon_candidate_trigger = yes
+				scope:sot_ruler = { hd_sot_e_ruler_has_vacancy_trigger = yes }
+			}
+			sot_p2_summon_appoint_effect = {
+				RULER = scope:sot_ruler
+				WHO = root
+			}
+		}
+		scope:sot_ruler = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 30
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,59 @@
+# 160 年剧本「苍天已死」头衔改动表（tools/hd_160/gen_160_titles.py 读取）。底稿：tools/hd_160/base_89_titles.txt（89 剧本头衔文件冻结副本）。
+# 底稿里的虚构郡守、刺史、首领 hd_89_gov_* / hd_89_cishi_* / hd_89_chief_* 一律改名为 hd_160_*（人物由 gen_160_chars.py 新建）；
+# hd_jpfill_89_* 改名为 hd_jpfill_160_*（由日本补全生成器 tools/hd_jpfill/gen_jpfill.py 新建）。
+# 写法（一行一条，# 后为注释）：
+#   SWAP 旧持有者 新持有者           底稿里该人持有的全部头衔换人（键不变）
+#   SET 头衔 持有者 主君 [政体]      主君、政体写 - 表示不写这个键
+#   DUCHY 郡 持有者 主君 [政体]      郡换人，连同「法理属本郡、底稿与本郡同一持有者」的县一起换（县原有 government 键时一并改成给定政体）
+#   LIEGE 头衔 主君                  只改主君
+#   COUNTY 县 持有者 主君 [政体]     单县换人（只改底稿已有的键；主君、政体写 - 表示不改）
+
+######## 汉 ########
+SWAP liu_zhao liu_zhi                         # 天子：和帝 -> 桓帝（h_china 不写，库里 146.8.1 起已是刘志）；e_han、k_uuii_sili、河南郡等照 89 天子直辖
+DUCHY d_longxi duan_jiong_2 k_uuii_liangzhou celestial_government   # 段颎：延熹二年迁护羌校尉，击烧当等八种羌于陇西、金城塞外；取狄道所在的陇西郡
+SWAP xingye_deng_005 hd_160_gov_longyou      # 湟中（西宁）：89 为护羌校尉邓训，160 交虚构郡守，主君照 89 仍为 e_han
+SWAP xingye_deng_007 hd_160_gov_tiefu        # 铁弗：89 为邓鸿，160 交虚构郡守，主君照 89 仍为 e_han
+COUNTY c_uuii_p_895 hd_160_gov_xianyang k_uuii_sili   # 美阳：89 为窦宪食邑，160 归本郡（咸阳）郡守
+COUNTY c_uuii_p_904 hd_160_gov_xianyang k_uuii_sili   # 平陵
+COUNTY c_uuii_p_906 hd_160_gov_xianyang k_uuii_sili   # 茂陵
+
+######## 南匈奴（照 89：汉的封臣，天朝制） ########
+SWAP hd_89_tun_tu_he hd_160_ju_che_er         # 伊陵尸逐就单于居车儿（147–172 在位），单于庭美稷
+
+######## 鲜卑：檀石槐 ########
+SWAP hd_89_bei_chanyu tan_shi_huai            # 89 的北单于（e_mongolia、k_otuken、d_orkhon）整体换成檀石槐
+SET k_xianbei tan_shi_huai - -                # 鲜卑王国：只写持有者（160.1.25 无值、184 也不写主君与政体，写了撤不掉）
+DUCHY d_xixianbei tan_shi_huai 0 nomad_government    # 直辖弹汗山所在的西鲜卑郡（89 为独立首领）
+DUCHY d_orkhon hd_160_chief_orkhon e_mongolia        # 鄂尔浑：交虚构首领，作檀石槐封臣
+DUCHY d_xiwuhuan changli_murong_murong e_mongolia nomad_government   # 慕容：檀石槐中部大人（右北平以西至上谷），取上谷塞外的西乌桓郡（化德）
+DUCHY d_gobi_ongi tuoba_gai e_mongolia               # 拓跋：檀石槐西部大人（上谷以西至敦煌）之一，取阴山以北的翁金河郡
+LIEGE d_LIAO_linhuang e_mongolia              # 东部鲜卑（西拉木伦河一带）：89 独立，160 归檀石槐东部
+LIEGE d_LIAO_shangjing e_mongolia
+LIEGE d_gobi_shatuoguo e_mongolia             # 东戈壁：89 独立，160 归檀石槐
+LIEGE c_gobi_abga e_mongolia                 # 其下四县原写 liege = 0（底稿遗留），一并改挂，免与郡不一致
+LIEGE c_gobi_dorngovi e_mongolia
+LIEGE c_gobi_sonkhot e_mongolia
+LIEGE c_gobi_ulaantatar e_mongolia
+SWAP yu_chu_jian hd_160_chief_gobi_altai      # 89 的于除鞬（北单于弟）持戈壁阿尔泰、扎布汗两郡，160 交一位虚构首领
+# 西域东部三国：89 挂在北匈奴下，160 汉仍置西域长史，照 89 对西域诸国的做法改为各自独立
+LIEGE d_cheshihouguo 0
+LIEGE d_kara_khoja 0
+LIEGE d_puchang 0
+
+######## 羌 ########
+SWAP mi_tang hd_160_dian_na                   # 89 的烧当羌迷唐（果洛，大积石山）换成滇那，独立、游牧政体
+
+######## 东北 ########
+SWAP korean_go_goguryeo_39 korean_go_goguryeo_35   # 高句丽：次大王遂成（146–165 在位）
+SWAP hd_89_chief_fuyu hd_160_fu_tai           # 夫余王夫台（西扶余郡，照 89 独立、天朝制）
+SET k_balhae hd_160_fu_tai - -                # 夫余王国头衔：只写持有者（184 年由尉仇台持有）
+LIEGE d_BAL_buyeo k_balhae                    # 扶余郡首领改作夫台封臣
+SWAP korean_buyeo_62 hd_160_chief_baiji       # 百济：89 为己娄王，160 交虚构首领
+SWAP 1900013 hd_160_chief_chenhan_bianchen    # 辰韩：89 为婆娑尼师今，160 交虚构首领
+
+######## 西域 ########
+SWAP you_li_duo hd_160_chief_qiuci_tianshanbeilu   # 龟兹
+SWAP cheng_da hd_160_chief_shule                   # 疏勒
+SWAP hd_89_guang_de hd_160_chief_yutian            # 于阗
+SWAP hd_89_yanqi_guang hd_160_chief_yanqi          # 焉耆
+COUNTY c_uuii_p_6778 hd_160_chief_shule 0 feudal_government   # 疏勒城：89 为班超所据，160 归疏勒王

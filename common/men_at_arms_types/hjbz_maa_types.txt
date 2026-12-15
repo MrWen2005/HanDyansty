@@ -103,6 +103,11 @@ hjbz_yulin_qi = {
 
 	can_recruit = {
 		title:h_china = { has_variable = hjbz_yulin_rebuilt }
+		# 2026-12-14 骑兵须首都所在市场有马匹盈余（hd_maa_triggers.txt）
+		custom_tooltip = {
+			text = hd_maa_capital_market_has_horses_tt
+			hd_maa_capital_market_has_horses_trigger = yes
+		}
 	}
 
 	buy_cost = { gold = 160 }
@@ -200,6 +205,11 @@ hjbz_zhijinwu_tiqi = {
 
 	can_recruit = {
 		title:h_china = { has_variable = hjbz_zhijinwu_rebuilt }
+		# 2026-12-14 骑兵须首都所在市场有马匹盈余（hd_maa_triggers.txt）
+		custom_tooltip = {
+			text = hd_maa_capital_market_has_horses_tt
+			hd_maa_capital_market_has_horses_trigger = yes
+		}
 	}
 
 	buy_cost = { gold = 110 }

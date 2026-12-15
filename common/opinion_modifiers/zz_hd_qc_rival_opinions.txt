@@ -1,0 +1,122 @@
+﻿# 权臣（hd_qc）· 对手与重臣池 3001–3008 的好感修正（2026-12-14）。事件见 events/zz_hd_qc_rival_events.txt。
+# add_opinion 时一律另写 opinion = N（这里的 opinion 只作默认值，不能为 0）。
+
+# 对手对权臣：受其厚赠（3001 受之）。3005 据此认定「已受过好处」
+hd_qc_riv_bought_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.2
+	stacking = no
+}
+
+# 权臣对对手：拒其笼络（3001 拒之、3005 拒之）
+hd_qc_riv_spurned_opinion = {
+	opinion = -25
+	decaying = yes
+	monthly_change = 0.2
+	stacking = no
+}
+
+# 权臣对对手：以为可以笼络（3001 虚与委蛇）
+hd_qc_riv_courted_opinion = {
+	opinion = 10
+	decaying = yes
+	monthly_change = 0.2
+	stacking = no
+}
+
+# 权臣对对手：倾心相附（3005 公开附之、3006 转抗君）
+hd_qc_riv_ally_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对对手：无意朝争（3003 出镇或闭门、3008 著书或归隐）
+hd_qc_riv_harmless_opinion = {
+	opinion = 10
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对对手：当道之石（3003 留朝、3006 转拥君、3008 暗结旧部）
+hd_qc_riv_obstacle_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对对手：上书弹劾（3002）
+hd_qc_riv_impeached_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对对手：清议相攻（3007）
+hd_qc_riv_criticized_opinion = {
+	opinion = -20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 权臣对对手：传檄声讨（3004）
+hd_qc_riv_denounced_opinion = {
+	opinion = -40
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 君主对对手：不附权门（3001、3003、3005、3006、3008）
+hd_qc_riv_loyal_opinion = {
+	opinion = 15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 君主对对手：仗义执言（3002 弹劾得行）
+hd_qc_riv_spoke_out_opinion = {
+	opinion = 15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 君主对对手：举义勤王（3004 传檄）
+hd_qc_riv_righteous_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 君主对对手：依附权门（3001 受之、3005 公开附之、3006 转抗君）
+hd_qc_riv_sided_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 双方对对手：首鼠两端（3005 依违两可）
+hd_qc_riv_wavering_opinion = {
+	opinion = -10
+	decaying = yes
+	monthly_change = 0.2
+	stacking = no
+}
+
+# 名士对对手：同声相应（3007 延请名士）
+hd_qc_riv_kindred_opinion = {
+	opinion = 15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}

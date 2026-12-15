@@ -17877,8 +17877,8 @@ li_yun={
 	117.7.1={
 		birth=yes
 	}
-	182.7.1={
-		death=yes
+	159.12.1={ # 2026-12-14 160 剧本改：原 182；延熹二年白马令李云上书，下狱死
+		death = { death_reason = death_dungeon }
 	}
 }
 
@@ -37384,7 +37384,7 @@ zheng_sa={
 	trait = historical_character
 	dynasty_house="uuii_book_house_4c69c84f9d33"
 	culture="han"
-	rite="shamanism"
+	rite="jingxue" # 2026-12-14 160 剧本改：原 shamanism
 	diplomacy="8"
 	martial="7"
 	stewardship="7"
@@ -37397,8 +37397,8 @@ zheng_sa={
 	145.7.1={
 		birth=yes
 	}
-	210.7.1={
-		death=yes
+	172.10.1={ # 2026-12-14 160 剧本改：原 210；熹平元年下北寺狱死
+		death = { death_reason = death_dungeon }
 	}
 }
 

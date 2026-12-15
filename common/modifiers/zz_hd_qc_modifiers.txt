@@ -1,0 +1,57 @@
+﻿# 权臣（hd_qc，2026-12-14）：人物修正。本地化在 localization/simp_chinese/zz_hd_qc_l_simp_chinese.yml。
+# 九锡、封国、辞九锡为永久记录（D 受禅的条件读它们）；其余为结局痕迹。数值自拟。
+
+# 加九锡（永久）
+hd_qc_jiuxi_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	vassal_opinion = -5
+}
+
+# 辞九锡（永久；三让之名）
+hd_qc_declined_jiuxi_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	vassal_opinion = 5
+}
+
+# 封公建国（永久）
+hd_qc_fengguo_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+}
+
+# A 还政之元勋（20 年）
+hd_qc_yuanxun_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+	general_opinion = 10
+}
+
+# B 被清算之家（10 年）
+hd_qc_purged_clan_modifier = {
+	icon = family_negative
+	monthly_prestige = -1
+	vassal_opinion = -10
+}
+
+# C 罢相（10 年）
+hd_qc_dismissed_modifier = {
+	icon = prestige_negative
+	monthly_prestige = -0.5
+	stress_gain_mult = 0.1
+}
+
+# E 篡逆（10 年）
+hd_qc_usurper_modifier = {
+	icon = prestige_negative
+	vassal_opinion = -15
+	general_opinion = -10
+}
+
+# 被废（20 年）
+hd_qc_deposed_modifier = {
+	icon = prestige_negative
+	stress_gain_mult = 0.2
+	monthly_prestige = -0.5
+}

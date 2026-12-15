@@ -6,7 +6,7 @@
 # - 拒绝：所有层级的封臣立即向直属主君发动独立战争（hd_dc_kit_demand_independence_declined_effect）
 # - AI 领主是否同意：基础 -50，对封臣好感 ×0.5，性格每项 ±30，军力比（封臣/领主）≥1 +60、≥0.5 +30、≥0.25 0、<0.25 -40
 # - AI 封臣是否发起（每 120 个月评估）：军力比 <0.25 不发起，≥1 +60、≥0.5 +30；性格每项 ±30，忠诚 -100；
-#   对领主好感 ×-0.5；忠顺于领主（is_obedient_to）则不发起
+#   对领主好感 ×-0.5；忠于领主（hd_qx_loyal_to_trigger）则不发起
 # 2026-10-11 用户指定（独立/招降过频修复）：
 # - 所有层级的封臣获准时完全独立，被拒时立即发动独立战争，胜利后完全独立
 # - 被招降/请求归附后 5 年内（hd_submission_recently_submitted）不得发起
@@ -19,6 +19,7 @@
 # - 性格主导：基础 -20，野心 +40，知足 -60，忠诚不发起
 
 hd_dc_demand_independence_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = independence
 	interface_priority = 110
@@ -52,6 +53,7 @@ hd_dc_demand_independence_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
 			custom_tooltip = {
@@ -311,10 +313,10 @@ hd_dc_demand_independence_interaction = {
 				multiply = 0.25
 			}
 		}
-		# 忠顺于领主则不发起
+		# 忠于领主（亲信/原版忠顺）则不发起
 		modifier = {
 			factor = 0
-			is_obedient_to = scope:recipient
+			hd_qx_loyal_to_trigger = { TARGET = scope:recipient }
 		}
 		# 2026-12-13：忠诚、与主君为至交者不发起
 		modifier = {

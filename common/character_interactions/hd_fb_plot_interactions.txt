@@ -6,6 +6,7 @@
 # 挖墙脚：点对方集团某成员家族的人 → 以其族长为目标
 ############################################################
 hd_fb_plot_wajiao_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_scheme_gg_switch_sides
 	interface_priority = 40
@@ -25,6 +26,7 @@ hd_fb_plot_wajiao_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			custom_description = {
@@ -81,6 +83,7 @@ hd_fb_plot_wajiao_interaction = {
 # 离间：点对方集团任一成员 → 自动转到其盟主
 ############################################################
 hd_fb_plot_lijian_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = icon_scheme_slander
 	interface_priority = 40
@@ -100,6 +103,7 @@ hd_fb_plot_lijian_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			custom_description = {

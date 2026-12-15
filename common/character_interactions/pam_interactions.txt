@@ -29,6 +29,7 @@
 # Appoint Cardinal Interaction
 
 designate_theocratic_heir_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = heir
 	category = interaction_category_diplomacy
 	interface_priority = 1000
@@ -68,6 +69,7 @@ designate_theocratic_heir_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_adult = yes
 			custom_tooltip = {
@@ -345,7 +347,7 @@ filial_piety_request_child_gold_interaction = {
 	common_interaction = yes
 	ai_maybe = no
 	popup_on_receive = yes
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	desc = filial_piety_request_child_gold_interaction_desc
 	notification_text = filial_piety_request_child_gold_notification
@@ -364,6 +366,7 @@ filial_piety_request_child_gold_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_available_adult = yes
 			NOT = { is_at_war_with = scope:recipient }
@@ -463,6 +466,7 @@ filial_piety_request_child_gold_interaction = {
 	}
 }
 increase_theocratic_heir_candidacy = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_increase_theocratic_heir_candidacy
 	category = interaction_category_diplomacy
 	interface_priority = 800
@@ -524,6 +528,7 @@ increase_theocratic_heir_candidacy = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_adult = yes # Children are not valid for Theocratic succession
 		}
@@ -855,6 +860,7 @@ increase_theocratic_heir_candidacy = {
 
 # Players only, because the AI has no ai_targets and uses support_clerical_candidacy_interaction instead
 influence_clerical_candidacy_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = support_candidacy
 	category = interaction_category_religion
 	common_interaction = yes
@@ -896,6 +902,7 @@ influence_clerical_candidacy_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_adult = yes
 		}
@@ -1286,6 +1293,7 @@ influence_clerical_candidacy_interaction = {
 
 # PLAYER ONLY - Head of Faith and Head of Rite titles are not clerical regions, so they need their own picker
 influence_head_of_faith_candidacy_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = support_candidacy
 	category = interaction_category_religion
 	interface_priority = 50
@@ -1326,6 +1334,7 @@ influence_head_of_faith_candidacy_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_adult = yes
 		}
@@ -2373,6 +2382,7 @@ harm_clerical_candidacy_interaction = {
 }
 
 request_realm_priest_replacement_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = icon_request_priest
 	interface_priority = 100
@@ -2530,6 +2540,7 @@ request_realm_priest_replacement_interaction = {
 	cooldown_against_recipient = { years = 5 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			trigger_if = {
 				limit = {
@@ -3122,6 +3133,7 @@ request_realm_priest_replacement_interaction = {
 # Sway to Rite is split three ways for performance, like the Demand Conversion family
 # Persuade one of your own courtiers to adopt your rite
 sway_courtier_to_my_rite_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	special_interaction = rite_conversion
 	icon = icon_rite
@@ -3157,6 +3169,7 @@ sway_courtier_to_my_rite_interaction = {
 	cooldown_against_recipient = { years = 5 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			NOR = {
 				has_trait = incapable
@@ -3357,7 +3370,7 @@ sway_vassal_to_my_rite_interaction = {
 	interface_priority = 45
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -3396,6 +3409,7 @@ sway_vassal_to_my_rite_interaction = {
 	cooldown_against_recipient = { years = 5 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			NOR = {
 				is_at_war_with = scope:recipient
@@ -3781,7 +3795,7 @@ sway_ruler_to_my_rite_interaction = {
 	interface_priority = 45
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -3830,6 +3844,7 @@ sway_ruler_to_my_rite_interaction = {
 	cooldown_against_recipient = { years = 5 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			NOR = {
 				is_at_war_with = scope:recipient
@@ -4467,7 +4482,7 @@ pam_sway_schism_stance_interaction = {
 	icon = religious
 	interface_priority = 44
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -4500,6 +4515,7 @@ pam_sway_schism_stance_interaction = {
 	cooldown_against_recipient = { years = 2 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOR = {
 				is_at_war_with = scope:recipient
@@ -5157,6 +5173,7 @@ appoint_cardinal_interaction = {
 }
 # Request Court Chaplain Cardinalate Interaction
 request_court_chaplain_cardinalate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = cardinal
 	interface_priority = 45
@@ -5195,6 +5212,7 @@ request_court_chaplain_cardinalate_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = appoint_cardinal_interaction_max_cardinals_tt
 			scope:actor.faith ?= {
@@ -5561,6 +5579,7 @@ request_court_chaplain_cardinalate_interaction = {
 	}
 }
 destroy_cardinalate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = cardinal
 	interface_priority = 45
@@ -5598,6 +5617,7 @@ destroy_cardinalate_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = destroy_cardinalate_interaction_min_cardinals_tt
 			scope:puppet_or_actor.faith ?= {
@@ -5743,6 +5763,7 @@ give_cardinal_order_interaction = {
 	filter_tags = { papabile }
 
 	use_diplomatic_range = {
+		hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = { pam_leads_college_of_cardinals_trigger = no }
 	}
 	ai_maybe = yes
@@ -5788,6 +5809,7 @@ give_cardinal_order_interaction = {
 
 
 	is_valid_showing_failures_only = {
+		trigger_if = { limit = { scope:puppet_or_actor = { pam_leads_college_of_cardinals_trigger = no } } hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 		scope:puppet_or_actor = {
 			NOR = {
 				is_at_war_with = scope:recipient
@@ -6152,7 +6174,7 @@ request_legitimacy_interaction = {
 	greeting = positive
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -6219,6 +6241,7 @@ request_legitimacy_interaction = {
 	cooldown = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
 			pam_antipope_clerical_request_trigger = { RECIPIENT = scope:recipient }
@@ -6930,7 +6953,7 @@ strengthen_claim_interaction = {
 	notification_text = strengthen_claim_interaction_notification
 	greeting = positive
 	cooldown_against_recipient = { years = 10 }
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -7012,6 +7035,7 @@ strengthen_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
 			pam_antipope_clerical_request_trigger = { RECIPIENT = scope:recipient }
@@ -7822,7 +7846,7 @@ sell_claim_interaction = {
 	
 	cooldown_against_recipient = { years = 3 }
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -7874,6 +7898,7 @@ sell_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# cost = { piety } is only charged to scope:actor, so a puppeteer's cleric is checked here instead
 		trigger_if = {
 			limit = { scope:is_puppet_action ?= yes }
@@ -8174,7 +8199,7 @@ gift_claim_interaction = {
 
 	cooldown_against_recipient = { years = 3 }
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -8221,6 +8246,7 @@ gift_claim_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = gift_claim_must_have_valid_claim_tt
 			scope:puppet_or_actor ?= {
@@ -8357,7 +8383,7 @@ ecclesiastic_grant_claim_interaction = {
 	ai_max_reply_days = 2
 	popup_on_receive = no
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	cooldown_against_recipient = { years = 2 }
 
@@ -8455,6 +8481,7 @@ ecclesiastic_grant_claim_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
 			
@@ -9237,7 +9264,7 @@ buy_ecclesiastical_title_interaction = {
 	icon = sell_claim_interaction # Shared with sell_claim_interaction: a clerical shield and cross-stamped coins reads for both sides of the trade
 	interface_priority = 45
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -9329,6 +9356,7 @@ buy_ecclesiastical_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -9613,7 +9641,7 @@ ecclesiastic_transfer_land_interaction = {
 	ai_max_reply_days = 2
 	popup_on_receive = no
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	cooldown_against_recipient = { years = 2 }
 
@@ -9835,6 +9863,7 @@ ecclesiastic_transfer_land_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			trigger_if = {
 				limit = {
@@ -10998,7 +11027,7 @@ create_new_ecclesiastical_title_interaction = {
 	interface_priority = 45
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = no
 	popup_on_receive = yes
 
@@ -11093,6 +11122,7 @@ create_new_ecclesiastical_title_interaction = {
 
 	# At least one eligible clergy holder exists; at least one eligible kingdom title can be picked
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -11174,7 +11204,7 @@ expand_ecclesiastical_title_interaction = {
 	interface_priority = 45
 	common_interaction = no
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = no
 	popup_on_receive = yes
 
@@ -11209,6 +11239,7 @@ expand_ecclesiastical_title_interaction = {
 
 	# At least one adjacent duchy passes the picker criteria
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -11260,7 +11291,7 @@ split_ecclesiastical_title_interaction = {
 	interface_priority = 45
 	common_interaction = no
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = no
 	popup_on_receive = yes
 
@@ -11463,6 +11494,7 @@ split_ecclesiastical_title_interaction = {
 
 	# A valid secular ruler exists to split from, and that an eligible clergy holder candidate exists
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -11567,7 +11599,7 @@ merge_new_ecclesiastical_title_interaction = {
 	interface_priority = 45
 	common_interaction = no
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = no
 	popup_on_receive = yes
 
@@ -11602,6 +11634,7 @@ merge_new_ecclesiastical_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -11670,7 +11703,7 @@ replace_ecclesiastical_title_holder_interaction = {
 	interface_priority = 45
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = no
 	popup_on_receive = yes
 
@@ -11805,6 +11838,7 @@ replace_ecclesiastical_title_holder_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -11994,7 +12028,7 @@ grant_ecclesiastical_title_interaction = {
 	interface_priority = 45
 	common_interaction = no
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = no
 	popup_on_receive = yes
 
@@ -12032,6 +12066,7 @@ grant_ecclesiastical_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_physically_able_adult = yes
 		}
@@ -12236,6 +12271,7 @@ grant_ecclesiastical_title_interaction = {
 }
 
 petition_antipope_indulgences_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = petition_antipope_indulgences
 	common_interaction = yes
@@ -12291,6 +12327,7 @@ petition_antipope_indulgences_interaction = {
 	cooldown = { years = 5 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = {
 				is_at_war_with = scope:recipient
@@ -12407,6 +12444,7 @@ petition_antipope_indulgences_interaction = {
 }
 
 petition_antipope_gold_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = petition_antipope_gold
 	common_interaction = yes
@@ -12440,6 +12478,7 @@ petition_antipope_gold_interaction = {
 	cooldown_against_recipient = { years = 3 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
 			NOT = {
@@ -15020,7 +15059,7 @@ influence_papal_vote_interaction = {
 
 	filter_tags = { papabile }
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -15071,6 +15110,7 @@ influence_papal_vote_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -15478,6 +15518,7 @@ influence_papal_vote_interaction = {
 }
 
 increase_papabile_score_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = icon_increase_theocratic_heir_candidacy
 	common_interaction = yes
@@ -15525,6 +15566,7 @@ increase_papabile_score_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			is_at_war = no
@@ -16739,7 +16781,8 @@ pam_evangelize_personal_tenet_interaction = {
 	interface_priority = 40
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -18611,7 +18654,8 @@ pam_reaffirm_doctrine_interaction = {
 	interface_priority = 40
 	common_interaction = yes
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	ai_maybe = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
@@ -21599,7 +21643,7 @@ request_enforce_succession_interaction = {
 	target_filter = claimed_titles
 	target_source = actor
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -21638,6 +21682,7 @@ request_enforce_succession_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_available_quick = {
 				incapable = no
@@ -22223,7 +22268,7 @@ request_ecclesiastical_treasury_interaction = {
 	notification_text = request_ecclesiastical_treasury_interaction_notification
 	greeting = positive
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -22264,6 +22309,7 @@ request_ecclesiastical_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_available_quick = {
 				incapable = no
@@ -22602,7 +22648,7 @@ pam_ask_subordinates_for_gold_interaction = {
 	notification_text = pam_ask_subordinates_for_gold_interaction_notification
 	greeting = positive
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -22632,6 +22678,7 @@ pam_ask_subordinates_for_gold_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_available_quick = {
 				incapable = no
@@ -22863,6 +22910,7 @@ request_victory_interaction = {
 
 #Head of faith or head of rite creates a custom kingdom for a same-faith duke
 ecclesiastic_consecrate_kingdom_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = icon_clergy_claim_unformed_kingdom
 	notification_text = ECCLESIASTICAL_CONSECRATE_KINGDOM_NOTIFICATION
@@ -22946,6 +22994,7 @@ ecclesiastic_consecrate_kingdom_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			piety_level >= 3
 			trigger_if = {
@@ -23788,6 +23837,7 @@ ecclesiastic_consecrate_kingdom_interaction = {
 
 #Head of faith or head of rite bestows an unheld de jure liege title
 ecclesiastical_bestow_title_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = icon_clergy_claim_unformed_kingdom
 	notification_text = ECCLESIASTICAL_BESTOW_TITLE_NOTIFICATION
@@ -23925,6 +23975,7 @@ ecclesiastical_bestow_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			piety_level >= 2
 			trigger_if = {
@@ -24807,7 +24858,7 @@ request_unformed_title_interaction = {
 	notification_text = REQUEST_UNFORMED_TITLE_NOTIFICATION
 	greeting = positive
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -24847,6 +24898,7 @@ request_unformed_title_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_at_war = no
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
@@ -25540,7 +25592,7 @@ ecclesiastical_de_jure_shifting_interaction = {
 	notification_text = ecclesiastical_de_jure_shifting_interaction_notification
 	greeting = positive
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -25578,6 +25630,7 @@ ecclesiastical_de_jure_shifting_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_at_war = no
 			clergy_interaction_generic_piety_level_or_puppet_req_trigger = yes
@@ -27278,7 +27331,7 @@ ecclesiastical_de_jure_shifting_grant_interaction = {
 	greeting = positive
 	cooldown_against_recipient = { years = 10 }
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
@@ -27360,6 +27413,7 @@ ecclesiastical_de_jure_shifting_grant_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			is_available_quick = {
 				incapable = no
@@ -28387,6 +28441,7 @@ demand_divorce_interaction = {
 
 # Gift a charge of your Holy Myron to another ruler: a fresh single-charge ampulla is filled from yours
 pam_give_holy_myron_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = religious
 	interface_priority = 35
@@ -28427,6 +28482,7 @@ pam_give_holy_myron_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 		}
@@ -28723,6 +28779,7 @@ seek_communion_interaction = {
 	}
 }
 pam_destroy_monastic_order_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = pam_destroy_monastic_order
 	interface_priority = 39
@@ -28749,6 +28806,7 @@ pam_destroy_monastic_order_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_available_quick = {
 				adult = yes

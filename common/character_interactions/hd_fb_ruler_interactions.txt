@@ -8,6 +8,7 @@
 # 扶植（200 影响力，5 年）
 ############################################################
 hd_fb_ruler_fuzhi_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = grant_governorship
 	desc = {
@@ -52,6 +53,7 @@ hd_fb_ruler_fuzhi_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		custom_description = {
 			text = hd_fb_ruler_change_cd_cd
@@ -92,6 +94,7 @@ hd_fb_ruler_fuzhi_interaction = {
 # 查禁（300 影响力，5 年）
 ############################################################
 hd_fb_ruler_chajin_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = icon_hostile
 	desc = {
@@ -143,6 +146,7 @@ hd_fb_ruler_chajin_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 		custom_description = {
 			text = hd_fb_ruler_change_cd_cd
@@ -192,6 +196,7 @@ hd_fb_ruler_chajin_interaction = {
 # 解除（免费）：君主提前撤销自己对该集团设下的扶植或查禁
 ############################################################
 hd_fb_ruler_release_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = forgiving
 	desc = hd_fb_ruler_release_interaction_desc
@@ -207,6 +212,7 @@ hd_fb_ruler_release_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no }
 	}
 

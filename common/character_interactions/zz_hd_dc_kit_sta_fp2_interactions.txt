@@ -9,6 +9,7 @@
 # 煽动叛乱：原版 FP2 煽动叛乱，对峙期在天下之内开放
 ##################################################
 incite_revolts_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_hostile
 	common_interaction = yes
@@ -115,6 +116,7 @@ incite_revolts_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = at_least_one_county_with_neutral_negative_opinion
 			scope:recipient = {
@@ -546,6 +548,7 @@ incite_revolts_interaction = {
 # 盟约（买停战）：原版 FP2 购买停战，对峙期在天下之内开放，并发射 catalyst_hd_truce_bought
 ##################################################
 purchase_truce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	interface_priority = 30
 	category = interaction_category_diplomacy
 	common_interaction = yes
@@ -608,6 +611,7 @@ purchase_truce_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Scope:actor must be an available (adult or child).
 		scope:puppet_or_actor = {
 			trigger_if = {

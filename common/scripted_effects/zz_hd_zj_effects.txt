@@ -1,0 +1,1118 @@
+﻿# 160 剧本「张角线」（hd_zj_）效果。设计 docs/160剧本_张角线与汉帝国危机_设计草案.md 第 3、7.1 节；
+# 实施记录 docs/160剧本_实施记录_4_张角线.md。全线只在 game_start_date = 160.1.26 下运行。
+# 不新建任何头衔；不写定时死亡；状态从地图、头衔、礼仪读，只用一次性旗标与两个心跳计数：
+#   global_var:hd_zj_founded / hd_zj_risen / hd_zj_hasty / hd_zj_fang_opened   一次性旗标
+#   global_var:hd_zj_seat          起事时授给太平道之主的郡头衔（d_julu），此后按持有人认「太平道之主」
+#   global_var:hd_zj_ready_months  起事门槛已满的月数（月脉冲计数，告密风险与电脑起事用；门槛跌破即清）
+#   global_var:hd_zj_qishi_months  起事后的月数（月脉冲计数，九场地方叛乱按它开窗）
+#   global_var:hd_zj_outcome       结局（flag:victory / defeat / geju），只写一次
+# debug.log 关键词 HD_ZJ
+
+############################################################
+# 通用
+############################################################
+
+# 认人：本库人物用 character:<id>；160–183 年出生者用 160 出场指针 global_var:hd_160_hb_p_<id>
+hd_zj_resolve_effect = {
+	if = {
+		limit = { exists = scope:$AS$ }
+		clear_saved_scope = $AS$
+	}
+	if = {
+		limit = { character:$ID$ ?= { is_alive = yes } }
+		character:$ID$ = { save_scope_as = $AS$ }
+	}
+	else_if = {
+		limit = { global_var:hd_160_hb_p_$ID$ ?= { is_alive = yes } }
+		global_var:hd_160_hb_p_$ID$ = { save_scope_as = $AS$ }
+	}
+}
+
+# 取太平道之主 → scope:hd_zj_leader（取不到则不存）
+hd_zj_save_leader_effect = {
+	if = {
+		limit = { exists = scope:hd_zj_leader }
+		clear_saved_scope = hd_zj_leader
+	}
+	if = {
+		limit = { hd_zj_risen_trigger = no }
+		title:d_hd_yellow_turbans.holder ?= {
+			if = {
+				limit = { hd_zj_leader_trigger = yes }
+				save_scope_as = hd_zj_leader
+			}
+		}
+	}
+	else = {
+		global_var:hd_zj_seat.holder ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_zj_leader
+			}
+		}
+	}
+}
+
+# Scope：角色。改奉太平道
+hd_zj_convert_char_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			NOT = { rite = rite:taipingdao }
+		}
+		set_character_faith = faith:hd_han_taoism_faith
+		set_character_rite = rite:taipingdao
+	}
+}
+
+# Scope：县。改奉太平道（原版写法：先信仰、后礼仪）
+hd_zj_convert_county_effect = {
+	set_county_faith = faith:hd_han_taoism_faith
+	set_county_rite = rite:taipingdao
+}
+
+# Scope：天子。帝国的危机某条数值直接增减（不出提示）；没有故事则不动
+hd_zj_ec_push_effect = {
+	random_owned_story = {
+		limit = { story_type = story_hd_empire_crisis }
+		hd_ec_story_add_effect = { VALUE = $VALUE$ AMOUNT = $AMOUNT$ }
+	}
+}
+
+############################################################
+# T1 于吉授书、创立太平道
+############################################################
+
+# Scope：受书者（张角，或缓行后经决议受书的营地之主）
+hd_zj_found_effect = {
+	save_scope_as = hd_zj_leader
+	set_global_variable = hd_zj_founded
+	hd_zj_convert_char_effect = yes
+	character:zhang_bao ?= { hd_zj_convert_char_effect = yes }
+	character:zhang_liang ?= { hd_zj_convert_char_effect = yes }
+	if = {
+		limit = { NOT = { has_nickname = nick_hd_daxianliangshi } }
+		give_nickname = nick_hd_daxianliangshi
+	}
+	hd_zj_give_book_effect = yes
+	# 营地：改名「太平道」，用途切到「传道」
+	if = {
+		limit = { title:d_hd_yellow_turbans.holder ?= scope:hd_zj_leader }
+		title:d_hd_yellow_turbans = { set_title_name = hd_zj_camp_taipingdao }
+	}
+	if = {
+		limit = { has_government = landless_adventurer_government }
+		add_realm_law_skip_effects = camp_purpose_hd_zj_chuandao
+	}
+	# 营地所在的县是第一个太平道县
+	domicile ?= {
+		domicile_location ?= {
+			county ?= {
+				if = {
+					limit = { hd_zj_tpd_county_trigger = no }
+					hd_zj_convert_county_effect = yes
+				}
+			}
+		}
+	}
+	hd_zj_designate_heir_effect = yes
+	if = {
+		limit = { has_character_flag = hd_zj_deferred }
+		remove_character_flag = hd_zj_deferred
+	}
+	debug_log = "HD_ZJ FOUNDED"
+	debug_log_scopes = yes
+}
+
+# 《太平经》：全局只有一部（hd_bk_done_taiping_jing）。还没生成就生成给受书者；
+# 已经生成（缓行拖过 166 年，书已归于吉）就把现有那部转给受书者
+hd_zj_give_book_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:hd_bk_done_taiping_jing } }
+		hd_han_create_taiping_qingling_dao_effect = { OWNER = scope:hd_zj_leader }
+	}
+	else = {
+		random_living_character = {
+			limit = {
+				NOT = { this = scope:hd_zj_leader }
+				any_character_artifact = { has_variable = han_artifact_taiping_qingling_dao }
+			}
+			every_character_artifact = {
+				limit = { has_variable = han_artifact_taiping_qingling_dao }
+				set_owner = { target = scope:hd_zj_leader }
+			}
+		}
+	}
+}
+
+# Scope：太平道之主（起事前）。营地继承法只认在营子女；张角无子，指定张宝（不在则张梁）为继承人
+hd_zj_designate_heir_effect = {
+	save_scope_as = hd_zj_heir_holder
+	if = {
+		limit = {
+			has_government = landless_adventurer_government
+			NOT = { any_child = { is_alive = yes is_courtier_of = scope:hd_zj_heir_holder } }
+		}
+		if = {
+			limit = {
+				character:zhang_bao ?= {
+					is_alive = yes
+					is_courtier_of = scope:hd_zj_heir_holder
+				}
+			}
+			set_designated_heir = character:zhang_bao
+		}
+		else_if = {
+			limit = {
+				character:zhang_liang ?= {
+					is_alive = yes
+					is_courtier_of = scope:hd_zj_heir_holder
+				}
+			}
+			set_designated_heir = character:zhang_liang
+		}
+	}
+}
+
+############################################################
+# T2 传道
+############################################################
+
+# Scope：太平道之主。符水治病的目标：营地所在县，已奉太平道则取可传的邻县 → scope:hd_zj_target
+hd_zj_pick_fushui_target_effect = {
+	domicile ?= {
+		domicile_location ?= {
+			county ?= {
+				if = {
+					limit = { hd_zj_convertible_county_trigger = yes }
+					save_scope_as = hd_zj_target
+				}
+				else = {
+					random_neighboring_county = {
+						limit = { hd_zj_convertible_county_trigger = yes }
+						weight = {
+							base = 1
+							modifier = {
+								factor = 2
+								hd_zj_priority_region_trigger = yes
+							}
+						}
+						save_scope_as = hd_zj_target
+					}
+				}
+			}
+		}
+	}
+}
+
+# Scope：太平道之主。遣弟子的目标：营地周边两圈内可传的县 → scope:hd_zj_target
+hd_zj_pick_disciple_target_effect = {
+	domicile ?= {
+		domicile_location ?= {
+			county ?= {
+				random_neighboring_county = {
+					limit = {
+						OR = {
+							hd_zj_convertible_county_trigger = yes
+							any_neighboring_county = { hd_zj_convertible_county_trigger = yes }
+						}
+					}
+					if = {
+						limit = { hd_zj_convertible_county_trigger = yes }
+						save_scope_as = hd_zj_target
+					}
+					else = {
+						random_neighboring_county = {
+							limit = { hd_zj_convertible_county_trigger = yes }
+							save_scope_as = hd_zj_target
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 电脑的传道前沿：天下与太平道县相邻的可传县，偏向八州、偏向已有信众的郡（好凑成「方」）→ scope:hd_zj_target
+hd_zj_pick_frontier_target_effect = {
+	random_county = {
+		limit = {
+			hd_zj_convertible_county_trigger = yes
+			any_neighboring_county = { hd_zj_tpd_county_trigger = yes }
+		}
+		weight = {
+			base = 1
+			modifier = {
+				factor = 4
+				hd_zj_priority_region_trigger = yes
+			}
+			modifier = {
+				factor = 3
+				duchy ?= { hd_zj_duchy_tpd_value >= 1 }
+			}
+		}
+		save_scope_as = hd_zj_target
+	}
+}
+
+# 对 scope:hd_zj_target 掷一次成功率（hd_zj_convert_chance_value）；成功则存 scope:hd_zj_converted
+hd_zj_try_convert_effect = {
+	if = {
+		limit = { exists = scope:hd_zj_converted }
+		clear_saved_scope = hd_zj_converted
+	}
+	scope:hd_zj_target ?= {
+		random = {
+			chance = hd_zj_convert_chance_value
+			hd_zj_convert_county_effect = yes
+			save_scope_value_as = { name = hd_zj_converted value = yes }
+		}
+	}
+}
+
+hd_zj_clear_target_effect = {
+	if = {
+		limit = { exists = scope:hd_zj_target }
+		clear_saved_scope = hd_zj_target
+	}
+}
+
+# 玩家「符水治病」决议的执行。Scope：太平道之主
+hd_zj_fushui_effect = {
+	save_scope_as = hd_zj_leader
+	hd_zj_clear_target_effect = yes
+	hd_zj_pick_fushui_target_effect = yes
+	if = {
+		limit = { exists = scope:hd_zj_target }
+		hd_zj_try_convert_effect = yes
+		if = {
+			limit = { exists = scope:hd_zj_converted }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_zj_fushui_ok_toast
+				left_icon = scope:hd_zj_leader
+			}
+			random = {
+				chance = 15
+				trigger_event = { id = hd_zj.0201 days = { 7 20 } }
+			}
+		}
+		else = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = hd_zj_fushui_fail_toast
+				left_icon = scope:hd_zj_leader
+			}
+		}
+	}
+}
+
+# 玩家「遣弟子传道」决议的执行。Scope：太平道之主。弟子两到四个月后回报（hd_zj.0102）
+hd_zj_dizi_effect = {
+	save_scope_as = hd_zj_leader
+	hd_zj_clear_target_effect = yes
+	random_courtier = {
+		limit = { hd_zj_disciple_candidate_trigger = yes }
+		weight = {
+			base = 1
+			modifier = {
+				factor = 2
+				learning >= 12
+			}
+		}
+		save_scope_as = hd_zj_disciple
+	}
+	hd_zj_pick_disciple_target_effect = yes
+	if = {
+		limit = {
+			exists = scope:hd_zj_disciple
+			exists = scope:hd_zj_target
+		}
+		trigger_event = { id = hd_zj.0102 days = { 60 120 } }
+	}
+}
+
+# 电脑太平道之主每月传道：符水（营地所在处，周边已尽奉太平道时落空）一次、遣弟子（天下前沿）hd_zj_ai_frontier_tries_value 次。Scope：太平道之主
+# 速率估算见实施记录 §3.2：前沿每次成功率约 60%
+hd_zj_ai_preach_effect = {
+	save_scope_as = hd_zj_leader
+	hd_zj_clear_target_effect = yes
+	hd_zj_pick_fushui_target_effect = yes
+	hd_zj_try_convert_effect = yes
+	hd_zj_clear_target_effect = yes
+	while = {
+		count = hd_zj_ai_frontier_tries_value
+		hd_zj_pick_frontier_target_effect = yes
+		hd_zj_try_convert_effect = yes
+		hd_zj_clear_target_effect = yes
+	}
+}
+
+############################################################
+# T3 立方设帅
+############################################################
+
+# 渠帅表：人物 → 所领之方（郡）。方立起来、人在世成年、无地、未被囚时来投。
+# 张宝、张梁本在营中，到时只授渠帅之号；管亥、徐和、何仪、黄邵在 160 开局下由出场指针取人
+hd_zj_qushuai_table_effect = {
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = zhang_bao DUCHY = d_zhaoguo }	# 张宝：下曲阳
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = zhang_liang DUCHY = d_yangping }	# 张梁：广宗
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = zhang_man_cheng DUCHY = d_nanyang }	# 张曼成：南阳
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = zhao_hong_2 DUCHY = d_xinye }	# 赵弘：南阳（新野）
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = bo_cai DUCHY = d_yinchuan }	# 波才：颍川
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = peng_tuo DUCHY = d_nandun }	# 彭脱：汝南（平舆）
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = liu_pi DUCHY = d_ruyang }	# 刘辟：汝南
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = he_yi DUCHY = d_xiangcheng }	# 何仪：汝南、颍川
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = huang_shao DUCHY = d_yingchuan_jingzhou }	# 黄邵：汝南、颍川
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = hd_ff_bu_ji DUCHY = d_dongjun }	# 卜己：东郡
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = guan_hai DUCHY = d_beihai }	# 管亥：北海
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = xu_he DUCHY = d_jinan }	# 徐和：济南
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = zhang_lei_gong DUCHY = d_changshan }	# 张雷公：常山
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = zhang_niu_jiao DUCHY = d_zhuojun_jizhou }	# 张牛角：博陵
+	hd_zj_qushuai_$MODE$_entry_effect = { ID = cheng_yuan_zhi DUCHY = d_zhuojun }	# 程远志：涿郡
+}
+
+# Scope：任意；要求 scope:hd_zj_leader。每次月检至多来投一人（scope:hd_zj_recruited）
+hd_zj_qushuai_recruit_entry_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_zj_recruited }
+			title:$DUCHY$ ?= { hd_zj_fang_duchy_trigger = yes }
+		}
+		hd_zj_resolve_effect = { ID = $ID$ AS = hd_zj_qs }
+		if = {
+			limit = {
+				scope:hd_zj_qs ?= {
+					hd_zj_recruitable_trigger = yes
+					NOT = { has_character_modifier = hd_zj_qushuai_modifier }
+				}
+			}
+			title:$DUCHY$ = { save_scope_as = hd_zj_qs_fang }
+			hd_zj_recruit_apply_effect = { QUSHUAI = yes }
+		}
+	}
+}
+
+# 来投：改奉太平道、入营、授渠帅（QUSHUAI = no 只入营，用于唐周）
+hd_zj_recruit_apply_effect = {
+	save_scope_value_as = { name = hd_zj_recruited value = yes }
+	scope:hd_zj_qs = {
+		hd_zj_convert_char_effect = yes
+		if = {
+			limit = { NOT = { is_courtier_of = scope:hd_zj_leader } }
+			set_employer = scope:hd_zj_leader
+		}
+		if = {
+			limit = { always = $QUSHUAI$ }
+			add_character_modifier = hd_zj_qushuai_modifier
+			if = {
+				limit = { is_adult = yes is_courtier_of = scope:hd_zj_leader }
+				set_knight_status = force
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = hd_popclean_protect } }
+			add_character_flag = hd_popclean_protect
+		}
+	}
+	if = {
+		limit = { scope:hd_zj_leader = { is_ai = no } }
+		scope:hd_zj_leader = { trigger_event = hd_zj.0302 }
+	}
+	debug_log = "HD_ZJ RECRUIT"
+	debug_log_scopes = yes
+}
+
+# Scope：太平道之主（起事前），月检调用
+hd_zj_qushuai_check_effect = {
+	save_scope_as = hd_zj_leader
+	if = {
+		limit = {
+			NOT = { exists = global_var:hd_zj_fang_opened }
+			hd_zj_fang_count_value >= 1
+		}
+		set_global_variable = hd_zj_fang_opened
+		if = {
+			limit = { is_ai = no }
+			trigger_event = hd_zj.0301
+		}
+		debug_log = "HD_ZJ FANG_OPENED"
+	}
+	if = {
+		limit = { exists = global_var:hd_zj_fang_opened }
+		hd_zj_qushuai_table_effect = { MODE = recruit }
+		# 唐周：方数到 6 来投，只为弟子；马元义：方数到 12 来投，为大方渠帅
+		if = {
+			limit = {
+				NOT = { exists = scope:hd_zj_recruited }
+				hd_zj_fang_count_value >= hd_zj_tang_zhou_fang_value
+			}
+			hd_zj_resolve_effect = { ID = tang_zhou AS = hd_zj_qs }
+			if = {
+				limit = {
+					scope:hd_zj_qs ?= {
+						hd_zj_recruitable_trigger = yes
+						NOT = { is_courtier_of = scope:hd_zj_leader }
+						NOT = { has_character_flag = hd_zj_tang_zhou_left }
+					}
+				}
+				hd_zj_recruit_apply_effect = { QUSHUAI = no }
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:hd_zj_recruited }
+				hd_zj_fang_count_value >= hd_zj_ma_yuanyi_fang_value
+			}
+			hd_zj_resolve_effect = { ID = ma_yuan_yi AS = hd_zj_qs }
+			if = {
+				limit = {
+					scope:hd_zj_qs ?= {
+						hd_zj_recruitable_trigger = yes
+						NOT = { has_character_modifier = hd_zj_qushuai_modifier }
+					}
+				}
+				hd_zj_recruit_apply_effect = { QUSHUAI = yes }
+			}
+		}
+	}
+}
+
+############################################################
+# T4 甲子起事
+############################################################
+
+# 门槛与告密、电脑起事。Scope：太平道之主（起事前），月检调用
+hd_zj_ready_check_effect = {
+	save_scope_as = hd_zj_leader
+	if = {
+		limit = { hd_zj_rise_ready_trigger = yes }
+		if = {
+			limit = { NOT = { exists = global_var:hd_zj_ready_months } }
+			set_global_variable = { name = hd_zj_ready_months value = 0 }
+			debug_log = "HD_ZJ READY"
+		}
+		change_global_variable = { name = hd_zj_ready_months add = 1 }
+		if = {
+			limit = {
+				is_ai = yes
+				hd_zj_ai_rise_time_trigger = yes
+			}
+			trigger_event = hd_zj.0402
+		}
+		else_if = {
+			limit = {
+				global_var:hd_zj_ready_months >= 6
+				NOT = { has_character_flag = hd_zj_leak_pending }
+			}
+			random = {
+				chance = hd_zj_leak_chance_value
+				add_character_flag = hd_zj_leak_pending
+				trigger_event = hd_zj.0401
+			}
+		}
+	}
+	else_if = {
+		limit = { exists = global_var:hd_zj_ready_months }
+		remove_global_variable = hd_zj_ready_months
+	}
+}
+
+# 唐周告密（hd_zj.0401 immediate）：唐周离营投天子；大方马元义在营则被天子下狱。Scope：太平道之主
+hd_zj_leak_effect = {
+	save_scope_as = hd_zj_leader
+	title:h_china.holder ?= { save_scope_as = hd_zj_emperor }
+	hd_zj_resolve_effect = { ID = tang_zhou AS = hd_zj_tangzhou }
+	if = {
+		limit = {
+			scope:hd_zj_tangzhou ?= { is_courtier_of = scope:hd_zj_leader }
+			exists = scope:hd_zj_emperor
+		}
+		scope:hd_zj_tangzhou = {
+			add_character_flag = hd_zj_tang_zhou_left
+			if = {
+				limit = { has_character_modifier = hd_zj_qushuai_modifier }
+				remove_character_modifier = hd_zj_qushuai_modifier
+			}
+			set_employer = scope:hd_zj_emperor
+		}
+	}
+	hd_zj_resolve_effect = { ID = ma_yuan_yi AS = hd_zj_mayuanyi }
+	if = {
+		limit = {
+			exists = scope:hd_zj_emperor
+			scope:hd_zj_mayuanyi ?= {
+				is_courtier_of = scope:hd_zj_leader
+				is_imprisoned = no
+			}
+		}
+		scope:hd_zj_emperor = {
+			imprison = {
+				target = scope:hd_zj_mayuanyi
+				type = dungeon
+			}
+		}
+		if = {
+			limit = { scope:hd_zj_mayuanyi = { is_imprisoned = yes } }
+			save_scope_value_as = { name = hd_zj_ma_caught value = yes }
+			debug_log = "HD_ZJ LEAK MA_YUANYI_IMPRISONED"
+		}
+		else = {
+			debug_log = "HD_ZJ LEAK MA_YUANYI_IMPRISON_FAILED"
+		}
+	}
+	debug_log = "HD_ZJ LEAK"
+}
+
+# 告密后隐忍不发（玩家选项）：京畿与豫兖两州的太平道县被官府搜捕，约四成改回经学；门槛已满的月数清零
+hd_zj_lie_low_effect = {
+	title:h_china = {
+		every_de_jure_county = {
+			limit = {
+				hd_zj_tpd_county_trigger = yes
+				title_province = {
+					OR = {
+						geographical_region = uuii_han_sili_region
+						geographical_region = uuii_han_yuzhou_region
+						geographical_region = uuii_han_yanzhou_region
+					}
+				}
+			}
+			random = {
+				chance = 40
+				set_county_faith = faith:confucian_faith
+				set_county_rite = rite:jingxue
+			}
+		}
+	}
+	if = {
+		limit = { exists = global_var:hd_zj_ready_months }
+		remove_global_variable = hd_zj_ready_months
+	}
+	add_character_modifier = {
+		modifier = hd_zj_dasuo_modifier
+		years = 2
+	}
+}
+
+# 起事第一步（hd_zj.0402 immediate）。Scope：太平道之主（仍是冒险者）
+# 授郡头衔 d_julu 与冀州诸方里离巨鹿最近的至多 15 个太平道县（不足则取离营地最近的 10 个），两天后（hd_zj.0403）落地、宣战。
+hd_zj_rising_effect = {
+	save_scope_as = hd_zj_leader
+	title:h_china.holder ?= { save_scope_as = hd_zj_emperor }
+	set_global_variable = hd_zj_risen
+	set_global_variable = { name = hd_zj_qishi_months value = 0 }
+	if = {
+		limit = { exists = global_var:hd_zj_ready_months }
+		remove_global_variable = hd_zj_ready_months
+	}
+	add_character_flag = hd_yellow_turban_rebellion_started	# 九场地方叛乱的旧闸门与历史事件列表都读这个旗标
+	if = {
+		limit = { has_character_flag = hd_zj_leak_pending }
+		remove_character_flag = hd_zj_leak_pending
+	}
+	# 候选县
+	title:c_uuii_p_164.title_province = { save_scope_as = hd_zj_home }
+	title:k_uuii_jizhou = {
+		every_de_jure_county = {
+			limit = {
+				hd_zj_tpd_county_trigger = yes
+				duchy ?= { hd_zj_fang_duchy_trigger = yes }
+				holder ?= { top_liege = scope:hd_zj_emperor }
+			}
+			add_to_list = hd_zj_core_cands
+		}
+	}
+	title:d_julu = {
+		every_de_jure_county = {
+			limit = {
+				hd_zj_tpd_county_trigger = yes
+				holder ?= { top_liege = scope:hd_zj_emperor }
+				NOT = { is_in_list = hd_zj_core_cands }
+			}
+			add_to_list = hd_zj_core_cands
+		}
+	}
+	if = {
+		limit = { any_in_list = { list = hd_zj_core_cands count >= 1 } }
+		ordered_in_list = {
+			list = hd_zj_core_cands
+			order_by = {
+				value = 0
+				subtract = "title_province.squared_distance(scope:hd_zj_home)"
+			}
+			max = 15
+			check_range_bounds = no
+			add_to_list = hd_zj_core
+		}
+	}
+	else = {
+		location ?= { save_scope_as = hd_zj_here }
+		if = {
+			limit = { NOT = { exists = scope:hd_zj_here } }
+			scope:hd_zj_home = { save_scope_as = hd_zj_here }
+		}
+		title:h_china = {
+			every_de_jure_county = {
+				limit = {
+					hd_zj_tpd_county_trigger = yes
+					holder ?= { top_liege = scope:hd_zj_emperor }
+				}
+				add_to_list = hd_zj_core_cands2
+			}
+		}
+		ordered_in_list = {
+			list = hd_zj_core_cands2
+			order_by = {
+				value = 0
+				subtract = "title_province.squared_distance(scope:hd_zj_here)"
+			}
+			max = 10
+			check_range_bounds = no
+			add_to_list = hd_zj_core
+		}
+	}
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = hd_zj_rise_change
+		add_claim_on_loss = yes
+	}
+	every_in_list = {
+		list = hd_zj_core
+		change_title_holder = {
+			holder = scope:hd_zj_leader
+			change = scope:hd_zj_rise_change
+			take_baronies = yes
+		}
+	}
+	if = {
+		limit = { NOT = { title:d_julu.holder ?= scope:hd_zj_leader } }
+		title:d_julu = {
+			change_title_holder = {
+				holder = scope:hd_zj_leader
+				change = scope:hd_zj_rise_change
+			}
+		}
+	}
+	resolve_title_and_vassal_change = scope:hd_zj_rise_change
+	set_global_variable = { name = hd_zj_seat value = title:d_julu }
+	# 帝国的危机：起事爆发，民怨 +15、朝纲 +5（民变战争另由故事自己的局面目标值计入）
+	scope:hd_zj_emperor ?= {
+		hd_zj_ec_push_effect = { VALUE = unrest AMOUNT = 15 }
+		hd_zj_ec_push_effect = { VALUE = court AMOUNT = 5 }
+	}
+	# 天下通报（主事人除外）
+	save_scope_as = hd_news_a
+	scope:hd_zj_emperor ?= { save_scope_as = hd_news_b }
+	every_player = {
+		limit = { NOT = { this = scope:hd_zj_leader } }
+		trigger_event = hd_zj.0404
+	}
+	trigger_event = { id = hd_zj.0403 days = 2 }
+	debug_log = "HD_ZJ RISING STAGE1"
+	debug_log_scopes = yes
+}
+
+# 起事第二步（hd_zj.0403，两天后）：拆营改郡国制、国号太平与土德、诸方渠帅受地为封臣、对天子宣战、事件兵。Scope：太平道之主
+hd_zj_rising_land_effect = {
+	save_scope_as = hd_zj_leader
+	title:h_china.holder ?= { save_scope_as = hd_zj_emperor }
+	if = {
+		limit = { government_has_flag = government_is_landless_adventurer }
+		destroy_laamp_effect = { ADVENTURER = scope:hd_zj_leader }
+	}
+	hd_force_celestial_effect = yes
+	if = {
+		limit = { has_title = title:d_julu }
+		set_primary_title_to = title:d_julu
+	}
+	# 国号「太平」（照 hd_nbc_realm_name_effect 的 FIXED 写法：记到王朝上，日后升帝国、得天下仍用此名）
+	primary_title = { set_title_name = dynn_title_hd_zj_taiping }
+	dynasty ?= {
+		if = {
+			limit = { has_variable = hd_fixed_realm_title }
+			remove_variable = hd_fixed_realm_title
+		}
+		set_variable = { name = hd_fixed_realm_name value = flag:dynn_title_hd_zj_taiping }
+		# 土德（黄天当立）。D11 预填：王朝已有德运则不动
+		hd_hanfl_dewu_prefill_effect = { DEWU = tu }
+	}
+	hd_peasant_army_grant_trait_effect = { XP = 70 }
+	# 诸方渠帅受地
+	hd_zj_qushuai_table_effect = { MODE = grant }
+	hd_zj_resolve_effect = { ID = zhang_bao AS = hd_zj_bro }
+	scope:hd_zj_bro ?= {
+		if = {
+			limit = { NOT = { has_nickname = nick_hd_digong_jiangjun } }
+			give_nickname = nick_hd_digong_jiangjun
+		}
+		hd_peasant_army_grant_trait_effect = { XP = 40 }
+	}
+	hd_zj_resolve_effect = { ID = zhang_liang AS = hd_zj_bro }
+	scope:hd_zj_bro ?= {
+		if = {
+			limit = { NOT = { has_nickname = nick_hd_rengong_jiangjun } }
+			give_nickname = nick_hd_rengong_jiangjun
+		}
+		hd_peasant_army_grant_trait_effect = { XP = 40 }
+	}
+	every_courtier = {
+		limit = { has_character_modifier = hd_zj_qushuai_modifier }
+		hd_peasant_army_grant_trait_effect = { XP = 40 }
+	}
+	# 宣战：目标天子与天下头衔
+	if = {
+		limit = {
+			exists = scope:hd_zj_emperor
+			NOT = { scope:hd_zj_emperor = scope:hd_zj_leader }
+		}
+		start_war = {
+			cb = hd_yellow_turban_rebellion_war
+			target = scope:hd_zj_emperor
+			target_title = title:h_china
+		}
+		random_character_war = {
+			limit = {
+				using_cb = hd_yellow_turban_rebellion_war
+				primary_attacker = scope:hd_zj_leader
+			}
+			save_scope_as = hd_zj_war
+		}
+	}
+	if = {
+		limit = { exists = scope:hd_zj_war }
+		# 事件兵：太平道之主在本人治所；各渠帅一支在其治所，归太平道之主统率
+		if = {
+			limit = { exists = capital_province }
+			save_temporary_scope_value_as = { name = hd_zj_levies value = hd_zj_leader_levies_value }
+			capital_province = { save_temporary_scope_as = hd_zj_spawn_prov }
+			hd_zj_spawn_troops_effect = yes
+		}
+		every_in_list = {
+			list = hd_zj_qs_landed
+			save_temporary_scope_value_as = { name = hd_zj_levies value = hd_zj_qushuai_levies_value }
+			capital_province ?= { save_temporary_scope_as = hd_zj_spawn_prov }
+			scope:hd_zj_leader = { hd_zj_spawn_troops_effect = yes }
+		}
+		debug_log = "HD_ZJ RISING WAR_OK"
+	}
+	else = {
+		debug_log = "HD_ZJ RISING WAR_FAILED"
+	}
+	debug_log_scopes = yes
+}
+
+# Scope：太平道之主。在 scope:hd_zj_spawn_prov 生成 scope:hd_zj_levies 人的事件兵（可继承）
+hd_zj_spawn_troops_effect = {
+	if = {
+		limit = { exists = scope:hd_zj_spawn_prov }
+		spawn_army = {
+			name = hd_yellow_turban_event_troops
+			levies = scope:hd_zj_levies
+			location = scope:hd_zj_spawn_prov
+			origin = scope:hd_zj_spawn_prov
+			uses_supply = yes
+			inheritable = yes
+		}
+	}
+}
+
+# 渠帅受地：本方（郡）里的太平道县至多 6 个（巨鹿郡除外），转给渠帅，再改为太平道之主的封臣
+hd_zj_qushuai_grant_entry_effect = {
+	hd_zj_resolve_effect = { ID = $ID$ AS = hd_zj_qs }
+	if = {
+		limit = {
+			scope:hd_zj_qs ?= {
+				has_character_modifier = hd_zj_qushuai_modifier
+				is_ruler = no
+				is_imprisoned = no
+				NOT = { this = scope:hd_zj_leader }
+			}
+			title:$DUCHY$ ?= { hd_zj_fang_duchy_trigger = yes }
+		}
+		title:$DUCHY$ = {
+			every_de_jure_county = {
+				limit = {
+					hd_zj_tpd_county_trigger = yes
+					NOT = { duchy ?= title:d_julu }
+					holder ?= {
+						OR = {
+							this = scope:hd_zj_leader
+							top_liege = scope:hd_zj_emperor
+						}
+					}
+				}
+				add_to_list = hd_zj_qs_cands_$ID$
+			}
+		}
+		if = {
+			limit = { any_in_list = { list = hd_zj_qs_cands_$ID$ count >= 1 } }
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = hd_zj_qs_change
+				add_claim_on_loss = yes
+			}
+			ordered_in_list = {
+				list = hd_zj_qs_cands_$ID$
+				order_by = { value = 1 }
+				max = 6
+				check_range_bounds = no
+				change_title_holder = {
+					holder = scope:hd_zj_qs
+					change = scope:hd_zj_qs_change
+					take_baronies = yes
+				}
+			}
+			scope:hd_zj_qs = {
+				change_liege = {
+					liege = scope:hd_zj_leader
+					change = scope:hd_zj_qs_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:hd_zj_qs_change
+			scope:hd_zj_qs = {
+				hd_force_celestial_effect = yes
+				add_to_list = hd_zj_qs_landed
+			}
+			debug_log = "HD_ZJ QUSHUAI_LANDED $ID$"
+		}
+	}
+}
+
+############################################################
+# 每月、每年
+############################################################
+
+# 月脉冲（挂在天朝循环的月脉冲上，160 开局、太平道已创立）
+hd_zj_monthly_effect = {
+	if = {
+		limit = { hd_zj_risen_trigger = yes }
+		if = {
+			limit = { exists = global_var:hd_zj_qishi_months }
+			change_global_variable = { name = hd_zj_qishi_months add = 1 }
+		}
+	}
+	else = {
+		hd_zj_save_leader_effect = yes
+		# 起事前认不到太平道之主（营地散了、被原版机制落地等）：线就此中断，只记一次日志
+		if = {
+			limit = {
+				NOT = { exists = scope:hd_zj_leader }
+				NOT = { exists = global_var:hd_zj_leader_lost }
+			}
+			set_global_variable = hd_zj_leader_lost
+			debug_log = "HD_ZJ LEADER_LOST"
+			debug_log_date = yes
+		}
+		scope:hd_zj_leader ?= {
+			if = {
+				limit = {
+					is_ai = yes
+					government_has_flag = government_is_landless_adventurer
+				}
+				hd_zj_ai_preach_effect = yes
+			}
+			hd_zj_qushuai_check_effect = yes
+			hd_zj_ready_check_effect = yes
+		}
+	}
+}
+
+# 年脉冲（160 开局、太平道已创立）
+hd_zj_yearly_effect = {
+	if = {
+		limit = { hd_zj_risen_trigger = no }
+		hd_zj_save_leader_effect = yes
+		scope:hd_zj_leader ?= { hd_zj_designate_heir_effect = yes }
+	}
+	# 张角：电脑到史实卒年（184.7）挂减寿修正，玩家不挂（照 hd_j16_lifespan_effect）
+	hd_j16_lifespan_effect = { ID = zhang_jiao DATE = 184.7.1 DATE1 = 185.7.1 }
+	# 首测校准用：太平道县数到档记一行
+	if = {
+		limit = { hd_zj_tpd_county_count_value >= 240 }
+		debug_log = "HD_ZJ COUNTIES >=240"
+	}
+	else_if = {
+		limit = { hd_zj_tpd_county_count_value >= 180 }
+		debug_log = "HD_ZJ COUNTIES >=180"
+	}
+	else_if = {
+		limit = { hd_zj_tpd_county_count_value >= 120 }
+		debug_log = "HD_ZJ COUNTIES >=120"
+	}
+	else_if = {
+		limit = { hd_zj_tpd_county_count_value >= 60 }
+		debug_log = "HD_ZJ COUNTIES >=60"
+	}
+	else = {
+		debug_log = "HD_ZJ COUNTIES <60"
+	}
+	if = {
+		limit = { hd_zj_fang_count_value >= 36 }
+		debug_log = "HD_ZJ FANG >=36"
+	}
+	else_if = {
+		limit = { hd_zj_fang_count_value >= 18 }
+		debug_log = "HD_ZJ FANG >=18"
+	}
+	else = {
+		debug_log = "HD_ZJ FANG <18"
+	}
+	debug_log_date = yes
+}
+
+############################################################
+# T5 结局（hd_yellow_turban_rebellion_war 的结算调用；root = 战争，scope:attacker / scope:defender）
+############################################################
+
+hd_zj_set_outcome_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:hd_zj_outcome } }
+		set_global_variable = { name = hd_zj_outcome value = flag:$RESULT$ }
+	}
+	# 旧结局变量沿用原名，下游（刘备线、历史事件列表）不用改
+	if = {
+		limit = { NOT = { exists = global_var:hd_yellow_turban_outcome_resolved } }
+		set_global_variable = hd_yellow_turban_outcome_resolved
+		set_global_variable = $HAN$
+	}
+}
+
+# 太平道胜：天子治下奉太平道的县尽归起事者；汉室崩解（帝国的危机「崩解」结局，没有故事则直接解体并把天朝循环同步到群雄逐鹿）。
+# 天子位不由脚本授予，此后照天命机制自取
+hd_zj_war_victory_effect = {
+	scope:attacker = {
+		show_pow_release_message_effect = yes
+		save_scope_as = hd_zj_leader
+	}	scope:defender = { save_scope_as = hd_zj_emperor }
+	title:h_china = {
+		every_de_jure_county = {
+			limit = {
+				hd_zj_tpd_county_trigger = yes
+				holder ?= {
+					top_liege = scope:hd_zj_emperor
+				}
+			}
+			add_to_list = hd_zj_win_counties
+		}
+	}
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = hd_zj_win_change
+		add_claim_on_loss = yes
+	}
+	every_in_list = {
+		list = hd_zj_win_counties
+		change_title_holder = {
+			holder = scope:hd_zj_leader
+			change = scope:hd_zj_win_change
+			take_baronies = yes
+		}
+	}
+	resolve_title_and_vassal_change = scope:hd_zj_win_change
+	# 停战由 CB 里先行的 hd_uprising_grant_independence_effect 给（5 年）
+	scope:hd_zj_emperor = {
+		if = {
+			limit = { hd_ec_has_story_trigger = yes }
+			random_owned_story = {
+				limit = { story_type = story_hd_empire_crisis }
+				hd_ec_collapse_effect = yes
+			}
+		}
+		else = {
+			hd_ec_dissolve_realm_effect = yes
+			hd_ec_sync_cycle_chaos_effect = yes
+		}
+	}
+	hd_zj_set_outcome_effect = { RESULT = victory HAN = hd_yellow_turban_han_fell }
+	scope:hd_zj_leader = { save_scope_as = hd_news_a }
+	scope:hd_zj_emperor = { save_scope_as = hd_news_b }
+	every_player = { trigger_event = hd_zj.0501 }
+	debug_log = "HD_ZJ OUTCOME VICTORY"
+}
+
+# 太平道败：起事者直领的县由 CB 里先行的 hd_uprising_annex_attacker_realm_effect 交还天子；
+# 这里再把渠帅等封臣名下的县和巨鹿郡头衔一并交还，郡名改回原名；镇压后民怨 -10、国用 +5
+hd_zj_war_defeat_effect = {
+	scope:attacker ?= {
+		every_vassal_or_below = {
+			every_held_title = {
+				limit = {
+					tier = tier_county
+					is_landless_type_title = no
+				}
+				add_to_list = hd_zj_lost_counties
+			}
+		}
+		every_held_title = {
+			limit = {
+				tier >= tier_duchy
+				is_landless_type_title = no
+			}
+			add_to_list = hd_zj_lost_titles
+		}
+	}
+	if = {
+		limit = { exists = scope:defender }
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = hd_zj_lost_change
+			add_claim_on_loss = no
+		}
+		every_in_list = {
+			list = hd_zj_lost_counties
+			change_title_holder = {
+				holder = scope:defender
+				change = scope:hd_zj_lost_change
+				take_baronies = yes
+			}
+		}
+		every_in_list = {
+			list = hd_zj_lost_titles
+			change_title_holder = {
+				holder = scope:defender
+				change = scope:hd_zj_lost_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:hd_zj_lost_change
+	}
+	global_var:hd_zj_seat ?= { reset_title_name = yes }
+	scope:defender ?= {
+		hd_zj_ec_push_effect = { VALUE = unrest AMOUNT = -10 }
+		hd_zj_ec_push_effect = { VALUE = fiscal AMOUNT = 5 }
+	}
+	hd_zj_set_outcome_effect = { RESULT = defeat HAN = hd_yellow_turban_han_survived }
+	scope:attacker ?= { save_scope_as = hd_news_a }
+	scope:defender ?= { save_scope_as = hd_news_b }
+	every_player = { trigger_event = hd_zj.0502 }
+	debug_log = "HD_ZJ OUTCOME DEFEAT"
+}
+
+# 罢兵：起事者保有所得，长期割据；民怨 +5、边患 +10
+hd_zj_war_white_peace_effect = {
+	scope:attacker ?= {
+		if = {
+			limit = { exists = scope:defender }
+			add_truce_both_ways = {
+				character = scope:defender
+				days = 1825
+			}
+		}
+	}
+	scope:defender ?= {
+		hd_zj_ec_push_effect = { VALUE = unrest AMOUNT = 5 }
+		hd_zj_ec_push_effect = { VALUE = frontier AMOUNT = 10 }
+	}
+	hd_zj_set_outcome_effect = { RESULT = geju HAN = hd_yellow_turban_han_survived }
+	scope:attacker ?= { save_scope_as = hd_news_a }
+	scope:defender ?= { save_scope_as = hd_news_b }
+	every_player = { trigger_event = hd_zj.0503 }
+	debug_log = "HD_ZJ OUTCOME GEJU"
+}
+
+# 战争作废：CB 的 should_invalidate 只在天子已无一县属天下法理时成立，即汉已失天下。
+# 起事者保有所得，结局记为割据、汉亡（不发通报，天子易位另由天命机制处理）
+hd_zj_war_invalidated_effect = {
+	hd_zj_set_outcome_effect = { RESULT = geju HAN = hd_yellow_turban_han_fell }
+	debug_log = "HD_ZJ OUTCOME INVALIDATED"
+}

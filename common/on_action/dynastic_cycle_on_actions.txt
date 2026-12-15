@@ -157,11 +157,7 @@ dynastic_cycle_yearly_pulse = {
 				scope:hegemon = {
 					every_character_situation = {
 						limit = {
-							OR = {
-								situation_type = natural_disaster_earthquake
-								situation_type = natural_disaster_flood
-								situation_type = natural_disaster_hd_famine	# 天朝循环大修：饥荒
-							}
+							hd_nd_is_any_disaster_trigger = yes	# 地震、洪水、饥荒（天朝循环大修）+ hd_nd 新灾害
 						}
 						situation:dynastic_cycle = {
 							trigger_situation_catalyst = catalyst_hegemon_natural_disaster

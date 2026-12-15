@@ -1,4 +1,5 @@
 ﻿offer_confederation_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = offer_confederation_interaction
 
@@ -43,6 +44,7 @@
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		trigger_if = {
 			limit = {
 				scope:actor = { is_confederation_member = no }
@@ -1706,6 +1708,7 @@
 }
 
 promote_divergent_or_hybrid_culture_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = icon_culture
 
@@ -1766,6 +1769,7 @@ promote_divergent_or_hybrid_culture_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			NOR = {
 				is_imprisoned_by = scope:actor
@@ -2065,6 +2069,7 @@ promote_divergent_or_hybrid_culture_interaction = {
 }
 
 inspire_conversion_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_religion
 	icon = government_type_nomad
 
@@ -2138,6 +2143,7 @@ inspire_conversion_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			NOR = {
 				is_imprisoned_by = scope:puppet_or_actor
@@ -3830,6 +3836,7 @@ migration_interaction = {
 
 # PAIZA
 mpo_interaction_grant_paiza = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = paiza_interaction
 	common_interaction = no
@@ -3871,6 +3878,7 @@ mpo_interaction_grant_paiza = {
 	cooldown_against_recipient = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = {
 				is_at_war_with = scope:recipient
@@ -3993,6 +4001,7 @@ mpo_interaction_grant_paiza = {
 }
 
 mpo_interaction_ask_for_paiza = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = paiza_interaction
 	common_interaction = no
@@ -4037,6 +4046,7 @@ mpo_interaction_ask_for_paiza = {
 	cooldown_against_recipient = { years = 10 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_independent_ruler = yes
 			is_gurkhan = yes
@@ -4266,6 +4276,7 @@ mpo_interaction_ask_for_paiza = {
 }
 
 mpo_interaction_leverage_khan_authority = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = paiza_interaction
 	common_interaction = no
@@ -4326,6 +4337,7 @@ mpo_interaction_leverage_khan_authority = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = mpo_abuse_authority_paiza_decision.no_more_paiza_abuse
@@ -4540,6 +4552,8 @@ mpo_interaction_leverage_khan_authority = {
 # Interrogate
 # Used in the Ill-Advised event chain - nomad_events.0001 - 0099
 interrogate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = icon_scheme_challenge_status
 	common_interaction = no
@@ -4583,6 +4597,7 @@ interrogate_interaction = {
 
 # Steal Herd
 steal_herd_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_scheme_steal_herd
 	interface_priority = 90
 	common_interaction = yes
@@ -4649,6 +4664,7 @@ steal_herd_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			can_start_scheme = {
 				type = steal_herd
@@ -4853,6 +4869,7 @@ steal_herd_interaction = {
 }
 
 mpo_ask_for_herd_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = demand_herd
 	desc = mpo_ask_for_herd_interaction_desc
@@ -4894,6 +4911,7 @@ mpo_ask_for_herd_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 		}
@@ -5165,6 +5183,7 @@ mpo_ask_for_herd_interaction = {
 
 ### Demand Obedience
 mpo_demand_obedience_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = demand_obedience
 	desc = mpo_demand_obedience_interaction_desc
@@ -5199,6 +5218,7 @@ mpo_demand_obedience_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			age >= 16
 			is_physically_able = yes
@@ -5548,6 +5568,7 @@ refill_maa_nomad_interaction = {
 # recipient = ward/hostage
 # This has to be update every time a new Commander trait is added to the game, otherwise you won't be able to pass it down
 influence_child_commander_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
 	common_interaction = yes
 	interface_priority = 60
@@ -5589,6 +5610,7 @@ influence_child_commander_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { #be old enough to fight and don't have any commander traits yet
 			age >= 10
 			number_of_commander_traits <= 1
@@ -6580,6 +6602,7 @@ influence_child_commander_interaction = {
 }
 
 mpo_make_blood_brother = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = blood_brother
 	desc = make_blood_brother_desc
@@ -6621,6 +6644,7 @@ mpo_make_blood_brother = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		mpo_can_be_blood_brothers_trigger = { CHARACTER_1 = scope:actor CHARACTER_2 = scope:recipient }
 		# Both characters must be available
 		scope:actor = {
@@ -7411,6 +7435,7 @@ feudalize_herder_holding_interaction = {
 }
 
 mpo_retrieve_land_from_herder_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	common_interaction = yes
 	notification_text = REVOKE_TITLE_PROPOSAL
@@ -7447,6 +7472,7 @@ mpo_retrieve_land_from_herder_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_adult = yes
 			is_imprisoned = no
@@ -7639,6 +7665,7 @@ mpo_retrieve_land_from_herder_interaction = {
 }
 
 mpo_vassal_to_tributary_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = become_tributary_interaction
 	common_interaction = yes
@@ -7662,6 +7689,7 @@ mpo_vassal_to_tributary_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_imprisoned = no
 			is_independent_ruler = yes
@@ -7789,6 +7817,7 @@ mpo_vassal_to_tributary_interaction = {
 }
 
 mpo_gift_herd_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = herd_interaction
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -7844,6 +7873,7 @@ mpo_gift_herd_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor.domicile.herd >= herd_gift_value
 	}
 
@@ -8140,6 +8170,7 @@ mpo_gift_herd_interaction = {
 }
 
 mpo_offer_submission_or_ruin = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = invasion
 	popup_on_receive = yes
@@ -8178,6 +8209,7 @@ mpo_offer_submission_or_ruin = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			mpo_offer_submission_or_ruin_valid_actor_trigger = yes
 		}
@@ -9663,6 +9695,7 @@ mpo_offer_submission_or_ruin = {
 
 ### Negotiate Obedience
 mpo_negotiate_obedience_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	icon = demand_obedience
 	desc = mpo_negotiate_obedience_interaction_desc
@@ -9759,6 +9792,7 @@ mpo_negotiate_obedience_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_imprisoned = no
 			NOT = {
@@ -10020,6 +10054,7 @@ mpo_negotiate_obedience_interaction = {
 }
 
 join_confederation_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = offer_confederation_interaction
 
@@ -10049,6 +10084,7 @@ join_confederation_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			valid_confederation_member_trigger = { CHARACTER = scope:recipient }
 			is_imprisoned = no

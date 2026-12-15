@@ -35,6 +35,7 @@
 
 # Diarch (actor) takes a title from a vassal (recipient) of their liege with an optional veto for the liege (third_party).
 diarch_revoke_title_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = no
 	interface_priority = 35
@@ -114,6 +115,7 @@ diarch_revoke_title_interaction = {
 		scope:actor != scope:intermediary
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Standard validity checks.
 		title_revocation_standard_valid_showing_failures_only_trigger = yes
 		# Diarch must be able to act.
@@ -713,6 +715,7 @@ diarch_revoke_title_interaction = {
 
 # Diarch (actor) takes a vassal from a vassal (recipient) of their liege with an optional veto for the liege (third_party).
 diarch_retract_vassal_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	interface_priority = 10
@@ -789,6 +792,7 @@ diarch_retract_vassal_interaction = {
 		scope:actor != scope:intermediary
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Standard validity checks.
 		vassal_retraction_standard_valid_showing_failures_only_trigger = yes
 		# Diarch must be able to act.
@@ -1358,6 +1362,7 @@ diarch_retract_vassal_interaction = {
 
 # Diarch (actor) imprisons a character (recipient) who's a sub-realm character of their liege, with an optional veto for the liege (third_party).
 diarch_imprison_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	interface_priority = 16
@@ -1438,6 +1443,7 @@ diarch_imprison_interaction = {
 		scope:actor != scope:intermediary
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			advanced_allowed_to_imprison_character_trigger = { CHARACTER = scope:recipient }
 		}
@@ -2203,6 +2209,7 @@ diarch_imprison_interaction = {
 
 # Diarch (actor) offers to boost the CA/TA/IB of liege (recipient), taking on the costs and negatives themselves so that they can use their diarch powers.
 diarch_subsidise_crown_authority_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	notification_text = DIARCH_SUBSIDISE_AUTHORITY_PROPOSAL
@@ -2234,6 +2241,7 @@ diarch_subsidise_crown_authority_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -2395,6 +2403,7 @@ diarch_subsidise_crown_authority_interaction = {
 
 # Diarch (actor) requests an adjustment of liege's (recipient's) IB, taking on the costs and negatives themselves _or_ reducing their strife, depending on whether they boost centralisation or decrease it.
 diarch_adjust_bureaucracy_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	interface_priority = 9
@@ -2449,6 +2458,7 @@ diarch_adjust_bureaucracy_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -2753,6 +2763,7 @@ diarch_adjust_bureaucracy_interaction = {
 
 # Diarch (actor) either tests learning or spends prestige to gain an unpressed claim on a title held by a vassal of their liege (recipient).
 diarch_legal_meddling_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	interface_priority = 165
@@ -2799,6 +2810,7 @@ diarch_legal_meddling_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# You can't claim a title from someone if you already have claims on all their titles.
 		custom_tooltip = {
 			text = diarch_legal_meddling_interaction.tt.they_must_have_at_least_one_unclaimed_title
@@ -3169,6 +3181,7 @@ diarch_legal_meddling_interaction = {
 
 # Diarch (actor) either tests stewardship or spends prestige to gain gold at the expense of negative modifiers delivered to the liege (recipient).
 diarch_syphon_treasury_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	icon = icon_gold
@@ -3218,6 +3231,7 @@ diarch_syphon_treasury_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -3832,6 +3846,7 @@ diarch_syphon_treasury_interaction = {
 
 # Diarch (actor) either tests diplomacy or spends prestige to give negative modifiers to the lands of a vassal of their liege (secondary recipient), who can't resist.
 diarch_shift_privileges_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	icon = icon_shift_privileges
@@ -3877,6 +3892,7 @@ diarch_shift_privileges_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Diarch must be able to act.
 		diarch_cannot_be_disabled_trigger = { DIARCH = scope:actor }
 		# Diarch revocations require a claim.
@@ -4167,6 +4183,7 @@ diarch_shift_privileges_interaction = {
 
 # Diarch (actor) requests use of a special CB from liege (recipient), allowing them to powerfully expand the empire's borders and harvest influence.
 diarch_request_imperial_expedition_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	notification_text = DIARCH_REQUESTS_IMPERIAL_EXPEDITION
@@ -4209,6 +4226,7 @@ diarch_request_imperial_expedition_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -4552,6 +4570,7 @@ diarch_request_imperial_expedition_interaction = {
 
 # Diarch (actor) requests a kingdom governor title from liege (recipient).
 diarch_demand_despotate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	notification_text = DIARCH_DEMANDS_DESPOTATE
@@ -4612,6 +4631,7 @@ diarch_demand_despotate_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -5013,6 +5033,7 @@ diarch_demand_despotate_interaction = {
 # DIARCH COUP LIEGE INTERACTIONS
 
 diarch_coup_liege_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	diarch_interaction = yes
 	icon = icon_scheme_claim_throne
@@ -5091,6 +5112,7 @@ diarch_coup_liege_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Diarch must be able to act.
 		diarch_cannot_be_disabled_trigger = { DIARCH = scope:actor }
 		# Loyalty hooks, per the name, will tend to block this.
@@ -5526,6 +5548,7 @@ diarch_coup_liege_interaction = {
 
 # Liege (actor) transfers vizier's (recipient's) extravagance modifiers into their own gold.
 mulct_vizier_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	icon = icon_gold
@@ -5551,6 +5574,7 @@ mulct_vizier_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Some basic checks.
 			is_available_adult = yes
@@ -5819,6 +5843,7 @@ mulct_vizier_interaction = {
 
 # Diarch or liege target their opposite number and inflict negative realm opinion equivalent to the multiplied difference between intrigue or diplomacy in exchange for influence.
 scapegoat_counterpart_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_scheme_slander
 
@@ -5878,6 +5903,7 @@ scapegoat_counterpart_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Free adults only: you can't issue this type of decree from prison, and it wouldn't be fair to stop you from slandering a child but let a child slander you.
 		scope:actor = {
 			is_imprisoned = no
@@ -6214,6 +6240,7 @@ scapegoat_counterpart_interaction = {
 
 # Diarch or liege target their opposite number and sink currency to reaffirm their influence in the realm.
 swing_scales_currency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	highlighted_reason = HIGHLIGHTED_CAN_SWING_SCALES
@@ -6232,6 +6259,7 @@ swing_scales_currency_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Forbid when we're at max swing...
 		## ... for the regent.
 		trigger_if = {
@@ -6894,6 +6922,7 @@ swing_scales_currency_interaction = {
 
 # For titleless diarchs: anyone playable uses the regular interaction.
 diarch_swing_scales_currency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	diarch_interaction = yes
@@ -6912,6 +6941,7 @@ diarch_swing_scales_currency_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Forbid when we're at max swing.
 		scope:recipient = {
 			# Plus also weed out some weird errors where we got confused and looked at ourselves.
@@ -7240,6 +7270,7 @@ diarch_swing_scales_currency_interaction = {
 
 # Diarch (actor) shifts from a Temporary Regency to an Entrenched Regency.
 diarch_entrench_regency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	diarch_interaction = yes
@@ -7271,6 +7302,7 @@ diarch_entrench_regency_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -7337,6 +7369,7 @@ diarch_entrench_regency_interaction = {
 
 # Diarch (actor) shifts from an Entrenched Regency to Co-Emperorship.
 diarch_regent_appoints_self_co_emperor_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	diarch_interaction = yes
@@ -7372,6 +7405,7 @@ diarch_regent_appoints_self_co_emperor_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure scope:recipient is the liege.
 		custom_tooltip = {
 			text = custom_description.tt.must_target_liege
@@ -7461,6 +7495,7 @@ diarch_regent_appoints_self_co_emperor_interaction = {
 
 # Liege (actor) ends a Temporary Regency.
 liege_dismiss_temporary_regency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	icon = icon_dismiss_temporary_regency
@@ -7488,6 +7523,7 @@ liege_dismiss_temporary_regency_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Basic requirements must be fulfilled.
 		scope:actor = { can_leave_diarchy_trigger = yes }
 	}
@@ -7553,6 +7589,7 @@ liege_dismiss_temporary_regency_interaction = {
 
 # Liege (actor) moves to end an Entrenched Regency.
 liege_dismiss_entrenched_regency_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	notification_text = liege_dismiss_entrenched_regency_interaction_proposal
@@ -7602,6 +7639,7 @@ liege_dismiss_entrenched_regency_interaction = {
 	cooldown = { years = 1 }
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Basic requirements must be fulfilled.
 		scope:actor = { can_leave_diarchy_trigger = yes }
 		# And you mustn't be locked in by your regent's power.
@@ -8384,6 +8422,7 @@ liege_dismiss_entrenched_regency_interaction = {
 
 # Liege (actor) dismisses a Vizierate.
 liege_dismiss_vizier_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	common_interaction = yes
 	icon = icon_dismiss_temporary_regency
@@ -8410,6 +8449,7 @@ liege_dismiss_vizier_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Basic requirements must be fulfilled.
 		scope:actor = { can_leave_diarchy_trigger = yes }
 	}
@@ -8665,6 +8705,7 @@ liege_dismiss_vizier_interaction = {
 
 # A vassal requests their liege designate them as regent, should the need arise.
 declare_me_regent_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 	filter_tags = { admin_liege }
@@ -8714,6 +8755,7 @@ declare_me_regent_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			# Can't do if you're already expected to be regent.
 			is_designated_diarch = no
@@ -9269,6 +9311,7 @@ declare_me_regent_interaction = {
 
 # Liege (actor) selects a vizier to help them run the realm.
 appoint_vizier_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 
@@ -9307,6 +9350,7 @@ appoint_vizier_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# You can't already be in a diarchy of any kind.
 		scope:actor = {
 			has_active_diarchy = no
@@ -9596,6 +9640,7 @@ appoint_vizier_interaction = {
 
 # Liege (actor) selects a junior emperor to be their heir.
 appoint_junior_emperor_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 	redirect = {
@@ -9644,6 +9689,7 @@ appoint_junior_emperor_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# You can't already be in a diarchy of any kind.
 		scope:actor = {
 			has_active_diarchy = no
@@ -9811,6 +9857,7 @@ appoint_junior_emperor_interaction = {
 
 # Liege (actor) selects a co-emperor to be their heir/influence farming stooge.
 appoint_co_emperor_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 	redirect = {
@@ -9860,6 +9907,7 @@ appoint_co_emperor_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# You can't already be in a diarchy of any kind.
 		scope:actor = {
 			has_active_diarchy = no
@@ -10056,6 +10104,7 @@ appoint_co_emperor_interaction = {
 
 # Liege (actor) selects one of their children to be their heir & diarch.
 appoint_co_monarch_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 	redirect = {
@@ -10101,6 +10150,7 @@ appoint_co_monarch_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# You can't already be in a diarchy of any kind.
 		scope:actor = {
 			has_active_diarchy = no
@@ -10266,6 +10316,7 @@ appoint_co_monarch_interaction = {
 
 # Start a scheme to replace an incumbent regent.
 overthrow_regent_scheme_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diarch
 	icon = icon_declare_me_regent
 	ignores_pending_interaction_block = yes
@@ -10318,6 +10369,7 @@ overthrow_regent_scheme_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Make sure you wouldn't just cop out immediately.
 		## Disabling is fine, FWIW. You'll de-disable with time.
 		scope:actor = { is_diarch_valid_trigger = yes }

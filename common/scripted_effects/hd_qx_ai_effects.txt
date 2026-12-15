@@ -1,0 +1,272 @@
+﻿# 人际关系大修·包 A 第二期：亲信 AI 行为（设计稿 §4.5）
+# 入口：hd_qx_ai_zhu_check_effect（root = 恩主），由 hd_qx_ai_on_actions.txt 的事件驱动点与年度低频脉冲调用。
+# 只遍历该恩主持有的 hd_qx_qinxin 关系，不扫全人口。
+# 头衔：弃官用本 mod 现成的辞官效果 WJ_yinshi_resign_effect（type = returned，交还直属领主，连附庸一并交还）；
+#       带地归附照本 mod 策反投靠（hd_dc_sta_incite_defection_success_effect）的写法：type = swear_fealty + change_liege。
+#       都不新建、不销毁头衔；不会被判成 revoked（不触发本包「夺爵破裂」与包 C 的夺爵牵连）。
+# 给第三方（被离开的领主）的通知不点破亲信关系。
+
+# 恩主一侧的总检查。root = 恩主。
+hd_qx_ai_zhu_check_effect = {
+	save_scope_as = hd_qx_a_zhu
+	every_relation = {
+		type = hd_qx_qinxin
+		limit = { is_alive = yes }
+		hd_qx_ai_act_effect = yes
+	}
+	# 随主流亡：恩主无地且不是冒险者，并且流落在外（在人物池/客居，或所在宫廷与该亲信不属同一最高领主），由一名有地亲信收留。
+	# 恩主在本国朝中（如郡国制任满待任）不算流亡。
+	if = {
+		limit = {
+			is_landed = no
+			is_landless_adventurer = no
+			is_ai = yes
+			is_imprisoned = no
+			is_adult = yes
+			any_relation = {
+				type = hd_qx_qinxin
+				is_ai = yes
+				is_landed = yes
+				is_imprisoned = no
+				NOT = { scope:hd_qx_a_zhu = { is_courtier_of = prev } }
+			}
+		}
+		random_relation = {
+			type = hd_qx_qinxin
+			limit = {
+				is_ai = yes
+				is_landed = yes
+				is_imprisoned = no
+				NOT = { scope:hd_qx_a_zhu = { is_courtier_of = prev } }
+				save_temporary_scope_as = hd_qx_a_host
+				scope:hd_qx_a_zhu = {
+					OR = {
+						is_courtier = no
+						NOT = { exists = employer }
+						employer = { NOT = { top_liege ?= scope:hd_qx_a_host.top_liege } }
+					}
+				}
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 4
+					highest_held_title_tier >= tier_duchy
+				}
+			}
+			add_courtier = scope:hd_qx_a_zhu
+		}
+	}
+}
+
+# 亲信一侧：按情形行动。root 不定；当前作用域 = 亲信；需 scope:hd_qx_a_zhu。
+hd_qx_ai_act_effect = {
+	if = {
+		limit = {
+			hd_qx_ai_live_trigger = yes
+			hd_qx_ai_ready_trigger = { ZHU = scope:hd_qx_a_zhu }
+		}
+		save_scope_as = hd_qx_a_qx
+		clear_saved_scope = hd_qx_a_old
+		if = {
+			limit = { is_ai = yes }
+			if = {
+				limit = { hd_qx_ai_gather_case_trigger = { ZHU = scope:hd_qx_a_zhu } }
+				hd_qx_ai_gather_effect = yes
+			}
+			else_if = {
+				limit = { hd_qx_ai_resign_case_trigger = { ZHU = scope:hd_qx_a_zhu } }
+				hd_qx_ai_resign_effect = yes
+			}
+			else_if = {
+				limit = { hd_qx_ai_defect_case_trigger = { ZHU = scope:hd_qx_a_zhu } }
+				hd_qx_ai_defect_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					hd_qx_ai_resign_case_trigger = { ZHU = scope:hd_qx_a_zhu }
+					hd_qx_ai_defect_case_trigger = { ZHU = scope:hd_qx_a_zhu }
+				}
+			}
+			# 玩家是亲信：由事件选择；拒绝后一年内不再问
+			add_character_flag = {
+				flag = hd_qx_ai_cd
+				days = 365
+			}
+			trigger_event = hd_qx.0401
+		}
+	}
+}
+
+# 情形一：无地归主。当前作用域 = scope:hd_qx_a_qx。
+hd_qx_ai_gather_effect = {
+	if = {
+		limit = {
+			exists = employer
+			employer != scope:hd_qx_a_zhu
+		}
+		employer = { save_scope_as = hd_qx_a_old }
+	}
+	scope:hd_qx_a_zhu = { add_courtier = scope:hd_qx_a_qx }
+	add_character_flag = {
+		flag = hd_qx_ai_cd
+		days = 180
+	}
+	if = {
+		limit = { exists = scope:hd_qx_a_old }
+		scope:hd_qx_a_old = {
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_neutral_text
+					title = hd_qx_ai_left_court_msg
+					desc = hd_qx_ai_left_court_msg_desc
+					left_icon = scope:hd_qx_a_qx
+				}
+			}
+		}
+	}
+	hd_qx_ai_notify_zhu_effect = yes
+}
+
+# 情形二：弃官投奔。辞官交还封地（含附庸），非统治者的配偶与未成年子女同行。当前作用域 = scope:hd_qx_a_qx。
+hd_qx_ai_resign_effect = {
+	liege = { save_scope_as = hd_qx_a_old }
+	WJ_yinshi_resign_effect = yes
+	if = {
+		limit = {
+			is_alive = yes
+			is_landed = no
+		}
+		scope:hd_qx_a_zhu = { add_courtier = scope:hd_qx_a_qx }
+		every_spouse = {
+			limit = {
+				is_ruler = no
+				is_imprisoned = no
+				is_hostage = no
+			}
+			scope:hd_qx_a_zhu = { add_courtier = prev }
+		}
+		every_child = {
+			limit = {
+				is_adult = no
+				is_ruler = no
+				is_imprisoned = no
+				is_hostage = no
+			}
+			scope:hd_qx_a_zhu = { add_courtier = prev }
+		}
+	}
+	add_character_flag = {
+		flag = hd_qx_ai_cd
+		days = 180
+	}
+	scope:hd_qx_a_old = {
+		add_opinion = {
+			target = scope:hd_qx_a_qx
+			modifier = hd_qx_qiliege_opinion
+			opinion = -30
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_neutral_text
+				title = hd_qx_ai_resign_msg
+				desc = hd_qx_ai_resign_msg_desc
+				left_icon = scope:hd_qx_a_qx
+			}
+		}
+	}
+	hd_qx_ai_notify_zhu_effect = yes
+}
+
+# 情形三：带地归附（改换效忠，不动头衔）。当前作用域 = scope:hd_qx_a_qx。
+hd_qx_ai_defect_effect = {
+	liege = { save_scope_as = hd_qx_a_old }
+	top_liege = { save_scope_as = hd_qx_a_old_top }
+	create_title_and_vassal_change = {
+		type = swear_fealty
+		save_scope_as = hd_qx_a_change
+	}
+	change_liege = {
+		liege = scope:hd_qx_a_zhu
+		change = scope:hd_qx_a_change
+	}
+	resolve_title_and_vassal_change = scope:hd_qx_a_change
+	add_character_flag = {
+		flag = hd_qx_ai_cd
+		days = 180
+	}
+	scope:hd_qx_a_old = {
+		add_opinion = {
+			target = scope:hd_qx_a_qx
+			modifier = hd_qx_qiliege_opinion
+			opinion = -30
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_bad_text
+				title = hd_qx_ai_defect_msg
+				desc = hd_qx_ai_defect_msg_desc
+				left_icon = scope:hd_qx_a_qx
+				right_icon = scope:hd_qx_a_zhu
+			}
+		}
+	}
+	if = {
+		limit = { scope:hd_qx_a_old_top != scope:hd_qx_a_old }
+		scope:hd_qx_a_old_top = {
+			add_opinion = {
+				target = scope:hd_qx_a_qx
+				modifier = hd_qx_qiliege_opinion
+				opinion = -30
+			}
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_generic_bad_text
+					title = hd_qx_ai_defect_msg
+					desc = hd_qx_ai_defect_msg_desc
+					left_icon = scope:hd_qx_a_qx
+					right_icon = scope:hd_qx_a_zhu
+				}
+			}
+		}
+	}
+	hd_qx_ai_notify_zhu_effect = yes
+}
+
+# 玩家是恩主：「某人来投」。
+hd_qx_ai_notify_zhu_effect = {
+	scope:hd_qx_a_zhu = {
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_good_text
+				title = hd_qx_ai_arrive_msg
+				desc = hd_qx_ai_arrive_msg_desc
+				left_icon = scope:hd_qx_a_qx
+			}
+		}
+	}
+}
+
+# 恩主开战：宫廷里能当骑士的亲信一律出任骑士。root = 恩主；需 scope:hd_qx_a_zhu。
+hd_qx_ai_war_knights_effect = {
+	every_relation = {
+		type = hd_qx_qinxin
+		limit = {
+			is_alive = yes
+			is_ai = yes
+			is_adult = yes
+			is_ruler = no
+			is_imprisoned = no
+			is_courtier_of = scope:hd_qx_a_zhu
+			can_be_knight_trigger = { ARMY_OWNER = scope:hd_qx_a_zhu }
+		}
+		set_knight_status = force
+	}
+}

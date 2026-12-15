@@ -1,0 +1,2004 @@
+﻿namespace = hd_hm
+
+# 160 剧本「帝国的危机」第二层：汉末专属事件（docs/160剧本_实施记录_5_汉末专属事件.md）
+# 入口：common/on_action/zz_hd_hm_on_actions.txt（年度两次抽签 hd_hm_event_pulse；起事后月度 0405）；决议见 zz_hd_hm_decisions.txt。
+# 收事件的是天子（玩家或电脑，hd_hm_valid_trigger）；电脑按史实度规则选（hd_hm_ai_hist_modifier / hd_hm_ai_alt_modifier）。
+# 0101~0111 朝纲  0201~0204 国用  0301~0307 边患  0401~0407 民怨
+# 数值只经 hd_ec_change_effect；长期态势推朋党（hd_hm_party_effect）、凉州局势诱因、太平道县，不另存状态。
+# 史实人物先判在世再用（hd_hm_char_ok_trigger），取不到就按位置换人或走泛化文本。不写死亡。
+
+############################################################
+# 0101 五侯专横（160–166）
+############################################################
+hd_hm.0101 = {
+	type = character_event
+	title = hd_hm.0101.t
+	desc = hd_hm.0101.desc
+	theme = court
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = scheme
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = wuhou }
+		hd_hm_years_trigger = { A = 160 B = 166 }
+		hd_ec_party_leader_ok_trigger = { G = huanguan N = 15 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = wuhou }
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_hm_actor }
+	}
+
+	# 宠之如故（史实）
+	option = {
+		name = hd_hm.0101.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 100 TT = pleased }
+		hd_hm_party_effect = { G = hanmen SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 贬其兄弟
+	option = {
+		name = hd_hm.0101.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		hd_hm_party_effect = { G = huanguan SAT = -15 POWER = -150 TT = resent }
+		hd_hm_party_effect = { G = hanmen SAT = 10 POWER = 0 TT = pleased }
+		scope:hd_hm_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 赐金帛，令就第
+	option = {
+		name = hd_hm.0101.c
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		hd_hm_party_effect = { G = huanguan SAT = 5 POWER = 0 TT = soothed }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0102 废后立后（163–168）：邓皇后骄忌，窦氏入宫
+############################################################
+hd_hm.0102 = {
+	type = character_event
+	title = hd_hm.0102.t
+	desc = hd_hm.0102.desc
+	theme = family
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = sadness
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = feihou }
+		hd_hm_years_trigger = { A = 163 B = 168 }
+		character:xingye_deng_038 ?= {
+			is_alive = yes
+			is_spouse_of = root
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = feihou }
+		hd_ec_save_scopes_effect = yes
+		character:xingye_deng_038 = { save_scope_as = hd_hm_actor }
+	}
+
+	# 废邓氏，立窦氏（史实）
+	option = {
+		name = hd_hm.0102.a
+		custom_tooltip = {
+			text = hd_hm_feihou_dou_tt
+			hd_hm_depose_empress_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		hd_hm_party_effect = { G = shizu SAT = 10 POWER = 50 TT = pleased }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 废邓氏，立田圣
+	option = {
+		name = hd_hm.0102.b
+		custom_tooltip = {
+			text = hd_hm_feihou_tian_tt
+			divorce = scope:hd_hm_actor
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_hm_party_effect = { G = shizu SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 不废
+	option = {
+		name = hd_hm.0102.c
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0103 第一次党锢（165–171）：张成之子杀人，李膺案之，宦官诬告党人
+############################################################
+hd_hm.0103 = {
+	type = character_event
+	title = hd_hm.0103.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_actor2 ?= character:yingchuan_li_006 }
+				desc = hd_hm.0103.desc_liying
+			}
+			desc = hd_hm.0103.desc
+		}
+	}
+	theme = prison
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = scheme
+	}
+	lower_right_portrait = {
+		character = scope:hd_hm_actor2
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = danggu1 }
+		hd_hm_years_trigger = { A = 165 B = 171 }
+		hd_ec_party_leader_ok_trigger = { G = huanguan N = 15 }
+		OR = {
+			hd_hm_char_ok_trigger = { ID = yingchuan_li_006 }
+			hd_hm_leader_ok_trigger = { G = hanmen }
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = danggu1 }
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_hm_actor }
+		if = {
+			limit = { hd_hm_char_ok_trigger = { ID = yingchuan_li_006 } }
+			character:yingchuan_li_006 = { save_scope_as = hd_hm_actor2 }
+		}
+		else = {
+			var:hd_party_hanmen_leader = { save_scope_as = hd_hm_actor2 }
+		}
+	}
+
+	# 收捕党人（史实）
+	option = {
+		name = hd_hm.0103.a
+		custom_tooltip = {
+			text = hd_hm_danggu_first_tt
+			hd_hm_danggu_first_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 3 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 100 TT = pleased }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 赦归田里，禁锢终身
+	option = {
+		name = hd_hm.0103.b
+		custom_tooltip = {
+			text = hd_hm_ban_hanmen_tt
+			hd_dc_kit_ten_prohibition_ban_effect = { G = hanmen }
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = 5 POWER = 0 TT = soothed }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 反坐告者
+	option = {
+		name = hd_hm.0103.c
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		hd_hm_party_effect = { G = huanguan SAT = -15 POWER = -150 TT = resent }
+		hd_hm_party_effect = { G = hanmen SAT = 10 POWER = 100 TT = pleased }
+		scope:hd_hm_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0104 议立嗣君（165 起，天子无子）：迎立解渎亭侯刘宏
+############################################################
+hd_hm.0104 = {
+	type = character_event
+	title = hd_hm.0104.t
+	desc = hd_hm.0104.desc
+	theme = family
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = happiness
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = heir }
+		hd_hm_next_ok_trigger = { K = heir }
+		current_year >= 165
+		hd_hm_heir_needed_trigger = yes
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		character:liu_hong_3 = { save_scope_as = hd_hm_actor }
+	}
+
+	# 迎立解渎亭侯（史实为窦氏在桓帝崩后迎立；此处改在生前收为嗣子）
+	option = {
+		name = hd_hm.0104.a
+		hd_hm_done_effect = { K = heir }
+		custom_tooltip = {
+			text = hd_hm_adopt_heir_tt
+			hd_hm_adopt_heir_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 且待皇子（三年后再议）
+	option = {
+		name = hd_hm.0104.b
+		hd_hm_next_effect = { K = heir N = 3 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0105 谋诛宦官·定议（168 前后；玩家可经决议提前）：外戚与清流请诛中官
+############################################################
+hd_hm.0105 = {
+	type = character_event
+	title = hd_hm.0105.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:hd_hm_actor ?= character:hd_ff_dou_wu
+					scope:hd_hm_actor2 ?= character:chen_fan_2
+				}
+				desc = hd_hm.0105.desc_douwu
+			}
+			desc = hd_hm.0105.desc
+		}
+	}
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+	lower_right_portrait = {
+		character = scope:hd_hm_hg
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = zhu }
+		hd_hm_years_trigger = { A = 166 B = 180 }
+		OR = {
+			current_year >= 168
+			exists = scope:hd_hm_by_decision
+		}
+		hd_ec_party_leader_ok_trigger = { G = huanguan N = 15 }
+		OR = {
+			hd_hm_leader_ok_trigger = { G = waiqi }
+			hd_hm_leader_ok_trigger = { G = shizu }
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = zhu }
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_hm_hg }
+		if = {
+			limit = { hd_hm_leader_ok_trigger = { G = waiqi } }
+			var:hd_party_waiqi_leader = { save_scope_as = hd_hm_actor }
+			if = {
+				limit = {
+					hd_hm_leader_ok_trigger = { G = shizu }
+					NOT = { var:hd_party_shizu_leader = scope:hd_hm_actor }
+				}
+				var:hd_party_shizu_leader = { save_scope_as = hd_hm_actor2 }
+			}
+		}
+		else = {
+			var:hd_party_shizu_leader = { save_scope_as = hd_hm_actor }
+		}
+	}
+
+	# 密诏收捕（史实：许之而事泄）
+	option = {
+		name = hd_hm.0105.a
+		custom_tooltip = hd_hm_zhu_roll_tt
+		trigger_event = {
+			id = hd_hm.0106
+			days = { 20 40 }
+		}
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 不忍
+	option = {
+		name = hd_hm.0105.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_hm_party_effect = { G = waiqi SAT = -10 POWER = 0 TT = resent }
+		hd_hm_party_effect = { G = shizu SAT = -10 POWER = 0 TT = resent }
+		hd_hm_party_effect = { G = huanguan SAT = 5 POWER = 0 TT = soothed }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0106 谋诛宦官·成败（0105 之后 20~40 天）：九月辛亥之变
+############################################################
+hd_hm.0106 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_ok ?= yes }
+				desc = hd_hm.0106.t_ok
+			}
+			desc = hd_hm.0106.t_fail
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_ok ?= yes }
+				desc = hd_hm.0106.desc_ok
+			}
+			desc = hd_hm.0106.desc_fail
+		}
+	}
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_hm_hg
+		animation = scheme
+	}
+	lower_right_portrait = {
+		character = scope:hd_hm_actor
+	}
+
+	trigger = {
+		is_alive = yes
+		title:h_china.holder ?= this
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		# 电脑天子在「只走史实」下必然事泄（史实结果）；其余按成功率掷
+		if = {
+			limit = {
+				NOR = {
+					AND = {
+						is_ai = yes
+						has_game_rule = hd_history_events_on
+					}
+				}
+			}
+			random = {
+				chance = hd_hm_zhu_chance_value
+				save_scope_value_as = { name = hd_hm_ok value = yes }
+			}
+		}
+		debug_log = "HD_HM ZHU_HUANGUAN RESOLVED"
+		debug_log_date = yes
+	}
+
+	# 成：中官伏诛
+	option = {
+		name = hd_hm.0106.a
+		trigger = { scope:hd_hm_ok ?= yes }
+		custom_tooltip = {
+			text = hd_hm_purge_huanguan_tt
+			hd_dc_kit_ten_prohibition_purge_effect = { G = huanguan }
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 15 }
+		hd_hm_party_effect = { G = shizu SAT = 10 POWER = 100 TT = pleased }
+		hd_hm_party_effect = { G = hanmen SAT = 10 POWER = 100 TT = pleased }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	# 败：中官矫诏，收捕外戚与清流
+	option = {
+		name = hd_hm.0106.b
+		trigger = {
+			NOT = { scope:hd_hm_ok ?= yes }
+		}
+		custom_tooltip = {
+			text = hd_hm_xinhai_tt
+			hd_hm_imprison_effect = { WHO = scope:hd_hm_actor }
+			hd_hm_imprison_effect = { WHO = scope:hd_hm_actor2 }
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 15 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 250 TT = dominant }
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+############################################################
+# 0107 第二次党锢（169–178）
+############################################################
+hd_hm.0107 = {
+	type = character_event
+	title = hd_hm.0107.t
+	desc = hd_hm.0107.desc
+	theme = prison
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = scheme
+	}
+	lower_right_portrait = {
+		character = scope:hd_hm_actor2
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = danggu2 }
+		hd_hm_years_trigger = { A = 169 B = 178 }
+		OR = {
+			exists = global_var:hd_hm_done_danggu1
+			current_year >= 170
+		}
+		hd_ec_party_leader_ok_trigger = { G = huanguan N = 20 }
+		OR = {
+			hd_hm_leader_ok_trigger = { G = hanmen }
+			hd_hm_leader_ok_trigger = { G = shizu }
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = danggu2 }
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_hm_actor }
+		if = {
+			limit = { hd_hm_leader_ok_trigger = { G = hanmen } }
+			var:hd_party_hanmen_leader = { save_scope_as = hd_hm_actor2 }
+		}
+		else = {
+			var:hd_party_shizu_leader = { save_scope_as = hd_hm_actor2 }
+		}
+	}
+
+	# 穷治钩党（史实）
+	option = {
+		name = hd_hm.0107.a
+		custom_tooltip = {
+			text = hd_hm_danggu_second_tt
+			hd_hm_danggu_second_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 10 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 150 TT = pleased }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 首恶下狱，余皆勿问
+	option = {
+		name = hd_hm.0107.b
+		custom_tooltip = {
+			text = hd_hm_jail_leader_tt
+			hd_hm_imprison_effect = { WHO = scope:hd_hm_actor2 }
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = 5 POWER = 0 TT = soothed }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 不许
+	option = {
+		name = hd_hm.0107.c
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = -15 POWER = -150 TT = resent }
+		scope:hd_hm_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0108 熹平石经（172–183）
+############################################################
+hd_hm.0108 = {
+	type = character_event
+	title = hd_hm.0108.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_hm_actor }
+				desc = hd_hm.0108.desc_caiyong
+			}
+			desc = hd_hm.0108.desc
+		}
+	}
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_hm_actor }
+		character = scope:hd_hm_actor
+		animation = personality_rational
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = shijing }
+		hd_hm_years_trigger = { A = 172 B = 183 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = shijing }
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = { hd_hm_char_ok_trigger = { ID = cai_yong } }
+			character:cai_yong = { save_scope_as = hd_hm_actor }
+		}
+	}
+
+	# 刊石太学门外（史实）
+	option = {
+		name = hd_hm.0108.a
+		remove_treasury_or_gold = minor_gold_value
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		hd_hm_party_effect = { G = shizu SAT = 5 POWER = 0 TT = soothed }
+		hd_hm_party_effect = { G = hanmen SAT = 5 POWER = 0 TT = soothed }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 不急之务
+	option = {
+		name = hd_hm.0108.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0109 鸿都门学（176–186）
+############################################################
+hd_hm.0109 = {
+	type = character_event
+	title = hd_hm.0109.t
+	desc = hd_hm.0109.desc
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = scheme
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = hongdu }
+		hd_hm_years_trigger = { A = 176 B = 186 }
+		hd_hm_leader_ok_trigger = { G = huanguan }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = hongdu }
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_hm_actor }
+	}
+
+	# 置鸿都门学（史实）
+	option = {
+		name = hd_hm.0109.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 100 TT = pleased }
+		hd_hm_party_effect = { G = shizu SAT = -10 POWER = 0 TT = resent }
+		hd_hm_party_effect = { G = hanmen SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 从众议罢之
+	option = {
+		name = hd_hm.0109.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0110 十常侍（179–189）
+############################################################
+hd_hm.0110 = {
+	type = character_event
+	title = hd_hm.0110.t
+	desc = hd_hm.0110.desc
+	theme = court
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = scheme
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = changshi }
+		hd_hm_years_trigger = { A = 179 B = 189 }
+		hd_ec_party_leader_ok_trigger = { G = huanguan N = 25 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = changshi }
+		hd_ec_save_scopes_effect = yes
+		var:hd_party_huanguan_leader = { save_scope_as = hd_hm_actor }
+	}
+
+	# 宠信如故（史实）
+	option = {
+		name = hd_hm.0110.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 10 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 200 TT = dominant }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 令三府参议
+	option = {
+		name = hd_hm.0110.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = -15 POWER = -150 TT = resent }
+		scope:hd_hm_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 厚禄而不使与政
+	option = {
+		name = hd_hm.0110.c
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		hd_hm_party_effect = { G = huanguan SAT = 5 POWER = 0 TT = soothed }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0111 何氏外戚（179–189）
+############################################################
+hd_hm.0111 = {
+	type = character_event
+	title = hd_hm.0111.t
+	desc = hd_hm.0111.desc
+	theme = family
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = hejin }
+		hd_hm_years_trigger = { A = 179 B = 189 }
+		hd_hm_char_ok_trigger = { ID = he_jin }
+		character:he_jin = {
+			is_adult = yes
+			NOT = { this = root }
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = hejin }
+		hd_ec_save_scopes_effect = yes
+		character:he_jin = { save_scope_as = hd_hm_actor }
+	}
+
+	# 引为外戚重臣（史实）
+	option = {
+		name = hd_hm.0111.a
+		custom_tooltip = {
+			text = hd_hm_hejin_waiqi_tt
+			scope:hd_hm_actor = {
+				if = {
+					limit = {
+						is_ruler = no
+						NOT = { is_courtier_of = root }
+					}
+					root = { add_courtier = scope:hd_hm_actor }
+				}
+				hd_party_184_identity_effect = { FLAG = pro_hegemon }
+			}
+			hd_hm_he_consort_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		hd_hm_party_effect = { G = waiqi SAT = 10 POWER = 150 TT = pleased }
+		hd_hm_party_effect = { G = huanguan SAT = -5 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 不足任
+	option = {
+		name = hd_hm.0111.b
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		scope:hd_hm_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0201 占卖关内侯（160–166）
+############################################################
+hd_hm.0201 = {
+	type = character_event
+	title = hd_hm.0201.t
+	desc = hd_hm.0201.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = guannei }
+		hd_hm_years_trigger = { A = 160 B = 166 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = guannei }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 行之（史实）
+	option = {
+		name = hd_hm.0201.a
+		add_treasury_or_gold = medium_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 名器不可卖
+	option = {
+		name = hd_hm.0201.b
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0202 减百官俸、借王侯租（160–170）
+############################################################
+hd_hm.0202 = {
+	type = character_event
+	title = hd_hm.0202.t
+	desc = hd_hm.0202.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = jianfeng }
+		hd_hm_years_trigger = { A = 160 B = 170 }
+		OR = {
+			hd_ec_value_at_least_trigger = { VALUE = frontier N = 25 }
+			hd_ec_value_at_least_trigger = { VALUE = fiscal N = 30 }
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = jianfeng }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 减俸借租（史实）
+	option = {
+		name = hd_hm.0202.a
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		hd_hm_party_effect = { G = shizu SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 出内帑
+	option = {
+		name = hd_hm.0202.b
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0203 西邸卖官（178–188）
+############################################################
+hd_hm.0203 = {
+	type = character_event
+	title = hd_hm.0203.t
+	desc = hd_hm.0203.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = xidi }
+		hd_hm_years_trigger = { A = 178 B = 188 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = xidi }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 开西邸（史实）
+	option = {
+		name = hd_hm.0203.a
+		add_treasury_or_gold = major_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 15 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 10 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_hm_party_effect = { G = huanguan SAT = 10 POWER = 100 TT = pleased }
+		hd_hm_party_effect = { G = shizu SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 不可
+	option = {
+		name = hd_hm.0203.b
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0204 修宫钱（182–189）
+############################################################
+hd_hm.0204 = {
+	type = character_event
+	title = hd_hm.0204.t
+	desc = hd_hm.0204.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = xiugong }
+		hd_hm_years_trigger = { A = 182 B = 189 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = xiugong }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 亩敛十钱（史实）
+	option = {
+		name = hd_hm.0204.a
+		add_treasury_or_gold = medium_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 10 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 10 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 宫室可缓
+	option = {
+		name = hd_hm.0204.b
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0301 剿抚之争（160–172）：段颎请穷讨，皇甫规、张奂主招抚
+############################################################
+hd_hm.0301 = {
+	type = character_event
+	title = hd_hm.0301.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_actor ?= character:duan_jiong_2 }
+				desc = hd_hm.0301.desc_duan
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_hm_actor }
+				desc = hd_hm.0301.desc
+			}
+			desc = hd_hm.0301.desc_none
+		}
+	}
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_hm_actor }
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:hd_hm_actor2 }
+		character = scope:hd_hm_actor2
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = jiaofu }
+		hd_hm_years_trigger = { A = 160 B = 172 }
+		hd_ec_value_at_least_trigger = { VALUE = frontier N = 25 }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = jiaofu }
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = { hd_hm_char_ok_trigger = { ID = duan_jiong_2 } }
+			character:duan_jiong_2 = { save_scope_as = hd_hm_actor }
+		}
+		else_if = {
+			limit = { hd_hm_leader_ok_trigger = { G = wuxun } }
+			var:hd_party_wuxun_leader = { save_scope_as = hd_hm_actor }
+		}
+		if = {
+			limit = { hd_hm_char_ok_trigger = { ID = anding_huangfu_025 } }
+			character:anding_huangfu_025 = { save_scope_as = hd_hm_actor2 }
+		}
+		else_if = {
+			limit = { hd_hm_char_ok_trigger = { ID = zhang_huan_2 } }
+			character:zhang_huan_2 = { save_scope_as = hd_hm_actor2 }
+		}
+	}
+
+	# 穷讨（史实：段颎破东西羌）
+	option = {
+		name = hd_hm.0301.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 10 }
+		hd_hm_party_effect = { G = wuxun SAT = 10 POWER = 100 TT = pleased }
+		hd_hm_lz_effect = { KEY = war_won }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 招抚
+	option = {
+		name = hd_hm.0301.b
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 3 }
+		hd_hm_lz_effect = { KEY = pacified }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 羁縻
+	option = {
+		name = hd_hm.0301.c
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0302 檀石槐拒封（162–178）
+############################################################
+hd_hm.0302 = {
+	type = character_event
+	title = hd_hm.0302.t
+	desc = hd_hm.0302.desc
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = jufeng }
+		hd_hm_years_trigger = { A = 162 B = 178 }
+		hd_hm_xianbei_ok_trigger = yes
+		title:e_mongolia.holder ?= character:tan_shi_huai
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = jufeng }
+		hd_ec_save_scopes_effect = yes
+		character:tan_shi_huai = { save_scope_as = hd_hm_actor }
+	}
+
+	# 遣使封王和亲（史实：不受）
+	option = {
+		name = hd_hm.0302.a
+		remove_treasury_or_gold = minor_gold_value
+		add_prestige = minor_prestige_loss
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 增缘边屯戍
+	option = {
+		name = hd_hm.0302.b
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 由他去
+	option = {
+		name = hd_hm.0302.c
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0303 三道出塞·庙议（175–182；玩家可经决议自 170 起）
+############################################################
+hd_hm.0303 = {
+	type = character_event
+	title = hd_hm.0303.t
+	desc = hd_hm.0303.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = chusai }
+		hd_hm_years_trigger = { A = 170 B = 182 }
+		OR = {
+			current_year >= 175
+			exists = scope:hd_hm_by_decision
+		}
+		hd_hm_xianbei_ok_trigger = yes
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = chusai }
+		hd_ec_save_scopes_effect = yes
+		title:e_mongolia.holder = { save_scope_as = hd_hm_actor }
+	}
+
+	# 三道并出（史实）
+	option = {
+		name = hd_hm.0303.a
+		remove_treasury_or_gold = medium_gold_value
+		custom_tooltip = hd_hm_chusai_roll_tt
+		trigger_event = {
+			id = hd_hm.0304
+			days = { 60 100 }
+		}
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 罢兵守边
+	option = {
+		name = hd_hm.0303.b
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 3 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0304 三道出塞·战报（0303 之后 60~100 天）
+############################################################
+hd_hm.0304 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_ok ?= yes }
+				desc = hd_hm.0304.t_ok
+			}
+			desc = hd_hm.0304.t_fail
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_ok ?= yes }
+				desc = hd_hm.0304.desc_ok
+			}
+			desc = hd_hm.0304.desc_fail
+		}
+	}
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_hm_actor }
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		is_alive = yes
+		title:h_china.holder ?= this
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		# 电脑天子在「只走史实」下必败（熹平六年三道皆败）；其余按成功率掷
+		if = {
+			limit = {
+				NOR = {
+					AND = {
+						is_ai = yes
+						has_game_rule = hd_history_events_on
+					}
+				}
+			}
+			random = {
+				chance = hd_hm_chusai_chance_value
+				save_scope_value_as = { name = hd_hm_ok value = yes }
+			}
+		}
+		debug_log = "HD_HM CHUSAI RESOLVED"
+		debug_log_date = yes
+	}
+
+	# 捷
+	option = {
+		name = hd_hm.0304.a
+		trigger = { scope:hd_hm_ok ?= yes }
+		add_prestige = medium_prestige_gain
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 15 }
+		hd_hm_party_effect = { G = wuxun SAT = 10 POWER = 100 TT = pleased }
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	# 败
+	option = {
+		name = hd_hm.0304.b
+		trigger = {
+			NOT = { scope:hd_hm_ok ?= yes }
+		}
+		add_prestige = medium_prestige_loss
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 10 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 10 }
+		hd_hm_party_effect = { G = wuxun SAT = -10 POWER = -100 TT = resent }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+############################################################
+# 0305 鲜卑寇边（160–190，三年一次）
+############################################################
+hd_hm.0305 = {
+	type = character_event
+	title = hd_hm.0305.t
+	desc = hd_hm.0305.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_next_ok_trigger = { K = kou }
+		hd_hm_years_trigger = { A = 160 B = 190 }
+		hd_hm_xianbei_ok_trigger = yes
+		hd_ec_value_at_least_trigger = { VALUE = frontier N = 20 }
+	}
+
+	immediate = {
+		hd_hm_next_effect = { K = kou N = 3 }
+		hd_ec_save_scopes_effect = yes
+		title:e_mongolia.holder = { save_scope_as = hd_hm_actor }
+	}
+
+	# 追击（史实多为追击）
+	option = {
+		name = hd_hm.0305.a
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 坚壁清野
+	option = {
+		name = hd_hm.0305.b
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 厚赂其帅
+	option = {
+		name = hd_hm.0305.c
+		remove_treasury_or_gold = minor_gold_value
+		add_prestige = minor_prestige_loss
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0306 南蛮叛服（170–190，四年一次）：交阯、板楯
+############################################################
+hd_hm.0306 = {
+	type = character_event
+	title = hd_hm.0306.t
+	desc = hd_hm.0306.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_next_ok_trigger = { K = nanman }
+		hd_hm_years_trigger = { A = 170 B = 190 }
+		hd_ec_value_at_least_trigger = { VALUE = frontier N = 20 }
+	}
+
+	immediate = {
+		hd_hm_next_effect = { K = nanman N = 4 }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 发兵讨之（史实：朱儁平交阯）
+	option = {
+		name = hd_hm.0306.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 8 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 选良吏抚之
+	option = {
+		name = hd_hm.0306.b
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0307 凉州弃守之议（184–190）
+############################################################
+hd_hm.0307 = {
+	type = character_event
+	title = hd_hm.0307.t
+	desc = hd_hm.0307.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = qiliang }
+		hd_hm_years_trigger = { A = 184 B = 190 }
+		OR = {
+			hd_ec_value_at_least_trigger = { VALUE = frontier N = 40 }
+			hd_zj_risen_trigger = yes
+		}
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = qiliang }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 弃凉州
+	option = {
+		name = hd_hm.0307.a
+		add_prestige = major_prestige_loss
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 10 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = down N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 固守（史实：从傅燮）
+	option = {
+		name = hd_hm.0307.b
+		add_prestige = minor_prestige_gain
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0401 大疫（170–190，四年一次）
+############################################################
+hd_hm.0401 = {
+	type = character_event
+	title = hd_hm.0401.t
+	desc = hd_hm.0401.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_next_ok_trigger = { K = yi }
+		hd_hm_years_trigger = { A = 170 B = 190 }
+	}
+
+	immediate = {
+		hd_hm_next_effect = { K = yi N = 4 }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 遣使巡行致医药（史实）
+	option = {
+		name = hd_hm.0401.a
+		remove_treasury_or_gold = minor_gold_value
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 大赦
+	option = {
+		name = hd_hm.0401.b
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 郡县自救
+	option = {
+		name = hd_hm.0401.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 8 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0402 灾异策免（160–190，三年一次）
+############################################################
+hd_hm.0402 = {
+	type = character_event
+	title = hd_hm.0402.t
+	desc = hd_hm.0402.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_hm_actor
+		animation = fear
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_next_ok_trigger = { K = cemian }
+		hd_hm_years_trigger = { A = 160 B = 190 }
+		OR = {
+			title:e_minister_of_war.holder ?= {
+				is_alive = yes
+				NOT = { this = root }
+			}
+			title:e_minister_chancellor.holder ?= {
+				is_alive = yes
+				NOT = { this = root }
+			}
+		}
+	}
+
+	immediate = {
+		hd_hm_next_effect = { K = cemian N = 3 }
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = {
+				title:e_minister_of_war.holder ?= {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			title:e_minister_of_war.holder = { save_scope_as = hd_hm_actor }
+		}
+		else = {
+			title:e_minister_chancellor.holder = { save_scope_as = hd_hm_actor }
+		}
+	}
+
+	# 策免三公（史实惯例）
+	option = {
+		name = hd_hm.0402.a
+		custom_tooltip = {
+			text = hd_hm_cemian_tt
+			hd_hm_dismiss_effect = { WHO = scope:hd_hm_actor }
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 5 }
+		scope:hd_hm_actor = { add_opinion = { target = root modifier = hd_ec_spurned_opinion } }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 下诏罪己
+	option = {
+		name = hd_hm.0402.b
+		add_prestige = minor_prestige_loss
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 不以为意
+	option = {
+		name = hd_hm.0402.c
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0403 杨赐请禁太平道（太平道县至少 60 或已立 6 方，起事前）
+############################################################
+hd_hm.0403 = {
+	type = character_event
+	title = hd_hm.0403.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_hm_actor ?= character:yang_ci }
+				desc = hd_hm.0403.desc_yangci
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_hm_actor }
+				desc = hd_hm.0403.desc
+			}
+			desc = hd_hm.0403.desc_none
+		}
+	}
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_hm_actor }
+		character = scope:hd_hm_actor
+		animation = worry
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = yangci }
+		hd_hm_tpd_noticed_trigger = yes
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = yangci }
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = {
+				hd_hm_char_ok_trigger = { ID = yang_ci }
+				NOT = { character:yang_ci = root }
+			}
+			character:yang_ci = { save_scope_as = hd_hm_actor }
+		}
+		else_if = {
+			limit = {
+				title:e_minister_chancellor.holder ?= {
+					is_alive = yes
+					NOT = { this = root }
+				}
+			}
+			title:e_minister_chancellor.holder = { save_scope_as = hd_hm_actor }
+		}
+	}
+
+	# 简别流人，各归本郡
+	option = {
+		name = hd_hm.0403.a
+		custom_tooltip = {
+			text = hd_hm_suppress_tpd_tt
+			hd_hm_suppress_tpd_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = fiscal DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 不以为意（史实：帝殊不悟）
+	option = {
+		name = hd_hm.0403.b
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0404 刘陶再奏（太平道县至少 150 或已立 18 方，起事前，在 0403 之后）
+############################################################
+hd_hm.0404 = {
+	type = character_event
+	title = hd_hm.0404.t
+	desc = hd_hm.0404.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = liutao }
+		exists = global_var:hd_hm_done_yangci
+		hd_hm_tpd_spread_trigger = yes
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = liutao }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 重募捕角，收其党与
+	option = {
+		name = hd_hm.0404.a
+		custom_tooltip = {
+			text = hd_hm_suppress_tpd_tt
+			hd_hm_suppress_tpd_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = court DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+
+	# 留中不发（史实）
+	option = {
+		name = hd_hm.0404.b
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = court DIR = up N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0405 黄巾起·遣将（太平道起事后由月度脉冲立即发出）
+############################################################
+hd_hm.0405 = {
+	type = character_event
+	title = hd_hm.0405.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_zj_leader }
+				desc = hd_hm.0405.desc
+			}
+			desc = hd_hm.0405.desc_none
+		}
+	}
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_zj_leader }
+		character = scope:hd_zj_leader
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_zj_risen_trigger = yes
+	}
+
+	immediate = {
+		hd_ec_save_scopes_effect = yes
+		hd_zj_save_leader_effect = yes
+	}
+
+	# 拜三中郎将，发五校三河骑士（史实）
+	option = {
+		name = hd_hm.0405.a
+		remove_treasury_or_gold = medium_gold_value
+		custom_tooltip = {
+			text = hd_hm_sanjiang_tt
+			hd_hm_sanjiang_troops_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+		hd_hm_party_effect = { G = wuxun SAT = 10 POWER = 150 TT = pleased }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 诏州郡自募兵
+	option = {
+		name = hd_hm.0405.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 8 }
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 3 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0406 解党锢（太平道起事后）
+############################################################
+hd_hm.0406 = {
+	type = character_event
+	title = hd_hm.0406.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_hm_actor }
+				desc = hd_hm.0406.desc_actor
+			}
+			desc = hd_hm.0406.desc
+		}
+	}
+	theme = court
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:hd_hm_actor }
+		character = scope:hd_hm_actor
+		animation = personality_honorable
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = jiedanggu }
+		hd_zj_risen_trigger = yes
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = jiedanggu }
+		hd_ec_save_scopes_effect = yes
+		if = {
+			limit = { hd_hm_char_ok_trigger = { ID = lv_qiang } }
+			character:lv_qiang = { save_scope_as = hd_hm_actor }
+		}
+		else_if = {
+			limit = { hd_hm_char_ok_trigger = { ID = huang_fu_song } }
+			character:huang_fu_song = { save_scope_as = hd_hm_actor }
+		}
+	}
+
+	# 大赦党人（史实）
+	option = {
+		name = hd_hm.0406.a
+		custom_tooltip = {
+			text = hd_hm_pardon_tt
+			hd_hm_pardon_effect = yes
+		}
+		hd_ec_change_effect = { VALUE = court DIR = down N = 8 }
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_hm_party_effect = { G = shizu SAT = 10 POWER = 100 TT = pleased }
+		hd_hm_party_effect = { G = hanmen SAT = 10 POWER = 100 TT = pleased }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 不赦
+	option = {
+		name = hd_hm.0406.b
+		hd_ec_change_effect = { VALUE = court DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_hm_party_effect = { G = hanmen SAT = -10 POWER = 0 TT = resent }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}
+
+############################################################
+# 0407 废史立牧（起事满三年或 188 年起；太平道没有得胜）
+############################################################
+hd_hm.0407 = {
+	type = character_event
+	title = hd_hm.0407.t
+	desc = hd_hm.0407.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = {
+		hd_hm_valid_trigger = yes
+		hd_hm_once_trigger = { K = feishi }
+		hd_zj_risen_trigger = yes
+		OR = {
+			AND = {
+				exists = global_var:hd_zj_qishi_months
+				global_var:hd_zj_qishi_months >= 36
+			}
+			current_year >= 188
+		}
+		NOT = { global_var:hd_zj_outcome ?= flag:victory }
+	}
+
+	immediate = {
+		hd_hm_done_effect = { K = feishi }
+		hd_ec_save_scopes_effect = yes
+	}
+
+	# 改刺史为州牧（史实）
+	option = {
+		name = hd_hm.0407.a
+		hd_ec_change_effect = { VALUE = court DIR = up N = 10 }
+		hd_ec_change_effect = { VALUE = unrest DIR = down N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = down N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_hist_modifier = yes
+		}
+	}
+
+	# 不可
+	option = {
+		name = hd_hm.0407.b
+		hd_ec_change_effect = { VALUE = unrest DIR = up N = 5 }
+		hd_ec_change_effect = { VALUE = frontier DIR = up N = 5 }
+		ai_chance = {
+			base = 0
+			hd_hm_ai_alt_modifier = yes
+		}
+	}
+}

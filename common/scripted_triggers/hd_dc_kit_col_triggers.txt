@@ -13,6 +13,7 @@ hd_dc_col_rebel_war_trigger = {
 # 修正清单照原版 natural_disaster_remove_realm_effect（events/situation_events/tgp_natural_disaster_events.txt）
 hd_dc_col_county_has_disaster_trigger = {
 	OR = {
+		hd_nd_county_has_disaster_modifier_trigger = yes	# hd_nd 新灾害
 		has_county_modifier = tgp_natural_disaster_earthquake_1_county_modifier
 		has_county_modifier = tgp_natural_disaster_earthquake_2_county_modifier
 		has_county_modifier = tgp_natural_disaster_earthquake_3_county_modifier

@@ -1,0 +1,119 @@
+﻿# 更多自然灾害（hd_nd）。设计见 docs/更多自然灾害_设计_2026-12-14.md §5、§7.1。
+# 只往原版 on_action 追加子项和随机事件，不改原版的 trigger/effect。
+
+# 每年 1 月 1 日（原版 yearly_global_pulse → natural_disaster_maintenance_global_pulse，宽限期判断照原版）
+natural_disaster_maintenance_global_pulse = {
+	on_actions = {
+		hd_nd_yearly_pulse
+		hd_nd_vanilla_extra_roll_pulse
+	}
+}
+
+# 7 种新灾害各掷一次：基础概率（%）见设计 §5，乘规则与王朝循环阶段系数。
+# 掷中后延迟到该灾害的时节（脉冲在 1 月 1 日，延迟天数从当天算）。
+hd_nd_yearly_pulse = {
+	trigger = {
+		NOT = { has_game_rule = hd_nd_more_disasters_disabled }
+	}
+	effect = {
+		random = {	# 野火：9 月至次年 4 月
+			chance = {
+				value = 20
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0001 days = { 243 484 } }
+		}
+		random = {	# 山崩：5–9 月
+			chance = {
+				value = 20
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0002 days = { 120 272 } }
+		}
+		random = {	# 雪灾：11 月至次年 2 月
+			chance = {
+				value = 20
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0003 days = { 304 423 } }
+		}
+		random = {	# 沙暴：3–5 月
+			chance = {
+				value = 20
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0004 days = { 59 150 } }
+		}
+		random = {	# 雪崩：1–4 月
+			chance = {
+				value = 7.5
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0005 days = { 0 119 } }
+		}
+		random = {	# 沿海地震：不限时节
+			chance = {
+				value = 7.5
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0006 days = { 0 364 } }
+		}
+		random = {	# 火山：约 60 年一次，不限时节
+			chance = {
+				value = 1.67
+				multiply = hd_nd_frequency_factor_value
+			}
+			trigger_event = { id = hd_nd.0007 days = { 0 364 } }
+		}
+	}
+}
+
+# 原版地震、洪水在衰乱期加掷一次原版生成事件：局势紧张 25%，天下崩坏、群雄逐鹿 50%；“罕见”规则下减半，“禁用”不掷。
+hd_nd_vanilla_extra_roll_pulse = {
+	trigger = {
+		hd_nd_vanilla_extra_roll_chance_value > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_game_rule = natural_disaster_earthquakes_disabled } }
+			random = {
+				chance = {
+					value = hd_nd_vanilla_extra_roll_chance_value
+					if = {
+						limit = { has_game_rule = natural_disaster_earthquakes_few }
+						multiply = 0.5
+					}
+				}
+				trigger_event = natural_disaster.9901
+			}
+		}
+		if = {
+			limit = { NOT = { has_game_rule = natural_disaster_floods_disabled } }
+			random = {
+				chance = {
+					value = hd_nd_vanilla_extra_roll_chance_value
+					if = {
+						limit = { has_game_rule = natural_disaster_floods_few }
+						multiply = 0.5
+					}
+				}
+				trigger_event = natural_disaster.9902
+			}
+		}
+	}
+}
+
+# 预兆事件：追加进原版的随机池（各事件自带灾害类型条件）。事件写在覆盖的原版事件文件末尾，因要用该文件里的本地效果。
+natural_disaster_warning_events = {
+	random_events = {
+		100 = natural_disaster.7101	# 野火：天干物燥
+		100 = natural_disaster.7102	# 野火：鸟兽奔逃
+		100 = natural_disaster.7111	# 山崩：山鸣石落
+		100 = natural_disaster.7121	# 雪灾：猎户空归
+		100 = natural_disaster.7122	# 雪灾：柴薪告罄
+		100 = natural_disaster.7131	# 沙暴：黄风蔽日
+		100 = natural_disaster.7141	# 雪崩：积雪压山
+		100 = natural_disaster.7151	# 沿海地震：海鸟离岸
+		100 = natural_disaster.7161	# 火山：山腹轰鸣
+	}
+}

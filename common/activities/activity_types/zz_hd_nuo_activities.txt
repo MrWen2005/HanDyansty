@@ -71,6 +71,7 @@ activity_hd_nuo_imperial = {
 	on_complete = {
 		if = {
 			limit = { this = scope:host }
+			base_legitimacy_intent_reward = yes # 2026-12-14：选了「提高正统性」时给原版保底正统性
 			trigger_event = hd_nuo.0190
 		}
 	}
@@ -144,7 +145,7 @@ activity_hd_nuo_imperial = {
 
 	host_intents = {
 		intents = { legitimacy_intent reduce_stress_intent }
-		default = legitimacy_intent
+		default = reduce_stress_intent # 2026-12-14：正统性意图需宗族遗产，作默认会无效、卡住开办
 	}
 
 	guest_intents = {

@@ -237,8 +237,22 @@ ransom_interaction_effect = {
 			}
 		}
 	}
+	scope:imprisoner = {
+		if = {
+			limit = {
+				government_has_flag = government_is_merchant
+				has_perk = prison_feudal_complex_perk
+			}
+			merchant_extracted_leverage_ransom_effect = yes
+		}
+	}
 	pam_philanthropia_ransom_payer_effect = yes
-	scope:prisoner = { release_from_prison = yes }
+	scope:prisoner = {
+		if = {
+			limit = { is_imprisoned = yes } # prisoner can sometimes be released via other effects by this point
+			release_from_prison = yes
+		}
+	}
 }
 
 #Used for all executions, except Extinguish Noble Family in China, which uses family_purge_execute_prisoner_effect
@@ -1096,6 +1110,10 @@ execute_prisoner_effect = {
 			exists = scope:execution_devour
 			scope:execution_devour = yes
 		}
+		ep5_12_would_you_like_fries_with_that_check_effect = {
+			VICTIM = scope:victim
+			EATER = scope:executioner
+		}
 		scope:executioner = {
 			give_cannibal_secret_or_trait_effect = yes
 			ritual_cannibalism_personal_tenet_reward_effect = {
@@ -1308,6 +1326,7 @@ execute_opinion_effect = {
 			}
 		}
 	}
+	hd_gx_execute_ripple_effect = { VICTIM = $VICTIM$ ACTOR = $EXECUTIONER$ } # 人际关系大修·包 C：挚友与仇敌
 }
 
 
@@ -1536,6 +1555,7 @@ imprison_character_effect = {
 				target = scope:imprisonment_target
 				type = house_arrest
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:imprisonment_target ACTOR = scope:imprisoner TYPE = arrest } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			scope:imprisonment_target = {
 				if = {
 					limit = {
@@ -1572,6 +1592,7 @@ imprison_character_effect = {
 				target = scope:imprisonment_target
 				type = dungeon
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:imprisonment_target ACTOR = scope:imprisoner TYPE = dungeon } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			scope:imprisonment_target = {
 				if = {
 					limit = {
@@ -1666,6 +1687,7 @@ imprison_character_effect_ignore_reason = {
 				target = scope:imprisonment_target
 				type = house_arrest
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:imprisonment_target ACTOR = scope:imprisoner TYPE = arrest } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			scope:imprisonment_target = {
 				if = {
 					limit = {
@@ -1688,6 +1710,7 @@ imprison_character_effect_ignore_reason = {
 				target = scope:imprisonment_target
 				type = dungeon
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:imprisonment_target ACTOR = scope:imprisoner TYPE = dungeon } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			scope:imprisonment_target = {
 				if = {
 					limit = {
@@ -1808,6 +1831,7 @@ hard_imprison_character_effect = {
 			target = scope:new_target
 			type = house_arrest
 		}
+		hd_gx_imprison_ripple_effect = { VICTIM = scope:new_target ACTOR = scope:new_imprisoner TYPE = arrest } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 	}
 
 	imprison_hostage_tooltip_effect = { WHO = scope:new_target }
@@ -1879,6 +1903,7 @@ rightfully_imprison_character_effect = {
 				target = scope:new_target
 				type = house_arrest
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:new_target ACTOR = scope:imprisoner TYPE = arrest } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			scope:new_target = {
 				if = {
 					limit = {
@@ -1916,6 +1941,7 @@ rightfully_imprison_character_effect = {
 				target = scope:new_target
 				type = dungeon
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:new_target ACTOR = scope:imprisoner TYPE = dungeon } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			scope:new_target = {
 				if = {
 					limit = {
@@ -2065,6 +2091,7 @@ rightfully_imprison_character_less_verbose_effect = {
 				target = scope:new_target
 				type = house_arrest
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:new_target ACTOR = scope:imprisoner TYPE = arrest } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			#Close family get closer to rivalling you
 			if = {
 				limit = {
@@ -2121,6 +2148,7 @@ rightfully_imprison_character_less_verbose_effect = {
 				target = scope:new_target
 				type = dungeon
 			}
+			hd_gx_imprison_ripple_effect = { VICTIM = scope:new_target ACTOR = scope:imprisoner TYPE = dungeon } # 人际关系大修·包 C：牵连亲友与仇敌（用本效果开头存的作用域，调用方常传 TARGET = this）
 			#Close family get closer to rivalling you
 			if = {
 				limit = {
@@ -2582,9 +2610,9 @@ imprison_tyranny_effect = {
 imprison_remove_ward_guardian_effect = {
 	#Remove them as guardian/ward for any courtiers and give feedback about this
 	$PRISONER$ = { save_temporary_scope_as = imprisonment_target }
-	$IMPRISONER$ = { save_temporary_scope_as = imprisoner }
+	$IMPRISONER$ = { save_temporary_scope_as = ward_guardian_imprisoner }
 
-	scope:imprisoner ?= {
+	scope:ward_guardian_imprisoner ?= {
 		#Check for relations
 		if = {
 			limit = {
@@ -2875,4 +2903,5 @@ family_purge_execute_opinion_effect = {
 			}
 		}
 	}
+	hd_gx_execute_ripple_effect = { VICTIM = $VICTIM$ ACTOR = $EXECUTIONER$ } # 人际关系大修·包 C：挚友与仇敌
 }

@@ -1,5 +1,6 @@
 ﻿# A.19: native administrative interactions; only celestial county rank eligibility is decoupled from title MAA.
 admin_liege_modify_vassal_contract_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	special_interaction = liege_modify_vassal_contract
 	interface = modify_vassal_contract
 	category = interaction_category_vassal
@@ -40,6 +41,7 @@ admin_liege_modify_vassal_contract_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			NOT = { is_at_war_with = scope:recipient }
 			tgp_is_ceremonial_liege_trigger = no
@@ -328,6 +330,7 @@ admin_liege_modify_vassal_contract_interaction = {
 }
 
 admin_vassal_modify_vassal_contract_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	special_interaction = vassal_modify_vassal_contract
 	interface = modify_vassal_contract
 	category = interaction_category_vassal
@@ -353,6 +356,7 @@ admin_vassal_modify_vassal_contract_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_tooltip = {
 				text = admin_vassal_not_holding_a_theme_desc
@@ -779,6 +783,8 @@ admin_vassal_modify_vassal_contract_interaction = {
 
 # Native AI province action; Han upper local administrations are handled by court deliberation.
 ai_only_liege_modify_vassal_contract_admin_province_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
 	send_name = "modify_vassal_contract_interaction_SEND"
 	desc = liege_modify_vassal_contract_interaction_desc

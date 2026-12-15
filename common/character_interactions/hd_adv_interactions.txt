@@ -23,6 +23,7 @@
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_independent_ruler = yes
 			custom_tooltip = {
@@ -328,7 +329,7 @@
 
 	}
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	ai_accept = {
 		base = -25
@@ -596,6 +597,7 @@
 }
 
 hd_adv_challenge_for_dominance_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = icon_combat
 	interface_priority = 30
 	common_interaction = yes
@@ -624,6 +626,7 @@ hd_adv_challenge_for_dominance_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# Calc some stuff that might invalidate elsewhere before the bout is sorted.
 		rival_single_combat_shown_and_not_invalid_trigger = yes
 		# Scope:recipient must be able to fight personally.
@@ -909,6 +912,7 @@ hd_adv_challenge_for_dominance_interaction = {
 }
 
 hd_adv_offer_contract = {
+    use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
     common_interaction = no
     category = interaction_category_diplomacy
     interface_priority = 10
@@ -1041,6 +1045,7 @@ hd_adv_offer_contract = {
     }
 
     is_valid_showing_failures_only = {
+    	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			age >= 10
 		}
@@ -1883,6 +1888,7 @@ hd_adv_offer_contract = {
 }
 
 hd_adv_cancel_contract = {
+    use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	common_interaction = no
     category = interaction_category_diplomacy
     interface_priority = 10
@@ -1916,6 +1922,7 @@ hd_adv_cancel_contract = {
     }
 
     is_valid_showing_failures_only = {
+    	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
     }
 
 	auto_accept = yes
@@ -1938,6 +1945,7 @@ hd_adv_cancel_contract = {
 }
 
 hd_adv_invite_adventurer = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	interface_priority = 30
 	icon = icon_invite_adventurer_new3
@@ -1983,6 +1991,7 @@ hd_adv_invite_adventurer = {
 
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			is_available_healthy_adult = yes
 		}
@@ -2178,6 +2187,7 @@ hd_adv_offer_laamp_legitimist_support = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		# NOR = { #so legitimist AI can get lucky. It looks ugly but formats the tooltip correctly
 		# 	NOT = {
 		# 		ep3_laamp_diplo_range_trigger = {
@@ -2318,7 +2328,7 @@ hd_adv_offer_laamp_legitimist_support = {
 		scope:actor = { trigger_event = hd_adv_legitimist_support_events.11 }
 	}
 
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 
 	ai_accept = {
 		base = 0
@@ -2440,7 +2450,7 @@ hd_adv_offer_to_merge_camps = {
 		ai_recipients = scripted_relations
 		max = 30
 	}
-	use_diplomatic_range = yes
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 	cooldown = { years = 10 }
 
 	is_shown = {
@@ -2457,6 +2467,7 @@ hd_adv_offer_to_merge_camps = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_tooltip = {
 			text = hd_adv_ongoing_camp_construction
 			scope:actor.domicile = {

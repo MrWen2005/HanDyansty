@@ -1,0 +1,58 @@
+﻿# 160 剧本「帝国的危机」第二层：汉末专属事件（hd_hm_）数值。实施记录 docs/160剧本_实施记录_5_汉末专属事件.md。
+# 都是现读（天子能力、朋党份额、人物在世），不另存。
+
+# 诛除宦官的成功率（Scope：天子，百分数 10~80）
+# 底 35；天子谋略每点 +1；宦官份额 <25 +15、≥40 −15；天子青睐宦官 −15；窦武是外戚领袖 +10
+hd_hm_zhu_chance_value = {
+	value = 35
+	add = intrigue
+	if = {
+		limit = {
+			exists = var:hd_party_huanguan_share
+			var:hd_party_huanguan_share < 25
+		}
+		add = 15
+	}
+	else_if = {
+		limit = {
+			exists = var:hd_party_huanguan_share
+			var:hd_party_huanguan_share >= 40
+		}
+		add = -15
+	}
+	if = {
+		limit = { var:hd_party_favored ?= flag:huanguan }
+		add = -15
+	}
+	if = {
+		limit = { var:hd_party_waiqi_leader ?= character:hd_ff_dou_wu }
+		add = 10
+	}
+	min = 10
+	max = 80
+}
+
+# 三道出塞的成功率（Scope：天子，百分数 10~75）
+# 底 25；天子勇略每点 +1；檀石槐已不在 +25；武勋份额 ≥25 +10
+hd_hm_chusai_chance_value = {
+	value = 25
+	add = martial
+	if = {
+		limit = {
+			NOT = { character:tan_shi_huai ?= { is_alive = yes } }
+		}
+		add = 25
+	}
+	if = {
+		limit = {
+			exists = var:hd_party_wuxun_share
+			var:hd_party_wuxun_share >= 25
+		}
+		add = 10
+	}
+	min = 10
+	max = 75
+}
+
+# 黄巾起后遣将的事件兵（三中郎将：皇甫嵩、朱儁、卢植所部合计）
+hd_hm_sanjiang_levies_value = 12000

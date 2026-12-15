@@ -1,0 +1,28 @@
+﻿# 160 苍天已死剧本补建王朝的固定纹章（2026-12-14 手写）。写法照 zz_hd_580_dynasty_coas.txt 的「纹框图腾」式（贴图与 580 同一套，换配色）；
+# tools/gen_dynasty_fixed_coas.py 扫描时会读到本文件，不会重复补这个王朝。
+
+# hd_160_shusun_dyn | zz_hd_160_dynasties.txt | han | 叔孙 | 纹框图腾
+hd_160_shusun_dyn = {
+	pattern = "pattern_solid.dds"
+	color1 = green
+	color2 = white
+	color3 = black
+	colored_emblem = {
+		color1 = white
+		color2 = black
+		texture = "max_coa_ornate_circle_frame_25.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+	colored_emblem = {
+		color1 = white
+		color2 = black
+		texture = "max_coa_emblems_27.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 0.58 0.58 }
+		}
+	}
+}

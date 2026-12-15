@@ -99,6 +99,8 @@ SPAWN = {
 
 # 开局摆放（docs/佛教东传_开局推导表.md）：开局日期 -> [(id, 当时所在县, 年龄, 史实接纳者)]
 START = {
+    # 160（2026-12-14 加，产物手工并入、未重跑）：安世高 148 年至洛阳（出场 30 岁），160 年 42 岁，仍在洛阳译经
+    '160.1.26': [('an_shi_gao', 'c_luoyang', 42, 'tianzi')],
     '190.1.1': [('an_xuan', 'c_luoyang', 50, 'tianzi'), ('yan_fo_tiao', 'c_luoyang', 40, 'tianzi'),
                 ('zhi_yao', 'c_luoyang', 45, 'tianzi'), ('kang_ju', 'c_luoyang', 45, 'tianzi')],
     '218.1.1': [('mou_zi', 'c_uuii_p_6569', 53, 'char:shi_xie')],

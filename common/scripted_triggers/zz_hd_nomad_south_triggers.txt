@@ -23,6 +23,8 @@ hd_nomad_south_attacker_trigger = {
 	NOT = { AND = { game_start_date = 22.11.13 current_year < 30 } }
 	# 89 燕然勒石剧本：100 年以前游牧政权不发动南下征服战争（北庭 91 年瓦解，鲜卑大举寇边在二世纪中叶）
 	NOT = { AND = { game_start_date = 89.1.30 current_year < 100 } }
+	# 160 苍天已死剧本：181 年以前游牧政权不发动南下征服战争（檀石槐一代寇边而未据汉地，181 年卒后部众离散）
+	NOT = { AND = { game_start_date = 160.1.26 current_year < 181 } }
 	# 617 隋末群雄剧本：突厥 630 年以前不发动南下征服战争（计划第 9 节第 5 条）
 	NOT = { AND = { game_start_date = 617.6.23 current_year < 630 } }
 	OR = {

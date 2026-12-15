@@ -1,0 +1,90 @@
+﻿# 160 剧本「帝国的危机」第二层：汉末专属事件（hd_hm_）的入口。实施记录 docs/160剧本_实施记录_5_汉末专属事件.md。
+# 全部带 160 闸门。玩家天子与电脑天子都收（电脑按史实度规则选史实选项）；骨架的通用事件池 hd_ec_event_pulse 不动。
+
+# 年度：每年给天子排两次专属事件抽签（上半年、下半年各一次）。按窗口与条件从池里抽一个，抽不到就不出
+yearly_global_pulse = {
+	on_actions = { hd_hm_yearly_pulse }
+}
+
+hd_hm_yearly_pulse = {
+	trigger = {
+		game_start_date = 160.1.26
+	}
+	effect = {
+		title:h_china.holder ?= {
+			if = {
+				limit = { hd_hm_valid_trigger = yes }
+				trigger_event = {
+					on_action = hd_hm_event_pulse
+					days = { 15 170 }
+				}
+				trigger_event = {
+					on_action = hd_hm_event_pulse
+					days = { 190 350 }
+				}
+			}
+		}
+	}
+}
+
+# 专属事件池（事件各自的 trigger 判窗口、人物、局面与一次性旗标）
+hd_hm_event_pulse = {
+	trigger = {
+		game_start_date = 160.1.26
+		hd_hm_valid_trigger = yes
+	}
+	random_events = {
+		# 朝纲
+		150 = hd_hm.0101	# 五侯专横（160–166）
+		300 = hd_hm.0102	# 废后立后（163–168）
+		300 = hd_hm.0103	# 第一次党锢（165–171）
+		500 = hd_hm.0104	# 议立嗣君（165 起，天子无子）
+		300 = hd_hm.0105	# 谋诛宦官（167–180）
+		300 = hd_hm.0107	# 第二次党锢（169–178）
+		150 = hd_hm.0108	# 熹平石经（172–183）
+		200 = hd_hm.0109	# 鸿都门学（176–186）
+		200 = hd_hm.0110	# 十常侍（179–189）
+		150 = hd_hm.0111	# 何氏外戚（179–189）
+		# 国用
+		150 = hd_hm.0201	# 占卖关内侯（160–166）
+		150 = hd_hm.0202	# 减俸借租（160–170）
+		200 = hd_hm.0203	# 西邸卖官（178–188）
+		150 = hd_hm.0204	# 修宫钱（182–189）
+		# 边患
+		200 = hd_hm.0301	# 剿抚之争（160–172）
+		150 = hd_hm.0302	# 檀石槐拒封（162–178）
+		300 = hd_hm.0303	# 三道出塞（174–182）
+		60 = hd_hm.0305		# 鲜卑寇边（可重复，三年一次）
+		60 = hd_hm.0306		# 南蛮叛服（可重复，四年一次）
+		200 = hd_hm.0307	# 凉州弃守之议（184–190）
+		# 民怨
+		60 = hd_hm.0401		# 大疫（可重复，四年一次）
+		60 = hd_hm.0402		# 灾异策免（可重复，三年一次）
+		300 = hd_hm.0403	# 杨赐请禁太平道
+		300 = hd_hm.0404	# 刘陶再奏
+		500 = hd_hm.0406	# 解党锢（起事后）
+		300 = hd_hm.0407	# 废史立牧（起事后）
+	}
+}
+
+# 月度：太平道起事后尽快出「遣将讨贼」（时效性强，不等半年一次的抽签）
+dynastic_cycle_monthly_pulse = {
+	on_actions = { hd_hm_monthly_pulse }
+}
+
+hd_hm_monthly_pulse = {
+	trigger = {
+		game_start_date = 160.1.26
+		hd_zj_risen_trigger = yes
+		NOT = { exists = global_var:hd_hm_done_qianjiang }
+	}
+	effect = {
+		title:h_china.holder ?= {
+			if = {
+				limit = { hd_hm_valid_trigger = yes }
+				hd_hm_done_effect = { K = qianjiang }
+				trigger_event = hd_hm.0405
+			}
+		}
+	}
+}

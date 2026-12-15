@@ -1,0 +1,238 @@
+﻿l_english:
+ # 160 scenario, "Crisis of the Empire" layer two: late-Han events (docs/160剧本_实施记录_5_汉末专属事件.md)
+
+ # Decisions
+ hd_hm_zhu_huanguan_decision:0 "Purge the Eunuchs"
+ hd_hm_zhu_huanguan_decision_desc:0 "The palace eunuchs come and go within the gates, speak with the voice of Heaven, and fill the commanderies with their clients. The outer court has begged me to strike them down, and I know that every month of delay makes it harder."
+ hd_hm_zhu_huanguan_decision_tooltip:0 "Plot with the consort kin and the pure officials to arrest the ruling eunuchs"
+ hd_hm_zhu_huanguan_decision_confirm:0 "Cleanse the throne!"
+ hd_hm_zhu_huanguan_decision_effect_tt:0 "You will plan the purge with the leaders of the consort kin and the pure officials"
+ hd_hm_zhu_huanguan_tt:0 "The Eunuch interest group has a leader in office and a share of at least #V 15#!"
+ hd_hm_zhu_ally_tt:0 "The Consort Kin or Gentry interest group has a leader you can trust"
+ hd_hm_chusai_decision:0 "March Beyond the Wall"
+ hd_hm_chusai_decision_desc:0 "Every year the Xianbei raid the frontier and the border commanderies lie in ruins. The generals ask to march out on three roads, run down the khan's tents, and end this for good."
+ hd_hm_chusai_decision_tooltip:0 "Summon the ministers to debate a campaign against the Xianbei"
+ hd_hm_chusai_decision_confirm:0 "Strike the Xianbei!"
+ hd_hm_chusai_decision_effect_tt:0 "The ministers will debate the campaign at court"
+ hd_hm_chusai_xianbei_tt:0 "The Xianbei chief rules independently beyond the Wall"
+ hd_hm_jin_tpd_decision:0 "Ban the Way of Great Peace"
+ hd_hm_jin_tpd_decision_desc:0 "Zhang Jiao of Julu heals the sick with talisman water, calls himself the Great Teacher, and his followers are in every province. If the officials do not act soon, it will end in disaster."
+ hd_hm_jin_tpd_decision_tooltip:0 "Order the provinces to hunt down the followers of the Way of Great Peace"
+ hd_hm_jin_tpd_decision_confirm:0 "Seize the heretics!"
+ hd_hm_jin_tpd_counties_tt:0 "At least #V 30#! [counties|E] follow the Way of Great Peace"
+
+ # Effect tooltips
+ hd_hm_feihou_dou_tt:0 "Empress Deng is deposed and a daughter of the Dou clan becomes empress; the Dou become consort kin, and the Deng elders are imprisoned"
+ hd_hm_feihou_tian_tt:0 "Empress Deng is deposed"
+ hd_hm_danggu_first_tt:0 "All members of the Scholar interest group lose their offices and are barred from office for ten years; [hd_hm_actor2.GetShortUIName] is thrown into [prison|E]"
+ hd_hm_ban_hanmen_tt:0 "All members of the Scholar interest group lose their offices and are barred from office for ten years"
+ hd_hm_danggu_second_tt:0 "All members of the Scholar and Gentry interest groups lose their offices and are barred from office for ten years; the Scholar leader is thrown into [prison|E]"
+ hd_hm_jail_leader_tt:0 "[hd_hm_actor2.GetShortUIName] is thrown into [prison|E]"
+ hd_hm_adopt_heir_tt:0 "You adopt [hd_hm_actor.GetShortUIName], who becomes your [heir|E]"
+ hd_hm_zhu_roll_tt:0 "In some weeks it will be decided: if it succeeds, the eunuch leaders are imprisoned and their group is broken for ten years; if it leaks, the consort and pure-official leaders are seized instead"
+ hd_hm_purge_huanguan_tt:0 "The Eunuch leader and chief members are thrown into [prison|E]; the group is broken for ten years"
+ hd_hm_xinhai_tt:0 "The leaders of the consort kin and the pure officials lose their offices and are thrown into [prison|E]"
+ hd_hm_hejin_waiqi_tt:0 "[hd_hm_actor.GetShortUIName] comes to court and joins the Consort Kin interest group; his sister, if unmarried, enters your harem as a consort"
+ hd_hm_chusai_roll_tt:0 "In a few months the fate of the three columns will be known"
+ hd_hm_cemian_tt:0 "[hd_hm_actor.GetShortUIName] is dismissed from office"
+ hd_hm_suppress_tpd_tt:0 "About four in ten [counties|E] of the Way of Great Peace in Sili, Yu and Yan revert to Confucian Classicism; the leader of the Way is hunted by the officials and weakened for two years"
+ hd_hm_sanjiang_tt:0 "You gain an [army|E] of the three generals in the capital, #V 12000#! [levies|E]"
+ hd_hm_pardon_tt:0 "All proscribed partisans are released from the ban, and those jailed in the proscription are freed"
+ hd_hm_sanjiang_troops:0 "Army of the Three Generals"
+
+ # 0101
+ hd_hm.0101.t:0 "The Five Marquises"
+ hd_hm.0101.desc:0 "On the night Liang Ji fell, [hd_hm_actor.GetFirstName] and the others stood beside me. Now the five eunuchs are marquises on the same day, their brothers and in-laws hold commanderies everywhere, and the capital mocks them with rhymes.\n\nThe magistrate Li Yun sent an open memorial calling me blind, and died in prison. Today another governor reports the marquises' retainers seizing fields and houses. What do I owe these men?"
+ hd_hm.0101.a:0 "Their service against Liang Ji is not forgotten."
+ hd_hm.0101.b:0 "Demote their brothers, to appease the realm."
+ hd_hm.0101.c:0 "Reward them, and send them home."
+
+ # 0102
+ hd_hm.0102.t:0 "The Empress's Palace"
+ hd_hm.0102.desc:0 "[hd_hm_actor.GetFirstName] has grown arrogant and jealous, quarrels with every lady of the harem, and has said things to my face no one should say to the emperor. My attendants wait for my word.\n\nSome recommend a daughter of the Dou clan, of a clean and ancient house; others say Lady Tian holds my heart. When the empress's seat is empty, all the realm will watch whom I raise."
+ hd_hm.0102.a:0 "Depose the Deng, raise the Dou."
+ hd_hm.0102.b:0 "Depose her. I have my own favorite."
+ hd_hm.0102.c:0 "Jealous she may be; deposing her is ill-omened."
+
+ # 0103
+ hd_hm.0103.t:0 "The Partisan Trials"
+ hd_hm.0103.desc:0 "A diviner in Henan named Zhang Cheng foresaw an amnesty and had his son commit a murder. [hd_hm_actor2.GetFirstName] executed the killer before the amnesty came.\n\n[hd_hm_actor.GetFirstName] has had Zhang Cheng's disciples memorialize that [hd_hm_actor2.GetFirstName] and others shelter Academy students, bind scholars of every commandery into a faction, and slander the court. The memorial lies on my desk."
+ hd_hm.0103.desc_liying:0 "A diviner in Henan named Zhang Cheng foresaw an amnesty and had his son commit a murder. Li Ying, Colonel of the Capital, executed the killer before the amnesty came.\n\n[hd_hm_actor.GetFirstName] has had Zhang Cheng's disciples memorialize that Li Ying shelters Academy students, binds scholars of every commandery into a faction, and slanders the court. The students hold Li Ying as the model of the realm, and the memorial lies on my desk."
+ hd_hm.0103.a:0 "Arrest the partisans, to the northern prison."
+ hd_hm.0103.b:0 "Send them home, barred from office for life."
+ hd_hm.0103.c:0 "Lies. Punish the accusers."
+
+ # 0104
+ hd_hm.0104.t:0 "Choosing an Heir"
+ hd_hm.0104.desc:0 "I have no son. My health is not what it was, and the physicians change their prescriptions month by month.\n\nThe Director of the Imperial Clan has brought the genealogies. [hd_hm_actor.GetFirstName], great-grandson of Prince Xiao of Hejian and Marquis of Jiedu Village, is young and said to be bright. Bringing him to the palace as heir would secure the altars, but what if a son is yet born to me?"
+ hd_hm.0104.a:0 "Bring the Marquis of Jiedu to the palace."
+ hd_hm.0104.b:0 "I am still young. Let us wait for a son."
+
+ # 0105
+ hd_hm.0105.t:0 "A Plot Against the Eunuchs"
+ hd_hm.0105.desc:0 "[hd_hm_actor.GetFirstName] sends away the attendants and kneels: the Regular Palace Attendant [hd_hm_hg.GetFirstName] and his fellows control the state, and if they are not removed now they will ruin it. The ministers of the outer court will all sign; they wait only for an edict from me.\n\nBut the palace has many eyes. How many eunuch hands will an edict pass through between the brush and the seal?"
+ hd_hm.0105.desc_douwu:0 "Grand General Dou Wu sends away the attendants and, with the Grand Tutor Chen Fan, kneels: the Regular Palace Attendant [hd_hm_hg.GetFirstName], Wang Fu and their fellows control the state, and if they are not removed now they will ruin it. Chen Fan, past eighty, offers his old bones as surety.\n\nBut the palace has many eyes. How many eunuch hands will an edict pass through between the brush and the seal?"
+ hd_hm.0105.a:0 "A secret edict. Strike first."
+ hd_hm.0105.b:0 "They have served me long. I cannot."
+
+ # 0106
+ hd_hm.0106.t_ok:0 "The Eunuchs Fall"
+ hd_hm.0106.t_fail:0 "The Night of Xinhai"
+ hd_hm.0106.desc_ok:0 "The night the edict left the palace, the Five Regiments of the Northern Army surrounded the eunuch prison. [hd_hm_hg.GetFirstName] and the others were dragged from their beds in chains.\n\nAt dawn the junior eunuchs knelt outside the palace gate begging pardon. The scholars of Luoyang ran to tell one another, and at the Academy someone sang."
+ hd_hm.0106.desc_fail:0 "The memorial never reached me; a eunuch of the Changle Palace read it first. That night [hd_hm_hg.GetFirstName] and the others swore a blood oath, seized the Masters of Writing, and issued a forged edict to arrest [hd_hm_actor.GetFirstName].\n\nBy morning the Northern Army had gone over to them. The seals in my hands had been used by someone else."
+ hd_hm.0106.a:0 "Now the realm is clean."
+ hd_hm.0106.b:0 "So it has come to this..."
+
+ # 0107
+ hd_hm.0107.t:0 "The Partisans Again"
+ hd_hm.0107.desc:0 "[hd_hm_actor.GetFirstName] presents a roll of names: [hd_hm_actor2.GetFirstName] and others praise one another as the Three Lords, the Eight Paragons, the Eight Guides, the Eight Champions, the Eight Providers, and plot against the altars.\n\nI asked what a hooked faction is; he said, partisans. I asked why partisans would endanger the state; he said, they mean treason. The roll is long, and the provincial clerks await the edict."
+ hd_hm.0107.a:0 "Root them out, ban their kin to five degrees."
+ hd_hm.0107.b:0 "Jail the ringleader; ask no more."
+ hd_hm.0107.c:0 "What crime? I refuse."
+
+ # 0108
+ hd_hm.0108.t:0 "Fixing the Classics"
+ hd_hm.0108.desc:0 "At the doctoral examinations candidates bribe the archive clerks to alter the lacquer texts so their own school's reading wins. The students quarrel without end.\n\nA memorial asks that the text of the Six Classics be fixed, carved in stone, and set up outside the Academy gate for all later scholars."
+ hd_hm.0108.desc_caiyong:0 "At the doctoral examinations candidates bribe the archive clerks to alter the lacquer texts so their own school's reading wins. The students quarrel without end.\n\nThe Gentleman Consultant [hd_hm_actor.GetFirstName] asks that the text of the Six Classics be fixed, written out in [hd_hm_actor.GetHerHis] own hand, carved in stone, and set up outside the Academy gate."
+ hd_hm.0108.a:0 "Carve them outside the Academy gate."
+ hd_hm.0108.b:0 "No urgent matter. Set it aside."
+
+ # 0109
+ hd_hm.0109.t:0 "The Hongdu Gate School"
+ hd_hm.0109.desc:0 "I love poetry and painting, and [hd_hm_actor.GetFirstName] has gathered men skilled at letters and bird-script to wait upon me at the Hongdu Gate. Now [hd_hm_actor.GetHerHis] asks that a school be founded there and its best men made governors, inspectors, even palace ministers.\n\nThe outer court calls them petty men who never passed the recommendations. How can such men govern the people?"
+ hd_hm.0109.a:0 "Found the school, and promote the able."
+ hd_hm.0109.b:0 "Heed the court; close it."
+
+ # 0110
+ hd_hm.0110.t:0 "The Ten Attendants"
+ hd_hm.0110.desc:0 "[hd_hm_actor.GetFirstName] and a dozen Regular Palace Attendants are all marquises; their kin hold posts across the provinces and their mansions rival the palace. Someone warned me not to climb the towers, lest I see the eunuchs' houses.\n\nToday [hd_hm_actor.GetFirstName] asks office for yet another kinsman. The outer court says they monopolize trade and plunder the people. What do I answer?"
+ hd_hm.0110.a:0 "Attendant Zhang is my father, Attendant Zhao my mother."
+ hd_hm.0110.b:0 "Let the Three Excellencies review, and curb them."
+ hd_hm.0110.c:0 "Rich stipends, but no say in government."
+
+ # 0111
+ hd_hm.0111.t:0 "The Butcher of Nanyang"
+ hd_hm.0111.desc:0 "[hd_hm_actor.GetFirstName] of Wan in Nanyang comes of a family of butchers. [hd_hm_actor.GetHerHis] sister entered the harem as a girl of good family and is now much favored, and [hd_hm_actor.GetFirstName] comes and goes at the palace in her train.\n\nThe eunuchs grow stronger every day. Some say consort kin could balance them; others say a butcher with command of troops may be another Liang Ji."
+ hd_hm.0111.a:0 "Raise him as a minister of the consort kin."
+ hd_hm.0111.b:0 "A butcher's son is not to be trusted."
+
+ # 0201
+ hd_hm.0201.t:0 "Selling the Inner Marquisates"
+ hd_hm.0201.desc:0 "Years of Qiang war have drained the army chest. The Minister of Agriculture proposes selling the ranks of Marquis Within the Passes, places in the Tiger Guard, the Feathered Forest and the mounted police, and the fifth noble rank, at fixed prices.\n\nThe money would pay the frontier arrears. But once a rank can be bought, what will the men who earned theirs in battle think?"
+ hd_hm.0201.a:0 "For now, to pay the army."
+ hd_hm.0201.b:0 "Ranks are not for sale."
+
+ # 0202
+ hd_hm.0202.t:0 "Cut Salaries, Borrow Rents"
+ hd_hm.0202.desc:0 "War in Liang drains the treasury day by day. The Masters of Writing propose cutting the salaries of all officials and borrowing half a year's rents from the princes and marquises, to be repaid when the frontier is quiet.\n\nThe ministers look at one another. Salaries can be endured; but once the nobles' rents are borrowed, who knows when they will be returned?"
+ hd_hm.0202.a:0 "Cut and borrow, to supply the army."
+ hd_hm.0202.b:0 "Pay from the privy purse."
+
+ # 0203
+ hd_hm.0203.t:0 "Offices at the Western Lodge"
+ hd_hm.0203.desc:0 "My attendants remind me that my predecessor kept no private store, and so was helpless when the treasury ran dry. Why not open a lodge in the Western Garden and set a price on every office: twenty million for two thousand bushels, four million for four hundred; half for men of virtue, double for the poor, payable after they take up their posts.\n\nThe money would go into the Western Garden, mine alone to spend. But what will such men do in their commanderies?"
+ hd_hm.0203.a:0 "Open the lodge and take the price."
+ hd_hm.0203.b:0 "Selling offices shames the state. No."
+
+ # 0204
+ hd_hm.0204.t:0 "The Palace Levy"
+ hd_hm.0204.desc:0 "Fire has gutted the Southern Palace. The Regular Palace Attendants ask for a levy of ten cash on every mu of farmland to rebuild the halls and cast bronze men, and for the provinces to ship timber and stone to the capital.\n\nThe eunuchs reject most of what arrives as unfit and pay a tenth of its worth. The governors can only press the people again to make up the sum."
+ hd_hm.0204.a:0 "Ten cash a mu, to rebuild the palace."
+ hd_hm.0204.b:0 "The palace can wait; the people cannot."
+
+ # 0301
+ hd_hm.0301.t:0 "War or Pacification"
+ hd_hm.0301.desc:0 "The Qiang submit and rebel by turns, and the capital region is plundered again and again. [hd_hm_actor.GetFirstName] memorializes that the Qiang are wolves who cannot be won by kindness, and asks for troops to destroy them root and branch.\n\nOthers say the Qiang rebel because frontier officials prey on them, and that honest officials and pacification would cost a tenth as much."
+ hd_hm.0301.desc_duan:0 "The Qiang submit and rebel by turns, and the capital region is plundered again and again. Duan Jiong, Colonel Protector of the Qiang, memorializes that the Qiang are wolves who obey only a spear at the throat, and asks for ten thousand horse and three years to destroy the Eastern Qiang.\n\nOthers say the Qiang rebel because frontier officials prey on them, and that honest officials and pacification would cost a tenth as much."
+ hd_hm.0301.desc_none:0 "The Qiang submit and rebel by turns, and the capital region is plundered again and again. The frontier generals memorialize that the Qiang cannot be won by kindness, and ask for troops to destroy them root and branch.\n\nOthers say the Qiang rebel because frontier officials prey on them, and that honest officials and pacification would cost a tenth as much."
+ hd_hm.0301.a:0 "Send them. Crush the Eastern Qiang."
+ hd_hm.0301.b:0 "Pacify and settle; spare the treasury."
+ hd_hm.0301.c:0 "Send envoys with gifts, and hold them loosely."
+
+ # 0302
+ hd_hm.0302.t:0 "The Xianbei Refuse a Title"
+ hd_hm.0302.desc:0 "[hd_hm_actor.GetFirstName] holds court at Mount Danhan; the chiefs of east and west all follow [hd_hm_actor.GetHerHis] banner, and every year the frontier commanderies are plundered.\n\nSome at court propose sending envoys with a seal to name [hd_hm_actor.GetHerHis] a king and offer a marriage alliance. But would such a ruler care for a Han seal?"
+ hd_hm.0302.a:0 "Send the seal and offer a marriage."
+ hd_hm.0302.b:0 "Strengthen the frontier garrisons."
+ hd_hm.0302.c:0 "If he will not be named, let him be."
+
+ # 0303
+ hd_hm.0303.t:0 "Debate on the Northern Campaign"
+ hd_hm.0303.desc:0 "The Colonel Protector of the Wuhuan writes that [hd_hm_actor.GetFirstName] raids every year, and asks to lead the troops of You beyond the Wall; in one winter and two springs, he swears, the Xianbei will be destroyed. The generals against the Xianbei and the Xiongnu each offer a column: three roads at once.\n\nA Gentleman Consultant objects: the frontier is an itch on the limbs, but the trouble within is a sore on the chest. And the Xianbei have better weapons and faster horses than the Xiongnu ever did."
+ hd_hm.0303.a:0 "Three roads at once, to the far steppe."
+ hd_hm.0303.b:0 "Heed the Consultant. Hold the frontier."
+
+ # 0304
+ hd_hm.0304.t_ok:0 "Victory Beyond the Wall"
+ hd_hm.0304.t_fail:0 "All Three Columns Lost"
+ hd_hm.0304.desc_ok:0 "The news comes from You: the three columns marched two thousand li beyond the Wall, burned the camps and took cattle beyond counting, and [hd_hm_actor.GetFirstName] fled deep into the steppe.\n\nThe border commanderies may sleep this winter."
+ hd_hm.0304.desc_fail:0 "Report follows report: [hd_hm_actor.GetFirstName] sent the three chiefs of the Xianbei to meet each column, and all three were routed, losing their tallies and baggage; barely one man in ten came back inside the Wall.\n\nThe three generals have been brought back in cages to await judgment. The ministers keep their heads down; no one speaks."
+ hd_hm.0304.a:0 "Magnificent!"
+ hd_hm.0304.b:0 "If only I had heeded the Consultant."
+
+ # 0305
+ hd_hm.0305.t:0 "Xianbei Raid"
+ hd_hm.0305.desc:0 "Urgent dispatches from You and Bing: [hd_hm_actor.GetFirstName]'s riders are inside the Wall again, killing officials and people, driving off herds, burning watchtowers.\n\nThe governors ask for troops to pursue. Others say they cannot be caught, and it is better to hold the walls and strip the fields, or simply pay them to leave."
+ hd_hm.0305.a:0 "Send the border troops after them."
+ hd_hm.0305.b:0 "Hold the walls, strip the fields."
+ hd_hm.0305.c:0 "Pay off their chiefs."
+
+ # 0306
+ hd_hm.0306.t:0 "Unrest in the South"
+ hd_hm.0306.desc:0 "In Jiaozhi the provincial clerks have rebelled together with the Wuhu tribes and taken commanderies; in Ba the Banshun tribesmen, crushed by levies, are raiding again.\n\nSome ask for troops. Others say the Banshun have served the Han since the founder's day, that every revolt was forced on them by cruel officials, and that a good governor would do more than an army."
+ hd_hm.0306.a:0 "Send troops to subdue them."
+ hd_hm.0306.b:0 "Send good officials to pacify them."
+
+ # 0307
+ hd_hm.0307.t:0 "Abandon Liang?"
+ hd_hm.0307.desc:0 "Liang Province is in revolt again, and the war costs have no end. At court the Minister over the Masses proposes giving up Liang and spending the savings to steady the east.\n\nThe Gentleman Consultant Fu Xie shouts, 'Behead the Minister, and the realm will have peace!' Liang is the gate and shield of the state; abandon it, and the enemy stands at the capital. The hall falls silent. Everyone looks at me."
+ hd_hm.0307.a:0 "Abandon Liang, and save the cost."
+ hd_hm.0307.b:0 "Fu Xie is right. Hold it."
+
+ # 0401
+ hd_hm.0401.t:0 "Great Pestilence"
+ hd_hm.0401.desc:0 "The provinces report a great pestilence. Many households shut their doors; the dead lie on one another, whole families perish, and villages stand nearly empty.\n\nShamans set up altars everywhere, blaming plague demons. Some Daoists heal with talisman water, and are said to work wonders; the people flock to them."
+ hd_hm.0401.a:0 "Send palace envoys with physicians and medicine."
+ hd_hm.0401.b:0 "Proclaim an amnesty."
+ hd_hm.0401.c:0 "Let the commanderies fend for themselves."
+
+ # 0402
+ hd_hm.0402.t:0 "Portents and Dismissal"
+ hd_hm.0402.desc:0 "The Grand Astrologer reports an eclipse, and the capital has shaken again. By custom, portents mean the Three Excellencies have failed to harmonize Yin and Yang, and one of them should be dismissed to answer Heaven.\n\n[hd_hm_actor.GetFirstName] has removed [hd_hm_actor.GetHerHis] cap and waits outside the palace gate."
+ hd_hm.0402.a:0 "Dismiss them, to answer Heaven."
+ hd_hm.0402.b:0 "I will blame myself in an edict."
+ hd_hm.0402.c:0 "Heaven's way is far; man's way is near."
+
+ # 0403
+ hd_hm.0403.t:0 "A Memorial on the Way of Great Peace"
+ hd_hm.0403.desc:0 "[hd_hm_actor.GetFirstName] memorializes that Zhang Jiao of Julu calls himself the Great Teacher, heals with talisman water and spells, and makes the sick kneel and confess; many recover. People now come carrying their children from every quarter, crowding the roads.\n\nIf the provinces are ordered to arrest them, [hd_hm_actor.GetHerHis] fears it will frighten the people into revolt. Better to have the inspectors sort out the drifters and send each back to his home commandery, isolating the sect, and only then execute its leaders."
+ hd_hm.0403.desc_yangci:0 "Minister over the Masses Yang Ci memorializes that Zhang Jiao of Julu calls himself the Great Teacher, heals with talisman water and spells, and makes the sick kneel and confess; many recover. People now come carrying their children from every quarter, crowding the roads.\n\nIf the provinces are ordered to arrest them, he fears it will frighten the people into revolt. Better to have the inspectors sort out the drifters and send each back to his home commandery, isolating the sect, and only then execute its leaders."
+ hd_hm.0403.desc_none:0 "The Three Excellencies memorialize together that Zhang Jiao of Julu calls himself the Great Teacher, heals with talisman water and spells, and makes the sick kneel and confess; many recover. People now come carrying their children from every quarter, crowding the roads.\n\nIf the provinces are ordered to arrest them, they fear it will frighten the people into revolt. Better to have the inspectors sort out the drifters and send each back to his home commandery, isolating the sect, and only then execute its leaders."
+ hd_hm.0403.a:0 "Sort the drifters; send each home."
+ hd_hm.0403.b:0 "Deluded peasants. Nothing to fear."
+
+ # 0404
+ hd_hm.0404.t:0 "Liu Tao's Warning"
+ hd_hm.0404.desc:0 "The Attendant Censor Liu Tao, with Yue Song and Yuan Gong, memorializes: Zhang Jiao's plot grows worse; rumors say his men have slipped into the capital to spy on the court, birds' voices and beasts' hearts, signalling to one another.\n\nThe provinces, afraid to offend, will not report it honestly and only warn one another in their letters. They beg me to issue a clear edict and offer a fief for Zhang Jiao's capture."
+ hd_hm.0404.a:0 "Offer a reward for Jiao; seize his followers."
+ hd_hm.0404.b:0 "Keep the memorial in the palace."
+
+ # 0405
+ hd_hm.0405.t:0 "The Yellow Heaven Rises"
+ hd_hm.0405.desc:0 "The thirty-six fang rise on one day, every man with a yellow scarf. Dispatch follows dispatch: government halls burned, towns plundered, officials fleeing their posts. [hd_zj_leader.GetFirstName] calls himself the General of Heaven, and within a month the realm answers.\n\nThe capital trembles. I must decide at once whom to send, and with what."
+ hd_hm.0405.desc_none:0 "The thirty-six fang rise on one day, every man with a yellow scarf. Dispatch follows dispatch: government halls burned, towns plundered, officials fleeing their posts. The leader of the Way calls himself the General of Heaven, and within a month the realm answers.\n\nThe capital trembles. I must decide at once whom to send, and with what."
+ hd_hm.0405.a:0 "Appoint three generals; send the Northern Army."
+ hd_hm.0405.b:0 "Let the provinces raise their own troops."
+
+ # 0406
+ hd_hm.0406.t:0 "Lifting the Proscription"
+ hd_hm.0406.desc:0 "Since the Yellow Turbans rose, some have warned me: the proscription has bred long resentment, and unless the partisans are pardoned they may easily join Zhang Jiao, and then it will be too late.\n\nTo pardon them, I must recall one by one the men I banned with my own hand; if not, they will go on watching me from their villages."
+ hd_hm.0406.desc_actor:0 "Since the Yellow Turbans rose, [hd_hm_actor.GetFirstName] has warned me: the proscription has bred long resentment, and unless the partisans are pardoned they may easily join Zhang Jiao, and then it will be too late.\n\nTo pardon them, I must recall one by one the men I banned with my own hand; if not, they will go on watching me from their villages."
+ hd_hm.0406.a:0 "Pardon the partisans; let the exiles return."
+ hd_hm.0406.b:0 "They would conspire with the rebels. No pardon."
+
+ # 0407
+ hd_hm.0407.t:0 "Governors Instead of Inspectors"
+ hd_hm.0407.desc:0 "The Minister of Ceremonies Liu Yan memorializes that the rebellions never cease because the inspectors are too weak to restrain anyone and too often the wrong men. He asks that Provincial Governors be appointed instead, chosen from ministers of high repute, to hold the provinces steady.\n\nWith a governor, one man holds all the troops and grain of a province. The rebels can be put down, but what comes after?"
+ hd_hm.0407.a:0 "Appoint governors from among the ministers."
+ hd_hm.0407.b:0 "Too much power in one man's hands. No."

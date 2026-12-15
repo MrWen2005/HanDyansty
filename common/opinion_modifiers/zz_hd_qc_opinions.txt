@@ -1,0 +1,89 @@
+﻿# 权臣（hd_qc，2026-12-14）：好感修正。add_opinion 时一律另写 opinion = N（这里的 opinion 只作默认值）。
+
+# 君主对归政的权臣（A）
+hd_qc_restored_rule_opinion = {
+	opinion = 40
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 被清算之家对君主（B）
+hd_qc_purged_opinion = {
+	opinion = -60
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 被罢黜的权臣对君主（C）
+hd_qc_dismissed_opinion = {
+	opinion = -50
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 旧君与念旧的封臣对篡位者（E）
+hd_qc_usurper_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}
+
+# 被废的君主对权臣
+hd_qc_deposed_opinion = {
+	opinion = -80
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}
+
+# 君主对图谋废立未成的权臣
+hd_qc_depose_attempt_opinion = {
+	opinion = -40
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 遇刺未死者对动手的人
+hd_qc_regicide_attempt_opinion = {
+	opinion = -60
+	decaying = yes
+	monthly_change = 0.05
+	stacking = no
+}
+
+# 被夺去摄政之位的人对发难者（王国一支）
+hd_qc_ousted_opinion = {
+	opinion = -40
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 君主对夺其权柄的权臣
+hd_qc_seized_power_opinion = {
+	opinion = -30
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 君主对亲手扶立自己的权臣（废立新君，池事件可用）
+hd_qc_enthroned_me_opinion = {
+	opinion = 20
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}
+
+# 天子不准九锡（12-14 boki 定：玩家天子可拒）
+hd_qc_jiuxi_refused_opinion = {
+	opinion = -15
+	decaying = yes
+	monthly_change = 0.1
+	stacking = no
+}

@@ -677,9 +677,21 @@
 	modifier = {
 		add = 100
 		scope:recipient = {
-			is_obedient_to = scope:puppet_or_actor
+			hd_qx_loyal_to_trigger = { TARGET = scope:puppet_or_actor }	# 2026-12-14 人际关系大修包 A
 		}
-		desc = AI_OBEDIENT_REASON
+		desc = hd_qx_loyal_ai_reason
+	}
+	# 2026-12-14 人际关系大修包 A 第二期：亲信不受恩主治下以外之人的联姻笼络
+	modifier = {
+		add = -100
+		desc = hd_qx_ai_bound_reason
+		scope:recipient = {
+			any_relation = {
+				type = hd_qx_zhu
+				this != scope:puppet_or_actor
+				NOT = { top_liege ?= scope:puppet_or_actor.top_liege }
+			}
+		}
 	}
 	modifier = {
 		add = -100

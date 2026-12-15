@@ -1,0 +1,39 @@
+﻿# 学派·汉晋历史节点（第四期乙）：入口。须与学派 mod 同开
+
+yearly_global_pulse = {
+	on_actions = { hd_sot_e_yearly }
+}
+
+on_title_gain = {
+	on_actions = { hd_sot_e_jingzhou_title_gain }
+}
+
+hd_sot_e_yearly = {
+	effect = {
+		hd_sot_e_dispatch_effect = yes
+	}
+}
+
+# 荆州学散：荆州（k_uuii_jingzhou）易主时；root = 新主
+hd_sot_e_jingzhou_title_gain = {
+	trigger = {
+		scope:title = title:k_uuii_jingzhou
+		current_year >= 200
+		current_year <= 215
+		NOT = { has_global_variable = hd_sot_e_done_jingzhou }
+		hd_sot_e_school_alive_trigger = { K = jingzhou }
+	}
+	effect = {
+		save_scope_as = sot_ruler
+		hd_sot_e_setup_school_effect = { K = jingzhou }
+		if = {
+			limit = { NOT = { scope:sot_master = root } }
+			scope:sot_master = {
+				trigger_event = {
+					id = hd_sot_e.0050
+					days = { 7 30 }
+				}
+			}
+		}
+	}
+}

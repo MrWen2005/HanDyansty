@@ -7,6 +7,7 @@
 
 # 举孝廉: 公国级有地官员 → 无门士人(入郎官署为郎, 待考校转正)
 wj_xiaolian_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = scroll_scales
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -37,6 +38,7 @@ wj_xiaolian_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			government_has_flag = government_is_celestial
 			is_incapable = no
@@ -390,6 +392,7 @@ wj_xiaolian_interaction = {
 
 # 请求举孝廉: 无门士人(玩家) → 公国级有地官员(对方同意即举)
 wj_request_xiaolian_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  is_available = { is_ai = no }
 	icon = scroll_scales
 	interface_priority = 25
@@ -452,6 +455,7 @@ wj_request_xiaolian_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			government_has_flag = government_is_celestial
 			NOT = { is_at_war_with = scope:recipient }
@@ -829,6 +833,7 @@ wj_request_xiaolian_interaction = {
 
 # 王国级以上官员主动举茂才：直接取得禄轶资格，不调用旧活动排名奖励。
 wj_maocai_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = scroll_scales
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -861,6 +866,7 @@ wj_maocai_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { WJ_langguan_real_emperor_trigger = no }
 		scope:recipient = { WJ_langguan_real_emperor_trigger = no }
 		scope:actor = {
@@ -1218,6 +1224,7 @@ wj_maocai_interaction = {
 
 # 向王国级以上官员请求举茂才：请求者可选择自己、自己的廷臣或宾客。
 wj_request_maocai_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  is_available = { is_ai = no }
 	icon = scroll_scales
 	interface_priority = 24
@@ -1280,6 +1287,7 @@ wj_request_maocai_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { WJ_langguan_real_emperor_trigger = no }
 		scope:recipient = { WJ_langguan_real_emperor_trigger = no }
 		scope:actor = {
@@ -1665,6 +1673,7 @@ wj_request_maocai_interaction = {
 }
 
 wj_bizhao_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = mentor
 	category = interaction_category_friendly
 	common_interaction = yes
@@ -1677,6 +1686,7 @@ wj_bizhao_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			is_incapable = no
 			is_imprisoned = no

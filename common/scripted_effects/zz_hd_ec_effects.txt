@@ -244,6 +244,8 @@ hd_ec_quarterly_effect = {
 	else = {
 		set_variable = { name = hd_ec_revival_checks value = 0 }
 	}
+	# hd_ecp 2026-12-14：崩溃路径的季检入口（路径名显示、看门狗、平息；无路径时入径与征兆），见 zz_hd_ecp_effects.txt
+	hd_ecp_quarterly_effect = yes
 	# 崩解：「亡」连续 4 次季检（约一年），或任意两条数值封顶
 	if = {
 		limit = {
@@ -252,7 +254,14 @@ hd_ec_quarterly_effect = {
 				hd_ec_capped_count_value >= 2
 			}
 		}
-		hd_ec_collapse_effect = yes
+		# hd_ecp 2026-12-14：路径进行中时崩解让位给路径（由路径结局调解体，免得重复解体）；兜底见 hd_ecp_collapse_deferred_effect
+		if = {
+			limit = { hd_ecp_st_path_active_trigger = no }
+			hd_ec_collapse_effect = yes
+		}
+		else = {
+			hd_ecp_collapse_deferred_effect = yes
+		}
 	}
 }
 

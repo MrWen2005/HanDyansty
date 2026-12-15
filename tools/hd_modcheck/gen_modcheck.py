@@ -58,12 +58,14 @@ FILES = {
         "hd_court_triggers.txt",
         "hd_peace_routing_triggers.txt",
         "zz_hd_yiguan_triggers.txt",
+        "10_tgp_natural_disaster_triggers.txt",  # hd_nd 更多自然灾害覆盖
     ],
     "common/script_values": [
         "10_tgp_dynastic_cycle_values.txt",
         "00_war_values.txt",
         "hd_cycle_values.txt",
         "hd_peace_peace_deal_values.txt",
+        "tgp_natural_disaster_values.txt",  # hd_nd 更多自然灾害覆盖
     ],
 }
 

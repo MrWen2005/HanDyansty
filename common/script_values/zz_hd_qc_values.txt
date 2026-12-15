@@ -1,0 +1,227 @@
+﻿# 权臣（hd_qc，2026-12-14）：数值。设计稿 docs/权臣故事_设计草案_2026-12-14.md §7、§10 第 3、4 条（门槛与折算为自拟）。
+
+############################################################
+# 能力条件（boki 12-14 定）
+############################################################
+hd_qc_req_skill = 15			# 五项能力至少三项 ≥ 此值
+hd_qc_req_intrigue = 20			# 谋略 ≥ 此值
+
+############################################################
+# 三档分界与结局门槛（自拟）
+############################################################
+hd_qc_power_low_line = 40		# 权势 <40 为弱（C 罢相的条件之一）
+hd_qc_power_high_line = 80		# 权势 ≥80 为盛（D 受禅的条件之一）
+hd_qc_repute_low_line = 30
+hd_qc_repute_high_line = 60		# 人望 ≥60（D 受禅）
+hd_qc_grudge_low_line = 30
+hd_qc_grudge_high_line = 60		# 忌恨 ≥60（B 身后族灭、C 罢相）
+
+hd_qc_decline_years = 5			# 玩家在 0001 选「否」后几年内不再问
+
+# 接班折算（设计稿 §4：权势七折、人望八折；家族团结度为敌对或竞争时权势改六折）
+hd_qc_heir_power_mult = 0.7
+hd_qc_heir_power_mult_disunited = 0.6
+hd_qc_heir_repute_mult = 0.8
+
+# 「否」之后到哪一年可以再问。作用域：人物
+hd_qc_declined_until_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_qc_declined_year }
+		value = var:hd_qc_declined_year
+		add = hd_qc_decline_years
+	}
+}
+
+############################################################
+# 发难三拍·玩家版成功率（百分数）。作用域：发难者；需 scope:hd_qc_beat_bonus（选项所给加成）
+#   天子一支：以专权链现成的 hdl_zq_chance_N_value 为底；王国一支：底数 10 + 该拍所倚能力 ×2，对方（现任摄政）有则减其该项能力
+#   一拍倚军事（闭城）、二拍倚外交（请命）、三拍倚谋略（招降）
+############################################################
+hd_qc_beat1_chance_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hdl_zq_emperor }
+		add = hdl_zq_chance_1_value
+	}
+	else = {
+		add = 10
+		add = { value = martial multiply = 2 }
+		if = {
+			limit = { exists = var:hdl_zq_rival }
+			subtract = var:hdl_zq_rival.martial
+		}
+	}
+	add = scope:hd_qc_beat_bonus
+	min = 5
+	max = 95
+}
+hd_qc_beat2_chance_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hdl_zq_emperor }
+		add = hdl_zq_chance_2_value
+	}
+	else = {
+		add = 10
+		add = { value = diplomacy multiply = 2 }
+		if = {
+			limit = { exists = var:hdl_zq_rival }
+			subtract = var:hdl_zq_rival.diplomacy
+		}
+	}
+	add = scope:hd_qc_beat_bonus
+	min = 5
+	max = 95
+}
+hd_qc_beat3_chance_value = {
+	value = 0
+	if = {
+		limit = { has_variable = hdl_zq_emperor }
+		add = hdl_zq_chance_3_value
+	}
+	else = {
+		add = 10
+		add = { value = intrigue multiply = 2 }
+		if = {
+			limit = { exists = var:hdl_zq_rival }
+			subtract = var:hdl_zq_rival.intrigue
+		}
+	}
+	add = scope:hd_qc_beat_bonus
+	min = 5
+	max = 95
+}
+
+# 各拍做法的加成（自拟）。作用域：发难者
+# 0111 闭城：a 以旧部夺武库城门（倚军事）；b 矫称有诏（稳，但伤名分）；c 先据宫禁（倚谋略）
+hd_qc_bonus_1a_value = {
+	value = 5
+	if = { limit = { martial >= 15 } add = 15 }
+}
+hd_qc_bonus_1b_value = 20
+hd_qc_bonus_1c_value = {
+	value = 0
+	if = { limit = { intrigue >= 18 } add = 15 }
+}
+# 0112 请命：a 请太后令（宫中有人则稳）；b 逼君主下诏（稳，但君主怀恨）；c 径自行事（险）
+hd_qc_bonus_2a_value = {
+	value = 5
+	if = { limit = { diplomacy >= 15 } add = 15 }
+}
+hd_qc_bonus_2b_value = 20
+hd_qc_bonus_2c_value = -10
+# 0113 招降：a 指水为誓许其富贵（倚外交）；b 以兵临之（倚军事）；c 断其粮道（倚管理）
+hd_qc_bonus_3a_value = {
+	value = 5
+	if = { limit = { diplomacy >= 15 } add = 15 }
+}
+hd_qc_bonus_3b_value = {
+	value = 0
+	if = { limit = { martial >= 15 } add = 15 }
+}
+hd_qc_bonus_3c_value = {
+	value = 0
+	if = { limit = { stewardship >= 15 } add = 20 }
+}
+
+############################################################
+# 弑君（boki 12-14：玩家君主判定从严，基础成功率低，不给保底）
+############################################################
+
+# 玩家被弑者自保成功率（百分数）。作用域：被弑者；需 scope:hd_qc_rg_killer、scope:hd_qc_defense_bonus（应对所给加成）
+#   底数 5 + 谋略 ×1.5 + 武勇 ×1 + 有宿卫重臣 20 - 动手者谋略 ×1，限在 0~85（下限 0：不给保底）
+hd_qc_regicide_defend_chance_value = {
+	value = 5
+	add = { value = intrigue multiply = 1.5 }
+	add = prowess
+	if = {
+		limit = { hd_qc_has_loyal_guard_trigger = yes }
+		add = 20
+	}
+	if = {
+		limit = { exists = scope:hd_qc_rg_killer }
+		subtract = scope:hd_qc_rg_killer.intrigue
+	}
+	add = scope:hd_qc_defense_bonus
+	min = 0
+	max = 85
+}
+# 三种应对的加成
+hd_qc_defense_guard_value = 15		# 严加宿卫
+hd_qc_defense_strike_value = {		# 先发制人：倚武勇
+	value = 0
+	if = { limit = { prowess >= 12 } add = 20 }
+}
+hd_qc_defense_flee_value = 10		# 避居别宫
+
+# 电脑被弑者：动手成功率（百分数）。作用域：被弑者；需 scope:hd_qc_rg_killer
+hd_qc_regicide_ai_chance_value = {
+	value = 50
+	if = {
+		limit = { exists = scope:hd_qc_rg_killer }
+		add = { value = scope:hd_qc_rg_killer.intrigue multiply = 2 }
+	}
+	subtract = { value = intrigue multiply = 2 }
+	if = {
+		limit = { hd_qc_has_loyal_guard_trigger = yes }
+		subtract = 15
+	}
+	min = 10
+	max = 90
+}
+
+############################################################
+# 废立（boki 12-14：玩家君主先有一次应对，按判定决定是否被废）
+############################################################
+
+# 玩家君主保住君位的成功率（百分数）。作用域：君主；需 scope:hd_qc_minister、scope:hd_qc_depose_bonus
+hd_qc_depose_resist_chance_value = {
+	value = 5
+	add = scope:hd_qc_depose_bonus
+	if = {
+		limit = { exists = scope:hd_qc_story }
+		subtract = {
+			value = scope:hd_qc_story.var:hd_qc_power
+			divide = 4
+		}
+	}
+	min = 0
+	max = 85
+}
+# 三种应对的加成
+hd_qc_depose_submit_value = 0			# 服软：几乎必被废，但保全体面
+hd_qc_depose_ally_value = {			# 联络外镇：倚外交
+	value = 20
+	add = diplomacy
+}
+hd_qc_depose_resist_value = {			# 抗拒：倚军事、武勇
+	value = 15
+	add = martial
+	add = { value = prowess divide = 2 }
+}
+
+# 电脑君主被废的成功率（百分数）。作用域：君主；需 scope:hd_qc_story
+hd_qc_depose_ai_chance_value = {
+	value = 30
+	if = {
+		limit = { exists = scope:hd_qc_story }
+		add = {
+			value = scope:hd_qc_story.var:hd_qc_power
+			divide = 2
+		}
+	}
+	subtract = diplomacy
+	min = 10
+	max = 95
+}
+
+# 讨篡开战的军力门槛：新君（scope:hd_qc_minister）最大军力的三成（boki 12-14 定）。作用域：候选的讨伐者
+hd_qc_taocuan_min_strength_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:hd_qc_minister }
+		value = scope:hd_qc_minister.max_military_strength
+		multiply = 0.3
+	}
+}

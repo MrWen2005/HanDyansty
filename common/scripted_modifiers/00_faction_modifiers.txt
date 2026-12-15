@@ -837,6 +837,12 @@ common_discontent_progress_modifier = {
 }
 
 common_create_faction_blockers = {
+	# 2026-12-14 人际关系大修包 A：亲信绝不建立、加入针对其主的派系
+	modifier = {
+		add = -1000
+		hd_qx_is_qinxin_of_trigger = { ZHU = $FACTION_TARGET$ }
+	}
+
 	# Refuses to make if there was a recent independence faction revolt.
 	modifier = {
 		add = -1000
@@ -875,6 +881,12 @@ common_create_faction_blockers = {
 }
 
 common_join_faction_blockers = {
+	# 2026-12-14 人际关系大修包 A：亲信绝不建立、加入针对其主的派系
+	modifier = {
+		add = -1000
+		hd_qx_is_qinxin_of_trigger = { ZHU = $FACTION_TARGET$ }
+	}
+
 	# Do not join a new faction if I am already at war.
 	modifier = {
 		add = -1000

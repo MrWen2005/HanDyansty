@@ -1,0 +1,437 @@
+﻿# 160 剧本「张角线」事件（hd_zj）。实施记录 docs/160剧本_实施记录_4_张角线.md。
+# 0001 于吉授书；0102 弟子回报（隐藏）；0201 郡吏察觉；0301 立方；0302 渠帅来投；
+# 0401 唐周告密；0402 甲子起事；0403 起事第二步（隐藏）；0404 起事通报；0501/0502/0503 结局通报。
+namespace = hd_zj
+
+############################################################
+# T1 于吉授书（出大厅后 30 天，张角）
+############################################################
+hd_zj.0001 = {
+	type = character_event
+	title = hd_zj.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_zj_yuji }
+				desc = hd_zj.0001.desc_yuji
+			}
+			desc = hd_zj.0001.desc_self
+		}
+	}
+	theme = faith
+	override_background = { reference = ep3_campfire }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:hd_zj_yuji
+		animation = personality_rational
+		trigger = { exists = scope:hd_zj_yuji }
+	}
+
+	trigger = {
+		game_start_date = 160.1.26
+		is_alive = yes
+		NOT = { exists = global_var:hd_zj_founded }
+		title:d_hd_yellow_turbans.holder ?= this
+	}
+
+	immediate = {
+		character:yu_ji ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+				save_scope_as = hd_zj_yuji
+			}
+		}
+	}
+
+	# 受书
+	option = {
+		name = hd_zj.0001.a
+		custom_tooltip = hd_zj_found_tt
+		hidden_effect = { hd_zj_found_effect = yes }
+		ai_chance = { base = 100 }
+	}
+	# 缓行（只给玩家）
+	option = {
+		name = hd_zj.0001.b
+		trigger = { is_ai = no }
+		add_character_flag = hd_zj_deferred
+		custom_tooltip = hd_zj.0001.b.tt
+		ai_chance = { base = 0 }
+	}
+}
+
+############################################################
+# T2 弟子回报（隐藏；遣弟子传道决议之后 60~120 天）
+############################################################
+hd_zj.0102 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+	}
+
+	immediate = {
+		save_scope_as = hd_zj_leader
+		if = {
+			limit = {
+				scope:hd_zj_target ?= { hd_zj_convertible_county_trigger = yes }
+				scope:hd_zj_disciple ?= { is_alive = yes }
+			}
+			hd_zj_try_convert_effect = yes
+			if = {
+				limit = { exists = scope:hd_zj_converted }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hd_zj_dizi_ok_toast
+					left_icon = scope:hd_zj_disciple
+				}
+			}
+			else = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = hd_zj_dizi_fail_toast
+					left_icon = scope:hd_zj_disciple
+				}
+			}
+		}
+		else = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = hd_zj_dizi_lost_toast
+				left_icon = root
+			}
+		}
+	}
+}
+
+############################################################
+# T2 郡吏察觉（玩家符水成功后 15%）
+############################################################
+hd_zj.0201 = {
+	type = character_event
+	title = hd_zj.0201.t
+	desc = hd_zj.0201.desc
+	theme = intrigue
+	override_background = { reference = alley_day }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:hd_zj_official
+		animation = personality_cynical
+		trigger = { exists = scope:hd_zj_official }
+	}
+
+	trigger = {
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+		exists = scope:hd_zj_target
+	}
+
+	immediate = {
+		scope:hd_zj_target.holder ?= { save_scope_as = hd_zj_official }
+	}
+
+	# 以财结之
+	option = {
+		name = hd_zj.0201.a
+		trigger = { gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		ai_chance = { base = 50 }
+	}
+	# 移营避之
+	option = {
+		name = hd_zj.0201.b
+		add_prestige = minor_prestige_loss
+		add_piety = minor_piety_gain
+		ai_chance = { base = 50 }
+	}
+}
+
+############################################################
+# T3 立方（第一个方立起来，玩家）
+############################################################
+hd_zj.0301 = {
+	type = character_event
+	title = hd_zj.0301.t
+	desc = hd_zj.0301.desc
+	theme = faith
+	override_background = { reference = ep3_campfire }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	trigger = { hd_zj_leader_trigger = yes }
+
+	option = {
+		name = hd_zj.0301.a
+		custom_tooltip = hd_zj.0301.a.tt
+	}
+}
+
+############################################################
+# T3 渠帅来投（玩家；来投已在月检里生效，此为通知）
+############################################################
+hd_zj.0302 = {
+	type = character_event
+	title = hd_zj.0302.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_zj_qs_fang }
+				desc = hd_zj.0302.desc_fang
+			}
+			desc = hd_zj.0302.desc_plain
+		}
+	}
+	theme = faith
+	override_background = { reference = ep3_campfire }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:hd_zj_qs
+		animation = personality_zealous
+	}
+
+	trigger = {
+		hd_zj_leader_trigger = yes
+		exists = scope:hd_zj_qs
+	}
+
+	option = {
+		name = hd_zj.0302.a
+	}
+}
+
+############################################################
+# T4 唐周告密（门槛已满之后按月掷；电脑同样会遇到）
+############################################################
+hd_zj.0401 = {
+	type = character_event
+	title = hd_zj.0401.t
+	desc = {
+		desc = hd_zj.0401.desc_open
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_zj_ma_caught }
+				desc = hd_zj.0401.desc_ma
+			}
+			desc = hd_zj.0401.desc_noma
+		}
+	}
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:hd_zj_tangzhou
+		animation = personality_cynical
+		trigger = { exists = scope:hd_zj_tangzhou }
+	}
+	lower_center_portrait = {
+		character = scope:hd_zj_mayuanyi
+		trigger = { exists = scope:hd_zj_ma_caught }
+	}
+
+	trigger = {
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+	}
+
+	immediate = {
+		hd_zj_leak_effect = yes
+	}
+
+	# 仓促举事
+	option = {
+		name = hd_zj.0401.a
+		custom_tooltip = hd_zj.0401.a.tt
+		hidden_effect = {
+			if = {
+				limit = { has_character_flag = hd_zj_leak_pending }
+				remove_character_flag = hd_zj_leak_pending
+			}
+			set_global_variable = hd_zj_hasty
+			trigger_event = hd_zj.0402
+		}
+		ai_chance = { base = 100 }
+	}
+	# 隐忍待时（只给玩家）
+	option = {
+		name = hd_zj.0401.b
+		trigger = { is_ai = no }
+		custom_tooltip = hd_zj.0401.b.tt
+		hd_zj_lie_low_effect = yes
+		hidden_effect = {
+			if = {
+				limit = { has_character_flag = hd_zj_leak_pending }
+				remove_character_flag = hd_zj_leak_pending
+			}
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+############################################################
+# T4 甲子起事（决议、电脑月检、告密后仓促起事三处进入）
+############################################################
+hd_zj.0402 = {
+	type = character_event
+	title = hd_zj.0402.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = global_var:hd_zj_hasty }
+				desc = hd_zj.0402.desc_hasty
+			}
+			desc = hd_zj.0402.desc
+		}
+	}
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	trigger = {
+		hd_zj_leader_trigger = yes
+		hd_zj_risen_trigger = no
+		exists = title:h_china.holder
+		NOT = { title:h_china.holder = root }
+	}
+
+	immediate = {
+		hd_zj_rising_effect = yes
+	}
+
+	option = {
+		name = hd_zj.0402.a
+		custom_tooltip = hd_zj.0402.a.tt
+	}
+}
+
+# 起事第二步（隐藏，两天后）
+hd_zj.0403 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		global_var:hd_zj_seat.holder ?= this
+	}
+
+	immediate = {
+		hd_zj_rising_land_effect = yes
+	}
+}
+
+# 起事通报（主事人以外的玩家）
+hd_zj.0404 = {
+	type = character_event
+	title = hd_zj.0404.t
+	desc = hd_zj.0404.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = scope:hd_news_a
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:hd_news_b
+		animation = worry
+		trigger = {
+			exists = scope:hd_news_b
+			NOT = { scope:hd_news_b = root }
+		}
+	}
+
+	trigger = { exists = scope:hd_news_a }
+
+	option = {
+		name = hd_zj.0404.a
+	}
+}
+
+############################################################
+# T5 结局通报（全体玩家）
+############################################################
+hd_zj.0501 = {
+	type = character_event
+	title = hd_zj.0501.t
+	desc = hd_zj.0501.desc
+	theme = war
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = scope:hd_news_a
+		animation = personality_bold
+		trigger = { exists = scope:hd_news_a }
+	}
+	right_portrait = {
+		character = scope:hd_news_b
+		animation = shock
+		trigger = { exists = scope:hd_news_b }
+	}
+
+	option = {
+		name = hd_zj.0501.a
+	}
+}
+
+hd_zj.0502 = {
+	type = character_event
+	title = hd_zj.0502.t
+	desc = hd_zj.0502.desc
+	theme = war
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = scope:hd_news_b
+		animation = personality_rational
+		trigger = { exists = scope:hd_news_b }
+	}
+	right_portrait = {
+		character = scope:hd_news_a
+		animation = worry
+		trigger = { exists = scope:hd_news_a }
+	}
+
+	option = {
+		name = hd_zj.0502.a
+	}
+}
+
+hd_zj.0503 = {
+	type = character_event
+	title = hd_zj.0503.t
+	desc = hd_zj.0503.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = scope:hd_news_a
+		animation = personality_rational
+		trigger = { exists = scope:hd_news_a }
+	}
+	right_portrait = {
+		character = scope:hd_news_b
+		animation = worry
+		trigger = { exists = scope:hd_news_b }
+	}
+
+	option = {
+		name = hd_zj.0503.a
+	}
+}

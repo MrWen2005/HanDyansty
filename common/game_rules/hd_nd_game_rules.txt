@@ -1,0 +1,15 @@
+﻿# 更多自然灾害（hd_nd）：一条总规则统管 7 种新灾害（野火、山崩、雪灾、沙暴、雪崩、沿海地震、火山）。
+# 原版地震、洪水仍由原版两条规则管。设计见 docs/更多自然灾害_设计_2026-12-14.md。
+hd_nd_more_disasters = {
+	categories = {
+		difficulty
+	}
+
+	default = hd_nd_more_disasters_regular
+
+	hd_nd_more_disasters_regular = {}
+
+	hd_nd_more_disasters_few = {}
+
+	hd_nd_more_disasters_disabled = {}
+}

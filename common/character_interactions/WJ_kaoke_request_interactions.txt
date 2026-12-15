@@ -1,5 +1,6 @@
 ﻿# 地方官个人考期内向本朝现任尚书令请求；不调用荐举请求/答复流程。
 wj_kaoke_request_interaction = {
+ use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  icon = scroll_scales
  category = interaction_category_friendly
  common_interaction = yes
@@ -41,6 +42,7 @@ wj_kaoke_request_interaction = {
   }
  }
  is_valid_showing_failures_only = {
+ 	hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
     WJ_kaoke_request_participants_trigger = yes
  }
  can_send = { WJ_kaoke_request_can_send_trigger = yes }

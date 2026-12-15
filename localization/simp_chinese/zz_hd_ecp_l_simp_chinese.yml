@@ -1,0 +1,205 @@
+﻿l_simp_chinese:
+ # 「帝国的危机」崩溃路径（hd_ecp，2026-12-14）地基文本。路径事件的文本另见 zz_hd_ecp_p15 / p23 / p4 三份。
+
+ # 路径名（故事窗口与人物修正）
+ hd_ecp_path_p1_modifier:0 "权臣篡代之势"
+ hd_ecp_path_p1_modifier_desc:0 "该角色的朝政落入权臣之手，社稷有易主之忧。"
+ hd_ecp_path_p2_modifier:0 "民变覆国之势"
+ hd_ecp_path_p2_modifier_desc:0 "该角色治下饥民揭竿，乱势正向京师蔓延。"
+ hd_ecp_path_p3_modifier:0 "州牧割据之势"
+ hd_ecp_path_p3_modifier_desc:0 "该角色麾下的州牧拥兵自重，号令渐不出京畿。"
+ hd_ecp_path_p4_modifier:0 "诸王交兵之势"
+ hd_ecp_path_p4_modifier_desc:0 "该角色的宗室诸王互相攻伐，塞外异族乘隙窥伺。"
+ hd_ecp_path_p5_modifier:0 "苛政速亡之势"
+ hd_ecp_path_p5_modifier_desc:0 "该角色赋役无度、诛戮宗臣，天下侧目。"
+
+ # 其他修正
+ hd_ecp_regicide_modifier:0 "弑君之名"
+ hd_ecp_regicide_modifier_desc:0 "该角色曾手刃君上，天下共知。"
+ hd_ecp_gongchen_modifier:0 "功高震主"
+ hd_ecp_gongchen_modifier_desc:0 "该角色平乱有功，部曲日盛，朝廷已难节制。"
+ hd_ecp_usurper_modifier:0 "篡逆之名"
+ hd_ecp_usurper_modifier_desc:0 "该角色不经禅让、自取天子之位，天下侧目。"
+ hd_ecp_deposed_modifier:0 "废黜之君"
+ hd_ecp_deposed_modifier_desc:0 "该角色曾君临天下，如今只余一个空名。"
+
+ # 好感修正
+ hd_ecp_regicide_attempt_opinion:0 "谋刺于我"
+ hd_ecp_deposed_me_opinion:0 "废我君位"
+ hd_ecp_feili_attempt_opinion:0 "谋废于我"
+ hd_ecp_xuefan_opinion:0 "削我藩镇"
+ hd_ecp_pardoned_opinion:0 "招抚之恩"
+ hd_ecp_raised_opinion:0 "拔擢之恩"
+
+ # 结局提示
+ hd_ecp_end_calm_tt:0 "天下的乱势将就此平息"
+ hd_ecp_end_shanrang_tt:0 "[hd_ecp_actor.GetShortUIName|U]将行三辞三让之礼，受禅为天子"
+ hd_ecp_end_zili_tt:0 "[hd_ecp_actor.GetShortUIName|U]将不经禅让，自立为天子\n@warning_icon!#X 天下有力者将以讨篡之名起兵#!"
+ hd_ecp_wj_offer_jiuxi_tt:0 "[hd_ecp_actor.GetShortUIName|U]将受九锡之命，受与辞由其自决"
+ hd_ecp_wj_fief_prompt_title:0 "可奏请实封"
+ hd_ecp_wj_fief_prompt_tt:0 "你可以在廷议中奏请封公或进王"
+ hd_ecp_end_fansha_dismiss_tt:0 "[hd_ecp_actor.GetShortUIName|U]将失去权柄与朝官"
+ hd_ecp_end_rebel_capital_tt:0 "[hd_ecp_rebel.GetShortUIName|U]将攻入京师，[hd_ec_crisis|E]以崩解收场"
+ hd_ecp_end_zhaoan_tt:0 "[hd_ecp_rebel.GetShortUIName|U]将罢兵受抚，成为你的[vassal|E]"
+ hd_ecp_gongchen_zhoumu_tt:0 "[hd_ecp_gc_who.GetShortUIName|U]将受任州牧"
+ hd_ecp_end_gov_seize_tt:0 "[hd_ecp_actor.GetShortUIName|U]将入京挟持天子"
+ hd_ecp_end_geju_tt:0 "州郡将各自为政，[hd_ec_crisis|E]以崩解收场"
+ hd_ecp_end_xuefan_tt:0 "[hd_ecp_actor.GetShortUIName|U]将失去州牧之任，所领之州归于朝廷"
+ hd_ecp_end_capital_fall_none_tt:0 "京师失守，[hd_ec_crisis|E]以崩解收场"
+ hd_ecp_end_abort_tt:0 "眼下的局势将就此中止"
+ hd_ecp_end_capital_fall_tt:0 "[hd_ecp_invader.GetShortUIName|U]将保有已占之地，[hd_ec_crisis|E]以崩解收场"
+ hd_ecp_end_nandu_tt:0 "朝廷将渡江南迁"
+ hd_ecp_end_zongwang_tt:0 "[hd_ecp_actor.GetShortUIName|U]将入主京师，成为天子"
+ hd_ecp_end_all_revolt_tt:0 "京畿以外的[vassals|E]将尽数自立，[hd_ec_crisis|E]以崩解收场"
+
+ # 弑君与废立的应对提示
+ hd_ecp_tt_rg_guard:0 "你将增设宿卫，刺客更难近身"
+ hd_ecp_tt_rg_strike:0 "你将抢先收捕[hd_ecp_rg_killer.GetShortUIName]；若失手，刺客将更加急切"
+ hd_ecp_tt_rg_flee:0 "你将移居别宫，刺客较难近身"
+ hd_ecp_tt_rg_beg:0 "你将向[hd_ecp_rg_killer.GetShortUIName]乞求活命，刺客或许稍缓其手"
+ hd_ecp_tt_rg_secret:0 "外镇有人可倚，或能救你出困"
+ hd_ecp_tt_rg_secret_none:0 "@warning_icon!#X 外镇无人可倚，此举收效甚微#!"
+ hd_ecp_tt_rg_accept:0 "@warning_icon!#X 你不作任何抵抗，刺客更易得手#!"
+ hd_ecp_tt_rg_keep_jailed:0 "[hd_ecp_rg_killer.GetShortUIName|U]仍关在狱中"
+ hd_ecp_tt_fl_submit:0 "你更可能被废，但会保全性命"
+ hd_ecp_tt_fl_ally:0 "外镇有人可倚，废立之议更难得逞"
+ hd_ecp_tt_fl_ally_none:0 "@warning_icon!#X 外镇无人可倚，此举收效甚微#!"
+ hd_ecp_tt_fl_resist:0 "@warning_icon!#X 废立之议更难得逞；若仍被废，你将身陷囹圄#!"
+
+ # 0101 权臣日重
+ hd_ecp.0101.t:0 "权臣日重"
+ hd_ecp.0101.desc:0 "这几个月，奏章先送到[hd_ecp_regent.GetTitledFirstName]的府上，再送到我的案头。朝中的官员见了[hd_ecp_regent.GetFirstName]，比见了我还要恭谨。\n\n昨夜有内侍悄悄对我说，[hd_ecp_regent.GetFirstName]府门前车马不绝，往来的都是各郡的上计吏。"
+ hd_ecp.0101.a:0 "委以腹心，示之不疑。"
+ hd_ecp.0101.b:0 "分其兵柄，徐图之。"
+ hd_ecp.0101.c:0 "称疾不朝，静观其变。"
+
+ # 0102 流言与童谣
+ hd_ecp.0102.t:0 "童谣"
+ hd_ecp.0102.desc_place:0 "从[hd_ecp_famine_kingdom.GetNameNoTier]传来一首童谣，说的是[hd_ecp_famine_county.GetNameNoTier]的事，又像是在说别的什么。几个月间，它已经唱进了京师的里巷。\n\n廷尉把歌词抄了一份呈上来，我读了两遍，没有说话。"
+ hd_ecp.0102.desc_capital:0 "[hd_ecp_capital.GetNameNoTier]的里巷间传唱着一首童谣，没人说得清是从哪里来的。歌词句句不提朝廷，句句又像在说朝廷。\n\n廷尉把歌词抄了一份呈上来，我读了两遍，没有说话。"
+ hd_ecp.0102.a:0 "收捕造谣之人。"
+ hd_ecp.0102.b:0 "遣使循行，问民疾苦。"
+ hd_ecp.0102.c:0 "童谣妄言，何足挂齿。"
+
+ # 0103 流民塞道
+ hd_ecp.0103.t:0 "流民塞道"
+ hd_ecp.0103.desc_famine:0 "[hd_ecp_famine_duchy.GetNameNoTier]的郡守来报：[hd_ecp_famine_county.GetNameNoTier]连年歉收，饥民扶老携幼，沿着大道往[hd_ecp_capital.GetNameNoTier]来，路旁已有饿殍。\n\n各关的守吏问我：放还是不放？"
+ hd_ecp.0103.desc_flood:0 "[hd_ecp_famine_kingdom.GetNameNoTier]报来急奏：大河决溢，[hd_ecp_famine_county.GetNameNoTier]一带庐舍尽没，百姓攀树登丘，侥幸不死的都往高处和京师逃来。\n\n各关的守吏问我：放还是不放？"
+ hd_ecp.0103.desc_plague:0 "[hd_ecp_famine_county.GetNameNoTier]大疫，十室九病。没有染病的人弃家而走，沿途又把病带到了别处。\n\n各关的守吏问我：放还是不放？"
+ hd_ecp.0103.a:0 "开仓赈济。"
+ hd_ecp.0103.b:0 "徙民就食于宽乡。"
+ hd_ecp.0103.c:0 "闭关拒之。"
+
+ # 0104 强藩不朝
+ hd_ecp.0104.t:0 "强藩不朝"
+ hd_ecp.0104.desc:0 "正旦大朝，[hd_ecp_strong_gov.GetPrimaryTitle.GetNameNoTier]的[hd_ecp_strong_gov.GetTitledFirstName]没有来，只遣了一个属吏奉表称病。[hd_ecp_strong_gov_2.GetPrimaryTitle.GetNameNoTier]的[hd_ecp_strong_gov_2.GetFirstName]也一样。\n\n殿上空出来的位置，所有人都看见了。"
+ hd_ecp.0104.a:0 "遣使切责。"
+ hd_ecp.0104.b:0 "厚加赏赐，以安其心。"
+ hd_ecp.0104.c:0 "姑且容之。"
+
+ # 0105 诸王交恶
+ hd_ecp.0105.t:0 "诸王交恶"
+ hd_ecp.0105.desc:0 "[hd_ecp_prince_a.GetTitledFirstName]与[hd_ecp_prince_b.GetTitledFirstName]为了边界上的几个县，已经互相上了三道奏章，一道比一道难听。两家的部曲都在境上集结。\n\n他们都是我的骨肉，可他们的使者在殿外，连看都不看对方一眼。"
+ hd_ecp.0105.a:0 "召二王入京，当面和解。"
+ hd_ecp.0105.b:0 "左袒势大的一方。"
+ hd_ecp.0105.c:0 "宗室之事，且置不问。"
+
+ # 0106 胡骑窥边
+ hd_ecp.0106.t:0 "胡骑窥边"
+ hd_ecp.0106.desc_war:0 "边郡的烽火三日不绝。[hd_ecp_invader.GetTitledFirstName]的骑兵已经越过塞垣，所过之处，坞壁尽焚。\n\n守将的急奏写得很短：“兵少，粮尽，请援。”"
+ hd_ecp.0106.desc_watch:0 "塞外传来消息，[hd_ecp_invader.GetTitledFirstName]正在大会诸部，牧马南移，离我的边郡只有几日路程。\n\n边将问我：是先发制人，还是坚守以待？"
+ hd_ecp.0106.a:0 "增兵屯戍。"
+ hd_ecp.0106.b:0 "遣使厚赂，与之通好。"
+ hd_ecp.0106.c:0 "坚壁清野，以待其衰。"
+
+ # 0107 宠臣弄权
+ hd_ecp.0107.t:0 "宠臣弄权"
+ hd_ecp.0107.desc:0 "[hd_ecp_favorite.GetTitledFirstName]又替人求了一个官。我答应了，就像前几次一样。\n\n今天有人在宫门外投了一封匿名书，说如今天下只知有[hd_ecp_favorite.GetFirstName]，不知有天子。书就放在我面前。"
+ hd_ecp.0107.a:0 "宠之如故。"
+ hd_ecp.0107.b:0 "斥退之，以谢朝野。"
+ hd_ecp.0107.c:0 "留中不发。"
+
+ # 0108 府库已空
+ hd_ecp.0108.t:0 "府库已空"
+ hd_ecp.0108.desc:0 "少府和大司农一同来见我，两个人都不敢抬头。仓里的粟只够支到秋天，库里的钱连百官的俸禄都发不齐了。\n\n“陛下，”他们说，“总得想个办法。”"
+ hd_ecp.0108.a:0 "加赋以足用。"
+ hd_ecp.0108.b:0 "减膳撤乐，省宫中用度。"
+ hd_ecp.0108.c:0 "假贷于豪右。"
+
+ # 0201 入径通报
+ hd_ecp.0201.t:0 "天下将变"
+ hd_ecp.0201.desc_p1:0 "京师传来消息：[hd_ecp_emperor.GetTitledFirstName]的朝政，如今都出自[hd_ecp_actor.GetTitledFirstName]之手。有人说这只是一时的权宜，也有人已经在悄悄准备新朝的贺表。"
+ hd_ecp.0201.desc_p2:0 "京师传来消息：[hd_ecp_actor.GetTitledFirstName]所率的乱民攻城略地，各地郡县纷纷响应。[hd_ecp_emperor.GetTitledFirstName]的朝廷，已经顾此失彼了。"
+ hd_ecp.0201.desc_p3:0 "京师传来消息：[hd_ecp_actor.GetTitledFirstName]等州牧拥兵自重，不再奉诏。[hd_ecp_emperor.GetTitledFirstName]的号令，正一天天地出不了京畿。"
+ hd_ecp.0201.desc_p4:0 "京师传来消息：[hd_ecp_emperor.GetTitledFirstName]的宗室诸王起兵相攻，[hd_ecp_actor.GetTitledFirstName]声势最盛。塞外的异族都在看着这场骨肉之争。"
+ hd_ecp.0201.desc_p5:0 "京师传来消息：[hd_ecp_emperor.GetTitledFirstName]赋役无度，宗室大臣屡遭诛黜，朝中只剩[hd_ecp_actor.GetTitledFirstName]说得上话。人人都在等着看，这样的日子还能撑多久。"
+ hd_ecp.0201.a:0 "天下自此多事矣。"
+
+ # 0202 路径中止
+ hd_ecp.0202.t:0 "风波暂息"
+ hd_ecp.0202.desc_actor:0 "这些日子，朝野都看着我，等着我走下一步。可局面变得比我想的快：京师的风向已经转了，跟着我的人也散了大半。\n\n这一盘棋，只好暂且收起。"
+ hd_ecp.0202.desc_p1:0 "朝中那股专权的势头，忽然就散了。当初领头的人已经不在那个位置上，也没有人接得住。我不知道这是天意还是侥幸。"
+ hd_ecp.0202.desc_p2:0 "四处蔓延的乱民，一夜之间没了首领，各自散去。乱子没有平，但已不成气候了。"
+ hd_ecp.0202.desc_p3:0 "那些拥兵自重的州牧，如今已凑不成气候。朝廷的诏令，又有人肯接了。"
+ hd_ecp.0202.desc_p4:0 "诸王之间的争斗，因为领头的那一位不在了，暂时停了下来。各家的兵马退回了封国。"
+ hd_ecp.0202.desc_p5:0 "宫中那个权倾一时的人，已经不在天子身边了。朝堂上的人终于敢抬头说话。"
+ hd_ecp.0202.a:0 "姑且喘息。"
+
+ # 0203 路径平息
+ hd_ecp.0203.t:0 "乱势稍平"
+ hd_ecp.0203.desc_p1:0 "整整一年，朝中再没有人敢越过我发号施令。群臣的奏章又直接送到了我的案头。"
+ hd_ecp.0203.desc_p2:0 "整整一年，各郡没有再报乱民聚众。流散的百姓陆续回到田里，今年的春耕总算没有误。"
+ hd_ecp.0203.desc_p3:0 "整整一年，各州按时上计，州牧们的使者又出现在了正旦的朝会上。"
+ hd_ecp.0203.desc_p4:0 "整整一年，诸王各守封国，边塞也安静了下来。"
+ hd_ecp.0203.desc_p5:0 "整整一年，赋役渐轻，狱中的人放出了大半。街市上又有了笑声。"
+ hd_ecp.0203.a:0 "犹不敢忘忧。"
+
+ # 0301 弑君·察觉
+ hd_ecp.0301.t:0 "宫中刀光"
+ hd_ecp.0301.desc:0 "夜里，一个小黄门伏在我的榻前，声音发抖：[hd_ecp_rg_killer.GetTitledFirstName]近日私下召集了几个亡命之徒，宫中的几处门禁也换成了生面孔。\n\n他说完就退下了。殿里的灯很暗，我听得见自己的心跳。"
+ hd_ecp.0301.desc_prison:0 "看守换了人。新来的几个狱卒不说话，只盯着我看。送饭的老仆趁人不备，低声告诉我：[hd_ecp_rg_killer.GetTitledFirstName]已经不想再留我了。\n\n这间屋子没有窗，我连天亮都看不见。"
+ hd_ecp.0301.d:0 "示弱乞命。"
+ hd_ecp.0301.e:0 "暗通旧部，以图脱身。"
+ hd_ecp.0301.f:0 "天子死社稷，何惧之有！"
+ hd_ecp.0301.a:0 "增宿卫，昼夜不离左右。"
+ hd_ecp.0301.b:0 "先发制人，收捕之！"
+ hd_ecp.0301.c:0 "暂避别宫。"
+
+ # 0302 发落刺客
+ hd_ecp.0302.t:0 "刺客伏法"
+ hd_ecp.0302.desc_arrest:0 "宿卫抢在动手之前破门而入，把[hd_ecp_rg_killer.GetTitledFirstName]按在了地上。从[hd_ecp_rg_killer.GetHerHis]府中搜出的兵器，足够武装一队人马。\n\n[hd_ecp_rg_killer.GetFirstName]跪在阶下，一言不发。"
+ hd_ecp.0302.desc_foiled:0 "刀锋离我只有一步，被宿卫格开了。行刺的人死的死、擒的擒，供出来的主使是[hd_ecp_rg_killer.GetTitledFirstName]。\n\n我的手到现在还在抖。"
+ hd_ecp.0302.a:0 "诛之，以儆效尤！"
+ hd_ecp.0302.b:0 "下狱论罪。"
+ hd_ecp.0302.c:0 "宥之，示以宽大。"
+
+ # 0303 弑君·结果（刺客）
+ hd_ecp.0303.t_success:0 "大事已成"
+ hd_ecp.0303.t_fail:0 "功败垂成"
+ hd_ecp.0303.desc_success:0 "消息传来时，天还没有亮。[hd_ecp_rg_victim.GetTitledFirstName]已经死了。\n\n从今天起，我就是那个弑君的人。这个名字，我要背一辈子。"
+ hd_ecp.0303.desc_fail:0 "事情败露了。[hd_ecp_rg_victim.GetTitledFirstName]早有防备，我派去的人一个也没有回来。\n\n现在，轮到我等着别人来处置了。"
+ hd_ecp.0303.a:0 "事已至此，无可回头。"
+ hd_ecp.0303.b:0 "天不助我……"
+
+ # 0311 废立·应对
+ hd_ecp.0311.t:0 "废立之议"
+ hd_ecp.0311.desc:0 "[hd_ecp_fl_deposer.GetTitledFirstName]在朝会上说，天子不能理政，应当另立贤君，还说[hd_ecp_new_ruler.GetTitledFirstName]仁孝聪敏，可承大统。殿上一片寂静，没有一个人站出来替我说话。\n\n散朝之后，我在空荡荡的殿里坐了很久。"
+ hd_ecp.0311.a:0 "愿逊位以全性命。"
+ hd_ecp.0311.b:0 "密诏外镇，以图勤王。"
+ hd_ecp.0311.c:0 "吾犹天子，谁敢废吾！"
+
+ # 0312 废立·结果（天子）
+ hd_ecp.0312.t_deposed:0 "退居别宫"
+ hd_ecp.0312.t_kept:0 "君位犹在"
+ hd_ecp.0312.desc_deposed:0 "诏书是[hd_ecp_fl_deposer.GetFirstName]拟好了拿来给我用印的。印落下去的时候，我听见殿外已经有人在呼万岁，呼的不是我。\n\n从今天起，天下是[hd_ecp_new_ruler.GetTitledFirstName]的了。我还活着。"
+ hd_ecp.0312.desc_kept:0 "[hd_ecp_fl_deposer.GetTitledFirstName]的废立之议，终究没有人敢附和。群臣退朝时，有几个人回头看了我一眼。\n\n这一次，我还坐在这里。"
+ hd_ecp.0312.a:0 "天命如此，夫复何言。"
+ hd_ecp.0312.b:0 "此仇不可忘。"
+
+ # 0313 废立·结果（发起者）
+ hd_ecp.0313.t_success:0 "新君即位"
+ hd_ecp.0313.t_fail:0 "废立不成"
+ hd_ecp.0313.desc_success:0 "[hd_ecp_new_ruler.GetTitledFirstName]坐上了御座。我站在百官的最前面，看着[hd_ecp_new_ruler.GetHerHis]接受朝贺。\n\n这一位，应当会比上一位听话些。"
+ hd_ecp.0313.desc_fail:0 "我在朝会上提出废立，却没有人跟着我开口。那些平日里对我唯唯诺诺的人，这一回全都低下了头。\n\n天子没有说话，但我知道，[hd_ecp_fl_emperor.GetFirstName]记住了。"
+ hd_ecp.0313.a:0 "大局已定。"
+ hd_ecp.0313.b:0 "今日之辱，来日必报。"

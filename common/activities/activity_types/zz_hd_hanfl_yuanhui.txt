@@ -123,7 +123,7 @@ activity_hd_hanfl_yuanhui = {
 
 	host_intents = {
 		intents = { legitimacy_intent impose_obedience_intent reduce_stress_intent }
-		default = legitimacy_intent
+		default = reduce_stress_intent # 2026-12-14：正统性意图需宗族遗产，作默认会无效、卡住开办
 	}
 
 	guest_intents = {

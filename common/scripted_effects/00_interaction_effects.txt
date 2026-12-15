@@ -138,6 +138,8 @@ torture_blind_castrate_disfigure_opinion_effect = {
 			}
 		}
 	}
+	# 人际关系大修·包 C：受刑者的朋友、爱人、挚友、灵魂伴侣与仇敌（原版只给近亲与配偶）
+	hd_gx_torture_ripple_effect = { VICTIM = scope:recipient ACTOR = scope:puppet_or_actor }
 }
 
 

@@ -3,6 +3,7 @@
 
 # 结纳：收买权臣的门客、骑士，为政变同党。玩家专用。
 hd_court_suborn_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
 	icon = icon_scheme_befriend
 	interface_priority = 60
@@ -25,6 +26,7 @@ hd_court_suborn_interaction = {
 		}
 	}
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = {
 			custom_description = {
 				text = hd_court_closely_watched_tt

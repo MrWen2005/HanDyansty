@@ -126,7 +126,7 @@ hd_party_attitude_score_huanguan_value = {
 			add = 20
 		}
 		if = {
-			limit = { var:hd_party_huanguan_leader = { is_obedient_to = scope:hd_party_court } }
+			limit = { var:hd_party_huanguan_leader = { hd_qx_loyal_to_trigger = { TARGET = scope:hd_party_court } } }
 			add = 30
 		}
 		if = {
@@ -259,7 +259,7 @@ hd_party_attitude_score_waiqi_value = {
 			add = 20
 		}
 		if = {
-			limit = { var:hd_party_waiqi_leader = { is_obedient_to = scope:hd_party_court } }
+			limit = { var:hd_party_waiqi_leader = { hd_qx_loyal_to_trigger = { TARGET = scope:hd_party_court } } }
 			add = 30
 		}
 		if = {
@@ -377,7 +377,7 @@ hd_party_attitude_score_wuxun_value = {
 			add = 20
 		}
 		if = {
-			limit = { var:hd_party_wuxun_leader = { is_obedient_to = scope:hd_party_court } }
+			limit = { var:hd_party_wuxun_leader = { hd_qx_loyal_to_trigger = { TARGET = scope:hd_party_court } } }
 			add = 30
 		}
 		if = {
@@ -504,7 +504,7 @@ hd_party_attitude_score_shizu_value = {
 			add = 20
 		}
 		if = {
-			limit = { var:hd_party_shizu_leader = { is_obedient_to = scope:hd_party_court } }
+			limit = { var:hd_party_shizu_leader = { hd_qx_loyal_to_trigger = { TARGET = scope:hd_party_court } } }
 			add = 30
 		}
 		if = {
@@ -638,7 +638,7 @@ hd_party_attitude_score_hanmen_value = {
 			add = 20
 		}
 		if = {
-			limit = { var:hd_party_hanmen_leader = { is_obedient_to = scope:hd_party_court } }
+			limit = { var:hd_party_hanmen_leader = { hd_qx_loyal_to_trigger = { TARGET = scope:hd_party_court } } }
 			add = 30
 		}
 		if = {

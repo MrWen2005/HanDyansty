@@ -1,6 +1,7 @@
 ﻿#Interactions relating to the head of the house
 
 call_house_member_to_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	
@@ -66,6 +67,7 @@ call_house_member_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		custom_description = {
 			text = "is_already_in_all_wars"
 			scope:actor = {
@@ -422,6 +424,7 @@ call_house_member_to_war_interaction = {
 
 #Head legitimizes child or actor requests from head to legitimize
 legitimize_bastard_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	special_interaction = legitimize_bastard
 	icon = legitimized_bastard
@@ -485,6 +488,7 @@ legitimize_bastard_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 	}
 
 	cost = {
@@ -681,6 +685,7 @@ legitimize_bastard_interaction = {
 }
 
 accuse_of_decandence_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = antagonistic
 	category = interaction_category_hostile
 	interface_priority = 60
@@ -714,6 +719,7 @@ accuse_of_decandence_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { is_adult = yes }
 		scope:recipient = { NOT = { has_strong_hook = scope:actor } }
 		custom_tooltip = {
@@ -994,6 +1000,7 @@ accuse_of_decandence_interaction = {
 }
 
 extoll_virtuousness_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	icon = unity_harmonious
 	category = interaction_category_friendly
 	interface_priority = 60
@@ -1027,6 +1034,7 @@ extoll_virtuousness_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = { is_adult = yes }
 	}
 

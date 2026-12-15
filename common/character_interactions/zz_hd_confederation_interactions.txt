@@ -1,6 +1,7 @@
 ﻿### Self-contained settled defensive league interactions ###
 
 hd_offer_defensive_league_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = hd_offer_defensive_league_interaction_desc
@@ -25,6 +26,7 @@ hd_offer_defensive_league_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no is_at_war = no }
 		scope:recipient = { is_imprisoned = no is_at_war = no }
 	}
@@ -69,6 +71,7 @@ hd_offer_defensive_league_interaction = {
 }
 
 hd_demand_defensive_league_vote_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = hook_icon
 	desc = hd_demand_defensive_league_vote_interaction_desc
@@ -85,6 +88,7 @@ hd_demand_defensive_league_vote_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		OR = {
 			scope:actor = { has_hook = scope:recipient }
 			scope:actor = { is_allied_to = scope:recipient }
@@ -101,6 +105,7 @@ hd_demand_defensive_league_vote_interaction = {
 }
 
 hd_call_defensive_league_to_war_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = hd_call_defensive_league_to_war_interaction_desc
@@ -121,6 +126,7 @@ hd_call_defensive_league_to_war_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_at_war_as_attacker = yes any_character_war = { primary_attacker = scope:actor } }
 	}
 
@@ -130,6 +136,7 @@ hd_call_defensive_league_to_war_interaction = {
 }
 
 hd_join_defensive_league_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
 	icon = alliance
 	desc = hd_join_defensive_league_interaction_desc
@@ -150,6 +157,7 @@ hd_join_defensive_league_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:actor = { is_imprisoned = no is_at_war = no }
 	}
 
