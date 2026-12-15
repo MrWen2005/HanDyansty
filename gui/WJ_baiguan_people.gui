@@ -15,28 +15,34 @@ types WJBaiguanPeopleTypes {
  }
  type WJ_people_header = hbox {
   size = { 100% 100% } parentanchor = top|left widgetanchor = top|left position = { 0 0 }
-  layoutpolicy_horizontal = fixed layoutpolicy_vertical = fixed spacing = 6
+  layoutpolicy_horizontal = fixed layoutpolicy_vertical = fixed spacing = 3
   expand = {}
-  text_multi = { size = { 125 100% } maximumsize = { 125 100% } max_width = 125 text = "[Character.Custom('WJ_GetCompactUIName')]" tooltip = "[Character.Custom('WJ_GetUIName')]" font = StandardGameFont fontsize = 19 fontsize_min = 16 multiline = yes autoresize = no align = center default_format = "#wj_mt_ink" }
-  widget = { size = { 52 28 } layoutpolicy_horizontal = fixed
-   widget = { size = { 64 28 } scale = 0.8125 parentanchor = center widgetanchor = center character_age_health = { blockoverride "wj_mt_age_value_style" { fontsize = 20 default_format = "#wj_mt_note" } } }
+  text_multi = { size = { 125 28 } maximumsize = { 125 28 } max_width = 125 text = "[Character.Custom('WJ_GetCompactUIName')]" tooltip = "[Character.Custom('WJ_GetUIName')]" font = StandardGameFont fontsize = 20 fontsize_min = 16 multiline = yes autoresize = no align = center default_format = "#wj_mt_ink" }
+  widget = { size = { 64 28 } layoutpolicy_horizontal = fixed
+   widget = { size = { 64 28 } scale = 1 parentanchor = center widgetanchor = center character_age_health = { blockoverride "wj_mt_age_value_style" { fontsize = 20 default_format = "#wj_mt_note" } } }
   }
-  WJ_people_menu_button = { size = { 25 25 } layoutpolicy_horizontal = fixed layoutpolicy_vertical = fixed }
+  WJ_people_menu_button = { size = { 28 28 } layoutpolicy_horizontal = fixed layoutpolicy_vertical = fixed }
   expand = {}
  }
  type WJ_people_relation_actions = hbox {
   size = { 0 25 } layoutpolicy_horizontal = growing layoutpolicy_vertical = fixed
   text_single = {
-   size = { 180 25 } max_width = 180 maximumsize = { 180 25 }
+   size = { 220 25 } max_width = 220 maximumsize = { 220 25 }
    text = "[Character.Custom2('WJ_RelationToViewerLight', CouncilWindow.GetCharacter)]"
    tooltip = "[Character.Custom2('WJ_RelationToViewerLight', CouncilWindow.GetCharacter)]"
-   font = StandardGameFont fontsize = 14 fontsize_min = 12 multiline = no autoresize = no align = nobaseline|center|vcenter default_format = "#wj_mt_muted"
+   font = StandardGameFont fontsize = 16 fontsize_min = 13 multiline = no autoresize = no align = nobaseline|center|vcenter default_format = "#wj_mt_muted"
   }
  }
  # Fixed outer boxes reserve the rendered dimensions; scale only the native contents.
  type WJ_people_profile = widget {
   size = { 245.2275 342.3 }
   WJ_mt_profile_card = { scale = 1.05
+   blockoverride "full_name_layout" { size = { 229.55 40 } minimumsize = { 229.55 40 } maximumsize = { 229.55 40 } max_width = 229.55 }
+   blockoverride "full_name_style" { fontsize = 17 fontsize_min = 13 }
+   blockoverride "profile_family_position" { position = { 2 274 } size = { 229.55 25 } }
+   blockoverride "family_crest_slot" { size = { 25 25 } }
+   blockoverride "family_crest_art" { scale = 0.52 }
+   blockoverride "family_name_style" { max_width = 176 fontsize = 16 }
    blockoverride "profile_header_content" { WJ_people_header = {} }
    blockoverride "profile_actions_content" { WJ_people_relation_actions = {} }
   }
@@ -180,6 +186,12 @@ types WJBaiguanPeopleTypes {
    visible = "[And(Character.IsValid, Character.IsAlive)]"
   }
   block "royal_member_action" {}
+ }
+ type WJ_royal_lineage_tile = WJ_royal_member_tile {
+  blockoverride "people_royal_relation" {
+   text = "[Character.Custom2('WJ_RosterKinshipRelation', GetTitleByKey('h_china').GetHolder)]"
+   tooltip = "[Character.Custom2('WJ_RosterKinshipRelation', GetTitleByKey('h_china').GetHolder)]"
+  }
  }
  type WJ_royal_prince_candidate_tile = WJ_royal_member_tile {
   size = { 170 258 }

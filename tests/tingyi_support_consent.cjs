@@ -13,6 +13,7 @@ const values = merge('common/script_values/WJ_tingyi_values.txt','common/script_
 const interaction = defs('common/character_interactions/WJ_ty_support_interactions.txt').WJ_ty_support_interaction;
 const gui = defs('common/scripted_guis/WJ_tingyi_guis.txt').WJ_ty_gui_lobby_confirm;
 assert.equal(one(interaction,'auto_accept').value,'no');
+assert(!interaction.children.some(n=>n.key==='ignores_pending_interaction_block'),'an answered interaction cannot use the native auto-accept-only bypass');
 assert.equal(one(interaction,'popup_on_receive').value,'yes');
 assert.equal(one(interaction,'pause_on_receive').value,'yes');
 assert.equal(one(interaction,'ai_will_do').value,'0');
@@ -35,7 +36,7 @@ r=runner({effects,triggers,values:{...values,
  WJ_ty_support_gold_reserve:0,WJ_ty_support_prestige_reserve:0,
 },primitives:{
  always:(c,s,n)=>n.value==='yes',
- WJ_ty_era_emperor_objects_to_case:(c,s,n)=>n.value==='no',
+
  WJ_ty_session:()=>true,WJ_ty_roster_current:()=>true,
  WJ_ty_inner:c=>c.inner,WJ_ty_memorial_in_realm:c=>c.inRealm,
  WJ_ty_manager_ready:c=>!!c.managerReady,
@@ -113,7 +114,7 @@ function draft(actor,terms,options={}){
 const balances=c=>[c.gold,c.treasury,c.prestige,c.influence];
 function send(actor,terms,options={}){if(actor.is_ai)independentQuote();draft(actor,terms,options);const before=[balances(actor),balances(king),balances(player)];r.execute(one(gui,'effect').children,actor,{root:actor});assert.deepEqual([balances(actor),balances(king),balances(player)],before,'Sending never pays');return replies.at(-1);}
 function reply(quote,accept=true){quote.current_date=now;r.execute(one(interaction,accept?'on_accept':'on_decline').children,quote.actor,quote);}
-const paid=(observer,author)=>r.number(values.WJ_ty_paid_support,{vars:{wj_ty_proposer:author}},{wj_ty_observer:observer,wj_ty_operator:{vars:{wj_ty_proposer:author}}});
+const paid=(observer,author)=>r.number(values.WJ_ty_paid_support,{vars:{wj_ty_proposer:author}},{wj_ty_observer:observer,wj_ty_score_context:{vars:{wj_ty_proposer:author}}});
 
 // Pre-existing concurrent letters on a saved game still carry separate native payloads.
 const a=person('A'),b=person('B');

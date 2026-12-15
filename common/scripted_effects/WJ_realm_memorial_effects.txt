@@ -35,7 +35,7 @@ WJ_realm_capture_name_label = {
   set_variable = { name = wj_realm_source_is_fief value = scope:wj_realm_source_is_fief }
   give_nickname = WJ_realm_frozen_name
   death = natural
-  if = { limit = { is_alive = no } make_unprunable = yes }
+  WJ_memorial_keep_label = yes
  }
 }
 

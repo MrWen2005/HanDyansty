@@ -88,7 +88,7 @@ WJ_harem_succession_effect = {
    every_in_list = {
     variable = wj_harem_members
     limit = { is_alive = yes }
-    if = { limit = { scope:wj_harem_previous.var:wj_qin_abdicated_for = scope:wj_harem_emperor }
+    if = { limit = { scope:wj_harem_previous = { has_variable = wj_qin_abdicated_for var:wj_qin_abdicated_for ?= scope:wj_harem_emperor } }
      remove_trait = SanGong_GongWei_1
      if = { limit = { OR = { is_consort_of = scope:wj_harem_previous has_trait = WJ_harem_cainv } }
       set_variable = { name = wj_harem_retired_with value = scope:wj_harem_previous }

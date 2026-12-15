@@ -31,6 +31,7 @@ SanGong_NianHao_add_action = {
     limit = {
      exists = primary_title.var:wj_era_active_record
      primary_title.var:wj_era_active_record = {
+      has_dead_character_variable = wj_era_sovereign
       dead_var:wj_era_sovereign = prev
       has_dead_character_variable = wj_era_base_year
       has_dead_character_variable = wj_era_start_year
@@ -78,13 +79,22 @@ WJ_ty_era_clear_former_emperor = {
 WJ_era_chronicle_title_transfer = {
  trigger = {
   OR = {
-   AND = { exists = scope:title.var:wj_era_active_record NOT = { scope:title.var:wj_era_active_record.dead_var:wj_era_sovereign = root } }
+   AND = { exists = scope:title.var:wj_era_active_record OR = {
+    scope:title.var:wj_era_active_record = { NOT = { has_dead_character_variable = wj_era_sovereign } }
+    AND = { scope:title.var:wj_era_active_record = { has_dead_character_variable = wj_era_sovereign }
+     NOT = { scope:title.var:wj_era_active_record.dead_var:wj_era_sovereign = root }
+    }
+   } }
    AND = { scope:title = top_liege.primary_title has_variable = data_nianhao_to_SG }
   }
  }
  effect = {
   # Same-holder callbacks must not close/reopen their current segment.
-  if = { limit = { exists = scope:title.var:wj_era_active_record scope:title.var:wj_era_active_record.dead_var:wj_era_sovereign = root }
+  if = { limit = { exists = scope:title.var:wj_era_active_record scope:title.var:wj_era_active_record = { OR = {
+   AND = { exists = root.var:wj_life_era_label this = root.var:wj_life_era_label }
+   AND = { has_dead_character_variable = wj_era_sovereign dead_var:wj_era_sovereign = root }
+   AND = { is_alive = yes exists = var:wj_life_era_sovereign var:wj_life_era_sovereign = root }
+  } } }
    WJ_era_chronicle_record = yes
   }
   else = { WJ_era_chronicle_succession = yes }
@@ -94,4 +104,11 @@ on_title_destroyed = { on_actions = { WJ_era_chronicle_title_destroyed } }
 WJ_era_chronicle_title_destroyed = {
  trigger = { exists = scope:landed_title.var:wj_era_active_record }
  effect = { scope:landed_title = { WJ_era_chronicle_close = yes } WJ_era_chronicle_refresh_viewers = yes }
+}
+WJ_era_chronicle_commit = {
+ effect = { WJ_era_chronicle_commit_label = yes }
+}
+WJ_era_chronicle_resume_succession = {
+ trigger = { is_alive = yes exists = scope:wj_era_predecessor_record exists = scope:title.holder this = scope:title.holder scope:title = top_liege.primary_title }
+ effect = { WJ_era_chronicle_adopt_predecessor = yes WJ_era_chronicle_record = yes WJ_era_chronicle_refresh_viewers = yes }
 }

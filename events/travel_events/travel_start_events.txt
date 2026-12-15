@@ -3595,7 +3595,10 @@ travel_start_event.1110 = {
 	trigger = {
 		is_available_travelling = yes
 		is_ruler = yes
-		has_an_active_mandala_contract_trigger = yes
+		any_character_active_contract = {
+			is_a_mandala_contract_trigger = yes
+			exists = task_contract_location
+		}
 		#Longer than one tick, please
 		current_travel_plan ?= {
 			next_destination_province = {
@@ -3606,7 +3609,10 @@ travel_start_event.1110 = {
 	immediate = {
 		play_music_cue = mx_cue_travel_start
 		random_character_active_contract = {
-			limit = { is_a_mandala_contract_trigger = yes }
+			limit = {
+				is_a_mandala_contract_trigger = yes
+				exists = task_contract_location
+			}
 			save_scope_as = task_contract
 			task_contract_location = { save_scope_as = contract_location }
 		}

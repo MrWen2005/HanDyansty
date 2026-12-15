@@ -6,6 +6,7 @@
  WJ_ty_law_draft_clear = yes
 }
 WJ_ty_military_prepare = {
+ hidden_effect = {
  remove_variable = wj_ty_catalog
  WJ_ty_peer_land_clear = yes WJ_ty_new_matters_clear = yes
  WJ_ty_appointment_clear = yes WJ_ty_removal_clear = yes
@@ -22,6 +23,7 @@ WJ_ty_military_prepare = {
  }
  if = { limit = { var:wj_ty_topic = 6 exists = var:wj_ty_target } set_variable = { name = wj_ty_dd_head_title value = var:wj_ty_target.primary_title } }
  WJ_ty_clear_reward_hooks = yes WJ_ty_invalidate = yes
+ }
 }
 WJ_ty_military_notice = {
  WJ_ty_send_case_result = { FORM = scope:wj_ty_new_form MEMORIAL = 1 EFFECT = WJ_ty_military_notice_message RESULT = $RESULT$ }
@@ -34,6 +36,7 @@ WJ_ty_military_notice_message = {
    desc = {
     first_valid = {
      triggered_desc = { trigger = { scope:wj_ty_new_topic = 6 scope:wj_ty_new_action = 1 } desc = WJ_ty_dd_create_request }
+     triggered_desc = { trigger = { scope:wj_ty_new_topic = 6 scope:wj_ty_new_action = 2 exists = scope:wj_ty_dd_member exists = scope:wj_ty_dd_member_title NOT = { exists = scope:wj_ty_dd_multiple } } desc = WJ_ty_dd_expand_named }
      triggered_desc = { trigger = { scope:wj_ty_new_topic = 6 scope:wj_ty_new_action = 2 } desc = WJ_ty_dd_expand_request }
      triggered_desc = { trigger = { scope:wj_ty_new_topic = 6 scope:wj_ty_new_action = 3 } desc = WJ_ty_dd_dissolve_request }
      triggered_desc = { trigger = { scope:wj_ty_new_topic = 7 scope:wj_ty_new_action = 1 } desc = WJ_ty_zw_grant_request }
@@ -61,17 +64,16 @@ WJ_ty_military_submit = {
   save_scope_value_as = { name = wj_ty_new_form value = 0 }
   if = { limit = { has_variable = wj_ty_memorial }
    save_scope_value_as = { name = wj_ty_new_form value = 1 }
-   set_variable = { name = wj_ty_memorial_cooldown value = 1 months = 6 }
+
+  }
+  clear_saved_scope = wj_ty_dd_multiple
+  if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 2 has_variable_list = wj_ty_dd_members }
+   save_scope_value_as = { name = wj_ty_dd_multiple value = 1 }
   }
   var:wj_ty_dd_member ?= { save_scope_as = wj_ty_dd_member }
   var:wj_ty_dd_member_title ?= { save_scope_as = wj_ty_dd_member_title }
   WJ_ty_reward_capture_votes = yes
-  if = { limit = { has_variable = wj_ty_memorial }
-   scope:wj_ty_proposer = {
-    add_prestige = -200 change_influence = -30
-    if = { limit = { is_ai = no } WJ_ty_military_payment_toast = yes }
-   }
-  }
+
   if = { limit = { scope:wj_ty_manager_allowed = 0 } WJ_ty_military_notice = { RESULT = manager_refused } }
   else_if = { limit = { scope:wj_ty_final_score < scope:wj_ty_final_threshold } WJ_ty_military_notice = { RESULT = refused } }
   else = {
@@ -88,7 +90,7 @@ WJ_ty_military_submit = {
      scope:wj_ty_dd_head_title = { WJ_dd_dissolve_core_effect = yes }
      if = { limit = { scope:wj_ty_target = { WJ_dd_head_trigger = no } } save_scope_value_as = { name = wj_ty_military_done value = 1 } }
     }
-    else_if = { limit = { has_variable_list = wj_ty_dd_members }
+    else_if = { limit = { has_variable_list = wj_ty_dd_members any_in_list = { variable = wj_ty_dd_members always = yes } }
      save_scope_value_as = { name = wj_ty_military_done value = 1 }
      every_in_list = { variable = wj_ty_dd_members
       save_scope_as = secondary_recipient
@@ -115,6 +117,15 @@ WJ_ty_military_submit = {
     } } WJ_ty_grant_gratitude = { PERSON = scope:wj_ty_target PATRON = scope:wj_ty_proposer } }
     if = { limit = { OR = { AND = { scope:wj_ty_new_topic = 6 scope:wj_ty_new_action = 3 } AND = { scope:wj_ty_new_topic = 7 scope:wj_ty_new_action = 2 } } }
      WJ_ty_grant_grievance = { PERSON = scope:wj_ty_target PATRON = scope:wj_ty_proposer }
+    }
+    if = { limit = { scope:wj_ty_new_topic = 6 }
+     if = { limit = { scope:wj_ty_new_action = 1 } scope:wj_ty_target = { WJ_ty_note_recent = { TERM = district } } }
+     else_if = { limit = { scope:wj_ty_new_action = 2 } scope:wj_ty_target = { WJ_ty_note_recent = { TERM = enlarge } } }
+     else_if = { limit = { scope:wj_ty_new_action = 3 } scope:wj_ty_target = { WJ_ty_note_recent = { TERM = disband } } }
+    }
+    else_if = { limit = { scope:wj_ty_new_topic = 7 }
+     if = { limit = { scope:wj_ty_new_action = 1 } scope:wj_ty_target = { WJ_ty_note_recent = { TERM = command } } }
+     else_if = { limit = { scope:wj_ty_new_action = 2 } scope:wj_ty_target = { WJ_ty_note_recent = { TERM = recall } } }
     }
     WJ_ty_military_notice = { RESULT = executed }
    }
@@ -156,9 +167,54 @@ WJ_ty_military_payment_toast = {
  } }
 }
 
+# Read either the live draft or the filed story. Never use the reader's unrelated draft.
+WJ_ty_district_preview_lines = {
+ if = { limit = { exists = var:wj_ty_dd_head_title }
+  var:wj_ty_dd_head_title = { save_scope_as = wj_ty_preview_core }
+  custom_tooltip = WJ_ty_preview_core_name
+ }
+ if = { limit = { var:wj_ty_tier = 1 }
+  if = { limit = { exists = var:wj_ty_target var:wj_ty_target = { has_subject_contract_group = celestial_vassal } }
+   var:wj_ty_target = {
+    if = { limit = { vassal_contract_obligation_level:WJ_sanjie = 3 } custom_tooltip = WJ_ty_preview_jie_now_3 }
+    else_if = { limit = { vassal_contract_obligation_level:WJ_sanjie = 2 } custom_tooltip = WJ_ty_preview_jie_now_2 }
+    else_if = { limit = { vassal_contract_obligation_level:WJ_sanjie = 1 } custom_tooltip = WJ_ty_preview_jie_now_1 }
+    else = { custom_tooltip = WJ_ty_preview_jie_now_0 }
+   }
+  }
+  if = { limit = { NOT = { has_variable = wj_ty_jie } } custom_tooltip = WJ_ty_dd_jie_required }
+  else_if = { limit = { var:wj_ty_jie = 1 } custom_tooltip = WJ_ty_dd_notice_jie_1 }
+  else_if = { limit = { var:wj_ty_jie = 2 } custom_tooltip = WJ_ty_dd_notice_jie_2 }
+  else_if = { limit = { var:wj_ty_jie = 3 } custom_tooltip = WJ_ty_dd_notice_jie_3 }
+  if = { limit = { exists = var:wj_ty_target var:wj_ty_target = { has_subject_contract_group = celestial_vassal } }
+   var:wj_ty_target = {
+    if = { limit = { vassal_contract_obligation_level:WJ_kaifu = 1 } custom_tooltip = WJ_ty_preview_kaifu_keep }
+    else_if = { limit = { WJ_contract_kaifu_eligible_trigger = yes } custom_tooltip = WJ_ty_preview_kaifu_grant }
+    else = { custom_tooltip = WJ_ty_preview_kaifu_not_eligible }
+   }
+  }
+ }
+ else_if = { limit = { var:wj_ty_tier = 2 }
+  if = { limit = { has_variable_list = wj_ty_dd_members }
+   every_in_list = { variable = wj_ty_dd_members
+    save_scope_as = wj_ty_preview_member
+    if = { limit = { exists = primary_title }
+     primary_title = { save_scope_as = wj_ty_preview_title }
+     custom_tooltip = WJ_ty_preview_dd_join
+    }
+    else = { custom_tooltip = WJ_ty_preview_dd_lost }
+   }
+  }
+  else_if = { limit = { exists = var:wj_ty_dd_member exists = var:wj_ty_dd_member_title }
+   var:wj_ty_dd_member = { save_scope_as = wj_ty_preview_member }
+   var:wj_ty_dd_member_title = { save_scope_as = wj_ty_preview_title }
+   custom_tooltip = WJ_ty_preview_dd_join
+  }
+ }
+}
 WJ_ty_dissolve_preview = {
- if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 3 exists = var:wj_ty_target }
-  var:wj_ty_target.primary_title = {
+ if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 3 exists = var:wj_ty_dd_head_title }
+  var:wj_ty_dd_head_title = {
    save_scope_as = wj_ty_preview_core
    var:wj_dd_last_holder ?= {
     if = { limit = { var:wj_dd_held_core = scope:wj_ty_preview_core }

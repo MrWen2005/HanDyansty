@@ -1,4 +1,8 @@
-﻿# Called only by the pre-death capture, carrying copied event scopes.
+﻿WJ_memorial_pin_dead_label = {
+ effect = { if = { limit = { is_alive = no } make_unprunable = yes } }
+}
+
+# Called only by the pre-death capture, carrying copied event scopes.
 WJ_name_store_dead_memorial = {
  # Individual fields are idempotent; the one-day retry must be able to fill a missing rank/office.
  trigger = { is_alive = no exists = scope:wj_memorial_wj_last_hanjin }

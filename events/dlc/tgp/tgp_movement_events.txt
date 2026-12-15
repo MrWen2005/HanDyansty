@@ -1286,6 +1286,7 @@ tgp_movement_events.0060 = {
 				NOT = {
 					any_scheme = {
 						is_hostile = yes
+						is_scheme_target_type = character
 						scheme_target_character = scope:rival
 					}
 				}
@@ -1309,7 +1310,8 @@ tgp_movement_events.0060 = {
 			random_scheme = {
 				limit = {
 					is_hostile = yes
-					scheme_target_character = scope:guest
+					is_scheme_target_type = character
+					scheme_target_character = scope:rival
 				}
 				add_scheme_modifier = {
 					type = massive_extra_success_chance_modifier

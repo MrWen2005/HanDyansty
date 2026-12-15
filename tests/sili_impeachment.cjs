@@ -8,6 +8,7 @@ const interactions=defs('common/character_interactions/WJ_sili_interactions.txt'
 const request=interactions.WJ_capital_impeach_request_interaction;
 const direct=interactions.WJ_capital_impeach_interaction;
 const effects={...defs('common/scripted_effects/WJ_sili_effects.txt'),...defs('common/scripted_effects/WJ_life_memory_effects.txt')};
+effects.WJ_gs_prosecution_notice=defs('common/scripted_effects/WJ_gs_effects.txt').WJ_gs_prosecution_notice;
 const justice=defs('common/scripted_effects/WJ_ty_justice_effects.txt');
 for(const k of ['WJ_ty_charge_bind','WJ_ty_charge_bind_prefix','WJ_ty_charge_record'])effects[k]=justice[k];
 const triggers=defs('common/scripted_triggers/WJ_sili_triggers.txt');
@@ -49,6 +50,10 @@ r=runner({effects,triggers,values,primitives:{
  is_target_in_variable_list:(c,s,n,p)=>(c.lists[one(n,'name').value]||[]).some(x=>x.target===field(n,'target',c,s,p)&&x.until>s.current_date),
 },onValueSource:(key,value)=>valueSources.push({key,value}),onEffect(n,c,s,p){
  if(n.key==='add_trait'){if(!c.traits.includes(n.value))c.traits.push(n.value);return true;}
+ if(n.key==='trigger_event'&&n.value==='WJ_guoshi.0004'){
+  assert.equal(c,s.wj_ci_subject);assert.equal(s.wj_ci_officer.is_alive,true);
+  (c.events||=[]).push(n.value);return true;
+ }
  if(n.key==='trigger_event'&&one(n,'id')?.value==='WJ_ty_crime_infamy.1'){
   (c.crimeExpiry||=[]).push(s.current_date+r.number(one(n,'days'),c,s,p));return true;
  }
@@ -85,7 +90,7 @@ r=runner({effects,triggers,values,primitives:{
   c.records.push({target:field(n,'target',c,s,p),modifier:one(n,'modifier').value,
    until:days?s.current_date+r.number(days,c,s,p):years?s.current_date+365*r.number(years,c,s,p):null});return true;
  }
- if(n.key==='send_interface_message'){c.notices.push({title:one(n,'title').value,text:one(n,'desc').value,type:one(n,'type').value});return true;}
+ if(n.key==='send_interface_toast'){c.notices.push({title:one(n,'title').value,text:one(n,'desc').value,type:one(n,'type').value});return true;}
  if(n.key==='every_player'){
   for(const key of ['wj_ci_author','wj_ci_officer','wj_ci_subject','wj_ci_court_owner'])assert(s[key],'descriptions before on_send must not enter the result audience '+key);
   for(const player of s.players||[])if(!player.is_ai&&r.check(one(n,'limit').children,player,s,p))r.execute(n.children.filter(x=>x.key!=='limit'),player,s,p);
@@ -239,7 +244,7 @@ f=setup();f.s.recipient=f.target;delete f.s.secondary_recipient;r.execute(one(re
 assert.equal(f.s.secondary_recipient,f.target);assert.equal(f.s.recipient,f.officer);
 // Every existing crime is reachable; independent courts never write Han records.
 for(const [grade,count,start] of [['light',3,1],['medium',2,4],['heavy',4,6]])for(let draw=0;draw<count;draw++){
- f=setup({han:false,grade});f.s.draw=draw;run('WJ_ci_capture',f);assert.equal(f.s.wj_ci_crime,start+draw);run('WJ_ci_accept',f);
+ f=setup({han:false,grade});f.s.draw=draw;run('WJ_ci_capture',f);assert.equal(f.s.wj_ci_crime,start+draw);run('WJ_ci_accept',f);assert.equal(f.s.wj_gs_offence,'flag:WJ_ty_crime_'+(start+draw));
  assert.deepEqual(f.target.traits,[]);
  assert.equal(f.target.vars['wj_ci_charge_'+(start+draw)],10000);assert(!Object.keys(f.target.vars).some(k=>k.startsWith('wj_ty_charge')));
  assert(f.king.records.some(o=>o.modifier==='WJ_ty_charge_'+(start+draw)&&o.until===(grade==='heavy'?null:13650)));
@@ -357,7 +362,7 @@ const capitalLabel=defs('common/customizable_localization/WJ_name_offices.txt').
 const capitalLabelKey=f=>one(capitalLabel.children.find(x=>x.key==='text'&&r.check(x.children.find(y=>y.key==='trigger')?.children||[],f.king,{...f.s,root:f.king})),'localization_key').value;
 f=setup();assert.equal(capitalLabelKey(f),'WJ_capital_kingdom_label_held');
 f.king.capital_county.kingdom.holder=f.king;assert.equal(capitalLabelKey(f),'WJ_capital_kingdom_label_cishi');
-f.king['title:k_uuii_sili']=f.king.capital_county.kingdom;assert.equal(capitalLabelKey(f),'WJ_name_sili_office');
+f.king['title:k_uuii_sili']=f.king.capital_county.kingdom;assert.equal(capitalLabelKey(f),'WJ_name_sizhou_office');
 delete f.king.capital_county.kingdom.holder;assert.equal(capitalLabelKey(f),'WJ_name_sili_office','vacant capital office keeps its title-based label');
 f.king.capital_county.kingdom={};assert.equal(capitalLabelKey(f),'WJ_capital_kingdom_label_cishi','capital relocation is read dynamically');
 const office=defs('common/customizable_localization/WJ_name_offices.txt').WJ_CapitalEnforcementOffice;
@@ -365,7 +370,8 @@ const officeKey=c=>one(office.children.find(x=>x.key==='text'&&r.check(x.childre
 f=setup();f.officer.primary_title={};assert.equal(officeKey(f.officer),'WJ_ci_office_cishi','capital office cannot borrow an unrelated primary title');
 f.officer.zhoumu=true;assert.equal(officeKey(f.officer),'WJ_ci_office_zhoumu');f.officer.zhoumu=false;
 f.officer.contracts=['celestial_province_protectorate'];assert.equal(officeKey(f.officer),'WJ_ci_office_duhu');
-f.officer.contracts=['WJ_celestial_province_sili'];f.officer['title:k_uuii_sili']=f.king.capital_county.kingdom;assert.equal(officeKey(f.officer),'WJ_name_sili_office');
+f.officer['title:k_uuii_sili']=f.king.capital_county.kingdom;assert.equal(officeKey(f.officer),'WJ_name_sizhou_office');
+f.officer.contracts=['WJ_celestial_province_sili'];assert.equal(officeKey(f.officer),'WJ_name_sili_office');
 assert.equal(officeKey(f.yin),'WJ_ci_office_yin');
 const gradeHelp=one(request.children.find(n=>n.key==='send_option'),'current_description');
 assert(gradeHelp.children.some(n=>n.key==='triggered_desc'&&one(n,'desc').value==='WJ_ci_detail_diplomacy_request'),'hide zero score contributions using native descriptions');
@@ -484,12 +490,20 @@ f=setup({mode:'direct',grade:'light'});f.officer.is_ai=true;assert(willDo(direct
  marked.officer.is_ai=false;
  assert(!r.check(triggers.WJ_ci_target_in_court.children,marked.target,marked.s),'the forfeiture exception is for AI');
 }
-// AI/AI outcomes reach the same court's player, once; another court is excluded.
+// Private handling receipts and the subject's event replace the public feed.
+for(const [roll,title] of [[0,'WJ_gs_charge_title'],[99,'WJ_gs_charge_failed_title']]){
+ f=setup({mode:'direct'});f.s.roll=roll;run('WJ_ci_capture',f);run('WJ_ci_direct_accept',f);
+ assert.deepEqual(f.target.events,['WJ_guoshi.0004']);assert.deepEqual(f.target.notices.map(x=>x.title),[title]);
+ assert.equal(f.officer.notices.length,1);assert.equal(f.king.notices.length,0);
+}
+f=setup();run('WJ_ci_capture',f);run('WJ_ci_accept',f);
+assert.deepEqual(f.target.events,['WJ_guoshi.0004']);assert.equal(f.target.notices.length,1);
+assert.equal(f.author.notices.length,1);assert.equal(f.officer.notices.length,1);
 f=setup({mode:'direct',grade:'light'});for(const c of [f.author,f.officer,f.target,f.yin])c.is_ai=true;
 const outsider=setup({han:false}).king;f.s.players.push(outsider);run('WJ_ci_capture',f);run('WJ_ci_direct_accept',f);
-assert.equal(f.king.notices.length,1);assert.equal(f.king.notices[0].type,'WJ_ci_result_message');assert.equal(outsider.notices.length,0);
+assert.equal(f.king.notices.length,0);assert.equal(f.target.events,undefined);assert.equal(outsider.notices.length,0);
 f=setup();run('WJ_ci_capture',f);r.execute(one(request,'on_decline').children,f.author,f.s);
-assert.equal(f.king.notices.length,0,'refused private request is not announced to the court');assert.equal(f.target.notices.length,0);
+assert.equal(f.king.notices.length,0,'refused private request is not announced to the court');assert.equal(f.target.notices.length,0);assert.equal(f.target.events,undefined);
 // Public icon requires existing markers AND live native reasons; it is independent
 // of the viewer's punishment rights and cannot grant or consume any right.
 const publicGui=defs('common/scripted_guis/WJ_sili_guis.txt').WJ_ci_public_crimes;
@@ -639,7 +653,7 @@ for(const mode of ['direct','request']){
 console.log('PASS before-send named source contexts: officer/subject/requester, both interaction routes, all grade descriptions and changed target. Compact-name engine rendering remains pending.');
 console.log('PASS request-only relations (both parties/signs/tiers/live Mufu), named short-keyword source text, native AI/menu parity and social-free direct probability. Native layout/hover remains pending.');
 
-assert(locLine('WJ_ci_institution_missing').includes('首都王国持有者'));
+assert(locLine('WJ_ci_institution_missing').includes('京师所在州部暂无主官'));
 assert(!locLine('WJ_ci_officer_adult'));
 assert(locLine('WJ_ci_request_cooldown').includes('你过去一年内尚未发起过弹劾请托'));
 assert(locLine('WJ_ci_direct_cooldown').includes('同一执法者一年内只能对同一人亲自弹劾一次'));assert(locLine('WJ_ci_direct_desc').includes('其他人不受此限'));

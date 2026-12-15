@@ -98,7 +98,6 @@ WJ_ty_personnel_ai_dismiss_motive = {
 }
 WJ_ty_personnel_ai_retirement_target = {
  WJ_ty_removal_candidate = { OPERATOR = scope:wj_ty_operator }
- NOT = { has_variable = wj_ty_local_cooldown }
  OR = {
   has_relation_rival = scope:wj_ty_operator
   AND = {
@@ -139,11 +138,8 @@ WJ_ty_personnel_ai_direct_chancellor_ready = {
 
 # Automatic AI agendas follow the existing supervisor; player proposal rights are unchanged.
 WJ_ty_personnel_ai_appointment_portfolio = {
- OR = { this = title:h_china.holder is_diarch_of_target = title:h_china.holder }
+ WJ_ty_actual_seat = yes
 }
 WJ_ty_personnel_ai_removal_portfolio = {
- OR = {
-  WJ_ty_personnel_ai_appointment_portfolio = yes
-  AND = { is_councillor_of = title:h_china.holder has_council_position = minister_personnel }
- }
+ WJ_ty_actual_seat = yes
 }

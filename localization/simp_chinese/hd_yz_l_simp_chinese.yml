@@ -1,7 +1,7 @@
 ﻿l_simp_chinese:
  # 2026-12-02 远征（hd_yz_）
  hd_yz_expedition_interaction:0 "远征"
- hd_yz_expedition_interaction_desc:0 "择一员廷臣、州级以下的直属封臣或帐下客将为将，授以钱粮兵马，令其出境征讨[recipient.GetShortUIName]，进而经略其治所所在之州。\n\n廷臣、封臣须辞去封土、另立营垒；客将则径率本营出征，客将之谊照旧。\n\n远征将名义上自成一军，实则仍奉你号令：不与你及你的封臣交兵，所得之地待功成之日再议去留。"
+ hd_yz_expedition_interaction_desc:0 "择一员廷臣、最高头衔低于州部的直属封臣或帐下客将为将，授以钱粮兵马，令其出境征讨[recipient.GetShortUIName]，进而经略其治所所在之州。\n\n廷臣、封臣须辞去封土、另立营垒；客将则径率本营出征，客将之谊照旧。\n\n远征将名义上自成一军，实则仍奉你号令：不与你及你的封臣交兵，所得之地待功成之日再议去留。"
  recipient_secondary_hd_yz_expedition_interaction:0 "远征将"
 
  hd_yz_money_none_option:0 "不给钱粮"
@@ -25,7 +25,7 @@
  hd_yz_tt_cooldown:0 "上一次远征结束未满五年"
  hd_yz_tt_kingdom:0 "目标治所所在之州不能是你已领有的州"
  hd_yz_tt_relation:0 "目标不能是你的盟友、朝贡国或宗主，你与其之间也不能尚在停战期"
- hd_yz_tt_candidate:0 "你帐下须有可以领兵的人选（成年、未被囚禁、未失能的AI廷臣、州级以下的直属封臣，或带营在外、未在交战的AI客将）"
+ hd_yz_tt_candidate:0 "帐下须有人能够出征。人选须由电脑控制，已经成年，未被囚禁，也未失能。可从廷臣、最高头衔低于州部且未交战的直属封臣，或带营在外且未交战的客将中挑选。"
  hd_yz_tt_adjacent:0 "目标的疆域须与你的疆域接壤"
  hd_yz_tt_need_leader:0 "须选定一名远征将"
  hd_yz_tt_one_money:0 "钱粮一项只能选一档"
@@ -95,7 +95,7 @@
  hd_yz_request_expedition_proposal:0 "[actor.GetShortUIName]请缨，愿率本营为你出征。"
  hd_yz_request_effect_tt:0 "主公应允后，你率本营出征所选目标，取得其治所所在之州的强宣称，钱粮兵马由主公酌给"
  hd_yz_tt_kejiang_ready:0 "你须是主公帐下的客将：成年、未被囚禁、未失能、无地、未在交战，且尚无远征在身"
- hd_yz_tt_lord_rank:0 "主公须是独立的州郡之主（公国级以上），且本身不是远征将"
+ hd_yz_tt_lord_rank:0 "主公须是拥有领地的独立君主，最高头衔不低于郡府，且本人并非远征将或无地冒险者"
  hd_yz_tt_lord_one_active:0 "主公已有一支远征在外，或前任远征将的后事尚未料理"
  hd_yz_tt_lord_cooldown:0 "主公上一次远征结束未满五年"
  hd_yz_tt_need_target:0 "须选定一个征讨目标"

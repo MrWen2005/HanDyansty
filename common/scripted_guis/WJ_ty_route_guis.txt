@@ -48,7 +48,7 @@ WJ_ty_gui_route_editor_open = {
    set_variable = { name = wj_ty_route_edit_province value = var:wj_ty_route_new_province }
    set_variable = { name = wj_ty_route_edit_treasury value = var:wj_ty_route_new_treasury }
    set_variable = { name = wj_ty_route_edit_salary value = var:wj_ty_route_new_salary }
-   WJ_ty_route_editor_sync_group = yes
+   hidden_effect = { WJ_ty_route_editor_sync_group = yes }
    }
   }
  }
@@ -110,7 +110,7 @@ WJ_ty_gui_route_editor_reset = {
    set_variable = { name = wj_ty_route_edit_province value = var:wj_ty_route_old_province }
    set_variable = { name = wj_ty_route_edit_treasury value = var:wj_ty_route_old_treasury }
    set_variable = { name = wj_ty_route_edit_salary value = var:wj_ty_route_old_salary }
-   WJ_ty_route_editor_sync_group = yes
+   hidden_effect = { WJ_ty_route_editor_sync_group = yes }
   }
  }
 }

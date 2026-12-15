@@ -47,43 +47,32 @@ WJ_ty_LuzhiCurrentDesc = {
 WJ_ty_tt_gold_relations = {
  type = character
  text = {
-  trigger = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } var:wj_ty_tier = 1 }
+  trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } var:wj_ty_tier = 1 }
+  }
   localization_key = WJ_ty_tt_reward_relations_1
  }
  text = {
-  trigger = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } var:wj_ty_tier = 2 }
+  trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } var:wj_ty_tier = 2 }
+  }
   localization_key = WJ_ty_tt_reward_relations_2
  }
  text = {
-  trigger = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } }
+  trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } }
+  }
   localization_key = WJ_ty_tt_gold_relations_line
  }
  text = { fallback = yes localization_key = WJ_ty_tt_blank }
 }
 
-WJ_ty_tt_merit_cap_gain = {
- type = character
- text = {
-  trigger = { exists = var:wj_ty_target var:wj_ty_tier = 3 var:wj_ty_target = { NOR = { has_character_modifier = WJ_ty_merit_1 has_character_modifier = WJ_ty_merit_2 has_character_modifier = WJ_ty_merit_3 } } }
-  localization_key = WJ_ty_tt_merit_cap_gain_3
- }
- text = {
-  trigger = { exists = var:wj_ty_target OR = {
-   AND = { var:wj_ty_tier = 3 var:wj_ty_target = { has_character_modifier = WJ_ty_merit_1 NOR = { has_character_modifier = WJ_ty_merit_2 has_character_modifier = WJ_ty_merit_3 } } }
-   AND = { var:wj_ty_tier = 2 var:wj_ty_target = { NOR = { has_character_modifier = WJ_ty_merit_1 has_character_modifier = WJ_ty_merit_2 has_character_modifier = WJ_ty_merit_3 } } }
-  } }
-  localization_key = WJ_ty_tt_merit_cap_gain_2
- }
- text = {
-  trigger = { exists = var:wj_ty_target OR = {
-   AND = { var:wj_ty_tier = 3 var:wj_ty_target = { has_character_modifier = WJ_ty_merit_2 NOT = { has_character_modifier = WJ_ty_merit_3 } } }
-   AND = { var:wj_ty_tier = 2 var:wj_ty_target = { has_character_modifier = WJ_ty_merit_1 NOR = { has_character_modifier = WJ_ty_merit_2 has_character_modifier = WJ_ty_merit_3 } } }
-   AND = { var:wj_ty_tier = 1 var:wj_ty_target = { NOR = { has_character_modifier = WJ_ty_merit_1 has_character_modifier = WJ_ty_merit_2 has_character_modifier = WJ_ty_merit_3 } } }
-  } }
-  localization_key = WJ_ty_tt_merit_cap_gain_1
- }
- text = { fallback = yes localization_key = WJ_ty_tt_blank }
-}
 
 # Display the existing reward supervisor requirement; no eligibility changes.
 WJ_ty_tt_manager_required = {
@@ -132,34 +121,82 @@ WJ_ty_removal_office_name = {
 
 WJ_ty_appointment_result_preview = {
  type = character
- text = { trigger = { var:wj_ty_office = 18 } localization_key = WJ_ty_capital_summary }
- text = { trigger = { OR = { var:wj_ty_office = 7 var:wj_ty_office = 8 var:wj_ty_office = 9 } } localization_key = WJ_ty_court_appointment_summary }
- text = { trigger = { has_variable = wj_ty_appointment_ty38 } localization_key = WJ_ty_chancellor_summary }
- text = { trigger = { var:wj_ty_appointment_mode = 2 exists = var:wj_ty_appointment_source_task exists = var:wj_ty_appointment_destination_task exists = var:wj_ty_target exists = var:wj_ty_incumbent } localization_key = WJ_ty_appointment_swap_summary }
- text = { trigger = { exists = var:wj_ty_appointment_source_task exists = var:wj_ty_appointment_destination_task } localization_key = WJ_ty_appointment_transfer_preview }
- text = { trigger = { exists = var:wj_ty_appointment_destination_task } localization_key = WJ_ty_appointment_fill_preview }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { var:wj_ty_office = 18 }
+  } localization_key = WJ_ty_capital_summary }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { OR = { var:wj_ty_office = 7 var:wj_ty_office = 8 var:wj_ty_office = 9 } }
+  } localization_key = WJ_ty_court_appointment_summary }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { has_variable = wj_ty_appointment_ty38 }
+  } localization_key = WJ_ty_chancellor_summary }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { has_variable = wj_ty_appointment_mode var:wj_ty_appointment_mode = 2 exists = var:wj_ty_appointment_source_task exists = var:wj_ty_appointment_destination_task exists = var:wj_ty_target exists = var:wj_ty_incumbent }
+  } localization_key = WJ_ty_appointment_swap_summary }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_appointment_source_task exists = var:wj_ty_appointment_destination_task }
+  } localization_key = WJ_ty_appointment_transfer_preview }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_appointment_destination_task }
+  } localization_key = WJ_ty_appointment_fill_preview }
  text = { fallback = yes localization_key = WJ_ty_transfer_summary }
 }
 
 WJ_ty_appointment_office_links = {
  type = character
- text = { trigger = { exists = var:wj_ty_appointment_source_title exists = var:wj_ty_appointment_destination_title } localization_key = WJ_ty_appointment_both_office_links }
- text = { trigger = { exists = var:wj_ty_appointment_destination_title } localization_key = WJ_ty_appointment_destination_office_link }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_appointment_source_title exists = var:wj_ty_appointment_destination_title }
+  } localization_key = WJ_ty_appointment_both_office_links }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_appointment_destination_title }
+  } localization_key = WJ_ty_appointment_destination_office_link }
  text = { fallback = yes localization_key = WJ_ty_tt_blank }
 }
 
 WJ_ty_court_office_link = {
  type = character
- text = { trigger = { var:wj_ty_office = 7 } localization_key = WJ_ty_court_dasima_link }
- text = { trigger = { var:wj_ty_office = 8 } localization_key = WJ_ty_court_favored_link }
- text = { trigger = { var:wj_ty_office = 9 } localization_key = WJ_ty_court_eunuch_link }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { var:wj_ty_office = 7 }
+  } localization_key = WJ_ty_court_dasima_link }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { var:wj_ty_office = 8 }
+  } localization_key = WJ_ty_court_favored_link }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { var:wj_ty_office = 9 }
+  } localization_key = WJ_ty_court_eunuch_link }
  text = { fallback = yes localization_key = WJ_ty_tt_blank }
 }
 
 WJ_ty_appointment_vassal_transfer_preview = {
  type = character
  text = {
-  trigger = { var:wj_ty_topic = 3 var:wj_ty_office = 7 exists = var:wj_ty_target var:wj_ty_target = { is_landed = yes is_vassal_or_below_of = title:h_china.holder NOT = { liege = title:h_china.holder } } }
+  trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { var:wj_ty_topic = 3 var:wj_ty_office = 7 exists = var:wj_ty_target var:wj_ty_target = { is_landed = yes is_vassal_or_below_of = title:h_china.holder NOT = { liege = title:h_china.holder } } }
+  }
   localization_key = WJ_ty_dasima_direct_service
  }
  text = { fallback = yes localization_key = WJ_ty_tt_blank }
@@ -232,36 +269,80 @@ WJ_ty_target_guide = {
 
 WJ_ty_capital_preview = {
  type = character
- text = { trigger = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:preflight } localization_key = WJ_ty_capital_failed_preflight }
- text = { trigger = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:release_old_job } localization_key = WJ_ty_capital_failed_release }
- text = { trigger = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:capital_contract } localization_key = WJ_ty_capital_failed_contract }
- text = { trigger = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:native_handoff } localization_key = WJ_ty_capital_failed_handoff }
- text = { trigger = { NOT = { exists = var:wj_ty_capital_kingdom exists = var:wj_ty_capital_duchy } } localization_key = WJ_ty_capital_unavailable }
- text = { trigger = { exists = var:wj_ty_target } localization_key = WJ_ty_capital_preview_selected }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:preflight }
+  } localization_key = WJ_ty_capital_failed_preflight }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:release_old_job }
+  } localization_key = WJ_ty_capital_failed_release }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:capital_contract }
+  } localization_key = WJ_ty_capital_failed_contract }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { has_variable = wj_ty_appointment_failed var:wj_ty_capital_failed_stage = flag:native_handoff }
+  } localization_key = WJ_ty_capital_failed_handoff }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { NOT = { exists = var:wj_ty_capital_kingdom exists = var:wj_ty_capital_duchy } }
+  } localization_key = WJ_ty_capital_unavailable }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_target }
+  } localization_key = WJ_ty_capital_preview_selected }
  text = { fallback = yes localization_key = WJ_ty_capital_preview_empty }
 }
 WJ_ty_capital_departure_preview = {
  type = character
- text = { trigger = { exists = var:wj_ty_incumbent } localization_key = WJ_ty_capital_departure_incumbent }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_incumbent }
+  } localization_key = WJ_ty_capital_departure_incumbent }
  text = { fallback = yes localization_key = WJ_ty_tt_blank }
 }
 
 WJ_ty_capital_kingdom_status = {
  type = character
- text = { trigger = { exists = var:wj_ty_capital_kingdom.holder exists = var:wj_ty_target var:wj_ty_capital_kingdom.holder = var:wj_ty_target } localization_key = WJ_ty_capital_province_done }
+ text = { trigger = {
+  save_temporary_scope_as = wj_ty_preview_source
+  var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+  scope:wj_ty_preview_source = { exists = var:wj_ty_capital_kingdom.holder exists = var:wj_ty_target var:wj_ty_capital_kingdom.holder = var:wj_ty_target }
+ } localization_key = WJ_ty_capital_province_done }
  text = { fallback = yes localization_key = WJ_ty_capital_province_not_done }
 }
 
 WJ_ty_capital_duchy_status = {
  type = character
- text = { trigger = { exists = var:wj_ty_capital_duchy.holder exists = var:wj_ty_target var:wj_ty_capital_duchy.holder = var:wj_ty_target } localization_key = WJ_ty_capital_prefecture_done }
+ text = { trigger = {
+  save_temporary_scope_as = wj_ty_preview_source
+  var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+  scope:wj_ty_preview_source = { exists = var:wj_ty_capital_duchy.holder exists = var:wj_ty_target var:wj_ty_capital_duchy.holder = var:wj_ty_target }
+ } localization_key = WJ_ty_capital_prefecture_done }
  text = { fallback = yes localization_key = WJ_ty_capital_prefecture_not_done }
 }
 
 WJ_ty_fief_expansion_preview = {
  type = character
- text = { trigger = { exists = var:wj_ty_peer_fief var:wj_ty_peer_fief = { WJ_ty_fief_retained_land = no } } localization_key = WJ_ty_peer_result_5_rebuild }
- text = { trigger = { exists = var:wj_ty_peer_fief } localization_key = WJ_ty_peer_result_5_enlarge }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_peer_fief var:wj_ty_peer_fief = { WJ_ty_fief_retained_land = no } }
+  } localization_key = WJ_ty_peer_result_5_rebuild }
+ text = { trigger = {
+   save_temporary_scope_as = wj_ty_preview_source
+   var:wj_gs_view ?= { save_temporary_scope_as = wj_ty_preview_source }
+   scope:wj_ty_preview_source = { exists = var:wj_ty_peer_fief }
+  } localization_key = WJ_ty_peer_result_5_enlarge }
  text = { fallback = yes localization_key = blank_line }
 }
 

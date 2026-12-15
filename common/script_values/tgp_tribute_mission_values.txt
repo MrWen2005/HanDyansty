@@ -455,6 +455,7 @@ adequate_gold_tribute_value = {
 }
 
 excessive_gold_tribute_value = {
+	save_temporary_scope_as = tribute_target
 	if = {
 		limit = { is_tributary = no }
 		if = {
@@ -512,7 +513,7 @@ excessive_gold_tribute_value = {
 	value = 0
 	if = {
 		limit = {
-			scope:tribute_target = { has_treasury = yes }
+			scope:tribute_target ?= { has_treasury = yes }
 		}
 		add = massive_treasury_value
 	}
@@ -521,7 +522,7 @@ excessive_gold_tribute_value = {
 	}
 	if = {
 		limit = {
-			scope:tribute_target = {
+			scope:tribute_target ?= {
 				has_any_worst_bad_relationship_with_character_trigger = { CHARACTER = prev }
 			}
 		}
@@ -529,14 +530,14 @@ excessive_gold_tribute_value = {
 	}
 	else_if = {
 		limit = {
-			scope:tribute_target = {
+			scope:tribute_target ?= {
 				has_any_bad_relationship_with_character_trigger = { CHARACTER = prev }
 			}
 		}
 		multiply = 1.25
 	}
 	max = {
-		scope:tribute_target.culture = {
+		scope:tribute_target.culture ?= {
 			if = {
 				limit = {
 					has_cultural_era_or_later = culture_era_late_medieval
@@ -568,7 +569,7 @@ excessive_gold_tribute_value = {
 	}
 	floor = yes
 	if = {
-		limit = { scope:tribute_target = { highest_held_title_tier = tier_hegemony } }
+		limit = { scope:tribute_target ?= { highest_held_title_tier = tier_hegemony } }
 		if = {
 			limit = { primary_title.tier >= tier_empire }
 			min = 250

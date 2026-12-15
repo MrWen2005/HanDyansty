@@ -10,21 +10,32 @@ const justice=defs('common/scripted_effects/WJ_ty_justice_effects.txt');
 const route=defs('common/scripted_effects/WJ_ty_route_effects.txt');
 const native='E:/SteamLibrary/steamapps/common/Crusader Kings III/game/';
 const opinions={...defs(native+'common/opinion_modifiers/00_opinion_modifiers.txt'),...defs('common/opinion_modifiers/WJ_tingyi_opinions.txt'),...defs('common/opinion_modifiers/WJ_inner_court_opinions.txt')};
-const effects={WJ_ty_grant_gratitude:common.WJ_ty_grant_gratitude,WJ_ty_grant_grievance:common.WJ_ty_grant_grievance,WJ_ty_reward_favor:common.WJ_ty_reward_favor,
- WJ_ty_opinion_preview:common.WJ_ty_opinion_preview,WJ_ty_crime_opinions:justice.WJ_ty_crime_opinions,WJ_ty_censure_opinions:official.WJ_ty_censure_opinions,
+const effects={
+ WJ_ty_district_preview_lines:defs('common/scripted_effects/WJ_ty_military_matters_effects.txt').WJ_ty_district_preview_lines,
+ WJ_ty_charge_preview_line:justice.WJ_ty_charge_preview_line,
+ WJ_ty_grant_gratitude:common.WJ_ty_grant_gratitude,WJ_ty_grant_grievance:common.WJ_ty_grant_grievance,WJ_ty_reward_favor:common.WJ_ty_reward_favor,
+ WJ_ty_opinion_preview:common.WJ_ty_opinion_preview,WJ_ty_opinion_preview_lines:common.WJ_ty_opinion_preview_lines,WJ_ty_crime_opinions:justice.WJ_ty_crime_opinions,WJ_ty_censure_opinions:official.WJ_ty_censure_opinions,
  ...peer,WJ_ty_nine_rite_third:official.WJ_ty_nine_rite_third,
  WJ_ty_nine_decline:official.WJ_ty_nine_decline,WJ_ty_nine_expire:official.WJ_ty_nine_expire,
  WJ_ty_official_submit:official.WJ_ty_official_submit,WJ_ty_official_apply:official.WJ_ty_official_apply,
  ...route};
 let r;
 const person=()=>({vars:{},is_alive:true,received:new Map(),prestige:0,influence:0});
+effects.WJ_ty_note_recent=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_note_recent;
 r=runner({effects,triggers:{},values:defs('common/script_values/WJ_tingyi_values.txt'),primitives:{
+ is_ai:(c,s,n)=>Boolean(c.is_ai)===(n.value==='yes'),
  WJ_ty_arrest_house_member:c=>!!c.custodyCandidate,
  is_imprisoned_by:(c,s,n,p)=>c.is_imprisoned_by===r.resolve(n.value,c,s,p),
+ has_subject_contract_group:()=>false,
  WJ_ty_nine_offer_valid:()=>true,WJ_ty_official_ready:()=>true,WJ_ty_execute_valid:()=>true,
  WJ_has_entry_road_trigger:(c,s,n)=>!!c.entryRoad===(n.value==='yes'),
  WJ_ty_official_disbarred:(c,s,n)=>!!c.disbarred===(n.value==='yes'),
 },onEffect(n,c,s,p){
+ if(n.key==='every_player'&&n.children.some(x=>x.key==='trigger_event'&&x.value==='WJ_ty_peerage.6')){
+  // Only the emperor is a player in this notification fixture.
+  r.execute(n.children.filter(x=>x.key!=='limit'),s.wj_ty_emperor,s,p);return true;
+ }
+ if(n.key==='trigger_event'&&n.value==='WJ_ty_peerage.6'){c.peerNotice=n.value;return true;}
  if(n.key==='create_character_memory')return true; // Native memory storage is outside opinion settlement.
 
  if(n.key==='add_opinion'){
@@ -107,7 +118,7 @@ for(const mixed of [false,true])for(const contractFails of [false,true]){
  const w=world();Object.assign(w.operator.vars,{wj_ty_route_old_province:3,wj_ty_route_new_province:3,
   wj_ty_route_old_salary:2,wj_ty_route_new_salary:mixed?3:2,wj_ty_route_old_treasury:2,wj_ty_route_new_treasury:2,
   wj_ty_route_old_kaifu:0,wj_ty_route_new_kaifu:1});
- Object.assign(w.target,{'vassal_contract_obligation_level:celestial_provinces':3,
+ Object.assign(w.target,{liege:w.crown,'vassal_contract_obligation_level:celestial_provinces':3,
   'vassal_contract_obligation_level:celestial_salary':2,'vassal_contract_obligation_level:celestial_treasury':2,
   'vassal_contract_obligation_level:WJ_kaifu':0});
  w.s.contractFails=contractFails;r.run('WJ_ty_route_submit',w.operator,w.s);

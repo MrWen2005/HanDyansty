@@ -98,11 +98,15 @@ WJ_peer_shihao_bad_record = {
  }
 }
 
+# The text record is optional. The deceased badge also identifies a captured heir.
+WJ_prince_has_memorial = {
+ OR = { has_dead_character_variable = wj_prince_style_label has_trait = WJ_prince_memorial_trait }
+}
 WJ_prince_shihao_receiver = {
  WJ_inner_emperor_trigger = yes
  exists = scope:Taizi
  scope:Taizi = {
-  is_alive = no house = root.house
+  is_alive = no house = prev.house
   NOT = { has_dead_character_variable = wj_prince_shihao_done }
  }
  trigger_if = { limit = { exists = scope:wj_prince_realm } scope:wj_prince_realm.holder = this }
@@ -112,6 +116,6 @@ WJ_prince_shihao_valid = {
  this = scope:wj_prince_patron
  scope:wj_peer_deceased = {
   this = scope:Taizi
-  has_dead_character_variable = wj_prince_style_label
+  WJ_prince_has_memorial = yes
  }
 }

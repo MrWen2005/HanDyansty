@@ -279,7 +279,7 @@ hd_550_regency_effect = {
 		scope:hd_550_rg_emp = {
 			if = {
 				limit = { has_diarchy_type = grand_secretariat diarch ?= scope:hd_550_rg }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 			}
 		}
 		# 终身辅政锁：天子罢免后自动补回（hd_dc_kit_ten_regent_watch）
@@ -370,7 +370,7 @@ hd_550_set_regent_effect = {
 				}
 				if = {
 					limit = { diarch ?= $REGENT$ }
-					set_diarchy_swing = 100
+					set_diarchy_swing = 60
 					debug_log = "HD_550 REGENT $KEY$ OK"
 				}
 				else = { debug_log = "HD_550 REGENT $KEY$ BAD" }

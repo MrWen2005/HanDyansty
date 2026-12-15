@@ -99,11 +99,11 @@ hd_land_law_jingtian = {
 		legitimacy_level >= 3
 	}
 
-	# 三倍于普通郡国制法律，天子也要付
+	# 汉廷通过国事办理，其他独立朝廷仍为三倍。
 	pass_cost = {
 		prestige = {
-			value = admin_law_prestige_cost
-			multiply = 3
+			if = { limit = { has_title = title:h_china } value = 0 }
+			else = { value = admin_law_prestige_cost multiply = 3 }
 		}
 	}
 

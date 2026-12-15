@@ -8,6 +8,7 @@ const actions = defs('common/on_action/WJ_tianjia_miaoshi_on_actions.txt');
 const events = defs('events/WJ_tianjia_miaoshi_events.txt');
 const effects = {
   ...defs('common/scripted_effects/WJ_tianjia_miaoshi_effects.txt'),
+  ...defs('common/scripted_effects/WJ_name_memorial_storage.txt'),
   ...defs('common/scripted_effects/WJ_abdication_effects.txt'),
   ...defs('common/scripted_effects/WJ_realm_memorial_effects.txt'),
 };
@@ -77,10 +78,12 @@ const engine = runner({
     else if (node.key === 'give_nickname') {
       target.nickname = node.value === 'WJ_realm_frozen_name' ? target.vars.wj_realm_source_title.name : node.value;
     } else if (node.key === 'death') {
+      if (target.firstName && scopes.wj_miaoshi_name_author?.deferLabel) return true;
       target.is_alive = false;
       target.vars = {};
     } else if (node.key === 'make_unprunable') {
       assert.equal(target.is_alive, false);
+      target.pinned = true;
     } else if (node.key === 'set_dead_character_variable') {
       assert.equal(target.is_alive, false);
       const key = one(node, 'name').value;
@@ -99,6 +102,10 @@ const engine = runner({
     } else if (node.key === 'trigger_event') {
       const payload = key => node.children?.find(entry => entry.key === key)?.value;
       const timer = payload('on_action');
+      if (timer === 'WJ_memorial_pin_dead_label') {
+        assert.equal(payload('days'),'1');
+        target.pinDue = true; return true;
+      }
       if (timer && timer.startsWith('WJ_health_')) {
         (target.timers ||= []).push({ id: timer, days: engine.number(one(node, 'days'), target, scopes, args), scopes: { ...scopes } });
         return true;
@@ -277,7 +284,18 @@ for (const [button, ending, key, suffix, stem] of [['a', 1, 'zu', '祖', '文'],
     node.key === 'option' && one(node, 'name').value === 'HuangDi_miaoshi.008.' + button);
   const deceased = { dynasty, is_alive: false, dead: {}, traits: [] };
   chooser.stem = stem;
+  chooser.deferLabel = ending === 2;
   engine.execute([one(option, 'hidden_effect')], chooser, { root: chooser, XianDi: deceased });
+  const label=deceased.dead.wj_miaoshi_custom_name_label;
+  if (chooser.deferLabel) {
+    assert(label.pinDue && label.is_alive && !label.pinned);
+    const timer=defs('common/on_action/WJ_name_memorial_on_actions.txt').WJ_memorial_pin_dead_label;
+    engine.execute(one(timer,'effect').children,label,{root:label});
+    assert(!label.pinned);
+    label.is_alive=false;
+    engine.execute(one(timer,'effect').children,label,{root:label});
+  }
+  assert(label.pinned);
   assert.equal(deceased.dead.wj_miaoshi_custom_ending, ending);
   assert.equal(deceased.nickname, 'Tianzi_miaohao');
   assert.equal(chooser.stem, undefined, 'the draft is cleared only after the first-name snapshot');

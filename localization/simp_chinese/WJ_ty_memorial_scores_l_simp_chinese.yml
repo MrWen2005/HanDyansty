@@ -3,7 +3,7 @@
  WJ_ty_row_seated_chancellor:0 "丞相在席秉政："
  WJ_ty_bd_memorial:0 "上奏者未列朝议"
  WJ_ty_row_memorial:0 "上奏者无席："
- WJ_ty_row_other_reason:0 "[SelectLocalization(EqualTo_CFixedPoint(TopScope.ScriptValue('WJ_ty_row_mode'), '(CFixedPoint)5'), 'WJ_ty_row_prison', Select_CString(EqualTo_CFixedPoint(TopScope.ScriptValue('WJ_ty_row_mode'), '(CFixedPoint)6'), 'WJ_ty_row_case_hook', 'WJ_ty_row_following'))]"
+ WJ_ty_row_other_reason:0 "[SelectLocalization(EqualTo_CFixedPoint(TopScope.ScriptValue('WJ_ty_display_row_mode'), '(CFixedPoint)5'), 'WJ_ty_row_prison', Select_CString(EqualTo_CFixedPoint(TopScope.ScriptValue('WJ_ty_display_row_mode'), '(CFixedPoint)6'), 'WJ_ty_row_case_hook', 'WJ_ty_row_following'))]"
  WJ_ty_row_prison:0 "身在狱中，以缺席计：#P +100#!"
  WJ_ty_row_case_hook:0 "受[hook|E]所制，本议至少支持：#P +25#!"
  WJ_ty_row_following:0 "[TopScope.sCharacter('wj_ty_observer').GetShortUIName]是[TopScope.sCharacter('wj_ty_observer').Custom2('WJ_ty_seated_master', GetPlayer)]的[puppet|E]，态度随其同步"

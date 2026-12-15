@@ -227,7 +227,10 @@ WJ_ty_support_offer_available = {
 }
 # Used only after send: original prices, treasury owner and exact artifact, never a new draft.
 WJ_ty_support_package_valid = {
- save_temporary_scope_value_as = { name = wj_ty_package_id value = scope:wj_ty_support_package }
+ trigger_if = { limit = { exists = scope:wj_ty_package_id }
+  scope:wj_ty_package_id = scope:wj_ty_support_package
+ }
+ trigger_else = { save_temporary_scope_value_as = { name = wj_ty_package_id value = scope:wj_ty_support_package } }
  save_temporary_scope_value_as = { name = wj_ty_package_gain value = scope:wj_ty_support_gain }
  WJ_ty_support_package_not_paid = yes
  WJ_ty_support_package_recipient_valid = yes

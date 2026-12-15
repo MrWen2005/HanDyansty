@@ -1,10 +1,29 @@
 ﻿# Read-only deceased identity; no income, inheritance, source ownership or gameplay bonuses.
+WJ_prince_memorial_trait = {
+ category = fame
+ flag = WJ_trait_use_context_name
+ shown_in_ruler_designer = no
+ random_creation = 0
+ name = {
+  first_valid = {
+   triggered_desc = { trigger = { exists = this } desc = WJ_prince_memorial_trait_name }
+   desc = WJ_qin_heir_generic
+  }
+ }
+ desc = WJ_prince_memorial_trait_desc
+ icon = SanGong_Taizi.dds
+}
 WJ_peer_memorial_trait = {
  category = fame
  flag = WJ_peer_memorial_name
  shown_in_ruler_designer = no
  random_creation = 0
- name = WJ_peer_memorial_trait_name
+ name = {
+  first_valid = {
+   triggered_desc = { trigger = { exists = this } desc = WJ_peer_memorial_trait_name }
+   desc = WJ_peerage_trait
+  }
+ }
  desc = WJ_peer_memorial_trait_desc
  icon = {
   first_valid = {

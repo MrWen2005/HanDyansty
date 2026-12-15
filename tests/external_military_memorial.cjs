@@ -6,6 +6,7 @@ const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=f=>byName(parse(read(f))),walk=n=>[n,...(n.children||[]).flatMap(walk)];
 const triggers={...defs('common/scripted_triggers/WJ_military_rank_names.txt'),...defs('common/scripted_triggers/WJ_military_rank_workflow.txt')};
 Object.assign(triggers,defs('common/scripted_triggers/WJ_military_rank_starting.txt'));
+Object.assign(triggers,defs('common/scripted_triggers/hd_baiguan_triggers.txt'));
 const nativeZW=defs('common/scripted_triggers/WJ_zhongwai_triggers.txt');triggers.WJ_zw_valid=nativeZW.WJ_zw_valid;triggers.WJ_zw_retention=nativeZW.WJ_zw_retention;triggers.WJ_dasima_retention_trigger=defs('common/scripted_triggers/WJ_inner_court_triggers.txt').WJ_dasima_retention_trigger;
 const effects={...defs('common/scripted_effects/WJ_military_rank_names.txt'),...defs('common/scripted_effects/WJ_military_rank_workflow.txt')};
 Object.assign(effects,defs('common/scripted_effects/hd_court_stance_effects.txt'));
@@ -38,7 +39,9 @@ e=runner({triggers,effects,values,primitives:{
  WJ_contract_sanjie_visible_trigger:c=>c.contracts.includes('celestial_province_military'),
  WJ_mr_starting_eligible:()=>false,
  WJ_inner_emperor_trigger:c=>c.highest_held_title_tier>=5&&c.is_independent_ruler&&c.governmentFlags.includes('government_is_celestial'),
- is_vassal_or_below_of:(c,s,n,p)=>c.top_liege===e.resolve(n.value,c,s,p)&&c!==c.top_liege,
+ any_de_jure_county:c=>!!c.counties,
+ target_is_de_jure_liege_or_above:(c,s,n,p)=>c.deJure===e.resolve(n.value,c,s,p),
+ is_vassal_or_below_of:(c,s,n,p)=>{const lord=e.resolve(n.value,c,s,p);for(let v=c.liege;v;v=v.liege)if(v===lord)return true;return c.top_liege===lord&&c!==lord;},
  WJ_zw_not_superseded:c=>!c.top_liege.vars.wj_zw_holder||c===c.top_liege.vars.wj_zw_holder,
  has_trait:(c,s,n)=>c.traits.includes(n.value),
  has_trait_xp:()=>false,
@@ -83,7 +86,7 @@ function person(tier=4,independent=true){
  const c={is_alive:true,is_landed:true,is_ruler:true,is_ai:false,is_independent_ruler:independent,highest_held_title_tier:tier,
   governmentFlags:['government_is_celestial'],contracts:[],flags:[],traits:[],vars:{},descendants:[],tributaries:[],events:[],submissions:[],opinions:[],hooks:[],toasts:[],officeCalls:0,gold:100,treasury:0,prestige:100,influence:100,allies:[],usableHooks:[],enemies:[]};
  Object.defineProperty(c,'title:h_china',{get:()=>hanTitle});
- c.primary_title={tier,holder:c};c.titles=[c.primary_title];c.top_liege=c;c.capital_county={title_province:{regions:['wj_jh_east_region']}};return c;
+ c.tgp_has_minister_title=false;c.primary_title={tier,holder:c,is_noble_family_title:false,tgp_is_minister_title:false,is_landless_type_title:false,vars:{},counties:true};c.titles=[c.primary_title];c.top_liege=c;c.capital_county={title_province:{regions:['wj_jh_east_region']}};return c;
 }
 function setup(){delete globalVars.count;const crown=person(6),a=person(3),b=person(4);hanTitle=crown.primary_title;b.is_ai=true;a.suzerain=b.suzerain=crown;crown.tributaries=[a,b];const s={actor:a,recipient:b,root:a,current_date:0};for(const f of ['offer_gold','offer_prestige','offer_influence','offer_hook','ask_gold','ask_prestige','ask_influence','use_hook'])s['wj_mr_'+f]=false;return{crown,a,b,s};}
 const run=(key,c,s,p)=>e.run(key,c,s,p),valid=(key,c,s)=>e.check(triggers[key].children,c,s);
@@ -97,7 +100,7 @@ function prepare(x,kind=2){
  assert(e.check(one(def,'can_send').children,x.a,x.s));
  e.execute(one(def,'on_accept').children,x.a,x.s);return c;
 }
-function choose(x,c){c.vars.WJ_mr_choice=1;run('WJ_mr_finish_choice',c,x.s);}
+function choose(x,c,choice=1){c.vars.WJ_mr_choice=choice;run('WJ_mr_finish_choice',c,x.s);}
 function approvalScopes(x,c){const reviewer=c.vars.WJ_mr_reviewer,event=reviewer.events.findLast(v=>v.id==='WJ_mr.2'&&v.scopes.WJ_mr_target===c&&v.scopes.WJ_mr_serial===c.vars.WJ_mr_serial);assert(event,'choice must automatically deliver the approval letter');assert.equal(c.vars.WJ_mr_phase,2);assert.equal(x.a.submissions.length,0,'no second interaction window or run_interaction');return event.scopes;}
 
 
@@ -192,12 +195,12 @@ x=setup();let ms=ministers(x);assert(!e.check(one(interactions.WJ_mr_external_se
  e.execute(one(interactions.WJ_mr_external_self,'redirect').children,x.a,q);assert.equal(q.recipient,ms.zw);
  assert.equal(e.number(values.WJ_mr_external_opinion,x.a,q),40);
 }
-ms.zw.traits=[];let q={...x.s,recipient:x.crown};e.execute(one(interactions.WJ_mr_external_self,'redirect').children,x.a,q);assert.equal(q.recipient,ms.dasima);assert(e.check(triggers.WJ_mr_external_handler.children,ms.dasima,q));assert(!e.check(triggers.WJ_mr_external_handler.children,x.crown,q));
+ms.zw.traits=[];let q={...x.s,recipient:x.crown};e.execute(one(interactions.WJ_mr_external_self,'redirect').children,x.a,q);assert.equal(q.recipient,ms.dasima);assert(e.check(triggers.WJ_mr_external_handler.children,ms.dasima,q,{CROWN:x.crown}));assert(!e.check(triggers.WJ_mr_external_handler.children,x.crown,q,{CROWN:x.crown}));
 // Real dasima can receive and approve a petition; stale role changes invalidate it rather than silently changing the payee.
 x=setup();ms=ministers(x);ms.zw.traits=[];b=prepare(x);assert.equal(b.vars.WJ_mr_reviewer,ms.dasima);choose(x,b);submitted=approvalScopes(x,b);run('WJ_mr_commit',b,submitted);assert(b.traits.includes('WJ_mr_jiangjun_zhengdong'));
 x=setup();ms=ministers(x);ms.zw.traits=[];b=prepare(x);ms.dasima.vars.wj_dasima_emperor=person(6);assert(!valid('WJ_mr_pending_valid',b,x.s));q={...x.s,recipient:x.crown};e.execute(one(interactions.WJ_mr_external_self,'redirect').children,x.a,q);assert.equal(q.recipient,x.crown);
-// Visibility is broad; cooldown and missing tribute disable the existing entries.
-x=setup();x.a.vars.WJ_mr_external_self_cooldown=1;x.s.recipient=x.crown;assert(e.check(one(interactions.WJ_mr_external_self,'is_shown').children,x.a,x.s));assert(!e.check(one(interactions.WJ_mr_external_self,'is_valid').children,x.a,x.s));delete x.a.vars.WJ_mr_external_self_cooldown;x.b.suzerain=foreignCourt;assert(e.check(one(interactions.WJ_mr_external_other,'is_shown').children,x.a,{...x.s,recipient:x.b}));assert(!e.check(one(interactions.WJ_mr_external_other,'is_valid').children,x.a,{...x.s,recipient:x.b}));
+// Cooldown stays visible. Petitioners and candidates must serve the same court.
+x=setup();x.a.vars.WJ_mr_external_self_cooldown=1;x.s.recipient=x.crown;assert(e.check(one(interactions.WJ_mr_external_self,'is_shown').children,x.a,x.s));assert(!e.check(one(interactions.WJ_mr_external_self,'is_valid').children,x.a,x.s));delete x.a.vars.WJ_mr_external_self_cooldown;x.b.suzerain=foreignCourt;assert(!e.check(one(interactions.WJ_mr_external_other,'is_shown').children,x.a,{...x.s,recipient:x.b}));assert(!e.check(one(interactions.WJ_mr_external_other,'is_valid').children,x.a,{...x.s,recipient:x.b}));
 const terms=walk(effects.WJ_mr_external_terms_effect);assert(!terms.some(n=>n.key==='add_gold'&&Number(n.value)<0));assert.equal(terms.filter(n=>n.key==='pay_short_term_gold').length,1);
 for(const def of ['WJ_mr_external_self','WJ_mr_external_other']){assert(!walk(interactions[def]).some(n=>n.key==='ai_potential'));assert.equal(one(one(interactions[def],'is_valid'),'WJ_mr_external_subjects_valid').value,'yes');assert(!interactions[def].children.some(n=>n.key==='is_valid_showing_failures_only'));}
 for(const source of [interactions.WJ_mr_external_self,interactions.WJ_mr_external_other,...Object.values(triggers)])assert(!walk(source).some(n=>n.key==='custom_description'&&n.children?.some(c=>c.key==='text'&&c.value?.startsWith('WJ_mr_external_'))),'external conditions must use explicit tooltip keys, not generated negative perspectives');
@@ -208,7 +211,7 @@ for(const tree of [effects.WJ_mr_external_terms_effect,values.WJ_mr_external_sco
 // Preparation only previews the same reward body used at actual successful commitment.
 assert(walk(effects.WJ_mr_external_prepare_preview).some(n=>n.key==='WJ_mr_external_recommendation_reward'));assert(walk(effects.WJ_mr_commit).some(n=>n.key==='WJ_mr_external_recommendation_reward'));
 for(const name of ['WJ_mr_external_self','WJ_mr_external_other'])assert(walk(one(interactions[name],'on_accept')).some(n=>n.key==='show_as_tooltip'&&walk(n).some(c=>c.key==='WJ_mr_external_prepare_preview')));
-const cn=read('localization/simp_chinese/mechanisms/WJ_military_and_districts_l_simp_chinese.yml');assert(cn.includes("为[WJ_mr_target.Custom('WJ_GetLinkedUIName')]拟定军职后，交给朝廷裁定。"));
+const cn=read('localization/simp_chinese/mechanisms/WJ_military_and_districts_l_simp_chinese.yml');assert(cn.includes("为[WJ_mr_target.Custom('WJ_GetLinkedUIName')]拟定军职后，交给朝廷裁定"));
 assert(read('gui/WJ_mufu_recruit_ui.gui').includes("Localize('WJ_mr_external_options')), '(int32)2'"));
 // Redirect must not leak self-petition into an unrelated ruler's right-click menu.
 x=setup();q={...x.s,recipient:x.b};assert(!e.check(one(interactions.WJ_mr_external_self,'is_shown').children,x.a,q));e.execute(one(interactions.WJ_mr_external_self,'redirect').children,x.a,q);assert(!e.check(one(interactions.WJ_mr_external_self,'is_shown').children,x.a,q));
@@ -283,7 +286,7 @@ for(const actorKind of ['emperor','regent']){
  const originalTarget=menu.recipient;for(const name of ['WJ_mr_external_self','WJ_mr_external_other'])e.execute(one(interactions[name],'redirect').children,courtActor,menu);
  assert.equal(menu.actor,courtActor);assert.equal(menu.recipient,originalTarget);assert.equal(menu.secondary_recipient,undefined);assert.equal(menu.WJ_mr_target,undefined);assert(e.check(one(grant,'is_shown').children,courtActor,menu));
  // Replay the former unconditional body: it changed the same clicked target to the court handler.
- const unguarded={...x.s,actor:courtActor,recipient:x.b};const nativeRedirect=one(one(interactions.WJ_mr_external_self,'redirect'),'if');e.execute(nativeRedirect.children.filter(n=>n.key!=='limit'),courtActor,unguarded);assert.notEqual(unguarded.recipient,x.b);assert(!e.check(one(grant,'is_shown').children,courtActor,unguarded));
+ courtActor.suzerain=x.crown;const unguarded={...x.s,actor:courtActor,recipient:x.b};const nativeRedirect=one(one(interactions.WJ_mr_external_self,'redirect'),'if');e.execute(nativeRedirect.children.filter(n=>n.key!=='limit'),courtActor,unguarded);assert.notEqual(unguarded.recipient,x.b);assert(!e.check(one(grant,'is_shown').children,courtActor,unguarded));
 }
 // Existing court stance scores stay unchanged; all reason lines now print the native signed VALUE.
 const grantAcceptance=one(grant,'ai_accept');for(const [stance,expected]of [['zunhan',100],['moni',-60],['none',0]])for(const ranked of [false,true]){
@@ -292,14 +295,17 @@ const grantAcceptance=one(grant,'ai_accept');for(const [stance,expected]of [['zu
 assert.equal(one(one(grantAcceptance,'opinion_modifier'),'desc').value,'hd_court_rank_reason_opinion');assert.equal(one(one(grantAcceptance,'opinion_modifier'),'multiplier').value,'0.5');
 for(const file of ['localization/simp_chinese/hd_court_l_simp_chinese.yml','localization/english/zz_tr_hd_court_l_english.yml']){const source=read(file);assert(source.startsWith('\ufeff'));const lines=source.split(/\r?\n/);const reasonLines=lines.filter(l=>/^ hd_court_reason_/.test(l));assert(reasonLines.some(l=>l.startsWith(' hd_court_reason_moni:')));for(const line of reasonLines)assert(line.includes('$VALUE|=+0$'),line);assert.equal(lines.filter(l=>l.startsWith(' hd_court_rank_no_zhongwai_tt:')).length,1);}
 assert.equal(one(one(grant,'is_valid'),'hd_court_rank_grant_valid_trigger').value,'yes');assert(!grant.children.some(n=>['is_valid_showing_failures_only','can_send'].includes(n.key)));assert(walk(triggers.hd_court_rank_grant_valid_trigger).some(n=>n.key==='hd_court_rank_no_zhongwai_trigger'));assert(walk(triggers.hd_court_rank_no_zhongwai_trigger).some(n=>n.key==='text'&&n.value==='hd_court_rank_no_zhongwai_tt'));
-// Broad menus advertise the existing tributary mechanics; they never relax actual processing.
+// No eligible suzerain or cross-court target: hide. Other failures still show their reason.
 for(const mode of ['no_requester_tribute','wrong_requester_suzerain','low_requester_tier','cooldown','pending'])for(const kind of ['self','other']){
  x=setup();if(mode==='no_requester_tribute')delete x.a.suzerain;if(mode==='wrong_requester_suzerain')x.a.suzerain=foreignCourt;if(mode==='low_requester_tier')x.a.primary_title.tier=x.a.highest_held_title_tier=2;
  if(mode==='cooldown'){if(kind==='self')x.a.vars.WJ_mr_external_self_cooldown=1;else{x.a.lists||={};x.a.lists.WJ_mr_external_other_recent=[x.b];}}if(mode==='pending')(kind==='self'?x.a:x.b).vars.WJ_mr_asker=person();
- const def=interactions['WJ_mr_external_'+kind],sc={...x.s,recipient:kind==='self'?x.crown:x.b};assert(e.check(one(def,'is_available').children,x.a,{}),kind+' display availability '+mode);assert(e.check(one(def,'is_shown').children,x.a,sc));assert(!e.check(one(def,'is_valid').children,x.a,sc),kind+' disabled '+mode);
+ const def=interactions['WJ_mr_external_'+kind],sc={...x.s,recipient:kind==='self'?x.crown:x.b};const visible=!['no_requester_tribute','wrong_requester_suzerain'].includes(mode);
+ assert.equal(e.check(one(def,'is_available').children,x.a,{}),mode!=='no_requester_tribute',kind+' availability '+mode);
+ assert.equal(e.check(one(def,'is_shown').children,x.a,sc),visible,kind+' visibility '+mode);
+ assert(!e.check(one(def,'is_valid').children,x.a,sc),kind+' disabled '+mode);
  const original=sc.recipient;e.execute(one(def,'redirect').children,x.a,sc);assert.equal(sc.recipient,original,'disabled menu cannot redirect or set up a request');e.execute(one(def,'on_accept').children,x.a,sc);assert.equal(x.a.gold,100);assert.equal(x.b.gold,100);assert.equal(x.crown.gold,100);assert.equal(x.a.events.length,0);assert.equal(x.b.events.length,0);
 }
-x=setup();delete x.b.suzerain;let sc={...x.s,recipient:x.b};assert(e.check(one(interactions.WJ_mr_external_other,'is_shown').children,x.a,sc));assert(!e.check(one(interactions.WJ_mr_external_other,'is_valid').children,x.a,sc));assert.equal(sc.WJ_mr_target,x.b,'raw non-tributary beneficiary must not turn into the requester');assert.equal(sc.recipient,x.b);
+x=setup();delete x.b.suzerain;let sc={...x.s,recipient:x.b};assert(!e.check(one(interactions.WJ_mr_external_other,'is_shown').children,x.a,sc));assert(!e.check(one(interactions.WJ_mr_external_other,'is_valid').children,x.a,sc));assert.equal(sc.recipient,x.b);
 for(const tier of [1,2,3,4,5,6]){x=setup();x.a.primary_title.tier=x.a.highest_held_title_tier=tier;assert.equal(e.check(one(interactions.WJ_mr_external_self,'is_available').children,x.a,{}),tier<5);assert.equal(e.check(one(interactions.WJ_mr_external_other,'is_shown').children,x.a,{...x.s,recipient:x.b}),tier<5);}
 for(const alter of [z=>z.is_independent_ruler=false,z=>z.governmentFlags=[]]){x=setup();alter(x.a);assert(!e.check(one(interactions.WJ_mr_external_self,'is_available').children,x.a,{}));assert(!e.check(one(interactions.WJ_mr_external_other,'is_available').children,x.a,{}));}
 for(const tier of [5,6]){x=courtSetup();x.b.primary_title.tier=x.b.highest_held_title_tier=tier;assert(grantCheck('is_shown',x.crown,x.b),'independent celestial ruler stays visible regardless of rank');assert(!grantCheck('is_valid',x.crown,x.b));assert(!grantCanSend(x.crown,x.b));}
@@ -312,8 +318,8 @@ for(const kind of ['self','other']){
  x=setup();x.a.top_liege=x.a.liege=x.crown;const def=interactions['WJ_mr_external_'+kind],sc={...x.s,recipient:kind==='self'?x.crown:x.b};assert.equal(x.a.is_independent_ruler,true);assert(!e.check(one(def,'is_available').children,x.a,{}));assert(!e.check(one(def,'is_shown').children,x.a,sc));assert(!e.check(one(def,'is_valid').children,x.a,sc));assert(!e.check(one(def,'can_send').children,x.a,sc));e.execute(one(def,'on_accept').children,x.a,sc);assert.equal(x.a.events.length,0);assert.equal(x.b.events.length,0);assert.equal(x.a.gold,100);
 }
 x=courtSetup();x.b.top_liege=x.b.liege=x.crown;let badTarget={...x.s,recipient:x.b};assert.equal(x.b.is_independent_ruler,true);assert(!e.check(one(interactions.WJ_mr_external_other,'is_shown').children,x.a,badTarget));assert(!e.check(one(interactions.WJ_mr_external_other,'is_valid').children,x.a,badTarget));assert(!grantCheck('is_shown',x.crown,x.b));assert(!grantCheck('is_valid',x.crown,x.b));assert(!grantCanSend(x.crown,x.b));e.execute(one(grant,'on_accept').children,x.crown,{actor:x.crown,recipient:x.b});assert.equal(x.b.traits.length,0);assert.equal(x.b.gold,300);assert.equal(x.crown.gold,100);
-// Shown but unqualified entries must fail the explicit native gate as well as send/execution.
-for(const kind of ['self','other']){x=setup();delete x.a.suzerain;const def=interactions['WJ_mr_external_'+kind],sc={...x.s,recipient:kind==='self'?x.crown:x.b};assert(e.check(one(def,'is_shown').children,x.a,sc));assert(!e.check(one(def,'is_valid').children,x.a,sc));assert(!e.check(one(def,'can_send').children,x.a,sc));}
+// A missing suzerain must fail the raw menu, explicit native gate and send gate.
+for(const kind of ['self','other']){x=setup();delete x.a.suzerain;const def=interactions['WJ_mr_external_'+kind],sc={...x.s,recipient:kind==='self'?x.crown:x.b};assert(!e.check(one(def,'is_shown').children,x.a,sc));assert(!e.check(one(def,'is_valid').children,x.a,sc));assert(!e.check(one(def,'can_send').children,x.a,sc));}
 // An open external draft cannot outlive the requester government or empire-tier boundary.
 for(const kind of ['self','other'])for(const change of [a=>a.governmentFlags=[],a=>{a.primary_title.tier=a.highest_held_title_tier=5;}]){
  x=setup();const def=interactions['WJ_mr_external_'+kind],sc={...x.s,recipient:kind==='self'?x.crown:x.b};e.execute(one(def,'redirect').children,x.a,sc);assert(e.check(one(def,'is_valid').children,x.a,sc));change(x.a);assert(!e.check(one(def,'is_valid').children,x.a,sc));assert(!e.check(one(def,'can_send').children,x.a,sc));e.execute(one(def,'on_accept').children,x.a,sc);assert.equal(x.a.events.length,0);assert.equal(x.b.events.length,0);assert.equal(x.a.gold,100);
@@ -508,6 +514,113 @@ for(const realmKind of ['independent_empire','han_hegemony']){
  e.execute(one(interactions.WJ_mr_propose,'on_accept').children,sovereign,initial);const picker=sovereign.events.find(v=>v.id==='WJ_mr.1');assert(picker);e.execute(cancel.children.filter(n=>!['name','trigger','ai_chance','add_internal_flag','is_cancel_option'].includes(n.key)),sovereign,picker.scopes);assert.equal(b.vars.WJ_mr_asker,undefined);assert.equal(b.traits.length,0);assert.equal(sovereign.gold,100);assert.equal(sovereign.prestige,100);assert.equal(b.gold,100);assert(!sovereign.listExpiry);assert.equal(globalVars.count,undefined);
 }
 console.log('PASS independent empire / Han hegemony internal grant and request, player and AI, original confirmation/approval/cancel, realm ownership and no external cost/cooldown/reward leakage.');
+// A real non-Han hegemony must supply the preview, reviewer, rank quota and final realm.
+for(const kind of [1,2])for(const route of ['sovereign','dasima','zhongwai']){
+ x=setup();const han=x.crown;
+ x.crown=person(6);x.a.suzerain=x.b.suzerain=x.crown;x.crown.tributaries=[x.a,x.b];han.tributaries=[];
+ const offices=route==='sovereign'?null:ministers(x);
+ if(route==='dasima')offices.zw.traits=[];
+ const reviewer=offices?(route==='dasima'?offices.dasima:offices.zw):x.crown;
+ assert(!e.check(one(interactions.WJ_mr_external_self,'is_shown').children,x.a,{...x.s,recipient:han}));
+ if(kind===1)hanTitle.holder=undefined;
+ if(kind===2)han.descendants=[Object.assign(person(4,false),{traits:['WJ_mr_jiangjun_zhengdong']})];
+ b=prepare(x,kind);assert.equal(b.vars.WJ_mr_reviewer,reviewer);assert.equal(b.vars.WJ_mr_realm,x.crown.primary_title);
+ choose(x,b,kind===1?49:1);submitted=approvalScopes(x,b);run('WJ_mr_commit',b,submitted);
+ if(kind===1)acceptExistingSelfOffer(b);
+ assert.equal(b.traits.length,1);assert.equal(b.vars.WJ_mr_award_realm,x.crown.primary_title);
+ assert.equal(han.events.length,0);assert.equal(globalVars.count,undefined);
+}
+for(const disqualify of [r=>r.governmentFlags=[],r=>r.is_independent_ruler=false,r=>r.top_liege=person(6),r=>r.highest_held_title_tier=r.primary_title.tier=5]){
+ x=setup();disqualify(x.crown);
+ for(const entry of [interactions.WJ_mr_external_self,interactions.WJ_mr_external_other]){
+  const sc={...x.s,recipient:entry===interactions.WJ_mr_external_self?x.crown:x.b};
+  for(const k of ['is_available','is_shown','is_valid','can_send'])assert(!e.check(one(entry,k).children,x.a,k==='is_available'?{}:sc),k);
+ }
+}
+x=setup();x.s.wj_mr_offer_gold=true;x.a.gold=300;b=prepare(x);choose(x,b);submitted=approvalScopes(x,b);
+x.a.suzerain=x.b.suzerain=person(6);run('WJ_mr_commit',b,submitted);
+assert.equal(b.traits.length,0);assert.equal(x.a.gold,300);assert.equal(b.vars.WJ_mr_asker,undefined);
+console.log('PASS actual suzerain, no Han holder, all three reviewers, split courts, change of allegiance before approval.');
+
+// This block uses production government, coronation, office and contract triggers.
+for(const file of ['WJ_contract_privilege_triggers','WJ_han_jin_office_triggers','WJ_inner_court_triggers','WJ_zhongwai_triggers','zz_WJ_chinese_coronation_triggers']){
+ const imported=defs('common/scripted_triggers/'+file+'.txt');
+ for(const [name,node] of Object.entries(imported))if(/^(WJ_contract_|WJ_has_celestial_province_contract_trigger|WJ_inner_emperor_trigger|WJ_zw_|WJ_cr_)/.test(name))triggers[name]=node;
+}
+function officer(liege,tier=2,contract='celestial_province_military'){
+ const c=person(tier,false);c.liege=liege;c.top_liege=liege.top_liege;c.top_liege.descendants.push(c);
+ c.contracts=[contract];return c;
+}
+const propose=interactions.WJ_mr_propose,request=interactions.WJ_mr_request;
+function menu(entry,actor,recipient){
+ const s={root:actor,actor,recipient,current_date:0};
+ return e.check(one(entry,'is_available').children,actor,{root:actor})&&
+  ['is_shown','is_valid_showing_failures_only'].every(k=>e.check(one(entry,k).children,actor,s));
+}
+for(const tier of [2,3,4,5,6])for(const tributary of [false,true]){
+ x=setup();const lord=person(tier);if(tributary)lord.suzerain=x.crown;
+ const vassal=officer(lord);
+ assert.equal(menu(propose,lord,vassal),tier>=4);
+ assert.equal(menu(request,vassal,lord),tier>=4);
+ assert(!menu(propose,lord,officer(lord,2,'celestial_province_standard')));
+ assert(!menu(propose,lord,officer(x.crown)));
+ if(tier>=4)assert(menu(propose,lord,officer(officer(lord,3))));
+}
+for(const tier of [2,3,4,5])for(const flag of ['celestial_province_standard','celestial_province_military','celestial_province_protectorate','hd_warlord','WJ_celestial_province_sili']){
+ x=setup();const gov=officer(x.crown,tier,flag),member=officer(gov),authorized=tier>=4&&flag!=='celestial_province_standard';
+ if(!authorized)gov.traits=['WJ_mr_jiangjun_zhengdong'];
+ assert.equal(menu(propose,gov,member),authorized,flag+' '+tier);
+ assert.equal(menu(request,member,gov),authorized);
+ assert(!menu(propose,gov,officer(x.crown)));
+ if(authorized){
+  e.execute(one(propose,'on_accept').children,gov,{root:gov,actor:gov,recipient:member});
+  assert(valid('WJ_mr_pending_valid',member,{}));gov.contracts=['celestial_province_standard'];
+  assert(!valid('WJ_mr_pending_valid',member,{}));
+ }
+}
+// An independent king can grant through a duke. The duke cannot grant or review.
+for(const pledged of [false,true]){
+ x=setup();const lord=person(4),duke=officer(lord,3),member=officer(duke);
+ if(pledged)lord.suzerain=x.crown;
+ assert(menu(propose,lord,member));assert(!menu(propose,duke,member));assert(!menu(request,member,duke));
+ assert(menu(request,member,lord));
+ e.execute(one(propose,'on_accept').children,lord,{root:lord,actor:lord,recipient:member});
+ const picker=lord.events.find(ev=>ev.id==='WJ_mr.1');member.vars.WJ_mr_choice=151;
+ run('WJ_mr_finish_choice',member,picker.scopes);
+ assert.equal(member.traits.length,1);assert.equal(member.vars.WJ_mr_award_realm,lord.primary_title);
+ assert.equal(x.crown.events.length,0);assert.equal(globalVars.count,undefined);
+}
+x=setup();ms=ministers(x);b=officer(x.crown);
+assert(!menu(propose,x.crown,b));assert(menu(propose,ms.zw,b));
+e.execute(one(request,'on_accept').children,b,{root:b,actor:b,recipient:x.crown});
+assert.equal(b.vars.WJ_mr_reviewer,ms.zw);assert(valid('WJ_mr_pending_valid',b,{}));
+// AI officer submits to a player. Test the actual approval event and the direct grant separately.
+for(const tier of [4,5])for(const grantDirectly of [false,true]){
+ x=setup();const lord=person(tier),member=officer(lord);
+ if(tier===5){lord.vars.wj_cr_independent_king=true;assert(valid('WJ_cr_crowned_king',lord,{}));assert(!valid('WJ_inner_emperor_trigger',lord,{}));}
+ member.is_ai=true;assert(menu(propose,lord,member));assert(menu(request,member,lord));
+ if(grantDirectly){
+  e.execute(one(propose,'on_accept').children,lord,{actor:lord,recipient:member,root:lord});
+  const picker=lord.events.find(ev=>ev.id==='WJ_mr.1');member.vars.WJ_mr_choice=151;run('WJ_mr_finish_choice',member,picker.scopes);
+ }else{
+  e.execute(one(request,'on_accept').children,member,{actor:member,recipient:lord,root:member});
+  const send=member.submissions[0];assert.equal(send.kind,'run_interaction');
+  const sc={...send.scopes,actor:member,recipient:lord,root:member,secondary_recipient:member},sub=interactions.WJ_mr_submit;
+  for(const k of ['is_shown','is_valid_showing_failures_only','can_send'])assert(e.check(one(sub,k).children,member,sc));
+  for(const k of ['on_send','on_accept'])e.execute(one(sub,k).children,member,sc);
+  const letter=lord.events.find(ev=>ev.id===(tier===4?'WJ_mr.3':'WJ_mr.2'));assert(letter);
+  const option=defs('events/WJ_military_rank_events.txt')[letter.id].children.find(n=>n.key==='option'&&one(n,'name').value==='WJ_mr_approve');
+  assert(e.check(one(option,'trigger').children,lord,letter.scopes));
+  e.execute(option.children.filter(n=>!['name','trigger','ai_chance'].includes(n.key)),lord,letter.scopes);
+ }
+ assert.equal(member.traits.length,1);assert.equal(member.vars.WJ_mr_award_realm,lord.primary_title);assert.equal(globalVars.count,undefined);
+}
+for(const tier of [3,4]){
+ x=setup();x.a.highest_held_title_tier=x.a.primary_title.tier=tier;
+ const member=officer(x.a),check=()=>assert.equal(menu(propose,x.a,member),tier===4);
+ check();b=prepare(x,1);check();choose(x,b,tier===3?49:1);check();run('WJ_mr_commit',b,approvalScopes(x,b));check();acceptExistingSelfOffer(b);check();
+}
+console.log('PASS kingdom floor, imperial-tier king, direct/indirect officers, AI request letters, contract changes, no temporary authority from petitions.');
 // The old active grant and new self petition still have different native IDs, localization and settlement paths.
 assert.notEqual(one(grant,'desc').value,one(interactions.WJ_mr_external_self,'desc').value);assert(walk(one(grant,'on_accept')).some(n=>n.key==='hd_court_grant_rank_effect'));assert(!walk(one(grant,'on_accept')).some(n=>n.key==='WJ_mr_begin_external'));
-console.log('PASS success-only proposer/beneficiary cooldowns (recommendation 1y, court 5y), no-cost real picker cancellations, other-target/other-proposer/expiry/old-global-marker checks, prestige-loss guard and same-day AI reply metadata; real military contract-reconciliation re-entry without false failure/reward loss, manual player court grants through original rank options and fixed settlement; automatic choice-to-approval without a second interaction; saved contributions survive absent native option scopes, current support/qualification recheck and no-cost failure cleanup; real top-liege independence and explicit native validity, no already-ranked acceptance penalty, unchanged base -50 and unranked +20, initial/below-identity awards only, matching-or-higher stop gate with self exemption and successful replacement-only settlement; broader visible/disabled menus with unchanged processing, non-tributary guidance, original target selection, role interception and rename; actor-only native availability without named scopes, emperor entry visible/disabled with explicit actual-Zhongwai reason, existing stance scores and signed reasons, requester emperor exclusion, treasury-first fixed compensation; positive AI uses scored native reasons, no effect-only scope in automatic reasons, zero-day preparation replies; unchanged emperor/regent menu before/after petition queries, guarded redirects, distinct legacy/self IDs; raw-menu/confirmation lifecycles, ZW > real dasima > crown, direct/emperor convenience entries, native gold transfers; external military: native 2/3-party redirects, 4 giving-only terms and all contribution resources, deterministic -50 support, shared reward preview, active emperor/regent grant without era/geography gates, real Han tribute targets and fixed 150 prestige / recipient-to-granter 150 gold / 30 decaying gratitude, native once-per-reply and cooldown fixtures, actual-court quota, formal cooldown, approval-only settlement, decaying gratitude/alliance/hooks, invalid/serial cleanup, unchanged internal grants and 287 pure-tier prefix cases. Engine rendering NOT_RUN.');
+console.log('PASS success-only proposer/beneficiary cooldowns (recommendation 1y, court 5y), no-cost real picker cancellations, other-target/other-proposer/expiry/old-global-marker checks, prestige-loss guard and same-day AI reply metadata; real military contract-reconciliation re-entry without false failure/reward loss, manual player court grants through original rank options and fixed settlement; automatic choice-to-approval without a second interaction; saved contributions survive absent native option scopes, current support/qualification recheck and no-cost failure cleanup; real top-liege independence and explicit native validity, no already-ranked acceptance penalty, unchanged base -50 and unranked +20, initial/below-identity awards only, matching-or-higher stop gate with self exemption and successful replacement-only settlement; unaffiliated petition menus hidden, cooldown still visible, original target selection, role interception and rename; actor-only native availability without named scopes, emperor entry visible/disabled with explicit actual-Zhongwai reason, existing stance scores and signed reasons, requester emperor exclusion, treasury-first fixed compensation; positive AI uses scored native reasons, no effect-only scope in automatic reasons, zero-day preparation replies; unchanged emperor/regent menu before/after petition queries, guarded redirects, distinct legacy/self IDs; raw-menu/confirmation lifecycles, ZW > real dasima > crown, direct/emperor convenience entries, native gold transfers; external military: native 2/3-party redirects, 4 giving-only terms and all contribution resources, deterministic -50 support, shared reward preview, active emperor/regent grant without era/geography gates, real Han tribute targets and fixed 150 prestige / recipient-to-granter 150 gold / 30 decaying gratitude, native once-per-reply and cooldown fixtures, actual-court quota, formal cooldown, approval-only settlement, decaying gratitude/alliance/hooks, invalid/serial cleanup, unchanged internal grants and 287 pure-tier prefix cases. Engine rendering NOT_RUN.');

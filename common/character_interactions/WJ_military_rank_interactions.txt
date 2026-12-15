@@ -1,7 +1,7 @@
 ﻿WJ_mr_propose = {
  category = interaction_category_vassal icon = icon_soldier_survivor filter_tags = { wj_district_management } use_diplomatic_range = no desc = WJ_mr_propose_desc greeting = positive
  auto_accept = { custom_description = { text = WJ_mr_prepare_accept always = yes } }
- is_available = { is_alive = yes government_has_flag = government_is_celestial OR = { WJ_inner_emperor_trigger = yes WJ_zw_valid = yes has_title = title:e_minister_grand_marshal AND = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } } } }
+ is_available = { WJ_mr_grant_authority = yes }
  is_shown = { WJ_mr_can_propose = yes }
  is_valid_showing_failures_only = { WJ_mr_can_propose = yes scope:recipient = { trigger_if = { limit = { has_variable = WJ_mr_asker } var:WJ_mr_asker = scope:actor var:WJ_mr_phase = 1 } } trigger_if = { limit = { scope:actor = { is_ai = yes } } scope:recipient = { NOT = { custom_description = { text = WJ_failure_26 WJ_mr_suitable = yes } } NOT = { has_variable = WJ_mr_asker } } } }
  on_accept = {
@@ -19,7 +19,7 @@
 WJ_mr_request = {
  category = interaction_category_vassal icon = icon_soldier_survivor filter_tags = { wj_district_management } use_diplomatic_range = no desc = WJ_mr_request_desc greeting = positive
  auto_accept = { custom_description = { text = WJ_mr_prepare_accept always = yes } }
- is_available = { WJ_mr_eligible = yes }
+ is_available = { is_independent_ruler = no WJ_mr_eligible = yes }
  is_shown = { WJ_mr_can_request = yes }
  is_valid_showing_failures_only = { WJ_mr_can_request = yes scope:actor = { trigger_if = { limit = { has_variable = WJ_mr_asker } var:WJ_mr_asker = scope:actor var:WJ_mr_phase = 1 } } trigger_if = { limit = { scope:actor = { is_ai = yes } } scope:actor = { NOT = { custom_description = { text = WJ_failure_26 WJ_mr_suitable = yes } } NOT = { has_variable = WJ_mr_asker } } } }
  on_accept = {
@@ -47,7 +47,7 @@ WJ_mr_submit = {
  on_send = { scope:secondary_recipient = { WJ_mr_restore = yes set_variable = { name = WJ_mr_phase value = 2 } WJ_mr_external_sent = yes } }
  on_accept = { if = { limit = { WJ_mr_event_valid = yes }
   scope:recipient = {
-   if = { limit = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } } trigger_event = WJ_mr.3 }
+   if = { limit = { WJ_mr_local_reviewer = yes } trigger_event = WJ_mr.3 }
    else = { trigger_event = WJ_mr.2 }
   }
  } else = { scope:secondary_recipient ?= { WJ_mr_reply_failure = { REASON = unresolved } } } }
@@ -72,7 +72,7 @@ WJ_mr_external_self = {
  ai_min_reply_days = 0
  ai_max_reply_days = 0
  is_available = {
- WJ_mr_external_visible_subject = yes
+ WJ_mr_external_petitioner = yes
  trigger_if = { limit = { is_ai = yes } WJ_mr_external_requester = yes }
 }
  redirect = {
@@ -80,16 +80,17 @@ WJ_mr_external_self = {
   scope:recipient = { WJ_mr_external_self_entry_target = yes } }
   if = { limit = { NOT = { exists = scope:wj_mr_clicked } } scope:recipient = { save_scope_as = wj_mr_clicked } }
  scope:actor = { save_scope_as = WJ_mr_target }
- if = { limit = { exists = title:h_china.holder } title:h_china.holder = { WJ_mr_find_central_reviewer = yes } scope:WJ_mr_reviewer = { save_scope_as = recipient } }
+  scope:actor.suzerain = { WJ_mr_find_central_reviewer = yes }
+  scope:WJ_mr_reviewer = { save_scope_as = recipient }
  }
  }
  is_shown = {
- scope:actor = { WJ_mr_external_visible_subject = yes }
+ scope:actor = { WJ_mr_external_petitioner = yes }
  trigger_if = { limit = { exists = scope:wj_mr_clicked } scope:wj_mr_clicked = { WJ_mr_external_self_entry_target = yes } }
  trigger_else = { scope:recipient = { WJ_mr_external_self_entry_target = yes } }
  }
  is_valid = {
- scope:actor = { WJ_mr_external_visible_subject = yes }
+ scope:actor = { WJ_mr_external_petitioner = yes }
  trigger_if = { limit = { exists = scope:wj_mr_clicked } scope:wj_mr_clicked = { WJ_mr_external_self_entry_target = yes } }
  trigger_else = { scope:recipient = { WJ_mr_external_self_entry_target = yes } }
   WJ_mr_external_subjects_valid = yes
@@ -128,25 +129,26 @@ WJ_mr_external_other = {
  ai_min_reply_days = 0
  ai_max_reply_days = 0
  is_available = {
- WJ_mr_external_visible_subject = yes
+ WJ_mr_external_petitioner = yes
  trigger_if = { limit = { is_ai = yes } WJ_mr_external_requester = yes }
 }
  redirect = {
  if = { limit = { scope:actor = { WJ_mr_external_requester = yes }
   scope:recipient = { this != scope:actor WJ_mr_external_entry = yes } }
   scope:recipient = { save_scope_as = secondary_recipient save_scope_as = WJ_mr_target }
- if = { limit = { exists = title:h_china.holder } title:h_china.holder = { WJ_mr_find_central_reviewer = yes } scope:WJ_mr_reviewer = { save_scope_as = recipient } }
+  scope:actor.suzerain = { WJ_mr_find_central_reviewer = yes }
+  scope:WJ_mr_reviewer = { save_scope_as = recipient }
  }
  }
  is_shown = {
- scope:actor = { WJ_mr_external_visible_subject = yes }
- trigger_if = { limit = { exists = scope:secondary_recipient } scope:secondary_recipient = { this != scope:actor WJ_mr_external_visible_subject = yes } }
- trigger_else = { scope:recipient = { this != scope:actor WJ_mr_external_visible_subject = yes } }
+ scope:actor = { WJ_mr_external_petitioner = yes }
+ trigger_if = { limit = { exists = scope:secondary_recipient } scope:secondary_recipient = { WJ_mr_external_recommendable = yes } }
+ trigger_else = { scope:recipient = { WJ_mr_external_recommendable = yes } }
  }
  is_valid = {
- scope:actor = { WJ_mr_external_visible_subject = yes }
- trigger_if = { limit = { exists = scope:secondary_recipient } scope:secondary_recipient = { this != scope:actor WJ_mr_external_visible_subject = yes } }
- trigger_else = { scope:recipient = { this != scope:actor WJ_mr_external_visible_subject = yes } }
+ scope:actor = { WJ_mr_external_petitioner = yes }
+ trigger_if = { limit = { exists = scope:secondary_recipient } scope:secondary_recipient = { WJ_mr_external_recommendable = yes } }
+ trigger_else = { scope:recipient = { WJ_mr_external_recommendable = yes } }
   WJ_mr_external_subjects_valid = yes
   }
  can_send = { WJ_mr_external_prepare_valid = yes WJ_mr_external_terms_valid = yes

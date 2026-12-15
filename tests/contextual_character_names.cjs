@@ -6,15 +6,14 @@ const { read, parse, byName, one } = require('./helpers/ck3_effect_harness');
 
 const game = process.env.CK3_GAME || 'E:/SteamLibrary/steamapps/common/Crusader Kings III/game';
 const locales = ['simp_chinese', 'english', 'japanese', 'korean'];
-const fields = {
-  GetUIName: 'WJ_death_named_person',
-  GetShortUIName: 'WJ_death_named_person_short',
-  GetUINamePossessive: 'WJ_death_named_person_possessive',
-};
+// Death data bindings must stay in the native template's context. In-engine,
+// SelectLocalization's second-level strings lost TARGET_CHARACTER and spammed errors.
+const deathName = field => "[Select_CString( And( Not( TARGET_CHARACTER.IsPlayer ), GetScriptedGui('WJ_uses_contextual_character_name').IsShown( GuiScope.SetRoot( TARGET_CHARACTER.MakeScope ).End ) ), TARGET_CHARACTER.Custom('" +
+  (field === 'GetShortUIName' ? 'WJ_GetLinkedCompactUIName' : 'WJ_GetLinkedUIName') + "'), TARGET_CHARACTER." + field + " )]";
 const localizations = file => Object.fromEntries(Array.from(
   read(file).matchAll(/^[ \t]+([\w.]+):\d*\s+"([^\r\n]*)"\s*$/gm), ([, key, text]) => [key, text]
 ));
-const murderName = "[Select_CString( And( Not( TARGET_CHARACTER.IsPlayer ), GetScriptedGui('WJ_uses_contextual_character_name').IsShown( GuiScope.SetRoot( TARGET_CHARACTER.MakeScope ).End ) ), TARGET_CHARACTER.Custom('WJ_GetLinkedUIName'), TARGET_CHARACTER.GetUIName )]";
+const murderName = deathName('GetUIName');
 const getter = /\[TARGET_CHARACTER\.(Get(?:ShortUIName|UIName(?:Possessive)?))\]/g;
 const memoryName = /\[(duel_winner|duel_loser|victim|host)\.(GetTitledFirstName(?:Possessive)?)\]/g;
 const memoryFamily = /^(?:(?:lost|won)_duel_desc|murder_feast_(?:solo_kill|massacre|goh_survivor)_)/;
@@ -41,16 +40,11 @@ for (const locale of locales) {
   const patched = Object.keys(loc).filter(key => key.startsWith('death_'));
   assert.deepEqual(patched, Object.keys(causes).filter(key => causes[key].search(getter) >= 0), 'only named stock reasons change');
   for (const key of patched) {
-    const inlinedKiller = locale === 'simp_chinese' && key === 'death_murder_killer';
-    assert.equal(loc[key], causes[key].replace(getter, (_, field) => inlinedKiller ? murderName : '$' + fields[field] + '$'), key);
+    assert.equal(loc[key], causes[key].replace(getter, (_, field) => deathName(field)), key);
   }
   assert(!Object.hasOwn(loc, 'death_murder'));
   assert(!Object.hasOwn(loc, 'CHARACTER_DEAD_TOOLTIP_HIDE_KILLER'));
-  for (const [field, key] of Object.entries(fields)) {
-    assert.match(loc[key], /Not\( TARGET_CHARACTER.IsPlayer \).*TARGET_CHARACTER.MakeScope/);
-    assert.equal(loc[key + '_native'], '[TARGET_CHARACTER.' + field + ']');
-    assert.match(loc[key + '_linked'], /TARGET_CHARACTER.Custom\('WJ_GetLinked(?:Compact)?UIName'\)/);
-  }
+  assert(!read(file).includes('WJ_death_named_person'), 'no second-level death name binding');
   assert.equal(loc.CHARACTER_FINDER_NAME, '$WJ_UI_NAME_WITH_PLAYER|U$');
   assert.match(loc.WJ_UI_NAME_WITH_PLAYER_VALID, /'WJ_UI_FULL_NAME_VALID', 'WJ_UI_NAME_WITH_PLAYER_NATIVE'/);
   assert.match(loc.CHARACTER_FINDER_NAME_RELATION, /WJ_GetShortUIName.*GetShortUINameNoTooltip.*GetRelationToString/);
@@ -68,8 +62,7 @@ for (const locale of locales) {
 const zh = localizations('localization/simp_chinese/replace/zz_WJ_contextual_character_names_l_simp_chinese.yml');
 const nameFormats = localizations('localization/simp_chinese/replace/WJ_character_name_formats_l_simp_chinese.yml');
 const officeNames = localizations('localization/simp_chinese/custom_localization/WJ_names_l_simp_chinese.yml');
-// Native formats are also requested without a CHARACTER object. The native
-// title flavorization must supply the dynamic office through $TIER$.
+// Native formats can run without CHARACTER. The office is already in the title or the custom name.
 assert.equal(nameFormats.CHARACTER_TITLED_FIRST_NAME, '$TIER$$NAME$');
 assert.equal(nameFormats.CHARACTER_TITLE_NAME, '$TIER$');
 for (const [key, value] of Object.entries(nameFormats)) {
@@ -77,9 +70,12 @@ for (const [key, value] of Object.entries(nameFormats)) {
 }
 const nativeOffices=localizations('localization/simp_chinese/replace/WJ_additional_minister_titles_l_simp_chinese.yml');
 for(const sex of ['male','female']){
- assert.equal(nativeOffices['WJ_cheng_xiang_'+sex], officeNames.WJ_name_chancellor);
- assert.equal(nameFormats.CHARACTER_TITLED_FIRST_NAME.replace('$TIER$',nativeOffices['WJ_cheng_xiang_'+sex]).replace('$NAME$','董卓'),
-  officeNames.WJ_name_chancellor+'董卓');
+ const tier = nativeOffices['WJ_cheng_xiang_'+sex];
+ assert.equal(tier,'');
+ for(const [title,person] of [['相国','董卓'],['丞相','王允']]){
+  const formatted = nameFormats.CHARACTER_NAME.replace('$TITLE$',title).replace('$TIER$',tier).replace('$NAME$',person);
+  assert.equal(formatted,title+'，'+person);
+ }
 }
 assert.equal(officeNames.WJ_name_chancellor.trimEnd(), "[GetTitleByKey('e_WJ_minister_cheng_xiang').GetNameNoTierNoTooltip]");
 assert.equal(nameFormats.CHARACTER_TITLED_FIRST_NAME_DYNASTY_ALWAYS_FIRST, '$TIER$，$DYNASTY$$NAME$');
@@ -94,5 +90,5 @@ for (const [term, suffix] of [['duke', '公'], ['king', '王']]) {
 assert.ok(officeNames.WJ_name_linked_full.includes("[ROOT.Char.GetFirstName][ROOT.Char.Custom('WJ_NameNickname')]"));
 const example = '京兆太守 吕布“飞将”';
 assert.equal(zh.death_murder_killer.replace(murderName, example), '被京兆太守 吕布“飞将”谋杀');
-assert.equal(zh.death_execution_killer.replace('$WJ_death_named_person_possessive$', example), '被京兆太守 吕布“飞将”下令处决');
+assert.equal(zh.death_execution_killer.replace(deathName('GetUINamePossessive'), example), '被京兆太守 吕布“飞将”下令处决');
 console.log('PASS contextual names across death reasons, unmodified hidden killer cases, finder, war and duel/feast memory entry points.');

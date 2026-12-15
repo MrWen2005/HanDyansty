@@ -8672,14 +8672,9 @@ host_dinner_events.3080 = {
 	#cooldown = { years = 5 }
 
 	trigger = {
-		location = {
-			any_character_in_location = {
+		scope:stop_host_scope = {
+			any_courtier = {
 				is_available_ai_adult = yes
-				any_memory = {
-					has_memory_category = positive
-				}
-				this != scope:stop_host_scope
-				this != scope:visiting_liege
 			}
 		}
 	}

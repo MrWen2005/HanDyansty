@@ -7,7 +7,14 @@ const defs=p=>byName(parse(read(p)));
 const effects=Object.assign({},...['WJ_ty_new_matters_ai_effects','WJ_ty_law_matters_effects','WJ_ty_military_matters_effects','WJ_ty_peerage_effects','WJ_real_fief_effects'].map(n=>defs('common/scripted_effects/'+n+'.txt')));
 const triggers={};let r;
 const groups={1:['celestial_bureaucracy_0','celestial_bureaucracy_1','celestial_bureaucracy_2','celestial_bureaucracy_3'],2:['male_only_law','male_preference_law','equal_law','female_preference_law','female_only_law'],3:['grand_chancellor_law','grand_marshal_law','grand_censor_law','WJ_grand_taiwei_law'],4:['top_liege_redirected_to_border_wars_law','top_liege_not_redirected_to_border_wars_law'],5:[0,1,2,3].map(i=>'province_war_law_'+i),6:[0,1,2].map(i=>'province_border_law_'+i),7:[0,1,2,3].map(i=>'celestial_army_liege_law_'+i),8:['candidate_score_merit_law','candidate_score_prestige_law'],9:[0,1,2,3,4,5].map(i=>'celestial_retirement_law_'+i)};
+const proposedLand={de_jure_liege:{}};
 const primitives={
+ WJ_ty_peer_ready:c=>!!c.vars.wj_ty_peer_fief&&(c.vars.wj_ty_tier===6||!!c.vars.wj_ty_peer_land),
+ WJ_gs_unique:()=>true,
+ ai_has_warlike_personality:c=>!!c.warlike,
+ ai_has_cautious_personality:c=>!!c.cautious,
+ situation_current_phase:(c,s,n)=>c.phase===n.value,
+ WJ_ty_ai_regent_can_lower_authority:c=>!!c.regentLower,
  has_trait:(c,s,n)=>c.traits.includes(n.value),
  has_realm_law:(c,s,n)=>c.laws.has(n.value),
  opinion:(c,s,n)=>c.opinion<=Number(one(n,'value').value),
@@ -43,7 +50,9 @@ r=runner({effects,triggers,values:{WJ_ty_manager_index:0},primitives,onEffect(n,
  if(n.key==='WJ_ty_open'){c.vars.wj_ty_emperor=c.top_liege;c.vars.wj_ty_proposer=c;return true;}
  if(n.key==='WJ_ty_ai_lobby_begin'||n.key==='WJ_ty_ai_lobby_commit')return true;
  if(n.key==='WJ_ty_peer_ai_lobby')return true;
- if(n.key==='WJ_ty_peer_submit'){c.filed={...c.vars};return true;}
+ if(n.key==='WJ_ty_peer_choose_land'){c.vars.wj_ty_peer_land=proposedLand;return true;}
+ if(n.key==='WJ_gs_file'){c.filed={...c.vars};return true;}
+ if(n.key==='WJ_rf_expand'){c.expanded=s.wj_rf_choice;delete c.vars.wj_ty_award_author;return true;}
  if(n.key==='WJ_ty_close'){c.closed=true;return true;}
  if(n.key==='random_list'){
   const candidates=n.children.filter(b=>Number.isFinite(Number(b.key))).filter(b=>{
@@ -92,29 +101,50 @@ console.log('PASS '+count+' legal AI law choices, no stale primogeniture, adjace
 for(const action of [5,6])for(const reseat of [false,true]){
  const w=world(),fief={holder:w.actor};w.emperor.needsReseat=reseat;
  Object.assign(w.emperor.vars,{wj_ty_award_author:w.actor,wj_ty_award_target:w.actor,wj_ty_award_action:action,wj_ty_award_form:0,wj_ty_award_fief:fief});
- r.run('WJ_ty_peer_start_ai_award',w.emperor,{...w.s,root:w.emperor});
+ if(action===5)w.emperor.vars.wj_ty_award_land=proposedLand;
+ r.run('WJ_ty_peer_start_award',w.emperor,{...w.s,root:w.emperor});
  assert.equal(w.emperor.vars.wj_ty_award_fief,fief);assert.equal(w.emperor.vars.wj_ty_award_action,action);assert.equal(w.emperor.vars.wj_peer_pending_rank,undefined);
- if(action===5){assert.equal(w.emperor.choiceContext.wj_rf_target,w.actor);assert.equal(w.emperor.choiceContext.wj_rf_fief,fief);assert.equal(w.emperor.choiceContext.wj_rf_stage,reseat?0:2);assert(w.emperor.openedFief);assert.equal(!!w.emperor.collected,reseat);}
+ if(action===5){assert.equal(w.emperor.choiceContext.wj_rf_target,w.actor);assert.equal(w.emperor.choiceContext.wj_rf_fief,fief);assert.equal(w.emperor.choiceContext.wj_rf_stage,reseat?1:2);assert(!w.emperor.openedFief);assert.equal(w.emperor.expanded,proposedLand);}
  else assert.equal(w.actor.event,'WJ_ty_peerage.2','king approval dispatches the existing native promotion event');
 }
-console.log('PASS approved advanced AI awards keep the chosen fief, enter the existing expansion picker or king-promotion event, and never treat actions 5/6 as marquis ranks.');
+console.log('PASS approved advanced AI awards keep the chosen fief, use the proposed expansion land or the king-promotion event, and never treat actions 5/6 as marquis ranks.');
 
 {
- const list=one(effects.WJ_ty_new_ai_consider,'if').children.find(n=>n.key==='random_list');
+ const list=effects.WJ_ty_governance_pick.children.find(n=>n.key==='random_list');
  const amnesty=list.children.find(n=>n.children?.some(c=>c.key==='WJ_ty_amnesty_prepare'));
  const nine=list.children.find(n=>n.children?.some(c=>c.key==='WJ_ty_nine_ai_consider'));
  const blocked=(entry,c,s)=>r.check(one(entry,'modifier').children.filter(n=>n.key!=='factor'),c,s);
- const w=world();Object.assign(w.emperor,{amnestyReady:true,recovery:true,is_at_war:false});w.emperor.traits=['forgiving'];
+ const w=world();Object.assign(w.emperor,{amnestyReady:true,recovery:true,is_at_war:false,portfolio:0});w.emperor.traits=['forgiving'];
  assert(!blocked(amnesty,w.emperor,{root:w.emperor}));
  assert(blocked(amnesty,w.actor,w.s),'non-emperor cannot enter the emperor-only amnesty preset');
  w.emperor.is_at_war=true;assert(blocked(amnesty,w.emperor,{root:w.emperor}));
  w.emperor.nineFunds=true;
  assert(blocked(nine,w.actor,w.s),'the applicant must qualify for personal bestowments');
- w.actor.nineEligible=true;
+ w.actor.portfolio=0;w.actor.nineEligible=true;
  for(const funds of [false,true]){w.emperor.nineFunds=funds;assert.equal(blocked(nine,w.actor,w.s),!funds);}
  w.actor.vars.wj_ty_proposer=w.emperor;
  assert(blocked(nine,w.actor,w.s),'the captured proposer is the one evaluated for the preset');
- assert.equal(nine.key,'3');
+ assert.equal(nine.key,'6'); // Current nine-gifts priority, already present before this audit.
  assert.equal(list.children.find(n=>n.children?.some(c=>c.key==='WJ_ty_succession_ai_consider')).key,'3');
 }
 console.log('PASS combined amnesty and nine-gifts motives require every intended condition.');
+
+// Emperor direction follows native motives; ordinary/regent reform branches above remain separate.
+for(const level of [0,1,2,3]){
+ const w=world(),c=w.emperor;c.vars={wj_ty_emperor:c,wj_ty_proposer:c,wj_ty_new_ai:1};
+ c.laws.add('celestial_bureaucracy_'+level);groups[1].forEach(x=>c.permitted.add(x));
+ r.run('WJ_ty_new_ai_law',c,{root:c},{KIND:1});
+ assert.equal(c.filed?.wj_ty_law_selected,level<3?'flag:celestial_bureaucracy_'+(level+1):undefined);
+ assert.deepEqual([...c.laws],['celestial_bureaucracy_'+level],'a proposal does not enact a law');
+}
+for(const [level,warlike,cautious,expansion,expected] of [
+ [0,true,false,false,3],[0,false,true,false,1],[0,false,false,true,2],
+ [0,false,false,false,undefined],[2,false,true,false,undefined],[3,true,true,true,undefined]
+]){
+ const w=world(),c=w.emperor;c.vars={wj_ty_emperor:c,wj_ty_proposer:c,wj_ty_new_ai:1};
+ Object.assign(c,{warlike,cautious});c.laws.add('celestial_army_liege_law_'+level);groups[7].forEach(x=>c.permitted.add(x));
+ if(expansion)c['situation:dynastic_cycle']={phase:'situation_dynastic_cycle_phase_stability_expansion'};
+ r.run('WJ_ty_new_ai_law',c,{root:c},{KIND:7});
+ assert.equal(c.filed?.wj_ty_law_selected,expected===undefined?undefined:'flag:celestial_army_liege_law_'+expected);
+}
+console.log('PASS: emperor authority only advances one legal level, military policy follows native warlike/cautious/expansion motives and retains higher existing levels.');

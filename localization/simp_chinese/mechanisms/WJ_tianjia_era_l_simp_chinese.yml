@@ -19,7 +19,7 @@
 
 WJ_era_chronicle_title:0 "年号纪年表"
  WJ_era_chronicle_hint:0 "每页25年 · 各朝廷并列 · 同朝与同号共用单元格"
- WJ_era_chronicle_range:0 "公元[GetPlayer.MakeScope.Var('wj_era_year_1').GetValue|0]—[GetPlayer.MakeScope.Var('wj_era_page_low').GetValue|0]年"
+ WJ_era_chronicle_range:0 "公元[GetPlayer.MakeScope.Var('wj_era_page_low').GetValue|0]—[GetPlayer.MakeScope.Var('wj_era_year_1').GetValue|0]年"
  WJ_era_chronicle_pages:0 "[GetPlayer.MakeScope.Var('wj_era_page_ui').GetValue|0] / [GetPlayer.MakeScope.Var('wj_era_page_count').GetValue|0]"
  WJ_era_chronicle_first:0 "最早"
  WJ_era_chronicle_now:0 "当年"

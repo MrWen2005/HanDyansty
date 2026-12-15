@@ -17,8 +17,8 @@ WJ_ty_official_ready = {
   custom_tooltip = { text = WJ_ty_character_cooldown WJ_ty_character_cooldown_ready = yes }
  }
  trigger_if = { limit = { has_variable = wj_ty_memorial }
-  custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } }
-  custom_tooltip = { text = WJ_ty_mem_fee_tt var:wj_ty_proposer = { gold >= 10 prestige >= 20 } }
+  trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } } }
+  trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_fee_tt var:wj_ty_proposer = { gold >= 10 prestige >= 20 } } }
  }
 }
 
@@ -184,6 +184,8 @@ WJ_ty_nine_eligible = {
  custom_tooltip = { text = WJ_ty_nine_not_received_tt NOT = { has_character_flag = wj_ty_nine_received } }
  custom_tooltip = { text = WJ_regency_high_office_tt WJ_regency_high_office = yes }
  custom_tooltip = { text = WJ_ty_nine_regency_tt WJ_regency_recorded_at_swing = { SWING = 90 } }
+ custom_tooltip = { text = WJ_ty_nine_military_tt has_trait_xp = { trait = WJ_mingshi_trait track = jungong value >= 100 } }
+ custom_tooltip = { text = WJ_ty_nine_governance_tt has_trait_xp = { trait = WJ_mingshi_trait track = zhengji value >= 100 } }
 }
 WJ_ty_nine_candidate = {
  WJ_ty_nine_eligible = yes
@@ -333,4 +335,10 @@ WJ_ty_pinned_nine_allowed = {
   limit = { exists = var:wj_ty_target }
   custom_tooltip = { text = WJ_ty_nine_self_tt var:wj_ty_target = var:wj_ty_proposer }
  }
+}
+
+WJ_ty_royal_ai_hostile = {
+ exists = var:wj_ty_target
+ var:wj_ty_target = { WJ_ty_royal_candidate = { OPERATOR = scope:wj_ty_operator } }
+ OR = { has_relation_rival = var:wj_ty_target opinion = { target = var:wj_ty_target value < -60 } }
 }

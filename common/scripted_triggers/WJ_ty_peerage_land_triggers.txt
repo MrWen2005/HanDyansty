@@ -29,7 +29,15 @@ WJ_ty_peer_duchy_touches = {
  } } }
 }
 WJ_ty_peer_land_ready = {
- trigger_if = { limit = { var:wj_ty_tier = 3 } always = yes }
+ trigger_if = { limit = { var:wj_ty_tier = 3 }
+  trigger_if = { limit = { has_variable = wj_gs_resolving }
+   custom_tooltip = { text = WJ_ty_peer_food_valid_tt
+    exists = var:wj_ty_peer_food exists = var:wj_ty_peer_name
+    var:wj_ty_target.var:wj_peer_food = var:wj_ty_peer_food
+    var:wj_ty_target.var:wj_peer_name = var:wj_ty_peer_name
+   }
+  }
+ }
  trigger_else_if = { limit = { var:wj_ty_tier = 6 }
   custom_tooltip = { text = WJ_ty_peer_self_king_required var:wj_ty_proposer = { WJ_ty_peer_king_candidate = yes } }
   custom_tooltip = { text = WJ_ty_peer_selected_fief_tt exists = var:wj_ty_peer_fief }

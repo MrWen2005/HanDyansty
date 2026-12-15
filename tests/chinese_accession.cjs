@@ -83,11 +83,57 @@ historyEngine=runner({effects:{...effects,...byName(parse(read('common/scripted_
  if(n.key==='remove_character_modifier'){c.protected=false;return true;}
 }});
 const historyBranches=all(effects.WJ_ab_history_finish).find(n=>n.key==='switch').children.filter(n=>n.key!=='trigger');
-assert.equal(historyBranches.length,12);
+// Verify the actual scenario callers, including the three parameterized aspiration events.
+// Six legacy entry effects use scenario step IDs instead of the settlement name.
+const settlementAliases={
+ hd_466_x4_begin_effect:'hd_466_qi_effect', hd_528_gong_begin_effect:'hd_528_yuangong_effect',
+ hd_550_g1_begin_effect:'hd_550_qi_effect', hd_550_c3_begin_effect:'hd_550_chen_effect',
+ hd_550_z1_begin_effect:'hd_550_zhou_effect', hd_580_s5_begin_effect:'hd_580_sui_effect'
+};
+const starts=new Map(), handlers=new Map(), aspirationTitles=[];
+for(const dir of ['common/scripted_effects','events']){
+ for(const file of fs.readdirSync(path.join(base,dir),{recursive:true})){
+  if(!file.endsWith('.txt'))continue;
+  const source=read(path.join(dir,file));
+  if(!/WJ_ab_history_begin|_after_ritual|hd_asp_shanrang_effect/.test(source))continue;
+  for(const definition of parse(source).children){
+   if(dir==='common/scripted_effects'&&definition.key.endsWith('_after_ritual')){
+    assert(!handlers.has(definition.key),'Duplicate handover effect '+definition.key);
+    handlers.set(definition.key,definition);
+   }
+   for(const call of all(definition).slice(1)){
+    if(call.key==='hd_asp_shanrang_effect')aspirationTitles.push(one(call,'TITLE_NAME').value);
+    if(call.key!=='WJ_ab_history_begin')continue;
+    const kind=one(call,'KIND').value, throne=one(call,'THRONE').value;
+    assert(kind&&throne,file);
+    const settlement=(settlementAliases[definition.key]??definition.key)+'_after_ritual';
+    if(starts.has(kind))assert.deepEqual(starts.get(kind),{throne,settlement},'Conflicting route for '+kind);
+    starts.set(kind,{throne,settlement});
+   }
+  }
+ }
+}
+const template='asp_$TITLE_NAME$';
+assert(starts.has(template)&&aspirationTitles.length,'Missing aspiration route');
+for(const name of aspirationTitles)starts.set('asp_'+name,starts.get(template));
+starts.delete(template);
+assert.deepEqual(historyBranches.map(n=>n.key).sort(),Array.from(starts.keys(),k=>'flag:'+k).sort(),
+ 'Each historical request needs one dispatch branch and vice versa');
+for(const branch of historyBranches){
+ const calls=branch.children.filter(n=>n.key.endsWith('_after_ritual'));
+ assert.equal(calls.length,1,branch.key);
+ const call=calls[0];
+ assert(handlers.get(call.key)?.children.length,'Missing settlement '+call.key);
+ assert.equal(call.key,starts.get(branch.key.slice(5)).settlement,'Wrong settlement for '+branch.key);
+ if(branch.key.startsWith('flag:asp_')){
+  assert.equal(one(call,'TITLE_NAME').value,branch.key.slice('flag:asp_'.length));
+ }else assert.equal(call.value,'yes',branch.key);
+}
 for(const branch of historyBranches)for(const interruption of ['none','departed','old_dead','throne_changed','stale']){
  const old={vars:{},is_alive:true,protected:true},throne={holder:old};
  const otherThrone={holder:{}};
- const c={vars:{},is_alive:true,titles:[],'title:h_china':branch.key==='flag:zheng'?otherThrone:throne};c.top_liege=c;
+ const local=starts.get(branch.key.slice(5)).throne!=='title:h_china';
+ const c={vars:{},is_alive:true,titles:[],'title:h_china':local?otherThrone:throne};c.top_liege=c;
  const s={root:c,wj_ab_ticket:7,start:'218.1.1'};handovers=0;
  historyEngine.run('WJ_ab_history_begin',c,s,{KIND:branch.key.slice(5),THRONE:throne});
  assert.deepEqual(c.events,['WJ_ab.5']);assert.equal(handovers,0);assert.equal(throne.holder,old);
@@ -107,8 +153,9 @@ for(const branch of historyBranches)for(const interruption of ['none','departed'
  assert.equal(handovers,interruption==='none'?1:0,'replaying cannot transfer twice');
  assert.equal(c.reward,interruption==='none'?4000:undefined,'replaying cannot reward twice');
  assert.equal(c.toasts,interruption==='none'?1:undefined,'one settlement toast only');
- if(branch.key==='flag:zheng')assert.notEqual(otherThrone.holder,c,'local historical handover must not seize the hegemony');
+ if(local)assert.notEqual(otherThrone.holder,c,'local historical handover must not seize the hegemony');
 }
+console.log('PASS: '+historyBranches.length+' historical routes, linked settlements, interruptions and replay protection.');
 const commonUsurp=byName(parse(read('common/scripted_effects/hd_court_usurp_effects.txt'))).hd_court_usurp_common_effect;
 const oldCap=commonUsurp.children.find(n=>n.key==='if'&&n.children.some(x=>x.key==='add_legitimacy'));
 const capEngine=runner({effects:{},triggers:{},values:{legitimacy_level_2:200}});
@@ -228,7 +275,7 @@ for(const role of ['grand_preceptor','grand_mentor','grand_guardian']){
  assert.equal(one(p,'minimum_rank').value,'empire');
  for(const field of ['is_shown','valid_position'])assert.equal(ce.check(one(p,field).children,crownedKing,{}),true,'imperial-tier kings retain the existing king-court borrowed slots');
 }
-const courtLoc=Object.fromEntries([...read('localization/simp_chinese/custom_localization/WJ_court_context_l_simp_chinese.yml').matchAll(/^\s+(\w+):\d*\s+"(.*)"\s*$/gm)].map(m=>[m[1],m[2]]));
+const courtLoc=Object.fromEntries([...read('localization/simp_chinese/custom_localization/WJ_court_context_l_simp_chinese.yml').matchAll(/^[ \t]*(\w+):\d*[ \t]+"((?:\\.|[^"\\\r\n])*)"[ \t]*(?:#.*)?\r?$/gm)].map(m=>[m[1],m[2]]));
 const roles=['court_physician','travel_leader','antiquarian','seneschal','court_tutor','wet_nurse','chief_eunuch','master_of_horse','master_of_hunt','court_gardener','chronicler','court_champion','royal_architect','court_poet','court_musician','cupbearer','food_taster','bodyguard','court_artificer','grand_preceptor','grand_mentor','grand_guardian'];
 const layers=['emperor','king','duke','ministry','state','prefecture','county','house'];
 const boundNames=positionDefinitions.flatMap(p=>p.children.filter(n=>n.key==='court_position_asset').map(n=>n.children.find(c=>c.key==='localization_key')?.value).filter(k=>k?.startsWith('WJ_CP_')));
@@ -238,7 +285,7 @@ assert.equal(one(clerkAssets[0],'localization_key').value,'WJ_CP_minister_bureau
 assert.equal(ce.check(one(clerkAssets[0],'trigger').children,person([title(5,{tgp_is_minister_title:true,is_landless_type_title:true})],{minister:true}),{}),true);
 assert.equal(ce.check(one(clerkAssets[0],'trigger').children,crownedKing,{}),false);
 assert.ok(!clerkAssets.at(-1).children.some(n=>n.key==='trigger'));
-for(const key of boundNames){assert.ok(courtLoc[key]);assert.ok(!courtLoc[key].includes('ROOT'));assert.ok(courtLoc[key+'_desc']);}
+for(const key of boundNames){assert.ok(courtLoc[key],key);assert.ok(!courtLoc[key].includes('ROOT'),key);assert.ok(courtLoc[key+'_desc'],key+'_desc');}
 assert.ok(!fs.existsSync(path.join(base,'common/customizable_localization/WJ_court_context_names.txt')));
 assert.ok(one(one(triggers.WJ_cp_duke,'any_held_title'),'has_variable').value==='wj_rf_rank');
 for(const role of ['chief_eunuch','cupbearer','royal_architect','food_taster']){
@@ -272,7 +319,16 @@ const naming=byName(parse(read('common/scripted_triggers/10_tgp_triggers.txt')))
 assert.ok(all(naming.hd_chinese_naming_eligible_trigger).some(n=>n.key==='has_variable'&&n.value==='wj_cr_allow_naming'));
 // Execute actual settlement, decision and title inheritance; only native primitives are fixtures.
 const crownTriggers={...Object.fromEntries(['hd_chinese_naming_eligible_trigger','tgp_use_chinese_naming_trigger','tgp_chinese_naming_tier_trigger'].map(k=>[k,naming[k]])),...byName(parse(read('common/scripted_triggers/zz_WJ_chinese_coronation_triggers.txt')))};
-const crownEngine=runner({effects:{...crEffects,...miaoshiEffects},triggers:crownTriggers,values:miaoshiValues,primitives:{
+const fiefEffects=byName(parse(read('common/scripted_effects/WJ_real_fief_effects.txt')));
+const innerEmperor=byName(parse(read('common/scripted_triggers/WJ_inner_court_triggers.txt'))).WJ_inner_emperor_trigger;
+const qinLaw=byName(parse(read('common/scripted_effects/WJ_qin_succession_effects.txt'))).WJ_qin_ensure_law;
+const crownEngine=runner({effects:{...crEffects,...miaoshiEffects,WJ_qin_ensure_law:qinLaw,WJ_rf_king_became_emperor:fiefEffects.WJ_rf_king_became_emperor},
+ triggers:{...crownTriggers,...byName(parse(read('common/scripted_triggers/WJ_regional_flavour_triggers.txt'))),WJ_inner_emperor_trigger:innerEmperor,WJ_qin_hegemony_male_only:successionTriggers.WJ_qin_hegemony_male_only},values:miaoshiValues,primitives:{
+ game_start_date:(ctx,s,n)=>s.start===n.value,
+ has_government:(ctx,s,n)=>ctx.government===n.value,
+ has_activity_type:(ctx,s,n)=>ctx.kind===n.value,
+ has_current_phase:(ctx,s,n)=>ctx.phase===n.value,
+ has_treasury:(ctx,s,n)=>ctx.hasTreasury===(n.value==='yes'),
  always:(ctx,s,n)=>n.value==='yes',
  any_character_situation:()=>false,
  has_ach_dlc_trigger:ctx=>ctx.dlc!==false,
@@ -284,6 +340,10 @@ const crownEngine=runner({effects:{...crEffects,...miaoshiEffects},triggers:crow
  is_current_phase_active:(ctx,s,n)=>!!ctx.phaseActive===(n.value==='yes'),
  has_attending_activity_guests:(ctx,s,n)=>!!ctx.guests===(n.value==='yes')
 },onEffect(n,ctx,scopes){
+ if(n.key==='add_realm_law_skip_effects'){ctx.laws.push(n.value);return true;}
+ if(n.key==='remove_treasury_or_gold'){ctx[ctx.hasTreasury?'treasury':'gold']-=Number(n.value);return true;}
+ if(['add_prestige','add_stress','add_diplomacy_lifestyle_xp'].includes(n.key)){ctx[n.key]=(ctx[n.key]||0)+Number(n.value);return true;}
+ if(n.key==='send_interface_toast'){(ctx.toasts||=[]).push(one(n,'title').value);return true;}
  if(n.key==='activity_setup_special_type_progression_effect'){ctx.vars.activity_special_type_progression=0;return true;}
  if(n.key==='coronation_chosen_oath_setup_effect'){
   const key=one(n,'VAR').value;
@@ -302,7 +362,7 @@ const crownEngine=runner({effects:{...crEffects,...miaoshiEffects},triggers:crow
  if(['coronation_disburse_rewards_effect','coronation_upgrade_oath_value_effect','WJ_mr_end_request','WJ_mr_clear_rank','WJ_title_style_reconcile','create_artifact_dynastic_imperial_seal_effect'].includes(n.key)){(ctx.calls||=[]).push(n.key);return true;}
  return false;
 }});
-function monarch(tier=4){const primary=title(tier),ruler={vars:{hide_make_primary_title:1},titles:[primary],primary_title:primary,governmentFlags:['government_is_celestial'],is_alive:true,is_landed:true,is_independent_ruler:true,is_ai:false,is_incapable:false,is_imprisoned:false,highest_held_title_tier:tier,sub_realm_size:100,laws:['uncrowned']};ruler.top_liege=ruler;return ruler;}
+function monarch(tier=4){const primary=title(tier),ruler={is_tributary:false,government:'celestial_government',vars:{hide_make_primary_title:1},titles:[primary],primary_title:primary,governmentFlags:['government_is_celestial'],is_alive:true,is_landed:true,is_independent_ruler:true,is_ai:false,is_incapable:false,is_imprisoned:false,highest_held_title_tier:tier,sub_realm_size:100,laws:['uncrowned']};ruler.top_liege=ruler;return ruler;}
 // Actual activity callbacks, before on_start has cached a title, then own phase events.
 const activityType=byName(parse(read('common/activities/activity_types/WJ_chinese_coronation.txt'))).activity_wj_coronation;
 const vanillaActivity=byName(parse(read('common/activities/activity_types/coronation.txt'))).activity_coronation;
@@ -351,6 +411,8 @@ const eventKeys=new Set(eventLoc.map(m=>m[1]));
 for(const node of [...all(activityType),...all({children:Object.values(cr)})])if(['name','title','desc'].includes(node.key)&&node.value?.startsWith('WJ_cr'))assert.ok(eventKeys.has(node.value),'Missing localization '+node.value);
 for(const [size,initial] of [['coronation_small_ceremony',0],['coronation_medium_ceremony',10],['coronation_large_ceremony',20]]){
  const host=monarch(5),activity={vars:{},phaseActive:false,guests:false,options:[size,'WJ_cr_type_accession']},scopes={root:host,host,activity};
+ Object.assign(activity,{kind:activityType.key,activity_host:host});
+ Object.assign(host,{involved_activity:activity,hasTreasury:initial>0,treasury:50,gold:50});
  assert.equal(crownEngine.check(one(activityType,'is_valid').children,activity,scopes),true);
  crownEngine.execute(one(activityType,'on_start').children,activity,scopes);
  assert.equal(activity.vars.wj_cr_title,host.primary_title);assert.equal(activity.vars.activity_special_type_progression,initial);
@@ -360,10 +422,31 @@ for(const [size,initial] of [['coronation_small_ceremony',0],['coronation_medium
   crownEngine.execute(one(phase,'on_phase_active_activity').children,activity,scopes);
   assert.equal(activity.waitDays,[42,3,21][i]);assert.equal(host.queued.at(-1),'WJ_cr.'+(i+1));
   const event=cr['WJ_cr.'+(i+1)];assert.equal(one(event,'type').value,'activity_event');
-  const option=event.children.find(n=>n.key==='option');
-  assert(crownEngine.check(option.children.find(n=>n.key==='trigger')?.children||[],host,scopes));
-  crownEngine.execute(option.children.filter(n=>!['name','trigger','ai_chance'].includes(n.key)),host,scopes);
+  const option=event.children.find(n=>n.key==='option'&&one(n,'name').value===event.key+'.a');
+  const canPick=()=>crownEngine.check(one(option,'trigger').children,host,scopes);
+  assert(!canPick(),'The previous phase must not unlock '+event.key);
+  activity.phase=phase.key;
+  const nativePhase=one(vanillaActivity,'phases').children[i];
+  const active={...activity,kind:vanillaActivity.key,phase:nativePhase.key};
+  host.involved_activity=active;
+  assert(!canPick(),'A different ceremony cannot use this event');
+  assert(crownEngine.check(one(option,'trigger').children,host,{...scopes,activity:active}),nativePhase.key);
+  host.involved_activity=activity;
+  if(i===0){
+   const payer=host.hasTreasury?'treasury':'gold';
+   host[payer]=49;
+   assert(!canPick(),'Insufficient funds');
+   const free=event.children.find(n=>n.key==='option'&&one(n,'name').value==='WJ_cr.1.b');
+   assert(crownEngine.check(one(free,'trigger').children,host,scopes),'Free ceremony remains available');
+   host[payer]=50;
+  }
+  assert(canPick(),event.key);
+  crownEngine.execute(option.children.filter(n=>!['name','trigger','show_as_unavailable','ai_chance'].includes(n.key)),host,scopes);
+  assert(!canPick(),'Cannot repeat '+event.key);
  }
+ assert.deepEqual([host.gold,host.treasury],host.hasTreasury?[50,0]:[0,50]);
+ assert.deepEqual(host.toasts,['WJ_cr.1.a.result','WJ_cr.2.a.result','WJ_cr.3.a.result']);
+ assert.deepEqual([host.add_prestige,host.add_stress,host.add_diplomacy_lifestyle_xp],[300,10,350]);
  assert.equal(activity.vars.activity_special_type_progression,initial+40);assert.equal(activity.vars.wj_cr_investiture_done,true);
  const saved=host.primary_title;host.primary_title=title(4);
  assert.equal(crownEngine.check(one(activityType,'is_valid').children,activity,scopes),false);host.primary_title=saved;
@@ -375,7 +458,7 @@ for(const tier of [5,6]){
  const host=monarch(tier),activity={vars:{wj_cr_investiture_done:true,wj_cr_oath:1}},scopes={root:host,activity};
  assert.equal(crownEngine.check(naming.hd_chinese_naming_eligible_trigger.children,host,scopes),false);
  crownEngine.run('WJ_cr_complete',host,scopes);
- assert.deepEqual(host.laws,['crowned_emperor']);
+ assert.deepEqual(host.laws,['crowned_emperor',...(tier===6?['male_only_law']:[]),'WJ_qin_succession_law']);
  assert.equal(host.vars.diplomacy_oath_1,0);assert.equal(host.vars.hide_make_primary_title,undefined);
  assert.equal(activity.vars.wj_cr_paid,true);assert.equal(host.vars.wj_cr_allow_naming,true);
  assert.equal(host.vars.Dengji_sub_realm_var,100);assert.equal(host.vars.SanGong_XiongZhu_var,150);
@@ -403,15 +486,26 @@ for(const [seat,label]of [['chancellor','WJ_council_independent_chancellor'],['s
  assert(imperialEngine.check(one(first,'trigger').children,localEmperor,{}));assert.equal(one(first,'localization_key').value,label);
  assert(!imperialEngine.check(one(first,'trigger').children,monarch(),{}));
 }
-const priestName=one(one(council.councillor_court_chaplain,'name'),'first_valid').children[0];
-assert(imperialEngine.check(one(priestName,'trigger').children,localEmperor,{}));assert.equal(one(priestName,'desc').value,'WJ_baiguan_label_taifu');
-const grant=byName(parse(read('common/character_interactions/WJ_real_fief_interactions.txt'))).WJ_rf_grant;
-const grantEngine=runner({effects:{},triggers:{...crownTriggers,WJ_rf_candidate:{children:[{key:'is_alive',op:'=',value:'yes'}]}},values:{},primitives:{any_de_jure_county:c=>!!c.counties}});
-const ducalCandidate={is_alive:true,top_liege:localEmperor};
-for(const key of ['is_shown','is_valid_showing_failures_only']){
- assert(grantEngine.check(one(grant,key).children,localEmperor,{actor:localEmperor,recipient:ducalCandidate}));
- const central=monarch(6);ducalCandidate.top_liege=central;assert(!grantEngine.check(one(grant,key).children,central,{actor:central,recipient:ducalCandidate}));ducalCandidate.top_liege=localEmperor;
-}
+const priestName=one(one(council.councillor_court_chaplain,'name'),'first_valid').children.find(n=>
+ n.key==='triggered_desc'&&imperialEngine.check(one(n,'trigger').children,localEmperor));
+assert.equal(one(priestName,'desc').value,'WJ_baiguan_label_taifu');
+// The former direct grant is retired. The current ducal proposal is Han-only.
+assert(!byName(parse(read('common/character_interactions/WJ_real_fief_interactions.txt'))).WJ_rf_grant);
+const peerTriggers=byName(parse(read('common/scripted_triggers/WJ_ty_peerage_triggers.txt')));
+const ducalEntry=byName(parse(read('common/scripted_guis/WJ_ty_peerage_guis.txt'))).WJ_ty_gui_peer_4;
+for(const step of ['is_valid','effect'])assert(all(one(ducalEntry,step)).some(n=>n.key==='var:wj_ty_proposer'&&
+ n.children?.some(c=>c.key==='WJ_ty_duke_candidate'&&c.value==='yes')),step);
+const grantEngine=runner({effects:{},triggers:peerTriggers,values:{},primitives:{
+ WJ_regency_high_office:c=>c.highOffice,WJ_regency_recorded_at_swing:(c,s,n)=>c.swing>=Number(one(n,'SWING').value),
+ WJ_regency_recorded_fixed:c=>c.fixed,WJ_peer_valid:c=>c.peer,WJ_rf_has_fief:c=>c.fief
+}});
+const central=monarch(6);central.dynasty={};
+const ducalCandidate={...monarch(),is_adult:true,is_male:true,highOffice:true,swing:80,fixed:true,peer:true,fief:false,
+ dynasty:{},vars:{wj_peer_rank:1},'title:h_china':{holder:central},top_liege:central};
+const eligible=c=>grantEngine.check(peerTriggers.WJ_ty_duke_candidate.children,c);
+assert(eligible(ducalCandidate));
+for(const change of [{top_liege:localEmperor},{swing:79},{fixed:false},{fief:true},{dynasty:central.dynasty}])
+ assert(!eligible({...ducalCandidate,...change}),'Ineligible ducal proposal '+Object.keys(change)[0]);
 // Local abdication uses the cached local throne; the hegemony is neither required nor released.
 const localDuke={...person([title(4,{vars:{wj_rf_rank:1}})]),is_adult:true,is_ai:false,dlc:true,rules:[],top_liege:localEmperor,'title:h_china':hegemony};
 localEmperor['title:h_china']=hegemony;localEmperor.primary_title.holder=localEmperor;
@@ -448,9 +542,10 @@ for(const p of [monarch(),heirKing,stagedKing]){
 // Production death dispatch: ordinary officials are excluded; person-marked kings
 // use the territorial title heir, not an unrelated player heir or a crown law.
 const miaoshiActions=byName(parse(read('common/on_action/WJ_tianjia_miaoshi_on_actions.txt')));
-const miaoshiTriggers={...crownTriggers,...byName(parse(read('common/scripted_triggers/WJ_real_fief_triggers.txt'))),
+const miaoshiTriggers={...crownTriggers,
+ WJ_peer_death_identity:byName(parse(read('common/scripted_triggers/WJ_peerage_triggers.txt'))).WJ_peer_death_identity,...byName(parse(read('common/scripted_triggers/WJ_real_fief_triggers.txt'))),
  ...byName(parse(read('common/scripted_triggers/WJ_name_triggers.txt'))),
- WJ_inner_emperor_trigger:byName(parse(read('common/scripted_triggers/WJ_inner_court_triggers.txt'))).WJ_inner_emperor_trigger};
+ WJ_inner_emperor_trigger:innerEmperor};
 const funeral=runner({effects:{...miaoshiEffects,...byName(parse(read('common/scripted_effects/WJ_name_memorial_effects.txt'))),...byName(parse(read('common/scripted_effects/WJ_name_memorial_storage.txt')))},triggers:miaoshiTriggers,values:miaoshiValues,primitives:{
  any_character_situation:()=>false,
  has_realm_law:(c,s,n)=>c.laws.includes(n.value),
@@ -470,7 +565,7 @@ const funeral=runner({effects:{...miaoshiEffects,...byName(parse(read('common/sc
   if(callback){assert.equal(callback.value,'WJ_name_store_dead_memorial');(c.memorialQueue||=[]).push({...s});return true;}
   (c.queued||=[]).push({id:n.value||one(n,'id').value,target:c,days:Number(n.children?.find(x=>x.key==='days')?.value||0),deceased:s.XianDi});return true;
  }
- if(n.key==='give_nickname'){c.nickname=funeral.resolve(n.value,c,s,p);return true;}
+ if(n.key==='give_nickname'){c.nickname=n.value;return true;} // The harness has already substituted $ShiHao$.
  return false;
 }});
 const family={vars:{}},heir={vars:{},dynasty:family},other={vars:{},dynasty:family};
@@ -513,14 +608,21 @@ namingCleanup.run('hd_cancel_chinese_naming_effect',abandoned,{});
 assert.equal(abandoned.vars.wj_cr_allow_naming,undefined);assert.equal(abandoned.vars.new_realm_title_name,undefined);assert.deepEqual(abandoned.flags,[]);
 // Real peerage finalization: mandatory placement is free, ends protection, and does not disturb ordinary royal costs.
 const peerEffects=byName(parse(read('common/scripted_effects/WJ_peerage_effects.txt')));
-const peerEngine=runner({effects:{...effects,...peerEffects},triggers:{},values:{},onEffect(n,ctx,scopes){
+const payment=byName(parse(read('common/scripted_effects/WJ_edict_effects.txt'))).WJ_peer_pay_resource;
+const peerResult=byName(parse(read('common/scripted_effects/WJ_ty_peerage_effects.txt'))).WJ_ty_peer_workflow_result;
+const peerEngine=runner({effects:{...effects,...peerEffects,WJ_peer_pay_resource:payment,WJ_ty_peer_workflow_result:peerResult},triggers:{},values:{},onEffect(n,ctx,scopes){
+ if(n.key==='WJ_life_record_peerage'){ctx.grantor=peerEngine.resolve(one(n,'CROWN').value,ctx,scopes);return true;}
+ // These parameters are script tokens (gold, this, var:wj_peer_crown), not their current balances.
+ if(n.key==='WJ_peer_pay_resource'){
+  peerEngine.run(n.key,ctx,scopes,Object.fromEntries(n.children.map(p=>[p.key,p.value])));
+  return true;
+ }
  if(n.key==='remove_character_modifier'){ctx.modifiers=(ctx.modifiers||[]).filter(m=>m!==n.value);return true;}
  if(n.key==='clear_variable_list'){delete (ctx.lists||{})[n.value];return true;}
  if(n.key==='remove_trait'){ctx.traits=(ctx.traits||[]).filter(t=>t!==n.value);return true;}
  if(n.key==='trigger_event'){(ctx.queued||=[]).push(n.value);return true;}
- if(n.key==='remove_short_term_gold'){ctx.gold-=Number(n.value);return true;}
- if(n.key==='add_piety'){ctx.piety+=Number(n.value);return true;}
- if(n.key==='change_influence'){ctx.influence+=Number(n.value);return true;}
+ const resource={add_gold:'gold',add_piety:'piety',change_influence:'influence'}[n.key];
+ if(resource){ctx[resource]+=peerEngine.number(n,ctx,scopes);return true;}
  return false;
 }});
 for(const placement of [false,true]){
@@ -528,25 +630,37 @@ for(const placement of [false,true]){
  const emperor={vars:{wj_peer_pending_rank:4,wj_peer_target:retired},gold:100,piety:100,influence:100};
  retired.vars.wj_ab_successor=emperor;
  if(placement)Object.assign(emperor.vars,{wj_ab_placement:true,wj_ab_emperor:retired});
- peerEngine.run('WJ_peer_finish_grant',emperor,{root:emperor});
+ emperor.vars.wj_peer_crown=emperor;
+ peerEngine.run('WJ_peer_finish_grant',emperor,{root:emperor,wj_peer_issuer:emperor});
+ assert.equal(retired.grantor,emperor);
+ assert.deepEqual(retired.queued,['WJ_peer.020']);
  assert.deepEqual([emperor.gold,emperor.piety,emperor.influence],Array(3).fill(placement?100:50));
  assert.equal(emperor.vars.wj_peer_target,undefined);
  if(placement){assert.deepEqual(retired.modifiers,['unrelated']);assert.equal(retired.vars.wj_ab_successor,undefined);assert.equal(emperor.vars.wj_ab_placement,undefined);}
 }
-for(const memorial of [false,true]){
- const retired={vars:{wj_peer_retired_emperor:true,wj_peer_rank:1},traits:['WJ_peerage_trait']};if(memorial)retired.vars.wj_peer_memorial=true;
- peerEngine.run('WJ_peer_clear_mirror',retired,{});assert.equal(retired.vars.wj_peer_retired_emperor,memorial?true:undefined);
+for(const alive of [false,true])for(const memorial of [false,true]){
+ const retired={is_alive:alive,vars:{wj_peer_retired_emperor:true,wj_peer_rank:1},traits:['WJ_peerage_trait']};if(memorial)retired.vars.wj_peer_memorial=true;
+ peerEngine.run('WJ_peer_clear_mirror',retired,{});
+ assert.equal(retired.vars.wj_peer_retired_emperor,alive&&!memorial?undefined:true);
+ assert.equal(retired.traits.includes('WJ_peerage_trait'),!alive||memorial);
 }
 const interruptedOld={vars:{wj_ab_successor:true},modifiers:['WJ_ab_protection']};
 const interrupted={vars:{wj_ab_placement:true,wj_ab_emperor:interruptedOld,wj_ab_ticket:8,wj_peer_target:interruptedOld}};
 interruptedOld.vars.wj_ab_successor=interrupted;
 peerEngine.run('WJ_ab_abort',interrupted,{wj_ab_ticket:7});assert.equal(interrupted.vars.wj_ab_placement,true);
 peerEngine.run('WJ_ab_abort',interrupted,{wj_ab_ticket:8});assert.equal(interrupted.vars.wj_peer_target,undefined);assert.deepEqual(interruptedOld.modifiers,[]);
-for(const [file,operation] of [['common/scripted_effects/WJ_name_memorial_storage.txt','WJ_name_save_memorial_value'],['common/on_action/WJ_name_memorial_on_actions.txt','WJ_name_store_memorial_field']]){
- assert.ok(all(parse(read(file))).some(n=>n.key===operation&&n.children?.some(c=>c.key==='KEY'&&c.value==='wj_peer_retired_emperor')));
-}
+// Peerage has its own death relay. The general name snapshot no longer writes this flag.
+const retiredCapture=all(peerEffects.WJ_peer_queue_dead_trait).find(n=>n.key==='if'&&
+ one(n,'limit').children.some(c=>c.key==='has_variable'&&c.value==='wj_peer_retired_emperor'));
+const marker=one(retiredCapture,'save_scope_value_as');
+assert.equal(one(marker,'name').value,'wj_peer_death_retired');
+assert.equal(one(marker,'value').value,'1');
+const retiredWrite=all(peerEffects.WJ_peer_write_dead_memorial).find(n=>n.key==='if'&&
+ one(n,'limit').children.some(c=>c.key==='scope:wj_peer_death_retired'&&c.value==='1'));
+assert.equal(one(one(retiredWrite,'set_dead_character_variable'),'name').value,'wj_peer_retired_emperor');
 const deadNames=byName(parse(read('common/customizable_localization/WJ_name_death_details.txt')));
-assert.ok(all(deadNames.WJ_LastPeerRank).some(n=>n.key==='has_dead_character_variable'&&n.value==='wj_peer_retired_emperor'));
+const villageDuke=deadNames.WJ_LastPeerRank.children.find(n=>n.key==='text'&&one(n,'localization_key').value==='WJ_ab.village_duke');
+assert.equal(one(one(villageDuke,'trigger'),'has_dead_character_variable').value,'wj_peer_retired_emperor');
 assert.ok(all(peers['WJ_peer.010']).some(n=>n.key==='on_trigger_fail'));
 for(const file of [
  'common/scripted_effects/WJ_abdication_effects.txt','common/scripted_triggers/WJ_abdication_triggers.txt',
@@ -557,4 +671,4 @@ for(const file of [
 for(const file of ['localization/simp_chinese/events/WJ_abdication_l_simp_chinese.yml','localization/simp_chinese/custom_localization/WJ_court_context_l_simp_chinese.yml']){
  const data=fs.readFileSync(path.join(base,file));assert.equal(data.subarray(0,3).toString('hex'),'efbbbf');
 }
-console.log('PASS: independent imperial council/grant gates; person-marked king court/death, ordinary heir display; local-duke/central-king abdication and cached thrones; nine phases, legitimacy branches, empty/populated e_han transfer filters; court assets/BOM. First-empire/proclamation lifecycle is checked in independent_kingship.cjs. Native transactions and UI remain untested.');
+console.log('PASS: independent imperial council and Han ducal proposals; person-marked king court/death, ordinary heir display; local-duke/central-king abdication and cached thrones; nine phases, legitimacy branches, empty/populated e_han transfer filters; court assets/BOM. First-empire/proclamation lifecycle is checked in independent_kingship.cjs. Native transactions and UI remain untested.');

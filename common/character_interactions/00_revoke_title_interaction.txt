@@ -163,8 +163,6 @@
 	}
 
 	can_send = {
-		# The same gate explains failures in is_valid_showing_failures_only.
-		hidden_trigger = { WJ_ty_native_local_revoke_allowed = yes }
 		scope:actor = {
 			custom_description = {
 				text = "character_interactions_hostile_actions_disabled_delay"

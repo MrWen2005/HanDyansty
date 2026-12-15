@@ -1,0 +1,40 @@
+﻿# 案卷由实际经手人持有。死亡撤案，不传给嗣君。
+WJ_gs_case = {
+ on_owner_death = { end_story = yes }
+ effect_group = {
+  days = 1
+  triggered_effect = {
+   trigger = {
+    WJ_gs_active = yes
+    OR = {
+     NOT = { WJ_ty_roster_current = yes }
+     has_variable = wj_gs_extra
+     NOT = { has_variable = wj_gs_recent }
+     AND = { has_variable = wj_gs_recent NOT = { var:wj_gs_recent = WJ_ty_recent_penalty } }
+    }
+   }
+   effect = {
+    save_scope_as = wj_gs_case
+    story_owner = {
+     WJ_gs_stow = yes
+     WJ_ty_read_seats = yes
+     WJ_gs_roster = yes
+     WJ_gs_restore = yes
+    }
+   }
+  }
+ }
+ on_end = {
+  save_scope_as = wj_gs_ended
+  title:h_china = {
+   if = { limit = { is_target_in_variable_list = { name = wj_gs_cases target = scope:wj_gs_ended } }
+    remove_list_variable = { name = wj_gs_cases target = scope:wj_gs_ended }
+   }
+  }
+  every_player = {
+   limit = { exists = var:wj_gs_view var:wj_gs_view = scope:wj_gs_ended }
+   WJ_gs_cancel = yes remove_variable = wj_gs_view
+  }
+ }
+}
+WJ_gs_buffer = { on_owner_death = { end_story = yes } }

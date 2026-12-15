@@ -1,0 +1,718 @@
+﻿types WJ_gs_controls {
+ type WJ_gs_ink = text_single {
+  default_format = "#light_background" using = Font_Size_Small autoresize = no align = left|nobaseline alwaystransparent = yes
+ }
+ # The HUD and the drafting sidebar resolve the same live serials.
+ type WJ_gs_agenda_rows_popup = widget {
+     visible = "[GetPlayer.MakeScope.Var('wj_gs_read_only').IsSet]"
+     size = "[FloatToCVector2f('(float)396', Add_float('(float)66', Max_float('(float)36', Min_float('(float)500', Multiply_float('(float)100', FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('WJ_gs_count')))))))]"
+     widgetanchor = top|right
+     visible_at_creation = no
+     parentanchor = top|right
+     position = { 30 80 }
+     alwaystransparent = no
+     filter_mouse = all
+
+     state = {
+         name = _show
+         using = Animation_FadeIn_Quick
+         using = Sound_WindowShow_Suggestion
+         position_y = 80
+     }
+
+     state = {
+         name = _hide
+         using = Animation_FadeOut_Quick
+         using = Sound_WindowHide_Suggestion
+         position_y = 40
+     }
+
+     using = Background_Letter_No_Frame
+
+     background = {
+         using = Background_Area_Dark
+         alpha = 0.75
+         margin = { 1 1 }
+     }
+
+     #### DECOR
+     # Leave the entire docket clickable.
+     widget = {
+         size = { 100% 97% }
+         alwaystransparent = yes
+         scissor = yes
+
+         widget = {
+             size = { 322 544 }
+             position = { 6 6 }
+             scale = 0.5
+             alpha = 0.6
+
+             background = {
+                 texture = "gfx/interface/skinned/window_letter/letter_event_pattern_big.dds"
+                 tintcolor = { 0.75 0.9 0.9 1 }
+
+                 modify_texture = {
+                     name = "paper_texture_overlay"
+                     texture = "gfx/interface/window_event/overlay_letter_texture.dds"
+                     spriteType = Corneredstretched
+                     blend_mode = overlay
+                 }
+             }
+         }
+
+         widget = {
+             size = { 322 544 }
+             parentanchor = top|right
+             position = { -6 6 }
+             scale = 0.5
+             alpha = 0.6
+
+             background = {
+                 texture = "gfx/interface/skinned/window_letter/letter_event_pattern_big.dds"
+                 mirror = horizontal
+                 tintcolor = { 0.75 0.9 0.9 1 }
+
+                 modify_texture = {
+                     name = "paper_texture_overlay"
+                     texture = "gfx/interface/window_event/overlay_letter_texture.dds"
+                     blend_mode = overlay
+                 }
+             }
+         }
+     }
+
+     widget = {
+         name = "button"
+         parentanchor = top|right
+         position = { -5 5 }
+
+         background = {
+             using = Background_Area
+             mirror = vertical
+             margin_left = 55
+             margin_bottom = 55
+             modify_texture = {
+                 texture = "gfx/interface/component_masks/mask_fade_corner.dds"
+                 blend_mode = alphamultiply
+             }
+         }
+
+         buttons_window_control = {
+             name = "WJ_gs_close_agenda"
+             resizeparent = yes
+
+             blockoverride "button_close" {
+                 onclick = "[GetScriptedGui('WJ_gs_dismiss_agenda').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                 shortcut = "close_window"
+                 tooltip = "CLOSE_TOOLTIP"
+             }
+         }
+     }
+     text_single = {
+         position = { 16 10 } size = { 330 32 } autoresize = no align = left|nobaseline
+         using = Font_Size_Medium default_format = "#light_background" text = WJ_gs_inventory
+         alwaystransparent = yes
+     }
+     text_single = {
+         visible = "[Not(DataModelHasItems(GetTitleByKey('h_china').MakeScope.GetList('wj_gs_cases')))]"
+         position = { 16 52 } size = { 360 30 } autoresize = no align = center|nobaseline
+         using = Font_Size_Small default_format = "#light_background" text = WJ_gs_no_cases alwaystransparent = yes
+     }
+     scrollbox = {
+         position = { 12 52 } size = "[FloatToCVector2f('(float)372', Min_float('(float)500', Multiply_float('(float)100', FixedPointToFloat(GetPlayer.MakeScope.ScriptValue('WJ_gs_count')))))]"
+         scissor = yes scrollbarpolicy_vertical = as_needed
+         blockoverride "scrollbox_margins" { margin = { 0 0 } }
+         blockoverride "scrollbox_content" {
+             fixedgridbox = {
+                 parentanchor = top|left addcolumn = 360 addrow = 100 maxhorizontalslots = 1
+                 datamodel = "[GetTitleByKey('h_china').MakeScope.GetList('wj_gs_cases')]"
+                 item = {
+                     button_standard = {
+                         size = { 360 96 }
+                         blockoverride "background_color" { background = { using = Status_Suggestion } }
+                         blockoverride "button_pattern" { background = { using = Background_Pattern alpha = 0.2 } }
+                         tooltip = WJ_gs_card_tt
+                         onclick = "[GetScriptedGui('WJ_gs_read').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_gs_pick', MakeScopeValue(Scope.Var('wj_gs_serial').GetValue)).End)]"
+                         text_single = { position = { 12 6 } size = { 247 28 } autoresize = no align = left|nobaseline using = Font_Size_Medium default_format = "#high" text = "[Localize(Scope.Var('wj_gs_caption').GetFlagName)]" alwaystransparent = yes }
+                         text_single = { position = { 259 6 } size = { 89 28 } autoresize = no align = right|nobaseline using = Font_Size_Small text = WJ_gs_left alwaystransparent = yes }
+                         text_single = { position = { 12 35 } size = { 336 24 } autoresize = no align = left|nobaseline using = Font_Size_Small text = WJ_gs_card_people alwaystransparent = yes }
+                         text_single = { position = { 12 62 } size = { 209 25 } autoresize = no align = left|nobaseline using = Font_Size_Small text = WJ_gs_popup_score alwaystransparent = yes }
+                         text_single = { position = { 221 62 } size = { 127 25 } autoresize = no align = right|nobaseline using = Font_Size_Small text = WJ_gs_card_vote alwaystransparent = yes }
+                     }
+                 }
+             }
+         }
+         blockoverride "scrollbox_background_fade" {}
+         blockoverride "scrollbox_background" {}
+         visible = "[DataModelHasItems(GetTitleByKey('h_china').MakeScope.GetList('wj_gs_cases'))]"
+     }
+ }
+ type WJ_gs_agenda_rows = widget {
+  size = { 274 332 }
+  text_single = { position = { 8 6 } size = { 246 28 } default_format = "#light_background" using = Font_Size_Small
+   text = WJ_gs_no_cases visible = "[Not(DataModelHasItems(GetTitleByKey('h_china').MakeScope.GetList('wj_gs_cases')))]" alwaystransparent = yes
+  }
+  scrollbox = {
+   size = { 274 332 } maximumsize = { 274 332 } scissor = yes scrollbarpolicy_vertical = as_needed
+   blockoverride "scrollbox_margins" { margin = { 0 0 } }
+   blockoverride "scrollbox_background_fade" {}
+   blockoverride "scrollbox_content" {
+    fixedgridbox = {
+     parentanchor = top|left addcolumn = 248 addrow = 76 maxhorizontalslots = 1
+     datamodel = "[GetTitleByKey('h_china').MakeScope.GetList('wj_gs_cases')]"
+     item = {
+      button = {
+       size = { 248 74 } tooltip = WJ_gs_card_tt
+       onclick = "[GetScriptedGui('WJ_gs_read').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_gs_pick', MakeScopeValue(Scope.Var('wj_gs_serial').GetValue)).End)]"
+       highlight_icon = { size = { 100% 100% } alwaystransparent = yes texture = "gfx/interface/buttons/button_mouseover.dds" framesize = { 238 63 } spriteType = Corneredstretched spriteborder = { 20 20 } gfxtype = togglepushbuttongfx effectname = "NoHighlight" upframe = 1 uphoverframe = 2 uppressedframe = 2 downframe = 1 downhoverframe = 2 downpressedframe = 2 disableframe = 1 color = { 0.45 0.28 0.12 1 } alpha = 0.35 }
+       WJ_gs_ink = { position = { 6 1 } size = { 158 25 } text = "[Localize(Scope.Var('wj_gs_caption').GetFlagName)]" }
+       WJ_gs_ink = { position = { 164 1 } size = { 78 25 } align = right|nobaseline text = WJ_gs_left }
+       WJ_gs_ink = { position = { 6 25 } size = { 236 22 } text = WJ_gs_card_people }
+       WJ_gs_ink = { position = { 6 47 } size = { 111 23 } text = WJ_gs_card_score }
+       WJ_gs_ink = { position = { 117 47 } size = { 125 23 } align = right|nobaseline text = WJ_gs_card_vote }
+       icon = { position = { 2 73 } size = { 244 1 } texture = "gfx/interface/colors/white.dds" color = { 0.35 0.21 0.08 0.65 } alwaystransparent = yes }
+      }
+     }
+    }
+   }
+  }
+ }
+ type WJ_gs_outcome_line = text_multi {
+  layoutpolicy_horizontal = expanding max_width = 354 autoresize = yes align = left using = Font_Size_Medium
+ }
+ type WJ_gs_ballot_item = widget {
+  size = { 164 169 }
+  widget = {
+   position = { 2 1 } size = { 160 167 } alwaystransparent = yes
+   background = { using = Background_Frame_Gold }
+  }
+  widget = {
+   visible = "[EqualTo_CFixedPoint(Scope.GetValue, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_manager').GetValue)]"
+   size = { 164 169 } alwaystransparent = yes
+   icon = { size = { 164 169 } texture = "gfx/interface/colors/white.dds" color = { 0.25 0.95 1 1 } alwaystransparent = yes }
+   icon = { position = { 4 4 } size = { 156 161 } texture = "gfx/interface/colors/white.dds" color = { 0.035 0.18 0.22 1 } alwaystransparent = yes }
+   # The portrait's own rank frame extends four pixels beyond its 85 x 90 slot.
+   icon = { position = { 30 3 } size = { 101 98 } texture = "gfx/interface/colors/white.dds" color = { 0.25 0.95 1 1 } alwaystransparent = yes }
+   icon = { position = { 34 4 } size = { 93 93 } texture = "gfx/interface/colors/white.dds" color = { 0.035 0.18 0.22 1 } alwaystransparent = yes }
+   icon = { position = { 4 4 } size = { 26 97 } texture = "gfx/interface/colors/white.dds" color = { 0.02 0.36 0.42 1 } alwaystransparent = yes }
+   text_single = { position = { 4 22 } size = { 26 28 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_chair_badge alwaystransparent = yes }
+   text_single = { position = { 4 52 } size = { 26 28 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_chair_badge_2 alwaystransparent = yes }
+  }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)0')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_0').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_0').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_0').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_0').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_0 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_0').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_0').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_0 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_0').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_0').IsSet]" text = WJ_gs_follow_0 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_0')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_0'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_0')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_0'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_0 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_0').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_0').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_0 tooltip = WJ_gs_chosen_0
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_0').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_0 tooltip = WJ_gs_absent_0
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_0 tooltip = WJ_gs_break_0 alwaystransparent = no }
+ }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)1')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_1').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_1 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_1').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_1').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_1 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_1').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_1').IsSet]" text = WJ_gs_follow_1 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_1')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_1'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_1')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_1'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_1 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_1').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_1').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_1 tooltip = WJ_gs_chosen_1
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_1').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_1 tooltip = WJ_gs_absent_1
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_1 tooltip = WJ_gs_break_1 alwaystransparent = no }
+ }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)2')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_2').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_2 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_2').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_2').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_2 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_2').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_2').IsSet]" text = WJ_gs_follow_2 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_2')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_2'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_2')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_2'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_2 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_2').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_2').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_2 tooltip = WJ_gs_chosen_2
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_2').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_2 tooltip = WJ_gs_absent_2
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_2 tooltip = WJ_gs_break_2 alwaystransparent = no }
+ }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)3')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_3').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_3 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_3').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_3').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_3 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_3').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_3').IsSet]" text = WJ_gs_follow_3 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_3')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_3'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_3')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_3'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_3 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_3').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_3').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_3 tooltip = WJ_gs_chosen_3
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_3').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_3 tooltip = WJ_gs_absent_3
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_3 tooltip = WJ_gs_break_3 alwaystransparent = no }
+ }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)4')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_4').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_4 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_4').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_4').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_4 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_4').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_4').IsSet]" text = WJ_gs_follow_4 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_4')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_4'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_4')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_4'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_4 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_4').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_4').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_4 tooltip = WJ_gs_chosen_4
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_4').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_4 tooltip = WJ_gs_absent_4
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_4 tooltip = WJ_gs_break_4 alwaystransparent = no }
+ }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)5')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_5').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_5 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_5').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_5').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_5 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_5').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_5').IsSet]" text = WJ_gs_follow_5 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_5')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_5'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_5')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_5'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_5 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_5').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_5').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_5 tooltip = WJ_gs_chosen_5
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_5').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_5 tooltip = WJ_gs_absent_5
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_5 tooltip = WJ_gs_break_5 alwaystransparent = no }
+ }
+ widget = {
+  size = { 164 169 } visible = "[EqualTo_CFixedPoint(Scope.GetValue, '(CFixedPoint)6')]"
+  portrait_head_small = {
+   position = { 38 7 }
+   visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').IsSet]"
+   datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').Char]"
+   blockoverride "coa" {}
+  }
+  text_single = { position = { 2 8 } size = { 158 88 } autoresize = no align = center using = Font_Size_Medium
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').IsSet)]" text = WJ_gs_none }
+  button_round = { position = { 126 38 } size = { 30 30 } visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').IsSet]" enabled = "[GetScriptedGui('WJ_gs_seek_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = "[Select_CString(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').Char, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char), Localize('WJ_gs_seek_author'), Select_CString(GetScriptedGui('WJ_gs_seek_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_gs_seek'), GetScriptedGui('WJ_gs_seek_6').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]" onclick = "[GetScriptedGui('WJ_gs_seek_6').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" icon = { parentanchor = center widgetanchor = center size = { 22 22 } texture = "gfx/interface/icons/icon_opinion.dds" alwaystransparent = yes } }
+  text_single = { position = { 0 99 } size = { 162 23 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_role_6 }
+  widget = {
+   position = { 1 122 } size = { 160 22 } visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').IsSet, Not(And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_6').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_6').IsSet)))]"
+   alwaystransparent = no
+   tooltip_visible = yes
+   tooltipwidget = {
+    WJ_ty_attitude_breakdown_tooltip = {
+     datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').Char]"
+     blockoverride "agenda_scope" { datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]" }
+     blockoverride "header_text" { text = WJ_gs_agreement_tt_6 }
+     blockoverride "attitude_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_raw_6').GetValue|=+2]" }
+     blockoverride "agenda_reference" {
+      text_single = { text = WJ_gs_live_reference using = Font_Size_Small align = left|nobaseline }
+     }
+     blockoverride "agenda_adjustment" {
+      text_single = { visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_lobby_add_6').IsSet]" text = WJ_gs_follow_6 using = Font_Size_Small margin = { 8 0 } }
+     }
+     blockoverride "proposer_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_subtotal_6')|=+2]" }
+     blockoverride "proposer_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_proposer_activity_6'), '(CFixedPoint)0'))]" }
+     blockoverride "issue_summary" { text = "[GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_subtotal_6')|=+2]" }
+     blockoverride "issue_visible" { visible = "[Not(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_ty_issue_activity_6'), '(CFixedPoint)0'))]" }
+    }
+   }
+   text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_line_6 alwaystransparent = yes }
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').IsSet, And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_player_6').IsSet, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_vote_6').IsSet))]" alwaystransparent = no
+   text = WJ_gs_attitude_6 tooltip = WJ_gs_chosen_6
+  }
+  text_single = {
+   position = { 1 122 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small
+   visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_seat_6').IsSet)]" alwaystransparent = no
+   text = WJ_gs_line_6 tooltip = WJ_gs_absent_6
+  }
+  text_single = { position = { 1 144 } size = { 160 22 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_points_6 tooltip = WJ_gs_break_6 alwaystransparent = no }
+ }
+ }
+}
+window = {
+ name = "WJ_gs_session" parentanchor = center widgetanchor = center layer = middle
+ size = { 1180 682 } using = Window_Background using = Window_Decoration using = Window_Movable filter_mouse = all
+ visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').IsSet, And(GetPlayer.IsValid, GetScriptedGui('WJ_gs_allowed').IsShown(GuiScope.AddScope('wj_gs_reader', GetPlayer.MakeScope).End)))]"
+ button_close = { position = { 1134 8 } onclick = "[GetScriptedGui('WJ_gs_close').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" shortcut = close_window }
+ text_single = { position = { 440 7 } size = { 300 35 } autoresize = no align = center|nobaseline using = Font_Size_Large text = WJ_gs_review  }
+ icon = { position = { 18 48 } size = { 1144 1 } texture = "gfx/interface/colors/white.dds" color = { 0.65 0.53 0.28 0.55 } alwaystransparent = yes }
+ text_single = { position = { 16 49 } size = { 358 33 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_agree  }
+ scrollbox = { parentanchor = top|left widgetanchor = top|left position = { 16 84 }
+  size = { 358 446 } maximumsize = { 358 446 } scissor = yes scrollbarpolicy_vertical = as_needed
+  blockoverride "scrollbox_margins" { margin = { 0 0 } }
+  blockoverride "scrollbox_background_fade" {}
+  blockoverride "scrollbox_content" {
+   fixedgridbox = {
+    layoutpolicy_horizontal = expanding datamodel_wrap = 2 flipdirection = yes addcolumn = 164 addrow = 171
+    datamodel = "[GetPlayer.MakeScope.Var('wj_gs_view').GetList('wj_gs_yes_seats')]"
+    item = { WJ_gs_ballot_item = {} }
+   }
+  }
+ }
+ text_single = { position = { 806 49 } size = { 358 33 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_disagree  }
+ scrollbox = { parentanchor = top|left widgetanchor = top|left position = { 806 84 }
+  size = { 358 446 } maximumsize = { 358 446 } scissor = yes scrollbarpolicy_vertical = as_needed
+  blockoverride "scrollbox_margins" { margin = { 0 0 } }
+  blockoverride "scrollbox_background_fade" {}
+  blockoverride "scrollbox_content" {
+   fixedgridbox = {
+    layoutpolicy_horizontal = expanding datamodel_wrap = 2 flipdirection = yes addcolumn = 164 addrow = 171
+    datamodel = "[GetPlayer.MakeScope.Var('wj_gs_view').GetList('wj_gs_other_seats')]"
+    item = { WJ_gs_ballot_item = {} }
+   }
+  }
+ }
+ widget = { position = { 386 58 } size = { 408 468 }
+  background = { fittype = centercrop texture = "gfx/interface/illustrations/republic/republic_law_illustration.dds" alpha = 0.25 }
+ text_single = { position = { 2 6 } size = { 404 46 } autoresize = no align = center|nobaseline using = Font_Size_Large text = "[Localize(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_caption').GetFlagName)]"  }
+ text_single = { position = { 4 57 } size = { 400 29 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_proposer  }
+ text_single = { position = { 4 89 } size = { 400 28 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_target  visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_target').IsSet]" }
+ text_single = { position = { 4 118 } size = { 400 26 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_incumbent  visible = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_incumbent').IsSet]" }
+ icon = { position = { 18 149 } size = { 370 1 } texture = "gfx/interface/colors/white.dds" color = { 0.65 0.53 0.28 0.55 } alwaystransparent = yes }
+ text_single = { position = { 4 152 } size = { 400 32 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_effect  }
+ scrollbox = { position = { 18 188 } size = { 380 229 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed maximumsize = { 380 229 } scissor = yes scrollbarpolicy_vertical = as_needed
+  blockoverride "scrollbox_margins" { margin_top = 2 margin_bottom = 2 margin_left = 2 margin_right = 18 }
+  blockoverride "scrollbox_background_fade" {}
+  blockoverride "scrollbox_content" {
+   vbox = { layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 3
+    datacontext = "[GetPlayer.MakeScope.Var('wj_gs_view')]"
+    WJ_gs_outcome_line = { visible = "[Or(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)1'), EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_selected_effect }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)3'), Not(EqualTo_CFixedPoint(Scope.Var('wj_ty_office').GetValue, '(CFixedPoint)17')))]" text = WJ_ty_appointment_summary }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)3'), EqualTo_CFixedPoint(Scope.Var('wj_ty_office').GetValue, '(CFixedPoint)17'))]" text = WJ_gs_m_3_17_desc }
+   dynamicgridbox = { datamodel = "[GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_emperor').Char.GetEmployedCourtPositions]" layoutpolicy_vertical = shrinking ignoreinvisible = yes
+    visible = "[And(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_topic').GetValue, '(CFixedPoint)3'), And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_incumbent').IsSet, Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_office').GetValue, '(CFixedPoint)7'), Or(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_office').GetValue, '(CFixedPoint)8'), EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_office').GetValue, '(CFixedPoint)9')))))]"
+    item = { text_multi = {  max_width = 354 layoutpolicy_horizontal = expanding  autoresize = yes   text = WJ_ty_native_court_revoke_cost using = Font_Size_Medium visible = "[And(ObjectsEqual(CourtPosition.GetEmployee.Self, GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_incumbent').Char), ObjectsEqual(CourtPosition.GetPositionType.Self, GetCourtPositionType(Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_office').GetValue, '(CFixedPoint)7'), 'WJ_dasima_court_position', Select_CString(EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_office').GetValue, '(CFixedPoint)8'), 'favored_minister_court_position', 'chief_eunuch_court_position'))).Self))]"
+     tooltip = "[CourtPosition.GetOnRevokeDescription]"
+    } }
+   }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)4')]" text = WJ_ty_removal_result_heading }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)5'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_peer_result_1 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)5'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_peer_result_2 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)5'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)3'))]" text = WJ_ty_peer_result_3 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)5'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)4'))]" text = WJ_ty_peer_result_4 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)5'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)5'))]" text = WJ_ty_peer_result_5 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)5'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)6'))]" text = WJ_ty_peer_result_6 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)6'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_military_preview_6_1 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)6'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_gs_m_6_2_desc }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)6'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)3'))]" text = WJ_ty_military_preview_6_3 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)7'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_military_preview_7_1 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)7'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_military_preview_7_2 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)8'), Not(EqualTo_CFixedPoint(Scope.Var('wj_ty_law_kind').GetValue, '(CFixedPoint)10')))]" text = WJ_ty_law_before_after }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)8'), And(Not(EqualTo_CFixedPoint(Scope.Var('wj_ty_law_kind').GetValue, '(CFixedPoint)10')), Scope.Var('wj_ty_law_selected').IsSet))]" text = WJ_ty_law_effects }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)8'), EqualTo_CFixedPoint(Scope.Var('wj_ty_law_kind').GetValue, '(CFixedPoint)10'))]" text = WJ_ty_budget_current_preview }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)8'), EqualTo_CFixedPoint(Scope.Var('wj_ty_law_kind').GetValue, '(CFixedPoint)10'))]" text = WJ_ty_budget_selected_preview }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)9'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_official_restore_preview }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)9'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_official_maocai_preview }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)10'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_crime_preview_1 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)10'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_crime_preview_2 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)10'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)3'))]" text = WJ_ty_crime_preview_3 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)11'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_arrest_preview_1 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)11'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_arrest_preview_2 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)21'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)1'))]" text = WJ_ty_pardon_preview_1 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)21'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)2'))]" text = WJ_ty_pardon_preview_2 }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)21'), EqualTo_CFixedPoint(Scope.Var('wj_ty_tier').GetValue, '(CFixedPoint)3'))]" text = WJ_ty_pardon_preview_3 }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)12')]" text = WJ_ty_censure_preview }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)17')]" text = WJ_ty_succ_preview_depose_1 }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)17')]" text = WJ_ty_succ_preview_depose_2 }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)17')]" text = WJ_ty_succ_preview_depose_regency }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)18')]" text = WJ_ty_succ_preview_abdicate_1 }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)18')]" text = WJ_ty_succ_preview_abdicate_2 }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)19')]" text = WJ_ty_amnesty_preview }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)20')]" text = WJ_ty_nine_preview }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)20')]" text = WJ_ty_nine_preview_cost_header }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)20'), GreaterThan_CFixedPoint(Scope.Var('wj_ty_emperor').Char.MakeScope.ScriptValue('WJ_ty_nine_treasury_cost'), '(CFixedPoint)0'))]" text = WJ_ty_nine_preview_treasury }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)20'), GreaterThan_CFixedPoint(Scope.Var('wj_ty_emperor').Char.MakeScope.ScriptValue('WJ_ty_nine_privy_cost'), '(CFixedPoint)0'))]" text = WJ_ty_nine_preview_privy }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)22')]" text = WJ_ty_catalog_TY29_desc }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)23')]" text = WJ_gs_comparison_province }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)23')]" text = WJ_gs_comparison_division }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)23')]" text = WJ_gs_comparison_treasury }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)23')]" text = WJ_gs_comparison_salary }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)23')]" text = WJ_gs_comparison_kaifu }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)24')]" text = WJ_ty_era_preview }
+    WJ_gs_outcome_line = { visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)25')]" text = WJ_prison_case_summary }
+    fixedgridbox = {
+     visible = "[EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)25')]"
+     layoutpolicy_horizontal = expanding datamodel_wrap = 1 addcolumn = 330 addrow = 28
+     datamodel = "[GetPlayer.MakeScope.Var('wj_gs_view').GetList('wj_ty_prisoners')]"
+     item = { text_single = { size = { 330 28 } align = left|nobaseline text = "[Scope.Char.GetShortUIName]" } }
+    }
+    WJ_gs_outcome_line = { visible = "[And(EqualTo_CFixedPoint(Scope.Var('wj_ty_topic').GetValue, '(CFixedPoint)24'), Scope.Var('wj_ty_era_draft_3').IsSet)]" text = WJ_ty_era_recorded }
+    WJ_gs_outcome_line = {
+     visible = "[Scope.Var('wj_ty_target').IsSet]"
+     text = "[GetScriptedGui('WJ_gs_consequences').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    }
+   }
+  }
+ }
+ text_single = { position = { 2 421 } size = { 404 34 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_remaining  visible = "[Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_result').IsSet)]" }
+ text_single = { position = { 2 421 } size = { 404 34 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_verdict tooltip = WJ_gs_reason_tt alwaystransparent = no visible = "[Not(Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_result').IsSet))]" }
+ }
+ text_single = { position = { 24 531 } size = { 435 22 } autoresize = no align = left|nobaseline using = Font_Size_Small text = WJ_gs_manager }
+ text_single = { position = { 24 553 } size = { 435 22 } autoresize = no align = left|nobaseline using = Font_Size_Small text = WJ_gs_gate_reason }
+ text_single = { position = { 459 530 } size = { 262 26 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_score tooltip = WJ_gs_score_tt alwaystransparent = no }
+ text_single = { position = { 459 555 } size = { 262 21 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_recent_short tooltip = WJ_gs_score_tt alwaystransparent = no visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_recent').IsSet, LessThan_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_recent').GetValue, '(CFixedPoint)0'))]" }
+ text_single = { position = { 730 530 } size = { 412 24 } autoresize = no align = right|nobaseline using = Font_Size_Small text = WJ_gs_two_tests tooltip = WJ_gs_gate_reason alwaystransparent = no }
+ text_single = { position = { 730 554 } size = { 412 22 } autoresize = no align = right|nobaseline using = Font_Size_Small text = WJ_gs_chair_hint alwaystransparent = yes }
+ progressbar = { position = { 24 578 } size = { 1132 10 } tooltip = WJ_gs_score_tt min = 0 max = 1 value = "[FixedPointToFloat(GetPlayer.MakeScope.Var('wj_gs_view').ScriptValue('WJ_gs_fraction'))]"
+  progresstexture = "gfx/interface/illustrations/WJ_tingyi/progress_fill.dds"
+  noprogresstexture = "gfx/interface/illustrations/WJ_tingyi/progress_empty.dds"
+ }
+ text_single = { position = { 220 610 } size = { 740 40 } align = center|nobaseline using = Font_Size_Medium
+  visible = "[And(Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_result').IsSet), And(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char, GetPlayer), Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_from_outside').IsSet)))]" text = WJ_gs_self_vote
+ }
+ text_single = { position = { 220 610 } size = { 740 40 } autoresize = no align = center|nobaseline using = Font_Size_Medium
+  visible = "[And(Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_result').IsSet), And(Not(And(ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_ty_proposer').Char, GetPlayer), Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_from_outside').IsSet))), EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_mine_view'), '(CFixedPoint)-2')))]"
+  text = WJ_gs_spectator
+ }
+ button_standard = { position = { 180 610 } size = { 156 40 } tooltip = WJ_gs_vote_preview_0 text = WJ_gs_strong onclick = "[GetScriptedGui('WJ_gs_vote_0').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('WJ_gs_vote_0').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"  visible = "[GetScriptedGui('WJ_gs_ballot_panel').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_mine_view'), '(CFixedPoint)1')]" }
+ button_standard = { position = { 346 610 } size = { 156 40 } tooltip = WJ_gs_vote_preview_1 text = WJ_gs_support onclick = "[GetScriptedGui('WJ_gs_vote_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('WJ_gs_vote_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"  visible = "[GetScriptedGui('WJ_gs_ballot_panel').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_mine_view'), '(CFixedPoint)0.5')]" }
+ button_standard = { position = { 512 610 } size = { 156 40 } tooltip = WJ_gs_vote_preview_2 text = WJ_gs_neutral onclick = "[GetScriptedGui('WJ_gs_vote_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('WJ_gs_vote_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"  visible = "[GetScriptedGui('WJ_gs_ballot_panel').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_mine_view'), '(CFixedPoint)0')]" }
+ button_standard = { position = { 678 610 } size = { 156 40 } tooltip = WJ_gs_vote_preview_3 text = WJ_gs_oppose onclick = "[GetScriptedGui('WJ_gs_vote_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('WJ_gs_vote_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"  visible = "[GetScriptedGui('WJ_gs_ballot_panel').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_mine_view'), '(CFixedPoint)-0.5')]" }
+ button_standard = { position = { 844 610 } size = { 156 40 } tooltip = WJ_gs_vote_preview_4 text = WJ_gs_no onclick = "[GetScriptedGui('WJ_gs_vote_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('WJ_gs_vote_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"  visible = "[GetScriptedGui('WJ_gs_ballot_panel').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_mine_view'), '(CFixedPoint)-1')]" }
+ text_single = { position = { 220 651 } size = { 740 24 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_vote_lock visible = "[GetScriptedGui('WJ_gs_bound_voice').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+}
+
+window = {
+ name = "WJ_gs_bargain" parentanchor = center widgetanchor = center size = { 548 460 }
+ layer = top using = Window_Background using = Window_Decoration using = Window_Movable filter_mouse = all
+ visible = "[And(And(GetPlayer.MakeScope.Var('wj_gs_view').IsSet, GetPlayer.MakeScope.Var('wj_gs_lobby').IsSet), Not(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_result').IsSet))]"
+ button_close = { position = { 500 8 } onclick = "[GetScriptedGui('WJ_gs_cancel_trade').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" shortcut = close_window }
+ text_single = { position = { 20 12 } size = { 490 32 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_talk  }
+ button_standard = { position = { 64 60 } size = { 200 36 } text = WJ_gs_support_for onclick = "[GetScriptedGui('WJ_gs_for').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_dir').GetValue, '(CFixedPoint)1')]" }
+ button_standard = { position = { 284 60 } size = { 200 36 } text = WJ_gs_support_against onclick = "[GetScriptedGui('WJ_gs_against').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[EqualTo_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_dir').GetValue, '(CFixedPoint)-1')]" }
+ button_standard = { position = { 20 108 } size = { 248 36 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_term_gold', 'WJ_gs_term_ai_gold')]" onclick = "[GetScriptedGui('WJ_gs_chip_gold').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[GetPlayer.MakeScope.Var('wj_gs_gold').IsSet]" }
+ button_standard = { position = { 275 108 } size = { 248 36 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_term_treasury', 'WJ_gs_term_ai_treasury')]" onclick = "[GetScriptedGui('WJ_gs_chip_treasury').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[GetPlayer.MakeScope.Var('wj_gs_treasury').IsSet]" }
+ button_standard = { position = { 20 148 } size = { 248 36 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_term_prestige', 'WJ_gs_term_ai_prestige')]" onclick = "[GetScriptedGui('WJ_gs_chip_prestige').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[GetPlayer.MakeScope.Var('wj_gs_prestige').IsSet]" }
+ button_standard = { position = { 275 148 } size = { 248 36 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_term_influence', 'WJ_gs_term_ai_influence')]" onclick = "[GetScriptedGui('WJ_gs_chip_influence').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[GetPlayer.MakeScope.Var('wj_gs_influence').IsSet]" }
+ button_standard = { position = { 20 188 } size = { 248 36 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_term_weak', 'WJ_gs_term_ai_weak')]" onclick = "[GetScriptedGui('WJ_gs_chip_weak').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[GetPlayer.MakeScope.Var('wj_gs_weak').IsSet]" }
+ button_standard = { position = { 275 188 } size = { 248 36 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_term_hook', 'WJ_gs_term_ai_hook')]" onclick = "[GetScriptedGui('WJ_gs_chip_hook').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" down = "[GetPlayer.MakeScope.Var('wj_gs_hook').IsSet]" enabled = "[GreaterThan_CFixedPoint(GetPlayer.MakeScope.Var('wj_gs_dir').GetValue, '(CFixedPoint)0')]" }
+ text_single = { position = { 14 231 } size = { 520 25 } autoresize = no align = center|nobaseline using = Font_Size_Small text = WJ_gs_offer_help  }
+ icon = { position = { 20 259 } size = { 508 1 } texture = "gfx/interface/colors/white.dds" color = { 0.65 0.53 0.28 0.55 } alwaystransparent = yes }
+ text_single = { position = { 16 263 } size = { 516 25 } autoresize = no align = center|nobaseline using = Font_Size_Small text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_player_invite', 'WJ_gs_swing')]"  }
+ scrollbox = { position = { 15 291 } size = { 520 60 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed maximumsize = { 520 60 } scissor = yes scrollbarpolicy_vertical = as_needed
+  blockoverride "scrollbox_margins" { margin_top = 2 margin_bottom = 2 margin_left = 2 margin_right = 18 }
+  blockoverride "scrollbox_background_fade" {}
+  blockoverride "scrollbox_content" {
+   vbox = { layoutpolicy_horizontal = expanding ignoreinvisible = yes spacing = 3
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_0 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_0').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_0').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_1 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_1').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_1').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_2 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_2').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_2').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_3 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_3').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_3').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_4 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_4').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_4').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_5 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_5').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_5').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+  text_single = { size = { 486 26 } layoutpolicy_vertical = fixed layoutpolicy_horizontal = fixed autoresize = no align = nobaseline text = WJ_gs_trial_6 visible = "[And(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_6').IsSet, ObjectsEqual(GetPlayer.MakeScope.Var('wj_gs_view').Var('wj_gs_voter_6').Char.Self, GetPlayer.MakeScope.Var('wj_gs_lobby').Char.Self))]" using = Font_Size_Small }
+   }
+  }
+ }
+ text_single = { position = { 12 354 } size = { 524 28 } autoresize = no align = center|nobaseline using = Font_Size_Medium text = WJ_gs_prediction  }
+ button_standard = { position = { 60 400 } size = { 190 38 } text = WJ_gs_return onclick = "[GetScriptedGui('WJ_gs_cancel_trade').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"  }
+ button_standard = { position = { 275 400 } size = { 210 38 } text = "[SelectLocalization(EqualTo_CFixedPoint(GetPlayer.MakeScope.ScriptValue('WJ_gs_small'), '(CFixedPoint)150'), 'WJ_gs_sent', 'WJ_gs_choose')]" onclick = "[GetScriptedGui('WJ_gs_confirm_trade').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('WJ_gs_confirm_trade').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" tooltip = WJ_gs_terms_tt }
+}

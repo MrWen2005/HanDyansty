@@ -5702,32 +5702,38 @@ republic_end_term_law_3 = {
 			}
 		}
 	}
-	
+
 	can_pass = {
 		gdp_can_pass_republic_law_trigger = yes
 		has_realm_law = republic_end_term_law_2
 	}
-	
+
 	pass_cost = {
 		prestige = total_republic_law_prestige_cost
 		treasury_or_gold = total_republic_law_gold_cost
 	}
-	
-	on_pass = {
-		# We hide the following for tooltip reasons
-		hidden_effect = {
-			# First, add a cooldown (in case we are re-elected)
-			add_character_flag = { flag = elective_term_ended years = gdp_new_term_grace_period }
-			# Then, we end the term
-			end_elective_term = yes
-		}
 
-		gdp_consume_republic_assembly_preparation_effect = yes
-		gdp_spend_pledged_law_approvers_effect = yes
+	on_pass = {
+		if = {
+			limit = {
+				gdp_is_assembly_head_trigger = yes
+				has_realm_law_flag = succession_uses_term_length
+			}
+			# We hide the following for tooltip reasons
+			hidden_effect = {
+				# First, add a cooldown (in case we are re-elected)
+				add_character_flag = { flag = elective_term_ended years = gdp_new_term_grace_period }
+				# Then, we end the term
+				end_elective_term = yes
+			}
+
+			gdp_consume_republic_assembly_preparation_effect = yes
+			gdp_spend_pledged_law_approvers_effect = yes
+		}
 	}
-	
+
 	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
-	
+
 	ai_approval = {
 		if = {
 			limit = { scope:proposer ?= root }
@@ -5738,7 +5744,7 @@ republic_end_term_law_3 = {
 			add = ai_law_approval_republic_base_value
 		}
 	}
-	
+
 	ai_will_do = {
 		value = 0
 		if = {

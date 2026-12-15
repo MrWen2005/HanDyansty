@@ -2108,22 +2108,6 @@ c_hd_nf_famous_h_uuii_book_house_cd7e1781065a = {
 	}
 }
 
-c_hd_nf_famous_h_uuii_book_house_d8c5b5c5ec35 = {
-	type = title_type_hd_noble_family # HD 坞堡：自定义头衔类型，只放开 trade_post，见 W common/title_types
-	color = { 100 100 100 }
-	landless = yes
-
-	capital = c_uuii_p_6895
-	definite_form = yes
-	ruler_uses_title_name = no
-	always_follows_primary_heir = yes
-	no_automatic_claims = yes
-	noble_family = yes
-	destroy_if_invalid_heir = yes
-	ai_primary_priority = {
-		add = @hd_never_primary_score
-	}
-}
 
 c_hd_nf_famous_h_uuii_book_house_ebb9ac992bef = {
 	type = title_type_hd_noble_family # HD 坞堡：自定义头衔类型，只放开 trade_post，见 W common/title_types

@@ -107,3 +107,17 @@ assert(!history.children.some(n=>n.key==='trait'&&n.value.startsWith('WJ_mr_')))
 assert(one(history,'190.1.1').children.some(n=>n.key==='trait'&&n.value==='WJ_mr_jiangjun_zuo'));
 console.log('PASS: full startup scheduling, Han de-jure secondary titles, military/celestial filtering, non-celestial overlord, indirect vassals, fixed/pending rank preservation, original tier bands and one grant notification.');
 console.log('PASS: exhausted regular pools retain the original repeatable reserved fallback at all three supported title tiers; no recurrent grant scan. Native engine NOT_RUN.');
+
+// The native template already includes 地区. Cover every polarity at the shared trigger.
+const geographical = defs('common/trigger_localization/00_landed_title_triggers.txt').geographical_region;
+for(const perspective of ['global','first','third']){
+ assert.equal(one(geographical,perspective).value,'TITLE_IS_IN_REGION');
+ assert.equal(one(geographical,perspective+'_not').value,'TITLE_IS_NOT_IN_REGION');
+}
+const directions=defs('map_data/geographical_regions/zz_wj_jh_regions.txt');
+const locText=read('localization/simp_chinese/event/WJ_events_l_simp_chinese.yml');
+for(const [key,label] of Object.entries({east:'东方',west:'西方',south:'南方',north:'北方'})){
+ const region='wj_jh_'+key+'_region';
+ assert(directions[region]);
+ assert(locText.includes(' '+region+':0 "'+label+'"'));
+}

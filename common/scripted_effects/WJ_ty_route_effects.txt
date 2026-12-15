@@ -131,11 +131,7 @@ WJ_ty_route_submit = {
  if = { limit = { WJ_ty_execute_valid = yes }
   save_scope_as = wj_route_operator
   var:wj_ty_target = { save_scope_as = wj_route_contract_subject }
-  if = { limit = { has_variable = wj_ty_memorial }
-   save_scope_as = wj_ty_operator
-   WJ_ty_reward_charge_fee = yes
-   set_variable = { name = wj_ty_memorial_cooldown value = 1 months = 6 }
-  }
+
   # The approved subject must still have the same direct liege as the draft.
   scope:wj_route_contract_subject.liege = {
    scope:wj_route_contract_subject = {
@@ -162,6 +158,7 @@ WJ_ty_route_submit = {
      } }
       WJ_ty_grant_gratitude = { PERSON = this PATRON = scope:wj_route_operator.var:wj_ty_proposer }
      }
+     WJ_ty_note_recent = { TERM = route }
      scope:wj_route_operator = { WJ_ty_route_notice = { RESULT = passed } }
     }
     else = {

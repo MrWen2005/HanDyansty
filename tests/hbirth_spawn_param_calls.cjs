@@ -36,7 +36,10 @@ const walk = (n, owner) => {
 for (const [name, node] of Object.entries(effects)) walk(node, name);
 assert.equal(bad.length, 0, '带参调用无参定义：\n' + bad.slice(0, 20).join('\n') + (bad.length > 20 ? `\n…共 ${bad.length} 处` : ''));
 assert(!/^\s*if = .*hd_hb_spawn_new_effect = \{ ID =/m.test(read(genPath)), '生成文件仍有未注释的 hd_hb_spawn_new_effect 带参调用');
-const genSrc = read('tools/hd_hbirth/gen_hbirth.py');
+const generator = 'tools/hd_hbirth/gen_hbirth.py';
+// Beta's sparse checkout excludes tools. Check the tracked generator without checking it out.
+const genSrc = fs.existsSync(generator) ? read(generator) :
+  require('node:child_process').execFileSync('git', ['show', 'HEAD:' + generator], {encoding:'utf8'});
 assert(/f'\\t# if = \{\{ limit = [\s\S]{0,300}?spawn_new_effect = \{\{ ID = \{cid\}_late \}\}/.test(genSrc), '生成器 gen_hbirth.py 仍会输出未注释的 _late 生成调用');
 console.log('PASS 静态：hbirth 生成/核心效果无带参调用无参定义；生成器同步输出注释行');
 
@@ -48,6 +51,21 @@ const yearly = Object.keys(gen).filter(k => /^hd_hb_c\d+_effect$/.test(k));
 const callsOf = node => (node.children || []).map(c => c.key);
 const dispatchNow = read(genPath).slice(read(genPath).indexOf('hd_hb_dispatch_now_effect = {'));
 const SKIP = /^hd_hb_(s|m)_|^hd_hb_try_marry_effect$/;
+// 下邳王氏的模板、派发及亲属引用必须使用同一人物编号。
+const bingzhou = byName(parse(read('history/characters/00_bingzhou.txt')));
+for (let i = 1; i <= 17; i++) {
+  const id = 'xiapi_wang_' + String(i).padStart(3, '0');
+  const spawn = 'hd_hb_s_' + id + '_effect';
+  const body = rawText[spawn];
+  const father = one(bingzhou[id], 'father')?.value;
+  if (father?.startsWith('xiapi_wang_')) assert(body?.includes('global_var:hd_hb_p_' + father + ' ?= { save_scope_as = hd_hb_father }'), id + ' 父系');
+  assert(body?.includes('hd_hb_spawn_effect = { ID = ' + id + ' }'), spawn);
+  assert(body.includes('name = hd_hb_p_' + id) || body.includes('name = hd_hb_d_' + id), id);
+  assert.equal(yearly.filter(k => callsOf(gen[k]).includes(spawn)).length, 1, id + ' 年度派发');
+  assert.equal(Object.values(ona).filter(n => callsOf(one(n, 'effect')).includes(spawn)).length, 1, id + ' 月度派发');
+}
+assert(rawText.hd_hb_s_xiapi_wang_004_effect.includes('name = hd_hb_p_xiapi_wang_004 value = this'), '王玄谟');
+console.log('PASS 下邳王氏 17 人的父系、派发和出生标记及王玄谟人物指针');
 let runs = 0;
 for (const f of fallbacks) {
   const cid = f.replace(/^hd_hb_f_/, '').replace(/_effect$/, '');

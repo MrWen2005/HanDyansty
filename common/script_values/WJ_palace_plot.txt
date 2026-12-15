@@ -1,0 +1,53 @@
+﻿wp_court_weight = {
+ value = 10
+ if = { limit = { any_scheme_agent_character = { count >= 1 is_alive = yes is_imprisoned = no } } value = 30 }
+ if = { limit = { any_scheme_agent_character = { count >= 2 is_alive = yes is_imprisoned = no } } value = 45 }
+ if = { limit = { any_scheme_agent_character = { count >= 3 is_alive = yes is_imprisoned = no } } value = 60 }
+ if = { limit = { any_scheme_agent_character = { count >= 4 is_alive = yes is_imprisoned = no } } value = 75 }
+ if = { limit = { any_scheme_agent_character = { count >= 5 is_alive = yes is_imprisoned = no } } value = 90 }
+}
+
+wp_stewardship_weight = {
+ value = 20
+ if = { limit = { stewardship >= 12 } add = 10 }
+ if = { limit = { stewardship >= 18 } add = 10 }
+ if = { limit = { OR = { has_trait = diligent has_trait = paranoid has_trait = shrewd } } add = 10 }
+ if = { limit = { OR = { has_trait = lazy has_trait = trusting has_trait = arrogant } } subtract = 10 }
+ min = 5
+}
+
+wp_intrigue_weight = {
+ value = 20
+ if = { limit = { intrigue >= 12 } add = 10 }
+ if = { limit = { intrigue >= 18 } add = 10 }
+ if = { limit = { OR = { has_trait = diligent has_trait = paranoid has_trait = shrewd } } add = 10 }
+ if = { limit = { OR = { has_trait = lazy has_trait = trusting has_trait = arrogant } } subtract = 10 }
+ min = 5
+}
+
+wp_diplomacy_weight = {
+ value = 20
+ if = { limit = { diplomacy >= 12 } add = 10 }
+ if = { limit = { diplomacy >= 18 } add = 10 }
+ if = { limit = { OR = { has_trait = diligent has_trait = paranoid has_trait = shrewd } } add = 10 }
+ if = { limit = { OR = { has_trait = lazy has_trait = trusting has_trait = arrogant } } subtract = 10 }
+ min = 5
+}
+
+wp_martial_weight = {
+ value = 20
+ if = { limit = { martial >= 12 } add = 10 }
+ if = { limit = { martial >= 18 } add = 10 }
+ if = { limit = { OR = { has_trait = diligent has_trait = paranoid has_trait = shrewd } } add = 10 }
+ if = { limit = { OR = { has_trait = lazy has_trait = trusting has_trait = arrogant } } subtract = 10 }
+ min = 5
+}
+
+wp_learning_weight = {
+ value = 20
+ if = { limit = { learning >= 12 } add = 10 }
+ if = { limit = { learning >= 18 } add = 10 }
+ if = { limit = { OR = { has_trait = diligent has_trait = paranoid has_trait = shrewd } } add = 10 }
+ if = { limit = { OR = { has_trait = lazy has_trait = trusting has_trait = arrogant } } subtract = 10 }
+ min = 5
+}

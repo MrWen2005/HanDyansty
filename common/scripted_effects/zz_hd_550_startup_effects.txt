@@ -298,7 +298,7 @@ hd_550_houjing_regency_effect = {
 		character:hd_528_xiao_gang = {
 			if = {
 				limit = { has_diarchy_type = grand_secretariat diarch ?= character:hou_jing }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 			}
 		}
 		# 终身辅政锁：天子罢免后自动补回（hd_dc_kit_ten_regent_watch）
@@ -379,8 +379,8 @@ hd_550_regent_effect = {
 	}
 }
 hd_550_regents_effect = {
-	hd_550_regent_effect = { LIEGE = hd_528_yuan_shanjian REGENT = hd_528_gao_yang SWING = 100 KEY = GAOYANG }    # 齐王高洋，霸府晋阳
-	hd_550_regent_effect = { LIEGE = hd_528_yuan_baoju REGENT = han_135 SWING = 100 KEY = YUWENTAI }              # 安定公宇文泰，霸府同州
+	hd_550_regent_effect = { LIEGE = hd_528_yuan_shanjian REGENT = hd_528_gao_yang SWING = 60 KEY = GAOYANG }    # 齐王高洋，霸府晋阳
+	hd_550_regent_effect = { LIEGE = hd_528_yuan_baoju REGENT = han_135 SWING = 60 KEY = YUWENTAI }              # 安定公宇文泰，霸府同州
 }
 # 第三步读的状态（不依赖权臣机制成没成）：权臣与君主都在世即记下权臣
 hd_550_regent_vars_effect = {

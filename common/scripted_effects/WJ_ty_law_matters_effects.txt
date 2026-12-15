@@ -45,6 +45,9 @@ WJ_ty_law_apply_selected = {
  if = { limit = { scope:wj_ty_law_notice_id = 42 } add_realm_law = hd_yizu_policy_1 }
  if = { limit = { scope:wj_ty_law_notice_id = 43 } add_realm_law = hd_yizu_policy_2 }
  if = { limit = { scope:wj_ty_law_notice_id = 44 } add_realm_law = hd_tax_law_0 }
+ if = { limit = { scope:wj_ty_law_notice_id = 51 } add_realm_law = hd_land_law_jingtian }
+ if = { limit = { scope:wj_ty_law_notice_id = 52 } add_realm_law = hd_land_law_sitian }
+ if = { limit = { scope:wj_ty_law_notice_id = 53 } add_realm_law = hd_land_law_guli }
  if = { limit = { scope:wj_ty_law_notice_id = 45 } add_realm_law = hd_tax_law_1 }
  if = { limit = { scope:wj_ty_law_notice_id = 46 } add_realm_law = hd_tax_law_2 }
  if = { limit = { scope:wj_ty_law_notice_id = 47 } add_realm_law = hd_tax_law_3 }
@@ -55,6 +58,8 @@ WJ_ty_law_apply_selected = {
 }
 
 WJ_ty_law_capture_before = {
+ hidden_effect = {
+ if = { limit = { has_variable = wj_ty_law_kind exists = var:wj_ty_emperor }
  remove_variable = wj_ty_law_before
  if = { limit = { var:wj_ty_law_kind = 1 var:wj_ty_emperor = { has_realm_law = celestial_bureaucracy_0 } } set_variable = { name = wj_ty_law_before value = flag:celestial_bureaucracy_0 } }
  if = { limit = { var:wj_ty_law_kind = 1 var:wj_ty_emperor = { has_realm_law = celestial_bureaucracy_1 } } set_variable = { name = wj_ty_law_before value = flag:celestial_bureaucracy_1 } }
@@ -102,6 +107,9 @@ WJ_ty_law_capture_before = {
  if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_emperor = { has_realm_law = hd_yizu_policy_1 } } set_variable = { name = wj_ty_law_before value = flag:hd_yizu_policy_1 } }
  if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_emperor = { has_realm_law = hd_yizu_policy_2 } } set_variable = { name = wj_ty_law_before value = flag:hd_yizu_policy_2 } }
  if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_emperor = { has_realm_law = hd_tax_law_0 } } set_variable = { name = wj_ty_law_before value = flag:hd_tax_law_0 } }
+ if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_emperor = { has_realm_law = hd_land_law_jingtian } } set_variable = { name = wj_ty_law_before value = flag:hd_land_law_jingtian } }
+ if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_emperor = { has_realm_law = hd_land_law_sitian } } set_variable = { name = wj_ty_law_before value = flag:hd_land_law_sitian } }
+ if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_emperor = { has_realm_law = hd_land_law_guli } } set_variable = { name = wj_ty_law_before value = flag:hd_land_law_guli } }
  if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_emperor = { has_realm_law = hd_tax_law_1 } } set_variable = { name = wj_ty_law_before value = flag:hd_tax_law_1 } }
  if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_emperor = { has_realm_law = hd_tax_law_2 } } set_variable = { name = wj_ty_law_before value = flag:hd_tax_law_2 } }
  if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_emperor = { has_realm_law = hd_tax_law_3 } } set_variable = { name = wj_ty_law_before value = flag:hd_tax_law_3 } }
@@ -109,6 +117,8 @@ WJ_ty_law_capture_before = {
  if = { limit = { var:wj_ty_law_kind = 13 var:wj_ty_emperor = { has_realm_law = hd_guanshang_0 } } set_variable = { name = wj_ty_law_before value = flag:hd_guanshang_0 } }
  if = { limit = { var:wj_ty_law_kind = 13 var:wj_ty_emperor = { has_realm_law = hd_guanshang_1 } } set_variable = { name = wj_ty_law_before value = flag:hd_guanshang_1 } }
 
+ }
+ }
 }
 
 WJ_ty_law_draft_clear = {
@@ -127,6 +137,8 @@ WJ_ty_law_draft_clear = {
  remove_variable = wj_ty_budget_before_military
 }
 WJ_ty_law_prepare = {
+ # Draft writes and snapshots run only on click, never during BuildTooltip.
+ hidden_effect = {
  WJ_ty_peer_land_clear = yes WJ_ty_new_matters_clear = yes
  WJ_ty_appointment_clear = yes WJ_ty_removal_clear = yes
  remove_variable = wj_ty_catalog
@@ -135,8 +147,9 @@ WJ_ty_law_prepare = {
  set_variable = { name = wj_ty_tier value = 1 }
  remove_variable = wj_ty_target
  set_variable = { name = wj_ty_role value = WJ_ty_manager_index }
- if = { limit = { var:wj_ty_law_kind = 10 } WJ_ty_budget_capture_current = { PREFIX = current } }
+ if = { limit = { has_variable = wj_ty_law_kind var:wj_ty_law_kind = 10 exists = var:wj_ty_emperor } WJ_ty_budget_capture_current = { PREFIX = current } }
  set_variable = { name = wj_ty_law_subtab value = 0 } WJ_ty_law_capture_before = yes WJ_ty_invalidate = yes
+ }
 }
 WJ_ty_budget_capture_current = {
  if = { limit = { var:wj_ty_emperor = { has_realm_law = budget_allocation_salary_0 } } set_variable = { name = wj_ty_budget_$PREFIX$_salary value = flag:budget_allocation_salary_0 } }
@@ -205,13 +218,13 @@ WJ_ty_budget_capture_current = {
 }
 WJ_ty_budget_begin_edit = {
  if = { limit = { WJ_ty_no_selected_target = yes WJ_ty_session = yes NOT = { has_variable = wj_ty_memorial } }
-  if = { limit = { NOT = { AND = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 } } } WJ_ty_law_prepare = { KIND = 10 } }
+  if = { limit = { NOT = { AND = { has_variable = wj_ty_topic var:wj_ty_topic = 8 has_variable = wj_ty_law_kind var:wj_ty_law_kind = 10 } } } WJ_ty_law_prepare = { KIND = 10 } }
   set_variable = { name = wj_ty_budget_editing value = 1 }
   WJ_ty_budget_capture_current = { PREFIX = work }
  }
 }
 WJ_ty_budget_store = {
- if = { limit = { WJ_ty_no_selected_target = yes WJ_ty_session = yes var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 has_variable = wj_ty_budget_editing
+ if = { limit = { WJ_ty_no_selected_target = yes WJ_ty_session = yes has_variable = wj_ty_budget_editing has_variable = wj_ty_topic var:wj_ty_topic = 8 has_variable = wj_ty_law_kind var:wj_ty_law_kind = 10
   has_variable = wj_ty_budget_work_salary has_variable = wj_ty_budget_work_ministry has_variable = wj_ty_budget_work_military }
   set_variable = { name = wj_ty_budget_salary value = var:wj_ty_budget_work_salary }
   set_variable = { name = wj_ty_budget_ministry value = var:wj_ty_budget_work_ministry }
@@ -348,6 +361,9 @@ WJ_ty_law_submit = {
   if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_selected = flag:hd_yizu_policy_1 } save_scope_value_as = { name = wj_ty_law_notice_id value = 42 } }
   if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_selected = flag:hd_yizu_policy_2 } save_scope_value_as = { name = wj_ty_law_notice_id value = 43 } }
   if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_0 } save_scope_value_as = { name = wj_ty_law_notice_id value = 44 } }
+  if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_selected = flag:hd_land_law_jingtian } save_scope_value_as = { name = wj_ty_law_notice_id value = 51 } }
+  if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_selected = flag:hd_land_law_sitian } save_scope_value_as = { name = wj_ty_law_notice_id value = 52 } }
+  if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_selected = flag:hd_land_law_guli } save_scope_value_as = { name = wj_ty_law_notice_id value = 53 } }
   if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_1 } save_scope_value_as = { name = wj_ty_law_notice_id value = 45 } }
   if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_2 } save_scope_value_as = { name = wj_ty_law_notice_id value = 46 } }
   if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_3 } save_scope_value_as = { name = wj_ty_law_notice_id value = 47 } }
@@ -453,6 +469,9 @@ WJ_ty_law_notice = {
     triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 42 } desc = WJ_ty_law_result_hd_yizu_policy_1 }
     triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 43 } desc = WJ_ty_law_result_hd_yizu_policy_2 }
     triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 44 } desc = WJ_ty_law_result_hd_tax_law_0 }
+    triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 51 } desc = WJ_ty_law_result_hd_land_law_jingtian }
+    triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 52 } desc = WJ_ty_law_result_hd_land_law_sitian }
+    triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 53 } desc = WJ_ty_law_result_hd_land_law_guli }
     triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 45 } desc = WJ_ty_law_result_hd_tax_law_1 }
     triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 46 } desc = WJ_ty_law_result_hd_tax_law_2 }
     triggered_desc = { trigger = { scope:wj_ty_law_notice_id = 47 } desc = WJ_ty_law_result_hd_tax_law_3 }
@@ -471,7 +490,7 @@ WJ_ty_law_bind_subject = {
  remove_variable = wj_ty_law_regent remove_variable = wj_ty_law_candidate
  # The sovereign owns this law; neither the owner nor its nominees occupy the ordinary person-selection slot.
  remove_variable = wj_ty_target
- if = { limit = { var:wj_ty_law_kind = 3 }
+ if = { limit = { has_variable = wj_ty_law_kind var:wj_ty_law_kind = 3 has_variable = wj_ty_law_selected exists = var:wj_ty_emperor }
   if = { limit = { exists = var:wj_ty_emperor.diarch } set_variable = { name = wj_ty_law_regent value = var:wj_ty_emperor.diarch } }
   if = { limit = { var:wj_ty_law_selected = flag:grand_chancellor_law exists = title:e_minister_chancellor.holder } set_variable = { name = wj_ty_law_candidate value = title:e_minister_chancellor.holder } }
   else_if = { limit = { var:wj_ty_law_selected = flag:grand_marshal_law exists = title:e_minister_grand_marshal.holder } set_variable = { name = wj_ty_law_candidate value = title:e_minister_grand_marshal.holder } }

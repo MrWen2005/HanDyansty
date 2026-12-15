@@ -1494,7 +1494,7 @@ hd_466_w1_success_effect = {
 					}
 				}
 			}
-			hd_466_set_regent_effect = { LIEGE = scope:hd_466_w1_emp REGENT = scope:hd_466_w1_feng SWING = 100 KEY = FENG }
+			hd_466_set_regent_effect = { LIEGE = scope:hd_466_w1_emp REGENT = scope:hd_466_w1_feng SWING = 60 KEY = FENG }
 			title:e_bingzhou = { trigger_event = { on_action = hd_466_w1_regent_recheck days = 2 } }
 		}
 		else = { debug_log = "HD_466 REGENT FENG SKIPPED_ADULT_PLAYER_OR_NONE" }
@@ -1551,7 +1551,7 @@ hd_466_w1_recheck_effect = {
 				}
 			}
 		}
-		hd_466_set_regent_effect = { LIEGE = scope:hd_466_w1r_emp REGENT = scope:hd_466_w1r_feng SWING = 100 KEY = FENG_RECHECK }
+		hd_466_set_regent_effect = { LIEGE = scope:hd_466_w1r_emp REGENT = scope:hd_466_w1r_feng SWING = 60 KEY = FENG_RECHECK }
 	}
 }
 
@@ -1577,7 +1577,7 @@ hd_466_w1_flee_effect = {
 					}
 				}
 			}
-			hd_466_set_regent_effect = { LIEGE = scope:hd_466_w1_emp REGENT = scope:hd_466_w1_feng SWING = 100 KEY = FENG }
+			hd_466_set_regent_effect = { LIEGE = scope:hd_466_w1_emp REGENT = scope:hd_466_w1_feng SWING = 60 KEY = FENG }
 		}
 		if = {
 			limit = { has_global_variable = hd_466_yihun_regent }

@@ -20,6 +20,9 @@ const effects=defs('common/scripted_effects/WJ_chinese_coronation_effects.txt');
 Object.assign(effects,defs('common/scripted_effects/zz_hd_218_history_effects.txt'));
 const events=defs('events/WJ_chinese_coronation_events.txt');
 const nativeEvents=defs('events/dlc/tgp/tgp_dynastic_cycle_events.txt');
+const dynasticSource=read('events/dlc/tgp/tgp_dynastic_cycle_events.txt');
+assert(dynasticSource.indexOf('scripted_effect tgp_ascension_rewards_effect = {') <
+ dynasticSource.indexOf('tgp_ascension_rewards_effect = yes'), 'file-local rewards must be declared before their first call');
 const actions=defs('common/on_action/WJ_chinese_coronation_on_actions.txt');
 const activity=defs('common/activities/activity_types/WJ_chinese_coronation.txt').activity_wj_coronation;
 const style=defs('common/scripted_effects/WJ_title_display_effects.txt').WJ_title_style_reconcile;

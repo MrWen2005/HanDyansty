@@ -16,7 +16,7 @@ const engine = runner({effects:{}, values:{}, triggers, primitives:{
 const revoke = defs('common/character_interactions/00_revoke_title_interaction.txt').revoke_title_interaction;
 const revokeGate = 'WJ_ty_native_local_revoke_allowed';
 assert.equal(one(one(revoke,'is_valid_showing_failures_only'),revokeGate).value,'yes');
-assert.equal(one(one(one(revoke,'can_send'),'hidden_trigger'),revokeGate).value,'yes');
+assert(!walk(one(revoke,'can_send'),'hidden_trigger').length,'unsupported wrapper must not survive parsing');
 assert(!one(revoke,'can_send').children.some(n => n.key === revokeGate),'the send-time check must not repeat the tooltip');
 const validTitle = one(one(revoke,'has_valid_target'),'scope:target');
 const fiefProtection = one(one(validTitle,'trigger_if'),'custom_tooltip');

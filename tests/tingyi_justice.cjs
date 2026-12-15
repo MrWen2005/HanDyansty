@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=p=>byName(parse(read(p)));
 const effects={...defs('common/scripted_effects/WJ_ty_justice_effects.txt'),...defs('common/scripted_effects/WJ_life_memory_effects.txt')};
+effects.WJ_ty_note_recent=defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_note_recent;
 effects.WJ_ty_send_case_result=defs('common/scripted_effects/WJ_tingyi_memorial_effects.txt').WJ_ty_send_case_result;
 effects.consume_all_criminal_reasons_effect=defs('common/scripted_effects/00_prison_effects.txt').consume_all_criminal_reasons_effect;
 for(const [file,names] of [
@@ -16,6 +17,8 @@ for(const [file,names] of [
 effects.WJ_ty_grant_gratitude=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_grant_gratitude;
 effects.WJ_ty_grant_grievance=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_grant_grievance;
 const triggers={...defs('common/scripted_triggers/WJ_ty_justice_triggers.txt')};
+triggers.WJ_gs_heavy=defs('common/scripted_triggers/WJ_gs_triggers.txt').WJ_gs_heavy;
+effects.WJ_gs_lapse_reason=defs('common/scripted_effects/WJ_gs_effects.txt').WJ_gs_lapse_reason;
 for(const n of ['WJ_ty_draft_valid','WJ_ty_execute_valid','WJ_ty_topic_selected'])triggers[n]=defs('common/scripted_triggers/WJ_tingyi_triggers.txt')[n];
 const values={WJ_ty_threshold:defs('common/script_values/WJ_tingyi_values.txt').WJ_ty_threshold,WJ_ty_total:c=>c.score,
  WJ_ty_charge_days_left_value:defs('common/script_values/WJ_tingyi_values.txt').WJ_ty_charge_days_left_value,
@@ -29,15 +32,16 @@ r=runner({effects,triggers,values,primitives:{
  this:(c,s,n,p)=>c===r.resolve(n.value,c,s,p),
  WJ_ty_session:c=>c.session,WJ_ty_actual_seat:c=>c.seat,
  WJ_ty_can_open:c=>!c.is_ai&&c.seat&&!c.is_imprisoned,
- WJ_ty_roster_current:c=>c.current,WJ_ty_manager_ready:c=>c.manager,
+ WJ_ty_roster_current:c=>c.current,WJ_gs_manager_present:(c,s,n)=>(c.managerPresent!==false)===(n.value==='yes'),WJ_ty_manager_ready:c=>c.manager,
  WJ_ty_memorial_recipient:(c,s)=>c.is_alive&&c.top_liege===s.root['title:h_china'].holder&&c!==c.top_liege,
  has_doctrine_parameter:()=>true,
- WJ_ty_memorial_in_realm:(c,s)=>c.top_liege===s.root['title:h_china'].holder,
+ WJ_ty_memorial_in_realm:(c,s,n)=>(c.top_liege===s.root['title:h_china'].holder)===(n.value==='yes'),
  WJ_ty_new_ai_portfolio:(c,s,n,p)=>c.portfolio===r.number(one(n,'SEAT'),c,s,p)||c.universal,
  always:(c,s,n)=>n.value==='yes',
  custom_description:(c,s,n,p)=>r.check(n.children.filter(x=>!['text','subject','object'].includes(x.key)),c,s,p),
  government_allows:()=>false,any_character_situation:()=>false,
  character_is_valid_for_harrying_of_the_north_trigger:()=>false,
+ hd_gx_range_valid_trigger:(c,s)=>!s.actor.outOfRange,
  imprison_neutral_is_valid_showing_failures_only_triggers_trigger:()=>true,
  is_imprisoned_by:(c,s,n,p)=>c.prisonerOf===r.resolve(n.value,c,s,p),
  is_courtier_of:(c,s,n,p)=>c.court_owner===r.resolve(n.value,c,s,p),
@@ -108,13 +112,17 @@ r=runner({effects,triggers,values,primitives:{
    for(const x of a)r.execute(n.children.filter(x=>!['limit','variable','weight'].includes(x.key)),x,s,p);
   }finally{s.prev=old;}return true;
  }
- if(n.key==='send_interface_message'){(c.messages||=[]).push({result:p.RESULT,crime:s.wj_ty_crime_number,author:s.wj_ty_proposer,target:s.wj_ty_target});return true;}
+ if(n.key==='send_interface_message'){(c.messages||=[]).push({result:p.RESULT,counts:[s.wj_ty_arrest_total,s.wj_ty_arrest_held,s.wj_ty_arrest_left],jailer:s.wj_ty_other_jailer,crime:s.wj_ty_crime_number,author:s.wj_ty_proposer,target:s.wj_ty_target});return true;}
  if(n.key==='add_legitimacy'||n.key==='add_tyranny'){c[n.key.slice(4)]+=r.number(n,c,s,p);return true;}
  if(n.key==='set_relation_rival_effect'){c.rivals.push(item('TARGET'));return true;}
  if(n.key==='run_interaction'){
   assert.equal(one(n,'interaction').value,'imprison_interaction');assert.equal(one(n,'execute_threshold').value,'accept');
   assert.equal(one(n,'redirect').value,'no');
   const actor=item('actor'),recipient=item('recipient'),ns={...s,actor,puppet_or_actor:actor,recipient,is_puppet_action:!!actor.fixturePuppetAction,hook:false};
+  if(actor.outOfRange){
+   assert(!r.check(one(native,'is_valid_showing_failures_only').children,actor,ns));
+   return true;
+  }
   for(const key of ['is_shown','is_valid_showing_failures_only','can_send','auto_accept'])assert(r.check(one(native,key).children,actor,ns),'native warrant gate '+key);
   for(const entry of one(native,'cost').children)assert.equal(r.number(entry,actor,ns),0,'only approved case waives native cost');
   r.execute(one(native,'on_accept').children,actor,ns);return true;
@@ -145,6 +153,43 @@ function world(crime=1){
  return {emperor,justice,author,target,sibling,outsider,title,scopes:{root:author,current_date:1000}};
 }
 const check=w=>r.check(triggers.WJ_ty_draft_valid.children,w.author,w.scopes),run=(n,w)=>r.run(n,w.author,w.scopes);
+// Run independently of the older, pre-docket WJ_ty_commit scenarios below.
+if(process.argv.includes('--arrest-receipts')){
+ for(const [reason,prepare] of [
+  ['vacancy',w=>delete w.justice['title:e_minister_of_justice'].holder],
+  ['held',w=>w.justice.is_imprisoned=true],
+  ['away',w=>w.justice.top_liege=w.outsider],
+  ['self',w=>w.author.vars.wj_ty_target=w.justice],
+  ['already',w=>w.target.prisonerOf=w.justice],
+  ['outside',w=>w.target.top_liege=w.outsider],
+  ['light',w=>w.author.vars.wj_ty_tier=2]
+ ]){
+  const w=arrest();prepare(w);const doc=w.scopes.wj_gs_case={vars:{}};
+  run('WJ_gs_lapse_reason',w);assert.equal(doc.vars.wj_gs_reason,'flag:WJ_gs_arrest_'+reason);
+ }
+ for(const outcome of ['granted','transfer','no_receipt','incomplete']){
+  const w=arrest(),doc=w.author.vars.wj_gs_resolving={vars:{wj_gs_result:1}};
+  w.target.failCustody=outcome!=='granted';w.justice.outOfRange=outcome==='no_receipt';
+  if(outcome==='transfer'){w.target.is_imprisoned=true;w.target.prisonerOf=w.target.imprisoner=w.author;}
+  run('WJ_ty_arrest_submit',w);
+  const msg=w.sibling.messages[0];assert.equal(msg.result,outcome);
+  if(outcome==='transfer')assert.equal(msg.jailer,w.author);
+  if(outcome!=='granted')assert.equal(doc.vars.wj_gs_reason,'flag:WJ_ty_arrest_'+outcome+'_desc');
+  assert.equal(!!doc.vars.wj_gs_arrest_unfinished,outcome!=='granted');
+  assert.equal(doc.vars.wj_gs_result,1);assert(!w.justice.vars.wj_ty_warrant_received);
+ }
+ for(const missed of [0,1,2]){
+  const w=arrest(2);w.target.traits.push('WJ_ty_infamy_6');
+  w.target.house.members.push({...w.target,is_alive:false},{...w.target,top_liege:w.outsider});
+  w.sibling.failCustody=missed>0;w.target.failCustody=missed>1;
+  run('WJ_ty_arrest_submit',w);
+  assert.deepEqual(w.sibling.messages[0].counts,[2,2-missed,missed]);
+  assert.equal(w.sibling.messages[0].result,missed?'family_partial':'granted');
+  assert.equal(!!w.target.vars.wj_gs_family_arrest_done,!missed);
+ }
+ console.log('PASS arrest lapses, warrant dispatch, transfer, custody, family counts and receipt cleanup.');
+ return;
+}
 for(let i=1;i<=9;i++){
  const w=world(i);assert(check(w));assert.equal(r.resolve('WJ_ty_threshold',w.author,w.scopes),i<=3?650:i<=5?700:750);
  run('WJ_ty_commit',w);
@@ -269,10 +314,12 @@ for(const ai of [false,true]){
    assert.equal(r.check(triggers[guard].children,actor,s),allowed);
    const aiGate=one(aiBlock,guard);
    assert.equal(r.check([aiGate],actor,s),!allowed);
-   for(const stage of ['is_shown','is_valid','can_send']){
+    // Native Can Send also checks is_valid; duplicating its gate in can_send
+    // added both unsupported syntax and a repeated failure tooltip.
+    assert(!one(regent,'can_send').children.some(n=>n.key==='hidden_trigger'||n.key===guard));
+    for(const stage of ['is_shown','is_valid']){
     const gate=one(regent,stage).children[0];
-    assert.equal(stage==='can_send'?one(gate,guard).key:gate.key,guard);
-    if(stage==='can_send')assert.equal(gate.key,'hidden_trigger');
+     assert.equal(gate.key,guard);
     if(!allowed)assert(!r.check(one(regent,stage).children,actor,s));
    }
    if(!allowed)for(const stage of ['on_auto_accept','on_accept','on_intermediary_decline','on_decline']){
@@ -391,8 +438,9 @@ for(const heavy of [false,true])for(const tier of [1,2,3]){
 {
  const text=read('gui/WJ_tingyi.gui');
  const ruler=text.slice(text.indexOf('text = WJ_ty_role_0 autoresize = no'),text.indexOf('text = WJ_ty_role_1 autoresize = no'));
- assert.match(ruler,/scrollbox = \{ position = \{ 0 34 \} size = \{ 185 310 \}[\s\S]+?position = \{ 0 282 \} size = \{ 160 51 \} text = WJ_ty_amnesty[^\n]+\n[^\n]*text = WJ_ty_era_title[^\n]+\n\} \} \}/);
- assert(282+51<=334,'amnesty is fully reachable within the imperial portfolio content');
+ assert.match(ruler,/scrollbox = \{ position = \{ 0 34 \} size = \{ 185 310 \}[\s\S]+?position = \{ 0 285 \} size = \{ 160 51 \} text = WJ_ty_amnesty[^\n]+\n[^\n]*text = WJ_ty_era_title[^\n]+\n\} \} \}/);
+ const height=Number(ruler.match(/scrollbox_content" \{ widget = \{ size = \{ 161 (\d+) \}/)[1]);
+ assert(285+51<=height&&342+51<=height,'amnesty and the final era entry fit the imperial scroll content');
  const routes=defs('common/character_interactions/WJ_tingyi_interactions.txt');
  const legacy=defs('common/character_interactions/00_vassal_interactions.txt');
  Object.assign(legacy,defs('common/character_interactions/zzzz_WJ_district_acceptance_00_vassal_interactions.txt'));

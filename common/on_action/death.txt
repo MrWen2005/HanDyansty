@@ -16,6 +16,10 @@ on_death = {
 		WJ_name_before_death = yes
 		WJ_realm_before_death = yes
 		WJ_peer_before_death = yes
+		if = { limit = { WJ_has_crown_heir_trait = yes }
+			WJ_prince_prepare_shihao = yes
+			WJ_royal_clear_prince_effect = yes
+		}
 		play_music_cue = "mx_cue_death"
 
 		add_character_flag = { flag = about_to_die_but_not_dead_yet_flag } # Used in perk calc

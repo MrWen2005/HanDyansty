@@ -1438,18 +1438,6 @@ create_claimant_faction_against_interaction = {
 		WJ_claimant_has_eligible_title_trigger = { ACTOR = scope:actor RULER = scope:secondary_actor }
 	}
 
-	can_be_picked_title = {
-		trigger_if = {
-			limit = {
-				scope:actor ?= { WJ_claimant_faction_court_trigger = yes }
-				exists = scope:recipient
-			}
-			scope:target ?= {
-				WJ_claimant_gender_allows_title_trigger = { CLAIMANT = scope:recipient }
-			}
-		}
-	}
-
 	can_send = {
 		scope:actor = { WJ_claimant_faction_manual_creation_trigger = yes }
 		trigger_if = {

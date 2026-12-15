@@ -25,6 +25,7 @@ let score = 749, manager = 1;
 const toasts = [];
 const refusals = [];
 const publicDeclarations = [];
+effects.WJ_ty_note_recent=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_note_recent;
 const game = runner({
   effects, triggers, values: {},
   primitives: {
@@ -147,7 +148,8 @@ assert(!JSON.stringify(one(war, 'on_accept')).includes('"key":"WJ_ty_war_consume
 const nativeGate = defs('common/scripted_triggers/00_war_and_peace_triggers.txt').allows_declaring_war_against_target_trigger;
 assert.equal(one(nativeGate, 'WJ_ty_war_permitted').value, 'yes');
 const ai = defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt').WJ_ty_new_ai_finish;
-assert(JSON.stringify(ai).includes('"key":"WJ_ty_war_submit"'));
+assert(JSON.stringify(ai).includes('"key":"WJ_gs_file"'));
+assert(JSON.stringify(defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_commit).includes('"key":"WJ_ty_war_submit"'));
 const draft = defs('common/scripted_triggers/WJ_tingyi_triggers.txt');
 const session = runner({
   effects: {}, values: {}, triggers: { ...triggers, WJ_ty_session: draft.WJ_ty_session },

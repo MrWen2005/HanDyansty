@@ -1,0 +1,182 @@
+﻿wj_coup_dismissal = {
+ skill = intrigue
+ desc = wj_coup_dismissal_desc_general
+ success_desc = wj_coup_dismissal_success
+ discovery_desc = wj_coup_dismissal_discovery
+ icon = icon_scheme_claim_throne
+ illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+ category = hostile
+ target_type = character
+ is_secret = yes
+ maximum_breaches = 5
+ cooldown = { days = 0 }
+ freeze_scheme_when_traveling = yes
+ freeze_scheme_when_traveling_target = yes
+ speed_per_skill_point = t3_spsp_owner_value
+ speed_per_target_skill_point = t3_spsp_target_value
+ spymaster_speed_per_skill_point = t3_spsp_owner_spy_value
+ target_spymaster_speed_per_skill_point = t3_spsp_target_spy_value
+ tier_speed = 1
+ base_progress_goal = t3_base_phase_length_value
+ maximum_secrecy = 95
+ minimum_success = 5
+ base_maximum_success = 55
+ phases_per_agent_charge = 1
+ success_chance_growth_per_skill_point = t1_scgpsp_value
+ base_secrecy = { add = secrecy_base_value add = countermeasure_apply_secrecy_maluses_value }
+ allow = { is_ai = no wj_plot_idle = yes wj_plot_valid_pair = { WHO = scope:target } }
+ valid = { wj_plot_valid_pair = { WHO = scope:target } }
+ agent_leave_threshold = -25
+ agent_join_chance = {
+  base = 0
+  ai_agent_join_chance_basic_suite_modifier = yes
+  ai_agent_join_chance_hostile_grievous_modifier = yes
+ }
+ valid_agent = { is_valid_agent_standard_trigger = yes NOT = { this = scope:target } }
+ agent_groups_owner_perspective = { courtiers vassals puppets }
+ odds_prediction = {
+  add = base_odds_prediction_target_is_char_value
+  add = odds_skill_contribution_intrigue_value
+  add = agent_groups_owner_perspective_value
+  min = 0
+ }
+ base_success_chance = {
+  base = 25
+  compare_modifier = { desc = SCHEME_MY_INTRIGUE value = scope:owner.intrigue multiplier = 2 }
+  compare_modifier = { desc = wp_intrigue value = scope:target.intrigue multiplier = -1 }
+  hostile_scheme_base_chance_modifier = yes
+  apply_political_scheme_success_chance_adjustments_modifier = yes
+ }
+ on_start = {
+  set_variable = { name = apply_countermeasures value = flag:calculating }
+  add_scheme_starting_opportunities_intrigue_effect = yes
+  set_variable = { name = wp_month value = 0 }
+  set_variable = { name = wp_route value = 1 }
+  add_scheme_modifier = { type = wp_alone }
+ }
+ on_monthly = { wj_plot_monthly = yes }
+ on_phase_completed = { wj_plot_refresh = yes }
+ on_hud_click = { wj_plot_prepare = yes }
+}
+
+wj_coup_sortie = {
+ skill = intrigue
+ desc = wj_coup_sortie_desc_general
+ success_desc = wj_coup_sortie_success
+ discovery_desc = wj_coup_sortie_discovery
+ icon = icon_scheme_claim_throne
+ illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+ category = hostile
+ target_type = character
+ is_secret = yes
+ maximum_breaches = 5
+ cooldown = { days = 0 }
+ freeze_scheme_when_traveling = yes
+ freeze_scheme_when_traveling_target = yes
+ speed_per_skill_point = t3_spsp_owner_value
+ speed_per_target_skill_point = t3_spsp_target_value
+ spymaster_speed_per_skill_point = t3_spsp_owner_spy_value
+ target_spymaster_speed_per_skill_point = t3_spsp_target_spy_value
+ tier_speed = 1
+ base_progress_goal = t3_base_phase_length_value
+ maximum_secrecy = 95
+ minimum_success = 5
+ base_maximum_success = 55
+ phases_per_agent_charge = 1
+ success_chance_growth_per_skill_point = t1_scgpsp_value
+ base_secrecy = { add = secrecy_base_value add = countermeasure_apply_secrecy_maluses_value }
+ allow = { is_ai = no wj_plot_idle = yes wj_plot_valid_pair = { WHO = scope:target } }
+ valid = { wj_plot_valid_pair = { WHO = scope:target } }
+ agent_leave_threshold = -25
+ agent_join_chance = {
+  base = 0
+  ai_agent_join_chance_basic_suite_modifier = yes
+  ai_agent_join_chance_hostile_grievous_modifier = yes
+ }
+ valid_agent = { is_valid_agent_standard_trigger = yes NOT = { this = scope:target } }
+ agent_groups_owner_perspective = { courtiers vassals puppets }
+ odds_prediction = {
+  add = base_odds_prediction_target_is_char_value
+  add = odds_skill_contribution_intrigue_value
+  add = agent_groups_owner_perspective_value
+  min = 0
+ }
+ base_success_chance = {
+  base = 25
+  compare_modifier = { desc = SCHEME_MY_INTRIGUE value = scope:owner.intrigue multiplier = 2 }
+  compare_modifier = { desc = wp_intrigue value = scope:target.intrigue multiplier = -1 }
+  hostile_scheme_base_chance_modifier = yes
+  apply_political_scheme_success_chance_adjustments_modifier = yes
+ }
+ on_start = {
+  set_variable = { name = apply_countermeasures value = flag:calculating }
+  add_scheme_starting_opportunities_intrigue_effect = yes
+  set_variable = { name = wp_month value = 0 }
+  set_variable = { name = wp_route value = 2 }
+  add_scheme_modifier = { type = wp_alone }
+ }
+ on_monthly = { wj_plot_monthly = yes }
+ on_phase_completed = { wj_plot_refresh = yes }
+ on_hud_click = { wj_plot_prepare = yes }
+}
+
+wj_coup_audience = {
+ skill = intrigue
+ desc = wj_coup_audience_desc_general
+ success_desc = wj_coup_audience_success
+ discovery_desc = wj_coup_audience_discovery
+ icon = icon_scheme_claim_throne
+ illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+ category = hostile
+ target_type = character
+ is_secret = yes
+ maximum_breaches = 5
+ cooldown = { days = 0 }
+ freeze_scheme_when_traveling = yes
+ freeze_scheme_when_traveling_target = yes
+ speed_per_skill_point = t3_spsp_owner_value
+ speed_per_target_skill_point = t3_spsp_target_value
+ spymaster_speed_per_skill_point = t3_spsp_owner_spy_value
+ target_spymaster_speed_per_skill_point = t3_spsp_target_spy_value
+ tier_speed = 1
+ base_progress_goal = t3_base_phase_length_value
+ maximum_secrecy = 95
+ minimum_success = 5
+ base_maximum_success = 55
+ phases_per_agent_charge = 1
+ success_chance_growth_per_skill_point = t1_scgpsp_value
+ base_secrecy = { add = secrecy_base_value add = countermeasure_apply_secrecy_maluses_value }
+ allow = { is_ai = no wj_plot_idle = yes wj_plot_valid_pair = { WHO = scope:target } }
+ valid = { wj_plot_valid_pair = { WHO = scope:target } }
+ agent_leave_threshold = -25
+ agent_join_chance = {
+  base = 0
+  ai_agent_join_chance_basic_suite_modifier = yes
+  ai_agent_join_chance_hostile_grievous_modifier = yes
+ }
+ valid_agent = { is_valid_agent_standard_trigger = yes NOT = { this = scope:target } }
+ agent_groups_owner_perspective = { courtiers vassals puppets }
+ odds_prediction = {
+  add = base_odds_prediction_target_is_char_value
+  add = odds_skill_contribution_intrigue_value
+  add = agent_groups_owner_perspective_value
+  min = 0
+ }
+ base_success_chance = {
+  base = 25
+  compare_modifier = { desc = SCHEME_MY_INTRIGUE value = scope:owner.intrigue multiplier = 2 }
+  compare_modifier = { desc = wp_intrigue value = scope:target.intrigue multiplier = -1 }
+  hostile_scheme_base_chance_modifier = yes
+  apply_political_scheme_success_chance_adjustments_modifier = yes
+ }
+ on_start = {
+  set_variable = { name = apply_countermeasures value = flag:calculating }
+  add_scheme_starting_opportunities_intrigue_effect = yes
+  set_variable = { name = wp_month value = 0 }
+  set_variable = { name = wp_route value = 3 }
+  add_scheme_modifier = { type = wp_alone }
+ }
+ on_monthly = { wj_plot_monthly = yes }
+ on_phase_completed = { wj_plot_refresh = yes }
+ on_hud_click = { wj_plot_prepare = yes }
+}

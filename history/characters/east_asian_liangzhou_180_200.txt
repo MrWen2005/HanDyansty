@@ -490,7 +490,7 @@ dong_zhuo_2={
 				title:h_china.holder = {
 					add_realm_law_skip_effects = WJ_grand_chengxiang_law
 					WJ_sync_grand_secretariat_effect = yes
-					if = { limit = { has_diarchy_type = grand_secretariat diarch = character:dong_zhuo_2 } set_diarchy_swing = 100 }
+					if = { limit = { has_diarchy_type = grand_secretariat diarch = character:dong_zhuo_2 } set_diarchy_swing = 60 }
 					set_variable = { name = hd_dong_fixed_regent value = character:dong_zhuo_2 }
 				}
 			}

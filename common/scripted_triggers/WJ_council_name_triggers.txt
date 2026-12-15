@@ -17,6 +17,7 @@ WJ_council_name_override_trigger = {
   AND = { has_title = title:e_minister_of_justice has_council_position = minister_justice }
   AND = { has_title = title:e_minister_of_works has_council_position = minister_works }
   AND = { has_title = title:e_minister_of_revenue has_council_position = councillor_steward }
+  WJ_council_shangshutai_trigger = yes
   
   WJ_council_local_ruler_trigger = yes
  }
@@ -29,4 +30,12 @@ WJ_council_local_ruler_trigger = {
  is_landed = yes
  highest_held_title_tier >= tier_county
  highest_held_title_tier <= tier_kingdom
+}
+
+# 尚书台属官取实际雇主的官署与内阁席位，生前与身后共用。
+WJ_council_shangshutai_trigger = {
+ is_alive = yes
+ government_has_flag = government_is_celestial
+ has_title = title:e_minister_of_personnel
+ has_council_position = minister_personnel
 }

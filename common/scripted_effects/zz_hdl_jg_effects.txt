@@ -502,6 +502,7 @@ hdl_jg_recall_effect = {
 				if = {
 					limit = { vassal_contract_has_flag = celestial_military_appointment }
 					vassal_contract_set_obligation_level = { type = celestial_provinces level = 0 }
+					WJ_sili_holder_name_changed = yes
 				}
 				hdl_jg_grant_court_seat_effect = yes
 				if = {

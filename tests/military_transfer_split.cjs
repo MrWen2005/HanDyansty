@@ -48,6 +48,7 @@ engine=runner({effects,triggers,values,primitives:{
  has_realm_law:(c,s,n)=>(c.laws||[]).includes(n.value),
  ...Object.fromEntries(['best_friend','friend','disciple','rival','nemesis'].map(k=>['has_relation_'+k,()=>false])),
  is_target_in_variable_list:(c,s,n,p)=>(c.lists[one(n,'name').value]||[]).includes(engine.resolve(one(n,'target').value,c,s,p)),
+ has_variable_list:(c,s,n)=>Object.hasOwn(c.lists||{},n.value),
  variable_list_size:(c,s,n,p)=>{
   const a=(c.lists[one(n,'name').value]||[]).length,b=engine.number(one(n,'value'),c,s,p);
   return one(n,'value').op==='>'?a>b:a===b;
@@ -57,6 +58,14 @@ engine=runner({effects,triggers,values,primitives:{
   return n.children.some(x=>x.key==='count'&&x.value==='all')?items.every(test):items.some(test);
  },
 },onEffect(n,c,s,p){
+ // Native ordering and random draw are explicit fixtures, not scripted AI decisions.
+ if(n.key==='ordered_vassal_or_below'||n.key==='random_in_list'){
+  const items=(n.key==='ordered_vassal_or_below'?c.descendants||[]:c.lists[one(n,'variable').value]||[])
+   .filter(x=>engine.check(one(n,'limit').children,x,{...s,prev:c},p));
+  if(n.key==='ordered_vassal_or_below')items.sort((a,b)=>engine.number(one(n,'order_by'),b,{...s,prev:c},p)-engine.number(one(n,'order_by'),a,{...s,prev:c},p));
+  for(const x of items.slice(0,1)){const old=s.prev;s.prev=c;engine.execute(body(n,['variable','order_by','max','check_range_bounds']),x,s,p);s.prev=old;}
+  return true;
+ }
  if(n.key==='ordered_in_list'){
   const inner=item=>({...s,prev:c});
   const items=(c.lists[one(n,'variable').value]||[]).filter(item=>engine.check(one(n,'limit').children,item,inner(item),p));
@@ -492,3 +501,28 @@ for(const side of ['a','b']){
  assert.equal(r.op.treasury,1000);assert.equal(entries(r).length,0);
 }
 console.log('PASS: both empty title banks, full multiple-title directory, private-only contract guard and explanatory disabled condition.');
+
+// The AI calls the production picker, preparation, willingness, copy and rollback.
+for(const role of ['zhongwai','dasima','district'])for(const failure of ['none','player','war','raised','private','unwilling','copy']){
+ const w=realm(),{op,emperor,other:source,s}=w,receiver=character();
+ for(const c of [op,emperor,source,receiver]){c.is_ai=true;c.is_imprisoned=false;}
+ receiver.top_liege=emperor;receiver['title:h_china']=emperor.primary_title;receiver.military=true;
+ receiver.traits=['WJ_mr_xiaowei_huqiang','loyal'];receiver.martial=25;
+ source.current_military_strength=3000;source.martial=10;
+ source.traits.push('content','humble','generous','diligent','honest','just');source.contracts=['celestial_military_appointment'];
+ receiver.contracts=['celestial_military_appointment'];emperor.descendants.push(receiver);
+ if(role==='dasima'){zw(op,false);dasima(op,emperor,true);op.is_landed=false;op.titles=[];}
+ if(role==='district'){zw(op,false);op.local=true;source.district=op.primary_title;receiver.district=op.primary_title;}
+ if(failure==='player')source.is_ai=false;
+ if(failure==='war')source.is_at_war=true;
+ if(failure==='unwilling')source.traits=['WJ_mr_xiaowei_huqiang','ambitious','disloyal','greedy','arrogant','stubborn'];
+ const u=regiment(source,failure==='private'?null:source.primary_title);
+ if(failure==='raised')u.is_raised=true;
+ if(failure==='copy')s.failCopy=true;
+ engine.run('WJ_mt_ai_redistribute',op,s);
+ assert.equal(!!u.destroyed,failure==='none',role+':'+failure);
+ assert.equal(receiver.regiments.length,failure==='none'?1:0,role+':'+failure);
+ assert.equal(op.stories?.length||0,0);assert(!op.vars.wj_mt_open);
+ assert.equal(op.treasury,1000);assert.equal(op.prestige,1000);assert.equal(op.influence,1000);
+}
+console.log('PASS: annual AI Zhongwai/Dasima/district redistribution uses real permissions and agreement, moves one regiment, excludes players/war/raised/private sources and preserves originals on refusal/copy failure.');

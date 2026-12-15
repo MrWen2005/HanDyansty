@@ -33,7 +33,7 @@ WJ_mr_restore = {
  if = { limit = { has_variable = WJ_mr_serial } save_scope_value_as = { name = WJ_mr_serial value = var:WJ_mr_serial } }
 }
 WJ_mr_find_local_reviewer = {
- if = { limit = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } } save_scope_as = WJ_mr_reviewer }
+ if = { limit = { WJ_mr_local_reviewer = yes } save_scope_as = WJ_mr_reviewer }
  else_if = { limit = { exists = liege } liege = { WJ_mr_find_local_reviewer = yes } }
 }
 WJ_mr_find_central_reviewer = {
@@ -603,7 +603,7 @@ WJ_mr_begin_external = {
  if = { limit = { NOT = { has_variable = WJ_mr_asker } }
   scope:recipient = { save_scope_as = WJ_mr_reviewer }
   set_variable = { name = WJ_mr_external_kind value = $KIND$ }
-  set_variable = { name = WJ_mr_realm value = title:h_china }
+  set_variable = { name = WJ_mr_realm value = suzerain.primary_title }
   save_scope_as = WJ_mr_external_subject
   scope:actor = { add_to_variable_list = { name = WJ_mr_external_requests target = scope:WJ_mr_external_subject } }
   scope:WJ_mr_reviewer = { add_to_variable_list = { name = WJ_mr_external_requests target = scope:WJ_mr_external_subject } }

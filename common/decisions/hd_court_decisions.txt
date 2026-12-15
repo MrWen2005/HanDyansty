@@ -119,27 +119,32 @@ hd_court_palace_coup_decision = {
 
 	is_shown = {
 		is_ai = no
-		hd_court_privileges_active_trigger = yes
-		hd_court_defender_is_held_emperor_trigger = yes
+		wj_plot_find_target = yes
 	}
 
 	is_valid_showing_failures_only = {
+		is_adult = yes
 		is_imprisoned = no
-		custom_description = {
-			text = hd_court_closely_watched_tt
-			NOT = { has_character_modifier = hd_court_closely_watched_modifier }
+		custom_tooltip = { text = wp_idle_tt wj_plot_idle = yes }
+		custom_tooltip = {
+			text = wp_retry_tt
+			wj_plot_find_target = yes
+			scope:wp_candidate = { NOT = { has_character_flag = wj_palace_plot_survived } }
 		}
-		custom_description = { text = hd_court_coup_supporters_tt hd_court_coup_has_support = yes }
-		custom_tooltip = { text = hd_court_coup_pending_tt NOT = { has_variable = hd_court_coup_case_started } }
+		trigger_if = {
+			limit = { is_adult = yes is_imprisoned = no wj_plot_idle = yes wj_plot_find_target = yes scope:wp_candidate = { NOT = { has_character_flag = wj_palace_plot_survived } } }
+			custom_tooltip = { text = wp_start_tt wj_plot_find_target = yes wj_plot_can_start = yes }
+		}
 	}
 
 	effect = {
 		custom_tooltip = hd_court_palace_coup_decision_effect_tt
 		hidden_effect = {
-			save_scope_value_as = { name = hd_court_coup_started value = current_date }
-			set_variable = { name = hd_court_coup_case_started value = scope:hd_court_coup_started days = 60 }
-			title:h_china.var:hd_court_regent = { save_scope_as = hd_court_coup_target }
-			trigger_event = hd_court.0013
+			if = {
+				limit = { wj_plot_find_target = yes wj_plot_can_start = yes }
+				scope:wp_candidate = { save_scope_as = wp_lord }
+				trigger_event = wj_plot.0001
+			}
 		}
 	}
 
@@ -148,52 +153,53 @@ hd_court_palace_coup_decision = {
 }
 
 # 第 4 期：天子反击——募亲兵近卫
-hd_court_raise_guards_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_retire.dds" }
-	desc = hd_court_raise_guards_decision_desc
-	selection_tooltip = hd_court_raise_guards_decision_tooltip
-	confirm_text = hd_court_raise_guards_decision_confirm
-	decision_group_type = dynastic_cycle
-
-	is_shown = {
-		hd_court_privileges_active_trigger = yes
-		has_title = title:h_china
-	}
-
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		custom_description = {
-			text = hd_court_guards_cooldown_tt
-			NOT = { has_character_flag = hd_court_guards_cooldown }
-		}
-	}
-
-	cost = {
-		prestige = 300
-		gold = 100
-	}
-
-	effect = {
-		hd_court_raise_guards_effect = yes
-		add_character_flag = { flag = hd_court_guards_cooldown years = 5 }
-		title:h_china.var:hd_court_regent ?= {
-			if = {
-				limit = { is_alive = yes }
-				add_opinion = { target = root modifier = hd_court_suspicious_opinion }
-			}
-		}
-	}
-
-	ai_check_interval = 60
-	ai_potential = { has_title = title:h_china }
-	ai_will_do = {
-		base = 0
-		modifier = {
-			add = 10
-			gold >= 200
-		}
-	}
-}
+# 2026-12-11 用户停用旧结党入口。
+# hd_court_raise_guards_decision = {
+# 	picture = { reference = "gfx/interface/illustrations/decisions/tgp_retire.dds" }
+# 	desc = hd_court_raise_guards_decision_desc
+# 	selection_tooltip = hd_court_raise_guards_decision_tooltip
+# 	confirm_text = hd_court_raise_guards_decision_confirm
+# 	decision_group_type = dynastic_cycle
+#
+# 	is_shown = {
+# 		hd_court_privileges_active_trigger = yes
+# 		has_title = title:h_china
+# 	}
+#
+# 	is_valid_showing_failures_only = {
+# 		is_imprisoned = no
+# 		custom_description = {
+# 			text = hd_court_guards_cooldown_tt
+# 			NOT = { has_character_flag = hd_court_guards_cooldown }
+# 		}
+# 	}
+#
+# 	cost = {
+# 		prestige = 300
+# 		gold = 100
+# 	}
+#
+# 	effect = {
+# 		hd_court_raise_guards_effect = yes
+# 		add_character_flag = { flag = hd_court_guards_cooldown years = 5 }
+# 		title:h_china.var:hd_court_regent ?= {
+# 			if = {
+# 				limit = { is_alive = yes }
+# 				add_opinion = { target = root modifier = hd_court_suspicious_opinion }
+# 			}
+# 		}
+# 	}
+#
+# 	ai_check_interval = 60
+# 	ai_potential = { has_title = title:h_china }
+# 	ai_will_do = {
+# 		base = 0
+# 		modifier = {
+# 			add = 10
+# 			gold >= 200
+# 		}
+# 	}
+# }
 
 # 第 5 期：废为礼仪君主——权臣取霸权，旧天子留一个虚位
 # 2026-10-24 起旧天子改走原版礼仪君主（hd_court_establish_ceremonial_effect），不再用「虚位天子」修正

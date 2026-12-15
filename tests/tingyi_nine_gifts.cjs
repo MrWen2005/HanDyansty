@@ -14,7 +14,9 @@ const events=defs('events/WJ_tingyi_events.txt');
 const abdication=defs('common/scripted_triggers/WJ_abdication_triggers.txt');
 const regency=defs('common/scripted_triggers/WJ_regency_manual_triggers.txt');
 const {WJ_qin_gender_eligible}=defs('common/scripted_triggers/WJ_qin_succession_triggers.txt');
+effects.WJ_ty_note_recent=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_note_recent;
 const r=runner({effects,triggers:{...triggers,...abdication,...regency,WJ_qin_gender_eligible},values,primitives:{
+ has_trait_xp:(c,s,n)=>one(n,'trait').value==='WJ_mingshi_trait' && one(n,'value').op==='>=' && c[one(n,'track').value]>=Number(one(n,'value').value),
  WJ_qin_hegemony_male_only:()=>false,
  is_diarch_of_target:(c,s,n)=>r.resolve(n.value,c,s)?.diarch===c,
  has_diarchy_type:(c,_,n)=>c.diarchy===n.value,
@@ -57,7 +59,7 @@ function court(treasury=800,gold=500){
  const ruler={vars:{},gold,treasury,is_alive:true,has_active_diarchy:true,diarchy:'grand_secretariat',
   diarchy_swing:90,highest_held_title_tier:6,governmentFlags:['government_is_celestial']};
  const realm={holder:ruler},chancellery={tier:5};
- const recipient={vars:{},is_alive:true,is_ai:false,top_liege:ruler,prestige:0,influence:0,
+ const recipient={vars:{},jungong:100,zhengji:100,is_alive:true,is_ai:false,top_liege:ruler,prestige:0,influence:0,
   guard:0,gifts:[],flags:[],modifiers:new Set(),titles:[chancellery]};
  ruler.diarch=recipient;
  const proposer=recipient;
@@ -121,6 +123,12 @@ for(const invalidate of [w=>w.realm.holder={},w=>w.ruler.treasury=400,w=>w.recip
 }
 {
  const w=court();w.scopes.score=799;assert(!offer(w));w.scopes.score=800;w.proposer.vars.wj_ty_memorial=1;assert(!offer(w));
+}
+for (const track of ['jungong','zhengji']) {
+ const w=court();w.recipient[track]=99;assert(!offer(w),track+' below maximum');
+ w.recipient[track]=100;assert(offer(w));w.recipient[track]=99;
+ run('WJ_ty_nine_accept',w);assert(!w.recipient.flags.includes('wj_ty_nine_received'));
+ assert.deepEqual([w.ruler.treasury,w.ruler.gold],[800,500]);
 }
 for(const office of ['e_WJ_minister_cheng_xiang','e_minister_grand_marshal','e_minister_chancellor','e_minister_censor','e_minister_of_war']){
  const w=court();

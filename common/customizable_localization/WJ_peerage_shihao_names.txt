@@ -126,30 +126,42 @@ WJ_PeerShihaoHeirReason = {
 
 WJ_ShihaoPlace = {
  type = character
- text = { trigger = { has_dead_character_variable = wj_prince_style_label } localization_key = WJ_name_empty }
+ text = {
+  setup_scope = { dead_var:wj_prince_style_label ?= { save_scope_as = wj_prince_style_label } }
+  trigger = { exists = dead_var:wj_prince_style_label scope:wj_prince_style_label = { has_nickname = WJ_realm_frozen_name } }
+  localization_key = WJ_prince_realm_prefix
+ }
+ text = { trigger = { WJ_prince_has_memorial = yes } localization_key = WJ_prince_honorific }
  text = { fallback = yes localization_key = WJ_peer_shihao_place }
 }
 WJ_ShihaoRank = {
  type = character
  text = {
-  trigger = { exists = dead_var:wj_prince_style_label }
-  setup_scope = { dead_var:wj_prince_style_label = { save_scope_as = wj_prince_style_label } }
+  setup_scope = { dead_var:wj_prince_style_label ?= { save_scope_as = wj_prince_style_label } }
+  trigger = { has_dead_character_variable = wj_prince_style_label exists = scope:wj_prince_style_label }
   localization_key = WJ_prince_frozen_style
  }
+ text = { trigger = { WJ_prince_has_memorial = yes } localization_key = WJ_qin_heir_generic }
  text = { fallback = yes localization_key = WJ_peer_shihao_rank }
 }
 WJ_PrinceShihaoText = {
  type = character
  text = {
-  trigger = { exists = dead_var:wj_prince_custom_label }
-  setup_scope = { dead_var:wj_prince_custom_label = { save_scope_as = wj_prince_custom_label } }
+  setup_scope = { dead_var:wj_prince_custom_label ?= { save_scope_as = wj_prince_custom_label } }
+  trigger = { has_dead_character_variable = wj_prince_custom_label exists = scope:wj_prince_custom_label }
   localization_key = WJ_prince_custom_proposed
  }
  text = { fallback = yes localization_key = WJ_prince_preset_word }
 }
 WJ_ShihaoName = {
  type = character
- text = { trigger = { has_dead_character_variable = wj_prince_style_label } localization_key = WJ_prince_memorial_name }
+ text = { trigger = { has_dead_character_variable = wj_prince_shihao } localization_key = WJ_prince_memorial_name }
+ # Until a word is granted, keep the living form. Older records already contain the prefix.
+ text = {
+  trigger = { exists = dead_var:wj_prince_style_label dead_var:wj_prince_style_label = { has_nickname = WJ_realm_frozen_name } }
+  localization_key = WJ_prince_ungranted_name
+ }
+ text = { trigger = { WJ_prince_has_memorial = yes } localization_key = WJ_prince_original_name }
  text = { fallback = yes localization_key = WJ_peer_existing_memorial_name }
 }
 

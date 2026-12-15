@@ -135,7 +135,7 @@ WJ_miaoshi_set_custom_name = {
     scope:wj_miaoshi_name_label = {
         change_first_name = WJ_miaoshi_custom_input_name
         death = natural
-        make_unprunable = yes
+        WJ_memorial_keep_label = yes
     }
     scope:XianDi = {
         set_dead_character_variable = { name = wj_miaoshi_custom_name_label value = scope:wj_miaoshi_name_label years = 10000 }

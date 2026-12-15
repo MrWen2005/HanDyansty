@@ -62,6 +62,9 @@ const engine = runner({
     WJ_peer_realm_head: context => context.isHanEmperor,
     WJ_name_local_official_display_trigger: () => true,
     can_have_external_ruler_puppet_trigger: () => false,
+    has_pam_dlc_trigger: () => true,
+    is_ai: (actor, scopes, n) => !!actor.is_ai === (n.value === 'yes'),
+    has_government: (actor, scopes, n) => actor.government === n.value,
     is_landless_type_title: (context, scopes, node) => !!context.landless === (node.value === 'yes')
   },
   onEffect(node, context, scopes) {
@@ -192,9 +195,9 @@ for (const [key, kind, office] of [
 }
 
 const defaults = one(names.WJ_name_title_office_full_default, 'OR').children.map(node => node.value);
-assert.equal(defaults.length, 203);
-assert.equal(new Set(defaults).size, 203);
-assert.equal(defaults.filter(key => key.startsWith('title:c_')).length, 183);
+assert.equal(defaults.length, 22);
+assert.equal(new Set(defaults).size, defaults.length);
+assert.deepEqual(defaults.filter(key => key.startsWith('title:c_')), ['title:c_uuii_p_4262', 'title:c_uuii_p_6063']);
 for (const id of ['d_chenguo', 'd_dongjun']) assert(defaults.includes('title:' + id));
 for (const id of [county, 'd_henei']) assert(!defaults.includes('title:' + id));
 const gui = defs('common/scripted_guis/WJ_title_office_customization.txt');
@@ -223,7 +226,18 @@ titlesByKey['title:d_chenguo'] = chen;
 assert.equal(renderOffice(chen, '陈', 'state', '相'), '陈国相');
 const mei = Object.assign(Object.create(titlesByKey), { tier: 2, is_noble_family_title: false });
 titlesByKey['title:c_uuii_p_891'] = mei;
-assert.equal(renderOffice(mei, '郿', 'county', '令'), '郿县令');
+assert.equal(renderOffice(mei, '郿城', 'county', '令'), '郿城令');
+const republic = {is_alive:true, governmentFlags:[], government:'republic_government'};
+const town = Object.assign(Object.create(titlesByKey), {tier:2, is_noble_family_title:false, holder:republic, vars:{}});
+republic.primary_title = town;
+const editTown = {root:republic,office_title:town};
+assert(engine.check(one(toggle, 'is_shown').children, republic, editTown));
+assert(engine.check(one(toggle, 'is_valid').children, republic, editTown));
+assert(!engine.check(one(readFull, 'is_shown').children, republic, editTown));
+engine.execute(one(toggle,'effect').children, republic, editTown);
+assert(engine.check(one(readFull, 'is_shown').children, republic, editTown));
+republic.primary_title = {tier:3};
+assert(!engine.check(one(toggle,'is_shown').children, republic, editTown));
 const native = defs('common/customizable_localization/WJ_native_names.txt');
 const primaryStem = native.WJ_NativePrimaryTitleStem.children.find(node => node.key === 'text');
 assert.equal(one(primaryStem, 'localization_key').value, 'WJ_peer_name_title');

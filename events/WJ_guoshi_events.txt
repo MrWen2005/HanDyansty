@@ -1,0 +1,45 @@
+﻿namespace = WJ_guoshi
+WJ_guoshi.0001 = {
+ type = character_event
+ hidden = yes
+ immediate = { WJ_gs_resolve = yes }
+}
+WJ_guoshi.0002 = {
+ type = character_event
+ hidden = yes
+ immediate = {
+  if = { limit = { exists = scope:wj_gs_case scope:wj_gs_case = { has_variable = wj_gs_result } }
+   scope:wj_gs_case = { end_story = yes }
+  }
+ }
+}
+WJ_guoshi.0003 = {
+ type = character_event
+ title = WJ_gs_notice_title
+ desc = WJ_gs_notice_body
+ theme = realm
+ left_portrait = { character = scope:wj_gs_author_person animation = personality_rational }
+ right_portrait = { character = root animation = thinking }
+ trigger = { is_ai = no WJ_gs_reader = yes exists = scope:wj_gs_case }
+ option = { name = WJ_gs_read
+  hidden_effect = { if = { limit = { exists = scope:wj_gs_case WJ_gs_reader = yes } WJ_gs_open = yes } }
+ }
+}
+
+# The charge has already been decided. Dismissing the notice has no judicial effects.
+WJ_guoshi.0004 = {
+ type = character_event
+ title = WJ_guoshi.0004.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { exists = scope:wj_gs_repeated } desc = WJ_guoshi.0004.repeat }
+   triggered_desc = { trigger = { exists = scope:wj_ci_applied } desc = WJ_guoshi.0004.charge }
+   desc = WJ_guoshi.0004.failed
+  }
+ }
+ theme = intrigue
+ left_portrait = { character = root animation = anger }
+ right_portrait = { character = scope:wj_ci_officer animation = scheme }
+ trigger = { is_ai = no exists = scope:wj_ci_officer }
+ option = { name = WJ_guoshi.0004.a }
+}

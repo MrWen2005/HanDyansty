@@ -731,6 +731,7 @@ hd_lz_on_siege_completion_effect = {
 hd_lz_on_death_effect = {
 	if = {
 		limit = {
+			exists = scope:death_reason
 			OR = {
 				scope:death_reason ?= flag:death_execution
 				scope:death_reason ?= flag:death_execution_blood_eagle

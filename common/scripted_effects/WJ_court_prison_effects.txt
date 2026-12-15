@@ -52,6 +52,7 @@ WJ_court_prison_apply_order = {
 WJ_court_prison_run = {
  if = { limit = { WJ_court_prison_can_order = { ACTION = $ACTION$ } }
   save_scope_as = wj_prison_target
+  set_variable = { name = wj_prison_warrant value = scope:order }
   run_interaction = {
    actor = title:e_minister_of_justice.holder
    recipient = scope:wj_prison_target
@@ -59,5 +60,122 @@ WJ_court_prison_run = {
    redirect = no
    execute_threshold = $THRESHOLD$
   }
+  remove_variable = wj_prison_warrant
+ }
+}
+
+# Final authority always belongs to the sitting justice, regardless of who submits the list.
+WJ_prison_file = {
+ clear_saved_scope = wj_gs_case
+ WJ_gs_save_draft = yes
+ save_scope_as = wj_ty_operator
+ set_variable = { name = wj_ty_proposer value = this }
+ set_variable = { name = wj_ty_emperor value = title:h_china.holder }
+ set_variable = { name = wj_ty_prison_officer value = title:e_minister_of_justice.holder }
+ set_variable = { name = wj_ty_role value = 4 }
+ set_variable = { name = wj_ty_topic value = 25 }
+ set_variable = { name = wj_ty_tier value = scope:order }
+ if = { limit = { exists = scope:wj_prison_native_subject }
+  add_to_variable_list = { name = wj_ty_prisoners target = scope:wj_prison_native_subject }
+ }
+ else = {
+  every_in_list = { variable = wj_prison_batch
+   scope:wj_ty_operator = { add_to_variable_list = { name = wj_ty_prisoners target = prev } }
+  }
+ }
+ WJ_prison_summary = yes
+ WJ_ty_read_seats = yes
+ if = { limit = { is_ai = yes } WJ_ty_ai_lobby_begin = yes }
+ WJ_gs_file = yes
+ WJ_gs_restore = yes
+}
+WJ_prison_summary = {
+ save_scope_as = wj_ty_operator
+ remove_variable = wj_ty_target
+ set_variable = { name = wj_ty_prison_count value = 0 }
+ set_variable = { name = wj_ty_prison_convicted value = 0 }
+ set_variable = { name = wj_ty_prison_heavy value = 0 }
+ every_in_list = { variable = wj_ty_prisoners
+  scope:wj_ty_operator = { change_variable = { name = wj_ty_prison_count add = 1 } }
+  if = { limit = { WJ_gs_heavy = yes }
+   scope:wj_ty_operator = { change_variable = { name = wj_ty_prison_heavy add = 1 } }
+  }
+  else_if = { limit = { WJ_gs_convicted = yes }
+   scope:wj_ty_operator = { change_variable = { name = wj_ty_prison_convicted add = 1 } }
+  }
+ }
+ if = { limit = { var:wj_ty_prison_count = 1 }
+  every_in_list = { variable = wj_ty_prisoners scope:wj_ty_operator = { set_variable = { name = wj_ty_target value = prev } } }
+ }
+}
+WJ_prison_recheck = {
+ save_scope_as = wj_ty_operator
+ save_scope_value_as = { name = order value = var:wj_ty_tier }
+ clear_variable_list = wj_ty_prisoners
+ scope:wj_gs_case = { every_in_list = { variable = wj_ty_prisoners
+  limit = { WJ_court_prison_action_allowed = yes }
+  scope:wj_ty_operator = { add_to_variable_list = { name = wj_ty_prisoners target = prev } }
+ } }
+ WJ_prison_summary = yes
+ if = { limit = { var:wj_ty_prison_count < scope:wj_gs_case.var:wj_ty_prison_count }
+  scope:wj_gs_case = {
+   set_variable = wj_gs_list_changed
+   clear_variable_list = wj_ty_prisoners
+   remove_variable = wj_ty_target
+   save_scope_as = wj_gs_dest
+  }
+  WJ_gs_field = { KEY = target }
+  WJ_gs_list = { KEY = prisoners }
+  WJ_gs_field = { KEY = prison_count }
+  WJ_gs_field = { KEY = prison_heavy }
+  WJ_gs_field = { KEY = prison_convicted }
+ }
+}
+WJ_prison_execute = {
+ save_scope_value_as = { name = order value = var:wj_ty_tier }
+ scope:wj_gs_case = {
+  set_variable = { name = wj_gs_done value = 0 }
+  set_variable = { name = wj_gs_waiting value = 0 }
+  set_variable = { name = wj_gs_unapplied value = 0 }
+ }
+ every_in_list = { variable = wj_ty_prisoners
+  if = { limit = {
+   exists = title:e_minister_of_justice.holder
+   title:e_minister_of_justice.holder = scope:wj_gs_case.var:wj_ty_prison_officer
+   WJ_court_prison_action_allowed = yes
+  }
+   WJ_court_prison_apply_order = yes
+   if = { limit = { OR = { AND = { scope:order = 4 is_alive = no } AND = { scope:order = 5 is_alive = yes is_imprisoned = no } } }
+    if = { limit = { scope:order = 5 } set_variable = { name = wj_gs_released value = 1 years = 3 } }
+    scope:wj_gs_case = { change_variable = { name = wj_gs_done add = 1 } }
+   }
+   else_if = { limit = { has_character_flag = is_being_tortured scope:order < 4 }
+    scope:wj_gs_case = { change_variable = { name = wj_gs_waiting add = 1 } }
+   }
+   else = { scope:wj_gs_case = { change_variable = { name = wj_gs_unapplied add = 1 } } }
+  }
+  else = { scope:wj_gs_case = { change_variable = { name = wj_gs_unapplied add = 1 } } }
+ }
+ scope:wj_gs_case = {
+  set_variable = { name = wj_gs_reason value = flag:WJ_prison_report }
+  if = { limit = { var:wj_gs_done = 0 var:wj_gs_waiting = 0 } set_variable = { name = wj_gs_result value = 3 } }
+ }
+ WJ_court_prison_update_open_registers = yes
+}
+
+WJ_prison_native_request = {
+ custom_tooltip = WJ_prison_native_review
+ hidden_effect = {
+  save_scope_value_as = { name = order value = $ORDER$ }
+  scope:recipient = { save_scope_as = wj_prison_native_subject }
+  scope:actor = {
+   if = { limit = { WJ_prison_proposer = yes WJ_prison_order_authorized = yes }
+    WJ_prison_file = yes
+   }
+   if = { limit = { is_ai = no NOT = { exists = scope:wj_gs_case } }
+    send_interface_toast = { type = event_generic_bad title = WJ_prison_native_failed desc = WJ_prison_native_review }
+   }
+  }
+  clear_saved_scope = wj_prison_native_subject
  }
 }

@@ -171,4 +171,32 @@ for(const failure of ['foreign','capital','other-fief','cooldown','recovered','s
   delete c.vars.wj_cr_independent_king;
   assert(court.check(t.WJ_cp_emperor.children,c),'ordinary imperial heir remains emperor');
 }
-console.log('PASS: zero-land duke/king-only picker, return/cancel, one-duchy grant/capital/family law/cooldown, retained officers, stale/recovered/foreign/capital/other-fief denial. Engine no-land retention and succession remain untested.');
+// Hereditary tenure protects the existing position. These two court honors do not transfer it.
+{
+ const office=defs('common/scripted_triggers/WJ_tingyi_appointment_triggers.txt');
+ const court={}, scope={op:{vars:{wj_ty_emperor:court}},wj_inner_emperor:court};
+ const check=runner({triggers:{
+  ...office,WJ_rf_has_fief:triggers.WJ_rf_has_fief,WJ_appointment_protected_holder:triggers.WJ_appointment_protected_holder,
+  WJ_dasima_candidate_trigger:defs('common/scripted_triggers/WJ_inner_court_triggers.txt').WJ_dasima_candidate_trigger,
+ },primitives:{
+  has_title:(c,s,n)=>c.titles.includes(c[n.value]),has_title_law:(c,s,n)=>c.law===n.value,
+  is_courtier_of:()=>false,is_vassal_or_below_of:(c,s,n,p)=>c.liege===check.resolve(n.value,c,s,p),
+  tgp_can_be_a_minister_trigger:()=>true,can_employ_court_position_type:()=>true,WJ_cp_emperor:()=>true,
+  has_court_position:(c,s,n)=>c.existing===n.value,is_court_position_employer:(c,s,n)=>c.existing===one(n,'court_position').value,
+  would_be_valid_for_court_position:(c,s,n)=>one(n,'court_position').value==='WJ_dasima_court_position'
+   ?check.check(check.triggers.WJ_dasima_candidate_trigger.children,c,s):c.is_councillor_of===court,
+ }});
+ const cx={law:'noble_family_succession_law'},duke={vars:{wj_rf_rank:1}},king={vars:{wj_rf_rank:2}};
+ const c={liege:court,'title:e_WJ_minister_cheng_xiang':cx,is_alive:true,highest_held_title_tier:4};
+ for(const mode of ['no','yes'])for(const titles of [[duke],[king],[cx],[duke,cx]]){
+  c.titles=titles;c.is_councillor_of=court;c.existing=null;
+  const allowed=id=>check.check(office.WJ_ty_appointment_check_for_office.children,c,{...scope},{OPERATOR:'scope:op',OFFICE:id,EXECUTE:mode});
+  assert(allowed(7)&&allowed(8));
+  for(const id of [2,6,9,18])assert(!allowed(id));
+  c.existing='favored_minister_court_position';assert(allowed(7)&&!allowed(8));
+  c.existing='WJ_dasima_court_position';assert(!allowed(7)&&allowed(8));
+  c.existing=null;c.is_councillor_of=false;assert(allowed(7)&&!allowed(8));
+  c.highest_held_title_tier=3;assert(!allowed(7));c.highest_held_title_tier=4;
+ }
+}
+console.log('PASS: zero-land duke/king-only picker, return/cancel, one-duchy grant/capital/family law/cooldown, retained officers, Dasima/favored minister eligibility and duplicate checks, stale/recovered/foreign/capital/other-fief denial. Engine no-land retention and succession remain untested.');

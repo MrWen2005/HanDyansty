@@ -43,7 +43,7 @@ hd_466_regency_effect = {
 		scope:hd_466_rg_emp = {
 			if = {
 				limit = { has_diarchy_type = grand_secretariat diarch ?= scope:hd_466_rg }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 			}
 		}
 		# 终身辅政锁：天子罢免后自动补回（hd_dc_kit_ten_regent_watch）

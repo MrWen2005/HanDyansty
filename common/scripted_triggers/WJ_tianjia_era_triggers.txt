@@ -16,21 +16,12 @@ WJ_era_proclamation_ready = {
 WJ_era_ai_interval_elapsed = {
  OR = { NOT = { has_variable = data_nianhao_to_SG } NOT = { has_character_flag = gaiyuan_flag } }
 }
-# Stored on the throne with the issuing emperor as its value, so it never follows the throne to a successor.
+# AI proposal pacing only. Never use this throttle as a seat vote or a case penalty.
 WJ_ty_era_emperor_reluctant = {
- title:h_china = {
-  exists = var:wj_ty_era_recent_emperor
-  holder = var:wj_ty_era_recent_emperor
-  holder = { is_ai = yes }
- }
+ exists = title:h_china.holder
+ title:h_china.holder = { has_character_flag = wj_ty_era_filed }
 }
-WJ_ty_era_emperor_objects_to_case = {
- var:wj_ty_topic = 24
- exists = scope:wj_ty_observer
- scope:wj_ty_observer = var:wj_ty_emperor
- scope:wj_ty_observer = title:h_china.holder
- WJ_ty_era_emperor_reluctant = yes
-}
+
 WJ_ty_era_ai_can_propose = {
  NOT = { WJ_ty_era_emperor_reluctant = yes }
  is_ai = yes is_alive = yes is_imprisoned = no NOT = { has_variable = wj_ty_open }
@@ -50,8 +41,8 @@ WJ_ty_era_ready = {
  custom_tooltip = { text = WJ_ty_ui_era_crown_tt var:wj_ty_emperor = { highest_held_title_tier = tier_hegemony WJ_era_proclamation_ready = yes } }
  trigger_if = { limit = { has_variable = wj_ty_memorial }
   custom_tooltip = { text = WJ_mem_personnel_author_tt WJ_ty_memorial_personnel_author = yes }
-  custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } }
-  custom_tooltip = { text = WJ_ty_mem_fee_tt var:wj_ty_proposer = { gold >= 10 prestige >= 20 } }
+  trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } } }
+  trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_fee_tt var:wj_ty_proposer = { gold >= 10 prestige >= 20 } } }
  }
 }
 

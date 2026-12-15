@@ -3,7 +3,7 @@
  # 2026-11-01: 通用绰号汉式名称及说明；原生历史专名、公王庙谥不改。
  # 非汉式人物沿原文；只在基础绰号键分流，不改取得事件、绰号定义或人物变量。
  WJ_nickname_han: "汉式绰号"
- WJ_nickname_native: "原生绰号"
+ WJ_nickname_native: "本有绰号"
 
  nick_the_affable: "[CHARACTER.Custom('WJ_nick_the_affable')]"
  WJ_nickname_han_nick_the_affable: "春风"
@@ -1713,3 +1713,12 @@
  WJ_nickname_han_nick_the_scribe_desc: "善书写誊录，笔墨工整精熟。"
  WJ_nickname_native_nick_the_scribe_desc: "[CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat]的手所抄写过、翻译过、誊写过的智慧在整片土地上都受人尊崇。"
 
+ nick_monarch_of_beauty_and_noblesse_masc: "[CHARACTER.Custom('WJ_nick_monarch_of_beauty_and_noblesse_masc')]"
+ WJ_nickname_han_nick_monarch_of_beauty_and_noblesse_masc: "玉树临风"
+ WJ_nickname_native_nick_monarch_of_beauty_and_noblesse_masc: "美丽与高贵之王"
+ nick_monarch_of_beauty_and_noblesse_masc_desc: "[CHARACTER.Custom('WJ_nick_monarch_of_beauty_and_noblesse_masc_desc')]"
+ WJ_nickname_han_nick_monarch_of_beauty_and_noblesse_masc_desc: "仪容俊雅，举止潇洒。巡行所至，百姓争相传颂其风采。"
+ WJ_nickname_native_nick_monarch_of_beauty_and_noblesse_masc_desc: "众所周知，[CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat|U]的臣民是极尽了溢美之词来赞颂[Select_CString(CHARACTER.IsLocalPlayer, '你', Select_CString(CHARACTER.IsFemale, '她', '他' ))]的。"
+ # 原版女称借用男称说明，仍沿用原文。
+ nick_monarch_of_beauty_and_noblesse_desc: "$WJ_nickname_native_nick_monarch_of_beauty_and_noblesse_masc_desc$"
+ nick_the_faith_desc: "[CHARACTER.GetShortUINameNoTooltipNoFormat|U]是一位格格不入的[CHARACTER.GetFaith.GetAdherentNameNoTooltip]信徒，这让[Select_CString(CHARACTER.IsLocalPlayer,'你',Select_CString(CHARACTER.IsFemale,'她','他'))]成了件别人眼中的新鲜事。"

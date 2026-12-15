@@ -1,0 +1,1063 @@
+﻿# 仅临时借用廷议已有的经手人作用域。草案、名单和七席按案隔离。
+WJ_gs_field = {
+ if = { limit = { has_variable = wj_ty_$KEY$ }
+  scope:wj_gs_dest = { set_variable = { name = wj_ty_$KEY$ value = prev.var:wj_ty_$KEY$ } }
+ }
+}
+WJ_gs_list = {
+ if = { limit = { has_variable_list = wj_ty_$KEY$ }
+ every_in_list = { variable = wj_ty_$KEY$
+  scope:wj_gs_dest = { add_to_variable_list = { name = wj_ty_$KEY$ target = prev } }
+ }
+ }
+}
+WJ_gs_copy = {
+ WJ_gs_list = { KEY = prisoners }
+ WJ_gs_field = { KEY = prison_count }
+ WJ_gs_field = { KEY = prison_heavy }
+ WJ_gs_field = { KEY = prison_convicted }
+ WJ_gs_field = { KEY = prison_officer }
+ WJ_gs_field = { KEY = zw_office }
+ WJ_gs_list = { KEY = capital_counties }
+ WJ_gs_list = { KEY = capital_vassals }
+ WJ_gs_field = { KEY = action }
+ WJ_gs_field = { KEY = ai_lobby_active }
+ WJ_gs_field = { KEY = ai_political_capacity }
+ WJ_gs_field = { KEY = appointment_destination_task }
+ WJ_gs_field = { KEY = appointment_destination_title }
+ WJ_gs_field = { KEY = appointment_emperor }
+ WJ_gs_field = { KEY = appointment_failed }
+ WJ_gs_field = { KEY = capital_failed_stage }
+ WJ_gs_field = { KEY = appointment_group }
+ WJ_gs_field = { KEY = appointment_had_source_employer }
+ WJ_gs_field = { KEY = appointment_had_source_task }
+ WJ_gs_field = { KEY = appointment_mode }
+ WJ_gs_field = { KEY = appointment_office }
+ WJ_gs_field = { KEY = appointment_snapshot }
+ WJ_gs_field = { KEY = appointment_snapshot_mode }
+ WJ_gs_field = { KEY = appointment_source_employer }
+ WJ_gs_field = { KEY = appointment_source_task }
+ WJ_gs_field = { KEY = appointment_source_title }
+ WJ_gs_field = { KEY = appointment_target }
+ WJ_gs_field = { KEY = appointment_ty38 }
+ WJ_gs_field = { KEY = appointment_zhongwai }
+ WJ_gs_field = { KEY = attached_entry }
+ WJ_gs_field = { KEY = budget_before_military }
+ WJ_gs_field = { KEY = budget_before_ministry }
+ WJ_gs_field = { KEY = budget_before_salary }
+ WJ_gs_field = { KEY = budget_current_military }
+ WJ_gs_field = { KEY = budget_current_ministry }
+ WJ_gs_field = { KEY = budget_current_salary }
+ WJ_gs_field = { KEY = budget_editing }
+ WJ_gs_field = { KEY = budget_military }
+ WJ_gs_field = { KEY = budget_ministry }
+ WJ_gs_field = { KEY = budget_salary }
+ WJ_gs_field = { KEY = budget_work_military }
+ WJ_gs_field = { KEY = budget_work_ministry }
+ WJ_gs_field = { KEY = budget_work_salary }
+ WJ_gs_field = { KEY = capital_command }
+ WJ_gs_field = { KEY = capital_duchy }
+ WJ_gs_field = { KEY = capital_jurisdiction_snapshot }
+ WJ_gs_field = { KEY = capital_kingdom }
+ WJ_gs_field = { KEY = capital_old_duchy }
+ WJ_gs_field = { KEY = capital_old_kingdom }
+ WJ_gs_field = { KEY = capital_source_title }
+ WJ_gs_field = { KEY = catalog }
+ WJ_gs_field = { KEY = chancellor_self }
+ WJ_gs_field = { KEY = choice_gold }
+ WJ_gs_field = { KEY = choice_hook }
+ WJ_gs_field = { KEY = choice_influence }
+ WJ_gs_field = { KEY = choice_prestige }
+ WJ_gs_field = { KEY = choice_strong }
+ WJ_gs_field = { KEY = choice_treasury }
+ WJ_gs_field = { KEY = choice_weak }
+ WJ_gs_field = { KEY = confirmed }
+ WJ_gs_field = { KEY = crime }
+ WJ_gs_field = { KEY = dd_head_title }
+ WJ_gs_field = { KEY = dd_member }
+ WJ_gs_field = { KEY = dd_member_title }
+ WJ_gs_field = { KEY = dismiss_kind }
+ WJ_gs_field = { KEY = emperor }
+ WJ_gs_field = { KEY = era_category }
+ WJ_gs_field = { KEY = era_draft_1 }
+ WJ_gs_field = { KEY = era_draft_2 }
+ WJ_gs_field = { KEY = era_draft_3 }
+ WJ_gs_field = { KEY = era_pick_1 }
+ WJ_gs_field = { KEY = era_pick_2 }
+ WJ_gs_field = { KEY = era_pick_3 }
+ WJ_gs_field = { KEY = fee_target }
+ WJ_gs_field = { KEY = had_incumbent }
+ WJ_gs_field = { KEY = hook_target }
+ WJ_gs_field = { KEY = hook_tier }
+ WJ_gs_field = { KEY = incumbent }
+ WJ_gs_field = { KEY = jie }
+ WJ_gs_field = { KEY = law_before }
+ WJ_gs_field = { KEY = law_candidate }
+ WJ_gs_field = { KEY = law_kind }
+ WJ_gs_field = { KEY = law_regent }
+ WJ_gs_field = { KEY = law_selected }
+ WJ_gs_field = { KEY = law_subtab }
+ WJ_gs_field = { KEY = lobby }
+ WJ_gs_field = { KEY = local_filter_grade }
+ WJ_gs_field = { KEY = local_filter_relations }
+ WJ_gs_field = { KEY = local_filter_tier }
+ WJ_gs_field = { KEY = local_filtered_count }
+ WJ_gs_field = { KEY = local_page }
+ WJ_gs_field = { KEY = local_page_index }
+ WJ_gs_field = { KEY = mem_local_available }
+ WJ_gs_field = { KEY = memorial }
+ WJ_gs_field = { KEY = native_court_picker }
+ WJ_gs_field = { KEY = native_picker }
+ WJ_gs_field = { KEY = native_picker_owner }
+ WJ_gs_field = { KEY = native_picker_task }
+ WJ_gs_field = { KEY = new_ai }
+ WJ_gs_field = { KEY = office }
+ WJ_gs_field = { KEY = official_family }
+ WJ_gs_field = { KEY = open }
+ WJ_gs_field = { KEY = party_nominee }
+ WJ_gs_field = { KEY = peer_ai }
+ WJ_gs_field = { KEY = peer_capital }
+ WJ_gs_field = { KEY = peer_drafting }
+ WJ_gs_field = { KEY = peer_fief }
+ WJ_gs_field = { KEY = peer_food }
+ WJ_gs_field = { KEY = peer_land }
+ WJ_gs_field = { KEY = peer_name }
+ WJ_gs_field = { KEY = peer_second }
+ WJ_gs_field = { KEY = peer_tab }
+ WJ_gs_field = { KEY = peer_third }
+ WJ_gs_field = { KEY = personnel_ai }
+ WJ_gs_field = { KEY = picker }
+ WJ_gs_field = { KEY = picker_filter_culture }
+ WJ_gs_field = { KEY = picker_filter_faith }
+ WJ_gs_field = { KEY = picker_filter_relations }
+ WJ_gs_field = { KEY = picker_filters_open }
+ WJ_gs_field = { KEY = picker_sort }
+ WJ_gs_field = { KEY = picker_sort_ascending }
+ WJ_gs_field = { KEY = proposer }
+ WJ_gs_field = { KEY = removal_mode }
+ WJ_gs_field = { KEY = removal_single_office_title }
+ WJ_gs_field = { KEY = removal_title }
+ WJ_gs_field = { KEY = revoke_peerage }
+ WJ_gs_field = { KEY = reward_ai }
+ WJ_gs_field = { KEY = rm_constituent }
+ WJ_gs_field = { KEY = rm_core }
+ WJ_gs_field = { KEY = rm_dasima }
+ WJ_gs_field = { KEY = rm_emperor }
+ WJ_gs_field = { KEY = rm_employer }
+ WJ_gs_field = { KEY = rm_eunuch }
+ WJ_gs_field = { KEY = rm_family_bearer }
+ WJ_gs_field = { KEY = rm_family_food }
+ WJ_gs_field = { KEY = rm_family_holder }
+ WJ_gs_field = { KEY = rm_family_name }
+ WJ_gs_field = { KEY = rm_family_rank }
+ WJ_gs_field = { KEY = rm_favored }
+ WJ_gs_field = { KEY = rm_fief }
+ WJ_gs_field = { KEY = rm_food_family }
+ WJ_gs_field = { KEY = rm_food_owner }
+ WJ_gs_field = { KEY = rm_had_constituent }
+ WJ_gs_field = { KEY = rm_had_core }
+ WJ_gs_field = { KEY = rm_had_dasima }
+ WJ_gs_field = { KEY = rm_had_employer }
+ WJ_gs_field = { KEY = rm_had_family_bearer }
+ WJ_gs_field = { KEY = rm_had_family_food }
+ WJ_gs_field = { KEY = rm_had_family_holder }
+ WJ_gs_field = { KEY = rm_had_family_name }
+ WJ_gs_field = { KEY = rm_had_family_rank }
+ WJ_gs_field = { KEY = rm_had_fief }
+ WJ_gs_field = { KEY = rm_had_food_family }
+ WJ_gs_field = { KEY = rm_had_food_owner }
+ WJ_gs_field = { KEY = rm_had_mode }
+ WJ_gs_field = { KEY = rm_had_name_family }
+ WJ_gs_field = { KEY = rm_had_name_owner }
+ WJ_gs_field = { KEY = rm_had_name_rank }
+ WJ_gs_field = { KEY = rm_had_office }
+ WJ_gs_field = { KEY = rm_had_peer_family }
+ WJ_gs_field = { KEY = rm_had_peer_food }
+ WJ_gs_field = { KEY = rm_had_peer_name }
+ WJ_gs_field = { KEY = rm_had_peer_personal }
+ WJ_gs_field = { KEY = rm_had_peer_rank }
+ WJ_gs_field = { KEY = rm_had_peer_realm }
+ WJ_gs_field = { KEY = rm_had_peerage }
+ WJ_gs_field = { KEY = rm_had_selected_title }
+ WJ_gs_field = { KEY = rm_had_task }
+ WJ_gs_field = { KEY = rm_had_xiang_owner }
+ WJ_gs_field = { KEY = rm_had_zhongwai }
+ WJ_gs_field = { KEY = rm_huangyue }
+ WJ_gs_field = { KEY = rm_kaifu }
+ WJ_gs_field = { KEY = rm_kaifu_office }
+ WJ_gs_field = { KEY = rm_kind }
+ WJ_gs_field = { KEY = rm_mode }
+ WJ_gs_field = { KEY = rm_name_family }
+ WJ_gs_field = { KEY = rm_name_owner }
+ WJ_gs_field = { KEY = rm_name_rank }
+ WJ_gs_field = { KEY = rm_office }
+ WJ_gs_field = { KEY = rm_peer_family }
+ WJ_gs_field = { KEY = rm_peer_food }
+ WJ_gs_field = { KEY = rm_peer_name }
+ WJ_gs_field = { KEY = rm_peer_personal }
+ WJ_gs_field = { KEY = rm_peer_rank }
+ WJ_gs_field = { KEY = rm_peer_realm }
+ WJ_gs_field = { KEY = rm_peerage }
+ WJ_gs_field = { KEY = rm_sanjie }
+ WJ_gs_field = { KEY = rm_selected_title }
+ WJ_gs_field = { KEY = rm_snapshot }
+ WJ_gs_field = { KEY = rm_target }
+ WJ_gs_field = { KEY = rm_task }
+ WJ_gs_field = { KEY = rm_xiang_owner }
+ WJ_gs_field = { KEY = rm_zhongwai }
+ WJ_gs_field = { KEY = rm_zhoumu }
+ WJ_gs_field = { KEY = rm_zwtrait }
+ WJ_gs_field = { KEY = role }
+ WJ_gs_field = { KEY = route_edit_group }
+ WJ_gs_field = { KEY = route_edit_province }
+ WJ_gs_field = { KEY = route_edit_salary }
+ WJ_gs_field = { KEY = route_edit_treasury }
+ WJ_gs_field = { KEY = route_editor }
+ WJ_gs_field = { KEY = route_new_kaifu }
+ WJ_gs_field = { KEY = route_new_province }
+ WJ_gs_field = { KEY = route_new_salary }
+ WJ_gs_field = { KEY = route_new_treasury }
+ WJ_gs_field = { KEY = route_old_kaifu }
+ WJ_gs_field = { KEY = route_old_liege }
+ WJ_gs_field = { KEY = route_old_province }
+ WJ_gs_field = { KEY = route_old_salary }
+ WJ_gs_field = { KEY = route_old_treasury }
+ WJ_gs_field = { KEY = route_target }
+ WJ_gs_field = { KEY = seat_0 }
+ WJ_gs_field = { KEY = seat_1 }
+ WJ_gs_field = { KEY = seat_2 }
+ WJ_gs_field = { KEY = seat_3 }
+ WJ_gs_field = { KEY = seat_4 }
+ WJ_gs_field = { KEY = seat_5 }
+ WJ_gs_field = { KEY = seat_6 }
+ WJ_gs_field = { KEY = target }
+ WJ_gs_field = { KEY = tier }
+ WJ_gs_field = { KEY = topic }
+ WJ_gs_field = { KEY = war_proxy }
+ WJ_gs_list = { KEY = ai_persuaded }
+ WJ_gs_list = { KEY = ai_lobbied }
+ WJ_gs_list = { KEY = candidates }
+ WJ_gs_list = { KEY = dd_members }
+ WJ_gs_list = { KEY = era_pool }
+ WJ_gs_list = { KEY = era_reserved }
+ WJ_gs_list = { KEY = land_path }
+ WJ_gs_list = { KEY = local_filtered_roster }
+ WJ_gs_list = { KEY = local_page_roster }
+ WJ_gs_list = { KEY = memorial_hooks }
+ WJ_gs_list = { KEY = picker_candidates }
+ WJ_gs_list = { KEY = picker_filter_options }
+ WJ_gs_list = { KEY = removal_fiefs }
+ WJ_gs_list = { KEY = removal_official_titles }
+ WJ_gs_list = { KEY = removal_title_choices }
+ WJ_gs_list = { KEY = rm_court_positions }
+ WJ_gs_list = { KEY = rm_fief_capitals }
+ WJ_gs_list = { KEY = rm_fief_duchies }
+ WJ_gs_list = { KEY = rm_private_vassals }
+ WJ_gs_list = { KEY = rm_ranks }
+ WJ_gs_list = { KEY = rm_titles }
+ WJ_gs_list = { KEY = rm_vassals }
+ WJ_gs_list = { KEY = selected_court_positions }
+ if = { limit = { has_variable = wj_gs_special } scope:wj_gs_dest = { set_variable = wj_gs_special } }
+}
+WJ_gs_clear = {
+ # 暂存期间不可结束另案正在使用的选地或选官流程。
+ remove_variable = wj_ty_peer_drafting
+ WJ_ty_close = yes
+ remove_variable = wj_gs_special
+}
+WJ_gs_save_draft = {
+ create_story = { type = WJ_gs_buffer save_scope_as = wj_gs_buffer }
+ scope:wj_gs_buffer = { save_scope_as = wj_gs_dest }
+ WJ_gs_copy = yes
+ WJ_gs_clear = yes
+}
+WJ_gs_stow = {
+ WJ_gs_save_draft = yes
+ save_scope_as = wj_gs_dest
+ scope:wj_gs_case = { WJ_gs_copy = yes }
+}
+WJ_gs_restore = {
+ WJ_gs_clear = yes
+ remove_variable = wj_gs_resolving
+ save_scope_as = wj_gs_dest
+ scope:wj_gs_buffer = { WJ_gs_copy = yes end_story = yes }
+}
+
+
+# 经手人取一次原廷议权重与同意度。换席时只替换发生变化的身份。
+WJ_gs_seat = {
+ clear_saved_scope = wj_gs_voter
+ save_scope_value_as = { name = wj_gs_mode value = 1 }
+ if = { limit = { exists = var:wj_ty_seat_$I$ }
+  var:wj_ty_seat_$I$ = { save_scope_as = wj_ty_observer }
+  save_scope_value_as = { name = wj_gs_mode value = WJ_ty_row_mode }
+  if = { limit = { scope:wj_gs_mode = 4 exists = scope:wj_ty_observer.puppeteer }
+   scope:wj_ty_observer.puppeteer = { save_scope_as = wj_gs_voter }
+  }
+  else_if = { limit = { scope:wj_gs_mode = 0 } scope:wj_ty_observer = { save_scope_as = wj_gs_voter } }
+ }
+ save_scope_value_as = { name = wj_gs_read_agreement_$I$ value = WJ_ty_agreement_$I$ }
+ save_scope_value_as = { name = wj_gs_read_attitude_$I$ value = WJ_ty_attitude_$I$ }
+ save_scope_value_as = { name = wj_gs_read_weight_$I$ value = WJ_ty_weight_$I$ }
+ scope:wj_gs_case = {
+  set_variable = { name = wj_gs_weight_$I$ value = scope:wj_gs_read_weight_$I$ }
+  if = { limit = { var:wj_gs_military = $I$ } change_variable = { name = wj_gs_weight_$I$ add = scope:wj_gs_military_weight } }
+  if = { limit = { OR = {
+   NOT = { has_variable = wj_gs_mode_$I$ }
+   NOT = { AND = { exists = var:wj_gs_mode_$I$ var:wj_gs_mode_$I$ = scope:wj_gs_mode } }
+   AND = { exists = scope:wj_gs_voter NOT = { AND = { exists = var:wj_gs_voter_$I$ var:wj_gs_voter_$I$ = scope:wj_gs_voter } } }
+   AND = { exists = scope:wj_ty_operator.var:wj_ty_seat_$I$ NOT = { AND = { exists = var:wj_ty_seat_$I$ var:wj_ty_seat_$I$ = scope:wj_ty_operator.var:wj_ty_seat_$I$ } } }
+  } }
+   remove_variable = wj_gs_vote_$I$
+   remove_variable = wj_gs_player_$I$
+   remove_variable = wj_gs_lock_$I$
+   remove_variable = wj_gs_voter_$I$
+   remove_variable = wj_gs_lobby_add_$I$
+   remove_variable = wj_gs_paid_$I$
+   remove_variable = wj_gs_promise_$I$
+   remove_variable = wj_ty_seat_$I$
+   set_variable = { name = wj_gs_mode_$I$ value = scope:wj_gs_mode }
+   if = { limit = { exists = scope:wj_ty_operator.var:wj_ty_seat_$I$ }
+    set_variable = { name = wj_ty_seat_$I$ value = scope:wj_ty_operator.var:wj_ty_seat_$I$ }
+   }
+   set_variable = { name = wj_gs_raw_$I$ value = scope:wj_gs_read_agreement_$I$ }
+   set_variable = { name = wj_gs_stance_$I$ value = scope:wj_gs_read_attitude_$I$ }
+   if = { limit = { exists = scope:wj_gs_voter }
+    set_variable = { name = wj_gs_voter_$I$ value = scope:wj_gs_voter }
+    # 未亲自表态时沿用廷议原有的五档折算。
+    if = { limit = { scope:wj_gs_voter = { is_ai = no } }
+     set_variable = wj_gs_player_$I$
+    }
+   }
+  }
+  # Old law / era case, unchanged seat. Re-read default agreement without losing a paid or personal vote.
+  else_if = { limit = { OR = { has_variable = wj_gs_list_changed AND = { has_variable = wj_gs_extra OR = { var:wj_ty_topic = 8 var:wj_ty_topic = 24 } } } }
+   set_variable = { name = wj_gs_raw_$I$ value = scope:wj_gs_read_agreement_$I$ }
+   if = { limit = { has_variable = wj_gs_lobby_add_$I$ }
+    change_variable = { name = wj_gs_raw_$I$ add = var:wj_gs_lobby_add_$I$ }
+    save_scope_value_as = { name = wj_gs_raw value = var:wj_gs_raw_$I$ }
+    set_variable = { name = wj_gs_stance_$I$ value = WJ_gs_grade }
+   }
+   else_if = { limit = { NOT = { has_variable = wj_gs_vote_$I$ } }
+    set_variable = { name = wj_gs_stance_$I$ value = scope:wj_gs_read_attitude_$I$ }
+   }
+  }
+ }
+}
+WJ_gs_roster = {
+ save_scope_as = wj_ty_operator
+ save_scope_value_as = { name = wj_gs_read_manager_index value = WJ_ty_manager_index }
+ save_scope_value_as = { name = wj_gs_read_threshold value = WJ_ty_threshold }
+ save_scope_value_as = { name = wj_gs_read_tt_military_seat value = WJ_ty_tt_military_seat }
+ save_scope_value_as = { name = wj_gs_military_weight value = WJ_ty_military_weight }
+ save_scope_value_as = { name = wj_gs_age value = WJ_ty_emperor_age_weight }
+ save_scope_value_as = { name = wj_gs_diplomacy value = WJ_ty_emperor_diplomacy_weight }
+ save_scope_value_as = { name = wj_gs_stewardship value = WJ_ty_emperor_stewardship_weight }
+ save_scope_value_as = { name = wj_gs_intrigue value = WJ_ty_emperor_intrigue_weight }
+ save_scope_value_as = { name = wj_gs_base_0 value = WJ_ty_tt_base_0 }
+ save_scope_value_as = { name = wj_gs_manager_bonus_0 value = WJ_ty_tt_manager_0 }
+ save_scope_value_as = { name = wj_gs_base_1 value = WJ_ty_tt_base_1 }
+ save_scope_value_as = { name = wj_gs_manager_bonus_1 value = WJ_ty_tt_manager_1 }
+ save_scope_value_as = { name = wj_gs_base_2 value = WJ_ty_tt_base_2 }
+ save_scope_value_as = { name = wj_gs_manager_bonus_2 value = WJ_ty_tt_manager_2 }
+ save_scope_value_as = { name = wj_gs_base_5 value = WJ_ty_tt_base_5 }
+ save_scope_value_as = { name = wj_gs_manager_bonus_5 value = WJ_ty_tt_manager_5 }
+ save_scope_value_as = { name = wj_gs_base_6 value = WJ_ty_tt_base_6 }
+ save_scope_value_as = { name = wj_gs_manager_bonus_6 value = WJ_ty_tt_manager_6 }
+ scope:wj_gs_case = {
+  set_variable = { name = wj_gs_age value = scope:wj_gs_age }
+  set_variable = { name = wj_gs_diplomacy value = scope:wj_gs_diplomacy }
+  set_variable = { name = wj_gs_stewardship value = scope:wj_gs_stewardship }
+  set_variable = { name = wj_gs_intrigue value = scope:wj_gs_intrigue }
+  set_variable = { name = wj_gs_base_0 value = scope:wj_gs_base_0 }
+  set_variable = { name = wj_gs_manager_bonus_0 value = scope:wj_gs_manager_bonus_0 }
+  set_variable = { name = wj_gs_base_1 value = scope:wj_gs_base_1 }
+  set_variable = { name = wj_gs_manager_bonus_1 value = scope:wj_gs_manager_bonus_1 }
+  set_variable = { name = wj_gs_base_2 value = scope:wj_gs_base_2 }
+  set_variable = { name = wj_gs_manager_bonus_2 value = scope:wj_gs_manager_bonus_2 }
+  set_variable = { name = wj_gs_base_5 value = scope:wj_gs_base_5 }
+  set_variable = { name = wj_gs_manager_bonus_5 value = scope:wj_gs_manager_bonus_5 }
+  set_variable = { name = wj_gs_base_6 value = scope:wj_gs_base_6 }
+  set_variable = { name = wj_gs_manager_bonus_6 value = scope:wj_gs_manager_bonus_6 }
+  set_variable = { name = wj_gs_base_3 value = 100 }
+  set_variable = { name = wj_gs_base_4 value = 100 }
+  set_variable = { name = wj_gs_military_bonus value = scope:wj_gs_military_weight }
+  set_variable = { name = wj_gs_manager value = scope:wj_gs_read_manager_index }
+  set_variable = { name = wj_gs_threshold value = scope:wj_gs_read_threshold }
+  set_variable = { name = wj_gs_military value = scope:wj_gs_read_tt_military_seat }
+  set_variable = { name = wj_gs_gate value = 0.5 }
+  if = { limit = { OR = { var:wj_ty_proposer = var:wj_ty_emperor AND = { exists = scope:wj_ty_operator.var:wj_ty_seat_1 var:wj_ty_proposer = scope:wj_ty_operator.var:wj_ty_seat_1 } } }
+   set_variable = { name = wj_gs_gate value = 0 }
+  }
+ }
+ WJ_gs_seat = { I = 0 }
+ WJ_gs_seat = { I = 1 }
+ WJ_gs_seat = { I = 2 }
+ WJ_gs_seat = { I = 3 }
+ WJ_gs_seat = { I = 4 }
+ WJ_gs_seat = { I = 5 }
+ WJ_gs_seat = { I = 6 }
+ scope:wj_gs_case = {
+  set_variable = { name = wj_gs_manager_bonus_3 value = { value = scope:wj_gs_read_weight_3 subtract = var:wj_gs_base_3 } }
+  set_variable = { name = wj_gs_manager_bonus_4 value = { value = scope:wj_gs_read_weight_4 subtract = var:wj_gs_base_4 } }
+  if = { limit = { has_variable = wj_gs_extra } remove_variable = wj_gs_extra remove_variable = wj_gs_portfolio }
+  WJ_gs_tally = yes
+ }
+}
+WJ_gs_tally_seat = {
+ if = { limit = { var:wj_gs_stance_$I$ > 0 } add_to_variable_list = { name = wj_gs_yes_seats target = $I$ } }
+ else = { add_to_variable_list = { name = wj_gs_other_seats target = $I$ } }
+ set_variable = { name = wj_gs_contribution_$I$ value = { value = var:wj_gs_weight_$I$ multiply = var:wj_gs_stance_$I$ } }
+ if = { limit = { var:wj_gs_manager = $I$ }
+  if = { limit = { exists = var:wj_gs_voter_$I$ }
+   set_variable = { name = wj_gs_chair_voice value = var:wj_gs_voter_$I$ }
+   if = { limit = { NOT = { var:wj_gs_voter_$I$ = var:wj_ty_seat_$I$ } } set_variable = wj_gs_controlled_chair }
+  }
+  if = { limit = { exists = var:wj_ty_seat_$I$ var:wj_gs_stance_$I$ >= var:wj_gs_gate } set_variable = wj_gs_permitted }
+ }
+ change_variable = { name = wj_gs_score add = var:wj_gs_contribution_$I$ }
+}
+WJ_gs_tally = {
+ clear_variable_list = wj_gs_yes_seats
+ clear_variable_list = wj_gs_other_seats
+ remove_variable = wj_gs_permitted
+ remove_variable = wj_gs_chair_voice
+ remove_variable = wj_gs_controlled_chair
+ set_variable = { name = wj_gs_recent value = WJ_ty_recent_penalty }
+ set_variable = { name = wj_gs_score value = var:wj_gs_recent }
+ WJ_gs_tally_seat = { I = 0 }
+ WJ_gs_tally_seat = { I = 1 }
+ WJ_gs_tally_seat = { I = 2 }
+ WJ_gs_tally_seat = { I = 3 }
+ WJ_gs_tally_seat = { I = 4 }
+ WJ_gs_tally_seat = { I = 5 }
+ WJ_gs_tally_seat = { I = 6 }
+}
+
+WJ_gs_filing_cost = {
+ if = { limit = { has_variable = wj_ty_memorial }
+  set_variable = { name = wj_ty_memorial_cooldown value = 1 months = 6 }
+  if = { limit = { OR = { var:wj_ty_topic = 3 var:wj_ty_topic = 4 } } add_prestige = -50 }
+  else_if = { limit = { var:wj_ty_topic = 5 }
+   save_scope_value_as = { name = wj_ty_peer_fee_prestige value = WJ_ty_peer_fee_prestige }
+   save_scope_value_as = { name = wj_ty_peer_fee_influence value = WJ_ty_peer_fee_influence }
+   var:wj_ty_proposer = {
+    add_prestige = { value = scope:wj_ty_peer_fee_prestige multiply = -1 }
+    change_influence = { value = scope:wj_ty_peer_fee_influence multiply = -1 }
+   }
+  }
+  else_if = { limit = { var:wj_ty_topic = 6 } var:wj_ty_proposer = { add_prestige = -200 change_influence = -30 } }
+  else = { var:wj_ty_proposer = { remove_short_term_gold = 10 add_prestige = -20 } }
+ }
+}
+WJ_gs_file = {
+ if = { limit = { WJ_gs_legal = yes WJ_gs_unique = yes
+  trigger_if = { limit = { is_ai = yes } WJ_gs_ai_can_file = yes }
+ }
+  save_scope_as = wj_ty_operator
+  set_variable = { name = wj_ty_confirmed value = 1 }
+  create_story = { type = WJ_gs_case save_scope_as = wj_gs_case }
+  scope:wj_gs_case = {
+   save_scope_as = wj_gs_dest
+   set_variable = { name = wj_gs_until value = { value = current_date add = 30 } }
+  }
+  if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 3 exists = var:wj_ty_target.var:wj_peer_food }
+   set_variable = { name = wj_ty_peer_food value = var:wj_ty_target.var:wj_peer_food }
+   set_variable = { name = wj_ty_peer_name value = var:wj_ty_target.var:wj_peer_name }
+  }
+  WJ_gs_copy = yes
+  WJ_gs_roster = yes
+  WJ_gs_filing_cost = yes
+  if = { limit = { var:wj_ty_topic = 24 }
+   var:wj_ty_emperor = {
+    remove_character_flag = wj_ty_era_filed
+    add_character_flag = { flag = wj_ty_era_filed years = 3 }
+   }
+  }
+  title:h_china = {
+   # The GUI sends a number. Resolve it only against this court's live docket.
+   if = { limit = { NOT = { has_variable = wj_gs_serial } } set_variable = { name = wj_gs_serial value = 0 } }
+   change_variable = { name = wj_gs_serial add = 1 }
+   scope:wj_gs_case = { set_variable = { name = wj_gs_serial value = title:h_china.var:wj_gs_serial } }
+   add_to_variable_list = { name = wj_gs_cases target = scope:wj_gs_case }
+  }
+  trigger_event = { id = WJ_guoshi.0001 days = 30 }
+  if = { limit = { has_variable = wj_gs_special }
+   var:wj_ty_target = { set_variable = { name = wj_gs_pending value = scope:wj_gs_case } }
+  }
+  WJ_gs_notify = yes
+  if = { limit = { is_ai = yes } WJ_gs_invite = yes }
+  if = { limit = { is_ai = no NOT = { has_variable = wj_gs_special } }
+   WJ_ty_finish_case = yes
+   WJ_gs_open = yes
+  }
+ }
+}
+WJ_gs_dispatch = {
+ if = { limit = { var:wj_ty_topic = 25 } WJ_prison_execute = yes }
+ else_if = { limit = { has_variable = wj_gs_special }
+  if = { limit = { var:wj_ty_topic = 11 } WJ_ty_arrest_submit = yes }
+  else = { WJ_ty_penalty_submit = yes }
+ }
+ else_if = { limit = { OR = { has_variable = wj_ty_memorial has_variable = wj_ty_reward_ai } } WJ_ty_memorial_submit = yes }
+ else_if = { limit = { has_variable = wj_ty_personnel_ai } WJ_ty_personnel_ai_submit = yes }
+ else = { WJ_ty_commit = yes }
+}
+# 复核失败时在经手人还原草案之前记录本案的失效原因。
+WJ_gs_lapse_reason = {
+ if = { limit = { exists = var:wj_ty_target var:wj_ty_target = { is_alive = no } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_target } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 NOT = { exists = title:e_minister_of_justice.holder } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_vacancy } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 title:e_minister_of_justice.holder = { is_imprisoned = yes } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_held } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 title:e_minister_of_justice.holder = { OR = { is_alive = no NOT = { top_liege = title:h_china.holder } } } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_away } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 title:e_minister_of_justice.holder = title:h_china.holder }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_crown } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_target = title:e_minister_of_justice.holder }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_self } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_target = { WJ_ty_memorial_in_realm = no } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_outside } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_target = title:h_china.holder }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_ruler } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 1 var:wj_ty_target = { is_imprisoned_by = title:e_minister_of_justice.holder } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_already } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 var:wj_ty_target = { WJ_ty_justice_not_in_house = no } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_kin } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 var:wj_ty_target = { WJ_gs_heavy = no } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_light } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 NOT = { exists = var:wj_ty_target.house } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_no_house } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 var:wj_ty_target.house = { NOT = { any_house_member = { WJ_ty_arrest_house_member = yes NOT = { is_imprisoned_by = title:e_minister_of_justice.holder } } } } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_arrest_all_held } }
+ }
+ else_if = { limit = { OR = { var:wj_ty_topic = 25 has_variable = wj_gs_special } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_justice } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 5 WJ_ty_peer_land_ready = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_land } }
+ }
+ else_if = { limit = { var:wj_ty_proposer = { is_imprisoned = yes } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_session } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 WJ_ty_session = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_session } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 WJ_ty_roster_current = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_roster } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 WJ_ty_budget_plan_valid = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_budget } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 exists = var:wj_ty_law_before NOT = { var:wj_ty_law_kind = 10 } WJ_ty_law_previous_current = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_old_law } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 exists = var:wj_ty_law_selected NOT = { var:wj_ty_law_kind = 10 } WJ_ty_law_review_conditions = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_law } }
+ }
+ else_if = { limit = { WJ_gs_manager_present = no }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_vacant } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 3 }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_regency } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 8 }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_law_other } }
+ }
+ else = { scope:wj_gs_case = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_invalid } } }
+}
+# 1 议准，2 议驳，3 失效。先封卷再派发，原事项负责公布实际执行结果。
+WJ_gs_resolve = {
+ if = { limit = { exists = scope:wj_gs_case scope:wj_gs_case = { story_owner = root NOT = { has_variable = wj_gs_result } } }
+  scope:wj_gs_case = { set_variable = { name = wj_gs_result value = 3 } }
+  title:h_china = {
+   remove_list_variable = { name = wj_gs_cases target = scope:wj_gs_case }
+  }
+  if = { limit = { exists = title:h_china.holder scope:wj_gs_case.var:wj_ty_emperor = title:h_china.holder
+    exists = scope:wj_gs_case.var:wj_ty_proposer scope:wj_gs_case.var:wj_ty_proposer = { is_alive = yes }
+   }
+   WJ_gs_stow = yes
+   if = { limit = { var:wj_ty_topic = 25 } WJ_prison_recheck = yes }
+   WJ_ty_read_seats = yes
+   WJ_gs_roster = yes
+   set_variable = { name = wj_gs_resolving value = scope:wj_gs_case }
+   if = { limit = { WJ_gs_legal = yes }
+    if = { limit = { scope:wj_gs_case = { has_variable = wj_gs_permitted var:wj_gs_score >= var:wj_gs_threshold } }
+     scope:wj_gs_case = { set_variable = { name = wj_gs_result value = 1 } set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_passed } }
+     WJ_gs_dispatch = yes
+     scope:wj_gs_case = {
+      if = { limit = { has_variable = wj_gs_special NOT = { has_variable = wj_gs_applied } }
+       set_variable = { name = wj_gs_result value = 3 }
+       if = { limit = { NOT = { has_variable = wj_gs_arrest_unfinished } }
+        set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_unapplied }
+       }
+      }
+     }
+    }
+    else = {
+     scope:wj_gs_case = {
+      set_variable = { name = wj_gs_result value = 2 }
+      WJ_gs_record_rejection = yes
+      if = { limit = { has_variable = wj_gs_permitted } set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_score } }
+      else_if = { limit = { var:wj_gs_score < var:wj_gs_threshold } set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_both } }
+      else_if = { limit = { var:wj_gs_gate = 0 } set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_opposed } }
+      else = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_gate } }
+     }
+    }
+   }
+   else = { WJ_gs_lapse_reason = yes }
+   WJ_gs_restore = yes
+  }
+  else = {
+   scope:wj_gs_case = {
+    if = { limit = { exists = var:wj_ty_proposer var:wj_ty_proposer = { is_alive = yes } } set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_crown } }
+    else = { set_variable = { name = wj_gs_reason value = flag:WJ_gs_why_author } }
+   }
+  }
+  WJ_gs_close_notice = yes
+  if = { limit = { scope:wj_gs_case = { has_variable = wj_gs_special } exists = scope:wj_gs_case.var:wj_ty_target }
+   scope:wj_gs_case.var:wj_ty_target = { WJ_gs_after_prosecution = yes }
+  }
+  trigger_event = { id = WJ_guoshi.0002 days = 30 }
+ }
+}
+
+WJ_gs_repeat_charge = {
+ save_scope_value_as = { name = wj_gs_repeated value = yes }
+ save_scope_value_as = { name = wj_gs_offence value = flag:WJ_ty_crime_$N$ }
+ save_scope_value_as = { name = wj_ci_crime value = $N$ }
+ WJ_life_record_charge = { KIND = impeached CRIME = $N$ ACCUSER = scope:wj_ci_officer CROWN = scope:wj_ci_court_owner }
+ save_scope_value_as = { name = wj_ci_applied value = 1 }
+}
+WJ_gs_interval = {
+ random_list = {
+  1 = { set_variable = { name = wj_gs_wait value = 1 months = 2 } }
+  1 = { set_variable = { name = wj_gs_wait value = 1 months = 4 } }
+  1 = { set_variable = { name = wj_gs_wait value = 1 months = 6 } }
+ }
+}
+WJ_gs_prosecution_notice = {
+ if = { limit = { is_ai = no is_alive = yes }
+  save_scope_as = wj_gs_subject
+  send_interface_toast = { type = event_generic_bad title = WJ_gs_$KEY$_title desc = WJ_gs_$KEY$_body }
+  trigger_event = WJ_guoshi.0004
+ }
+}
+WJ_gs_month = {
+ if = { limit = { has_variable = wj_gs_stage NOT = { exists = var:wj_gs_pending } }
+  if = { limit = { var:wj_gs_stage = 0 }
+   if = { limit = { NOT = { has_variable = wj_gs_wait } } WJ_fief_monthly_impeachment = yes }
+  }
+  else_if = { limit = { OR = { has_variable = wj_gs_stopped has_variable = wj_gs_wait has_variable = wj_gs_family var:wj_gs_stage > 1 } }
+   # Old saves may have paused between compulsory punishments. Only the impeachment phase survives.
+   set_variable = { name = wj_gs_stage value = 1 }
+   remove_variable = wj_gs_stopped remove_variable = wj_gs_wait remove_variable = wj_gs_family
+  }
+ }
+}
+WJ_gs_after_prosecution = {
+ if = { limit = { exists = var:wj_gs_pending var:wj_gs_pending = scope:wj_gs_case }
+  remove_variable = wj_gs_pending
+  remove_variable = wj_gs_wait remove_variable = wj_gs_stopped remove_variable = wj_gs_family
+  if = { limit = { has_variable = wj_gs_stage } set_variable = { name = wj_gs_stage value = 1 } }
+ }
+}
+
+WJ_gs_cancel = {
+ remove_variable = wj_gs_lobby remove_variable = wj_gs_dir
+ remove_variable = wj_gs_gold
+ remove_variable = wj_gs_treasury
+ remove_variable = wj_gs_prestige
+ remove_variable = wj_gs_influence
+ remove_variable = wj_gs_weak
+ remove_variable = wj_gs_hook
+}
+WJ_gs_open = {
+ remove_variable = wj_gs_read_only
+ WJ_gs_cancel = yes
+ set_variable = { name = wj_gs_view value = scope:wj_gs_case }
+}
+WJ_gs_cast_seat = {
+ if = { limit = { AND = { exists = var:wj_gs_voter_$I$ var:wj_gs_voter_$I$ = scope:wj_gs_voice } }
+  set_variable = wj_gs_vote_$I$
+  if = { limit = { scope:wj_gs_method = 1 }
+   set_variable = { name = wj_gs_lobby_add_$I$ value = scope:wj_gs_request }
+   change_variable = { name = wj_gs_raw_$I$ add = scope:wj_gs_request }
+   save_scope_value_as = { name = wj_gs_raw value = var:wj_gs_raw_$I$ }
+   set_variable = { name = wj_gs_stance_$I$ value = WJ_gs_grade }
+   set_variable = wj_gs_paid_$I$
+  }
+  else = {
+   set_variable = { name = wj_gs_stance_$I$ value = scope:wj_gs_request }
+   if = { limit = { scope:wj_gs_method = 2 } set_variable = { name = wj_gs_promise_$I$ value = scope:wj_gs_request } }
+   if = { limit = { scope:wj_gs_method = 3 } set_variable = wj_gs_lock_$I$ }
+  }
+ }
+}
+# 0 自主表态，1 游说 AI，2 玩家承诺方向，3 主管受请定档。
+WJ_gs_cast = {
+ save_scope_value_as = { name = wj_gs_method value = $METHOD$ }
+ WJ_gs_cast_seat = { I = 0 }
+ WJ_gs_cast_seat = { I = 1 }
+ WJ_gs_cast_seat = { I = 2 }
+ WJ_gs_cast_seat = { I = 3 }
+ WJ_gs_cast_seat = { I = 4 }
+ WJ_gs_cast_seat = { I = 5 }
+ WJ_gs_cast_seat = { I = 6 }
+ WJ_gs_tally = yes
+}
+WJ_gs_bargain = {
+ if = { limit = { WJ_gs_valid_trade = yes }
+  var:wj_gs_view = { save_scope_as = wj_gs_case }
+  var:wj_gs_lobby = { save_scope_as = wj_gs_voice }
+  if = { limit = { scope:wj_gs_voice = { is_ai = yes } }
+   save_scope_value_as = { name = wj_gs_request value = WJ_gs_delta }
+   if = { limit = { has_variable = wj_gs_gold } remove_short_term_gold = 75 scope:wj_gs_voice = { add_gold = 75 } }
+   if = { limit = { has_variable = wj_gs_treasury } remove_treasury = 100 scope:wj_gs_voice = { add_gold = 75 } }
+   if = { limit = { has_variable = wj_gs_prestige } add_prestige = -75 scope:wj_gs_voice = { add_prestige = 75 } }
+   if = { limit = { has_variable = wj_gs_influence } change_influence = -100 scope:wj_gs_voice = { change_influence = 100 } }
+   if = { limit = { has_variable = wj_gs_weak } scope:wj_gs_voice = { add_hook = { type = favor_hook target = prev } } }
+   if = { limit = { has_variable = wj_gs_hook } use_hook = scope:wj_gs_voice }
+   scope:wj_gs_case = { WJ_gs_cast = { METHOD = 1 } }
+  }
+  else = { WJ_gs_send = yes }
+  WJ_gs_cancel = yes
+ }
+}
+
+# 本案主管兼席时合计所掌各席，报价阶段不改任何正式表态。
+# 来函会替换受请者所掌各席的原态度。仅扣去旧折算分，保留独立加分。
+WJ_gs_offer_seat = {
+ if = { limit = { exists = var:wj_gs_voter_$I$ var:wj_gs_voter_$I$ = scope:wj_gs_manager }
+  change_variable = { name = wj_gs_offer_weight add = var:wj_gs_weight_$I$ }
+  change_variable = { name = wj_gs_offer_base add = { value = var:wj_gs_weight_$I$ multiply = var:wj_gs_stance_$I$ multiply = -1 } }
+ }
+}
+WJ_gs_invite = {
+ if = { limit = {
+  var:wj_ty_proposer = this
+  scope:wj_gs_case = { OR = { NOT = { has_variable = wj_gs_permitted } var:wj_gs_score < var:wj_gs_threshold } }
+ }
+  clear_saved_scope = wj_gs_manager
+  scope:wj_gs_case = {
+   if = { limit = { var:wj_gs_manager = 0 exists = var:wj_gs_voter_0 var:wj_gs_voter_0 = var:wj_ty_seat_0 }
+    var:wj_gs_voter_0 = { save_scope_as = wj_gs_manager }
+   }
+   if = { limit = { var:wj_gs_manager = 1 exists = var:wj_gs_voter_1 var:wj_gs_voter_1 = var:wj_ty_seat_1 }
+    var:wj_gs_voter_1 = { save_scope_as = wj_gs_manager }
+   }
+   if = { limit = { var:wj_gs_manager = 2 exists = var:wj_gs_voter_2 var:wj_gs_voter_2 = var:wj_ty_seat_2 }
+    var:wj_gs_voter_2 = { save_scope_as = wj_gs_manager }
+   }
+   if = { limit = { var:wj_gs_manager = 3 exists = var:wj_gs_voter_3 var:wj_gs_voter_3 = var:wj_ty_seat_3 }
+    var:wj_gs_voter_3 = { save_scope_as = wj_gs_manager }
+   }
+   if = { limit = { var:wj_gs_manager = 4 exists = var:wj_gs_voter_4 var:wj_gs_voter_4 = var:wj_ty_seat_4 }
+    var:wj_gs_voter_4 = { save_scope_as = wj_gs_manager }
+   }
+   if = { limit = { var:wj_gs_manager = 5 exists = var:wj_gs_voter_5 var:wj_gs_voter_5 = var:wj_ty_seat_5 }
+    var:wj_gs_voter_5 = { save_scope_as = wj_gs_manager }
+   }
+   if = { limit = { var:wj_gs_manager = 6 exists = var:wj_gs_voter_6 var:wj_gs_voter_6 = var:wj_ty_seat_6 }
+    var:wj_gs_voter_6 = { save_scope_as = wj_gs_manager }
+   }
+  }
+  if = { limit = { exists = scope:wj_gs_manager scope:wj_gs_manager = { is_ai = no is_imprisoned = no } }
+   set_variable = { name = wj_ty_lobby value = scope:wj_gs_manager }
+   scope:wj_gs_case = {
+    set_variable = { name = wj_gs_offer_weight value = 0 }
+    set_variable = { name = wj_gs_offer_base value = var:wj_gs_score }
+    WJ_gs_offer_seat = { I = 0 }
+    WJ_gs_offer_seat = { I = 1 }
+    WJ_gs_offer_seat = { I = 2 }
+    WJ_gs_offer_seat = { I = 3 }
+    WJ_gs_offer_seat = { I = 4 }
+    WJ_gs_offer_seat = { I = 5 }
+    WJ_gs_offer_seat = { I = 6 }
+   }
+   if = { limit = {
+    WJ_ty_support_ai_refused = no WJ_ty_support_ai_contacted = no
+    scope:wj_gs_case = {
+     OR = { NOT = { has_variable = wj_gs_permitted } var:wj_gs_threshold <= { value = var:wj_gs_offer_base add = var:wj_gs_offer_weight } }
+    }
+   }
+    WJ_ty_support_clear_choices = yes
+    remove_variable = wj_ty_auto_package remove_variable = wj_ty_auto_artifact
+    set_variable = { name = wj_gs_dir value = 1 }
+    if = { limit = { scope:wj_gs_case = {
+     var:wj_gs_threshold > { value = var:wj_gs_offer_weight multiply = 0.5 add = var:wj_gs_offer_base }
+     var:wj_gs_threshold <= { value = var:wj_gs_offer_weight add = var:wj_gs_offer_base }
+    } }
+     set_variable = { name = wj_gs_dir value = 2 }
+    }
+    if = { limit = { var:wj_gs_dir = 1 } WJ_ty_support_choose_20 = yes }
+    if = { limit = { NOT = { has_variable = wj_ty_auto_package } } WJ_ty_support_choose_50 = yes }
+    if = { limit = { NOT = { has_variable = wj_ty_auto_package } } WJ_ty_support_choose_100 = yes }
+    if = { limit = { has_variable = wj_ty_auto_package }
+     set_variable = { name = wj_gs_lobby value = scope:wj_gs_manager }
+     scope:wj_gs_case = { set_variable = { name = wj_gs_invited value = scope:wj_gs_manager }
+      if = { limit = { var:wj_gs_threshold > { value = var:wj_gs_offer_base add = var:wj_gs_offer_weight } } set_variable = wj_gs_partial_offer } }
+     WJ_gs_send = yes
+    }
+    remove_variable = wj_ty_auto_package remove_variable = wj_ty_auto_artifact
+    WJ_gs_cancel = yes
+   }
+  }
+ }
+}
+WJ_gs_send = {
+ set_variable = { name = wj_gs_letter value = scope:wj_gs_case }
+ run_interaction = { interaction = WJ_gs_support_interaction actor = this recipient = var:wj_gs_lobby send_threshold = decline }
+ remove_variable = wj_gs_letter
+}
+WJ_gs_quote = {
+ clear_saved_scope = wj_ty_support_package
+ clear_saved_scope = wj_ty_support_courtier
+ clear_saved_scope = wj_ty_support_artifact
+ scope:recipient = { save_scope_as = wj_ty_member }
+ scope:actor = {
+  save_scope_as = wj_ty_payer save_scope_as = wj_ty_treasury_owner
+  var:wj_gs_letter = { save_scope_as = wj_gs_case }
+  save_scope_value_as = { name = wj_gs_request value = { value = var:wj_gs_dir multiply = 0.5 } }
+  if = { limit = { is_ai = yes }
+   WJ_ty_support_package_snapshot = yes
+   scope:wj_ty_member = { add_character_flag = { flag = WJ_ty_support_recent_ai_request months = 6 } }
+   if = { limit = { WJ_ty_support_personnel_package = yes }
+    WJ_ty_support_recruit = yes
+    scope:wj_ty_support_courtier ?= {
+     add_character_flag = WJ_ty_support_offer_pending
+     trigger_event = { id = WJ_ty_support.2 days = 30 }
+    }
+   }
+  }
+  else = {
+   save_scope_value_as = { name = wj_ty_support_gold value = 0 }
+   if = { limit = { has_variable = wj_gs_gold } save_scope_value_as = { name = wj_ty_support_gold value = 1 } }
+   save_scope_value_as = { name = wj_ty_support_treasury value = 0 }
+   if = { limit = { has_variable = wj_gs_treasury } save_scope_value_as = { name = wj_ty_support_treasury value = 1 } }
+   save_scope_value_as = { name = wj_ty_support_prestige value = 0 }
+   if = { limit = { has_variable = wj_gs_prestige } save_scope_value_as = { name = wj_ty_support_prestige value = 1 } }
+   save_scope_value_as = { name = wj_ty_support_influence value = 0 }
+   if = { limit = { has_variable = wj_gs_influence } save_scope_value_as = { name = wj_ty_support_influence value = 1 } }
+   save_scope_value_as = { name = wj_ty_support_weak value = 0 }
+   if = { limit = { has_variable = wj_gs_weak } save_scope_value_as = { name = wj_ty_support_weak value = 1 } }
+   save_scope_value_as = { name = wj_ty_support_hook value = 0 }
+   if = { limit = { has_variable = wj_gs_hook } save_scope_value_as = { name = wj_ty_support_hook value = 1 } }
+  }
+ }
+}
+WJ_gs_pvp_terms = {
+ if = { limit = { scope:wj_ty_support_gold = 1 } scope:wj_ty_payer = { remove_short_term_gold = 150 } scope:wj_ty_member = { add_gold = 150 } }
+ if = { limit = { scope:wj_ty_support_treasury = 1 } scope:wj_ty_treasury_owner = { remove_treasury = 200 } scope:wj_ty_member = { add_gold = 150 } }
+ if = { limit = { scope:wj_ty_support_prestige = 1 } scope:wj_ty_payer = { add_prestige = -150 } scope:wj_ty_member = { add_prestige = 150 } }
+ if = { limit = { scope:wj_ty_support_influence = 1 } scope:wj_ty_payer = { change_influence = -200 } scope:wj_ty_member = { change_influence = 200 } }
+ if = { limit = { scope:wj_ty_support_weak = 1 } scope:wj_ty_member = { add_hook = { type = favor_hook target = scope:wj_ty_payer } } }
+ if = { limit = { scope:wj_ty_support_hook = 1 } scope:wj_ty_payer = { use_hook = scope:wj_ty_member } }
+}
+
+WJ_gs_caption = {
+ if = { limit = { var:wj_ty_topic = 1 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_1_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_1_1_desc } }
+ if = { limit = { var:wj_ty_topic = 1 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_1_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_1_2_desc } }
+ if = { limit = { var:wj_ty_topic = 1 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_1_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_1_3_desc } }
+ if = { limit = { var:wj_ty_topic = 2 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_2_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_2_1_desc } }
+ if = { limit = { var:wj_ty_topic = 2 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_2_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_2_2_desc } }
+ if = { limit = { var:wj_ty_topic = 2 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_2_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_2_3_desc } }
+ if = { limit = { var:wj_ty_topic = 12 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_12_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_12_1_desc } }
+ if = { limit = { var:wj_ty_topic = 12 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_12_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_12_2_desc } }
+ if = { limit = { var:wj_ty_topic = 12 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_12_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_12_3_desc } }
+ if = { limit = { var:wj_ty_topic = 10 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_10_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_10_1_desc } }
+ if = { limit = { var:wj_ty_topic = 10 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_10_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_10_2_desc } }
+ if = { limit = { var:wj_ty_topic = 10 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_10_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_10_3_desc } }
+ if = { limit = { var:wj_ty_topic = 21 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_21_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_21_1_desc } }
+ if = { limit = { var:wj_ty_topic = 21 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_21_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_21_2_desc } }
+ if = { limit = { var:wj_ty_topic = 21 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_21_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_21_3_desc } }
+ if = { limit = { var:wj_ty_topic = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_0_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_1_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_2_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_3_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 4 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_4 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_4_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 6 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_6 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_6_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 7 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_7 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_7_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 8 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_8 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_8_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 9 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_9 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_9_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 10 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_10 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_10_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 13 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_13 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_13_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 14 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_14 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_14_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 15 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_15 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_15_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 16 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_16 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_16_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 17 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_17 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_17_desc } }
+ if = { limit = { var:wj_ty_topic = 3 var:wj_ty_office = 18 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_3_18 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_3_18_desc } }
+ if = { limit = { var:wj_ty_topic = 4 var:wj_ty_dismiss_kind = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_4_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_4_1_desc } }
+ if = { limit = { var:wj_ty_topic = 4 var:wj_ty_dismiss_kind = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_4_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_4_2_desc } }
+ if = { limit = { var:wj_ty_topic = 4 var:wj_ty_dismiss_kind = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_4_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_4_3_desc } }
+ if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_5_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_5_1_desc } }
+ if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_5_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_5_2_desc } }
+ if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_5_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_5_3_desc } }
+ if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 4 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_5_4 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_5_4_desc } }
+ if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 5 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_5_5 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_5_5_desc } }
+ if = { limit = { var:wj_ty_topic = 5 var:wj_ty_tier = 6 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_5_6 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_5_6_desc } }
+ if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_6_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_6_1_desc } }
+ if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_6_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_6_2_desc } }
+ if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_6_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_6_3_desc } }
+ if = { limit = { var:wj_ty_topic = 7 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_7_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_7_1_desc } }
+ if = { limit = { var:wj_ty_topic = 7 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_7_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_7_2_desc } }
+ if = { limit = { var:wj_ty_topic = 8 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_0_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_1_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_2_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_3_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 4 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_4 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_4_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 5 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_5 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_5_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 6 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_6 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_6_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 7 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_7 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_7_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 8 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_8 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_8_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 9 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_9 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_9_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_10 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_10_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 11 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_11 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_11_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 12 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_12 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_12_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 14 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_14 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_14_desc } }
+ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 13 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_8_13 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_8_13_desc } }
+ if = { limit = { var:wj_ty_topic = 9 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_9_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_9_1_desc } }
+ if = { limit = { var:wj_ty_topic = 9 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_9_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_9_2_desc } }
+ if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_11_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_11_1_desc } }
+ if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_11_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_11_2_desc } }
+ if = { limit = { var:wj_ty_topic = 13 var:wj_ty_tier = 1 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_13_1 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_13_1_desc } }
+ if = { limit = { var:wj_ty_topic = 13 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_13_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_13_2_desc } }
+ if = { limit = { var:wj_ty_topic = 13 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_13_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_13_3_desc } }
+ if = { limit = { var:wj_ty_topic = 13 var:wj_ty_tier = 4 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_13_4 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_13_4_desc } }
+ if = { limit = { var:wj_ty_topic = 14 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_14_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_14_0_desc } }
+ if = { limit = { var:wj_ty_topic = 15 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_15_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_15_0_desc } }
+ if = { limit = { var:wj_ty_topic = 16 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_16_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_16_0_desc } }
+ if = { limit = { var:wj_ty_topic = 17 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_17_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_17_0_desc } }
+ if = { limit = { var:wj_ty_topic = 18 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_18_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_18_0_desc } }
+ if = { limit = { var:wj_ty_topic = 19 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_19_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_19_0_desc } }
+ if = { limit = { var:wj_ty_topic = 20 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_20_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_20_0_desc } }
+ if = { limit = { var:wj_ty_topic = 22 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_22_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_22_0_desc } }
+ if = { limit = { var:wj_ty_topic = 23 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_23_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_23_0_desc } }
+ if = { limit = { var:wj_ty_topic = 24 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_24_0 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_24_0_desc } }
+
+ if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 2 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_25_2 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_25_2_desc } }
+ if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 3 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_25_3 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_25_3_desc } }
+ if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 4 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_25_4 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_25_4_desc } }
+ if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 5 } set_variable = { name = wj_gs_caption value = flag:WJ_gs_m_25_5 } set_variable = { name = wj_gs_effect value = flag:WJ_gs_m_25_5_desc } }
+}
+WJ_gs_notify = {
+ var:wj_ty_proposer = { save_scope_as = wj_gs_author_person }
+ scope:wj_gs_case = {
+  WJ_gs_caption = yes
+  # Keep the author's standing on the day the proposal was filed.
+  if = { limit = { NOT = { var:wj_ty_topic = 25 } NOR = {
+   AND = { exists = var:wj_ty_seat_0 var:wj_ty_proposer = var:wj_ty_seat_0 }
+   AND = { exists = var:wj_ty_seat_1 var:wj_ty_proposer = var:wj_ty_seat_1 }
+   AND = { exists = var:wj_ty_seat_2 var:wj_ty_proposer = var:wj_ty_seat_2 }
+   AND = { exists = var:wj_ty_seat_3 var:wj_ty_proposer = var:wj_ty_seat_3 }
+   AND = { exists = var:wj_ty_seat_4 var:wj_ty_proposer = var:wj_ty_seat_4 }
+   AND = { exists = var:wj_ty_seat_5 var:wj_ty_proposer = var:wj_ty_seat_5 }
+   AND = { exists = var:wj_ty_seat_6 var:wj_ty_proposer = var:wj_ty_seat_6 }
+  } } set_variable = wj_gs_from_outside }
+ }
+ every_player = {
+  limit = { WJ_gs_reader = yes OR = {
+   AND = { exists = scope:wj_gs_case.var:wj_ty_target this = scope:wj_gs_case.var:wj_ty_target }
+   AND = { exists = scope:wj_gs_case.var:wj_ty_incumbent this = scope:wj_gs_case.var:wj_ty_incumbent }
+   AND = { scope:wj_gs_case.var:wj_ty_topic = 25
+    scope:wj_gs_case = { is_target_in_variable_list = { name = wj_ty_prisoners target = prev } }
+   }
+   AND = { scope:wj_gs_case.var:wj_ty_topic = 17 this = scope:wj_gs_case.var:wj_ty_emperor }
+   AND = { scope:wj_gs_case.var:wj_ty_topic = 11 scope:wj_gs_case.var:wj_ty_tier = 2
+    exists = house house = scope:wj_gs_case.var:wj_ty_target.house WJ_ty_arrest_house_member = yes
+    NOT = { is_imprisoned_by = title:e_minister_of_justice.holder }
+   }
+  } }
+  scope:wj_gs_case = { add_to_variable_list = { name = wj_gs_involved target = prev } }
+  if = { limit = { NOT = { this = scope:wj_gs_author_person } } trigger_event = WJ_guoshi.0003 }
+ }
+}
+WJ_gs_close_notice = {
+ scope:wj_gs_case = {
+  save_scope_value_as = { name = wj_gs_points value = var:wj_gs_score }
+  save_scope_value_as = { name = wj_gs_goal value = var:wj_gs_threshold }
+ }
+ every_player = {
+  limit = { WJ_gs_reader = yes }
+  if = { limit = { scope:wj_gs_case.var:wj_gs_result != 1 scope:wj_gs_case = { NOT = { has_variable = wj_gs_arrest_unfinished } } }
+   send_interface_message = { type = WJ_ty_deliberation_result_message
+    title = { first_valid = {
+     triggered_desc = { trigger = { scope:wj_gs_case.var:wj_gs_result = 2 } desc = WJ_gs_refused }
+     triggered_desc = { trigger = { scope:wj_gs_case.var:wj_ty_topic = 11 } desc = WJ_gs_arrest_lapsed }
+     desc = WJ_gs_lapsed
+    } }
+    desc = WJ_gs_closing
+   }
+  }
+  else_if = { limit = { scope:wj_gs_case.var:wj_ty_topic = 25 }
+   send_interface_message = { type = WJ_ty_deliberation_result_message title = WJ_gs_passed desc = WJ_gs_closing }
+  }
+  if = { limit = { OR = { AND = { exists = scope:wj_gs_case.var:wj_ty_target this = scope:wj_gs_case.var:wj_ty_target } this = scope:wj_gs_case.var:wj_ty_proposer } }
+   send_interface_toast = { type = event_generic_neutral
+    title = { first_valid = {
+     triggered_desc = { trigger = { scope:wj_gs_case = { has_variable = wj_gs_arrest_unfinished } } desc = WJ_gs_arrest_unfinished }
+     triggered_desc = { trigger = { scope:wj_gs_case.var:wj_gs_result = 1 } desc = WJ_gs_passed }
+     triggered_desc = { trigger = { scope:wj_gs_case.var:wj_gs_result = 2 } desc = WJ_gs_refused }
+     triggered_desc = { trigger = { scope:wj_gs_case.var:wj_ty_topic = 11 } desc = WJ_gs_arrest_lapsed }
+     desc = WJ_gs_lapsed
+    } }
+    desc = {
+     desc = WJ_gs_closing
+     triggered_desc = { trigger = { scope:wj_gs_case.var:wj_ty_topic = 11 exists = scope:wj_ty_arrest_total } desc = WJ_ty_arrest_counts }
+    }
+   }
+  }
+ }
+}
+
+WJ_gs_reply_failed = {
+ scope:recipient = {
+  if = { limit = { exists = scope:wj_gs_case scope:wj_gs_case = { WJ_gs_active = yes } }
+   send_interface_toast = { type = event_generic_neutral title = WJ_gs_mail_changed }
+  }
+  else = { send_interface_toast = { type = event_generic_neutral title = WJ_gs_mail_expired } }
+ }
+}
+
+WJ_gs_record_rejection = {
+ if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 1 }
+  var:wj_ty_target = { set_variable = { name = wj_gs_reject_arrest value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 }
+  var:wj_ty_target = { set_variable = { name = wj_gs_reject_house value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 14 }
+  var:wj_ty_target = { set_variable = { name = wj_gs_reject_disbar value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 15 }
+  var:wj_ty_target = { set_variable = { name = wj_gs_reject_seize value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 16 }
+  var:wj_ty_target = { set_variable = { name = wj_gs_reject_exile value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 2 }
+  every_in_list = { variable = wj_ty_prisoners set_variable = { name = wj_gs_reject_prison_2 value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 3 }
+  every_in_list = { variable = wj_ty_prisoners set_variable = { name = wj_gs_reject_prison_3 value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 4 }
+  every_in_list = { variable = wj_ty_prisoners set_variable = { name = wj_gs_reject_prison_4 value = 1 months = 6 } }
+ }
+ else_if = { limit = { var:wj_ty_topic = 25 var:wj_ty_tier = 5 }
+  every_in_list = { variable = wj_ty_prisoners set_variable = { name = wj_gs_reject_prison_5 value = 1 months = 6 } }
+ }
+}

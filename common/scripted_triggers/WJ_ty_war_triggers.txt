@@ -44,3 +44,12 @@ WJ_ty_war_ready = {
   var:wj_ty_emperor = { NOT = { WJ_ty_war_has_permit = yes } }
  }
 }
+
+# Called from a concrete strategic target or the native-staggered fallback.
+WJ_ty_war_ai_can_request = {
+ this = title:h_china.holder is_ai = yes is_alive = yes is_imprisoned = no
+ is_incapable = no is_in_debt = no
+ WJ_ty_war_author = yes WJ_ty_memorial_court = yes
+ NOR = { has_variable = wj_ty_open WJ_ty_war_has_permit = yes }
+ OR = { NOT = { has_variable = wj_ty_war_ai_considered } exists = scope:wj_ty_reconsider_member }
+}

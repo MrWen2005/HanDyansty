@@ -1,4 +1,32 @@
-﻿random_yearly_everyone_pulse = { on_actions = { WJ_ty_new_matters_ai_annual } }
+﻿# Actual court officers need regular opportunities, rather than the local petition lottery.
+quarterly_playable_pulse = { on_actions = { WJ_ty_governance_court } }
+WJ_ty_governance_court = {
+ trigger = { has_title = title:h_china WJ_ty_memorial_court = yes }
+ effect = {
+  WJ_ty_governance_schedule = yes
+  diarch ?= { WJ_ty_governance_schedule = yes }
+  cp:minister_personnel ?= { WJ_ty_governance_schedule = yes }
+  cp:minister_grand_marshal ?= { WJ_ty_governance_schedule = yes }
+  every_court_position_holder = { type = WJ_dasima_court_position WJ_ty_governance_schedule = yes }
+  every_court_position_holder = { type = favored_minister_court_position WJ_ty_governance_schedule = yes }
+  every_court_position_holder = { type = chief_eunuch_court_position WJ_ty_governance_schedule = yes }
+ }
+}
+WJ_ty_governance_ai_pulse = {
+ trigger = {
+  is_ai = yes is_alive = yes is_imprisoned = no WJ_ty_memorial_court = yes
+  WJ_ty_actual_seat = yes
+  NOT = { has_variable = wj_ty_open }
+  OR = { NOT = { has_variable = wj_ty_governance_ai_considered } WJ_ty_marshal_review_due = yes }
+ }
+ effect = {
+  clear_saved_scope = wj_gs_case
+  if = { limit = { WJ_ty_marshal_review_due = yes } WJ_ty_marshal_review = yes }
+  if = { limit = { NOT = { exists = scope:wj_gs_case } } WJ_ty_new_ai_consider = yes }
+ }
+}
+
+random_yearly_everyone_pulse = { on_actions = { WJ_ty_new_matters_ai_annual } }
 WJ_ty_new_matters_ai_annual = {
  trigger = { is_ai = yes is_alive = yes is_imprisoned = no NOT = { has_variable = wj_ty_open }
   WJ_ty_memorial_court = yes
@@ -32,10 +60,7 @@ WJ_ty_fief_case_quarter = {
  }
  effect = {
   WJ_fief_sync_powerless_case = yes
-  if = {
-   limit = { has_character_flag = wj_fief_powerless_case WJ_ty_fief_has_charge = yes }
-   WJ_ty_fief_case_review = yes
-  }
+
  }
 }
 
@@ -44,6 +69,6 @@ WJ_fief_powerless_monthly = {
  effect = {
   remove_character_flag = wj_fief_impeachment_pending
   WJ_fief_sync_powerless_case = yes
-  if = { limit = { has_character_flag = wj_fief_powerless_case } WJ_fief_monthly_impeachment = yes }
+  if = { limit = { has_character_flag = wj_fief_powerless_case } WJ_gs_month = yes }
  }
 }

@@ -11,13 +11,13 @@ WJ_ty_session = yes WJ_ty_roster_current = yes
  trigger_if = { limit = { var:wj_ty_tier = 3 } custom_tooltip = { text = WJ_ty_choose_topic_first var:wj_ty_topic = 6 } custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } } }
  custom_tooltip = { text = WJ_ty_ui_draft_checked_tt save_temporary_scope_as = wj_ty_military_operator }
  trigger_if = { limit = { has_variable = wj_ty_memorial }
-  custom_tooltip = { text = WJ_ty_choose_topic_first var:wj_ty_topic = 6 } custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } }
+  custom_tooltip = { text = WJ_ty_choose_topic_first var:wj_ty_topic = 6 } trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } } }
  }
- trigger_if = { limit = { has_variable = wj_ty_memorial } custom_tooltip = { text = WJ_ty_new_fee_ready var:wj_ty_proposer = { prestige >= 200 influence >= 30 } } }
+ trigger_if = { limit = { has_variable = wj_ty_memorial } trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_new_fee_ready var:wj_ty_proposer = { prestige >= 200 influence >= 30 } } } }
  trigger_if = { limit = { var:wj_ty_topic = 6 }
   custom_tooltip = { text = WJ_ty_ui_district_title_tt exists = var:wj_ty_dd_head_title var:wj_ty_target.primary_title = var:wj_ty_dd_head_title }
   custom_tooltip = { text = WJ_ty_ui_military_candidate_tt var:wj_ty_target = { WJ_ty_dd_candidate = { OPERATOR = scope:wj_ty_military_operator } } }
-  trigger_if = { limit = { var:wj_ty_tier = 1 } custom_tooltip = { text = WJ_ty_dd_jie_required var:wj_ty_jie >= 1 var:wj_ty_jie <= 3 } }
+  trigger_if = { limit = { var:wj_ty_tier = 1 } custom_tooltip = { text = WJ_ty_dd_jie_required has_variable = wj_ty_jie trigger_if = { limit = { has_variable = wj_ty_jie } var:wj_ty_jie >= 1 var:wj_ty_jie <= 3 } } }
   trigger_else_if = { limit = { var:wj_ty_tier = 2 }
    custom_tooltip = { text = WJ_ty_dd_members_required
     trigger_if = { limit = { has_variable_list = wj_ty_dd_members }
@@ -39,7 +39,7 @@ WJ_ty_session = yes WJ_ty_roster_current = yes
   trigger_if = { limit = { var:wj_ty_tier = 1 }
    custom_tooltip = { text = WJ_ty_ui_middle_taken_tt var:wj_ty_emperor = { NOT = { any_vassal_or_below = { has_trait = WJ_zhongwai } } } }
   }
-  trigger_else_if = { limit = { var:wj_ty_tier = 2 }
+  trigger_if = { limit = { var:wj_ty_tier = 2 }
    custom_tooltip = { text = WJ_ty_zw_chancellor_protected_tt var:wj_ty_target = { NOT = { has_title = title:e_WJ_minister_cheng_xiang } } }
   }
  }
@@ -95,16 +95,25 @@ WJ_ty_new_ai_district_expandable = {
 
 WJ_ty_new_ai_portfolio = {
  WJ_ty_ai_reconsider_seat = { SEAT = $SEAT$ }
- OR = {
-  AND = { exists = var:wj_ty_seat_0 var:wj_ty_proposer = var:wj_ty_seat_0 }
-  AND = { exists = var:wj_ty_seat_1 var:wj_ty_proposer = var:wj_ty_seat_1 }
-  AND = { exists = var:wj_ty_seat_$SEAT$ var:wj_ty_proposer = var:wj_ty_seat_$SEAT$ }
+ exists = var:wj_ty_seat_$SEAT$
+ trigger_if = { limit = { exists = scope:wj_ty_own_pool NOT = { exists = scope:wj_ty_reconsider_member } }
+  trigger_if = { limit = { scope:wj_ty_own_pool = 1 } var:wj_ty_proposer = var:wj_ty_seat_$SEAT$ }
+  trigger_else = { NOT = { var:wj_ty_proposer = var:wj_ty_seat_$SEAT$ } }
  }
 }
 
 WJ_ty_dd_member_valid = {
  is_alive = yes top_liege = title:h_china.holder WJ_dd_king_official_trigger = yes
- primary_title = { NOT = { has_variable = wj_dd_core } WJ_dd_touches_core_trigger = { CORE = $CORE$ } }
+ primary_title = { holder = prev NOT = { has_variable = wj_dd_core } WJ_dd_touches_core_trigger = { CORE = $CORE$ } }
+ # A neighbouring prefecture cannot be promised to two commands at once.
+ save_temporary_scope_as = wj_ty_dd_new_member
+ title:h_china = { NOT = { any_in_list = {
+  variable = wj_gs_cases var:wj_ty_topic = 6 var:wj_ty_tier = 2
+  OR = {
+   AND = { exists = var:wj_ty_dd_member var:wj_ty_dd_member = scope:wj_ty_dd_new_member }
+   is_target_in_variable_list = { name = wj_ty_dd_members target = scope:wj_ty_dd_new_member }
+  }
+ } } }
 }
 
 # Only right-click carried drafts forbid forced-self matters. Normal self petitions remain valid.

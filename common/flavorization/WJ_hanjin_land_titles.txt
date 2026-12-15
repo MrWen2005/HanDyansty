@@ -61,9 +61,16 @@ WJ_title_province = {
  type = title tier = kingdom priority = 900
  flavourization_rules = { top_liege = no }
 }
+# Only this kingdom uses 刺史部 for every non-capital contract, including protectorates.
+WJ_title_sizhou = {
+ governments = { celestial_government }
+ type = title tier = kingdom priority = 1090
+ titles = { k_uuii_sili }
+ flavourization_rules = { top_liege = no }
+}
 WJ_title_sili = {
  governments = { celestial_government }
- type = title tier = kingdom priority = 1100 flag = WJ_title_hanjin
+ type = title tier = kingdom priority = 1100
  titles = { k_uuii_sili } subject_contract_obligation_flags = { WJ_celestial_province_sili }
  flavourization_rules = { top_liege = no only_vassals = yes }
 }
@@ -84,18 +91,23 @@ WJ_title_independent_emperor = {
  flavourization_rules = { top_liege = no only_independent = yes }
 }
 WJ_title_pass = {
+ governments = { republic_government }
+ type = title tier = barony priority = 900 holding = castle_holding
+ flavourization_rules = { top_liege = no }
+}
+WJ_title_castle = {
  governments = { celestial_government }
- type = title tier = barony priority = 900 flag = WJ_title_pass_hanjin holding = castle_holding
+ type = title tier = barony priority = 900 holding = castle_holding
  flavourization_rules = { top_liege = no }
 }
 WJ_title_market = {
- governments = { celestial_government }
- type = title tier = barony priority = 900 flag = WJ_title_hanjin holding = city_holding
+ governments = { celestial_government republic_government }
+ type = title tier = barony priority = 900 holding = city_holding
  flavourization_rules = { top_liege = no }
 }
 WJ_title_ting = {
- governments = { celestial_government }
- type = title tier = barony priority = 900 flag = WJ_title_hanjin holding = church_holding
+ governments = { celestial_government republic_government }
+ type = title tier = barony priority = 900 holding = church_holding
  flavourization_rules = { top_liege = no }
 }
 
@@ -249,10 +261,104 @@ WJ_independent_province_title = {
  flavourization_rules = { top_liege = no only_independent = yes }
 }
 
-# Existing registered place names ending in 关 retain their base name.
-WJ_title_named_pass = {
+# 郡国制城堡按注册本名避重。首府另由 WJ_CastleBaronySuffix 按当局地产判断。
+WJ_title_named_castle = {
  type = title tier = barony priority = 902
  governments = { celestial_government } holding = castle_holding
+ titles = {
+  # 城尾
+  b_EMan_Yongmingcheng b_Goryeo_Donggye_Ganseong b_Goryeo_Donggye_Goseong b_Goryeo_Gaeseong_Gaeseong b_Goryeo_Gyeongsang_Milseong b_Goryeo_Jeolla_Boseong b_Goryeo_Jeolla_Neungseong b_Goryeo_Yanggwan_Anseong
+  b_Goryeo_Yanggwan_Buseong b_Goryeo_Yanggwan_Dangseong b_iwaki b_kubiki b_longcheng b_uuii_p_47 b_uuii_p_49 b_uuii_p_54
+  b_uuii_p_59 b_uuii_p_63 b_uuii_p_80 b_uuii_p_89 b_uuii_p_98 b_uuii_p_99 b_uuii_p_113 b_uuii_p_149
+  b_uuii_p_182 b_uuii_p_196 b_uuii_p_264 b_uuii_p_273 b_uuii_p_275 b_uuii_p_315 b_uuii_p_363 b_uuii_p_391
+  b_uuii_p_410 b_uuii_p_413 b_uuii_p_415 b_uuii_p_432 b_uuii_p_476 b_uuii_p_498 b_uuii_p_530 b_uuii_p_535
+  b_uuii_p_542 b_uuii_p_560 b_uuii_p_592 b_uuii_p_639 b_uuii_p_670 b_uuii_p_706 b_uuii_p_727 b_uuii_p_768
+  b_uuii_p_801 b_uuii_p_802 b_uuii_p_820 b_uuii_p_830 b_uuii_p_851 b_uuii_p_910 b_uuii_p_956 b_uuii_p_969
+  b_uuii_p_974 b_uuii_p_982 b_uuii_p_988 b_uuii_p_1036 b_uuii_p_1043 b_uuii_p_1045 b_uuii_p_1078 b_uuii_p_1096
+  b_uuii_p_1100 b_uuii_p_1145 b_uuii_p_1148 b_uuii_p_1163 b_uuii_p_1170 b_uuii_p_1172 b_uuii_p_1179 b_uuii_p_1199
+  b_uuii_p_1233 b_uuii_p_1253 b_uuii_p_1266 b_uuii_p_1267 b_uuii_p_1271 b_uuii_p_1295 b_uuii_p_1296 b_uuii_p_1303
+  b_uuii_p_1332 b_uuii_p_1342 b_uuii_p_1356 b_uuii_p_1357 b_uuii_p_1374 b_uuii_p_1386 b_uuii_p_1387 b_uuii_p_1399
+  b_uuii_p_1407 b_uuii_p_1428 b_uuii_p_1459 b_uuii_p_1544 b_uuii_p_1613 b_uuii_p_1649 b_uuii_p_1669 b_uuii_p_1684
+  b_uuii_p_1708 b_uuii_p_1733 b_uuii_p_1741 b_uuii_p_1776 b_uuii_p_1795 b_uuii_p_1810 b_uuii_p_1811 b_uuii_p_1826
+  b_uuii_p_1827 b_uuii_p_1829 b_uuii_p_1875 b_uuii_p_1947 b_uuii_p_1981 b_uuii_p_2039 b_uuii_p_2086 b_uuii_p_2102
+  b_uuii_p_2106 b_uuii_p_2124 b_uuii_p_2168 b_uuii_p_2178 b_uuii_p_2225 b_uuii_p_2275 b_uuii_p_2355 b_uuii_p_2361
+  b_uuii_p_2363 b_uuii_p_2391 b_uuii_p_2437 b_uuii_p_2470 b_uuii_p_2530 b_uuii_p_2540 b_uuii_p_2546 b_uuii_p_2564
+  b_uuii_p_2700 b_uuii_p_2708 b_uuii_p_2742 b_uuii_p_2768 b_uuii_p_2858 b_uuii_p_2904 b_uuii_p_2953 b_uuii_p_2958
+  b_uuii_p_2965 b_uuii_p_2979 b_uuii_p_2989 b_uuii_p_3027 b_uuii_p_3100 b_uuii_p_3107 b_uuii_p_3131 b_uuii_p_3132
+  b_uuii_p_3168 b_uuii_p_3169 b_uuii_p_3189 b_uuii_p_3290 b_uuii_p_3305 b_uuii_p_3450 b_uuii_p_3517 b_uuii_p_3519
+  b_uuii_p_3520 b_uuii_p_3521 b_uuii_p_3522 b_uuii_p_3528 b_uuii_p_3532 b_uuii_p_3539 b_uuii_p_3629 b_uuii_p_3635
+  b_uuii_p_3770 b_uuii_p_3851 b_uuii_p_3883 b_uuii_p_3885 b_uuii_p_3974 b_uuii_p_3977 b_uuii_p_3978 b_uuii_p_3984
+  b_uuii_p_3985 b_uuii_p_3988 b_uuii_p_3992 b_uuii_p_3995 b_uuii_p_4015 b_uuii_p_4019 b_uuii_p_4090 b_uuii_p_4120
+  b_uuii_p_4191 b_uuii_p_4196 b_uuii_p_4260 b_uuii_p_4293 b_uuii_p_4345 b_uuii_p_4365 b_uuii_p_4379 b_uuii_p_4385
+  b_uuii_p_4406 b_uuii_p_4418 b_uuii_p_4419 b_uuii_p_4421 b_uuii_p_4430 b_uuii_p_4437 b_uuii_p_4441 b_uuii_p_4448
+  b_uuii_p_4481 b_uuii_p_4495 b_uuii_p_4538 b_uuii_p_4653 b_uuii_p_4724 b_uuii_p_4733 b_uuii_p_4774 b_uuii_p_4789
+  b_uuii_p_4814 b_uuii_p_4818 b_uuii_p_4865 b_uuii_p_4948 b_uuii_p_4963 b_uuii_p_4968 b_uuii_p_5022 b_uuii_p_5027
+  b_uuii_p_5077 b_uuii_p_5081 b_uuii_p_5108 b_uuii_p_5129 b_uuii_p_5165 b_uuii_p_5177 b_uuii_p_5187 b_uuii_p_5202
+  b_uuii_p_5227 b_uuii_p_5247 b_uuii_p_5265 b_uuii_p_5430 b_uuii_p_5456 b_uuii_p_5473 b_uuii_p_5521 b_uuii_p_5545
+  b_uuii_p_5549 b_uuii_p_5558 b_uuii_p_5619 b_uuii_p_5651 b_uuii_p_5671 b_uuii_p_5704 b_uuii_p_5759 b_uuii_p_5798
+  b_uuii_p_5818 b_uuii_p_5824 b_uuii_p_5841 b_uuii_p_5888 b_uuii_p_5903 b_uuii_p_6061 b_uuii_p_6067 b_uuii_p_6091
+  b_uuii_p_6109 b_uuii_p_6136 b_uuii_p_6226 b_uuii_p_6235 b_uuii_p_6253 b_uuii_p_6255 b_uuii_p_6256 b_uuii_p_6264
+  b_uuii_p_6274 b_uuii_p_6277 b_uuii_p_6348 b_uuii_p_6351 b_uuii_p_6419 b_uuii_p_6550 b_uuii_p_6706 b_uuii_p_6758
+  b_uuii_p_6773 b_uuii_p_6829 b_uuii_p_6842 b_uuii_p_6846 b_uuii_p_6877 b_uuii_p_6886 b_uuii_p_6888 b_uuii_p_6902
+  b_uuii_p_6929 b_uuii_p_6954 b_uuii_p_6959 b_uuii_p_6982 b_uuii_p_6983 b_uuii_p_7002 b_uuii_p_7005 b_uuii_p_7007
+  b_uuii_p_7038 b_uuii_p_7052 b_uuii_p_7069 b_uuii_p_7073 b_uuii_p_7108 b_uuii_p_7796 b_uuii_p_7867 b_yoshiki_hida
+  # 加城后与直属伯爵同名
+  b_uuii_p_34 b_uuii_p_38 b_uuii_p_39 b_uuii_p_60 b_uuii_p_74 b_uuii_p_100 b_uuii_p_101 b_uuii_p_104
+  b_uuii_p_131 b_uuii_p_146 b_uuii_p_160 b_uuii_p_213 b_uuii_p_232 b_uuii_p_270 b_uuii_p_305 b_uuii_p_343
+  b_uuii_p_357 b_uuii_p_380 b_uuii_p_383 b_uuii_p_421 b_uuii_p_438 b_uuii_p_442 b_uuii_p_464 b_uuii_p_481
+  b_uuii_p_484 b_uuii_p_495 b_uuii_p_499 b_uuii_p_502 b_uuii_p_524 b_uuii_p_547 b_uuii_p_559 b_uuii_p_586
+  b_uuii_p_587 b_uuii_p_607 b_uuii_p_654 b_uuii_p_669 b_uuii_p_709 b_uuii_p_718 b_uuii_p_763 b_uuii_p_776
+  b_uuii_p_842 b_uuii_p_853 b_uuii_p_871 b_uuii_p_890 b_uuii_p_891 b_uuii_p_942 b_uuii_p_964 b_uuii_p_981
+  b_uuii_p_992 b_uuii_p_1022 b_uuii_p_1046 b_uuii_p_1053 b_uuii_p_1057 b_uuii_p_1068 b_uuii_p_1077 b_uuii_p_1104
+  b_uuii_p_1165 b_uuii_p_1210 b_uuii_p_1234 b_uuii_p_1278 b_uuii_p_1294 b_uuii_p_1348 b_uuii_p_1394 b_uuii_p_1515
+  b_uuii_p_1520 b_uuii_p_1531 b_uuii_p_1608 b_uuii_p_1632 b_uuii_p_1642 b_uuii_p_1644 b_uuii_p_1651 b_uuii_p_1707
+  b_uuii_p_1734 b_uuii_p_1744 b_uuii_p_1746 b_uuii_p_1749 b_uuii_p_1763 b_uuii_p_1769 b_uuii_p_1771 b_uuii_p_1773
+  b_uuii_p_1794 b_uuii_p_1805 b_uuii_p_1844 b_uuii_p_1861 b_uuii_p_1900 b_uuii_p_1932 b_uuii_p_1968 b_uuii_p_2056
+  b_uuii_p_2066 b_uuii_p_2080 b_uuii_p_2108 b_uuii_p_2119 b_uuii_p_2185 b_uuii_p_2188 b_uuii_p_2236 b_uuii_p_2252
+  b_uuii_p_2330 b_uuii_p_2342 b_uuii_p_2372 b_uuii_p_2376 b_uuii_p_2379 b_uuii_p_2442 b_uuii_p_2466 b_uuii_p_2475
+  b_uuii_p_2478 b_uuii_p_2491 b_uuii_p_2547 b_uuii_p_2569 b_uuii_p_2580 b_uuii_p_2748 b_uuii_p_2785 b_uuii_p_2805
+  b_uuii_p_2813 b_uuii_p_2843 b_uuii_p_2879 b_uuii_p_2920 b_uuii_p_3006 b_uuii_p_3112 b_uuii_p_3133 b_uuii_p_3172
+  b_uuii_p_3278 b_uuii_p_3284 b_uuii_p_3302 b_uuii_p_3379 b_uuii_p_3701 b_uuii_p_3923 b_uuii_p_3952 b_uuii_p_4005
+  b_uuii_p_4009 b_uuii_p_4057 b_uuii_p_4087 b_uuii_p_4101 b_uuii_p_4114 b_uuii_p_4167 b_uuii_p_4223 b_uuii_p_4231
+  b_uuii_p_4244 b_uuii_p_4337 b_uuii_p_4349 b_uuii_p_4499 b_uuii_p_4517 b_uuii_p_4797 b_uuii_p_4843 b_uuii_p_4990
+  b_uuii_p_5017 b_uuii_p_5049 b_uuii_p_5290 b_uuii_p_5458 b_uuii_p_5531 b_uuii_p_5596 b_uuii_p_5708 b_uuii_p_6014
+  b_uuii_p_6060 b_uuii_p_6199 b_uuii_p_6212 b_uuii_p_6254 b_uuii_p_6388 b_uuii_p_6486 b_uuii_p_6623 b_uuii_p_6661
+  b_uuii_p_6895 b_uuii_p_6900 b_uuii_p_6953 b_uuii_p_6973 b_uuii_p_6974 b_uuii_p_7021 b_uuii_p_7089 b_uuii_p_7090
+  b_uuii_p_7092 b_uuii_p_7098 b_uuii_p_7099
+  # 关尾
+  b_uuii_p_568 b_uuii_p_638 b_uuii_p_758 b_uuii_p_770 b_uuii_p_774 b_uuii_p_811 b_uuii_p_827 b_uuii_p_832
+  b_uuii_p_833 b_uuii_p_849 b_uuii_p_880 b_uuii_p_963 b_uuii_p_1064 b_uuii_p_1066 b_uuii_p_1095 b_uuii_p_1135
+  b_uuii_p_1147 b_uuii_p_1283 b_uuii_p_1447 b_uuii_p_1450 b_uuii_p_1452 b_uuii_p_1509 b_uuii_p_1510 b_uuii_p_1542
+  b_uuii_p_1641 b_uuii_p_1703 b_uuii_p_1748 b_uuii_p_1752 b_uuii_p_1779 b_uuii_p_1924 b_uuii_p_1925 b_uuii_p_1926
+  b_uuii_p_1927 b_uuii_p_1928 b_uuii_p_1929 b_uuii_p_1942 b_uuii_p_1989 b_uuii_p_2054 b_uuii_p_2144 b_uuii_p_2203
+  b_uuii_p_2238 b_uuii_p_3003 b_uuii_p_3055 b_uuii_p_3059 b_uuii_p_3116 b_uuii_p_3121 b_uuii_p_3247 b_uuii_p_3449
+  b_uuii_p_3634 b_uuii_p_3636 b_uuii_p_3640 b_uuii_p_3707 b_uuii_p_3709 b_uuii_p_3734 b_uuii_p_3744 b_uuii_p_3746
+  b_uuii_p_3757 b_uuii_p_4403 b_uuii_p_4628 b_uuii_p_4834 b_uuii_p_4858 b_uuii_p_4976 b_uuii_p_5097 b_uuii_p_5133
+  b_uuii_p_5518 b_uuii_p_5540 b_uuii_p_5630 b_uuii_p_5638 b_uuii_p_5660 b_uuii_p_5697 b_uuii_p_5765 b_uuii_p_5873
+  b_uuii_p_5878 b_uuii_p_5886 b_uuii_p_5928 b_uuii_p_5969 b_uuii_p_6399 b_uuii_p_6409 b_uuii_p_6425 b_uuii_p_6559
+  b_uuii_p_6580 b_uuii_p_6680 b_uuii_p_6743 b_uuii_p_6769 b_uuii_p_6836 b_uuii_p_6839 b_uuii_p_6964
+ }
+ flavourization_rules = { top_liege = no }
+}
+
+# 共和制沿用原有城堡例外表。
+WJ_title_named_pass = {
+ type = title tier = barony priority = 902
+ governments = { republic_government } holding = castle_holding
  titles = { b_uuii_p_1064 b_uuii_p_1066 b_uuii_p_1095 b_uuii_p_1135 b_uuii_p_1147 b_uuii_p_1283 b_uuii_p_1447 b_uuii_p_1450 b_uuii_p_1452 b_uuii_p_1509 b_uuii_p_1510 b_uuii_p_1542 b_uuii_p_1641 b_uuii_p_1703 b_uuii_p_1748 b_uuii_p_1752 b_uuii_p_1779 b_uuii_p_1924 b_uuii_p_1925 b_uuii_p_1926 b_uuii_p_1927 b_uuii_p_1928 b_uuii_p_1929 b_uuii_p_1942 b_uuii_p_1989 b_uuii_p_2054 b_uuii_p_2144 b_uuii_p_2203 b_uuii_p_2238 b_uuii_p_3003 b_uuii_p_3055 b_uuii_p_3059 b_uuii_p_3116 b_uuii_p_3121 b_uuii_p_3247 b_uuii_p_3449 b_uuii_p_3634 b_uuii_p_3636 b_uuii_p_3640 b_uuii_p_3707 b_uuii_p_3709 b_uuii_p_3734 b_uuii_p_3744 b_uuii_p_3746 b_uuii_p_3757 b_uuii_p_4403 b_uuii_p_4628 b_uuii_p_4834 b_uuii_p_4858 b_uuii_p_4976 b_uuii_p_5097 b_uuii_p_5133 b_uuii_p_5518 b_uuii_p_5540 b_uuii_p_5630 b_uuii_p_5638 b_uuii_p_5660 b_uuii_p_568 b_uuii_p_5697 b_uuii_p_5765 b_uuii_p_5873 b_uuii_p_5878 b_uuii_p_5886 b_uuii_p_5928 b_uuii_p_5969 b_uuii_p_638 b_uuii_p_6399 b_uuii_p_6409 b_uuii_p_6425 b_uuii_p_6559 b_uuii_p_6580 b_uuii_p_6680 b_uuii_p_6743 b_uuii_p_6769 b_uuii_p_6836 b_uuii_p_6839 b_uuii_p_6964 b_uuii_p_758 b_uuii_p_770 b_uuii_p_774 b_uuii_p_811 b_uuii_p_817 b_uuii_p_832 b_uuii_p_833 b_uuii_p_849 b_uuii_p_880 b_uuii_p_963 }
+ flavourization_rules = { top_liege = no }
+}
+
+WJ_title_named_market = {
+ type = title tier = barony priority = 902
+ governments = { celestial_government republic_government } holding = city_holding
+ titles = { b_uuii_p_666 b_uuii_p_3456 b_uuii_p_105 b_uuii_p_4143 b_uuii_p_4830 b_uuii_p_6710 b_uuii_p_5964 b_uuii_p_6617 b_uuii_p_1884 b_uuii_p_1851 b_uuii_p_6761 b_uuii_p_6588 }
+ flavourization_rules = { top_liege = no }
+}
+
+WJ_title_named_ting = {
+ type = title tier = barony priority = 902
+ governments = { celestial_government republic_government } holding = church_holding
+ titles = { b_uuii_p_903 b_uuii_p_5621 b_uuii_p_810 b_uuii_p_2389 b_uuii_p_2428 b_uuii_p_3530 b_uuii_p_4459 b_uuii_p_536 b_uuii_p_4253 b_uuii_p_1689 b_uuii_p_6962 b_uuii_p_1625 b_panyun_mount b_uuii_p_366 b_uuii_p_2269 b_uuii_p_2439 b_uuii_p_423 b_uuii_p_2900 b_uuii_p_478 b_uuii_p_620 b_uuii_p_7048 b_uuii_p_4380 b_uuii_p_3560 b_uuii_p_13 b_uuii_p_2191 b_uuii_p_710 b_uuii_p_708 b_uuii_p_3397 b_uuii_p_2871 b_uuii_p_4100 b_uuii_p_491 b_uuii_p_2262 b_uuii_p_4439 b_uuii_p_4472 b_uuii_p_3866 b_uuii_p_122 b_uuii_p_1216 b_uuii_p_4275 b_uuii_p_4435 b_uuii_p_4477 b_uuii_p_4353 b_uuii_p_1205 b_uuii_p_5464 b_uuii_p_1511 b_uuii_p_2031 b_uuii_p_2113 b_uuii_p_4815 b_uuii_p_3548 b_uuii_p_2156 b_uuii_p_4841 b_uuii_p_6033 b_uuii_p_5879 b_uuii_p_2131 b_uuii_p_5751 b_uuii_p_6571 b_uuii_p_6304 b_uuii_p_5402 b_uuii_p_1918 b_uuii_p_1833 b_uuii_p_1939 b_uuii_p_5070 b_uuii_p_5643 b_uuii_p_3154 b_uuii_p_3306 b_uuii_p_5933 b_uuii_p_6215 b_uuii_p_5532 b_uuii_p_1344 b_uuii_p_1320 b_uuii_p_1364 b_uuii_p_1113 b_uuii_p_1134 b_uuii_p_3005 b_uuii_p_1499 }
  flavourization_rules = { top_liege = no }
 }

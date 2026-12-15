@@ -64,7 +64,7 @@ WJ_mt_dasima = {
 }
 
 WJ_mt_authority = {
- is_alive = yes is_ai = no
+ is_alive = yes
  custom_tooltip = { text = WJ_mt_v6_peace is_at_war = no }
  custom_tooltip = { text = WJ_mt_hanjin_tt government_has_flag = government_is_celestial }
  custom_tooltip = { text = WJ_ca_transfer_authority_tt
@@ -411,4 +411,18 @@ WJ_mt_chips_valid = {
  trigger_if = { limit = { has_variable = wj_mt_chip_weak_$SIDE$ WJ_mt_needs_support = { SIDE = $SIDE$ } } WJ_mt_chip_weak_valid = { SIDE = $SIDE$ } }
  trigger_if = { limit = { has_variable = wj_mt_chip_strong_$SIDE$ WJ_mt_needs_support = { SIDE = $SIDE$ } } WJ_mt_chip_strong_valid = { SIDE = $SIDE$ } }
  trigger_if = { limit = { has_variable = wj_mt_chip_hook_$SIDE$ WJ_mt_needs_support = { SIDE = $SIDE$ } } WJ_mt_chip_hook_valid = { SIDE = $SIDE$ } }
+}
+
+# Autonomous transfers use the exact same jurisdiction and unit rules as the UI.
+WJ_mt_ai_person = {
+ is_ai = yes is_alive = yes is_imprisoned = no is_at_war = no
+ WJ_mt_person_allowed = { OP = scope:wj_mt_ai_operator }
+ WJ_mt_receives_title = yes
+}
+WJ_mt_ai_source = {
+ WJ_mt_ai_person = yes
+ any_held_title = {
+  WJ_mt_title_legal = yes
+  any_owned_title_maa_regiment = { is_raised = no maa_current_troops_count > 0 }
+ }
 }

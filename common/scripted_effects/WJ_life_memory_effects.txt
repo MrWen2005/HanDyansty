@@ -36,9 +36,10 @@ WJ_life_annotate_appointment = {
     else_if = { limit = { scope:new_primary_title = { tier = tier_county } } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_county_chief } } }
     else_if = { limit = { scope:new_primary_title = { tier = tier_duchy WJ_name_title_office_full = yes } } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_full_commandery_rank } } }
     else_if = { limit = { scope:new_primary_title = { tier = tier_duchy } } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_commandery_rank } } }
+    else_if = { limit = { scope:new_primary_title = title:k_uuii_sili vassal_contract_has_flag = WJ_celestial_province_sili } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_sili_rank } } }
+    else_if = { limit = { scope:new_primary_title = title:k_uuii_sili } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_province_inspector } } }
     else_if = { limit = { vassal_contract_has_flag = celestial_province_protectorate } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_duhu_rank } } }
     else_if = { limit = { WJ_zhoumu_active = yes } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_province_governor } } }
-    else_if = { limit = { has_title = title:k_uuii_sili vassal_contract_has_flag = WJ_celestial_province_sili } scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_sili_rank } } }
     else = { scope:new_memory = { set_variable = { name = wj_life_office value = flag:WJ_native_province_inspector } } }
    }
   }

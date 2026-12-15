@@ -6,14 +6,17 @@ const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=f=>byName(parse(read(f)));
 const effects=Object.assign({},...['WJ_tingyi_removal','WJ_ty_justice','WJ_ty_official_matters','WJ_ty_military_matters','WJ_tianjia_royal','WJ_harem'].map(f=>defs('common/scripted_effects/'+f+'_effects.txt')));
 effects.imprison_tyranny_effect=defs('common/scripted_effects/00_prison_effects.txt').imprison_tyranny_effect;
-const guis=Object.assign({},...['WJ_tingyi_removal','WJ_ty_justice','WJ_ty_official_matters','WJ_ty_military_matters'].map(f=>defs('common/scripted_guis/'+f+'_guis.txt')));
+const common=defs('common/scripted_effects/WJ_tingyi_effects.txt');
+for (const id of ['WJ_ty_opinion_preview_lines','WJ_ty_grant_gratitude','WJ_ty_grant_grievance']) effects[id]=common[id];
+const guis=Object.assign({},...['WJ_gs','WJ_tingyi_removal','WJ_ty_justice','WJ_ty_official_matters','WJ_ty_military_matters'].map(f=>defs('common/scripted_guis/'+f+'_guis.txt')));
 const removal=defs('common/scripted_triggers/WJ_tingyi_removal_triggers.txt');
 const justice=defs('common/scripted_triggers/WJ_ty_justice_triggers.txt');
-const triggers={...removal,...Object.fromEntries(['WJ_ty_penalty_artifact','WJ_ty_pardon_adultery_crime'].map(k=>[k,justice[k]]))};
+const triggers={...removal,...Object.fromEntries(['WJ_ty_penalty_artifact','WJ_ty_pardon_adultery_crime','WJ_ty_pardon_heavy_case','WJ_ty_pardon_heavy_traits'].map(k=>[k,justice[k]]))};
 const allTrace=[];let r;
 const iter=(n,c,s,p,items)=>{for(const item of items||[]){const previous=s.prev;s.prev=c;if(r.check(n.children.find(x=>x.key==='limit')?.children||[],item,s,p))r.execute(n.children.filter(x=>!['limit','variable'].includes(x.key)),item,s,p);s.prev=previous;}return true;};
 r=runner({effects,triggers,readOnly:true,values:{imprisonment_tyranny_gain:20,miniscule_legitimacy_loss:-20},primitives:{
  always:(c,s,n)=>n.value==='yes',
+ WJ_ty_amnesty_check_authorities:()=>false, // no additional cases at the fixture's courts
  WJ_ty_penalty_ready:c=>c.allowed!==false,WJ_ty_royal_ready:c=>c.allowed!==false,
  WJ_ty_memorial_in_realm:c=>c.inRealm!==false,
  WJ_kaoke_eligible_trigger:c=>c.local===true,WJ_rf_has_fief:(c,s,n)=>!!c.fief===(n.value==='yes'),
@@ -78,8 +81,16 @@ for(const role of ['king','operator']){
 }
 for(const tier of [1,2,3]){
  const w=world(21,tier);Object.assign(w.target.vars,{wj_ty_charge_1:100,wj_ty_charge_6:100});w.target.traits=['witch','murderer'];
- const rows=render('WJ_ty_gui_pardon_preview',w);assert(has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_clear_charge_1'));assert(has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_'+(tier===3?'clear':'keep')+'_charge_6'));
- assert.equal(has(rows,'remove_trait',x=>x.value==='witch'),tier>=2);assert.equal(has(rows,'remove_trait',x=>x.value==='murderer'),tier===3);assert.deepEqual(w.target.traits,['witch','murderer']);assert.equal(w.target.vars.wj_ty_charge_1,100);
+ if(tier<3){
+  const blocked=render('WJ_ty_gui_pardon_preview',w);
+  assert(has(blocked,'custom_tooltip',x=>x.text==='WJ_ty_pardon_no_heavy_tt'));
+  assert(!has(blocked,'remove_trait'));
+  delete w.target.vars.wj_ty_charge_6;
+  w.target.traits=['witch'];
+ }
+ const before=w.target.traits.slice();
+ const rows=render('WJ_ty_gui_pardon_preview',w);assert(has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_clear_charge_1'));assert.equal(has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_clear_charge_6'),tier===3);
+ assert.equal(has(rows,'remove_trait',x=>x.value==='witch'),tier>=2);assert.equal(has(rows,'remove_trait',x=>x.value==='murderer'),tier===3);assert.deepEqual(w.target.traits,before);assert.equal(w.target.vars.wj_ty_charge_1,100);
  assert(!has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_pardon_custody'));w.target.is_imprisoned=true;assert(has(render('WJ_ty_gui_pardon_preview',w),'custom_tooltip',x=>x.text==='WJ_ty_preview_pardon_custody'));
 }
 {
@@ -93,7 +104,7 @@ for(const action of [1,2,3,4]){
  if(action===2)assert(has(rows,'add_stress',x=>x.who===w.target&&x.amount===150));
 }
 {
- const w=world(6,3),core=w.title('core',4),memberTitle=w.title('member',4),member=w.char('member');memberTitle.holder=member;w.target.primary_title=core;core.vars.wj_dd_last_holder=w.target;w.target.vars.wj_dd_held_core=core;memberTitle.vars.wj_dd_core=core;core.lists.wj_dd_members=[memberTitle];w.target['vassal_contract_obligation_level:WJ_sanjie']=3;
+ const w=world(6,3),core=w.title('core',4),memberTitle=w.title('member',4),member=w.char('member');memberTitle.holder=member;w.operator.vars.wj_ty_dd_head_title=core;w.target.primary_title=w.title('other',4);core.vars.wj_dd_last_holder=w.target;w.target.vars.wj_dd_held_core=core;memberTitle.vars.wj_dd_core=core;core.lists.wj_dd_members=[memberTitle];w.target['vassal_contract_obligation_level:WJ_sanjie']=3;
  const rows=render('WJ_ty_gui_dissolve_preview',w);assert(has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_district_head'&&x.scopes.wj_ty_preview_member===w.target));assert(has(rows,'custom_tooltip',x=>x.text==='WJ_ty_preview_district_member'&&x.scopes.wj_ty_preview_member===member));assert(has(rows,'vassal_contract_set_obligation_level',x=>x.level===0));assert.equal(memberTitle.vars.wj_dd_core,core);
 }
 {
@@ -130,6 +141,12 @@ for(const action of [1,2,3,4]){
   const predicate=row.children.find(n=>n.key==='trigger');
   return !predicate||r.check(predicate.children,{vars},{});
  }),'localization_key').value;
+ const other={wj_ty_office:1,wj_ty_appointment_ty38:1,wj_ty_emperor:{is_ai:false}};
+ for (const [filed,expected] of [
+  [{wj_ty_office:8},'WJ_ty_court_appointment_summary'],
+  [{wj_ty_office:6,wj_ty_appointment_destination_task:{}},'WJ_ty_appointment_fill_preview'],
+  [{wj_ty_office:2,wj_ty_appointment_source_task:{},wj_ty_appointment_destination_task:{}},'WJ_ty_appointment_transfer_preview']
+ ]) assert.equal(select({...other,wj_gs_view:{vars:filed}}),expected);
  assert.equal(select({wj_ty_office:1,wj_ty_appointment_ty38:1,wj_ty_emperor:{is_ai:false}}),'WJ_ty_chancellor_summary');
  assert.equal(select({wj_ty_office:1,wj_ty_appointment_ty38:1,wj_ty_emperor:{is_ai:true}}),'WJ_ty_chancellor_summary');
  assert.equal(select({wj_ty_office:2,wj_ty_emperor:{is_ai:false}}),'WJ_ty_transfer_summary');
@@ -137,8 +154,26 @@ for(const action of [1,2,3,4]){
  assert.match(loc,/WJ_ty_chancellor_summary:.*至少四级/);
  assert.doesNotMatch(loc,/WJ_ty_chancellor_player_crown_summary:/);
 }
+// Trigger the same removal preview for a viewer who is drafting an unrelated appointment.
+{
+ const w=world(4),reader=w.king;
+ const first=w.title('commandery',3),second=w.title('county',2);
+ const matter=Object.assign(Object.create(w.globals),{vars:{...w.operator.vars},story_owner:w.operator});
+ Object.assign(reader.vars,{wj_gs_view:matter,wj_ty_target:w.oldwife,wj_ty_topic:3,wj_ty_office:1});
+ const rows=render('WJ_gs_consequences',w,reader);
+ assert.deepEqual(rows.filter(x=>x.text==='WJ_ty_preview_office_loss').map(x=>x.scopes.wj_ty_preview_title),[first,second]);
+ assert(has(rows,'tgp_step_down_title_recipient_tooltip_effect',x=>x.who===w.target));
+ assert.equal(reader.vars.wj_ty_target,w.oldwife);
+ assert.deepEqual(w.target.titles,[first,second]);
+ for(const office of [6,8]){
+  Object.assign(matter.vars,{wj_ty_topic:3,wj_ty_office:office,wj_ty_appointment_mode:1});
+  const result=render('WJ_gs_consequences',w,reader);
+  assert(has(result,'add_opinion',x=>x.who===w.target&&x.scopes.wj_ty_gratitude_patron===w.operator));
+  assert(!has(result,'add_opinion',x=>x.who===w.oldwife));
+ }
+}
 // Accidental Execute of every new/changed description GUI must have no world effects.
 const normal=runner({effects,triggers,values:{},onEffect(){throw Error('Display-only Execute attempted world write');}});
-for(const gui of ['WJ_ty_gui_removal_result','WJ_ty_gui_penalty_preview','WJ_ty_gui_royal_preview','WJ_ty_gui_restore_preview','WJ_ty_gui_pardon_preview','WJ_ty_gui_arrest_preview','WJ_ty_gui_dissolve_preview','WJ_ty_gui_depose_relation_preview']){const w=world(4);normal.execute(one(guis[gui],'effect').children,w.operator,{root:w.operator});}
+for(const gui of ['WJ_gs_consequences','WJ_ty_gui_removal_result','WJ_ty_gui_penalty_preview','WJ_ty_gui_royal_preview','WJ_ty_gui_restore_preview','WJ_ty_gui_pardon_preview','WJ_ty_gui_arrest_preview','WJ_ty_gui_dissolve_preview','WJ_ty_gui_depose_relation_preview']){const w=world(4);normal.execute(one(guis[gui],'effect').children,w.operator,{root:w.operator});}
 console.log('PASS production consequence projection: correct removal target, confiscation+240 without writes, protected assets, disbarment titles, exile before adventurer creation, all pardon tiers, entry retention, royal four outcomes/authority isolation, district members/contracts, native arrest costs and deposer relation.');
 console.log('Native effect printing, tooltip links, scrolling and actual engine callbacks remain in-game checks.');

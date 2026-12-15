@@ -128,6 +128,20 @@
    visible = "[GetScriptedGui('WJ_prison_gui_management').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
    text_single = { text = MASS_PRISONER_ACTIONS default_format = "#low" align = nobaseline }
    button_round = {
+    name = "WJ_prison_batch_torture" size = { 32 32 }
+    tooltip = WJ_court_prison_batch_torture using = tooltip_se
+    enabled = "[GetScriptedGui('WJ_prison_gui_review_batch').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('order', MakeScopeValue('(CFixedPoint)2')).End)]"
+    onclick = "[GetScriptedGui('WJ_prison_gui_review_batch').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('order', MakeScopeValue('(CFixedPoint)2')).End)]"
+    icon = { alwaystransparent = yes parentanchor = center size = { 23 23 } texture = "[GetCharacterInteraction('torture_interaction').GetIcon(GetPlayer)]" }
+   }
+   button_round = {
+    name = "WJ_prison_batch_castrate" size = { 32 32 }
+    tooltip = WJ_court_prison_batch_castrate using = tooltip_se
+    enabled = "[GetScriptedGui('WJ_prison_gui_review_batch').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('order', MakeScopeValue('(CFixedPoint)3')).End)]"
+    onclick = "[GetScriptedGui('WJ_prison_gui_review_batch').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('order', MakeScopeValue('(CFixedPoint)3')).End)]"
+    icon = { alwaystransparent = yes parentanchor = center size = { 23 23 } texture = "[GetCharacterInteraction('castrate_interaction').GetIcon(GetPlayer)]" }
+   }
+   button_round = {
     name = "WJ_prison_batch_execute" size = { 32 32 }
     tooltip = WJ_court_prison_batch_execute using = tooltip_se
     enabled = "[GetScriptedGui('WJ_prison_gui_review_batch').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('order', MakeScopeValue('(CFixedPoint)4')).End)]"

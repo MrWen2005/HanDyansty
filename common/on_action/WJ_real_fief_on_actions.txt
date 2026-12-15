@@ -3,7 +3,7 @@ on_game_start_after_lobby = { on_actions = { WJ_protect_existing_hereditary_hold
 WJ_protect_existing_hereditary_holders = {
  effect = { every_ruler = { limit = { WJ_appointment_protected_holder = yes } WJ_protect_hereditary_appointments = yes } }
 }
-on_title_gain = { on_actions = { WJ_rf_living_inherit WJ_fief_record_office_transfer WJ_rf_refresh } }
+on_title_gain = { on_actions = { WJ_rf_living_inherit WJ_fief_record_office_transfer WJ_rf_refresh WJ_fief_defer_land_laws } }
 on_title_gain_inheritance = { on_actions = { WJ_family_record_title_inheritance WJ_rf_inherit WJ_rf_refresh } }
 on_death = { on_actions = { WJ_family_before_death } }
 on_title_destroyed = { on_actions = { WJ_rf_destroyed } }
@@ -17,7 +17,7 @@ WJ_rf_refresh = {
  effect = {
   WJ_rf_refresh_holder = yes
   if = {
-   limit = { game_start_date = 190.1.1 exists = scope:title }
+   limit = { game_start_date = 190.1.1 exists = scope:title NOT = { WJ_fief_inheritance_transfer = yes } }
    if = {
     limit = {
      scope:title = { has_variable = wj_rf_rank }
@@ -36,6 +36,37 @@ WJ_rf_refresh = {
     scope:title = { WJ_fief_sync_land_law = yes }
    }
   }
+ }
+}
+
+# Only the general title-gain hook queues this once, not the inheritance hook too.
+WJ_fief_defer_land_laws = {
+ trigger = {
+  game_start_date = 190.1.1
+  WJ_fief_inheritance_transfer = yes
+  exists = scope:title
+  scope:title = {
+   holder = root
+   OR = { has_variable = wj_rf_rank has_variable = wj_rf_qin_fief }
+  }
+ }
+ effect = { scope:title = { trigger_event = { on_action = WJ_fief_settle_land_laws days = 1 } } }
+}
+WJ_fief_settle_land_laws = {
+ trigger = { exists = holder holder = { is_alive = yes } }
+ effect = {
+  # This is the post-delivery phase, even though the saved native transfer scope
+  # is still present. Only the synchronous refresh above skips an active batch.
+  if = {
+   limit = { has_variable = wj_rf_rank }
+   holder = {
+    every_held_title = {
+     limit = { NOT = { has_variable = wj_rf_rank } }
+     WJ_fief_sync_land_law = yes
+    }
+   }
+  }
+  else = { WJ_fief_sync_land_law = yes }
  }
 }
 WJ_family_before_death = {

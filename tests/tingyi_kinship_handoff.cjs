@@ -18,6 +18,8 @@ const kin = runner({
     is_spouse_of: (character, scope) => character.spouse === scope.second,
     is_cousin_of: (character, scope) => character.cousin === scope.second,
     is_close_or_extended_family_of: (character, scope) => character.father === scope.second,
+    is_parent_of: (c,s) => s.second.father === c || s.second.mother === c,
+    is_grandparent_of: (c,s) => s.second.father?.father === c,
     is_great_grandparent_of: () => false,
     is_great_grandchild_of: () => false,
     is_consort_of: () => false,
@@ -80,6 +82,30 @@ assert.equal(royalLabel(thirdCousin, thirdCousin), 'WJ_name_empty', 'changing th
 const courtRelative = {dynasty: viewer.dynasty, var: {wj_mufu_owner: viewer}};
 assert.equal(royalLabel(courtRelative, viewer), 'WJ_relation_family_detail', 'court employment does not replace a family relation');
 
+// A dynasty card must never reach the extended family fallback with its native job/prison prefix.
+const rosterLabel = (person,second) => one(loc.WJ_RosterKinshipRelation.children.find(n => n.key==='text' &&
+  kin.check(n.children.find(x=>x.key==='trigger')?.children||[],person,{root:person,second})), 'localization_key').value;
+assert.equal(rosterLabel(courtRelative, viewer),'WJ_roster_distant_kin');
+assert.equal(rosterLabel({dynasty:viewer.dynasty, native_relation:'prisoner'}, viewer),'WJ_roster_distant_kin');
+assert.equal(rosterLabel(child(viewer), viewer),'WJ_relation_family_detail');
+assert.equal(rosterLabel(child(father), viewer),'WJ_relation_family_detail');
+assert.equal(rosterLabel(father, viewer),'WJ_relation_light_kin');
+assert.equal(rosterLabel(thirdCousin, viewer),'WJ_relation_kinship_name');
+assert.equal(rosterLabel(viewer, viewer),'WJ_name_empty');
+assert.equal(rosterLabel(courtRelative, undefined),'WJ_name_empty');
+const distantLine = read('localization/simp_chinese/custom_localization/WJ_names_l_simp_chinese.yml')
+  .match(/^ WJ_roster_distant_kin:0 "\[(.+)\]"\s*$/m)[1];
+assert(!distantLine.includes('GetRelationToString'));
+const renderDistant = (extended, prefix, suffix) => require('node:vm').runInNewContext(distantLine, {
+  SCOPE: {sC: key => { assert.equal(key, 'second'); return {GetNameNoTooltip: '汉天子，刘晔'}; }},
+  ROOT: {Char: {Custom2: key => ({WJ_Mci3000ExtendedKinTerm: extended, WJ_Mci3000FarKinPrefixTerm: prefix, WJ_Mci3000FarKinSuffixTerm: suffix})[key]}},
+  ConcatIfNeitherEmpty: (a,b) => a && b ? a+b : '', Concatenate: (a,b) => a+b, TrimFront: a => a.trimStart(),
+});
+assert.equal(renderDistant('', ' 五代祖兄的', '来孙'), '汉天子，刘晔的五代祖兄的来孙');
+assert.equal(renderDistant(' 高祖母', '', ''), '汉天子，刘晔的高祖母');
+assert.equal(renderDistant('', '', ''), '');
+assert.equal(renderDistant('', ' 五代祖兄的', ''), '');
+assert.equal(read('gui/hd_nobles_secondary.gui').split('WJ_people_royal_tile = {').length-1,2);
 // Character-window role overrides delegate to the same detailed family dispatch as the roster.
 const detail = loc.WJ_CharacterFamilyRelation;
 const characterBranches = detail.children.filter(node => node.key === 'text');

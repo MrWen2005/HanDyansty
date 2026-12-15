@@ -68,17 +68,45 @@ holder.flags = ['WJ_republic_independent_count'];
 assert.equal(render('c_uuii_p_3138', '河池', holder), '河池寨', 'obsolete flags have no influence');
 holder.flags = [];
 holder.is_independent_ruler = false;
-assert.equal(render('c_uuii_p_3138', '河池', holder), '河池城');
+assert.equal(render('c_uuii_p_3138', '河池', holder), '河池寨');
+for (const [id,expected] of [[1749,'商城寨'],[669,'燕城寨'],[3670,'白马寨'],[3134,'两当寨']]) {
+ const key = 'c_uuii_p_'+id;
+ assert.equal(render(key,geography[key],holder),expected);
+}
+
 holder.is_independent_ruler = true; holder.primary_title.tier = 3;
 assert.equal(render('c_uuii_p_3138', '河池', holder), '河池城', 'an independent duke owning a county still uses 城');
+for (const id of [689,669,1749]) {
+ const key='c_uuii_p_'+id;
+ assert.equal(render(key,geography[key],holder),geography[key]);
+}
 holder.primary_title.tier = 2; holder.government = 'feudal_government';
 assert.equal(render('c_uuii_p_3138', '河池', holder), null);
 holder.government = 'celestial_government'; holder.governmentFlags = ['government_is_celestial'];
 assert.equal(render('c_uuii_p_3138', '河池', holder), '河池县');
+assert.equal(render('c_uuii_p_689',geography.c_uuii_p_689,holder),'鄄城县');
+assert.equal(render('c_uuii_p_689',geography.c_uuii_p_689,holder,{wj_peer_name_owner:{validPeer:true},wj_peer_fief_rank:2}),'鄄城国');
 assert.equal(render('c_uuii_p_758', '虎牢关', holder), '虎牢关');
 assert.equal(render('c_uuii_p_3138', '河池', holder, {wj_peer_name_owner: {validPeer: true}, wj_peer_fief_rank: 2}), '河池国');
 const regional = defs('common/flavorization/WJ_regional_flavour_titles.txt');
 assert(!regional.WJ_rf_republic_independent_county_land, 'remove the old marker-gated native title rule');
-assert.equal(one(regional.WJ_rf_republic_independent_county_holder, 'tier').value, 'county');
-assert.equal(one(one(regional.WJ_rf_republic_independent_county_holder, 'flavourization_rules'), 'only_independent').value, 'yes');
+const rule=regional.WJ_rf_republic_default_county_holder;
+assert.equal(one(rule,'tier').value,'county');
+const policy=one(rule,'flavourization_rules');
+assert.equal(one(policy,'only_holder').value,'yes');
+assert.equal(one(policy,'spouse_takes_title').value,'no');
+assert(!policy.children.some(n=>n.key==='only_independent'));
+const rank=defs('common/customizable_localization/WJ_native_names.txt').WJ_RepublicCountyRank;
+const choices=defs('common/scripted_triggers/WJ_name_triggers.txt');
+const titles=Object.fromEntries(one(choices.WJ_name_title_office_full_default,'OR').children.map(n=>[n.value,{}]));
+titles['title:c_uuii_p_3670']={};
+const rankEngine=runner({effects:{},values:{},triggers:choices,primitives:{is_landless_type_title:(_,s,n)=>n.value==='no'}});
+for (const [id,full,expected] of [[1749,undefined,'商城豪帅'],[3134,0,'两当豪帅'],[3134,1,'两当寨豪帅'],[3670,1,'白马寨豪帅']]) {
+ const key='c_uuii_p_'+id;
+ const title=Object.assign(Object.create(titles),{tier:2,is_noble_family_title:false,vars:full===undefined?{}:{wj_office_full_choice:full}});
+ title['title:'+key]=title;
+ const character={is_alive:true,primary_title:title};
+ const row=rank.children.find(n=>n.key==='text'&&rankEngine.check(n.children.find(x=>x.key==='trigger')?.children||[],character));
+ assert.equal(geography[key]+chinese[one(row,'localization_key').value],expected);
+}
 console.log('PASS: actual county adapters -> exact Title context -> current holder -> final 河池寨/马鸣阁寨, without startup or saved flags; primary-tier/family-tier distinction, vassals, higher rulers, other governments and peerage priority. Native rendering pending.');

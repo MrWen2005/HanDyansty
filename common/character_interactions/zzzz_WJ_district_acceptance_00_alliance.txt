@@ -2530,12 +2530,6 @@ negotiate_alliance_interaction = {
 	ai_accept = {
 		base = 0
 
-		negotiate_alliance_interaction_ai_acceptance = yes
-
-		# hd_fr 家族关系 开始（家族四机制深化 A3：结盟双方的家族关系 ±15/30/60）
-		hd_fr_ai_accept_pair_modifiers = { A = scope:puppet_or_actor B = scope:recipient }
-		# hd_fr 家族关系 结束
-
 		# Tier Difference 	(+/-)
 		# Inheritance 		(+)
 		# Opinion 			(+/-)
@@ -2548,6 +2542,8 @@ negotiate_alliance_interaction = {
 		# Same House (+)
 		# Declared war opinion
 		# Actor is at war penalty
+
+		common_ai_accept_alliance_modifiers = yes
 
 		modifier = {
 			add = 20
@@ -2580,24 +2576,6 @@ negotiate_alliance_interaction = {
 
 		modifier = {
 			scope:recipient = {
-				has_relation_lover = scope:puppet_or_actor
-			}
-			add = {
-				value = 25
-			}
-			desc = WE_ARE_LOVERS
-		}
-		modifier = {
-			scope:recipient = {
-				has_relation_friend = scope:puppet_or_actor
-			}
-			add = {
-				value = 25
-			}
-			desc = WE_ARE_FRIENDS
-		}
-		modifier = {
-			scope:recipient = {
 				is_heir_of = scope:puppet_or_actor
 			}
 			scope:puppet_or_actor = {
@@ -2617,6 +2595,81 @@ negotiate_alliance_interaction = {
 			}
 			desc = IS_HEIR_REASON
 		}
+
+		modifier = { # A Recipient is more likely to agree to an alliance requested by his liege.
+			add = 20
+			scope:recipient = {
+				target_is_liege_or_above = scope:actor
+			}
+			desc = LIEGE_REASON
+		}
+
+		# Recipient is a Claimant to Actor's titles.
+		modifier = {
+			scope:recipient = {
+				any_claim = {
+					holder = scope:actor
+				}
+				NOR = {
+					is_heir_of = scope:actor
+					ai_greed <= -25
+				}
+			}
+			add = {
+				value = -50
+				if = {
+					limit = {
+						scope:recipient.ai_greed >= 25
+					}
+					add = ai_greed
+				}
+				if = {
+					limit = {
+						scope:recipient.house != scope:actor.house
+					}
+					multiply = 2
+				}
+			}
+			desc = IS_CLAIMANT_TO_ACTORS_TITLES
+		}
+		#Actor has claims on recipient's titles.
+		modifier = {
+			scope:actor = {
+				any_claim = {
+					holder = scope:recipient
+				}
+			}
+			add = 25
+			desc = IS_CLAIMANT_TO_RECIPIENT_TITLES
+		}
+		modifier = {
+			scope:recipient = {
+				NOT = {
+					any_claim = {
+						holder = scope:actor
+					}
+				}
+			}
+			scope:recipient.house = scope:actor.house
+			add = 15
+			desc = IS_SAME_HOUSE_REASON
+		}
+
+		# The AI doesn't want to form alliances with AI vassals within its capital duchy, so it can revoke them
+		modifier = {
+			scope:actor = {
+				is_ai = yes
+				is_vassal_or_below_of = scope:recipient
+				any_held_title = {
+					title_tier = county
+					de_jure_liege = scope:actor.primary_title.title_capital_county.de_jure_liege
+				}
+			}
+			scope:recipient = {
+				is_ai = yes
+			}
+			add = -5000
+		}
 		modifier = {
 			add = 20
 			desc = FAMILY_BLOOD_BROTHERHOOD_REASON
@@ -2626,11 +2679,6 @@ negotiate_alliance_interaction = {
 					target = scope:recipient
 				}
 			}
-		}
-
-		# Unity modifiers
-		evaluate_action_increasing_house_unity = {
-			VALUE = 100
 		}
 
 		fp3_struggle_resist_allied_wars_modifier = yes
@@ -2698,6 +2746,14 @@ negotiate_alliance_interaction = {
 				any_held_title = { is_noble_family_title = yes }
 			}
 			desc = JAPANESE_HOUSE_HEAD_ALLIANCE_REASON
+		}
+
+		modifier = {
+			add = 25
+			desc = binding_oaths_alliance_accept_reason
+			scope:puppet_or_actor = {
+				culture = { has_cultural_parameter = binding_oaths_word_is_trusted }
+			}
 		}
 
 		modifier = {
@@ -3034,15 +3090,93 @@ perk_alliance_interaction = {
 	ai_accept = { # Similar to Negotiate Alliance, but without modifiers for Liege, being an heir, etc.
 		base = -25
 
-		negotiate_alliance_interaction_ai_acceptance = yes
+		common_ai_accept_alliance_modifiers = yes
 
-		# hd_fr 家族关系 开始（家族四机制深化 A3：结盟双方的家族关系 ±15/30/60）
-		hd_fr_ai_accept_pair_modifiers = { A = scope:puppet_or_actor B = scope:recipient }
-		# hd_fr 家族关系 结束
+		modifier = { # A Recipient is more likely to agree to an alliance requested by his liege.
+			add = 20
+			scope:recipient = {
+				target_is_liege_or_above = scope:actor
+			}
+			desc = LIEGE_REASON
+		}
 
-		# Unity modifiers
-		evaluate_action_increasing_house_unity = {
-			VALUE = 10
+		# Recipient is a Claimant to Actor's titles.
+		modifier = {
+			scope:recipient = {
+				any_claim = {
+					holder = scope:actor
+				}
+				NOR = {
+					is_heir_of = scope:actor
+					ai_greed <= -25
+				}
+			}
+			add = {
+				value = -50
+				if = {
+					limit = {
+						scope:recipient.ai_greed >= 25
+					}
+					add = ai_greed
+				}
+				if = {
+					limit = {
+						scope:recipient.house != scope:actor.house
+					}
+					multiply = 2
+				}
+			}
+			desc = IS_CLAIMANT_TO_ACTORS_TITLES
+		}
+
+		#Actor has claims on recipient's titles.
+		modifier = {
+			scope:actor = {
+				any_claim = {
+					holder = scope:recipient
+				}
+			}
+			add = 25
+			desc = IS_CLAIMANT_TO_RECIPIENT_TITLES
+		}
+		modifier = {
+			scope:recipient = {
+				NOT = {
+					any_claim = {
+						holder = scope:actor
+					}
+				}
+			}
+			scope:recipient.house = scope:actor.house
+			add = 15
+			desc = IS_SAME_HOUSE_REASON
+		}
+
+		# The AI doesn't want to form alliances with AI vassals within its capital duchy, so it can revoke them
+		modifier = {
+			scope:actor = {
+				is_ai = yes
+				is_vassal_or_below_of = scope:recipient
+				any_held_title = {
+					title_tier = county
+					de_jure_liege = scope:actor.primary_title.title_capital_county.de_jure_liege
+				}
+			}
+			scope:recipient = {
+				is_ai = yes
+			}
+			add = -5000
+		}
+
+		# INFLUENCE
+		modifier = {
+			desc = INFLUENCE_REASON
+			scope:influence = yes
+			add = {
+				value = 10
+				multiply = scope:actor.influence_level
+				min = 5
+			}
 		}
 
 		# House blocs

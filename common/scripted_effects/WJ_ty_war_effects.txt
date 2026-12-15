@@ -13,6 +13,7 @@ WJ_ty_war_submit = {
   var:wj_ty_emperor = { save_scope_as = wj_ty_emperor }
   WJ_ty_reward_capture_votes = yes
   if = { limit = { scope:wj_ty_manager_allowed = 1 scope:wj_ty_final_score >= scope:wj_ty_final_threshold }
+   scope:wj_ty_emperor = { WJ_ty_note_recent = { TERM = war } }
    title:h_china = { set_variable = { name = wj_ty_war_permit_holder value = scope:wj_ty_emperor } }
    # The draft owner is the actual petitioner or proposer, including a player acting for a puppet.
    if = { limit = { is_ai = no }
@@ -40,5 +41,15 @@ WJ_ty_war_submit = {
 WJ_ty_war_consume_permit = {
  if = { limit = { WJ_ty_war_has_permit = yes }
   title:h_china = { remove_variable = wj_ty_war_permit_holder }
+ }
+}
+
+# One real vote; no target replacement, speculative permit or retry-until-success.
+WJ_ty_war_ai_request = {
+ if = { limit = { WJ_ty_war_ai_can_request = yes }
+  set_variable = { name = wj_ty_war_ai_considered value = 1 months = 3 }
+  WJ_ty_new_ai_open = yes
+  WJ_ty_war_prepare = yes
+  WJ_ty_new_ai_finish = yes
  }
 }

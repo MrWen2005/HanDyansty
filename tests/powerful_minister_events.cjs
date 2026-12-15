@@ -75,10 +75,27 @@ assert(read('gui/window_title.gui').includes("GetScriptedGui('WJ_cx_gui_lifetime
 assert(includes(defs('common/scripted_guis/WJ_qin_succession_guis.txt').WJ_cx_gui_lifetime_law,
   'has_title_law', 'WJ_chancellor_life_law'));
 
-const decision = defs('common/decisions/hd_court_decisions.txt').hd_court_palace_coup_decision;
+const decisions = defs('common/decisions/hd_court_decisions.txt');
+const counterInteractions = defs('common/character_interactions/hd_court_counter_interactions.txt');
+assert.equal(decisions.hd_court_raise_guards_decision, undefined, 'legacy guard recruitment is commented out');
+assert.equal(counterInteractions.hd_court_suborn_interaction, undefined, 'legacy subornation is commented out');
+assert(counterInteractions.hd_court_secret_edict_interaction, 'the separate girdle-edict scheme keeps its entry');
+const decision = decisions.hd_court_palace_coup_decision;
+assert(includes(decision, 'wj_plot_find_target', 'yes'));
+assert(includes(decision, 'wj_plot_can_start', 'yes'));
+assert(includes(decision, 'is_adult', 'yes'));
+for (const old of ['hd_court_coup_has_support', 'hd_court_privileges_active_trigger', 'hd_court_defender_is_held_emperor_trigger'])
+  assert(!includes(decision, old, 'yes'));
+// Old saves can still finish a pending council.
+for (const supporters of [[], [{ is_alive: true }, { is_alive: true }],
+  [{ is_alive: true }, { is_alive: true }, { is_alive: true }],
+  [{ is_alive: true }, { is_alive: true }, { is_alive: true, is_imprisoned: true }]]) {
+  emperor.supporters = supporters;
+  assert.equal(runtime.check(court.hd_court_coup_has_support.children, emperor), supporters.filter(person => person.is_alive && !person.is_imprisoned).length >= 3);
+}
 const events = defs('events/hd_court_events.txt');
 const open = one(decision, 'effect');
-assert(includes(open, 'trigger_event', 'hd_court.0013'));
+assert(includes(open, 'trigger_event', 'wj_plot.0001'));
 assert(!includes(open, 'hd_court_coup_success_effect', 'yes'));
 assert(!includes(events['hd_court.0013'], 'hd_court_coup_failure_effect', 'yes'));
 assert(includes(events['hd_court.0014'], 'hd_court_coup_success_effect', 'yes'));

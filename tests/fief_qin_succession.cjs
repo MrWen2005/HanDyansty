@@ -36,6 +36,7 @@ lord.titles.push(land, outside, ordinaryOffice);
 const game = runner({
   triggers, effects, values,
   primitives: {
+    game_start_date: (c, _, n) => c.bookmark === n.value,
     is_noble_family_title: (t, _, n) => !!t.family === (n.value === 'yes'),
     hd_is_any_ministry_title_trigger: (t, _, n) => !!t.ministry === (n.value === 'yes'),
     target_is_de_jure_liege_or_above: (t, scopes, n, params) => {
@@ -51,6 +52,8 @@ const game = runner({
     WJ_inner_emperor_trigger: character => character.independentCelestial,
   },
   onEffect(n, ctx, s, p) {
+    // Identity refresh is independent of the law-sync stage exercised here.
+    if(n.key==='WJ_rf_refresh_holder'&&s.nativeLawSyncProbe)return true;
     // This fixture checks native title delivery. Timed health cases run in miaoshi.cjs.
     if (['WJ_health_new_case', 'WJ_health_begin', 'WJ_health_end'].includes(n.key)) return true;
     if (n.key === 'every_held_title') {
@@ -64,7 +67,8 @@ const game = runner({
       }
       s.prev = previous;
     } else if (n.key === 'trigger_event') {
-      s.event = one(n, 'id').value;
+      if (n.children.some(field=>field.key==='id')) s.event = one(n, 'id').value;
+      else { s.queuedAction = one(n,'on_action').value; s.queuedDays = one(n,'days').value; }
     } else if (n.key === 'add_title_law') {
       if (!ctx.rejectLaw) ctx.laws = ctx.laws.filter(law => law !== n.value).concat(n.value);
     } else if (n.key === 'set_destroy_on_succession' || n.key === 'set_destroy_if_invalid_heir') {
@@ -163,6 +167,55 @@ assert.equal(one(events['WJ_rf.4'], 'hidden').value, 'yes');
 assert(!read('common/on_action/WJ_real_fief_on_actions.txt').includes('WJ_fief_record_companion_inheritance'));
 assert(!read('common/scripted_effects/WJ_fief_power_succession_effects.txt').includes('WJ_fief_finish_companion_titles'));
 assert(!read('gui/window_title.gui').includes('WJ_FiefEstateSuccession'));
+// Native inheritance can deliver a personal county before its fief. Eligibility
+// must use the county's existing anchor and never revoke a law inside that batch.
+const incoming = {is_alive:true,bookmark:'190.1.1',vars:{},titles:[]};
+const inTransit = {holder:incoming,de_jure_liege:lower,tier:2,vars:{wj_rf_qin_fief:fief},laws:['WJ_fief_qin_succession_law']};
+incoming.titles=[inTransit];
+assert(game.check(one(law,'can_title_have').children,inTransit,{}),'existing fief anchor remains eligible before the new holder receives the fief');
+const receipt={title:inTransit,root:incoming,transfer_type:'flag:inheritance',nativeLawSyncProbe:true};
+const actions=defs('common/on_action/WJ_real_fief_on_actions.txt');
+game.execute(one(actions.WJ_rf_refresh,'effect').children,incoming,receipt);
+assert.deepEqual(inTransit.laws,['WJ_fief_qin_succession_law']);
+assert.equal(inTransit.vars.wj_rf_qin_fief,fief);
+const defer=actions.WJ_fief_defer_land_laws,settle=actions.WJ_fief_settle_land_laws;
+assert(game.check(one(defer,'trigger').children,incoming,receipt));
+assert(!game.check(one(defer,'trigger').children,{...incoming,bookmark:'218.1.1'},receipt));
+game.execute(one(defer,'effect').children,incoming,receipt);
+assert.equal(receipt.queuedAction,'WJ_fief_settle_land_laws');assert.equal(receipt.queuedDays,'1');
+assert.equal(one(actions.on_title_gain,'on_actions').children.filter(n=>n.key==='WJ_fief_defer_land_laws').length,1);
+assert(!one(actions.on_title_gain_inheritance,'on_actions').children.some(n=>n.key==='WJ_fief_defer_land_laws'));
+// The saved transfer type is still present next day. The separate settlement
+// stage must run once without erasing engine data or deferring itself again.
+incoming.vars.wj_rf_owned_title=fief;
+assert(game.check(one(settle,'trigger').children,inTransit,receipt));
+game.execute(one(settle,'effect').children,inTransit,receipt);
+assert.equal(receipt.transfer_type,'flag:inheritance');
+assert.deepEqual(inTransit.laws,['WJ_fief_qin_succession_law']);
+delete incoming.vars.wj_rf_owned_title;
+receipt.transfer_type='flag:inheritance';
+game.execute(one(settle,'effect').children,inTransit,receipt);
+assert.deepEqual(inTransit.laws,[]);assert.equal(inTransit.vars.wj_rf_qin_fief,undefined);
+for(const transfer of ['inheritance','abdication','stepped_down','appointment_succession']) {
+  const county={...inTransit,vars:{wj_rf_qin_fief:fief},laws:['WJ_fief_qin_succession_law']};
+  const event={...receipt,title:county,transfer_type:'flag:'+transfer};
+  game.execute(one(actions.WJ_rf_refresh,'effect').children,incoming,event);
+  assert.deepEqual(county.laws,['WJ_fief_qin_succession_law'],transfer+' leaves laws untouched during delivery');
+  assert(game.check(one(defer,'trigger').children,incoming,event));
+}
+const formerHolder=fief.holder;
+fief.holder=incoming;incoming.vars.wj_rf_owned_title=fief;incoming.titles=[fief,inTransit];
+game.execute(one(settle,'effect').children,fief,{root:fief,transfer_type:'flag:inheritance'});
+assert.equal(inTransit.vars.wj_rf_qin_fief,fief,'a fief-first receipt settles all held personal titles');
+fief.holder=formerHolder;incoming.titles=[inTransit];
+// Fief-first delivery keeps the same law too; unrelated grants still clear it immediately.
+incoming.vars.wj_rf_owned_title=fief;
+game.run('WJ_fief_sync_land_law',inTransit,{});
+game.run('WJ_fief_sync_land_law',inTransit,{transfer_type:'flag:inheritance'});
+assert.equal(inTransit.vars.wj_rf_qin_fief,fief);
+delete incoming.vars.wj_rf_owned_title;
+game.run('WJ_fief_sync_land_law',inTransit,{transfer_type:'flag:granted'});
+assert.deepEqual(inTransit.laws,[]);
 // A county leaves the fief holder, then is acquired again.
 land.holder = { vars: {} };
 game.execute(effects.WJ_fief_sync_land_law.children, land, {});
@@ -171,7 +224,8 @@ assert.equal(land.vars.wj_rf_qin_fief, undefined);
 land.holder = lord;
 game.execute(effects.WJ_fief_sync_land_law.children, land, {});
 assert.equal(land.vars.wj_rf_qin_fief, fief);
-assert.equal(one(one(law, 'can_realm_have'), 'always').value, 'no');
+// Native noble_family is title-only: realm eligibility defaults to false and must not be declared.
+assert(!law.children.some(n => n.key === 'can_realm_have'));
 assert(!game.check(one(law, 'can_title_have').children, { ...estate, tier: 3, tier_kingdom: 4, tier_county: 2 }));
 const appointment = defs('common/succession_appointment/WJ_qin_succession.txt');
 assert(!appointment.WJ_fief_qin_succession);

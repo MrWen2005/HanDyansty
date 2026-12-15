@@ -110,7 +110,7 @@
  # ===== 朝代循环 =====
  hd_dc_theft_pending_credit_tt:0 "已从国库扣除的款项尚未全部到账。未到账的部分仍记录在本次提款条目中；再次处理同一记录不会触发新的扣款。"
  hd_dc_era_control_status:0 "朝廷控制：[Situation.MakeScope.Var('hd_dc_controlled_counties').GetValue|0]/[Situation.MakeScope.Var('hd_dc_total_counties').GetValue|0] 郡（[Situation.MakeScope.Var('hd_dc_control_percent').GetValue|1]%）"
- hd_dc_era_no_holder_status:0 "霸权目前无人执掌；控制率不适用"
+ hd_dc_era_no_holder_status:0 "天子之位空缺，暂不计算控制率"
  hd_dc_era_invalid_status:0 "政治数据尚未核实；时代判定暂停。"
  hd_dc_par.1201.q.tt:0 "此项任务的实际履行已在对应危机中记录 +5 治理点（Q），且仅结算一次。再次阅读此回执不会追加点数。"
  hd_dc_par.1201.no_q.tt:0 "本次未记录新的治理点。实际支付记录予以保留；此回执不授权追加支付或退款。"

@@ -442,9 +442,11 @@ WJ_ty_support_package_commit = {
  if = { limit = { scope:wj_ty_support_settled = 1 }
   WJ_ty_support_package_costs = yes
   WJ_ty_support_package_benefits = yes
+  if = { limit = { NOT = { exists = scope:wj_gs_case } }
   if = { limit = { scope:wj_ty_support_gain = 20 } WJ_ty_support_record_package = { GAIN = 20 } }
   else_if = { limit = { scope:wj_ty_support_gain = 50 } WJ_ty_support_record_package = { GAIN = 50 } }
   else_if = { limit = { scope:wj_ty_support_gain = 100 } WJ_ty_support_record_package = { GAIN = 100 } }
+  }
  }
 }
 WJ_ty_support_record_package = {

@@ -5620,7 +5620,7 @@ liu_chong_4={#刘宠 陈愍王
 					if = {
 						limit = { has_diarchy_type = regency }
 						set_diarch = character:liu_chong_4
-						if = { limit = { exists = diarch diarch = character:liu_chong_4 } set_diarchy_swing = 100 }
+						if = { limit = { exists = diarch diarch = character:liu_chong_4 } set_diarchy_swing = 60 }
 					}
 				}
 				set_puppet = { target = character:luo_jun type = external_ruler_puppet }

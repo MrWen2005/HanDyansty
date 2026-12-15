@@ -253,7 +253,7 @@ hd_370_regency_effect = {
 		scope:hd_370_emperor = {
 			if = {
 				limit = { has_diarchy_type = grand_secretariat diarch ?= character:longkang_huan_017 }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 			}
 		}
 		# 终身辅政锁：天子罢免后自动补回（hd_dc_kit_ten_regent_watch）

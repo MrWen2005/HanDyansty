@@ -10,7 +10,7 @@
  hd_baiguan_si_li_xiao_wei_department: "司隶校尉部"
  hd_baiguan_lang_guan_shu: "郎官署"
  hd_baiguan_office_she_zheng: "摄政"
- hd_baiguan_office_tai_zi: "太子"
+ hd_baiguan_office_tai_zi: "皇储"
  hd_baiguan_office_huang_hou: "皇后"
  hd_baiguan_office_da_jiang_jun: "大将军"
  hd_baiguan_office_piao_qi_jiang_jun: "骠骑将军"
@@ -135,9 +135,9 @@
  WJ_mt_regiment_title_owned: "[SelectLocalization(ObjectsEqual(Scope.Regiment.GetOwningTitle.GetHolder, Character.Self), 'WJ_mt_regiment_title_line', 'WJ_mt_native_detail_separator')]"
  # 百官总览页圆形推议/罢免按钮：标题 + 廷议脚本说明
  hd_dragon_ty_appoint_council_tt: "#T 推议#!\n[GetScriptedGui('WJ_ty_native_appoint').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_native_owner', ActiveCouncilTask.GetCourtOwner.MakeScope).AddScope('wj_ty_native_task', ActiveCouncilTask.MakeScope).End)]"
- hd_dragon_ty_dismiss_council_tt: "#T 罢免#!\n[GetScriptedGui('WJ_ty_native_dismiss').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_native_owner', ActiveCouncilTask.GetCourtOwner.MakeScope).AddScope('wj_ty_native_task', ActiveCouncilTask.MakeScope).End)]"
+ hd_dragon_ty_dismiss_council_tt: "#T 罢免#!\n[GetScriptedGui('WJ_ty_native_dismiss').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_native_owner', ActiveCouncilTask.GetCourtOwner.MakeScope).AddScope('wj_ty_native_task', ActiveCouncilTask.MakeScope).End)]"
  hd_dragon_ty_appoint_court_tt: "#T 推议#!\n[GetScriptedGui('WJ_ty_native_appoint').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_native_owner', CouncilWindow.GetCharacter.MakeScope).AddScope('wj_ty_native_court_type', CourtPositionType.MakeScope).End)]"
- hd_dragon_ty_dismiss_court_tt: "#T 罢免#!\n[GetScriptedGui('WJ_ty_native_dismiss').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_native_owner', CouncilWindow.GetCharacter.MakeScope).AddScope('wj_ty_native_court_type', CourtPositionType.MakeScope).End)]"
+ hd_dragon_ty_dismiss_court_tt: "#T 罢免#!\n[GetScriptedGui('WJ_ty_native_dismiss').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_native_owner', CouncilWindow.GetCharacter.MakeScope).AddScope('wj_ty_native_court_type', CourtPositionType.MakeScope).End)]"
 
  WJ_capital_kingdom_label_held: "[ROOT.Char.GetCapitalLocation.GetCounty.GetTitle.GetDeJureLiege.GetDeJureLiege.GetHolder.Custom('WJ_CapitalEnforcementOffice')]"
  WJ_capital_kingdom_label_cishi: "[ROOT.Char.GetCapitalLocation.GetCounty.GetTitle.GetDeJureLiege.GetDeJureLiege.GetBaseNameNoTierNoTooltip]刺史"

@@ -16,17 +16,17 @@
 
  ### 参与者组
  hd_lz_liangzhou_participant_group_hd_lz_han_leader: "汉人领袖"
- hd_lz_liangzhou_participant_group_hd_lz_han_leader_desc: "$hd_lz_liangzhou$[situation|E]中汉方的领袖，由凉州$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$中兵力最强者担任；没有$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$时，由$hd_lz_liangzhou_participant_group_hd_lz_court$在凉州官位最高者暂领，霸权君主本人不任此职。\n\n该领袖运用独特的[decisions|E]来引导冲突：\n$BULLET_WITH_TAB$在$hd_lz_bianxin$[situation_phase_phase|E]中抉择局势走向$hd_lz_xiangan$还是$hd_lz_xianggong$\n$BULLET_WITH_TAB$#V $hd_lz_peace_decision$#!可以使[situation|E]进入$hd_lz_xiangan$\n$BULLET_WITH_TAB$#V $hd_lz_han_victory_decision$#!可以在汉方占优时以对汉方有利的结果结束局势\n\n#weak 每年改推一次：若另有$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$的兵力超出现任#V 20%#!以上，由其接任。#!"
+ hd_lz_liangzhou_participant_group_hd_lz_han_leader_desc: "$hd_lz_liangzhou$[situation|E]中汉方的领袖，由凉州$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$中兵力最强者担任；没有$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$时，由$hd_lz_liangzhou_participant_group_hd_lz_court$在凉州官位最高者暂领，天子本人不任此职。\n\n该领袖运用独特的[decisions|E]来引导冲突：\n$BULLET_WITH_TAB$在$hd_lz_bianxin$[situation_phase_phase|E]中抉择局势走向$hd_lz_xiangan$还是$hd_lz_xianggong$\n$BULLET_WITH_TAB$#V $hd_lz_peace_decision$#!可以使[situation|E]进入$hd_lz_xiangan$\n$BULLET_WITH_TAB$#V $hd_lz_han_victory_decision$#!可以在汉方占优时以对汉方有利的结果结束局势\n\n#weak 每年改推一次：若另有$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$的兵力超出现任#V 20%#!以上，由其接任。#!"
  hd_lz_liangzhou_participant_group_hd_lz_hu_leader: "胡人领袖"
  hd_lz_liangzhou_participant_group_hd_lz_hu_leader_desc: "$hd_lz_liangzhou$[situation|E]中胡方的领袖，由凉州$hd_lz_liangzhou_participant_group_hd_lz_hu_warlord$中兵力最强者担任，诸部共推为帅。\n\n该领袖运用独特的[decisions|E]来引导冲突：\n$BULLET_WITH_TAB$在$hd_lz_bianxin$[situation_phase_phase|E]中抉择局势走向$hd_lz_xiangan$还是$hd_lz_xianggong$\n$BULLET_WITH_TAB$#V $hd_lz_peace_decision$#!可以使[situation|E]进入$hd_lz_xiangan$\n$BULLET_WITH_TAB$#V $hd_lz_hu_victory_decision$#!可以在胡方占优时以对胡方有利的结果结束局势\n\n#weak 每年改推一次：若另有$hd_lz_liangzhou_participant_group_hd_lz_hu_warlord$的兵力超出现任#V 20%#!以上，由其接任。#!"
  hd_lz_liangzhou_participant_group_hd_lz_han_warlord: "汉人军阀"
- hd_lz_liangzhou_participant_group_hd_lz_han_warlord_desc: "$hd_lz_liangzhou$[situation|E]中汉方的军阀：割据凉州的汉人[rulers|E]，或已自立，或身处军阀契约之下。霸权君主不控制关中时，朝廷在凉州的官员也归入此列。"
+ hd_lz_liangzhou_participant_group_hd_lz_han_warlord_desc: "$hd_lz_liangzhou$[situation|E]中汉方的军阀：割据凉州的汉人[rulers|E]，或已自立，或身处军阀契约之下。天子不控制关中时，朝廷在凉州的官员也归入此列。"
  hd_lz_liangzhou_participant_group_hd_lz_hu_warlord: "胡人军阀"
  hd_lz_liangzhou_participant_group_hd_lz_hu_warlord_desc: "$hd_lz_liangzhou$[situation|E]中胡方的军阀：自立的胡人首领、胡人君主治下的所有领主，以及举族叛汉的$hd_lz_liangzhou_participant_group_hd_lz_neifu$。"
  hd_lz_liangzhou_participant_group_hd_lz_neifu: "内附胡人"
  hd_lz_liangzhou_participant_group_hd_lz_neifu_desc: "$hd_lz_liangzhou$[situation|E]中归附汉家的胡人部落：臣属于汉方君主，或经内附安置，或自请归义。属于汉方。\n\n本部文化与凉州汉文化的[cultural_acceptance|E]跌破#V [EmptyScope.ScriptValue('hd_lz_neifu_rebel_threshold')|0]#!时，会举族叛汉，转入$hd_lz_liangzhou_participant_group_hd_lz_hu_warlord$。"
  hd_lz_liangzhou_participant_group_hd_lz_court: "朝廷力量"
- hd_lz_liangzhou_participant_group_hd_lz_court_desc: "$hd_lz_liangzhou$[situation|E]中的朝廷力量：持有[hegemony|E]的君主本人，及其在凉州的汉人官员（不含军阀契约之下者）。\n\n霸权君主控制关中过半的县时，本集团才成立；关中一失，本集团即散，成员归入$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$。"
+ hd_lz_liangzhou_participant_group_hd_lz_court_desc: "$hd_lz_liangzhou$[situation|E]中的朝廷力量：[son_of_heaven|E]及其在凉州的汉人官员（不含军阀契约之下者）。\n\n天子控制关中过半的县时，本集团才成立；关中一失，本集团即散，成员归入$hd_lz_liangzhou_participant_group_hd_lz_han_warlord$。"
 
  ### 各组所受阶段修正的名称
  hd_lz_liangzhou_all: "当前$hd_lz_liangzhou$[situation_phase_phase|E]"

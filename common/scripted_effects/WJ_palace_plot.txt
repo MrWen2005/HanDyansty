@@ -1,0 +1,626 @@
+﻿# Scheme scope. The opposition is never assigned to an agent slot.
+wj_plot_pick_foe = {
+ every_scheme_agent_character = { add_to_list = wp_imperial_agents }
+ scheme_target_character = { save_scope_as = wp_lord }
+ if = {
+  limit = { exists = var:wp_friend var:wp_friend ?= {
+    wj_plot_foe = yes
+    OR = {
+     exists = var:wj_mufu_owner var:wj_mufu_owner ?= scope:wp_lord
+     is_courtier_of = scope:wp_lord
+     scope:wp_lord = { has_relation_disciple = prev }
+    }
+   } }
+  var:wp_friend = { save_scope_as = wp_friend }
+ }
+ else = {
+  scope:wp_lord = {
+   var:wj_mufu_slot_1 ?= { if = { limit = { exists = var:wj_mufu_owner var:wj_mufu_owner ?= scope:wp_lord wj_plot_foe = yes } add_to_list = wp_friends } }
+   var:wj_mufu_slot_2 ?= { if = { limit = { exists = var:wj_mufu_owner var:wj_mufu_owner ?= scope:wp_lord wj_plot_foe = yes } add_to_list = wp_friends } }
+   var:wj_mufu_slot_3 ?= { if = { limit = { exists = var:wj_mufu_owner var:wj_mufu_owner ?= scope:wp_lord wj_plot_foe = yes } add_to_list = wp_friends } }
+   var:wj_mufu_slot_4 ?= { if = { limit = { exists = var:wj_mufu_owner var:wj_mufu_owner ?= scope:wp_lord wj_plot_foe = yes } add_to_list = wp_friends } }
+   var:wj_mufu_slot_5 ?= { if = { limit = { exists = var:wj_mufu_owner var:wj_mufu_owner ?= scope:wp_lord wj_plot_foe = yes } add_to_list = wp_friends } }
+   every_relation = { type = disciple limit = { wj_plot_foe = yes NOT = { is_in_list = wp_friends } } add_to_list = wp_friends }
+   every_court_position_holder = { limit = { wj_plot_foe = yes NOT = { is_in_list = wp_friends } } add_to_list = wp_friends }
+   if = { limit = { "list_size(wp_friends)" > 0 }
+    random_in_list = { list = wp_friends save_scope_as = wp_friend }
+   }
+   else = { random_courtier = { limit = { wj_plot_foe = yes } save_scope_as = wp_friend } }
+  }
+  if = { limit = { exists = scope:wp_friend } set_variable = { name = wp_friend value = scope:wp_friend } }
+ }
+}
+# Prefer the relevant occupied slot. Keep the originally drawn helper if that slot is empty.
+wj_plot_delegate = {
+ random_scheme_agent_slot = {
+  limit = { is_filled = yes is_agent_slot_type = $ROLE$ exists = slot_character
+   slot_character = { is_alive = yes is_imprisoned = no }
+  }
+  slot_character = { save_scope_as = wp_a }
+ }
+ if = { limit = { exists = scope:wp_b } clear_saved_scope = wp_b }
+ random_scheme_agent_character = {
+  limit = { is_alive = yes is_imprisoned = no NOT = { this = scope:wp_a } }
+  save_scope_as = wp_b
+ }
+}
+wj_plot_ask = {
+ set_variable = { name = wp_question value = $ID$ }
+ save_scope_value_as = { name = wp_turn value = var:wp_turn }
+ scheme_owner = { trigger_event = $EVENT$ }
+}
+wj_plot_withdraw = {
+ if = { limit = { has_variable = wp_bonus_$Q$ }
+  if = { limit = { has_scheme_modifier = wp_q$Q$_1 } remove_scheme_modifier = wp_q$Q$_1 }
+  if = { limit = { has_scheme_modifier = wp_q$Q$_2 } remove_scheme_modifier = wp_q$Q$_2 }
+  if = { limit = { has_scheme_modifier = wp_q$Q$_3 } remove_scheme_modifier = wp_q$Q$_3 }
+  if = { limit = { has_scheme_modifier = wp_q$Q$_4 } remove_scheme_modifier = wp_q$Q$_4 }
+  remove_variable = wp_bonus_$Q$
+ }
+}
+wj_plot_bonus = {
+ add_scheme_modifier = { type = wp_q$Q$_$N$ }
+ set_variable = { name = wp_bonus_$Q$ value = $WHO$ }
+}
+wj_plot_refresh = {
+ save_scope_as = scheme
+ if = {
+  limit = { NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { NOT = { has_scheme_modifier = wp_alone } } add_scheme_modifier = { type = wp_alone } }
+ }
+ else_if = { limit = { has_scheme_modifier = wp_alone } remove_scheme_modifier = wp_alone }
+ if = {
+  limit = { has_variable = wp_bonus_1 NOT = { var:wp_bonus_1 ?= scheme_owner } NOT = { exists = var:wp_bonus_1 any_scheme_agent_character = { this = scope:scheme.var:wp_bonus_1 is_alive = yes is_imprisoned = no } } }
+  wj_plot_withdraw = { Q = 1 }
+ }
+ if = {
+  limit = { has_variable = wp_bonus_2 NOT = { var:wp_bonus_2 ?= scheme_owner } NOT = { exists = var:wp_bonus_2 any_scheme_agent_character = { this = scope:scheme.var:wp_bonus_2 is_alive = yes is_imprisoned = no } } }
+  wj_plot_withdraw = { Q = 2 }
+ }
+ if = {
+  limit = { has_variable = wp_bonus_3 NOT = { var:wp_bonus_3 ?= scheme_owner } NOT = { exists = var:wp_bonus_3 any_scheme_agent_character = { this = scope:scheme.var:wp_bonus_3 is_alive = yes is_imprisoned = no } } }
+  wj_plot_withdraw = { Q = 3 }
+ }
+ if = {
+  limit = { has_variable = wp_bonus_4 NOT = { var:wp_bonus_4 ?= scheme_owner } NOT = { exists = var:wp_bonus_4 any_scheme_agent_character = { this = scope:scheme.var:wp_bonus_4 is_alive = yes is_imprisoned = no } } }
+  wj_plot_withdraw = { Q = 4 }
+ }
+ if = {
+  limit = { has_variable = wp_bonus_5 NOT = { var:wp_bonus_5 ?= scheme_owner } NOT = { exists = var:wp_bonus_5 any_scheme_agent_character = { this = scope:scheme.var:wp_bonus_5 is_alive = yes is_imprisoned = no } } }
+  wj_plot_withdraw = { Q = 5 }
+ }
+ if = {
+  limit = { has_variable = wp_bonus_6 NOT = { var:wp_bonus_6 ?= scheme_owner } NOT = { exists = var:wp_bonus_6 any_scheme_agent_character = { this = scope:scheme.var:wp_bonus_6 is_alive = yes is_imprisoned = no } } }
+  wj_plot_withdraw = { Q = 6 }
+ }
+ if = { limit = { has_variable = wp_reader NOT = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_reader
+  if = { limit = { var:wp_route ?= 2 } wj_plot_withdraw = { Q = 3 } }
+  else_if = { limit = { var:wp_route ?= 3 } wj_plot_withdraw = { Q = 6 } remove_variable = wp_witness }
+ }
+ if = { limit = { has_variable = wp_guard NOT = { exists = var:wp_guard any_scheme_agent_character = { this = scope:scheme.var:wp_guard is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_guard
+  remove_variable = wp_escape if = { limit = { var:wp_route ?= 2 } wj_plot_withdraw = { Q = 3 } }
+ }
+ if = { limit = { has_variable = wp_second NOT = { exists = var:wp_second any_scheme_agent_character = { this = scope:scheme.var:wp_second is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_second
+  wj_plot_withdraw = { Q = 2 } remove_variable = wp_solo
+ }
+ if = { limit = { has_variable = wp_witness NOT = { exists = var:wp_witness any_scheme_agent_character = { this = scope:scheme.var:wp_witness is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_witness
+  wj_plot_withdraw = { Q = 6 }
+ }
+ if = { limit = { has_variable = wp_scribe NOT = { exists = var:wp_scribe any_scheme_agent_character = { this = scope:scheme.var:wp_scribe is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_scribe
+  wj_plot_withdraw = { Q = 5 }
+ }
+ if = { limit = { has_variable = wp_solo NOT = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_solo
+
+ }
+ if = { limit = { has_variable = wp_pledge NOT = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } } }
+  remove_variable = wp_pledge
+  wj_plot_withdraw = { Q = 4 }
+ }
+}
+
+wj_plot_monthly = {
+ save_scope_as = scheme
+ if = {
+  limit = { wj_plot_running = yes }
+  wj_plot_refresh = yes
+  hostile_scheme_monthly_discovery_chance_effect = yes
+  if = {
+   limit = { exists = scope:scheme NOT = { exists = scope:discovery_event_happening } NOT = { has_variable = wp_question } NOT = { has_variable = wp_window } wj_plot_running = yes }
+   change_variable = { name = wp_month add = 1 }
+   if = {
+    limit = { var:wp_month >= 3 }
+    set_variable = { name = wp_month value = 0 }
+    if = { limit = { has_scheme_modifier = wp_news } remove_scheme_modifier = wp_news }
+   }
+   # One monthly draw shared by the court and counter-events.
+   random = {
+    chance = 30
+    if = { limit = { NOT = { has_variable = wp_turn } } set_variable = { name = wp_turn value = 0 } }
+    change_variable = { name = wp_turn add = 1 }
+    scheme_target_character = { save_scope_as = wp_lord }
+    random_scheme_agent_character = { limit = { is_alive = yes is_imprisoned = no } save_scope_as = wp_a }
+    if = {
+     limit = { var:wp_month = 0 }
+     wj_plot_pick_foe = yes
+     if = { limit = { var:wp_route ?= 1 }
+      random_list = {
+       1 = { modifier = { factor = wp_court_weight } save_scope_value_as = { name = wp_side value = 0 } }
+       1 = { modifier = { factor = scope:wp_lord.wp_stewardship_weight } scope:wp_lord = { save_scope_as = wp_source } save_scope_value_as = { name = wp_side value = 1 } }
+       1 = { trigger = { exists = scope:wp_friend } modifier = { exists = scope:wp_friend factor = scope:wp_friend.wp_intrigue_weight } scope:wp_friend = { save_scope_as = wp_source } save_scope_value_as = { name = wp_side value = 2 } }
+      }
+     }
+     if = { limit = { var:wp_route ?= 2 }
+      random_list = {
+       1 = { modifier = { factor = wp_court_weight } save_scope_value_as = { name = wp_side value = 0 } }
+       1 = { modifier = { factor = scope:wp_lord.wp_diplomacy_weight } scope:wp_lord = { save_scope_as = wp_source } save_scope_value_as = { name = wp_side value = 1 } }
+       1 = { trigger = { exists = scope:wp_friend } modifier = { exists = scope:wp_friend factor = scope:wp_friend.wp_martial_weight } scope:wp_friend = { save_scope_as = wp_source } save_scope_value_as = { name = wp_side value = 2 } }
+      }
+     }
+     if = { limit = { var:wp_route ?= 3 }
+      random_list = {
+       1 = { modifier = { factor = wp_court_weight } save_scope_value_as = { name = wp_side value = 0 } }
+       1 = { modifier = { factor = scope:wp_lord.wp_learning_weight } scope:wp_lord = { save_scope_as = wp_source } save_scope_value_as = { name = wp_side value = 1 } }
+       1 = { trigger = { exists = scope:wp_friend } modifier = { exists = scope:wp_friend factor = scope:wp_friend.wp_stewardship_weight } scope:wp_friend = { save_scope_as = wp_source } save_scope_value_as = { name = wp_side value = 2 } }
+      }
+     }
+    }
+    if = { limit = { var:wp_route ?= 1 } wj_plot_1_dispatch = yes }
+    if = { limit = { var:wp_route ?= 2 } wj_plot_2_dispatch = yes }
+    if = { limit = { var:wp_route ?= 3 } wj_plot_3_dispatch = yes }
+   }
+  }
+ }
+}
+
+wj_plot_answer_end = {
+ scope:scheme ?= {
+  if = { limit = { exists = var:wp_question var:wp_question ?= $ID$ exists = var:wp_turn var:wp_turn ?= scope:wp_turn } remove_variable = wp_question }
+ }
+}
+
+wj_plot_1_dispatch = {
+ if = {
+  limit = { exists = scope:wp_source }
+  if = {
+   limit = { scope:wp_side = 2 NOT = { has_variable = wp_counter3 } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed scheme_agent_charges >= 1 }
+   wj_plot_ask = { ID = 113 EVENT = wj_plot.0113 }
+  }
+  else_if = {
+   limit = { scope:wp_side = 2 NOT = { has_variable = wp_counter1 } exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 }
+   wj_plot_ask = { ID = 111 EVENT = wj_plot.0111 }
+  }
+  else_if = {
+   limit = { scope:wp_side = 1 NOT = { has_variable = wp_counter2 } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 }
+   wj_plot_ask = { ID = 112 EVENT = wj_plot.0112 }
+  }
+  else_if = {
+   limit = { NOT = { has_variable = wp_counter4 } }
+   set_variable = { name = wp_crowd value = 1 }
+   wj_plot_ask = { ID = 114 EVENT = wj_plot.0114 }
+  }
+  # No eligible counter-story. Return this draw to the current roster.
+  else = { clear_saved_scope = wp_source }
+ }
+ if = {
+  limit = {
+   NOT = { exists = scope:wp_source }
+   NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } }
+   OR = { NOT = { has_variable = wp_self } NOT = { has_variable = wp_unassisted } }
+  }
+  random_list = {
+   10 = { trigger = { NOT = { has_variable = wp_self } } wj_plot_ask = { ID = 115 EVENT = wj_plot.0115 } }
+   10 = { trigger = { NOT = { has_variable = wp_unassisted } } wj_plot_ask = { ID = 109 EVENT = wj_plot.0109 } }
+  }
+ }
+ else_if = {
+  limit = { NOT = { exists = scope:wp_source } exists = scope:wp_a }
+  if = { limit = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } var:wp_solo = { save_scope_as = wp_a } wj_plot_ask = { ID = 116 EVENT = wj_plot.0116 } }
+  else_if = {
+   limit = { OR = { NOT = { has_variable = wp_revisit } AND = { NOT = { has_variable = wp_q1 } }
+        AND = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes }
+        AND = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+        AND = { NOT = { has_variable = wp_q2 } }
+        AND = { NOT = { has_variable = wp_q3 } has_variable = wp_q2 }
+        AND = { NOT = { has_variable = wp_q4 } has_variable = wp_correction }
+        AND = { NOT = { has_variable = wp_q5 } }
+        AND = { NOT = { has_variable = wp_q6 } has_variable = wp_crowd } } }
+   random_list = {
+    10 = { trigger = { NOT = { has_variable = wp_q1 } } wj_plot_delegate = { ROLE = agent_scribe } wj_plot_ask = { ID = 101 EVENT = wj_plot.0101 } }
+    20 = { trigger = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } wj_plot_ask = { ID = 118 EVENT = wj_plot.0118 } }
+    15 = {
+     trigger = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+     wj_plot_delegate = { ROLE = agent_lookout }
+     if = {
+      limit = { exists = scope:wp_b NOT = { scope:wp_b ?= scope:wp_a } }
+      wj_plot_ask = { ID = 119 EVENT = wj_plot.0119 }
+     }
+    }
+    10 = { trigger = { NOT = { has_variable = wp_q2 } } wj_plot_delegate = { ROLE = agent_planner } wj_plot_ask = { ID = 102 EVENT = wj_plot.0102 } }
+    10 = { trigger = { NOT = { has_variable = wp_q3 } has_variable = wp_q2 } wj_plot_delegate = { ROLE = agent_messenger } wj_plot_ask = { ID = 103 EVENT = wj_plot.0103 } }
+    10 = { trigger = { NOT = { has_variable = wp_q4 } has_variable = wp_correction } wj_plot_delegate = { ROLE = agent_scribe } wj_plot_ask = { ID = 104 EVENT = wj_plot.0104 } }
+    10 = { trigger = { NOT = { has_variable = wp_q5 } } wj_plot_delegate = { ROLE = agent_scribe } wj_plot_ask = { ID = 105 EVENT = wj_plot.0105 } }
+    10 = { trigger = { NOT = { has_variable = wp_q6 } has_variable = wp_crowd } wj_plot_delegate = { ROLE = agent_scout } wj_plot_ask = { ID = 106 EVENT = wj_plot.0106 } }
+    1 = { trigger = { NOT = { has_variable = wp_revisit } NOT = { OR = { AND = { NOT = { has_variable = wp_q1 } }
+        AND = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes }
+        AND = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+        AND = { NOT = { has_variable = wp_q2 } }
+        AND = { NOT = { has_variable = wp_q3 } has_variable = wp_q2 }
+        AND = { NOT = { has_variable = wp_q4 } has_variable = wp_correction }
+        AND = { NOT = { has_variable = wp_q5 } }
+        AND = { NOT = { has_variable = wp_q6 } has_variable = wp_crowd } } } } wj_plot_ask = { ID = 117 EVENT = wj_plot.0117 } }
+   }
+  }
+ }
+}
+
+wj_plot_2_dispatch = {
+ if = {
+  limit = { exists = scope:wp_source }
+  if = {
+   limit = { scope:wp_side = 1 NOT = { has_variable = wp_counter3 } has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 }
+   wj_plot_ask = { ID = 213 EVENT = wj_plot.0213 }
+  }
+  else_if = {
+   limit = { scope:wp_side = 1 NOT = { has_variable = wp_counter1 } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 }
+   wj_plot_ask = { ID = 211 EVENT = wj_plot.0211 }
+  }
+  else_if = {
+   limit = { scope:wp_side = 2 NOT = { has_variable = wp_counter2 } has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 }
+   wj_plot_ask = { ID = 212 EVENT = wj_plot.0212 }
+  }
+  else_if = {
+   limit = { NOT = { has_variable = wp_counter4 } }
+   set_variable = { name = wp_concern value = 1 }
+   wj_plot_ask = { ID = 214 EVENT = wj_plot.0214 }
+  }
+  # No eligible counter-story. Return this draw to the current roster.
+  else = { clear_saved_scope = wp_source }
+ }
+ if = {
+  limit = {
+   NOT = { exists = scope:wp_source }
+   NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } }
+   OR = { NOT = { has_variable = wp_self } NOT = { has_variable = wp_unassisted } }
+  }
+  random_list = {
+   10 = { trigger = { NOT = { has_variable = wp_self } } wj_plot_ask = { ID = 215 EVENT = wj_plot.0215 } }
+   10 = { trigger = { NOT = { has_variable = wp_unassisted } } wj_plot_ask = { ID = 209 EVENT = wj_plot.0209 } }
+  }
+ }
+ else_if = {
+  limit = { NOT = { exists = scope:wp_source } exists = scope:wp_a }
+  if = { limit = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_q4 NOT = { var:wp_q4 = 3 } } var:wp_reader = { save_scope_as = wp_a } wj_plot_ask = { ID = 216 EVENT = wj_plot.0216 } }
+  else_if = {
+   limit = { OR = { NOT = { has_variable = wp_revisit } AND = { NOT = { has_variable = wp_q1 } }
+        AND = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes }
+        AND = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+        AND = { NOT = { has_variable = wp_q2 } has_variable = wp_concern }
+        AND = { NOT = { has_variable = wp_q3 } }
+        AND = { NOT = { has_variable = wp_q4 } has_variable = wp_q3 }
+        AND = { NOT = { has_variable = wp_q5 } has_variable = wp_q4 has_variable = wp_public }
+        AND = { NOT = { has_variable = wp_q6 } has_variable = wp_q3 } } }
+   random_list = {
+    10 = { trigger = { NOT = { has_variable = wp_q1 } } wj_plot_delegate = { ROLE = agent_commander } wj_plot_ask = { ID = 201 EVENT = wj_plot.0201 } }
+    20 = { trigger = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } wj_plot_ask = { ID = 218 EVENT = wj_plot.0218 } }
+    15 = {
+     trigger = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+     wj_plot_delegate = { ROLE = agent_commander }
+     if = {
+      limit = { exists = scope:wp_b NOT = { scope:wp_b ?= scope:wp_a } }
+      wj_plot_ask = { ID = 219 EVENT = wj_plot.0219 }
+     }
+    }
+    10 = { trigger = { NOT = { has_variable = wp_q2 } has_variable = wp_concern } wj_plot_delegate = { ROLE = agent_bodyguard } wj_plot_ask = { ID = 202 EVENT = wj_plot.0202 } }
+    10 = { trigger = { NOT = { has_variable = wp_q3 } } wj_plot_delegate = { ROLE = agent_herald } random_scheme_agent_slot = { limit = { is_filled = yes is_agent_slot_type = agent_bodyguard exists = slot_character slot_character = { is_alive = yes is_imprisoned = no NOT = { this = scope:wp_a } } } slot_character = { save_scope_as = wp_b } } wj_plot_ask = { ID = 203 EVENT = wj_plot.0203 } }
+    10 = { trigger = { NOT = { has_variable = wp_q4 } has_variable = wp_q3 } wj_plot_delegate = { ROLE = agent_diplomat } wj_plot_ask = { ID = 204 EVENT = wj_plot.0204 } }
+    10 = { trigger = { NOT = { has_variable = wp_q5 } has_variable = wp_q4 has_variable = wp_public } wj_plot_delegate = { ROLE = agent_messenger } wj_plot_ask = { ID = 205 EVENT = wj_plot.0205 } }
+    10 = { trigger = { NOT = { has_variable = wp_q6 } has_variable = wp_q3 } wj_plot_delegate = { ROLE = agent_bodyguard } wj_plot_ask = { ID = 206 EVENT = wj_plot.0206 } }
+    1 = { trigger = { NOT = { has_variable = wp_revisit } NOT = { OR = { AND = { NOT = { has_variable = wp_q1 } }
+        AND = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes }
+        AND = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+        AND = { NOT = { has_variable = wp_q2 } has_variable = wp_concern }
+        AND = { NOT = { has_variable = wp_q3 } }
+        AND = { NOT = { has_variable = wp_q4 } has_variable = wp_q3 }
+        AND = { NOT = { has_variable = wp_q5 } has_variable = wp_q4 has_variable = wp_public }
+        AND = { NOT = { has_variable = wp_q6 } has_variable = wp_q3 } } } } wj_plot_ask = { ID = 217 EVENT = wj_plot.0217 } }
+   }
+  }
+ }
+}
+
+wj_plot_3_dispatch = {
+ if = {
+  limit = { exists = scope:wp_source }
+  if = {
+   limit = { scope:wp_side = 2 NOT = { has_variable = wp_counter3 } has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 }
+   wj_plot_ask = { ID = 313 EVENT = wj_plot.0313 }
+  }
+  else_if = {
+   limit = { scope:wp_side = 2 NOT = { has_variable = wp_counter1 } has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 }
+   wj_plot_ask = { ID = 311 EVENT = wj_plot.0311 }
+  }
+  else_if = {
+   limit = { scope:wp_side = 1 NOT = { has_variable = wp_counter2 } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 }
+   wj_plot_ask = { ID = 312 EVENT = wj_plot.0312 }
+  }
+  else_if = {
+   limit = { NOT = { has_variable = wp_counter4 } }
+   set_variable = { name = wp_talk value = 1 }
+   wj_plot_ask = { ID = 314 EVENT = wj_plot.0314 }
+  }
+  # No eligible counter-story. Return this draw to the current roster.
+  else = { clear_saved_scope = wp_source }
+ }
+ if = {
+  limit = {
+   NOT = { exists = scope:wp_source }
+   NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } }
+   OR = { NOT = { has_variable = wp_self } NOT = { has_variable = wp_unassisted } }
+  }
+  random_list = {
+   10 = { trigger = { NOT = { has_variable = wp_self } } wj_plot_ask = { ID = 315 EVENT = wj_plot.0315 } }
+   10 = { trigger = { NOT = { has_variable = wp_unassisted } } wj_plot_ask = { ID = 309 EVENT = wj_plot.0309 } }
+  }
+ }
+ else_if = {
+  limit = { NOT = { exists = scope:wp_source } exists = scope:wp_a }
+  if = { limit = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_q5 } var:wp_pledge = { save_scope_as = wp_a } wj_plot_ask = { ID = 316 EVENT = wj_plot.0316 } }
+  else_if = {
+   limit = { OR = { NOT = { has_variable = wp_revisit } AND = { NOT = { has_variable = wp_q1 } }
+        AND = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes }
+        AND = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+        AND = { NOT = { has_variable = wp_q2 } }
+        AND = { NOT = { has_variable = wp_q3 } }
+        AND = { NOT = { has_variable = wp_q4 } has_variable = wp_talk }
+        AND = { NOT = { has_variable = wp_q5 } }
+        AND = { NOT = { has_variable = wp_q6 } has_variable = wp_q2 } } }
+   if = { limit = { has_variable = wp_business } set_variable = { name = wp_reply value = 1 } }
+   random_list = {
+    10 = { trigger = { NOT = { has_variable = wp_q1 } } wj_plot_delegate = { ROLE = agent_scribe } wj_plot_ask = { ID = 301 EVENT = wj_plot.0301 } }
+    20 = { trigger = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } wj_plot_ask = { ID = 318 EVENT = wj_plot.0318 } }
+    15 = {
+     trigger = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+     wj_plot_delegate = { ROLE = agent_scribe }
+     if = {
+      limit = { exists = scope:wp_b NOT = { scope:wp_b ?= scope:wp_a } }
+      wj_plot_ask = { ID = 319 EVENT = wj_plot.0319 }
+     }
+    }
+    10 = { trigger = { NOT = { has_variable = wp_q2 } } wj_plot_delegate = { ROLE = agent_diplomat } wj_plot_ask = { ID = 302 EVENT = wj_plot.0302 } }
+    10 = { trigger = { NOT = { has_variable = wp_q3 } } wj_plot_delegate = { ROLE = agent_herald } wj_plot_ask = { ID = 303 EVENT = wj_plot.0303 } }
+    10 = { trigger = { NOT = { has_variable = wp_q4 } has_variable = wp_talk } wj_plot_delegate = { ROLE = agent_socialite } wj_plot_ask = { ID = 304 EVENT = wj_plot.0304 } }
+    10 = { trigger = { NOT = { has_variable = wp_q5 } } wj_plot_delegate = { ROLE = agent_diplomat } wj_plot_ask = { ID = 305 EVENT = wj_plot.0305 } }
+    10 = { trigger = { NOT = { has_variable = wp_q6 } has_variable = wp_q2 } wj_plot_delegate = { ROLE = agent_herald } wj_plot_ask = { ID = 306 EVENT = wj_plot.0306 } }
+    1 = { trigger = { NOT = { has_variable = wp_revisit } NOT = { OR = { AND = { NOT = { has_variable = wp_q1 } }
+        AND = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes }
+        AND = { NOT = { has_variable = wp_joint } wj_plot_has_pair = yes }
+        AND = { NOT = { has_variable = wp_q2 } }
+        AND = { NOT = { has_variable = wp_q3 } }
+        AND = { NOT = { has_variable = wp_q4 } has_variable = wp_talk }
+        AND = { NOT = { has_variable = wp_q5 } }
+        AND = { NOT = { has_variable = wp_q6 } has_variable = wp_q2 } } } } wj_plot_ask = { ID = 317 EVENT = wj_plot.0317 } }
+   }
+  }
+ }
+}
+
+wj_plot_prepare = {
+ save_scope_as = scheme
+ if = {
+  limit = { wj_plot_running = yes NOT = { has_variable = wp_question } NOT = { has_variable = wp_window } }
+  wj_plot_refresh = yes
+  scheme_target_character = {
+   save_scope_as = wp_lord
+   if = { limit = { has_title = title:e_WJ_minister_cheng_xiang } save_scope_value_as = { name = wp_post0 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_chancellor } } save_scope_value_as = { name = wp_post1 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_marshal } } save_scope_value_as = { name = wp_post2 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_spymaster } } save_scope_value_as = { name = wp_post3 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_steward } } save_scope_value_as = { name = wp_post4 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_court_chaplain } } save_scope_value_as = { name = wp_post5 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = minister_grand_marshal } } save_scope_value_as = { name = wp_post6 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = minister_personnel } } save_scope_value_as = { name = wp_post7 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = minister_justice } } save_scope_value_as = { name = wp_post8 value = yes } }
+   if = { limit = { AND = { is_councillor_of = title:h_china.holder has_council_position = minister_works } } save_scope_value_as = { name = wp_post9 value = yes } }
+   if = { limit = { AND = { has_court_position = WJ_dasima_court_position is_court_position_employer = { court_position = WJ_dasima_court_position who = title:h_china.holder } } } save_scope_value_as = { name = wp_post10 value = yes } }
+   if = { limit = { AND = { has_court_position = favored_minister_court_position is_court_position_employer = { court_position = favored_minister_court_position who = title:h_china.holder } } } save_scope_value_as = { name = wp_post11 value = yes } }
+   if = { limit = { AND = { has_court_position = chief_eunuch_court_position is_court_position_employer = { court_position = chief_eunuch_court_position who = title:h_china.holder } } } save_scope_value_as = { name = wp_post12 value = yes } }
+   if = { limit = { is_diarch_of_target = title:h_china.holder } save_scope_value_as = { name = wp_post13 value = yes } }
+  }
+  every_scheme_agent_character = { add_to_list = wp_names }
+  save_scope_value_as = { name = wp_count value = current_scheme_filled_agent_slots_value }
+  save_scope_value_as = { name = wp_line value = var:wp_route }
+  # 0 free, 1 held, 2 dies, 3 returns with escort.
+  if = { limit = { var:wp_route ?= 1 NOT = { has_variable = wp_signed } } save_scope_value_as = { name = wp_risk value = 0 } }
+  else_if = { limit = { var:wp_route ?= 2 has_variable = wp_front } save_scope_value_as = { name = wp_risk value = 2 } }
+  else_if = { limit = { var:wp_route ?= 2 exists = var:wp_escape any_scheme_agent_character = { this = scope:scheme.var:wp_escape is_alive = yes is_imprisoned = no } exists = var:wp_guard var:wp_guard ?= var:wp_escape } save_scope_value_as = { name = wp_risk value = 3 } }
+  else = { save_scope_value_as = { name = wp_risk value = 1 } }
+  set_variable = { name = wp_window value = 1 }
+  scheme_owner = { trigger_event = wj_plot.0020 }
+ }
+}
+# Scheme scope, only after a final availability check. All narrative scopes precede end_scheme.
+wj_plot_commit = {
+ change_opportunities = { value = $COST$ multiply = -1 }
+ scheme_owner = { wj_plot_risks = yes }
+ hidden_effect = {
+  set_variable = { name = wp_spent value = 1 }
+  save_scope_value_as = { name = wp_tier value = $LEVEL$ }
+  if = { limit = { scope:wp_tier > 1 }
+   random = { chance = scheme_success_chance save_scope_value_as = { name = wp_won value = yes } }
+  }
+  if = { limit = { NOT = { exists = scope:wp_won } }
+   scheme_owner = { save_scope_as = wp_king clear_variable_list = wp_condemned }
+   every_scheme_agent_character = {
+    limit = { is_alive = yes NOT = { this = scope:wp_king } NOT = { this = scope:wp_lord } }
+    save_scope_as = wp_member
+    scope:wp_king = {
+     if = { limit = { NOT = { is_target_in_variable_list = { name = wp_condemned target = scope:wp_member } } }
+      add_to_variable_list = { name = wp_condemned target = scope:wp_member }
+     }
+    }
+   }
+   scope:wp_lord = { add_character_flag = { flag = wj_palace_plot_survived years = 10 } }
+  }
+  wj_plot_pick_foe = yes
+  if = { limit = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } } var:wp_reader = { save_scope_as = wp_reader } }
+  if = { limit = { exists = var:wp_guard any_scheme_agent_character = { this = scope:scheme.var:wp_guard is_alive = yes is_imprisoned = no } } var:wp_guard = { save_scope_as = wp_guard } }
+  if = { limit = { exists = var:wp_scribe any_scheme_agent_character = { this = scope:scheme.var:wp_scribe is_alive = yes is_imprisoned = no } } var:wp_scribe = { save_scope_as = wp_scribe } }
+  if = { limit = { exists = var:wp_promise any_scheme_agent_character = { this = scope:scheme.var:wp_promise is_alive = yes is_imprisoned = no } } var:wp_promise = { save_scope_as = wp_promise } }
+  if = { limit = { exists = var:wp_witness any_scheme_agent_character = { this = scope:scheme.var:wp_witness is_alive = yes is_imprisoned = no } } var:wp_witness = { save_scope_as = wp_witness } }
+  if = { limit = { exists = var:wp_second any_scheme_agent_character = { this = scope:scheme.var:wp_second is_alive = yes is_imprisoned = no } } var:wp_second = { save_scope_as = wp_second } }
+  if = { limit = { has_variable = wp_honor } save_scope_value_as = { name = wp_honor value = yes } }
+  scheme_owner = {
+   save_scope_as = wp_king
+   if = { limit = { scope:wp_line = 1 } set_variable = { name = wp_reveal value = 121 } trigger_event = { id = wj_plot.0121 days = 1 } }
+   if = { limit = { scope:wp_line = 2 } set_variable = { name = wp_reveal value = 221 } trigger_event = { id = wj_plot.0221 days = 1 } }
+   if = { limit = { scope:wp_line = 3 } set_variable = { name = wp_reveal value = 321 } trigger_event = { id = wj_plot.0321 days = 1 } }
+  }
+  end_scheme = yes
+ }
+}
+
+wj_plot_risks = {
+ if = { limit = { scope:wp_count = 0 } custom_tooltip = wp_none }
+ else = {
+  custom_tooltip = wp_risk_people
+  every_in_list = { list = wp_names save_scope_as = wp_name custom_tooltip = wp_person }
+ }
+ if = { limit = { scope:wp_risk = 0 } custom_tooltip = wp_risk_0 }
+ if = { limit = { scope:wp_risk = 1 } custom_tooltip = wp_risk_1 }
+ if = { limit = { scope:wp_risk = 2 } custom_tooltip = wp_risk_2 }
+ if = { limit = { scope:wp_risk = 3 } custom_tooltip = wp_risk_3 }
+ custom_tooltip = wp_decade
+}
+# Emperor scope. Do not detach a replacement's appointment.
+wj_plot_remove = {
+ if = {
+  limit = {
+   scope:wp_lord = { wj_plot_same_office = yes WJ_powerful_minister = yes }
+   NOT = { exists = title:h_china.var:wj_cx_cleaning }
+  }
+  save_scope_as = wj_ty_emperor
+  save_scope_as = hdl_sovereign
+  if = { limit = { exists = title:h_china.var:hd_dc_ten_qjc_regent title:h_china.var:hd_dc_ten_qjc_regent ?= scope:wp_lord }
+   save_scope_value_as = { name = wp_qjc value = yes } title:h_china = { remove_variable = hd_dc_ten_qjc_regent }
+  }
+  if = { limit = { exists = var:hd_dong_fixed_regent var:hd_dong_fixed_regent ?= scope:wp_lord }
+   save_scope_value_as = { name = wp_fixed value = yes } remove_variable = hd_dong_fixed_regent
+  }
+  scope:wp_lord = {
+   if = { limit = { exists = scope:wp_post0 has_title = title:e_WJ_minister_cheng_xiang }
+    WJ_cx_abolish = yes
+   }
+   else_if = { limit = { NOT = { has_title = title:e_WJ_minister_cheng_xiang } }
+    save_scope_as = hdl_jg_leaving
+    if = { limit = { exists = scope:wp_post1 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_chancellor } }
+     if = { limit = { has_title = title:e_minister_chancellor }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_chancellor POSITION = councillor_chancellor }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post2 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_marshal } }
+     if = { limit = { has_title = title:e_minister_of_war }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_of_war POSITION = councillor_marshal }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post3 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_spymaster } }
+     if = { limit = { has_title = title:e_minister_censor }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_censor POSITION = councillor_spymaster }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post4 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_steward } }
+     if = { limit = { has_title = title:e_minister_of_revenue }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_of_revenue POSITION = councillor_steward }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post5 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_court_chaplain } }
+     if = { limit = { has_title = title:e_minister_of_rites }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_of_rites POSITION = councillor_court_chaplain }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post6 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_grand_marshal } }
+     if = { limit = { has_title = title:e_minister_grand_marshal }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_grand_marshal POSITION = minister_grand_marshal }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post7 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_personnel } }
+     if = { limit = { has_title = title:e_minister_of_personnel }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_of_personnel POSITION = minister_personnel }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post8 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_justice } }
+     if = { limit = { has_title = title:e_minister_of_justice }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_of_justice POSITION = minister_justice }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+    if = { limit = { exists = scope:wp_post9 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_works } }
+     if = { limit = { has_title = title:e_minister_of_works }
+      hdl_jg_release_ministry_effect = { TITLE = e_minister_of_works POSITION = minister_works }
+     }
+     else = { scope:wp_king = { always_fire_councillor = scope:wp_lord } }
+    }
+   }
+   if = { limit = { exists = scope:wp_post10 AND = { has_court_position = WJ_dasima_court_position is_court_position_employer = { court_position = WJ_dasima_court_position who = title:h_china.holder } } }
+    scope:wp_king = { if = { limit = { exists = var:wj_dasima_holder var:wj_dasima_holder ?= scope:wp_lord } WJ_dasima_revoke_effect = yes } else = { revoke_court_position = { recipient = scope:wp_lord court_position = WJ_dasima_court_position } } }
+   }
+   if = { limit = { exists = scope:wp_post11 AND = { has_court_position = favored_minister_court_position is_court_position_employer = { court_position = favored_minister_court_position who = title:h_china.holder } } }
+    scope:wp_king = { revoke_court_position = { recipient = scope:wp_lord court_position = favored_minister_court_position } }
+   }
+   if = { limit = { exists = scope:wp_post12 AND = { has_court_position = chief_eunuch_court_position is_court_position_employer = { court_position = chief_eunuch_court_position who = title:h_china.holder } } }
+    scope:wp_king = { revoke_court_position = { recipient = scope:wp_lord court_position = chief_eunuch_court_position } }
+   }
+  }
+  if = { limit = { exists = scope:wp_post13 exists = diarch diarch ?= scope:wp_lord } end_diarchy = yes }
+  if = {
+   limit = { scope:wp_lord = { NOT = { is_councillor_of = root } WJ_ty_actual_seat = no NOT = { has_title = title:e_WJ_minister_cheng_xiang } } }
+   if = { limit = { exists = title:h_china.var:hd_court_regent title:h_china.var:hd_court_regent ?= scope:wp_lord } hd_court_release_effect = yes }
+   if = { limit = { exists = puppeteer puppeteer ?= scope:wp_lord } clear_puppet_status = yes }
+   scope:wp_lord = { WJ_zw_reconcile = yes WJ_reconcile_contract_privileges_effect = yes }
+   save_scope_value_as = { name = wp_done value = yes }
+  }
+  else_if = { limit = { scope:wp_lord = { wj_plot_same_office = yes } }
+   if = { limit = { exists = scope:wp_qjc NOT = { exists = title:h_china.var:hd_dc_ten_qjc_regent } } title:h_china = { set_variable = { name = hd_dc_ten_qjc_regent value = scope:wp_lord } } }
+   if = { limit = { exists = scope:wp_fixed NOT = { has_variable = hd_dong_fixed_regent } } set_variable = { name = hd_dong_fixed_regent value = scope:wp_lord } }
+  }
+ }
+ if = { limit = { NOT = { exists = scope:wp_done } } send_interface_toast = { title = wp_unresolved left_icon = scope:wp_lord } }
+}
+
+wj_plot_sentence = {
+ every_in_list = {
+  variable = wp_condemned
+  limit = { is_alive = yes NOT = { this = scope:wp_king } NOT = { this = scope:wp_lord } }
+  death = { death_reason = death_execution killer = scope:wp_lord }
+ }
+ clear_variable_list = wp_condemned
+ if = {
+  limit = { is_alive = yes has_title = title:h_china exists = scope:wp_lord scope:wp_lord ?= { is_alive = yes } }
+  if = { limit = { scope:wp_risk = 2 } death = { death_reason = death_execution killer = scope:wp_lord } }
+  else_if = { limit = { scope:wp_risk = 1 is_imprisoned = no }
+   scope:wp_lord = { imprison = { target = scope:wp_king type = house_arrest } }
+  }
+ }
+}
+
+# Only cancel the pending scene belonging to this case.
+wj_plot_interrupt = {
+ if = {
+  limit = { exists = var:wp_reveal var:wp_reveal ?= $STAGE$ }
+  remove_variable = wp_reveal
+  clear_variable_list = wp_condemned
+  send_interface_toast = { title = wp_unresolved }
+ }
+}

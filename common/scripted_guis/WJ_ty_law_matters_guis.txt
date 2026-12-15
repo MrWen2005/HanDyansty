@@ -956,7 +956,12 @@ WJ_ty_gui_budget_page_open = {
 }
 WJ_ty_gui_budget_store = {
 scope = character saved_scopes = { budget_owner }
- is_valid = { WJ_ty_no_selected_target = yes WJ_ty_session = yes exists = scope:budget_owner scope:budget_owner = var:wj_ty_emperor var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 has_variable = wj_ty_budget_editing has_variable = wj_ty_budget_work_salary has_variable = wj_ty_budget_work_ministry has_variable = wj_ty_budget_work_military }
+ is_valid = {
+  WJ_ty_no_selected_target = yes WJ_ty_session = yes
+  custom_tooltip = { text = WJ_ty_ui_budget_owner_tt exists = scope:budget_owner scope:budget_owner = var:wj_ty_emperor }
+  custom_tooltip = { text = WJ_ty_ui_budget_edit_tt var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 has_variable = wj_ty_budget_editing }
+  custom_tooltip = { text = WJ_ty_ui_budget_plan_tt has_variable = wj_ty_budget_work_salary has_variable = wj_ty_budget_work_ministry has_variable = wj_ty_budget_work_military }
+ }
  effect = { if = { limit = { WJ_ty_no_selected_target = yes WJ_ty_session = yes exists = scope:budget_owner scope:budget_owner = var:wj_ty_emperor var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 has_variable = wj_ty_budget_editing has_variable = wj_ty_budget_work_salary has_variable = wj_ty_budget_work_ministry has_variable = wj_ty_budget_work_military } WJ_ty_budget_store = yes set_variable = { name = wj_ty_open value = 1 } set_variable = { name = wj_ty_role value = 5 } } }
 }
 
@@ -1335,3 +1340,71 @@ WJ_ty_gui_law_hd_guanshang_1 = {
 }
 
 WJ_ty_gui_route_law_hd_guanshang_1 = { scope = character is_valid = { custom_tooltip = { text = WJ_ty_native_can_open_tt WJ_ty_can_open = yes } title:h_china.holder ?= { WJ_ty_law_legal_hd_guanshang_1 = yes custom_tooltip = { text = WJ_ty_law_proposed_differs_tt NOT = { has_realm_law = hd_guanshang_1 } } } } effect = { if = { limit = { WJ_ty_can_open = yes title:h_china.holder = { WJ_ty_law_legal_hd_guanshang_1 = yes NOT = { has_realm_law = hd_guanshang_1 } } } WJ_ty_open = yes WJ_ty_law_prepare = { KIND = 13 } set_variable = { name = wj_ty_law_selected value = flag:hd_guanshang_1 } WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes } } }
+
+WJ_ty_gui_law_hd_land_law_jingtian = {
+ scope = character
+ is_shown = { exists = title:h_china.holder }
+ is_valid = { WJ_ty_no_selected_target = yes
+  custom_tooltip = { text = WJ_ty_session_valid WJ_ty_session = yes }
+  custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } }
+  title:h_china.holder = { WJ_ty_law_legal_hd_land_law_jingtian = yes custom_tooltip = { text = WJ_ty_ui_law_new_tt NOT = { has_realm_law = hd_land_law_jingtian } } }
+ }
+ effect = { if = { limit = { WJ_ty_no_selected_target = yes
+  custom_tooltip = { text = WJ_ty_session_valid WJ_ty_session = yes }
+  custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } }
+  title:h_china.holder = { WJ_ty_law_legal_hd_land_law_jingtian = yes NOT = { has_realm_law = hd_land_law_jingtian } }
+ }
+  WJ_ty_law_prepare = { KIND = 14 }
+  set_variable = { name = wj_ty_law_selected value = flag:hd_land_law_jingtian }
+  WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes WJ_ty_invalidate = yes
+ } }
+}
+
+WJ_ty_gui_route_law_hd_land_law_jingtian = { scope = character is_valid = { custom_tooltip = { text = WJ_ty_native_can_open_tt WJ_ty_can_open = yes } title:h_china.holder ?= { WJ_ty_law_legal_hd_land_law_jingtian = yes custom_tooltip = { text = WJ_ty_law_proposed_differs_tt NOT = { has_realm_law = hd_land_law_jingtian } } } } effect = { if = { limit = { WJ_ty_can_open = yes title:h_china.holder = { WJ_ty_law_legal_hd_land_law_jingtian = yes NOT = { has_realm_law = hd_land_law_jingtian } } } WJ_ty_open = yes WJ_ty_law_prepare = { KIND = 14 } set_variable = { name = wj_ty_law_selected value = flag:hd_land_law_jingtian } WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes } } }
+
+WJ_ty_gui_law_hd_land_law_sitian = {
+ scope = character
+ is_shown = { exists = title:h_china.holder }
+ is_valid = { WJ_ty_no_selected_target = yes
+  custom_tooltip = { text = WJ_ty_session_valid WJ_ty_session = yes }
+  custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } }
+  title:h_china.holder = { WJ_ty_law_legal_hd_land_law_sitian = yes custom_tooltip = { text = WJ_ty_ui_law_new_tt NOT = { has_realm_law = hd_land_law_sitian } } }
+ }
+ effect = { if = { limit = { WJ_ty_no_selected_target = yes
+  custom_tooltip = { text = WJ_ty_session_valid WJ_ty_session = yes }
+  custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } }
+  title:h_china.holder = { WJ_ty_law_legal_hd_land_law_sitian = yes NOT = { has_realm_law = hd_land_law_sitian } }
+ }
+  WJ_ty_law_prepare = { KIND = 14 }
+  set_variable = { name = wj_ty_law_selected value = flag:hd_land_law_sitian }
+  WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes WJ_ty_invalidate = yes
+ } }
+}
+
+WJ_ty_gui_route_law_hd_land_law_sitian = { scope = character is_valid = { custom_tooltip = { text = WJ_ty_native_can_open_tt WJ_ty_can_open = yes } title:h_china.holder ?= { WJ_ty_law_legal_hd_land_law_sitian = yes custom_tooltip = { text = WJ_ty_law_proposed_differs_tt NOT = { has_realm_law = hd_land_law_sitian } } } } effect = { if = { limit = { WJ_ty_can_open = yes title:h_china.holder = { WJ_ty_law_legal_hd_land_law_sitian = yes NOT = { has_realm_law = hd_land_law_sitian } } } WJ_ty_open = yes WJ_ty_law_prepare = { KIND = 14 } set_variable = { name = wj_ty_law_selected value = flag:hd_land_law_sitian } WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes } } }
+
+WJ_ty_gui_law_hd_land_law_guli = {
+ scope = character
+ is_shown = { exists = title:h_china.holder }
+ is_valid = { WJ_ty_no_selected_target = yes
+  custom_tooltip = { text = WJ_ty_session_valid WJ_ty_session = yes }
+  custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } }
+  title:h_china.holder = { WJ_ty_law_legal_hd_land_law_guli = yes custom_tooltip = { text = WJ_ty_ui_law_new_tt NOT = { has_realm_law = hd_land_law_guli } } }
+ }
+ effect = { if = { limit = { WJ_ty_no_selected_target = yes
+  custom_tooltip = { text = WJ_ty_session_valid WJ_ty_session = yes }
+  custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } }
+  title:h_china.holder = { WJ_ty_law_legal_hd_land_law_guli = yes NOT = { has_realm_law = hd_land_law_guli } }
+ }
+  WJ_ty_law_prepare = { KIND = 14 }
+  set_variable = { name = wj_ty_law_selected value = flag:hd_land_law_guli }
+  WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes WJ_ty_invalidate = yes
+ } }
+}
+
+WJ_ty_gui_route_law_hd_land_law_guli = { scope = character is_valid = { custom_tooltip = { text = WJ_ty_native_can_open_tt WJ_ty_can_open = yes } title:h_china.holder ?= { WJ_ty_law_legal_hd_land_law_guli = yes custom_tooltip = { text = WJ_ty_law_proposed_differs_tt NOT = { has_realm_law = hd_land_law_guli } } } } effect = { if = { limit = { WJ_ty_can_open = yes title:h_china.holder = { WJ_ty_law_legal_hd_land_law_guli = yes NOT = { has_realm_law = hd_land_law_guli } } } WJ_ty_open = yes WJ_ty_law_prepare = { KIND = 14 } set_variable = { name = wj_ty_law_selected value = flag:hd_land_law_guli } WJ_ty_law_bind_subject = yes WJ_ty_law_capture_before = yes } } }
+
+WJ_ty_gui_law_kind_14 = {
+scope = character is_valid = { WJ_ty_no_selected_target = yes WJ_ty_session = yes custom_tooltip = { text = WJ_mem_seat_only_tt NOT = { has_variable = wj_ty_memorial } } }
+ effect = { if = { limit = { WJ_ty_no_selected_target = yes WJ_ty_session = yes NOT = { has_variable = wj_ty_memorial } } WJ_ty_law_prepare = { KIND = 14 } } }
+}

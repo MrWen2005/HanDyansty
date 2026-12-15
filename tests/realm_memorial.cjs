@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=f=>byName(parse(read(f)));
 const fx={...defs('common/scripted_effects/WJ_realm_memorial_effects.txt'),...defs('common/scripted_effects/WJ_name_memorial_storage.txt'),...defs('common/scripted_effects/WJ_tianjia_miaoshi_effects.txt'),WJ_qin_ensure_law:defs('common/scripted_effects/WJ_qin_succession_effects.txt').WJ_qin_ensure_law};
+fx.WJ_rf_king_became_emperor=defs('common/scripted_effects/WJ_real_fief_effects.txt').WJ_rf_king_became_emperor;
 const cr=defs('common/on_action/WJ_chinese_coronation_on_actions.txt').WJ_cr_inherit_king;
 const events=defs('events/WJ_realm_memorial_events.txt'),names=defs('common/customizable_localization/WJ_real_fief_miaoshi.txt');
 const triggers={
@@ -27,6 +28,7 @@ function realmText(c){
  throw Error('No frozen realm display');
 }
 e=runner({effects:fx,triggers,values:{},primitives:{
+ game_start_date:(c,s,n)=>n.value==='190.1.1',
  always:(c,s,n,p)=>e.resolve(n.value,c,s,p)===true,
  has_trait:(c,s,n)=>(c.traits||[]).includes(n.value),
  has_dead_character_variable:(c,s,n)=>Object.hasOwn(c.dead||{},n.value),

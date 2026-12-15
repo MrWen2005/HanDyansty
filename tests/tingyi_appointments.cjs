@@ -22,20 +22,19 @@ Object.assign(effects,defs('common/scripted_effects/WJ_tingyi_memorial_effects.t
 effects.WJ_ty_reward_broadcast=byName(parse('WJ_ty_reward_broadcast = { save_scope_value_as = { name = appointment_notice value = flag:$RESULT$ } }')).WJ_ty_reward_broadcast;
 effects.WJ_ty_party_appointment_reward=defs('common/scripted_effects/hd_party_effects.txt').WJ_ty_party_appointment_reward;
 effects.hd_party_add_var_effect=defs('common/scripted_effects/hd_party_action_effects.txt').hd_party_add_var_effect;
-for(const name of ['WJ_ty_route_editor_clear','WJ_ty_route_clear','WJ_ty_clear_lobby_choices','WJ_ty_invalidate','WJ_ty_candidates','WJ_ty_add_candidate','WJ_ty_refresh_seats','WJ_ty_commit_success','WJ_ty_close','WJ_ty_clear_draft','WJ_ty_open','WJ_ty_commit','WJ_ty_remove_target','WJ_ty_leave_law','WJ_ty_finish_case','WJ_ty_return_idle'])effects[name]=parentEffects[name];
+for(const name of ['WJ_ty_route_editor_clear','WJ_ty_route_clear','WJ_ty_clear_lobby_choices','WJ_ty_invalidate','WJ_ty_candidates','WJ_ty_add_candidate','WJ_ty_refresh_seats','WJ_ty_read_seats','WJ_ty_commit_success','WJ_ty_note_recent','WJ_ty_close','WJ_ty_clear_draft','WJ_ty_open','WJ_ty_commit','WJ_ty_remove_target','WJ_ty_leave_law','WJ_ty_finish_case','WJ_ty_return_idle'])effects[name]=parentEffects[name];
 Object.assign(effects,defs('common/scripted_effects/WJ_tingyi_removal_effects.txt'));
 effects.WJ_ty_picker_clear=defs('common/scripted_effects/WJ_tingyi_picker_effects.txt').WJ_ty_picker_clear;
 effects.WJ_ty_local_picker_clear=defs('common/scripted_effects/WJ_tingyi_picker_effects.txt').WJ_ty_local_picker_clear;
 const sg={...defs('common/scripted_guis/WJ_tingyi_guis.txt'),...defs('common/scripted_guis/WJ_tingyi_native_picker_guis.txt')};
-const triggers={...defs('common/scripted_triggers/zz_WJ_chinese_coronation_triggers.txt'),...defs('common/scripted_triggers/WJ_court_context_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_memorial_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_appointment_triggers.txt')};
+const triggers={...defs('common/scripted_triggers/WJ_gs_triggers.txt'),...defs('common/scripted_triggers/zz_WJ_chinese_coronation_triggers.txt'),...defs('common/scripted_triggers/WJ_court_context_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_memorial_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_appointment_triggers.txt')};
 Object.assign(triggers,defs('common/scripted_triggers/WJ_chancellor_triggers.txt'));
 triggers.WJ_ty_pinned_merit_allowed=defs('common/scripted_triggers/WJ_ty_official_matters_triggers.txt').WJ_ty_pinned_merit_allowed;
-triggers.WJ_ty_era_emperor_objects_to_case=defs('common/scripted_triggers/WJ_tianjia_era_triggers.txt').WJ_ty_era_emperor_objects_to_case;
 Object.assign(triggers,defs('common/scripted_triggers/WJ_regency_manual_triggers.txt'),defs('common/scripted_triggers/WJ_zhongwai_triggers.txt'));
 const dismissalDefs=defs('common/scripted_triggers/WJ_tingyi_removal_triggers.txt');
 for(const name of ['WJ_ty_removal_can_dismiss_council','WJ_ty_local_official_title','WJ_ty_title_in_private_fief','WJ_ty_accepts_local_succession'])triggers[name]=dismissalDefs[name];
 triggers.WJ_tenure_can_dismiss=defs('common/scripted_triggers/WJ_tenure_triggers.txt').WJ_tenure_can_dismiss;
-const values={...defs('common/script_values/WJ_tingyi_values.txt'),...defs('common/script_values/WJ_tingyi_attitude_values.txt')};
+const values={WJ_ty_manager_index:defs('common/script_values/WJ_ty_new_matters_values.txt').WJ_ty_manager_index,...defs('common/script_values/WJ_tingyi_values.txt'),...defs('common/script_values/WJ_tingyi_attitude_values.txt')};
 values.appointment_timeout_days=c=>c.appointment_timeout_days??0; // Native primitive supplied by the fixture.
 const native='E:/SteamLibrary/steamapps/common/Crusader Kings III/game/';
 const councilDefs=Object.assign({},...['00_council_positions','01_ministry_positions','WJ_ministry_positions'].map(f=>defs('common/council_positions/'+f+'.txt')));
@@ -117,6 +116,7 @@ const external={
  WJ_cp_private_palace_allowed:c=>c.emperor,
  can_employ_court_eunuchs_trigger:(c,s,n,p)=>{assert.equal(arg(n,'CHAR',c,s,p),c);return c.eunuchsAllowed;},
  WJ_ty_execute_valid:(c,s)=>!!c.vars.wj_ty_confirmed&&c.sessionValid&&r.check(triggers.WJ_ty_manager_ready.children,c,s)&&c.score>=r.number(values.WJ_ty_threshold,c,s)&&(c.vars.wj_ty_topic!==3||r.check(triggers.WJ_ty_appointment_valid.children,c,s)),
+ any_in_list:(c,s,n,p)=>(c.lists?.[one(n,'variable').value]||[]).some(item=>r.check(n.children.filter(x=>x.key!=='variable'),item,{...s,prev:c},p)),
  is_target_in_variable_list:(c,s,n,p)=>(c.lists?.[arg(n,'name',c,s,p)]||[]).includes(arg(n,'target',c,s,p)),
  is_close_family_of:(c,s,n,p)=>c.friends.includes(r.resolve(n.value,c,s,p)),
  is_at_war_with:(c,s,n,p)=>(c.wars||[]).includes(r.resolve(n.value,c,s,p)),
@@ -749,14 +749,24 @@ test('real native job restrictions remain, without a personal relationship requi
  }
   const w=world();localAide(w,true);w.target.is_ai=false;assert(candidate(w));review(w);commit(w);assert(w.s.wj_ty_appointment_success,'native player merit alternative needs no friendship');
 });
-test('failed title transaction, assignment, missing on_get, or native promotion cannot report success',()=>{
- for(const mode of ['title','refuse','removed','missing_get','court_transfer']){
+test('failed title transaction, assignment or native promotion cannot report success',()=>{
+ for(const mode of ['title','refuse','removed','court_transfer']){
    const w=world(2,true);if(mode==='missing_get'){w.target.is_ruler=false;w.target.is_landed=false;}else localAide(w,true);review(w);
   if(mode==='move')w.s.failMove=true;if(mode==='title')w.s.failTransfer='granted';if(mode==='refuse')w.s.failAssign='before';if(mode==='removed')w.s.failAssign='after_destination';if(mode==='missing_get')w.s.deferGet=true;if(mode==='court_transfer')w.s.failTransfer='appointment';
   commit(w);assert.equal(w.s.wj_ty_appointment_success,false,mode);assert.equal(w.op.vars.wj_ty_appointment_failed,1,mode);
   assert(!w.op.vars.wj_ty_appointment_snapshot,'failed native work is not replayed');
   if(mode==='missing_get'){assert.equal(w.target.council_task.owner,w.emp);assert.notEqual(w.target['title:'+titles[2]].holder,w.target,'seat alone is not success');}
   if(mode==='court_transfer'){assert(w.target['title:'+titles[2]].holder===w.old);assert.notEqual(w.target.council_task.owner,w.emp,'a rejected direct transfer cannot appoint');}
+ }
+});
+test('a reviewed courtier seat reconciles a missing on_get title grant, but a refused grant still fails',()=>{
+ for(const fail of [false,true]){
+  const w=world(2,true);w.target.is_ruler=false;w.target.is_landed=false;review(w);w.s.deferGet=true;
+  if(fail)w.s.failTransfer='appointment';
+  commit(w);assert.equal(w.s.wj_ty_appointment_success,!fail);
+  assert.equal(w.target['title:'+titles[2]].holder===w.target,!fail);
+  assert.equal(w.target.council_task.owner,w.emp);
+  if(fail)assert.equal(w.op.vars.wj_ty_appointment_failed,1);
  }
 });
 test('vacant council with an existing office title still uses the native handover',()=>{const w=world();giveTitle(w.target['title:'+titles[2]],w.regent);assert(candidate(w));commit(w);assert(w.s.wj_ty_appointment_success);});

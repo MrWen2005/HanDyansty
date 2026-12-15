@@ -1,0 +1,47 @@
+﻿wj_coup_dismissal_helper = {
+ contribution_type = success_chance
+ contribution = {
+  if = { limit = { exists = scope:scheme scope:scheme ?= { exists = var:wp_guard var:wp_guard ?= prev } }
+   value = prowess add = martial divide = 8
+  }
+  else_if = { limit = { exists = scope:scheme scope:scheme ?= { exists = var:wp_reader var:wp_reader ?= prev } }
+   value = diplomacy multiply = 3 add = learning divide = 16
+  }
+  else = { value = intrigue multiply = 2 add = stewardship add = diplomacy divide = 16 }
+  floor = yes
+  max = 5
+  if = { limit = { OR = { has_court_position = favored_minister_court_position has_court_position = chief_eunuch_court_position } } add = 1 }
+ }
+}
+
+wj_coup_sortie_helper = {
+ contribution_type = success_chance
+ contribution = {
+  if = { limit = { exists = scope:scheme scope:scheme ?= { exists = var:wp_guard var:wp_guard ?= prev } }
+   value = prowess add = martial divide = 8
+  }
+  else_if = { limit = { exists = scope:scheme scope:scheme ?= { exists = var:wp_reader var:wp_reader ?= prev } }
+   value = diplomacy multiply = 3 add = learning divide = 16
+  }
+  else = { value = martial multiply = 2 add = diplomacy add = prowess divide = 16 }
+  floor = yes
+  max = 5
+  if = { limit = { has_court_position = WJ_dasima_court_position } add = 1 }
+ }
+}
+
+wj_coup_audience_helper = {
+ contribution_type = success_chance
+ contribution = {
+  if = { limit = { exists = scope:scheme scope:scheme ?= { exists = var:wp_guard var:wp_guard ?= prev } }
+   value = prowess add = martial divide = 8
+  }
+  else_if = { limit = { exists = scope:scheme scope:scheme ?= { exists = var:wp_reader var:wp_reader ?= prev } }
+   value = diplomacy multiply = 3 add = learning divide = 16
+  }
+  else = { value = diplomacy multiply = 2 add = intrigue add = learning divide = 16 }
+  floor = yes
+  max = 5
+  if = { limit = { OR = { has_court_position = chief_eunuch_court_position has_court_position = favored_minister_court_position } } add = 1 }
+ }
+}

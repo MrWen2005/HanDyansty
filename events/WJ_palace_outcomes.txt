@@ -1,0 +1,242 @@
+﻿namespace = wj_plot
+
+wj_plot.0121 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 121 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 121 } }
+ title = wj_plot.0121.t
+ desc = {
+  desc = wj_plot.0121.desc
+  triggered_desc = { trigger = { exists = scope:wp_second scope:wp_second ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0121.second }
+  triggered_desc = { trigger = { exists = scope:wp_scribe scope:wp_scribe ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0121.scribe }
+ }
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0121.a }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 121 wj_plot_revealing = yes }
+   set_variable = { name = wp_reveal value = 124 } trigger_event = { id = wj_plot.0124 days = 1 }
+  }
+  else = { wj_plot_interrupt = { STAGE = 121 } }
+ }
+}
+
+wj_plot.0124 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 124 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 124 } }
+ title = wj_plot.0124.t
+ desc = {
+  desc = wj_plot.0124.desc
+  triggered_desc = { trigger = { scope:wp_risk = 1 } desc = wj_plot.0124.signed }
+  triggered_desc = { trigger = { exists = scope:wp_friend scope:wp_friend ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0124.friend }
+  triggered_desc = { trigger = { exists = scope:wp_scribe scope:wp_scribe ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0124.ally }
+  triggered_desc = { trigger = { exists = scope:wp_won } desc = wj_plot.0124.won }
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_won } } desc = wj_plot.0124.lost }
+ }
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0124.yes trigger = { exists = scope:wp_won } custom_tooltip = wp_win_tt }
+ option = { name = wj_plot.0124.no trigger = { NOT = { exists = scope:wp_won } } }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 124 wj_plot_revealing = yes }
+   if = { limit = { exists = scope:wp_won } remove_variable = wp_reveal wj_plot_remove = yes }
+   else = { set_variable = { name = wp_reveal value = 126 } trigger_event = { id = wj_plot.0126 days = 1 } }
+  }
+  else = { wj_plot_interrupt = { STAGE = 124 } }
+ }
+}
+
+wj_plot.0126 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 126 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 126 } }
+ title = wj_plot.0126.t
+ desc = {
+  desc = wj_plot.0126.desc
+  triggered_desc = { trigger = { scope:wp_count > 0 } desc = wj_plot.0126.roster }
+  triggered_desc = { trigger = { scope:wp_count = 0 } desc = wj_plot.0126.alone }
+  triggered_desc = { trigger = { scope:wp_risk = 0 } desc = wj_plot.0126.risk0 }
+  triggered_desc = { trigger = { scope:wp_risk = 1 } desc = wj_plot.0126.risk1 }
+ }
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = worry }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0126.reply0 trigger = { scope:wp_risk = 0 } custom_tooltip = wp_risk_0 }
+ option = { name = wj_plot.0126.reply1 trigger = { scope:wp_risk = 1 } custom_tooltip = wp_risk_1 }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 126 wj_plot_revealing = yes }
+   remove_variable = wp_reveal wj_plot_sentence = yes
+  }
+  else = { wj_plot_interrupt = { STAGE = 126 } }
+ }
+}
+
+wj_plot.0221 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 221 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 221 } }
+ title = wj_plot.0221.t
+ desc = {
+  desc = wj_plot.0221.desc
+  triggered_desc = { trigger = { exists = scope:wp_reader scope:wp_reader ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0221.reader }
+  triggered_desc = { trigger = { exists = scope:wp_guard scope:wp_guard ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0221.guard }
+ }
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0221.a }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 221 wj_plot_revealing = yes }
+   set_variable = { name = wp_reveal value = 224 } trigger_event = { id = wj_plot.0224 days = 1 }
+  }
+  else = { wj_plot_interrupt = { STAGE = 221 } }
+ }
+}
+
+wj_plot.0224 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 224 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 224 } }
+ title = wj_plot.0224.t
+ desc = {
+  desc = wj_plot.0224.desc
+  triggered_desc = { trigger = { NOT = { AND = { exists = scope:wp_reader scope:wp_reader ?= { is_alive = yes is_imprisoned = no } } } } desc = wj_plot.0224.self }
+  triggered_desc = { trigger = { exists = scope:wp_friend scope:wp_friend ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0224.friend }
+  triggered_desc = { trigger = { exists = scope:wp_reader scope:wp_reader ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0224.ally }
+  triggered_desc = { trigger = { exists = scope:wp_won } desc = wj_plot.0224.won }
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_won } } desc = wj_plot.0224.lost }
+ }
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0224.yes trigger = { exists = scope:wp_won } custom_tooltip = wp_win_tt }
+ option = { name = wj_plot.0224.no trigger = { NOT = { exists = scope:wp_won } } }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 224 wj_plot_revealing = yes }
+   if = { limit = { exists = scope:wp_won } remove_variable = wp_reveal wj_plot_remove = yes }
+   else = { set_variable = { name = wp_reveal value = 226 } trigger_event = { id = wj_plot.0226 days = 1 } }
+  }
+  else = { wj_plot_interrupt = { STAGE = 224 } }
+ }
+}
+
+wj_plot.0226 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 226 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 226 } }
+ title = wj_plot.0226.t
+ desc = {
+  desc = wj_plot.0226.desc
+  triggered_desc = { trigger = { scope:wp_count > 0 } desc = wj_plot.0226.roster }
+  triggered_desc = { trigger = { scope:wp_count = 0 } desc = wj_plot.0226.alone }
+  triggered_desc = { trigger = { scope:wp_risk = 1 } desc = wj_plot.0226.risk1 }
+  triggered_desc = { trigger = { scope:wp_risk = 2 } desc = wj_plot.0226.risk2 }
+  triggered_desc = { trigger = { scope:wp_risk = 3 } desc = wj_plot.0226.risk3 }
+ }
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = worry }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0226.reply1 trigger = { scope:wp_risk = 1 } custom_tooltip = wp_risk_1 }
+ option = { name = wj_plot.0226.reply2 trigger = { scope:wp_risk = 2 } custom_tooltip = wp_risk_2 }
+ option = { name = wj_plot.0226.reply3 trigger = { scope:wp_risk = 3 } custom_tooltip = wp_risk_3 }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 226 wj_plot_revealing = yes }
+   remove_variable = wp_reveal wj_plot_sentence = yes
+  }
+  else = { wj_plot_interrupt = { STAGE = 226 } }
+ }
+}
+
+wj_plot.0321 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 321 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 321 } }
+ title = wj_plot.0321.t
+ desc = {
+  desc = wj_plot.0321.desc
+  triggered_desc = { trigger = { exists = scope:wp_promise scope:wp_promise ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0321.promise }
+  triggered_desc = { trigger = { exists = scope:wp_witness scope:wp_witness ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0321.witness }
+  triggered_desc = { trigger = { exists = scope:wp_honor } desc = wj_plot.0321.honor }
+ }
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0321.a }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 321 wj_plot_revealing = yes }
+   set_variable = { name = wp_reveal value = 324 } trigger_event = { id = wj_plot.0324 days = 1 }
+  }
+  else = { wj_plot_interrupt = { STAGE = 321 } }
+ }
+}
+
+wj_plot.0324 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 324 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 324 } }
+ title = wj_plot.0324.t
+ desc = {
+  desc = wj_plot.0324.desc
+  triggered_desc = { trigger = { exists = scope:wp_promise scope:wp_promise ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0324.promise }
+  triggered_desc = { trigger = { exists = scope:wp_friend scope:wp_friend ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0324.friend }
+  triggered_desc = { trigger = { exists = scope:wp_witness scope:wp_witness ?= { is_alive = yes is_imprisoned = no } } desc = wj_plot.0324.ally }
+  triggered_desc = { trigger = { exists = scope:wp_won } desc = wj_plot.0324.won }
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_won } } desc = wj_plot.0324.lost }
+ }
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0324.yes trigger = { exists = scope:wp_won } custom_tooltip = wp_win_tt }
+ option = { name = wj_plot.0324.no trigger = { NOT = { exists = scope:wp_won } } }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 324 wj_plot_revealing = yes }
+   if = { limit = { exists = scope:wp_won } remove_variable = wp_reveal wj_plot_remove = yes }
+   else = { set_variable = { name = wp_reveal value = 326 } trigger_event = { id = wj_plot.0326 days = 1 } }
+  }
+  else = { wj_plot_interrupt = { STAGE = 324 } }
+ }
+}
+
+wj_plot.0326 = {
+ type = character_event
+ trigger = { exists = var:wp_reveal var:wp_reveal ?= 326 wj_plot_revealing = yes }
+ on_trigger_fail = { wj_plot_interrupt = { STAGE = 326 } }
+ title = wj_plot.0326.t
+ desc = {
+  desc = wj_plot.0326.desc
+  triggered_desc = { trigger = { scope:wp_count > 0 } desc = wj_plot.0326.roster }
+  triggered_desc = { trigger = { scope:wp_count = 0 } desc = wj_plot.0326.alone }
+  triggered_desc = { trigger = { scope:wp_risk = 1 } desc = wj_plot.0326.risk1 }
+ }
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = worry }
+ right_portrait = { character = scope:wp_lord trigger = { exists = scope:wp_lord } }
+ option = { name = wj_plot.0326.reply1 trigger = { scope:wp_risk = 1 } custom_tooltip = wp_risk_1 }
+ after = {
+  if = {
+   limit = { exists = var:wp_reveal var:wp_reveal ?= 326 wj_plot_revealing = yes }
+   remove_variable = wp_reveal wj_plot_sentence = yes
+  }
+  else = { wj_plot_interrupt = { STAGE = 326 } }
+ }
+}

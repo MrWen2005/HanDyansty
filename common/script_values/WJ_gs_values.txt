@@ -1,0 +1,374 @@
+﻿WJ_gs_left = { value = 0 if = { limit = { has_variable = wj_gs_until } value = var:wj_gs_until subtract = current_date min = 0 } }
+WJ_gs_fraction = { value = var:wj_gs_score divide = var:wj_gs_threshold min = 0 max = 1 }
+WJ_gs_short = { value = var:wj_gs_threshold subtract = var:wj_gs_score min = 0 }
+WJ_gs_grade = { value = 0
+ if = { limit = { scope:wj_gs_raw >= 75 } value = 1 }
+ else_if = { limit = { scope:wj_gs_raw >= 25 } value = 0.5 }
+ else_if = { limit = { scope:wj_gs_raw <= -75 } value = -1 }
+ else_if = { limit = { scope:wj_gs_raw <= -25 } value = -0.5 }
+}
+
+WJ_gs_small = { value = 75 if = { limit = { exists = var:wj_gs_lobby var:wj_gs_lobby = { is_ai = no } } value = 150 } }
+WJ_gs_large = { value = 100 if = { limit = { exists = var:wj_gs_lobby var:wj_gs_lobby = { is_ai = no } } value = 200 } }
+WJ_gs_gain = {
+ value = 0
+ if = { limit = { OR = { has_variable = wj_gs_gold has_variable = wj_gs_treasury } } add = 30 }
+ if = { limit = { has_variable = wj_gs_prestige } add = 20 }
+ if = { limit = { has_variable = wj_gs_influence } add = 20 }
+ if = { limit = { OR = { has_variable = wj_gs_hook has_variable = wj_gs_weak } } add = 150 }
+}
+WJ_gs_delta = { value = WJ_gs_gain multiply = var:wj_gs_dir }
+WJ_gs_forecast = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  value = var:wj_gs_view.var:wj_gs_score
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_0 var:wj_gs_view.var:wj_gs_voter_0 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_0 subtract = var:wj_gs_view.var:wj_gs_stance_0 multiply = var:wj_gs_view.var:wj_gs_weight_0 }
+  }
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_1 var:wj_gs_view.var:wj_gs_voter_1 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_1 subtract = var:wj_gs_view.var:wj_gs_stance_1 multiply = var:wj_gs_view.var:wj_gs_weight_1 }
+  }
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_2 var:wj_gs_view.var:wj_gs_voter_2 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_2 subtract = var:wj_gs_view.var:wj_gs_stance_2 multiply = var:wj_gs_view.var:wj_gs_weight_2 }
+  }
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_3 var:wj_gs_view.var:wj_gs_voter_3 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_3 subtract = var:wj_gs_view.var:wj_gs_stance_3 multiply = var:wj_gs_view.var:wj_gs_weight_3 }
+  }
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_4 var:wj_gs_view.var:wj_gs_voter_4 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_4 subtract = var:wj_gs_view.var:wj_gs_stance_4 multiply = var:wj_gs_view.var:wj_gs_weight_4 }
+  }
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_5 var:wj_gs_view.var:wj_gs_voter_5 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_5 subtract = var:wj_gs_view.var:wj_gs_stance_5 multiply = var:wj_gs_view.var:wj_gs_weight_5 }
+  }
+  if = { limit = { AND = { exists = var:wj_gs_view.var:wj_gs_voter_6 var:wj_gs_view.var:wj_gs_voter_6 = var:wj_gs_lobby } }
+   add = { value = WJ_gs_new_6 subtract = var:wj_gs_view.var:wj_gs_stance_6 multiply = var:wj_gs_view.var:wj_gs_weight_6 }
+  }
+ }
+}
+WJ_gs_new_0 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_0 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_0 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_0 multiply = var:wj_gs_view.var:wj_gs_weight_0
+ }
+}
+WJ_gs_new_1 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_1 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_1 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_1 multiply = var:wj_gs_view.var:wj_gs_weight_1
+ }
+}
+WJ_gs_new_2 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_2 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_2 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_2 multiply = var:wj_gs_view.var:wj_gs_weight_2
+ }
+}
+WJ_gs_new_3 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_3 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_3 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_3 multiply = var:wj_gs_view.var:wj_gs_weight_3
+ }
+}
+WJ_gs_new_4 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_4 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_4 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_4 multiply = var:wj_gs_view.var:wj_gs_weight_4
+ }
+}
+WJ_gs_new_5 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_5 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_5 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_5 multiply = var:wj_gs_view.var:wj_gs_weight_5
+ }
+}
+WJ_gs_new_6 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_lobby exists = var:wj_gs_view }
+  if = { limit = { var:wj_gs_lobby = { is_ai = no } } value = var:wj_gs_dir multiply = 0.5 }
+  else = {
+   value = WJ_gs_raw_after_6 save_temporary_value_as = wj_gs_raw
+   value = WJ_gs_grade
+  }
+ }
+}
+WJ_gs_new_points_6 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view }
+  value = WJ_gs_new_6 multiply = var:wj_gs_view.var:wj_gs_weight_6
+ }
+}
+
+WJ_gs_count = { value = 0 title:h_china = { every_in_list = { variable = wj_gs_cases add = 1 } } }
+WJ_gs_related_count = {
+ value = 0 save_temporary_scope_as = wj_gs_viewer
+ title:h_china = { every_in_list = { variable = wj_gs_cases limit = { is_target_in_variable_list = { name = wj_gs_involved target = scope:wj_gs_viewer } } add = 1 } }
+}
+WJ_gs_nearest = {
+ value = 30 title:h_china = { every_in_list = { variable = wj_gs_cases max = WJ_gs_left } }
+}
+WJ_gs_mine = {
+ value = -2
+ if = { limit = { AND = { exists = var:wj_gs_voter_0 var:wj_gs_voter_0 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_0 } value = var:wj_gs_stance_0 } }
+ if = { limit = { AND = { exists = var:wj_gs_voter_1 var:wj_gs_voter_1 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_1 } value = var:wj_gs_stance_1 } }
+ if = { limit = { AND = { exists = var:wj_gs_voter_2 var:wj_gs_voter_2 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_2 } value = var:wj_gs_stance_2 } }
+ if = { limit = { AND = { exists = var:wj_gs_voter_3 var:wj_gs_voter_3 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_3 } value = var:wj_gs_stance_3 } }
+ if = { limit = { AND = { exists = var:wj_gs_voter_4 var:wj_gs_voter_4 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_4 } value = var:wj_gs_stance_4 } }
+ if = { limit = { AND = { exists = var:wj_gs_voter_5 var:wj_gs_voter_5 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_5 } value = var:wj_gs_stance_5 } }
+ if = { limit = { AND = { exists = var:wj_gs_voter_6 var:wj_gs_voter_6 = scope:wj_gs_viewer } } value = -1.5 if = { limit = { has_variable = wj_gs_vote_6 } value = var:wj_gs_stance_6 } }
+}
+WJ_gs_mine_view = { value = -2 save_temporary_scope_as = wj_gs_viewer var:wj_gs_view ?= { value = WJ_gs_mine } }
+WJ_gs_chair = { value = 0
+ if = { limit = { var:wj_gs_manager = 0 } value = var:wj_gs_stance_0 }
+ if = { limit = { var:wj_gs_manager = 1 } value = var:wj_gs_stance_1 }
+ if = { limit = { var:wj_gs_manager = 2 } value = var:wj_gs_stance_2 }
+ if = { limit = { var:wj_gs_manager = 3 } value = var:wj_gs_stance_3 }
+ if = { limit = { var:wj_gs_manager = 4 } value = var:wj_gs_stance_4 }
+ if = { limit = { var:wj_gs_manager = 5 } value = var:wj_gs_stance_5 }
+ if = { limit = { var:wj_gs_manager = 6 } value = var:wj_gs_stance_6 }
+}
+
+WJ_gs_permission_preview = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  if = { limit = { var:wj_gs_view = { has_variable = wj_gs_permitted } } value = 1 }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 0 AND = { exists = var:wj_gs_view.var:wj_gs_voter_0 var:wj_gs_view.var:wj_gs_voter_0 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_0 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 1 AND = { exists = var:wj_gs_view.var:wj_gs_voter_1 var:wj_gs_view.var:wj_gs_voter_1 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_1 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 2 AND = { exists = var:wj_gs_view.var:wj_gs_voter_2 var:wj_gs_view.var:wj_gs_voter_2 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_2 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 3 AND = { exists = var:wj_gs_view.var:wj_gs_voter_3 var:wj_gs_view.var:wj_gs_voter_3 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_3 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 4 AND = { exists = var:wj_gs_view.var:wj_gs_voter_4 var:wj_gs_view.var:wj_gs_voter_4 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_4 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 5 AND = { exists = var:wj_gs_view.var:wj_gs_voter_5 var:wj_gs_view.var:wj_gs_voter_5 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_5 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+  if = { limit = { var:wj_gs_view.var:wj_gs_manager = 6 AND = { exists = var:wj_gs_view.var:wj_gs_voter_6 var:wj_gs_view.var:wj_gs_voter_6 = var:wj_gs_lobby } }
+   value = 0
+   if = { limit = { WJ_gs_new_6 >= var:wj_gs_view.var:wj_gs_gate } value = 1 }
+  }
+ }
+}
+
+WJ_gs_raw_after_0 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_0 add = WJ_gs_delta
+ }
+}
+WJ_gs_raw_after_1 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_1 add = WJ_gs_delta
+ }
+}
+WJ_gs_raw_after_2 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_2 add = WJ_gs_delta
+ }
+}
+WJ_gs_raw_after_3 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_3 add = WJ_gs_delta
+ }
+}
+WJ_gs_raw_after_4 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_4 add = WJ_gs_delta
+ }
+}
+WJ_gs_raw_after_5 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_5 add = WJ_gs_delta
+ }
+}
+WJ_gs_raw_after_6 = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_view exists = var:wj_gs_lobby }
+  value = var:wj_gs_view.var:wj_gs_raw_6 add = WJ_gs_delta
+ }
+}
+
+WJ_gs_total_before_recent = { value = var:wj_gs_score if = { limit = { has_variable = wj_gs_recent } subtract = var:wj_gs_recent } }
+WJ_gs_max = {
+ value = 0
+ add = var:wj_gs_weight_0
+ add = var:wj_gs_weight_1
+ add = var:wj_gs_weight_2
+ add = var:wj_gs_weight_3
+ add = var:wj_gs_weight_4
+ add = var:wj_gs_weight_5
+ add = var:wj_gs_weight_6
+}
+
+WJ_gs_my_vote_weight = {
+ value = 0
+ if = { limit = { exists = var:wj_gs_voter_0 var:wj_gs_voter_0 = scope:wj_gs_viewer } add = var:wj_gs_weight_0 }
+ if = { limit = { exists = var:wj_gs_voter_1 var:wj_gs_voter_1 = scope:wj_gs_viewer } add = var:wj_gs_weight_1 }
+ if = { limit = { exists = var:wj_gs_voter_2 var:wj_gs_voter_2 = scope:wj_gs_viewer } add = var:wj_gs_weight_2 }
+ if = { limit = { exists = var:wj_gs_voter_3 var:wj_gs_voter_3 = scope:wj_gs_viewer } add = var:wj_gs_weight_3 }
+ if = { limit = { exists = var:wj_gs_voter_4 var:wj_gs_voter_4 = scope:wj_gs_viewer } add = var:wj_gs_weight_4 }
+ if = { limit = { exists = var:wj_gs_voter_5 var:wj_gs_voter_5 = scope:wj_gs_viewer } add = var:wj_gs_weight_5 }
+ if = { limit = { exists = var:wj_gs_voter_6 var:wj_gs_voter_6 = scope:wj_gs_viewer } add = var:wj_gs_weight_6 }
+}
+WJ_gs_without_my_votes = {
+ value = var:wj_gs_score
+ if = { limit = { exists = var:wj_gs_voter_0 var:wj_gs_voter_0 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_0 }
+ if = { limit = { exists = var:wj_gs_voter_1 var:wj_gs_voter_1 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_1 }
+ if = { limit = { exists = var:wj_gs_voter_2 var:wj_gs_voter_2 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_2 }
+ if = { limit = { exists = var:wj_gs_voter_3 var:wj_gs_voter_3 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_3 }
+ if = { limit = { exists = var:wj_gs_voter_4 var:wj_gs_voter_4 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_4 }
+ if = { limit = { exists = var:wj_gs_voter_5 var:wj_gs_voter_5 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_5 }
+ if = { limit = { exists = var:wj_gs_voter_6 var:wj_gs_voter_6 = scope:wj_gs_viewer } subtract = var:wj_gs_contribution_6 }
+}
+
+WJ_gs_vote_after_0 = {
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= { value = WJ_gs_my_vote_weight multiply = 1 add = WJ_gs_without_my_votes }
+}
+WJ_gs_gate_after_0 = {
+ value = 0
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= {
+  if = { limit = { exists = var:wj_gs_chair_voice var:wj_gs_chair_voice = scope:wj_gs_viewer }
+   if = { limit = { var:wj_gs_gate <= 1 } value = 1 }
+  }
+  else_if = { limit = { has_variable = wj_gs_permitted } value = 1 }
+ }
+}
+
+WJ_gs_vote_after_1 = {
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= { value = WJ_gs_my_vote_weight multiply = 0.5 add = WJ_gs_without_my_votes }
+}
+WJ_gs_gate_after_1 = {
+ value = 0
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= {
+  if = { limit = { exists = var:wj_gs_chair_voice var:wj_gs_chair_voice = scope:wj_gs_viewer }
+   if = { limit = { var:wj_gs_gate <= 0.5 } value = 1 }
+  }
+  else_if = { limit = { has_variable = wj_gs_permitted } value = 1 }
+ }
+}
+
+WJ_gs_vote_after_2 = {
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= { value = WJ_gs_my_vote_weight multiply = 0 add = WJ_gs_without_my_votes }
+}
+WJ_gs_gate_after_2 = {
+ value = 0
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= {
+  if = { limit = { exists = var:wj_gs_chair_voice var:wj_gs_chair_voice = scope:wj_gs_viewer }
+   if = { limit = { var:wj_gs_gate <= 0 } value = 1 }
+  }
+  else_if = { limit = { has_variable = wj_gs_permitted } value = 1 }
+ }
+}
+
+WJ_gs_vote_after_3 = {
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= { value = WJ_gs_my_vote_weight multiply = -0.5 add = WJ_gs_without_my_votes }
+}
+WJ_gs_gate_after_3 = {
+ value = 0
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= {
+  if = { limit = { exists = var:wj_gs_chair_voice var:wj_gs_chair_voice = scope:wj_gs_viewer }
+   if = { limit = { var:wj_gs_gate <= -0.5 } value = 1 }
+  }
+  else_if = { limit = { has_variable = wj_gs_permitted } value = 1 }
+ }
+}
+
+WJ_gs_vote_after_4 = {
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= { value = WJ_gs_my_vote_weight multiply = -1 add = WJ_gs_without_my_votes }
+}
+WJ_gs_gate_after_4 = {
+ value = 0
+ save_temporary_scope_as = wj_gs_viewer
+ var:wj_gs_view ?= {
+  if = { limit = { exists = var:wj_gs_chair_voice var:wj_gs_chair_voice = scope:wj_gs_viewer }
+   if = { limit = { var:wj_gs_gate <= -1 } value = 1 }
+  }
+  else_if = { limit = { has_variable = wj_gs_permitted } value = 1 }
+ }
+}

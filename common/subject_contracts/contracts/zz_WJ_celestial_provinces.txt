@@ -21,7 +21,7 @@ celestial_provinces = {
 	obligation_levels = {
 		celestial_province_standard = {
 			default = yes
-			is_valid = { WJ_ty_route_native_0 = yes }
+			# 默认档须始终有效。改回基本编制的限制由廷议和改约交互检查。
 			position = { 0 0 }
 			icon = "gfx/interface/icons/celestial_administration_types/icon_standard_administration.dds"
 			gui_tags = { civilian }

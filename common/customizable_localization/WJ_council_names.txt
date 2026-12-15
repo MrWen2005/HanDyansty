@@ -15,6 +15,7 @@ WJ_CouncilName_chancellor = {
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_justice has_council_position = minister_justice } localization_key = WJ_council_tingwei_chancellor }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_works has_council_position = minister_works } localization_key = WJ_council_taipu_chancellor }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_revenue has_council_position = councillor_steward } localization_key = WJ_council_dasinong_chancellor }
+ text = { trigger = { WJ_council_shangshutai_trigger = yes } localization_key = WJ_council_shangshutai_chancellor }
  
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_kingdom } localization_key = WJ_council_province_chancellor }
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_duchy } localization_key = WJ_council_commandery_chancellor }
@@ -37,6 +38,7 @@ WJ_CouncilName_steward = {
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_justice has_council_position = minister_justice } localization_key = WJ_council_tingwei_steward }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_works has_council_position = minister_works } localization_key = WJ_council_taipu_steward }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_revenue has_council_position = councillor_steward } localization_key = WJ_council_dasinong_steward }
+ text = { trigger = { WJ_council_shangshutai_trigger = yes } localization_key = WJ_council_shangshutai_steward }
  
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_kingdom } localization_key = WJ_council_province_steward }
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_duchy } localization_key = WJ_council_commandery_steward }
@@ -59,6 +61,7 @@ WJ_CouncilName_marshal = {
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_justice has_council_position = minister_justice } localization_key = WJ_council_tingwei_marshal }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_works has_council_position = minister_works } localization_key = WJ_council_taipu_marshal }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_revenue has_council_position = councillor_steward } localization_key = WJ_council_dasinong_marshal }
+ text = { trigger = { WJ_council_shangshutai_trigger = yes } localization_key = WJ_council_shangshutai_marshal }
  
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_kingdom } localization_key = WJ_council_province_marshal }
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_duchy } localization_key = WJ_council_commandery_marshal }
@@ -81,6 +84,7 @@ WJ_CouncilName_spymaster = {
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_justice has_council_position = minister_justice } localization_key = WJ_council_tingwei_spymaster }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_works has_council_position = minister_works } localization_key = WJ_council_taipu_spymaster }
  text = { trigger = { government_has_flag = government_is_celestial has_title = title:e_minister_of_revenue has_council_position = councillor_steward } localization_key = WJ_council_dasinong_spymaster }
+ text = { trigger = { WJ_council_shangshutai_trigger = yes } localization_key = WJ_council_shangshutai_spymaster }
  
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_kingdom } localization_key = WJ_council_province_spymaster }
  text = { trigger = { government_has_flag = government_is_celestial WJ_council_local_ruler_trigger = yes highest_held_title_tier = tier_duchy } localization_key = WJ_council_commandery_spymaster }

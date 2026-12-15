@@ -71,16 +71,23 @@ WJ_royal_install_grandson = { }
 # Freeze the actual kinship style before clearing the living crown-heir identity.
 WJ_prince_prepare_shihao = {
  save_scope_as = Taizi
- var:WJ_royal_patron = {
+ clear_saved_scope = HuangDi
+ clear_saved_scope = wj_prince_patron
+ clear_saved_scope = wj_prince_realm
+ clear_saved_scope = wj_prince_style_label
+ var:WJ_royal_patron ?= {
   save_scope_as = HuangDi
   save_scope_as = wj_prince_patron
-  primary_title = { save_scope_as = wj_prince_realm }
+  primary_title ?= { save_scope_as = wj_prince_realm }
  }
  WJ_prince_freeze_style = yes
- scope:wj_prince_patron = {
-  if = { limit = { scope:Taizi = { is_adult = yes } } trigger_event = { id = ZongWang_ShiHao.020 days = 1 } }
-  else = { trigger_event = { id = ZongWang_ShiHao.021 days = 1 } }
+ # The living ruler carries the case like WJ_peer.102. The deceased also retains
+ # a one-day delivery if the original court disappears. First delivery wins.
+ scope:wj_prince_patron ?= {
+  trigger_event = { on_action = WJ_royal_store_dead_crown_prince days = 1 }
  }
+ trigger_event = { on_action = WJ_royal_store_dead_crown_prince days = 1 }
+ debug_log = "WJ_PRINCE_MEMORIAL QUEUED"
 }
 WJ_prince_freeze_style = {
  # Same native first-name record as custom era and temple names.
@@ -88,10 +95,27 @@ WJ_prince_freeze_style = {
   location = scope:Taizi.location culture = scope:Taizi.culture rite = scope:Taizi.rite
   dynasty = none gender = male age = 30 save_scope_as = wj_prince_style_label
  }
- scope:wj_prince_style_label = {
-  change_first_name = WJ_prince_style_input
+ scope:wj_prince_style_label ?= {
+  # One record: kinship suffix in the first name, original country in the nickname.
+  if = { limit = { exists = scope:wj_prince_realm exists = scope:wj_prince_patron }
+   change_first_name = WJ_prince_rank_input
+   set_variable = { name = wj_realm_source_title value = scope:wj_prince_realm }
+   set_variable = { name = wj_realm_source_is_fief value = 0 }
+   give_nickname = WJ_realm_frozen_name
+  }
+  else = { change_first_name = WJ_prince_style_input }
   death = natural
  }
+}
+# Called inside the explicit deceased scope only. Never recreate kinship under a later ruler.
+WJ_prince_store_dead_identity = {
+ if = { limit = { exists = scope:wj_prince_style_label }
+  set_dead_character_variable = { name = wj_prince_style_label value = scope:wj_prince_style_label years = 10000 }
+  scope:wj_prince_style_label = { WJ_memorial_keep_label = yes }
+ }
+ else = { debug_log = "WJ_PRINCE_MEMORIAL LABEL_MISSING" }
+ add_trait = WJ_prince_memorial_trait
+ debug_log = "WJ_PRINCE_MEMORIAL STORED"
 }
 WJ_prince_open_shihao = {
  # The original IDs also accept callbacks already queued before this change.
@@ -107,11 +131,6 @@ WJ_prince_open_shihao = {
  clear_saved_scope = wj_peer_shihao_code
  clear_saved_scope = wj_prince_custom_label
  if = { limit = { NOT = { exists = scope:wj_prince_realm } } primary_title = { save_scope_as = wj_prince_realm } }
- if = { limit = { NOT = { scope:Taizi = { has_dead_character_variable = wj_prince_style_label } } }
-  if = { limit = { NOT = { exists = scope:wj_prince_style_label } } WJ_prince_freeze_style = yes }
-  scope:Taizi = { set_dead_character_variable = { name = wj_prince_style_label value = scope:wj_prince_style_label years = 10000 } }
-  scope:wj_prince_style_label = { make_unprunable = yes }
- }
  if = { limit = { WJ_peer_shihao_valid = yes } trigger_event = WJ_peer.104 }
 }
 WJ_prince_nominate_custom_shihao = {
@@ -138,7 +157,7 @@ WJ_prince_record_shihao = {
   set_dead_character_variable = { name = wj_prince_shihao value = $CODE$ years = 10000 }
   if = { limit = { $CODE$ = 35 }
    set_dead_character_variable = { name = wj_prince_custom_label value = scope:wj_prince_custom_label years = 10000 }
-   scope:wj_prince_custom_label = { make_unprunable = yes }
+   scope:wj_prince_custom_label = { WJ_memorial_keep_label = yes }
   }
   give_nickname = WJ_prince_shihao
  }

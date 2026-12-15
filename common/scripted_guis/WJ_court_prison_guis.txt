@@ -36,7 +36,7 @@ WJ_prison_gui_batch_confirmation_visible = {
    exists = var:wj_prison_pending_officer
    var:wj_prison_pending_officer = title:e_minister_of_justice.holder
    exists = var:wj_prison_pending_order
-   OR = { var:wj_prison_pending_order = 4 var:wj_prison_pending_order = 5 }
+   var:wj_prison_pending_order >= 2 var:wj_prison_pending_order <= 5
   }
  }
 }
@@ -118,9 +118,9 @@ WJ_prison_gui_cancel_review = {
 WJ_prison_gui_review_one = {
  scope = character
  saved_scopes = { prisoner order }
- is_valid = { WJ_court_prison_orders = yes scope:prisoner = { WJ_court_prison_action_allowed = yes } }
+ is_valid = { WJ_court_prison_orders = yes WJ_prison_order_authorized = yes scope:prisoner = { WJ_prison_unreserved = yes WJ_court_prison_action_allowed = yes } }
  effect = {
-  if = { limit = { WJ_court_prison_orders = yes scope:prisoner = { WJ_court_prison_action_allowed = yes } }
+  if = { limit = { WJ_court_prison_orders = yes WJ_prison_order_authorized = yes scope:prisoner = { WJ_prison_unreserved = yes WJ_court_prison_action_allowed = yes } }
    WJ_court_prison_cancel_review = yes
    set_variable = { name = wj_prison_pending_actor value = scope:prisoner }
    set_variable = { name = wj_prison_pending_order value = scope:order }
@@ -133,12 +133,12 @@ WJ_prison_gui_review_batch = {
  saved_scopes = { order }
  is_valid = {
   WJ_court_prison_orders = yes
-  OR = { scope:order = 4 scope:order = 5 }
+  WJ_prison_order_authorized = yes
   save_temporary_scope_as = wj_kaoke_filter_viewer
   any_in_list = { variable = wj_prison_register WJ_court_prison_batch_candidate = yes }
  }
  effect = {
-  if = { limit = { WJ_court_prison_orders = yes OR = { scope:order = 4 scope:order = 5 } }
+  if = { limit = { WJ_court_prison_orders = yes WJ_prison_order_authorized = yes }
    WJ_court_prison_cancel_review = yes
    WJ_court_prison_refresh = yes
    every_in_list = {
@@ -159,25 +159,11 @@ WJ_prison_gui_confirm = {
  is_valid = { WJ_court_prison_can_confirm = yes }
  effect = {
   if = { limit = { WJ_court_prison_can_confirm = yes }
-   save_scope_as = wj_kaoke_filter_viewer
    if = { limit = { exists = var:wj_prison_pending_actor }
-    var:wj_prison_pending_actor = { WJ_court_prison_apply_order = yes }
+    add_to_variable_list = { name = wj_prison_batch target = var:wj_prison_pending_actor }
    }
-   else = {
-    # The confirmed list is fixed. During a batch, each action still needs its native permission.
-    every_in_list = {
-     variable = wj_prison_batch
-     limit = {
-      scope:wj_kaoke_filter_viewer = {
-       WJ_court_prison_orders = yes
-       exists = var:wj_prison_pending_officer
-       var:wj_prison_pending_officer = title:e_minister_of_justice.holder
-      }
-      WJ_court_prison_batch_candidate = yes
-     }
-     WJ_court_prison_apply_order = yes
-    }
-   }
+   WJ_prison_file = yes
+   if = { limit = { exists = scope:wj_gs_case } remove_variable = wj_prison_open }
   }
   WJ_court_prison_cancel_review = yes
   if = { limit = { WJ_court_prison_session = yes } WJ_court_prison_refresh = yes }

@@ -22,7 +22,7 @@
  WJ_mufu_influence_reason:0 "[Concept('wj_mufu_terms', '影响关系')|E]：$VALUE|=+0$"
  WJ_mufu_friend_reason:0 "[friend|E]：$VALUE|=+0$"
  game_concept_wj_mufu_willingness:0 "入幕意愿"
- game_concept_wj_mufu_willingness_desc:0 "受邀者是否愿意接受所选幕职的态度。\n\n$EFFECT_LIST_BULLET$基础意愿为#P ＋50#!。\n$EFFECT_LIST_BULLET$[wj_mufu_opinion|E]、[friend|E]、[wj_maojie|E]及所选[wj_mufu_terms|E]分别影响结果。\n$EFFECT_LIST_BULLET$受邀者的[primary_title|E]等级越高，入幕顾虑越重：男爵#N −5#!、伯爵#N −10#!、公爵#N −20#!、王国#N −40#!、帝国或霸权#N −60#!。\n\n普通邀请的意愿总分折为接受概率，低于0按#V 0%#!、高于100按#V 100%#!显示；分项是态度贡献，不是概率或资源消耗。受邀者为玩家时由玩家决定；隐士按辟书另行答复。"
+ game_concept_wj_mufu_willingness_desc:0 "受邀者是否愿意接受所选幕职的态度。\n\n$EFFECT_LIST_BULLET$基础意愿为#P ＋50#!。\n$EFFECT_LIST_BULLET$[wj_mufu_opinion|E]、[friend|E]、[wj_maojie|E]及所选[wj_mufu_terms|E]分别影响结果。\n$EFFECT_LIST_BULLET$受邀者的[primary_title|E]越高，入幕的顾虑越重。\n$BULLET$单处地产 #N −5#!\n$BULLET$县 #N −10#!\n$BULLET$郡府 #N −20#!\n$BULLET$州部 #N −40#!\n$BULLET$高于州部 #N −60#!\n\n普通邀请的意愿总分折为接受概率，低于0按#V 0%#!、高于100按#V 100%#!显示；分项是态度贡献，不是概率或资源消耗。受邀者为玩家时由玩家决定；隐士按辟书另行答复。"
  game_concept_wj_mufu_opinion:0 "双方的好感"
  game_concept_wj_mufu_opinion_desc:0 "受邀者对府主的[opinion|E]对入幕意愿的影响。\n\n实际好感的#V 50%#!计入态度；正值有利，负值不利。浮窗中的数值是折算后的态度贡献，例如好感#V ＋80#!计为#P ＋40#!，不是说双方实际好感只有40。"
  game_concept_wj_mufu_terms:0 "辟召筹码"

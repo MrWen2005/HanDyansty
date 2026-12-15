@@ -316,7 +316,7 @@ WJ_people_group = {
       addcolumn = 172 addrow = 216
       flipdirection = yes
       datamodel = "[CouncilWindow.GetCharacter.MakeScope.GetList('wj_roster_dynasty_men')]" datamodel_wrap = 3
-      item = { WJ_royal_member_tile = { datacontext = "[Scope.GetCharacter]" } }
+      item = { WJ_royal_lineage_tile = { datacontext = "[Scope.GetCharacter]" } }
      }
     }
    }
@@ -337,7 +337,7 @@ WJ_people_group = {
       addcolumn = 172 addrow = 216
       flipdirection = yes
       datamodel = "[CouncilWindow.GetCharacter.MakeScope.GetList('wj_roster_dynasty_women')]" datamodel_wrap = 3
-      item = { WJ_royal_member_tile = { datacontext = "[Scope.GetCharacter]" } }
+      item = { WJ_royal_lineage_tile = { datacontext = "[Scope.GetCharacter]" } }
      }
     }
    }

@@ -56,7 +56,7 @@
                     blockoverride "group_empty" { visible = "[Not(GetScriptedGui('hd_nobles_dukes_present').IsShown(GuiScope.SetRoot(CouncilWindow.GetCharacter.MakeScope).End))]" }
                     blockoverride "group_roster" { datamodel = "[CouncilWindow.GetCharacter.MakeScope.GetList('wj_roster_noble_dukes')]" }
                     blockoverride "group_columns" { datamodel_wrap = 8 }
-                    blockoverride "group_item" { item = { WJ_people_tile = { datacontext = "[Scope.GetCharacter]" } } }
+                    blockoverride "group_item" { item = { WJ_people_royal_tile = { datacontext = "[Scope.GetCharacter]" } } }
                 }
                 WJ_people_group = {
                     blockoverride "people_group_size" { size = { 1284 0 } }
@@ -64,7 +64,7 @@
                     blockoverride "group_empty" { visible = "[Not(GetScriptedGui('hd_nobles_marquises_present').IsShown(GuiScope.SetRoot(CouncilWindow.GetCharacter.MakeScope).End))]" }
                     blockoverride "group_roster" { datamodel = "[CouncilWindow.GetCharacter.MakeScope.GetList('wj_roster_marquises')]" }
                     blockoverride "group_columns" { datamodel_wrap = 8 }
-                    blockoverride "group_item" { item = { WJ_people_tile = { datacontext = "[Scope.GetCharacter]" } } }
+                    blockoverride "group_item" { item = { WJ_people_royal_tile = { datacontext = "[Scope.GetCharacter]" } } }
                 }
 			} }
 		}

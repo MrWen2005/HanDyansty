@@ -57,6 +57,8 @@ WJ_minister_cheng_xiang = {
 		trigger_if = {
 			limit = {
 				OR = {
+					# The voted self-appointment is valid only while its own case is being executed.
+					WJ_ty_chancellor_approved = yes
 					WJ_cx_puppet_nominee = yes
 					AND = { is_ai = no has_character_flag = wj_cx_formal_grant title:h_china.holder = { is_imprisoned_by = prev } }
 					WJ_cx_wartime_nominee = yes

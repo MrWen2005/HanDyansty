@@ -24,6 +24,9 @@ for(const order of [sources,[...sources].reverse()]){
 }
 
 const charter = byName(levels);
+const standard = charter.celestial_province_standard;
+assert.equal(one(standard,'default').value,'yes');
+assert(!standard.children.some(n => ['is_valid','is_shown'].includes(n.key)), 'native default must always be available');
 for (const [name,parent] of [
  ['celestial_province_industrial','celestial_province_standard'],
  ['celestial_province_metropolitan','celestial_province_standard'],
@@ -90,7 +93,11 @@ dynastic.parameters.push('dynastic_cycle_hegemon_increased_metropolitan_limit');
 assert.ok(!valid('celestial_province_metropolitan'),'the metropolitan charter stays duchy-only');
 subject.highest_held_title_tier=3;
 assert.ok(valid('celestial_province_metropolitan'));
+const canRestoreStandard=c=>contractEngine.check(routeTriggers.WJ_ty_route_native_0.children,c,{subject:c});
+assert(canRestoreStandard(subject));
+assert(!canRestoreStandard(currentWarlord));
 subject.districtHead=true;
+assert(!canRestoreStandard(subject));
 assert.ok(!valid('celestial_province_metropolitan'),'the civil subtypes cannot bypass the district military lock');
 assert.ok(!valid('celestial_province_industrial'));
 

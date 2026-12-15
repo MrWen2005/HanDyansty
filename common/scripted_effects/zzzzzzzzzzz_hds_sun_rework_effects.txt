@@ -111,17 +111,18 @@ hds_sun_danyang_war_effect = {
 					holder.top_liege ?= { save_scope_as = hds_target_enemy }
 				}
 			}
-			# 2026-11-27：改用独立的平定丹阳 CB（不再走吞并 CB 的 wu 情境）
-			if = {
-				limit = {
-					exists = scope:hds_target_enemy
-					can_declare_war = { defender = scope:hds_target_enemy casus_belli = hds_pingding_danyang_cb target_titles = { title:d_danyang } }
-				}
-				start_war = { cb = hds_pingding_danyang_cb target = scope:hds_target_enemy target_title = title:d_danyang }
+		}
+		# Legal and forced declarations are mutually exclusive, even before the new war is visible.
+		if = {
+			limit = {
+				exists = scope:hds_target_enemy
+				scope:hds_target_enemy = { hds_candidate_enemy_trigger = yes }
+				can_declare_war = { defender = scope:hds_target_enemy casus_belli = hds_pingding_danyang_cb target_titles = { title:d_danyang } }
 			}
+			start_war = { cb = hds_pingding_danyang_cb target = scope:hds_target_enemy target_title = title:d_danyang }
 		}
 		# 2) 强制开战：营地身份，或有地但已连续失败 3 次
-		if = {
+		else_if = {
 			limit = {
 				NOT = { any_character_war = { hd_tb_is_war_trigger = { K = wu } primary_attacker = scope:hds_campaign_actor } }
 				OR = {
@@ -153,7 +154,10 @@ hds_sun_danyang_war_effect = {
 				}
 			}
 			if = {
-				limit = { exists = scope:hds_dy_forced_target }
+				limit = {
+					exists = scope:hds_dy_forced_target
+					scope:hds_dy_forced_target = { hds_candidate_enemy_trigger = yes }
+				}
 				hds_diag_bump_effect = { NAME = hds_diag_dy_forced }
 				start_war = {
 					cb = hds_pingding_danyang_cb

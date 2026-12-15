@@ -88,12 +88,12 @@ WJ_era_chronicle_turn = {
  is_valid = {
   has_variable = wj_era_chronicle_open
   OR = {
-   AND = { scope:wj_era_direction = -1 var:wj_era_page > 0 }
+   AND = { scope:wj_era_direction = -1 var:wj_era_page_ui > 1 }
    AND = { scope:wj_era_direction = 1 var:wj_era_page_ui < var:wj_era_page_count }
   }
  }
  effect = {
-  change_variable = { name = wj_era_page add = scope:wj_era_direction }
+  change_variable = { name = wj_era_page add = { value = scope:wj_era_direction multiply = -1 } }
   WJ_era_chronicle_page = yes
  }
 }

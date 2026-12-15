@@ -6,6 +6,7 @@ const { parse, read, byName, one, runner } = require('./helpers/ck3_effect_harne
 const defs = path => byName(parse(read(path)));
 const eraEvents = defs('events/WJ_tianjia_era_events.txt');
 const eraEffects = {
+ WJ_ty_note_recent:defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_note_recent,
  ...defs('common/scripted_effects/WJ_tianjia_era_effects.txt'),
  ...defs('common/scripted_effects/WJ_ty_era_nominations.txt'),
 };
@@ -63,12 +64,13 @@ const engine = runner({
    if (branch) engine.execute(branch.children, ctx, scopes);
   } else if (node.key === 'add_character_flag') {
    ctx.flags.push(node.value ?? value(node, 'flag'));
-   if (node.children?.some(term => term.key === 'years')) ctx.cooldown = one(node, 'years');
+   if(node.children && value(node,'flag')==='wj_ty_era_filed') ctx.expiry={wj_ty_era_filed:365*Number(value(node,'years'))};
+   if (node.children?.some(term => term.key === 'years') && value(node,'flag')==='gaiyuan_flag') ctx.cooldown = one(node, 'years');
   } else if (node.key === 'set_global_variable') {
    ctx['global_var:' + value(node, 'name')] = true;
   } else if (node.key === 'trigger_event') {
    ctx.events.push(node.value ?? value(node, 'id'));
-  } else if (!['every_vassal_or_below', 'remove_all_NianHao', 'send_interface_message'].includes(node.key)) {
+  } else if (!['WJ_life_record_era_proclamation','every_vassal_or_below', 'remove_all_NianHao', 'send_interface_message'].includes(node.key)) {
    return false;
   }
   return true;
@@ -119,6 +121,7 @@ assert.equal(emperor.vars.SG_nianhao_zhangwu, true);
 assert.equal(emperor.vars.SG_NianHao_data, 1);
 assert.equal(emperor.cooldown, undefined, 'a player proclamation has no interval');
 assert.equal(emperor['title:h_china'].vars?.wj_ty_era_recent_emperor,undefined);
+assert(emperor.flags.includes('wj_ty_recent_era'));
 assert(emperor.events.includes('SG_Nianhao_event.001'));
 assert(!emperor.flags.includes('wj_ty_era_offer_pending'));
 assert(!emperor.flags.includes('wj_era_choice_pending'));
@@ -155,9 +158,11 @@ delete ai['global_var:SG_nianhao_zhangwu'];
 proposer.vars.wj_ty_emperor = ai;
 engine.run('WJ_ty_era_offer', proposer, {current_date:0});
 assert.equal(ai.vars.SG_nianhao_yongkang,true);
-assert.equal(ai['title:h_china'].vars.wj_ty_era_recent_emperor,ai);
-assert.equal(ai['title:h_china'].expiry.wj_ty_era_recent_emperor,3650);
-assert.equal(ai.cooldown,undefined,'AI Han proclamations use the emperor attitude instead of the former timer');
+assert(ai.flags.includes('wj_ty_recent_era'));
+assert(ai.flags.includes('wj_ty_era_filed'));
+assert.equal(ai.expiry.wj_ty_era_filed,3*365);
+assert.equal(ai['title:h_china'].vars.wj_ty_era_recent_emperor,undefined);
+assert.equal(ai.cooldown,undefined,'no ordinary independent era cooldown for AI Han proclamations');
 assert.deepEqual(ai.eraWeights,['1','1','1']);
 assert.deepEqual(ai.events,['SG_Nianhao_event.001']);
 assert(!engine.check(one(offerOptions[3],'trigger').children,ai,{}));
@@ -301,6 +306,36 @@ for (const [file, cols] of [
 ]) {
  parse(read(file).replace(/\b(blockoverride|block)\s+"([^"]+)"\s*\{/g, "$1_$2 = {"));
  assert.match(read(file), new RegExp('datamodel_wrap = ' + cols + '\\b'));
+}
+// The empty middle-command portrait must enter the same draft as the grant button.
+{
+ const entry=defs('common/scripted_guis/WJ_central_army_guis.txt').WJ_ca_ui_zhongwai_catalog;
+ const choice=defs('common/scripted_guis/WJ_ty_military_matters_guis.txt').WJ_ty_gui_new_7_1;
+ const gates=defs('common/scripted_triggers/WJ_ty_military_matters_triggers.txt');
+ const military=defs('common/scripted_effects/WJ_ty_military_matters_effects.txt');
+ const scratch=runner({triggers:{WJ_ty_pinned_military_allowed:gates.WJ_ty_pinned_military_allowed},
+  effects:{WJ_ty_military_prepare:military.WJ_ty_military_prepare},values:{},
+  primitives:{always:(c,s,n)=>n.value==="yes",WJ_ty_can_open:c=>c.allowed,WJ_ty_session:c=>Boolean(c.vars.wj_ty_open)},
+  onEffect(n,c){
+   if(n.key==='WJ_ty_open'){c.vars={wj_ty_open:1};return true;}
+   return ['WJ_ty_peer_land_clear','WJ_ty_new_matters_clear','WJ_ty_appointment_clear','WJ_ty_removal_clear','WJ_ty_clear_reward_hooks','WJ_ty_invalidate'].includes(n.key);
+  }});
+ const visitor={is_ai:false,allowed:false,vars:{}},direct={is_ai:false,vars:{wj_ty_open:1}};
+ const click=()=>scratch.execute(one(entry,'effect').children,visitor,{root:visitor});
+ click();assert.deepEqual(visitor.vars,{});
+ visitor.allowed=true;click();
+ scratch.execute(one(choice,'effect').children,direct,{root:direct});
+ assert.deepEqual(visitor.vars,direct.vars);
+ assert.equal(visitor.vars.wj_ty_topic,7);assert.equal(visitor.vars.wj_ty_role,3);
+ assert.equal(visitor.vars.wj_ty_tier,1);assert(!visitor.vars.wj_ty_catalog&&!visitor.vars.wj_ty_target);
+ assert.match(read('gui/hd_central_army_secondary.gui'),/WJ_ca_ui_zhongwai_catalog'\).Execute/);
+ assert.doesNotMatch(read('localization/simp_chinese/ui/WJ_central_army_l_simp_chinese.yml'),/都督中外暂未开放/);
+ const tingyi=read('gui/WJ_tingyi.gui');
+ assert.equal(tingyi.match(/WJ_ty_court_trim = \{\}/g).length,1);
+ assert(read('gui/WJ_tianjia_era_hud.gui').includes('WJ_ty_court_trim = {}'));
+ const trim=tingyi.split('type WJ_ty_court_trim = widget {')[1].split('\n }')[0];
+ assert.doesNotMatch(trim,/onclick|tooltip|visible =/);
+ for(const layer of trim.split('\n').filter(l=>l.includes('icon = {')))assert.match(layer,/alwaystransparent = yes/);
 }
 console.log('PASS year-name source parity, distinct nominations, expired reservation, stale offer, rejection, ruler-specific enactment, land rollback, shared income, military and fief navigation flags, marquis option order, and anchored land layout.');
 

@@ -812,12 +812,12 @@ hd218_regency_effect = {
 				debug_log = "HD218 CAO_MINISTER FAILED"
 			}
 		}
-		# 满级固化（boki 10-12 19:55 选"终身辅政锁"）：权力 100，挂清君侧的终身辅政锁
+		# 初始四级，挂清君侧的终身辅政锁
 		# hd_dc_ten_qjc_regent——天子罢免后由 hd_dc_kit_ten_regent_watch 自动补回，曹操死时清除
 		character:liu_xie = {
 			if = {
 				limit = { has_diarchy_type = grand_secretariat diarch ?= character:cao_cao }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 			}
 		}
 		title:h_china = {

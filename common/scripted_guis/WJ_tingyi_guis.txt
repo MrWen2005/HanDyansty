@@ -59,8 +59,8 @@ WJ_ty_gui_sync = {
   }
  }
 }
-WJ_ty_gui_confirm = { scope = character is_valid = { WJ_ty_draft_valid = yes } effect = { if = { limit = { WJ_ty_draft_valid = yes } if = { limit = { var:wj_ty_topic = 2 var:wj_ty_tier = 1 } WJ_ty_reward_charge_fee = yes } set_variable = { name = wj_ty_confirmed value = 1 } } } }
-WJ_ty_gui_execute = { scope = character is_valid = { WJ_ty_execute_valid = yes } effect = { if = { limit = { WJ_ty_execute_valid = yes } WJ_ty_commit = yes if = { limit = { has_variable = wj_ty_open OR = { has_variable = wj_ty_appointment_failed var:wj_ty_topic = 4 } } WJ_ty_finish_case = yes } } } }
+WJ_ty_gui_confirm = { scope = character is_valid = { WJ_ty_draft_valid = yes } effect = { if = { limit = { WJ_ty_draft_valid = yes } set_variable = { name = wj_ty_confirmed value = 1 } } } }
+WJ_ty_gui_execute = { scope = character is_valid = { WJ_gs_can_file = yes } effect = { if = { limit = { WJ_gs_can_file = yes } WJ_gs_file = yes } } }
 WJ_ty_gui_picker = { scope = character is_valid = { WJ_ty_session = yes custom_tooltip = { text = WJ_ty_ui_picker_disallowed_tt NOT = { has_variable = wj_ty_chancellor_self } NOT = { OR = { var:wj_ty_topic = 8 AND = { var:wj_ty_topic = 7 var:wj_ty_tier = 2 } AND = { var:wj_ty_topic = 5 var:wj_ty_tier >= 4 } } } }
  trigger_if = { limit = { NOT = { WJ_ty_topic_selected = yes } }
   trigger_if = { limit = { var:wj_ty_topic > 0 } custom_tooltip = { text = WJ_ty_choose_submatter_first always = no } }
@@ -92,7 +92,7 @@ WJ_ty_gui_target = { scope = character saved_scopes = { candidate }
    else_if = { limit = { var:wj_ty_topic = 4 }
     clear_variable_list = wj_ty_selected_court_positions remove_variable = wj_ty_removal_title set_variable = { name = wj_ty_office value = 0 }
     if = { limit = { var:wj_ty_dismiss_kind = 1 NOT = { var:wj_ty_removal_mode = 2 } }
-     if = { limit = { var:wj_ty_target = {
+     if = { limit = { scope:candidate = {
       is_councillor_of = scope:wj_ty_operator.var:wj_ty_emperor
       NOR = { has_title = title:e_WJ_minister_cheng_xiang has_council_position = WJ_minister_cheng_xiang }
      } } set_variable = { name = wj_ty_removal_mode value = 1 } }

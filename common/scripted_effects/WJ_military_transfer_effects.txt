@@ -265,7 +265,7 @@ WJ_mt_snapshot_side = {
  set_variable = { name = wj_mt_balance_$SIDE$ value = WJ_mt_exchange_balance_score }
 
  set_variable = { name = wj_mt_agreement_$SIDE$ value = 100 }
- if = { limit = { variable_list_size = { name = wj_mt_pending value > 0 } NOT = { var:wj_mt_a = this } }
+ if = { limit = { has_variable_list = wj_mt_pending variable_list_size = { name = wj_mt_pending value > 0 } NOT = { var:wj_mt_a = this } }
   set_variable = { name = wj_mt_agreement_$SIDE$ value = { value = WJ_mt_order_score add = WJ_mt_consequence_score add = var:wj_mt_balance_$SIDE$ add = WJ_mt_chips_score_$SIDE$ } }
  }
  set_variable = { name = wj_mt_chance_$SIDE$ value = var:wj_mt_agreement_$SIDE$ }
@@ -799,4 +799,67 @@ WJ_mt_pay_chips = {
  add_treasury = { value = var:wj_mt_cost multiply = -1 }
  add_prestige = { value = var:wj_mt_cost_prestige multiply = -1 }
  change_influence = { value = var:wj_mt_cost_influence multiply = -1 }
+}
+
+# ponytail: one donor/receiver pair and one unraised title regiment per year;
+# broaden selection only if observation shows this bounded search misses useful transfers.
+WJ_mt_ai_redistribute = {
+ save_scope_as = wj_mt_ai_operator
+ clear_saved_scope = wj_mt_ai_source
+ clear_saved_scope = wj_mt_ai_receiver
+ top_liege = {
+  ordered_vassal_or_below = {
+   limit = { WJ_mt_ai_source = yes }
+   order_by = current_military_strength max = 1 check_range_bounds = no
+   save_scope_as = wj_mt_ai_source
+  }
+ }
+ if = { limit = { WJ_mt_ai_source = yes }
+  if = { limit = { NOT = { exists = scope:wj_mt_ai_source } } save_scope_as = wj_mt_ai_source }
+  else_if = { limit = { current_military_strength > scope:wj_mt_ai_source.current_military_strength } save_scope_as = wj_mt_ai_source }
+ }
+ if = { limit = { exists = scope:wj_mt_ai_source }
+  save_scope_value_as = { name = wj_mt_ai_half_strength value = { value = scope:wj_mt_ai_source.current_military_strength multiply = 0.5 } }
+  top_liege = {
+   ordered_vassal_or_below = {
+    limit = {
+     WJ_mt_ai_person = yes this != scope:wj_mt_ai_source
+     current_military_strength < scope:wj_mt_ai_half_strength
+     martial >= scope:wj_mt_ai_source.martial
+    }
+    order_by = martial max = 1 check_range_bounds = no
+    save_scope_as = wj_mt_ai_receiver
+   }
+  }
+  if = { limit = {
+   NOT = { exists = scope:wj_mt_ai_receiver } WJ_mt_ai_person = yes
+   this != scope:wj_mt_ai_source current_military_strength < scope:wj_mt_ai_half_strength
+   martial >= scope:wj_mt_ai_source.martial
+  } save_scope_as = wj_mt_ai_receiver }
+ }
+ if = { limit = { exists = scope:wj_mt_ai_source exists = scope:wj_mt_ai_receiver }
+  WJ_mt_finish = yes
+  set_variable = { name = wj_mt_title_source value = scope:wj_mt_ai_source }
+  set_variable = { name = wj_mt_title_receiver value = scope:wj_mt_ai_receiver }
+  WJ_mt_open = { MODE = 1 }
+  save_scope_value_as = { name = wj_mt_ai_margin value = {
+   value = scope:wj_mt_ai_source.current_military_strength
+   subtract = scope:wj_mt_ai_receiver.current_military_strength multiply = 0.5
+  } }
+  if = { limit = { has_variable = wj_mt_open }
+   random_in_list = {
+    variable = wj_mt_available
+    limit = { is_title_maa_regiment = yes is_raised = no maa_current_troops_count > 0 maa_current_troops_count <= scope:wj_mt_ai_margin }
+    save_temporary_scope_as = regiment
+    scope:wj_mt_ai_operator = { WJ_mt_stage_unit = { SIDE = a OTHER = b INDEX = 1 } }
+   }
+   WJ_mt_refresh = yes
+   # Both real agreement thresholds, affordability and rollback remain mandatory.
+   if = { limit = { WJ_mt_order_valid = yes } WJ_mt_commit = yes }
+  }
+  WJ_mt_finish = yes
+ }
+ clear_saved_scope = wj_mt_ai_source
+ clear_saved_scope = wj_mt_ai_receiver
+ clear_saved_scope = wj_mt_ai_operator
 }

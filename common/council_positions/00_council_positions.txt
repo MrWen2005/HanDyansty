@@ -1065,6 +1065,10 @@ councillor_court_chaplain = {
 				desc = WJ_baiguan_label_taichang
 			}
 			triggered_desc = {
+				trigger = { WJ_council_shangshutai_trigger = yes }
+				desc = WJ_council_shangshutai_court_chaplain
+			}
+			triggered_desc = {
 				trigger = {
 					highest_held_title_tier >= tier_hegemony
 					government_has_flag = government_has_merit 
@@ -1393,6 +1397,46 @@ councillor_spouse = {
 					NOT = { exists = scope:councillor }
 				}
 				desc = councillor_spouse
+			}
+			# name is evaluated on the council owner. The spouse keeps her own offices.
+			triggered_desc = {
+				trigger = {
+					government_has_flag = government_is_celestial
+					scope:councillor = { is_female = yes }
+					is_spouse_of = scope:councillor
+				}
+				desc = {
+					first_valid = {
+						triggered_desc = {
+							trigger = {
+								WJ_inner_emperor_trigger = yes
+								scope:councillor = {
+									WJ_harem_member = yes
+									var:wj_harem_realm.holder = root
+									NOT = { has_variable = wj_harem_widow }
+								}
+							}
+							desc = WJ_council_consort_rank
+						}
+						triggered_desc = {
+							trigger = {
+								WJ_inner_emperor_trigger = yes
+								primary_spouse = scope:councillor
+								scope:councillor = { has_trait = SanGong_GongWei_1 }
+							}
+							desc = councillor_spouse_empress
+						}
+						triggered_desc = {
+							trigger = { WJ_name_local_king_trigger = yes primary_spouse = scope:councillor }
+							desc = councillor_spouse_queen
+						}
+						triggered_desc = {
+							trigger = { WJ_name_ordinary_relative_source_trigger = yes }
+							desc = WJ_council_official_wife
+						}
+						desc = WJ_native_wife_rank
+					}
+				}
 			}
 			triggered_desc = {
 				trigger = { scope:councillor = { is_male = yes } }

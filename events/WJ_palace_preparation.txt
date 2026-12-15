@@ -1,0 +1,1985 @@
+﻿namespace = wj_plot
+
+wj_plot.0101 = {
+ type = character_event
+ title = wj_plot.0101.t
+ desc = wj_plot.0101.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0101.a
+  trigger = { wj_plot_prep_answer = { ID = 101 } gold >= 60 }
+  if = { limit = { wj_plot_prep_answer = { ID = 101 } gold >= 60 }
+   remove_short_term_gold = 60
+   custom_tooltip = wp_check_stewardship
+   scope:scheme = {
+    if = { limit = { scope:wp_a.stewardship >= 12 } wj_plot_bonus = { Q = 1 N = 3 WHO = scope:wp_a } change_opportunities = 2 } else = { add_scheme_modifier = { type = wp_q1_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q1 value = 1 } set_variable = { name = wp_correction value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0101.b
+  trigger = { wj_plot_prep_answer = { ID = 101 } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 101 } }
+   add_stress = 5
+   custom_tooltip = wj_plot.0101.b.test
+   duel = {
+    skill = intrigue
+    target = scope:wp_lord
+    20 = {
+     desc = wj_plot.0101.b.pass
+     compare_modifier = { value = scope:duel_value multiplier = 0.5 }
+     send_interface_toast = {
+      title = wj_plot.0101.b.pass
+      left_icon = scope:wp_lord
+      scope:scheme = { wj_plot_bonus = { Q = 1 N = 3 WHO = root } change_opportunities = 2 }
+     }
+    }
+    10 = {
+     desc = wj_plot.0101.b.fail
+     compare_modifier = { value = scope:duel_value multiplier = -0.5 }
+     send_interface_toast = {
+      title = wj_plot.0101.b.fail
+      left_icon = scope:wp_lord
+      add_prestige = -50
+      scope:scheme = { add_scheme_modifier = { type = wp_q1_loss1 } }
+     }
+    }
+   }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_q1 value = 2 } remove_variable = wp_question } }
+  }
+ }
+
+ option = {
+  name = wj_plot.0101.c
+  trigger = { wj_plot_prep_answer = { ID = 101 } gold >= 10 }
+  if = { limit = { wj_plot_prep_answer = { ID = 101 } gold >= 10 }
+   remove_short_term_gold = 10
+   scope:scheme = { add_scheme_modifier = { type = wp_quiet_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 1 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q1 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0101.d
+  trigger = { wj_plot_prep_answer = { ID = 101 } gold < 10 }
+  if = { limit = { wj_plot_prep_answer = { ID = 101 } gold < 10 }
+   add_prestige = -40 add_stress = 10
+   scope:scheme = {
+    set_variable = { name = wp_q1 value = 4 } add_scheme_modifier = { type = wp_delay_modifier days = 120 } change_opportunities = 1
+    remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 101 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 101 } }
+}
+
+wj_plot.0102 = {
+ type = character_event
+ title = wj_plot.0102.t
+ desc = {
+  desc = wj_plot.0102.desc
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_b } } desc = wj_plot.0102.short }
+ }
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0102.a
+  trigger = { wj_plot_pair_answer = { ID = 102 } }
+  if = { limit = { wj_plot_pair_answer = { ID = 102 } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   add_stress = 5
+   scope:wp_b = { add_opinion = { target = root modifier = pleased_opinion opinion = 5 } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 3 WHO = scope:wp_a } change_opportunities = 3
+    hidden_effect = { set_variable = { name = wp_q2 value = 1 } set_variable = { name = wp_solo value = scope:wp_a } set_variable = { name = wp_second value = scope:wp_b } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0102.b
+  trigger = { wj_plot_prep_answer = { ID = 102 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 102 } }
+   add_stress = 10
+   custom_tooltip = wp_check_intrigue
+   scope:scheme = {
+    if = { limit = { scope:wp_a.intrigue >= 12 } wj_plot_bonus = { Q = 2 N = 2 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q2_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q2 value = 2 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0102.c
+  trigger = { wj_plot_prep_answer = { ID = 102 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 102 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_hush_modifier } }
+   add_stress = -5
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q2 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 102 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 102 } }
+}
+
+wj_plot.0103 = {
+ type = character_event
+ title = wj_plot.0103.t
+ desc = wj_plot.0103.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0103.a
+  trigger = { wj_plot_prep_answer = { ID = 103 } gold >= 50 scope:wp_a = { OR = { any_child = { is_alive = yes } exists = primary_spouse } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 103 } gold >= 50 scope:wp_a = { OR = { any_child = { is_alive = yes } exists = primary_spouse } } }
+   scope:wp_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } }
+
+   pay_short_term_gold = { target = scope:wp_a gold = 50 }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 3 N = 3 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q3 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0103.b
+  trigger = { wj_plot_prep_answer = { ID = 103 } }
+  custom_tooltip = wp_warn_1032
+  if = { limit = { wj_plot_prep_answer = { ID = 103 } }
+   add_stress = 10 add_prestige = 25
+   scope:scheme = {
+    wj_plot_bonus = { Q = 3 N = 4 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q3 value = 2 } set_variable = { name = wp_signed value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0103.c
+  trigger = { wj_plot_prep_answer = { ID = 103 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 103 } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+   add_stress = -10
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_q3_loss1 } change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_q3 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 103 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 103 } }
+}
+
+wj_plot.0104 = {
+ type = character_event
+ title = wj_plot.0104.t
+ desc = wj_plot.0104.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0104.a
+  trigger = { wj_plot_prep_answer = { ID = 104 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 104 } }
+   add_stress = 5
+   custom_tooltip = wp_check_stewardship
+   scope:scheme = {
+    if = { limit = { scope:wp_a.stewardship >= 12 } wj_plot_bonus = { Q = 4 N = 3 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q4_loss2 } }
+    hidden_effect = { set_variable = { name = wp_q4 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0104.b
+  trigger = { wj_plot_prep_answer = { ID = 104 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 104 } }
+   add_prestige = -20
+   scope:scheme = { add_scheme_modifier = { type = wp_express_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 4 N = 2 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q4 value = 2 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0104.c
+  trigger = { wj_plot_prep_answer = { ID = 104 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 104 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_watch_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 4 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q4 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 104 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 104 } }
+}
+
+wj_plot.0105 = {
+ type = character_event
+ title = wj_plot.0105.t
+ desc = {
+  desc = wj_plot.0105.desc
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_b } } desc = wj_plot.0105.short }
+ }
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0105.a
+  trigger = { wj_plot_prep_answer = { ID = 105 } }
+  custom_tooltip = wp_warn_1051
+  if = { limit = { wj_plot_prep_answer = { ID = 105 } }
+   add_prestige = 40
+   add_stress = 10
+   scope:scheme = {
+    wj_plot_bonus = { Q = 5 N = 3 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q5 value = 1 } set_variable = { name = wp_signed value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0105.b
+  trigger = { wj_plot_pair_answer = { ID = 105 } }
+  if = { limit = { wj_plot_pair_answer = { ID = 105 } }
+   scope:wp_b = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_records_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 5 N = 2 WHO = scope:wp_a } change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_q5 value = 2 } set_variable = { name = wp_scribe value = scope:wp_b } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0105.c
+  trigger = { wj_plot_prep_answer = { ID = 105 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 105 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_delay_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 5 N = 1 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q5 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 105 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 105 } }
+}
+
+wj_plot.0106 = {
+ type = character_event
+ title = wj_plot.0106.t
+ desc = wj_plot.0106.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0106.a
+  trigger = { wj_plot_prep_answer = { ID = 106 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 106 } }
+   add_stress = 5
+   scope:scheme = { add_scheme_modifier = { type = wp_rumours_modifier } }
+   custom_tooltip = wp_check_intrigue
+   scope:scheme = {
+    if = { limit = { scope:wp_a.intrigue >= 12 } wj_plot_bonus = { Q = 6 N = 2 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q6_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q6 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0106.b
+  trigger = { wj_plot_prep_answer = { ID = 106 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 106 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_archive_modifier days = 90 } }
+   custom_tooltip = wp_check_stewardship
+   scope:scheme = {
+    if = { limit = { scope:wp_a.stewardship >= 12 } wj_plot_bonus = { Q = 6 N = 3 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q6_loss2 } }
+    hidden_effect = { set_variable = { name = wp_q6 value = 2 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0106.c
+  trigger = { wj_plot_prep_answer = { ID = 106 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 106 } }
+   add_stress = -10
+   scope:scheme = { add_scheme_modifier = { type = wp_thin_modifier } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_q6_loss1 }
+    hidden_effect = { set_variable = { name = wp_q6 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 106 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 106 } }
+}
+
+wj_plot.0201 = {
+ type = character_event
+ title = wj_plot.0201.t
+ desc = wj_plot.0201.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0201.a
+  trigger = { wj_plot_prep_answer = { ID = 201 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 201 } }
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 1 N = 2 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q1 value = 1 } if = { limit = { exists = scope:wp_b } set_variable = { name = wp_concern value = 1 } } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0201.b
+  trigger = { wj_plot_prep_answer = { ID = 201 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 201 } }
+   add_prestige = -20
+   scope:scheme = { add_scheme_modifier = { type = wp_quiet_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 1 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q1 value = 2 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0201.c
+  trigger = { wj_plot_prep_answer = { ID = 201 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 201 } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+   custom_tooltip = wp_check_martial
+   scope:scheme = { add_scheme_modifier = { type = wp_risk_modifier } }
+   scope:scheme = {
+    if = { limit = { scope:wp_a.martial >= 12 } wj_plot_bonus = { Q = 1 N = 3 WHO = scope:wp_a } change_opportunities = 2 } else = { wj_plot_bonus = { Q = 1 N = 1 WHO = scope:wp_a } }
+    hidden_effect = { set_variable = { name = wp_q1 value = 3 } set_variable = { name = wp_public value = 1 } if = { limit = { scope:wp_a.martial < 12 } set_variable = { name = wp_concern value = 1 } } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 201 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 201 } }
+}
+
+wj_plot.0202 = {
+ type = character_event
+ title = wj_plot.0202.t
+ desc = wj_plot.0202.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0202.a
+  trigger = { wj_plot_prep_answer = { ID = 202 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 202 } }
+   scope:wp_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 2 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q2 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0202.b
+  trigger = { wj_plot_prep_answer = { ID = 202 } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 202 } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   custom_tooltip = wj_plot.0202.b.test
+   scope:wp_a = {
+    duel = {
+     skill = martial
+     target = scope:wp_lord
+     20 = {
+      desc = wj_plot.0202.b.pass
+      compare_modifier = { value = scope:duel_value multiplier = 0.5 }
+      root = { send_interface_toast = {
+       title = wj_plot.0202.b.pass
+       left_icon = scope:wp_lord
+       scope:scheme = { wj_plot_bonus = { Q = 2 N = 3 WHO = scope:wp_a } change_opportunities = 1 }
+      } }
+     }
+     10 = {
+      desc = wj_plot.0202.b.fail
+      compare_modifier = { value = scope:duel_value multiplier = -0.5 }
+      root = { send_interface_toast = {
+       title = wj_plot.0202.b.fail
+       left_icon = scope:wp_lord
+       scope:scheme = { add_scheme_modifier = { type = wp_risk_modifier days = 180 } }
+       scope:scheme = { add_scheme_modifier = { type = wp_q2_loss1 } }
+      } }
+     }
+    }
+   }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_q2 value = 2 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0202.c
+  trigger = { wj_plot_prep_answer = { ID = 202 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 202 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_hush_modifier } }
+   add_stress = -5
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q2 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 202 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 202 } }
+}
+
+wj_plot.0203 = {
+ type = character_event
+ title = wj_plot.0203.t
+ desc = {
+  desc = wj_plot.0203.desc
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_b } } desc = wj_plot.0203.short }
+ }
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0203.a
+  trigger = { wj_plot_prep_answer = { ID = 203 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 203 } }
+   add_stress = 10
+   add_prestige = 40
+   scope:scheme = {
+    wj_plot_bonus = { Q = 3 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q3 value = 1 } set_variable = { name = wp_guard value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0203.b
+  trigger = { wj_plot_pair_answer = { ID = 203 } }
+  if = { limit = { wj_plot_pair_answer = { ID = 203 } }
+   add_stress = 10
+   scope:wp_b = { add_opinion = { target = root modifier = pleased_opinion opinion = 5 } }
+   custom_tooltip = wp_check_pair
+   scope:scheme = {
+    if = { limit = { scope:wp_a.diplomacy >= 12 scope:wp_b.prowess >= 12 } wj_plot_bonus = { Q = 3 N = 4 WHO = scope:wp_a } change_opportunities = 3 }
+    else_if = { limit = { OR = { scope:wp_a.diplomacy >= 12 scope:wp_b.prowess >= 12 } } wj_plot_bonus = { Q = 3 N = 2 WHO = scope:wp_a } }
+    else = { wj_plot_bonus = { Q = 3 N = 1 WHO = scope:wp_a } }
+    hidden_effect = { set_variable = { name = wp_q3 value = 2 } set_variable = { name = wp_guard value = scope:wp_b } set_variable = { name = wp_reader value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0203.c
+  trigger = { wj_plot_prep_answer = { ID = 203 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 203 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_thin_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 3 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q3 value = 3 } set_variable = { name = wp_guard value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 203 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 203 } }
+}
+
+wj_plot.0204 = {
+ type = character_event
+ title = wj_plot.0204.t
+ desc = wj_plot.0204.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0204.a
+  trigger = { wj_plot_prep_answer = { ID = 204 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 204 } }
+   add_stress = -10
+   scope:scheme = {
+    wj_plot_bonus = { Q = 4 N = 1 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q4 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0204.b
+  trigger = { wj_plot_prep_answer = { ID = 204 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 204 } }
+   scope:wp_lord = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_rumours_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 4 N = 2 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q4 value = 2 } set_variable = { name = wp_public value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0204.c
+  trigger = { wj_plot_prep_answer = { ID = 204 } has_imprisonment_reason = scope:wp_lord }
+  if = { limit = { wj_plot_prep_answer = { ID = 204 } has_imprisonment_reason = scope:wp_lord }
+   add_stress = 15
+   scope:scheme = { add_scheme_modifier = { type = wp_public_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 4 N = 3 WHO = scope:wp_a } change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_q4 value = 3 } set_variable = { name = wp_public value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 204 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 204 } }
+}
+
+wj_plot.0205 = {
+ type = character_event
+ title = wj_plot.0205.t
+ desc = wj_plot.0205.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0205.a
+  trigger = { wj_plot_prep_answer = { ID = 205 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 205 } }
+   add_prestige = -20
+   scope:scheme = { add_scheme_modifier = { type = wp_hush_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 5 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q5 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0205.b
+  trigger = { wj_plot_prep_answer = { ID = 205 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 205 } }
+   add_stress = 10
+   custom_tooltip = wp_check_diplomacy
+   scope:scheme = { add_scheme_modifier = { type = wp_express_modifier } }
+   scope:scheme = {
+    if = { limit = { scope:wp_a.diplomacy >= 12 } wj_plot_bonus = { Q = 5 N = 3 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q5_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q5 value = 2 } set_variable = { name = wp_leak value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0205.c
+  trigger = { wj_plot_prep_answer = { ID = 205 } gold >= 35 }
+  if = { limit = { wj_plot_prep_answer = { ID = 205 } gold >= 35 }
+   remove_short_term_gold = 35
+   add_stress = -10
+   scope:scheme = { add_scheme_modifier = { type = wp_delay_modifier } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_q5_loss1 }
+    hidden_effect = { set_variable = { name = wp_q5 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 205 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 205 } }
+}
+
+wj_plot.0206 = {
+ type = character_event
+ title = wj_plot.0206.t
+ desc = wj_plot.0206.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0206.a
+  trigger = { wj_plot_prep_answer = { ID = 206 } }
+  custom_tooltip = wp_warn_2061
+  if = { limit = { wj_plot_prep_answer = { ID = 206 } }
+   add_stress = -5
+   scope:scheme = {
+    wj_plot_bonus = { Q = 6 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q6 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0206.b
+  trigger = { wj_plot_prep_answer = { ID = 206 } }
+  custom_tooltip = wp_warn_2062
+  if = { limit = { wj_plot_prep_answer = { ID = 206 } }
+   add_stress = 10 add_prestige = 25
+   scope:scheme = {
+    wj_plot_bonus = { Q = 6 N = 4 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q6 value = 2 } set_variable = { name = wp_front value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0206.c
+  trigger = { wj_plot_prep_answer = { ID = 206 } scope:scheme = { exists = var:wp_guard any_scheme_agent_character = { this = scope:scheme.var:wp_guard is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wp_warn_2063
+  if = { limit = { wj_plot_prep_answer = { ID = 206 } scope:scheme = { exists = var:wp_guard any_scheme_agent_character = { this = scope:scheme.var:wp_guard is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_return_modifier } }
+   scope:scheme = {
+    change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_q6 value = 3 } set_variable = { name = wp_escape value = var:wp_guard } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 206 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 206 } }
+}
+
+wj_plot.0301 = {
+ type = character_event
+ title = wj_plot.0301.t
+ desc = wj_plot.0301.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0301.a
+  trigger = { wj_plot_prep_answer = { ID = 301 } OR = { is_at_war = yes scope:wp_lord = { is_councillor_of = root } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 301 } OR = { is_at_war = yes scope:wp_lord = { is_councillor_of = root } } }
+   custom_tooltip = wp_check_stewardship
+   scope:scheme = {
+    if = { limit = { scope:wp_a.stewardship >= 12 } wj_plot_bonus = { Q = 1 N = 3 WHO = scope:wp_a } change_opportunities = 2 } else = { add_scheme_modifier = { type = wp_q1_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q1 value = 1 } set_variable = { name = wp_business value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0301.b
+  trigger = { wj_plot_prep_answer = { ID = 301 } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 301 } }
+   add_prestige = -60
+   custom_tooltip = wj_plot.0301.b.test
+   duel = {
+    skill = diplomacy
+    target = scope:wp_lord
+    20 = {
+     desc = wj_plot.0301.b.pass
+     compare_modifier = { value = scope:duel_value multiplier = 0.5 }
+     send_interface_toast = {
+      title = wj_plot.0301.b.pass
+      left_icon = scope:wp_lord
+      scope:scheme = { wj_plot_bonus = { Q = 1 N = 3 WHO = root } change_opportunities = 2 }
+     }
+    }
+    10 = {
+     desc = wj_plot.0301.b.fail
+     compare_modifier = { value = scope:duel_value multiplier = -0.5 }
+     send_interface_toast = {
+      title = wj_plot.0301.b.fail
+      left_icon = scope:wp_lord
+      add_stress = 10
+      scope:scheme = { add_scheme_modifier = { type = wp_q1_loss1 } }
+     }
+    }
+   }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_q1 value = 2 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0301.c
+  trigger = { wj_plot_prep_answer = { ID = 301 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 301 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_watch_modifier } }
+   custom_tooltip = wp_check_intrigue
+   scope:scheme = {
+    if = { limit = { scope:wp_a.intrigue >= 12 } wj_plot_bonus = { Q = 1 N = 2 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q1_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q1 value = 3 } if = { limit = { scope:wp_a.intrigue < 12 } set_variable = { name = wp_talk value = 1 } } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 301 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 301 } }
+}
+
+wj_plot.0302 = {
+ type = character_event
+ title = wj_plot.0302.t
+ desc = {
+  desc = wj_plot.0302.desc
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_b } } desc = wj_plot.0302.short }
+ }
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0302.a
+  trigger = { wj_plot_prep_answer = { ID = 302 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 302 } }
+   add_stress = 10
+   add_prestige = 30
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 1 WHO = root } change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_q2 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0302.b
+  trigger = { wj_plot_pair_answer = { ID = 302 } }
+  if = { limit = { wj_plot_pair_answer = { ID = 302 } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_records_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 3 WHO = scope:wp_a } change_opportunities = 3
+    hidden_effect = { set_variable = { name = wp_q2 value = 2 } set_variable = { name = wp_second value = scope:wp_b } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0302.c
+  trigger = { wj_plot_prep_answer = { ID = 302 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 302 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_archive_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 2 N = 2 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q2 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 302 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 302 } }
+}
+
+wj_plot.0303 = {
+ type = character_event
+ title = wj_plot.0303.t
+ desc = wj_plot.0303.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0303.a
+  trigger = { wj_plot_prep_answer = { ID = 303 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 303 } }
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_quiet_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 3 N = 2 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q3 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0303.b
+  trigger = { wj_plot_prep_answer = { ID = 303 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 303 } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+   custom_tooltip = wp_check_diplomacy
+   scope:scheme = {
+    if = { limit = { scope:wp_a.diplomacy >= 12 } wj_plot_bonus = { Q = 3 N = 3 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q3_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q3 value = 2 } if = { limit = { exists = var:wp_second var:wp_second ?= scope:wp_a } remove_variable = wp_second wj_plot_withdraw = { Q = 2 } } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0303.c
+  trigger = { wj_plot_prep_answer = { ID = 303 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 303 } }
+   add_stress = -5
+   scope:scheme = { add_scheme_modifier = { type = wp_express_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 3 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q3 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 303 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 303 } }
+}
+
+wj_plot.0304 = {
+ type = character_event
+ title = wj_plot.0304.t
+ desc = wj_plot.0304.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0304.a
+  trigger = { wj_plot_prep_answer = { ID = 304 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 304 } }
+   custom_tooltip = wp_check_king
+   scope:scheme = {
+    if = { limit = { root.diplomacy >= 12 } wj_plot_bonus = { Q = 4 N = 2 WHO = root } } else = { add_scheme_modifier = { type = wp_q4_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q4 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0304.b
+  trigger = { wj_plot_prep_answer = { ID = 304 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 304 } }
+   add_prestige = -30
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 5 } }
+   custom_tooltip = wp_check_diplomacy
+   scope:scheme = { add_scheme_modifier = { type = wp_risk_modifier } }
+   scope:scheme = {
+    if = { limit = { scope:wp_a.diplomacy >= 12 } wj_plot_bonus = { Q = 4 N = 3 WHO = scope:wp_a } change_opportunities = 1 } else = { add_scheme_modifier = { type = wp_q4_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q4 value = 2 } set_variable = { name = wp_pledge value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0304.c
+  trigger = { wj_plot_prep_answer = { ID = 304 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 304 } }
+   add_stress = -5
+   scope:scheme = { add_scheme_modifier = { type = wp_delay_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 4 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q4 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 304 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 304 } }
+}
+
+wj_plot.0305 = {
+ type = character_event
+ title = wj_plot.0305.t
+ desc = wj_plot.0305.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0305.a
+  trigger = { wj_plot_prep_answer = { ID = 305 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 305 } }
+   add_prestige = -20
+   scope:scheme = { add_scheme_modifier = { type = wp_carry_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 5 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q5 value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0305.b
+  trigger = { wj_plot_prep_answer = { ID = 305 } scope:scheme = { OR = { has_variable = wp_business has_variable = wp_pledge } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 305 } scope:scheme = { OR = { has_variable = wp_business has_variable = wp_pledge } } }
+   add_stress = 5
+   custom_tooltip = wp_check_diplomacy
+   scope:scheme = {
+    if = { limit = { scope:wp_a.diplomacy >= 12 } wj_plot_bonus = { Q = 5 N = 3 WHO = scope:wp_a } } else = { add_scheme_modifier = { type = wp_q5_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q5 value = 2 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0305.c
+  trigger = { wj_plot_prep_answer = { ID = 305 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 305 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_archive_modifier } }
+   custom_tooltip = wp_check_stewardship
+   scope:scheme = {
+    if = { limit = { scope:wp_a.stewardship >= 12 } wj_plot_bonus = { Q = 5 N = 2 WHO = scope:wp_a } change_opportunities = 1 } else = { add_scheme_modifier = { type = wp_q5_loss1 } }
+    hidden_effect = { set_variable = { name = wp_q5 value = 3 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 305 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 305 } }
+}
+
+wj_plot.0306 = {
+ type = character_event
+ title = wj_plot.0306.t
+ desc = {
+  desc = wj_plot.0306.desc
+  triggered_desc = { trigger = { NOT = { exists = scope:wp_b } } desc = wj_plot.0306.short }
+ }
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0306.a
+  trigger = { wj_plot_prep_answer = { ID = 306 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 306 } }
+   scope:wp_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } } add_stress = 10
+   scope:scheme = {
+    wj_plot_bonus = { Q = 6 N = 3 WHO = root }
+    hidden_effect = { set_variable = { name = wp_q6 value = 1 } set_variable = { name = wp_promise value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0306.b
+  trigger = { wj_plot_prep_answer = { ID = 306 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 306 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_records_modifier } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 6 N = 1 WHO = scope:wp_a }
+    hidden_effect = { set_variable = { name = wp_q6 value = 2 } set_variable = { name = wp_reader value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0306.c
+  trigger = { wj_plot_pair_answer = { ID = 306 } }
+  if = { limit = { wj_plot_pair_answer = { ID = 306 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_risk_modifier days = 180 } }
+   add_stress = 5
+   scope:wp_b = { add_opinion = { target = root modifier = pleased_opinion opinion = 5 } }
+   scope:scheme = {
+    wj_plot_bonus = { Q = 6 N = 4 WHO = scope:wp_a } change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_q6 value = 3 } set_variable = { name = wp_witness value = scope:wp_b } set_variable = { name = wp_reader value = scope:wp_a } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 306 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 306 } }
+}
+
+wj_plot.0111 = {
+ type = character_event
+ title = wj_plot.0111.t
+ desc = wj_plot.0111.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0111.a
+  trigger = { wj_plot_question = { ID = 111 } scope:scheme = { exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 111 } scope:scheme = { exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_cleancopy_modifier } }
+   add_stress = 5
+   if = { limit = { scope:scheme = { scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = -1 } }
+   else = { add_stress = 15 }
+   scope:scheme = { remove_variable = wp_correction set_variable = { name = wp_counter1 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0111.b
+  trigger = { wj_plot_question = { ID = 111 } scope:scheme = { exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wj_plot.0111.hint1
+  if = { limit = { wj_plot_question = { ID = 111 } scope:scheme = { exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_stress = -5
+   scope:scheme = { wj_plot_withdraw = { Q = 1 } remove_variable = wp_correction set_variable = { name = wp_counter1 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 111 } scope:scheme = { exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 111 } scope:scheme = { exists = var:wp_correction any_scheme_agent_character = { this = scope:scheme.var:wp_correction is_alive = yes is_imprisoned = no } has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 111 } }
+}
+
+wj_plot.0112 = {
+ type = character_event
+ title = wj_plot.0112.t
+ desc = wj_plot.0112.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0112.a
+  trigger = { wj_plot_question = { ID = 112 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 112 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_prestige = -15
+   if = { limit = { scope:scheme = { scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = -1 } }
+   else = { add_prestige = -30 }
+   scope:scheme = { remove_variable = wp_solo set_variable = { name = wp_counter2 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0112.b
+  trigger = { wj_plot_question = { ID = 112 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wj_plot.0112.hint1
+  if = { limit = { wj_plot_question = { ID = 112 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_prestige = 20
+   add_stress = -5
+   scope:scheme = { wj_plot_withdraw = { Q = 2 } set_variable = { name = wp_challenge value = 1 } set_variable = { name = wp_counter2 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 112 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 112 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_signed has_variable = wp_bonus_2 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 112 } }
+}
+
+wj_plot.0113 = {
+ type = character_event
+ title = wj_plot.0113.t
+ desc = wj_plot.0113.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0113.a
+  trigger = { wj_plot_question = { ID = 113 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  custom_tooltip = wj_plot.0113.hint0
+  if = { limit = { wj_plot_question = { ID = 113 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   scope:scheme.var:wp_solo = { add_opinion = { target = root modifier = grateful_opinion opinion = 15 } }
+   add_stress = 10
+   scope:scheme = { change_opportunities = { value = scheme_agent_charges min = 0 max = 2 multiply = -1 } set_variable = { name = wp_signed value = 1 } set_variable = { name = wp_counter3 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0113.b
+  trigger = { wj_plot_question = { ID = 113 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 113 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = { value = scheme_agent_charges min = 0 max = 1 multiply = -1 } remove_variable = wp_solo set_variable = { name = wp_counter3 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 113 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 113 } scope:scheme = { exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } has_variable = wp_changed exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 113 } }
+}
+
+wj_plot.0114 = {
+ type = character_event
+ title = wj_plot.0114.t
+ desc = wj_plot.0114.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0114.a
+  trigger = { wj_plot_question = { ID = 114 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 114 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   scope:scheme = {
+    change_opportunities = -1
+    if = { limit = { has_scheme_modifier = wp_recess_modifier } remove_scheme_modifier = wp_recess_modifier }
+    add_scheme_modifier = { type = wp_recess_modifier days = 60 }
+    set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0114.b
+  trigger = { wj_plot_question = { ID = 114 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 114 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   scope:wp_source = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } } add_prestige = 20
+   scope:scheme = { add_scheme_modifier = { type = wp_news } set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0114.c
+  trigger = { wj_plot_question = { ID = 114 } exists = scope:wp_source scope:scheme = { scheme_agent_charges < 1 } }
+  if = { limit = { wj_plot_question = { ID = 114 } exists = scope:wp_source scope:scheme = { scheme_agent_charges < 1 } }
+   add_stress = 25
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_records_modifier days = 120 }
+    set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 114 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 114 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 114 } }
+}
+
+wj_plot.0115 = {
+ type = character_event
+ title = wj_plot.0115.t
+ desc = wj_plot.0115.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = worry }
+ option = {
+  name = wj_plot.0115.a
+  trigger = { wj_plot_question = { ID = 115 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = { limit = { wj_plot_question = { ID = 115 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_alone_modifier } } add_stress = 15 scope:scheme = { change_opportunities = 1 }
+   scope:scheme = { add_scheme_modifier = { type = wp_self } set_variable = { name = wp_self value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0115.b
+  trigger = { wj_plot_question = { ID = 115 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = { limit = { wj_plot_question = { ID = 115 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_wait_modifier } }
+   add_stress = -5
+   scope:scheme = { set_variable = { name = wp_self value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 115 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 115 } }
+}
+
+wj_plot.0116 = {
+ type = character_event
+ title = wj_plot.0116.t
+ desc = wj_plot.0116.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0116.a
+  trigger = { wj_plot_question = { ID = 116 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 116 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } }
+   add_prestige = 30
+   scope:wp_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } } add_stress = 10
+   scope:scheme = { set_variable = { name = wp_review value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0116.b
+  trigger = { wj_plot_question = { ID = 116 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 116 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_changed_modifier } change_opportunities = 1 }
+   scope:scheme = { set_variable = { name = wp_review value = 1 } set_variable = { name = wp_changed value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 116 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_solo any_scheme_agent_character = { this = scope:scheme.var:wp_solo is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 116 } }
+}
+
+wj_plot.0117 = {
+ type = character_event
+ title = wj_plot.0117.t
+ desc = wj_plot.0117.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0117.a
+  trigger = { wj_plot_prep_answer = { ID = 117 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 117 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+   add_stress = -5
+   scope:scheme = { set_variable = { name = wp_revisit value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0117.b
+  trigger = { wj_plot_prep_answer = { ID = 117 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } NOT = { has_variable = wp_signed } } }
+  custom_tooltip = wj_plot.0117.hint1
+  if = { limit = { wj_plot_prep_answer = { ID = 117 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } NOT = { has_variable = wp_signed } } }
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_carry_modifier } } add_stress = 10
+   scope:scheme = { set_variable = { name = wp_revisit value = 1 } set_variable = { name = wp_signed value = 1 } remove_variable = wp_solo wj_plot_withdraw = { Q = 2 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0117.c
+  trigger = { wj_plot_prep_answer = { ID = 117 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 117 } }
+   add_stress = 10 scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_letter_modifier days = 180 } change_opportunities = 1
+    set_variable = { name = wp_revisit value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 117 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 117 } }
+}
+
+wj_plot.0211 = {
+ type = character_event
+ title = wj_plot.0211.t
+ desc = wj_plot.0211.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0211.a
+  trigger = { wj_plot_question = { ID = 211 } scope:scheme = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 211 } scope:scheme = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_prestige = 40
+   add_stress = 10
+   if = { limit = { scope:scheme = { scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = -1 } }
+   else = { add_stress = 20 }
+   scope:scheme = { remove_variable = wp_reader wj_plot_withdraw = { Q = 3 } set_variable = { name = wp_counter1 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0211.b
+  trigger = { wj_plot_question = { ID = 211 } scope:scheme = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wj_plot.0211.hint1
+  if = { limit = { wj_plot_question = { ID = 211 } scope:scheme = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_prestige = 15
+   add_stress = -5
+   scope:scheme = { wj_plot_withdraw = { Q = 3 } set_variable = { name = wp_challenge value = 1 } set_variable = { name = wp_counter1 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 211 } scope:scheme = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 211 } scope:scheme = { exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_leak has_variable = wp_bonus_3 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 211 } }
+}
+
+wj_plot.0212 = {
+ type = character_event
+ title = wj_plot.0212.t
+ desc = wj_plot.0212.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0212.a
+  trigger = { wj_plot_question = { ID = 212 } scope:scheme = { has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 212 } scope:scheme = { has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_drill_modifier } }
+   add_stress = 5
+   if = { limit = { scope:scheme = { scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = -1 } }
+   else = { add_stress = 10 }
+   scope:scheme = { remove_variable = wp_concern set_variable = { name = wp_counter2 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0212.b
+  trigger = { wj_plot_question = { ID = 212 } scope:scheme = { has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wj_plot.0212.hint1
+  if = { limit = { wj_plot_question = { ID = 212 } scope:scheme = { has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_stress = -5
+   scope:scheme = { wj_plot_withdraw = { Q = 1 } remove_variable = wp_public set_variable = { name = wp_counter2 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 212 } scope:scheme = { has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 212 } scope:scheme = { has_variable = wp_public has_variable = wp_concern has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 212 } }
+}
+
+wj_plot.0213 = {
+ type = character_event
+ title = wj_plot.0213.t
+ desc = wj_plot.0213.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0213.a
+  trigger = { wj_plot_question = { ID = 213 } scope:scheme = { has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 213 } scope:scheme = { has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_crowd_modifier } }
+   add_stress = 10
+   scope:scheme = { change_opportunities = { value = scheme_agent_charges min = 0 max = 2 multiply = -1 } remove_variable = wp_challenge set_variable = { name = wp_counter3 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0213.b
+  trigger = { wj_plot_question = { ID = 213 } scope:scheme = { has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 213 } scope:scheme = { has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   add_stress = 5
+   scope:scheme = { change_opportunities = { value = scheme_agent_charges min = 0 max = 1 multiply = -1 } set_variable = { name = wp_q4 value = var:wp_original } wj_plot_withdraw = { Q = 4 } set_variable = { name = wp_counter3 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 213 } scope:scheme = { has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 213 } scope:scheme = { has_variable = wp_changed exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 213 } }
+}
+
+wj_plot.0214 = {
+ type = character_event
+ title = wj_plot.0214.t
+ desc = wj_plot.0214.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0214.a
+  trigger = { wj_plot_question = { ID = 214 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 214 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   add_prestige = -20 add_stress = -10
+   scope:scheme = {
+    change_opportunities = -1
+    if = { limit = { has_scheme_modifier = wp_recess_modifier } remove_scheme_modifier = wp_recess_modifier }
+    add_scheme_modifier = { type = wp_recess_modifier days = 60 }
+    set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0214.b
+  trigger = { wj_plot_question = { ID = 214 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 214 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_stress = 15 scope:scheme = { add_scheme_modifier = { type = wp_drill_modifier days = 90 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_news } set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0214.c
+  trigger = { wj_plot_question = { ID = 214 } exists = scope:wp_source scope:scheme = { scheme_agent_charges < 1 } }
+  if = { limit = { wj_plot_question = { ID = 214 } exists = scope:wp_source scope:scheme = { scheme_agent_charges < 1 } }
+   add_prestige = 25
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_public_modifier days = 120 }
+    set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 214 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 214 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 214 } }
+}
+
+wj_plot.0215 = {
+ type = character_event
+ title = wj_plot.0215.t
+ desc = wj_plot.0215.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = worry }
+ option = {
+  name = wj_plot.0215.a
+  trigger = { wj_plot_question = { ID = 215 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = { limit = { wj_plot_question = { ID = 215 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_prestige = -25 scope:scheme = { change_opportunities = 2 } add_stress = 10
+   scope:scheme = { add_scheme_modifier = { type = wp_self } set_variable = { name = wp_self value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0215.b
+  trigger = { wj_plot_question = { ID = 215 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = { limit = { wj_plot_question = { ID = 215 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_stress = -15
+   scope:scheme = { add_scheme_modifier = { type = wp_thin_modifier days = 120 } }
+   scope:scheme = { set_variable = { name = wp_self value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 215 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 215 } }
+}
+
+wj_plot.0216 = {
+ type = character_event
+ title = wj_plot.0216.t
+ desc = wj_plot.0216.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0216.a
+  trigger = { wj_plot_question = { ID = 216 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_q4 NOT = { var:wp_q4 = 3 } } }
+  if = { limit = { wj_plot_question = { ID = 216 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_q4 NOT = { var:wp_q4 = 3 } } }
+   add_prestige = 25
+   scope:wp_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } } add_stress = 10
+   scope:scheme = { set_variable = { name = wp_review value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0216.b
+  trigger = { wj_plot_question = { ID = 216 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_q4 NOT = { var:wp_q4 = 3 } } }
+  if = { limit = { wj_plot_question = { ID = 216 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_q4 NOT = { var:wp_q4 = 3 } } }
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_changed_modifier } change_opportunities = 1 }
+   scope:scheme = { set_variable = { name = wp_review value = 1 } set_variable = { name = wp_changed value = 1 } set_variable = { name = wp_original value = var:wp_q4 } if = { limit = { exists = var:wp_q4 var:wp_q4 ?= 1 } set_variable = { name = wp_q4 value = 2 } } else = { set_variable = { name = wp_q4 value = 1 } } wj_plot_withdraw = { Q = 4 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 216 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } has_variable = wp_q4 NOT = { var:wp_q4 = 3 } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 216 } }
+}
+
+wj_plot.0217 = {
+ type = character_event
+ title = wj_plot.0217.t
+ desc = wj_plot.0217.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0217.a
+  trigger = { wj_plot_prep_answer = { ID = 217 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 217 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_delay_modifier days = 90 } }
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = { set_variable = { name = wp_revisit value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0217.b
+  trigger = { wj_plot_prep_answer = { ID = 217 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 217 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } exists = var:wp_reader any_scheme_agent_character = { this = scope:scheme.var:wp_reader is_alive = yes is_imprisoned = no } } }
+   add_prestige = 40
+   scope:scheme = { add_scheme_modifier = { type = wp_carry_modifier } } add_stress = 10
+   scope:scheme = { set_variable = { name = wp_revisit value = 1 } remove_variable = wp_reader wj_plot_withdraw = { Q = 3 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0217.c
+  trigger = { wj_plot_prep_answer = { ID = 217 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 217 } }
+   if = { limit = { gold >= 40 } remove_short_term_gold = 40 }
+   else = { add_prestige = -60 add_stress = 10 }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_hush_modifier days = 120 }
+    set_variable = { name = wp_revisit value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 217 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 217 } }
+}
+
+wj_plot.0311 = {
+ type = character_event
+ title = wj_plot.0311.t
+ desc = wj_plot.0311.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0311.a
+  trigger = { wj_plot_question = { ID = 311 } scope:scheme = { has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 311 } scope:scheme = { has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_archive_modifier } }
+   add_prestige = -15
+   if = { limit = { scope:scheme = { scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = -1 } }
+   else = { add_prestige = -35 }
+   scope:scheme = { remove_variable = wp_reply set_variable = { name = wp_counter1 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0311.b
+  trigger = { wj_plot_question = { ID = 311 } scope:scheme = { has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wj_plot.0311.hint1
+  if = { limit = { wj_plot_question = { ID = 311 } scope:scheme = { has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_stress = -5
+   scope:scheme = { wj_plot_withdraw = { Q = 1 } remove_variable = wp_business set_variable = { name = wp_counter1 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 311 } scope:scheme = { has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 311 } scope:scheme = { has_variable = wp_business has_variable = wp_reply has_variable = wp_bonus_1 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 311 } }
+}
+
+wj_plot.0312 = {
+ type = character_event
+ title = wj_plot.0312.t
+ desc = wj_plot.0312.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0312.a
+  trigger = { wj_plot_question = { ID = 312 } scope:scheme = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 312 } scope:scheme = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   scope:wp_source = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   add_prestige = -15
+   if = { limit = { scope:scheme = { scheme_agent_charges >= 1 } } scope:scheme = { change_opportunities = -1 } }
+   else = { add_stress = 15 }
+   scope:scheme = { set_variable = { name = wp_honor value = 1 } set_variable = { name = wp_counter2 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0312.b
+  trigger = { wj_plot_question = { ID = 312 } scope:scheme = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  custom_tooltip = wj_plot.0312.hint1
+  if = { limit = { wj_plot_question = { ID = 312 } scope:scheme = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   add_prestige = 15
+   add_stress = -5
+   scope:scheme = { wj_plot_withdraw = { Q = 4 } set_variable = { name = wp_challenge value = 1 } set_variable = { name = wp_counter2 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 312 } scope:scheme = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 312 } scope:scheme = { exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_bonus_4 exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 312 } }
+}
+
+wj_plot.0313 = {
+ type = character_event
+ title = wj_plot.0313.t
+ desc = wj_plot.0313.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0313.a
+  trigger = { wj_plot_question = { ID = 313 } scope:scheme = { has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 313 } scope:scheme = { has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   scope:scheme = { add_scheme_modifier = { type = wp_letter_modifier } }
+   add_stress = 10
+   scope:scheme = { change_opportunities = { value = scheme_agent_charges min = 0 max = 1 multiply = -1 } remove_variable = wp_changed set_variable = { name = wp_counter3 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0313.b
+  trigger = { wj_plot_question = { ID = 313 } scope:scheme = { has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+  if = { limit = { wj_plot_question = { ID = 313 } scope:scheme = { has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } }
+   add_stress = 5
+   scope:scheme = { change_opportunities = { value = scheme_agent_charges min = 0 max = 2 multiply = -1 } set_variable = { name = wp_honor value = 1 } set_variable = { name = wp_counter3 value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 313 } scope:scheme = { has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 313 } scope:scheme = { has_variable = wp_changed exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 313 } }
+}
+
+wj_plot.0314 = {
+ type = character_event
+ title = wj_plot.0314.t
+ desc = wj_plot.0314.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_source trigger = { exists = scope:wp_source } animation = personality_rational }
+ option = {
+  name = wj_plot.0314.a
+  trigger = { wj_plot_question = { ID = 314 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } gold >= 15 }
+  if = { limit = { wj_plot_question = { ID = 314 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } gold >= 15 }
+   remove_short_term_gold = 15 scope:wp_lord = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = {
+    change_opportunities = -1
+    if = { limit = { has_scheme_modifier = wp_recess_modifier } remove_scheme_modifier = wp_recess_modifier }
+    add_scheme_modifier = { type = wp_recess_modifier days = 60 }
+    set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0314.b
+  trigger = { wj_plot_question = { ID = 314 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_question = { ID = 314 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } }
+   scope:wp_lord = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } } add_stress = -5
+   scope:scheme = { add_scheme_modifier = { type = wp_news } set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0314.c
+  trigger = { wj_plot_question = { ID = 314 } exists = scope:wp_source OR = { gold < 15 scope:scheme = { scheme_agent_charges < 1 } } }
+  if = { limit = { wj_plot_question = { ID = 314 } exists = scope:wp_source OR = { gold < 15 scope:scheme = { scheme_agent_charges < 1 } } }
+   add_prestige = -15 add_stress = -10
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_wait_modifier days = 180 }
+    set_variable = { name = wp_counter4 value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOR = { AND = { wj_plot_question = { ID = 314 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } scheme_agent_charges >= 1 } } AND = { wj_plot_question = { ID = 314 } scope:scheme = { exists = scope:wp_source scope:wp_source ?= { is_alive = yes is_imprisoned = no } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 314 } }
+}
+
+wj_plot.0315 = {
+ type = character_event
+ title = wj_plot.0315.t
+ desc = wj_plot.0315.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = worry }
+ option = {
+  name = wj_plot.0315.a
+  trigger = { wj_plot_question = { ID = 315 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = { limit = { wj_plot_question = { ID = 315 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_stress = 5 scope:scheme = { add_scheme_modifier = { type = wp_records_modifier days = 180 } } add_stress = 10
+   scope:scheme = { add_scheme_modifier = { type = wp_self } set_variable = { name = wp_self value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0315.b
+  trigger = { wj_plot_question = { ID = 315 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = { limit = { wj_plot_question = { ID = 315 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_wait_modifier } }
+   add_prestige = -20 scope:scheme = { change_opportunities = 1 }
+   scope:scheme = { set_variable = { name = wp_self value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 315 } scope:scheme = { NOT = { has_variable = wp_self } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 315 } }
+}
+
+wj_plot.0316 = {
+ type = character_event
+ title = wj_plot.0316.t
+ desc = wj_plot.0316.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0316.a
+  trigger = { wj_plot_question = { ID = 316 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_q5 } }
+  if = { limit = { wj_plot_question = { ID = 316 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_q5 } }
+   add_prestige = 20
+   scope:wp_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } } add_stress = 10
+   scope:scheme = { set_variable = { name = wp_review value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0316.b
+  trigger = { wj_plot_question = { ID = 316 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_q5 } }
+  if = { limit = { wj_plot_question = { ID = 316 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_q5 } }
+   add_prestige = -25
+   scope:scheme = { add_scheme_modifier = { type = wp_changed_modifier } change_opportunities = 1 }
+   scope:scheme = { set_variable = { name = wp_review value = 1 } set_variable = { name = wp_changed value = 1 } remove_variable = wp_question } }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 316 } scope:scheme = { has_variable = wp_challenge NOT = { has_variable = wp_review } exists = var:wp_pledge any_scheme_agent_character = { this = scope:scheme.var:wp_pledge is_alive = yes is_imprisoned = no } has_variable = wp_q5 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 316 } }
+}
+
+wj_plot.0317 = {
+ type = character_event
+ title = wj_plot.0317.t
+ desc = wj_plot.0317.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0317.a
+  trigger = { wj_plot_prep_answer = { ID = 317 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 317 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } }
+   scope:scheme = { add_scheme_modifier = { type = wp_crowd_modifier } }
+   scope:scheme = { set_variable = { name = wp_revisit value = 1 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0317.b
+  trigger = { wj_plot_prep_answer = { ID = 317 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } exists = var:wp_second any_scheme_agent_character = { this = scope:scheme.var:wp_second is_alive = yes is_imprisoned = no } } }
+  if = { limit = { wj_plot_prep_answer = { ID = 317 } scope:scheme = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } exists = var:wp_second any_scheme_agent_character = { this = scope:scheme.var:wp_second is_alive = yes is_imprisoned = no } } }
+   add_stress = -10
+   scope:scheme = { add_scheme_modifier = { type = wp_thin_modifier } }
+   scope:scheme = { set_variable = { name = wp_revisit value = 1 } remove_variable = wp_second wj_plot_withdraw = { Q = 2 } remove_variable = wp_question } }
+ }
+ option = {
+  name = wj_plot.0317.c
+  trigger = { wj_plot_prep_answer = { ID = 317 } }
+  if = { limit = { wj_plot_prep_answer = { ID = 317 } }
+   add_stress = 10 scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_records_modifier days = 90 }
+    set_variable = { name = wp_revisit value = 1 } remove_variable = wp_question
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 317 } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 317 } }
+}
+
+wj_plot.0118 = {
+ type = character_event
+ title = wj_plot.0118.t
+ desc = wj_plot.0118.desc
+ theme = intrigue
+ override_background = { reference = council_chamber }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0118.a
+  trigger = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_stress = 15 scope:scheme = { change_opportunities = 2 } scope:scheme = { add_scheme_modifier = { type = wp_rumours_modifier } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0118.b
+  trigger = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_stress = -10 scope:scheme = { add_scheme_modifier = { type = wp_hush_modifier } } scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0118.c
+  trigger = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_prestige = -25 scope:scheme = { add_scheme_modifier = { type = wp_return_modifier days = 120 } } scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 118 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 118 } }
+}
+
+wj_plot.0218 = {
+ type = character_event
+ title = wj_plot.0218.t
+ desc = wj_plot.0218.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0218.a
+  trigger = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_stress = 10 scope:scheme = { change_opportunities = 1 } scope:scheme = { add_scheme_modifier = { type = wp_drill_modifier days = 180 } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0218.b
+  trigger = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } gold >= 35 }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } gold >= 35 }
+   remove_short_term_gold = 35 scope:scheme = { change_opportunities = 2 } scope:scheme = { add_scheme_modifier = { type = wp_risk_modifier days = 180 } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0218.c
+  trigger = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_prestige = -45 scope:scheme = { add_scheme_modifier = { type = wp_quiet_modifier } } scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 218 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 218 } }
+}
+
+wj_plot.0318 = {
+ type = character_event
+ title = wj_plot.0318.t
+ desc = wj_plot.0318.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ option = {
+  name = wj_plot.0318.a
+  trigger = { wj_plot_prep_answer = { ID = 318 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 318 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_stress = 15 scope:scheme = { change_opportunities = 2 }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = {
+  name = wj_plot.0318.b
+  trigger = { wj_plot_prep_answer = { ID = 318 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+  if = {
+   limit = { wj_plot_prep_answer = { ID = 318 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } }
+   add_stress = -5 scope:scheme = { add_scheme_modifier = { type = wp_watch_modifier } } scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   hidden_effect = { scope:scheme = { set_variable = { name = wp_short value = 1 } remove_variable = wp_question } }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_prep_answer = { ID = 318 } scope:scheme = { NOT = { has_variable = wp_short } wj_plot_one_helper = yes } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 318 } }
+}
+
+wj_plot.0109 = {
+ type = character_event
+ title = wj_plot.0109.t
+ desc = wj_plot.0109.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ option = {
+  name = wj_plot.0109.a
+  trigger = { wj_plot_question = { ID = 109 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = {
+   limit = { wj_plot_question = { ID = 109 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_stress = 15
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_watch_modifier days = 120 }
+    hidden_effect = { set_variable = { name = wp_unassisted value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0109.b
+  trigger = { wj_plot_question = { ID = 109 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = {
+   limit = { wj_plot_question = { ID = 109 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_prestige = -25
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_rumours_modifier days = 90 }
+    hidden_effect = { set_variable = { name = wp_unassisted value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 109 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 109 } }
+}
+
+wj_plot.0209 = {
+ type = character_event
+ title = wj_plot.0209.t
+ desc = wj_plot.0209.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ option = {
+  name = wj_plot.0209.a
+  trigger = { wj_plot_question = { ID = 209 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = {
+   limit = { wj_plot_question = { ID = 209 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_stress = 10
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_express_modifier days = 90 }
+    hidden_effect = { set_variable = { name = wp_unassisted value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0209.b
+  trigger = { wj_plot_question = { ID = 209 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = {
+   limit = { wj_plot_question = { ID = 209 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_prestige = -15 add_stress = -10
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_wait_modifier days = 120 }
+    hidden_effect = { set_variable = { name = wp_unassisted value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 209 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 209 } }
+}
+
+wj_plot.0309 = {
+ type = character_event
+ title = wj_plot.0309.t
+ desc = wj_plot.0309.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ option = {
+  name = wj_plot.0309.a
+  trigger = { wj_plot_question = { ID = 309 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = {
+   limit = { wj_plot_question = { ID = 309 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_prestige = -30
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_letter_modifier days = 180 }
+    hidden_effect = { set_variable = { name = wp_unassisted value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0309.b
+  trigger = { wj_plot_question = { ID = 309 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+  if = {
+   limit = { wj_plot_question = { ID = 309 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } }
+   add_stress = 15
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_risk_modifier days = 90 }
+    change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_unassisted value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_question = { ID = 309 } scope:scheme = { NOT = { has_variable = wp_unassisted } NOT = { any_scheme_agent_character = { is_alive = yes is_imprisoned = no } } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 309 } }
+}
+
+wj_plot.0119 = {
+ type = character_event
+ title = wj_plot.0119.t
+ desc = wj_plot.0119.desc
+ theme = intrigue
+ override_background = { reference = corridor_night }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0119.a
+  trigger = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+   add_stress = 10
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:wp_b = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_records_modifier days = 120 }
+    change_opportunities = 2
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0119.b
+  trigger = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } gold >= 40 }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } gold >= 40 }
+   remove_short_term_gold = 40
+   scope:wp_b = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_quiet_modifier days = 180 }
+    change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0119.c
+  trigger = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+   add_stress = 20
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:wp_b = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_hush_modifier days = 120 }
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_pair_answer = { ID = 119 } scope:scheme = { NOT = { has_variable = wp_joint } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 119 } }
+}
+
+wj_plot.0219 = {
+ type = character_event
+ title = wj_plot.0219.t
+ desc = wj_plot.0219.desc
+ theme = intrigue
+ override_background = { reference = courtyard }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0219.a
+  trigger = { wj_plot_pair_answer = { ID = 219 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 219 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+   add_prestige = -20
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_drill_modifier days = 150 }
+    change_opportunities = 2
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0219.b
+  trigger = { wj_plot_pair_answer = { ID = 219 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 219 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+   add_prestige = 35 add_stress = 15
+   scope:wp_b = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_public_modifier days = 120 }
+    change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_pair_answer = { ID = 219 } scope:scheme = { NOT = { has_variable = wp_joint } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 219 } }
+}
+
+wj_plot.0319 = {
+ type = character_event
+ title = wj_plot.0319.t
+ desc = wj_plot.0319.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:wp_a trigger = { exists = scope:wp_a } animation = worry }
+ lower_right_portrait = { character = scope:wp_b trigger = { exists = scope:wp_b } }
+ option = {
+  name = wj_plot.0319.a
+  trigger = { wj_plot_pair_answer = { ID = 319 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 319 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+   add_stress = 20
+   scope:wp_a = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_express_modifier days = 120 }
+    change_opportunities = 2
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = {
+  name = wj_plot.0319.b
+  trigger = { wj_plot_pair_answer = { ID = 319 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+  if = {
+   limit = { wj_plot_pair_answer = { ID = 319 } scope:scheme = { NOT = { has_variable = wp_joint } } }
+   add_prestige = -20
+   scope:wp_a = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+   scope:wp_b = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+   scope:scheme = {
+    add_scheme_modifier = { type = wp_watch_modifier days = 120 }
+    change_opportunities = 1
+    hidden_effect = { set_variable = { name = wp_joint value = 1 } remove_variable = wp_question }
+   }
+  }
+ }
+ option = { name = wp_shelve trigger = { NOT = { AND = { wj_plot_pair_answer = { ID = 319 } scope:scheme = { NOT = { has_variable = wp_joint } } } } } fallback = yes }
+ after = { wj_plot_answer_end = { ID = 319 } }
+}

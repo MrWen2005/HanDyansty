@@ -1373,6 +1373,7 @@ window = {
  visible = "[GetScriptedGui('WJ_era_chronicle_visible').IsShown(GuiScope.AddScope('hd_hud_player', GetPlayer.MakeScope).End)]"
  background = { spriteType = Corneredtiled spriteborder = { 12 12 } texture = "gfx/interface/illustrations/WJ_tingyi/court_secondary_panel.dds" }
  widget = { size = { 920 72 } alwaystransparent = yes background = { spriteType = Corneredtiled spriteborder = { 96 12 } texture = "gfx/interface/illustrations/WJ_tingyi/court_secondary_header.dds" } }
+ WJ_ty_court_trim = {}
  text_single = { position = { 72 20 } size = { 720 36 } text = WJ_era_chronicle_title using = Font_Size_Big }
  button_close = { position = { 870 24 } size = { 32 32 } shortcut = "close_window"
   onclick = "[GetScriptedGui('WJ_era_chronicle_close_gui').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
@@ -1384,31 +1385,31 @@ window = {
   blockoverride "scrollbox_expand" { expand = {} }
   blockoverride "scrollbox_content" {
    vbox = { layoutpolicy_horizontal = expanding layoutpolicy_vertical = shrinking ignoreinvisible = yes margin_right = 14
-    WJ_era_year_1 = { name = "era_year_card_1" }
-    WJ_era_year_2 = { name = "era_year_card_2" }
-    WJ_era_year_3 = { name = "era_year_card_3" }
-    WJ_era_year_4 = { name = "era_year_card_4" }
-    WJ_era_year_5 = { name = "era_year_card_5" }
-    WJ_era_year_6 = { name = "era_year_card_6" }
-    WJ_era_year_7 = { name = "era_year_card_7" }
-    WJ_era_year_8 = { name = "era_year_card_8" }
-    WJ_era_year_9 = { name = "era_year_card_9" }
-    WJ_era_year_10 = { name = "era_year_card_10" }
-    WJ_era_year_11 = { name = "era_year_card_11" }
-    WJ_era_year_12 = { name = "era_year_card_12" }
-    WJ_era_year_13 = { name = "era_year_card_13" }
-    WJ_era_year_14 = { name = "era_year_card_14" }
-    WJ_era_year_15 = { name = "era_year_card_15" }
-    WJ_era_year_16 = { name = "era_year_card_16" }
-    WJ_era_year_17 = { name = "era_year_card_17" }
-    WJ_era_year_18 = { name = "era_year_card_18" }
-    WJ_era_year_19 = { name = "era_year_card_19" }
-    WJ_era_year_20 = { name = "era_year_card_20" }
-    WJ_era_year_21 = { name = "era_year_card_21" }
-    WJ_era_year_22 = { name = "era_year_card_22" }
-    WJ_era_year_23 = { name = "era_year_card_23" }
-    WJ_era_year_24 = { name = "era_year_card_24" }
     WJ_era_year_25 = { name = "era_year_card_25" }
+    WJ_era_year_24 = { name = "era_year_card_24" }
+    WJ_era_year_23 = { name = "era_year_card_23" }
+    WJ_era_year_22 = { name = "era_year_card_22" }
+    WJ_era_year_21 = { name = "era_year_card_21" }
+    WJ_era_year_20 = { name = "era_year_card_20" }
+    WJ_era_year_19 = { name = "era_year_card_19" }
+    WJ_era_year_18 = { name = "era_year_card_18" }
+    WJ_era_year_17 = { name = "era_year_card_17" }
+    WJ_era_year_16 = { name = "era_year_card_16" }
+    WJ_era_year_15 = { name = "era_year_card_15" }
+    WJ_era_year_14 = { name = "era_year_card_14" }
+    WJ_era_year_13 = { name = "era_year_card_13" }
+    WJ_era_year_12 = { name = "era_year_card_12" }
+    WJ_era_year_11 = { name = "era_year_card_11" }
+    WJ_era_year_10 = { name = "era_year_card_10" }
+    WJ_era_year_9 = { name = "era_year_card_9" }
+    WJ_era_year_8 = { name = "era_year_card_8" }
+    WJ_era_year_7 = { name = "era_year_card_7" }
+    WJ_era_year_6 = { name = "era_year_card_6" }
+    WJ_era_year_5 = { name = "era_year_card_5" }
+    WJ_era_year_4 = { name = "era_year_card_4" }
+    WJ_era_year_3 = { name = "era_year_card_3" }
+    WJ_era_year_2 = { name = "era_year_card_2" }
+    WJ_era_year_1 = { name = "era_year_card_1" }
 
    }
   }

@@ -6,8 +6,9 @@ const effects=defs('common/scripted_effects/WJ_royal_roster_effects.txt');
 effects.WJ_peer_bind_personal=defs('common/scripted_effects/WJ_peerage_effects.txt').WJ_peer_bind_personal;
 const peerTriggers=defs('common/scripted_triggers/WJ_peerage_triggers.txt');
 let engine;
-engine=runner({effects,triggers:{...defs('common/scripted_triggers/WJ_tianjia_royal_triggers.txt'),...defs('common/scripted_triggers/WJ_harem_triggers.txt'),WJ_peer_valid:peerTriggers.WJ_peer_valid,WJ_peer_personal_valid:peerTriggers.WJ_peer_personal_valid,WJ_peer_realm_head:peerTriggers.WJ_peer_realm_head},values:{},primitives:{
+engine=runner({effects,triggers:{...defs('common/scripted_triggers/WJ_tianjia_royal_triggers.txt'),...defs('common/scripted_triggers/WJ_harem_triggers.txt'),WJ_peer_subject_of:peerTriggers.WJ_peer_subject_of,WJ_peer_valid:peerTriggers.WJ_peer_valid,WJ_peer_personal_valid:peerTriggers.WJ_peer_personal_valid,WJ_peer_realm_head:peerTriggers.WJ_peer_realm_head},values:{},primitives:{
  always:(c,s,n)=>n.value==='yes',
+ has_realm_law:(c,s,n)=>(c.laws||[]).includes(n.value),
  has_trait:(c,s,n)=>(c.traits||[]).includes(n.value)===(n.op==='!='?false:true),
  WJ_inner_emperor_trigger:(c,s,n)=>!!c.emperor===(n.value==='yes'),
  WJ_harem_member:(c,s,n)=>(!!c.haremMember&&!!c.is_alive)===(n.value==='yes'),
@@ -136,7 +137,9 @@ console.log('PASS: Han page controls prepare deliberation; independent court sou
  const all=defs('common/character_interactions/WJ_peerage_interactions.txt');
  const houseMenu=all.WJ_royal_peer_revoke_interaction, ordinary=all.WJ_peer_revoke_interaction;
  assert.deepEqual(one(houseMenu,'filter_tags').children.map(n=>n.key),['wj_clan_card']);
- assert.deepEqual(one(houseMenu,'cost').children,one(ordinary,'cost').children);
+ // The same price appears at two different offsets in the interactions file.
+ const cost=entry=>JSON.stringify(one(entry,'cost'),(k,v)=>['start','end','openEnd','closeStart'].includes(k)?undefined:v);
+ assert.equal(cost(houseMenu),cost(ordinary));
  for(const entry of [houseMenu,ordinary]){
   const settlement=one(one(one(entry,'on_accept'),'if'),'hidden_effect');
   assert.equal(one(settlement,'WJ_peer_complete_direct_revoke').value,'yes');

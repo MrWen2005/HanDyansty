@@ -76,6 +76,12 @@
  WJ_native_official_husband_rank:0 "[ROOT.Char.GetPrimarySpouse.Custom('WJ_NativeConsortOfficeRank')]夫君"
  WJ_native_family_rank:0 ""
  WJ_native_wife_rank:0 "夫人"
+ # Only the married line. Keep the native spouse selection, concept and link.
+ cooltip_spouse_listing:0 "[spouse|E]：[SelectLocalization( ROOT.Char.GetPrimarySpouseOrBetrothed.GetGovernment.HasGovernmentFlag('government_is_celestial'), 'WJ_cooltip_spouse_han', 'WJ_cooltip_spouse_native' )]"
+ WJ_cooltip_spouse_han:0 "[ROOT.Char.GetPrimarySpouseOrBetrothed.Custom('WJ_GetLinkedUIName')]"
+ WJ_cooltip_spouse_native:0 "[ROOT.Char.GetPrimarySpouseOrBetrothed.GetName]"
+ WJ_council_consort_rank:0 "[SCOPE.sC('councillor').Custom('WJ_HaremRank')]"
+ WJ_council_official_wife:0 "[ROOT.Char.Custom('WJ_NameRelativeStem')]夫人"
  WJ_native_husband_rank:0 "夫君"
  WJ_native_spouse_original_male:0 "乡绅"
  WJ_name_council_owner:0 "[ROOT.Char.GetLiege.GetPrimaryTitle.GetBaseNameNoTooltip]"
@@ -228,11 +234,13 @@
  ep3_interactions_events.0005.d:0 "此地自有其旧制，我不接受。"
 
  # Claimant factions retain their rules and use the celestial political name.
- claimant_faction:0 "[GetPlayer.Custom('WJClaimantFactionName')]"
+ claimant_faction:0 "[SelectLocalization(GetPlayer.IsValid, 'WJ_claimant_faction_player_name', 'WJ_claimant_faction_vanilla')]"
+ WJ_claimant_faction_player_name:0 "[GetPlayer.Custom('WJClaimantFactionName')]"
  create_claimant_faction_against_interaction:0 "发起[SCOPE.sC('actor').Custom('WJClaimantFactionName')]"
  WJ_claimant_faction_install_ruler:0 "拥立新主"
  WJ_claimant_faction_vanilla:0 "宣称者派系"
- claimant_faction_desc:0 "[GetPlayer.Custom('WJClaimantFactionDescription')]"
+ claimant_faction_desc:0 "[SelectLocalization(GetPlayer.IsValid, 'WJ_claimant_faction_player_desc', 'WJ_claimant_faction_vanilla_desc')]"
+ WJ_claimant_faction_player_desc:0 "[GetPlayer.Custom('WJClaimantFactionDescription')]"
  WJ_claimant_faction_install_ruler_desc:0 "臣属结成派系，拥立一名有宣称的人取代现任领主，继承所争头衔。"
  WJ_claimant_faction_vanilla_desc:0 "宣称者[faction|E]的成员支持一名觊觎者争夺他们[liege|E]的一个头衔。"
 

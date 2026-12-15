@@ -1,0 +1,200 @@
+﻿WJ_gs_support_interaction = {
+ category = interaction_category_vassal
+ icon = support_candidacy
+ hidden = yes
+ use_diplomatic_range = no
+ auto_accept = no
+ popup_on_receive = yes
+ pause_on_receive = yes
+ can_send_despite_rejection = yes
+ notification_text = {
+  first_valid = {
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_courtier OR = { scope:wj_ty_support_package = 5 scope:wj_ty_support_package = 11 scope:wj_ty_support_package = 19 } }
+    desc = WJ_gs_letter_physician
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_courtier scope:wj_ty_support_package = 12 }
+    desc = WJ_gs_letter_eunuch
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_courtier OR = { scope:wj_ty_support_package = 13 scope:wj_ty_support_package = 22 } }
+    desc = WJ_gs_letter_beauty
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_courtier scope:wj_ty_support_package = 21 }
+    desc = WJ_gs_letter_warrior
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_artifact OR = { scope:wj_ty_support_package = 6 scope:wj_ty_support_package = 20 scope:wj_ty_support_package = 24 } }
+    desc = WJ_gs_letter_artifact
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package scope:wj_ty_support_package = 1 }
+    desc = WJ_gs_letter_gold_influence
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package OR = { scope:wj_ty_support_package = 7 scope:wj_ty_support_package = 15 } }
+    desc = WJ_gs_letter_gold_prestige
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package OR = { scope:wj_ty_support_package = 2 scope:wj_ty_support_package = 8 scope:wj_ty_support_package = 16 } }
+    desc = WJ_gs_letter_prestige
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package OR = { scope:wj_ty_support_package = 3 scope:wj_ty_support_package = 9 scope:wj_ty_support_package = 17 } }
+    desc = WJ_gs_letter_influence
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package OR = { scope:wj_ty_support_package = 4 scope:wj_ty_support_package = 10 scope:wj_ty_support_package = 18 } }
+    desc = WJ_gs_letter_relief
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package scope:wj_ty_support_package = 14 }
+    desc = WJ_gs_letter_favor
+   }
+   triggered_desc = {
+    trigger = { exists = scope:wj_ty_support_package scope:wj_ty_support_package = 23 }
+    desc = WJ_gs_letter_hook
+   }
+   desc = WJ_gs_letter
+  }
+ }
+ desc = WJ_gs_support_interaction_desc
+ answer_accept_key = ANSWER_YES
+ answer_reject_key = ANSWER_NO
+ is_shown = { scope:recipient = { is_ai = no } }
+ can_send = {
+  trigger_if = { limit = { exists = scope:wj_gs_request } WJ_gs_reply_valid = yes }
+  trigger_else = { scope:actor = { exists = var:wj_gs_letter var:wj_gs_lobby = scope:recipient var:wj_gs_letter = { WJ_gs_active = yes } } }
+ }
+ on_send = { WJ_gs_quote = yes }
+ on_accept = {
+  show_as_tooltip = {
+   if = { limit = { exists = scope:wj_ty_support_package } WJ_ty_support_package_describe = yes }
+   else = { WJ_gs_pvp_terms = yes }
+   if = { limit = { exists = scope:wj_gs_case }
+    custom_tooltip = WJ_gs_letter_effect_tt
+    if = { limit = { exists = scope:wj_gs_case.var:wj_ty_target } custom_tooltip = WJ_gs_letter_target }
+    scope:wj_gs_case = {
+     if = { limit = { OR = { var:wj_ty_topic = 1 var:wj_ty_topic = 2 } has_variable = wj_ty_tier }
+      # Nested SelectLocalization loses the interaction story. Emit each line in the case scope.
+      if = { limit = { var:wj_ty_topic = 1 }
+       custom_tooltip = WJ_gs_letter_merit_effect
+       if = { limit = { WJ_ty_merit_cap_gain > 0 } custom_tooltip = WJ_gs_letter_tt_merit_cap_increase }
+       else_if = { limit = { exists = var:wj_ty_target } custom_tooltip = WJ_gs_letter_tt_merit_cap_retained }
+       custom_tooltip = WJ_gs_letter_tt_merit_career
+      }
+      else_if = { limit = { exists = var:wj_ty_emperor }
+       custom_tooltip = WJ_gs_letter_gold_effect
+       if = { limit = { WJ_ty_treasury_payment > 0 } custom_tooltip = WJ_gs_letter_tt_treasury_payment }
+       if = { limit = { WJ_ty_private_payment > 0 } custom_tooltip = WJ_gs_letter_tt_private_payment }
+      }
+      if = { limit = { exists = var:wj_ty_target exists = var:wj_ty_proposer NOT = { var:wj_ty_target = var:wj_ty_proposer } }
+       if = { limit = { var:wj_ty_tier = 1 } custom_tooltip = WJ_ty_tt_reward_relations_1 }
+       else_if = { limit = { var:wj_ty_tier = 2 } custom_tooltip = WJ_ty_tt_reward_relations_2 }
+       else_if = { limit = { var:wj_ty_tier = 3 } custom_tooltip = WJ_ty_tt_gold_relations_line }
+      }
+     }
+     else_if = { limit = { var:wj_ty_topic = 3 }
+      if = { limit = { exists = var:wj_ty_incumbent } custom_tooltip = WJ_gs_letter_incumbent }
+      if = { limit = { exists = var:wj_ty_appointment_source_title } custom_tooltip = WJ_gs_letter_detail_appointment_source_title }
+      if = { limit = { has_variable = wj_ty_office var:wj_ty_office = 18 exists = var:wj_ty_capital_kingdom exists = var:wj_ty_capital_duchy }
+       custom_tooltip = WJ_gs_letter_capital
+      }
+      else_if = { limit = { exists = var:wj_ty_appointment_destination_title } custom_tooltip = WJ_gs_letter_detail_appointment_destination_title }
+     }
+     else_if = { limit = { var:wj_ty_topic = 4 }
+      if = { limit = { has_variable = wj_ty_dismiss_kind var:wj_ty_dismiss_kind = 1 has_variable = wj_ty_removal_mode }
+       if = { limit = { var:wj_ty_removal_mode = 1 } custom_tooltip = WJ_gs_letter_outer }
+       else_if = { limit = { var:wj_ty_removal_mode = 2 } custom_tooltip = WJ_gs_letter_posts }
+       if = { limit = { exists = var:wj_ty_target exists = var:wj_ty_emperor has_variable_list = wj_ty_selected_court_positions }
+        var:wj_ty_target = { save_scope_as = wj_ty_target }
+        var:wj_ty_emperor = { save_scope_as = wj_ty_emperor }
+        WJ_ty_selected_posts_revoke = yes
+       }
+      }
+      else_if = { limit = { has_variable = wj_ty_dismiss_kind var:wj_ty_dismiss_kind = 2 exists = var:wj_ty_target }
+       var:wj_ty_target = { save_scope_as = wj_ty_target }
+       WJ_ty_removal_preview_lines = yes
+      }
+      else_if = { limit = { exists = var:wj_ty_removal_title } custom_tooltip = WJ_gs_letter_detail_removal_title }
+     }
+     else_if = { limit = { var:wj_ty_topic = 5 }
+      if = { limit = { exists = var:wj_ty_peer_food } custom_tooltip = WJ_gs_letter_detail_peer_food }
+      if = { limit = { exists = var:wj_ty_peer_capital } custom_tooltip = WJ_gs_letter_detail_peer_capital }
+      if = { limit = { exists = var:wj_ty_peer_second } custom_tooltip = WJ_gs_letter_detail_peer_second }
+      if = { limit = { exists = var:wj_ty_peer_third } custom_tooltip = WJ_gs_letter_detail_peer_third }
+      if = { limit = { exists = var:wj_ty_peer_fief } custom_tooltip = WJ_gs_letter_detail_peer_fief }
+      if = { limit = { exists = var:wj_ty_peer_land } custom_tooltip = WJ_gs_letter_detail_peer_land }
+     }
+     else_if = { limit = { var:wj_ty_topic = 6 }
+      WJ_ty_district_preview_lines = yes
+      if = { limit = { has_variable = wj_ty_tier var:wj_ty_tier = 3 } WJ_ty_dissolve_preview = yes }
+     }
+     else_if = { limit = { var:wj_ty_topic = 10 } WJ_ty_charge_preview_line = yes }
+     else_if = { limit = { var:wj_ty_topic = 8 has_variable = wj_ty_law_kind }
+      if = { limit = { var:wj_ty_law_kind = 10 }
+       if = { limit = { has_variable = wj_ty_budget_before_salary has_variable = wj_ty_budget_before_ministry has_variable = wj_ty_budget_before_military }
+        custom_tooltip = WJ_gs_letter_budget_before
+       }
+       if = { limit = { has_variable = wj_ty_budget_salary has_variable = wj_ty_budget_ministry has_variable = wj_ty_budget_military }
+        custom_tooltip = WJ_gs_letter_budget_plan
+       }
+       else = { custom_tooltip = WJ_ty_budget_incomplete }
+      }
+      else = {
+       if = { limit = { var:wj_ty_law_kind = 3 }
+        if = { limit = { exists = var:wj_ty_law_regent } custom_tooltip = WJ_gs_letter_law_regent }
+        if = { limit = { exists = var:wj_ty_law_candidate } custom_tooltip = WJ_gs_letter_law_candidate }
+       }
+       if = { limit = { has_variable = wj_ty_law_before } custom_tooltip = WJ_gs_letter_detail_law_before }
+       if = { limit = { has_variable = wj_ty_law_selected }
+        custom_tooltip = WJ_gs_letter_detail_law_selected
+        if = { limit = { var:wj_ty_law_selected = flag:province_border_law_1 } custom_tooltip = WJ_ty_border_restricted }
+        else_if = { limit = { var:wj_ty_law_selected = flag:province_border_law_2 } custom_tooltip = WJ_ty_border_fixed }
+        else = { custom_tooltip = WJ_gs_letter_law_native }
+       }
+      }
+     }
+     else_if = { limit = { var:wj_ty_topic = 23 }
+      if = { limit = { exists = var:wj_ty_route_new_province exists = var:wj_ty_route_old_province } custom_tooltip = WJ_gs_letter_detail_route_new_province }
+      if = { limit = { exists = var:wj_ty_route_new_province exists = var:wj_ty_route_old_province } custom_tooltip = WJ_gs_letter_detail_route_new_division }
+      if = { limit = { exists = var:wj_ty_route_new_treasury exists = var:wj_ty_route_old_treasury } custom_tooltip = WJ_gs_letter_detail_route_new_treasury }
+      if = { limit = { exists = var:wj_ty_route_new_salary exists = var:wj_ty_route_old_salary } custom_tooltip = WJ_gs_letter_detail_route_new_salary }
+      if = { limit = { exists = var:wj_ty_route_new_kaifu exists = var:wj_ty_route_old_kaifu } custom_tooltip = WJ_gs_letter_detail_route_new_kaifu }
+     }
+     else_if = { limit = { var:wj_ty_topic = 24 }
+      if = { limit = { exists = var:wj_ty_era_draft_1 } custom_tooltip = WJ_gs_letter_detail_era_draft_1 }
+      if = { limit = { exists = var:wj_ty_era_draft_2 } custom_tooltip = WJ_gs_letter_detail_era_draft_2 }
+      if = { limit = { exists = var:wj_ty_era_draft_3 } custom_tooltip = WJ_gs_letter_detail_era_draft_3 }
+     }
+    }
+    if = { limit = { exists = scope:wj_ty_support_package } custom_tooltip = WJ_gs_contract_tt
+     if = { limit = { scope:wj_gs_case = { has_variable = wj_gs_partial_offer } } custom_tooltip = WJ_gs_just_gate } }
+    else = { custom_tooltip = WJ_gs_promise_tt }
+   }
+  }
+  hidden_effect = {
+   if = { limit = { WJ_gs_reply_valid = yes }
+    scope:wj_ty_member = { save_scope_as = wj_gs_voice }
+    if = { limit = { exists = scope:wj_ty_support_package }
+     save_scope_value_as = { name = wj_ty_support_settled value = 1 }
+     WJ_ty_support_package_commit = yes
+     if = { limit = { scope:wj_ty_support_settled = 1 } scope:wj_gs_case = { WJ_gs_cast = { METHOD = 3 } } }
+     else = { WJ_gs_reply_failed = yes }
+    }
+    else = { WJ_gs_pvp_terms = yes scope:wj_gs_case = { WJ_gs_cast = { METHOD = 2 } } }
+   }
+   else = { WJ_gs_reply_failed = yes }
+   WJ_ty_support_discard_courtier = yes
+  }
+ }
+ on_decline = {
+  if = { limit = { exists = scope:wj_ty_support_package WJ_gs_reply_valid = yes } WJ_ty_support_decline_effects = yes }
+  else_if = { limit = { WJ_gs_reply_valid = no } hidden_effect = { WJ_gs_reply_failed = yes } }
+  hidden_effect = { WJ_ty_support_discard_courtier = yes }
+ }
+ ai_accept = { base = 0 }
+ ai_will_do = 0
+}

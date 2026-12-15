@@ -254,7 +254,7 @@
  # 更新后的开局分发设置；原版地图分发在主模组中停用。
  rule_zgrc_init_regional_customs:0 "开局初始化：地域风俗"
  setting_zgrc_init_regional_customs_enabled:0 "启用（当前地图停用）"
- setting_zgrc_init_regional_customs_enabled_desc:0 "主模组已配置各地文化。原版地图的地域风俗分发已停用，此项不会改写开局文化。"
+ setting_zgrc_init_regional_customs_enabled_desc:0 "各地风俗已有定制，开局时保留各地原有文化。"
  setting_zgrc_init_regional_customs_disabled:0 "禁用"
  setting_zgrc_init_regional_customs_disabled_desc:0 "保留主模组已配置的开局文化。"
  rule_zgrc_init_hanjia_guandai:0 "开局初始化：汉家冠带"
@@ -264,7 +264,7 @@
  setting_zgrc_init_hanjia_guandai_disabled_desc:0 "开局不授予汉家冠带。"
  rule_zgrc_init_gongyang_rite:0 "开局初始化：公羊学"
  setting_zgrc_init_gongyang_rite_enabled:0 "启用（当前地图停用）"
- setting_zgrc_init_gongyang_rite_enabled_desc:0 "原版地图的公羊学开局分发已停用；角色仍可依条件选择公羊学或其个人信条。"
+ setting_zgrc_init_gongyang_rite_enabled_desc:0 "开局时不统一授予公羊学。合资格者仍可自行择取公羊学或其他信条。"
  setting_zgrc_init_gongyang_rite_disabled:0 "禁用"
  setting_zgrc_init_gongyang_rite_disabled_desc:0 "开局不分发公羊学；角色仍可依条件选择公羊学或其个人信条。"
  zgrc_debug_distribute_gongyang_rite_decision:0 "Debug：初始化公羊学"
@@ -465,6 +465,6 @@
  zgrc_cannot_sinicize_huaxia:0 "不同属华夏"
 
  # 2026-11-01 本 mod 联动：推行汉化 / 推行胡化 提示
- zgrc_hd_reform_start_tt:0 "本族文化随之#EMP 浸染汉风#!：族中领袖与州部级同族封臣须各自表态，或默许，或守俗"
+ zgrc_hd_reform_start_tt:0 "本族文化随之#EMP 浸染汉风#!：族中领袖和执掌州部的同族封臣须各自表态，或默许，或守俗"
  zgrc_hd_reform_done_tt:0 "新文化入#EMP 华夏礼乐#!，改用汉语、汉名；家中原守旧俗、如今随入新文化者，转为[GetTrait('zgrc_hanjia_guandai').GetName( GetNullCharacter )]"
  zgrc_hd_huhua_start_tt:0 "你与同文化的近亲、配偶成为[GetTrait('zgrc_shou_su_ren').GetName( GetNullCharacter )]；若本族文化已浸染汉风而你是文化领袖，本族文化弃去#EMP 浸染汉风#!"

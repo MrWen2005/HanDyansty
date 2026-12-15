@@ -1,0 +1,139 @@
+﻿# Character = Son of Heaven. Resolve each time, before checking cooldown.
+wj_plot_find_target = {
+ has_title = title:h_china
+ trigger_if = {
+  limit = { exists = title:e_WJ_minister_cheng_xiang.holder title:e_WJ_minister_cheng_xiang.holder ?= { WJ_powerful_minister = yes top_liege = title:h_china.holder } }
+  title:e_WJ_minister_cheng_xiang.holder = { save_temporary_scope_as = wp_candidate }
+ }
+ trigger_else_if = {
+  limit = { exists = diarch diarch ?= { WJ_powerful_minister = yes } }
+  diarch = { save_temporary_scope_as = wp_candidate }
+ }
+ trigger_else_if = {
+  limit = { exists = puppeteer puppeteer ?= { WJ_powerful_minister = yes } }
+  puppeteer = { save_temporary_scope_as = wp_candidate }
+ }
+ trigger_else = { always = no }
+ exists = scope:wp_candidate
+ NOT = { this = scope:wp_candidate }
+}
+wj_plot_idle = {
+ NOR = {
+  has_variable = hd_court_coup_case_started
+  has_variable = wp_reveal
+  any_scheme = { OR = { scheme_type = wj_coup_dismissal scheme_type = wj_coup_sortie scheme_type = wj_coup_audience } }
+ }
+}
+wj_plot_valid_pair = {
+ has_title = title:h_china
+ is_alive = yes is_adult = yes is_imprisoned = no
+ exists = $WHO$
+ wj_plot_find_target = yes
+ scope:wp_candidate = $WHO$
+ $WHO$ ?= {
+  WJ_powerful_minister = yes is_imprisoned = no
+  NOT = { has_character_flag = wj_palace_plot_survived }
+  OR = { top_liege = title:h_china.holder is_courtier_of = title:h_china.holder is_diarch_of_target = title:h_china.holder }
+ }
+}
+wj_plot_can_start = {
+ wj_plot_idle = yes
+ wj_plot_valid_pair = { WHO = scope:wp_candidate }
+ OR = {
+  can_start_scheme = { type = wj_coup_dismissal target_character = scope:wp_candidate }
+  can_start_scheme = { type = wj_coup_sortie target_character = scope:wp_candidate }
+  can_start_scheme = { type = wj_coup_audience target_character = scope:wp_candidate }
+ }
+}
+# Scheme scope
+wj_plot_running = {
+ exists = scheme_target_character
+ exists = scheme_owner scheme_owner ?= { wj_plot_valid_pair = { WHO = scope:scheme.scheme_target_character } is_travelling = no NOT = { has_variable = wp_reveal } }
+ scheme_target_character = { is_travelling = no }
+ NOT = { has_variable = wp_spent }
+}
+# Only usable agents count for the monthly pool and its answers.
+wj_plot_has_pair = {
+ any_scheme_agent_character = { count >= 2 is_alive = yes is_imprisoned = no }
+}
+wj_plot_one_helper = {
+ any_scheme_agent_character = { is_alive = yes is_imprisoned = no }
+ NOT = { wj_plot_has_pair = yes }
+}
+wj_plot_seated = {
+ exists = $P$
+ any_scheme_agent_character = { this = $P$ is_alive = yes is_imprisoned = no }
+}
+wj_plot_foe = {
+ is_alive = yes is_imprisoned = no
+ NOT = { this = scope:wp_lord }
+ NOT = { this = scope:scheme.scheme_owner }
+ NOT = { is_in_list = wp_imperial_agents }
+}
+wj_plot_question = {
+ trigger_if = {
+  limit = { exists = scope:wp_source }
+  scope:wp_source = { is_alive = yes is_imprisoned = no }
+  exists = scope:scheme
+  scope:scheme = { NOT = { any_scheme_agent_character = { this = scope:wp_source } } }
+ }
+ exists = scope:scheme scope:scheme ?= {
+  scheme_owner = root
+  wj_plot_running = yes
+  exists = var:wp_question var:wp_question ?= $ID$
+  exists = var:wp_turn var:wp_turn ?= scope:wp_turn
+ }
+}
+
+wj_plot_same_office = {
+ trigger_if = { limit = { exists = scope:wp_post0 } has_title = title:e_WJ_minister_cheng_xiang }
+ trigger_else = { NOT = { has_title = title:e_WJ_minister_cheng_xiang } }
+ OR = {
+  AND = { exists = scope:wp_post0 has_title = title:e_WJ_minister_cheng_xiang }
+  AND = { exists = scope:wp_post1 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_chancellor } }
+  AND = { exists = scope:wp_post2 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_marshal } }
+  AND = { exists = scope:wp_post3 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_spymaster } }
+  AND = { exists = scope:wp_post4 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_steward } }
+  AND = { exists = scope:wp_post5 AND = { is_councillor_of = title:h_china.holder has_council_position = councillor_court_chaplain } }
+  AND = { exists = scope:wp_post6 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_grand_marshal } }
+  AND = { exists = scope:wp_post7 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_personnel } }
+  AND = { exists = scope:wp_post8 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_justice } }
+  AND = { exists = scope:wp_post9 AND = { is_councillor_of = title:h_china.holder has_council_position = minister_works } }
+  AND = { exists = scope:wp_post10 AND = { has_court_position = WJ_dasima_court_position is_court_position_employer = { court_position = WJ_dasima_court_position who = title:h_china.holder } } }
+  AND = { exists = scope:wp_post11 AND = { has_court_position = favored_minister_court_position is_court_position_employer = { court_position = favored_minister_court_position who = title:h_china.holder } } }
+  AND = { exists = scope:wp_post12 AND = { has_court_position = chief_eunuch_court_position is_court_position_employer = { court_position = chief_eunuch_court_position who = title:h_china.holder } } }
+  AND = { exists = scope:wp_post13 is_diarch_of_target = title:h_china.holder }
+ }
+}
+wj_plot_can_pay = {
+ custom_tooltip = { text = $TIP$ exists = scope:scheme scope:scheme ?= { scheme_agent_charges >= $COST$ } }
+ custom_tooltip = {
+  text = wp_stale
+  exists = scope:scheme scope:scheme ?= {
+   scheme_owner = root
+   wj_plot_running = yes
+   NOT = { has_variable = wp_question } has_variable = wp_window
+   current_scheme_filled_agent_slots_value = scope:wp_count
+   NOT = { any_scheme_agent_character = { OR = { NOT = { is_in_list = wp_names } is_imprisoned = yes is_alive = no } } }
+   scheme_target_character = { wj_plot_same_office = yes }
+   trigger_if = { limit = { scope:wp_risk = 3 } exists = var:wp_escape any_scheme_agent_character = { this = scope:scheme.var:wp_escape is_alive = yes is_imprisoned = no } exists = var:wp_guard var:wp_guard ?= var:wp_escape }
+  }
+ }
+}
+
+wj_plot_revealing = {
+ this = scope:wp_king
+ has_title = title:h_china
+ is_alive = yes
+ exists = scope:wp_lord scope:wp_lord ?= { is_alive = yes is_imprisoned = no WJ_powerful_minister = yes wj_plot_same_office = yes }
+}
+
+wj_plot_prep_answer = {
+ wj_plot_question = { ID = $ID$ }
+ exists = scope:scheme scope:scheme ?= { wj_plot_seated = { P = scope:wp_a } }
+}
+wj_plot_pair_answer = {
+ wj_plot_prep_answer = { ID = $ID$ }
+ exists = scope:wp_b NOT = { scope:wp_b ?= scope:wp_a }
+ exists = scope:scheme scope:scheme ?= { wj_plot_seated = { P = scope:wp_b } }
+}

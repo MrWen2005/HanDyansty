@@ -22,3 +22,14 @@ WJ_zw_holder_died = {
  trigger = { OR = { has_trait = WJ_zhongwai has_variable = wj_zw_emperor } }
  effect = { WJ_zw_clear = yes }
 }
+
+# Annual native staggering also reaches an unlanded holder of the imperial Dasima post.
+random_yearly_everyone_pulse = { on_actions = { WJ_mt_ai_annual } }
+WJ_mt_ai_annual = {
+ trigger = {
+  is_ai = yes is_alive = yes is_imprisoned = no top_liege = title:h_china.holder
+  WJ_mt_authority = yes
+  NOR = { has_variable = wj_mt_open has_variable = wj_mt_picker_open }
+ }
+ effect = { WJ_mt_ai_redistribute = yes }
+}

@@ -23,6 +23,7 @@ pay_ransom_interaction = {
 	notification_text = PAY_RANSOM_PROPOSAL
 
 	is_shown = {
+		NOT = { AND = { exists = scope:secondary_recipient scope:secondary_recipient = { WJ_court_prison_in_custody = yes } } }
 		exists = scope:recipient
 		exists = scope:puppet_or_actor
 		scope:puppet_or_actor ?= {
@@ -59,6 +60,7 @@ pay_ransom_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:secondary_recipient scope:secondary_recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:secondary_recipient = {
 			custom_description = {
 				text = "currently_being_tortured"
@@ -1174,6 +1176,7 @@ ransom_interaction = {
 	}
 
 	is_shown = {
+		NOT = { AND = { exists = scope:secondary_recipient scope:secondary_recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:secondary_recipient ?= {
 			#exists = liege
 			is_imprisoned_by = scope:puppet_or_actor
@@ -1182,6 +1185,7 @@ ransom_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:secondary_recipient scope:secondary_recipient = { WJ_court_prison_in_custody = yes } } }
 		trigger_if = {
 			limit = { scope:invalid = yes }
 			always = no
@@ -1836,10 +1840,12 @@ ransom_me_interaction = {
 	}
 
 	is_shown = {
+		NOT = { AND = { exists = scope:puppet_or_actor scope:puppet_or_actor = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor = { is_imprisoned_by = scope:recipient }
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:puppet_or_actor scope:puppet_or_actor = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor = {
 			custom_description = {
 				text = "currently_being_tortured"
@@ -2521,6 +2527,7 @@ release_from_prison_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		trigger_if = { limit = { WJ_prison_needs_vote = { ORDER = 5 } } scope:recipient = { WJ_prison_unreserved = yes } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_description = {
@@ -2543,6 +2550,8 @@ release_from_prison_interaction = {
 	}
 
 	on_accept = {
+		if = { limit = { WJ_prison_needs_vote = { ORDER = 5 } } WJ_prison_native_request = { ORDER = 5 } }
+		else = {
   if = { limit = { OR = { NOT = { scope:banish = yes } WJ_ty_private_banish_allowed = yes } }
 		if = {
 			limit = { scope:recipient = { has_character_modifier = allowed_to_go_outside } }
@@ -3550,6 +3559,7 @@ release_from_prison_interaction = {
 		}
 
   }
+		}
 	}
 
 	on_decline = {
@@ -3562,6 +3572,7 @@ release_from_prison_interaction = {
 		flag = demand_conversion
 		localization = "RELEASE_DEMAND_CONVERSION"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:recipient.faith != scope:puppet_or_actor.faith
 		}
 		is_valid = {
@@ -3623,6 +3634,7 @@ release_from_prison_interaction = {
 		flag = renounce_claims
 		localization = RELEASE_RENOUNCE_CLAIMS
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			custom_description = {
 				text = "release_renounce_claims"
 				subject = scope:recipient
@@ -3660,6 +3672,7 @@ release_from_prison_interaction = {
 		flag = banish
 		localization = "RELEASE_BANISH"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
    WJ_ty_private_banish_allowed = yes
 			trigger_if = {
 				limit = {
@@ -3735,6 +3748,7 @@ release_from_prison_interaction = {
 		flag = gain_hook
 		localization = "RELEASE_GAIN_HOOK"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			trigger_if = {
 				limit = {
 					scope:actor = { is_ai = yes }
@@ -3761,6 +3775,7 @@ release_from_prison_interaction = {
 		flag = take_vows
 		localization = "RELEASE_TAKE_VOWS"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:puppet_or_actor = { take_vows_available_trigger = yes }
 		}
 		is_valid = {
@@ -3941,6 +3956,7 @@ release_from_prison_interaction = {
 		flag = change_prison
 		localization = "RELEASE_CHANGE_PRISON"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:recipient = {
 				NOT = {
 					is_imprisoned_by = scope:actor
@@ -3953,6 +3969,7 @@ release_from_prison_interaction = {
 		flag = make_puppet
 		localization = "RELEASE_MAKE_PUPPET"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:puppet_or_actor = {
 				scope:actor = { is_ai = no }
 				OR = {
@@ -4017,6 +4034,7 @@ release_from_prison_interaction = {
 		flag = become_executioner
 		localization = "RELEASE_AS_EXECUTIONER"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			has_ep1_court_positions_dlc_trigger = yes
 			scope:puppet_or_actor = {
 				has_royal_court = yes
@@ -4060,6 +4078,7 @@ release_from_prison_interaction = {
 		flag = recruit
 		localization = "RELEASE_RECRUIT"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			trigger_if = {
 				limit = {
 					scope:actor = { is_ai = yes }
@@ -4099,6 +4118,7 @@ release_from_prison_interaction = {
 		flag = disfigure
 		localization = "RELEASE_DISFIGURE"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:puppet_or_actor = {
 				# government_has_mechanic = administrative
 				culture = { has_cultural_tradition = tradition_ep3_palace_politics }
@@ -4147,6 +4167,7 @@ release_from_prison_interaction = {
 		flag = blind
 		localization = "RELEASE_BLIND"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:puppet_or_actor = {
 				is_adult = yes
 				culture = { has_cultural_parameter = can_blind_prisoners }
@@ -4174,6 +4195,7 @@ release_from_prison_interaction = {
 		flag = castrate
 		localization = "RELEASE_CASTRATE"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:recipient = {
 				is_imprisoned_by = scope:puppet_or_actor
 				is_eunuch_trigger = no
@@ -4205,6 +4227,7 @@ release_from_prison_interaction = {
 		flag = demand_admin
 		localization = "RELEASE_DEMAND_ADMIN"
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			scope:puppet_or_actor = { government_has_mechanic = administrative }
 			scope:puppet_or_actor = scope:recipient.liege
 			scope:recipient = { #Requirements match demand admin interaction
@@ -4230,6 +4253,7 @@ release_from_prison_interaction = {
 		flag = excommunication
 		localization = RANSOM_EXCOMMUNICATION_OPTION
 		is_shown = {
+			scope:recipient = { WJ_court_prison_in_custody = no }
 			can_lift_excommunication_interaction_trigger = {
 				EXCOMMUNICATED = scope:puppet_or_actor
 				LIFTER = scope:recipient
@@ -4793,6 +4817,10 @@ release_from_prison_interaction = {
 	}
 
 	ai_will_do = {
+		modifier = { factor = 0 WJ_prison_needs_vote = { ORDER = 5 }
+			save_temporary_scope_value_as = { name = order value = 5 }
+			OR = { scope:actor = { WJ_prison_proposer = no } scope:recipient = { OR = { WJ_prison_ai_interest = no WJ_prison_unreserved = no } } }
+		}
 		base = 0
 
 		modifier = {

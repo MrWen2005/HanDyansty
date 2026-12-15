@@ -37,7 +37,7 @@ const safe = runner({effects:{},values:{},triggers:{...Object.fromEntries(Object
 const bound=one(route.WJ_ty_route_bound,'custom_tooltip');
 assert.equal(one(bound,'text').value,'WJ_ty_route_bound_tt');
 assert(one(bound,'trigger_if'),'existence must guard the comparison branch, including tooltip traversal');
-const normal=one(session,'trigger_else');
+const normal=one(one(session,'custom_tooltip'),'trigger_else');
 assert(one(normal,'trigger_if'),'a closed session cannot traverse absent draft scopes');
 const missing=[];
 const vars=new Proxy({}, {get(o,k){if(!Object.hasOwn(o,k))missing.push(k);return o[k];}});

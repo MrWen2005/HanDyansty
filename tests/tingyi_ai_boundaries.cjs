@@ -34,6 +34,8 @@ function office(w,kind){
  w.actor.positions.push(kind==='e_WJ_minister_cheng_xiang'?'WJ_minister_cheng_xiang':'minister_personnel');
 }
 r=runner({effects,triggers,values:{},primitives:{
+ WJ_prison_needs_vote:()=>false, // Private prison. The court prison is exercised in tingyi_guoshi_policy.
+ hd_gx_range_valid_trigger:()=>true,
  always:(c,s,n)=>n.value==='yes',
  is_councillor_of:(c,s,n,p)=>c.councilOwner===r.resolve(n.value,c,s,p),
  has_council_position:(c,s,n)=>c.positions.includes(n.value),
@@ -102,7 +104,10 @@ for(const [title,law] of [
  Object.assign(w.crown,{diarch:w.actor,has_active_diarchy:true,diarchy:'grand_secretariat',law,diarchy_swing:79});
  assert(!r.check(triggers.WJ_ty_peer_advance_actor.children,w.actor,w.s),title+' below 80 swing');
  w.crown.diarchy_swing=80;
- assert(r.check(triggers.WJ_ty_peer_advance_actor.children,w.actor,w.s),title+' at 80 swing');
+ w.actor.is_ai=false;
+ assert(r.check(triggers.WJ_ty_peer_advance_actor.children,w.actor,w.s),title+' player at 80 swing');
+ w.actor.is_ai=true;
+ assert.equal(r.check(triggers.WJ_ty_peer_advance_actor.children,w.actor,w.s),title==='e_WJ_minister_cheng_xiang',title+' AI at 80 swing');
 }
 for(const action of [4,5,6]){
  const w=world();office(w,'e_WJ_minister_cheng_xiang');w.actor.vars.wj_ty_topic=5;w.actor.vars.wj_ty_tier=action;
@@ -146,7 +151,8 @@ for(const [file,key,current] of [
  ['common/character_interactions/zzzz_WJ_district_acceptance_00_prison_interactions.txt','release_from_prison_interaction',release],
 ]){
  const original=byName(parse(execFileSync('git',['show','HEAD:'+file],{encoding:'utf8',maxBuffer:8e6})))[key];
- const guarded=one(one(current,'on_accept'),'if').children.filter(n=>n.key!=='limit');
+ const accept=one(current,'on_accept');
+ const guarded=one(current===release?one(accept,'else'):accept,'if').children.filter(n=>n.key!=='limit');
  const baseline=one(original,'on_accept').children;
  const wrapped=baseline.length===1&&baseline[0].key==='if'&&one(baseline[0],'limit').children.some(n=>JSON.stringify(n).includes('WJ_ty_'));
  assert.deepEqual(guarded.map(shape),(wrapped?baseline[0].children.filter(n=>n.key!=='limit'):baseline).map(shape),'tracked settlement retained '+key);

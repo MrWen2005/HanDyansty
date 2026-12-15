@@ -235,7 +235,7 @@ hd_617_wang_regency_effect = {
 		title:h_china.holder = {
 			if = {
 				limit = { has_diarchy_type = grand_secretariat diarch ?= character:hd_617_wang_shichong }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 			}
 		}
 		title:h_china = { set_variable = { name = hd_dc_ten_qjc_regent value = character:hd_617_wang_shichong } }

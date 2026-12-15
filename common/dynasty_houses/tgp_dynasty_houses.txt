@@ -1,4 +1,4 @@
-﻿# HD 2026-12-06：复制原版 1.21.1.1 同名文件覆盖，只删去所属家族在本 mod 不存在的分支（载入期报 invalid dynasty），另删去本 mod 无人物使用、脚本不引用的分支（报 had no founder），其余与原版一致。
+﻿# HD 2026-12-06：复制原版 1.21.1.1 同名文件覆盖，只删去所属家族在本 mod 不存在的分支（载入期报 invalid dynasty），另删去本 mod 无人物使用、脚本不引用的分支（报 had no founder），另有八支沿用 zz_hd_oe_houses 和 zz_hd_fix_missing_houses 的本地定义。
 # Fujiwara
 
 house_fujiwara_ashikaga = { # Ashikaga
@@ -600,11 +600,6 @@ house_wujun_zhu = {
 	dynasty = dyn_qiaoguo_zhu
 }
 
-house_yongcheng_zhu = {
-	name = "dynn_Zhu_6731_Yongcheng"
-	dynasty = dyn_qiaoguo_zhu
-}
-
 house_puxu_zhu = {
 	name = "dynn_Zhu_6731_Puxu"
 	dynasty = dyn_qiaoguo_zhu
@@ -621,11 +616,6 @@ house_puxu_zhu = {
 #	name = "dynn_Liu_5289_Wufu"
 #	dynasty = dyn_pengcheng_liu
 #}
-
-house_suiyuli_liu = { # Liu Jinu
-	name = "dynn_Liu_5289_Suiyuli"
-	dynasty = han_imperial_liu
-}
 
 house_qiwang_liu = {
 	name = "dynn_Liu_5289_Qiwang"
@@ -662,26 +652,6 @@ house_fuma_wei = {
 
 # HD 2026-12-06：删去 house_xiaoxiaoyaogong_wei（本 mod 无人物属于该分支、脚本不引用）
 
-house_zhuojun_liu = {
-	name = "dynn_Liu_5289_Zhuojun"
-	dynasty = han_imperial_liu
-}
-
-house_guzang_li = {
-	name = "dynn_Li_674E_Guzang"
-	dynasty = li_674E_87
-}
-
-house_danyang_li = {
-	name = "dynn_Li_674E_Danyang"
-	dynasty = li_674E_87
-}
-
-house_dunhuang_li = {
-	name = "dynn_Li_674E_Dunhuang"
-	dynasty = li_674E_87
-}
-
 house_caowang_li = {
 	name = "dynn_Li_674E_Caowang"
 	dynasty = li_674E_87
@@ -692,11 +662,6 @@ house_caowang_li = {
 house_dazhengwang_li = {
 	name = "dynn_Li_674E_Dazhengwang"
 	dynasty = li_674E_87
-}
-
-house_henan_yuan = {
-	name = "dynn_Yuan_5143_Henan"
-	dynasty = tuoba_62D3_2
 }
 
 house_caiwang_li = {
@@ -926,11 +891,6 @@ house_lujiang_li = {
 # HD 2026-12-06：删去 house_linjin_yan（本 mod 无人物属于该分支、脚本不引用）
 
 # HD 2026-12-06：删去 house_huayin_yan（本 mod 无人物属于该分支、脚本不引用）
-
-house_qianyang_duan = {
-	name = "dynn_Duan_6BB5_Qianyang"
-	dynasty = duan_6BB5_6
-}
 
 # HD 2026-12-06：删去 2003008（本 mod 无人物属于该分支、脚本不引用）
 

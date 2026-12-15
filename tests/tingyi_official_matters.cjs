@@ -7,7 +7,7 @@ const defs=f=>byName(parse(read(f)));
 const effects={...defs('common/scripted_effects/WJ_ty_official_matters_effects.txt')};
 effects.WJ_ty_send_case_result=defs('common/scripted_effects/WJ_tingyi_memorial_effects.txt').WJ_ty_send_case_result;
 for(const [file,names]of [
- ['WJ_tingyi_effects',['WJ_ty_commit','WJ_ty_leave_law','WJ_ty_grant_gratitude','WJ_ty_grant_grievance']],
+ ['WJ_tingyi_effects',['WJ_ty_note_recent','WJ_ty_commit','WJ_ty_leave_law','WJ_ty_grant_gratitude','WJ_ty_grant_grievance']],
  ['WJ_tingyi_memorial_effects',['WJ_ty_memorial_submit','WJ_ty_reward_capture_votes']],
  ['WJ_office_roads_effects',['WJ_grant_road_xiaolian_effect','WJ_grant_road_maocai_effect']],
  ['WJ_ty_new_matters_ai_effects',['WJ_ty_new_ai_finish']]
@@ -30,7 +30,7 @@ r=runner({effects,triggers,values,primitives:{
  has_relation_rival:(c,s,n,p)=>(c.rivals||[]).includes(r.resolve(n.value,c,s,p)),
  this:(c,s,n,p)=>{const target=n.value==='title:h_china.holder'?s.root['title:h_china'].holder:r.resolve(n.value,c,s,p);assert(target,'fixture needs actual comparison scope '+n.value);return c===target;},
  WJ_ty_session:c=>c.session===true,WJ_ty_roster_current:c=>c.current!==false,
- WJ_ty_manager_ready:c=>c.manager===true,
+ WJ_gs_manager_present:(c,s,n)=>(c.managerPresent!==false)===(n.value==='yes'),WJ_ty_manager_ready:c=>c.manager===true,
  WJ_ty_lobby_target_valid:()=>true,
  is_target_in_variable_list:(c,s,n,p)=>(c.lists[one(n,'name').value]||[]).includes(r.resolve(one(n,'target').value,c,s,p)),
  WJ_ty_memorial_in_realm:(c,s)=>c.top_liege===s.root['title:h_china'].holder,

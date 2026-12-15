@@ -15,7 +15,8 @@ const ministerRanks=[
 ];
 for(const f of ['common/customizable_localization/WJ_imperial_title_loc.txt','common/customizable_localization/WJ_native_province_pilot.txt','common/flavorization/WJ_celestial_governors.txt','common/flavorization/WJ_native_province_pilot.txt','common/flavorization/WJ_additional_minister_titles.txt'])assert.equal(defs(f).length,0,f+' still active');
 const landRules=defs('common/flavorization/WJ_hanjin_land_titles.txt');
-assert.equal(landRules.length,40);
+assert.equal(landRules.length,45);
+for(const key of ['WJ_title_castle','WJ_title_named_castle','WJ_title_named_market','WJ_title_named_ting'])assert(landRules.some(n=>n.key===key));
 const hanEmperor=landRules.find(n=>n.key==='WJ_native_emperor_rank');
 assert.equal(one(hanEmperor,'type').value,'character');
 assert.equal(one(hanEmperor,'special').value,'holder');

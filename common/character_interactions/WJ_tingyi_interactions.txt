@@ -438,7 +438,10 @@ imprison_interaction = {
 
 	on_accept = {
  if = { limit = { WJ_ty_justice_warrant = yes }
-  scope:actor = { save_scope_as = imprisoner }
+  scope:actor = {
+   save_scope_as = imprisoner
+   set_variable = { name = wj_ty_warrant_received value = scope:recipient days = 1 }
+  }
   scope:recipient = { save_scope_as = new_target }
   if = { limit = { scope:recipient = { is_imprisoned = yes } }
    scope:actor = { imprison = { target = scope:recipient type = house_arrest } }

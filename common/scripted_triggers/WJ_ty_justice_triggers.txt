@@ -300,8 +300,8 @@ WJ_ty_pardon_ready = {
   custom_tooltip = { text = WJ_ty_ui_pardon_candidate_tt var:wj_ty_target = { WJ_ty_pardon_candidate_for = { TIER = scope:wj_ty_pardon_ready_tier } } }
  }
  trigger_if = { limit = { has_variable = wj_ty_memorial }
-  custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } }
-  custom_tooltip = { text = WJ_ty_mem_fee_tt var:wj_ty_proposer = { gold >= 10 prestige >= 20 } }
+  trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_cooldown_tt NOT = { has_variable = wj_ty_memorial_cooldown } } }
+  trigger_if = { limit = { NOT = { has_variable = wj_gs_resolving } } custom_tooltip = { text = WJ_ty_mem_fee_tt var:wj_ty_proposer = { gold >= 10 prestige >= 20 } } }
  }
 }
 # Only the real Han emperor and the minister acting for the realm use the public route.
@@ -350,10 +350,7 @@ WJ_ty_penalty_candidate_for = {
   trigger_if = { limit = { scope:wj_ty_candidate_topic = 15 }
    custom_tooltip = { text = WJ_ty_penalty_assets OR = { gold > 0 any_character_artifact = { WJ_ty_penalty_artifact = yes } } }
   }
-  trigger_else_if = { limit = { scope:wj_ty_candidate_topic = 16 $OPERATOR$ = { var:wj_ty_tier = 2 } }
-   $OPERATOR$ = { is_ai = yes has_variable = wj_ty_new_ai }
-   WJ_ty_fief_execution_candidate = yes
-  }
+  trigger_else_if = { limit = { scope:wj_ty_candidate_topic = 16 $OPERATOR$ = { var:wj_ty_tier = 2 } } always = no }
   trigger_else_if = { limit = { scope:wj_ty_candidate_topic = 16 }
    custom_tooltip = { text = WJ_ty_exile_official_tt
     government_has_flag = government_is_celestial
@@ -373,14 +370,9 @@ WJ_ty_penalty_candidate_for = {
      }
     }
    }
-   custom_tooltip = { text = WJ_ty_ui_fief_exile_disposal_tt
-    trigger_if = { limit = { $OPERATOR$ = { is_ai = yes } WJ_fief_powerless = yes }
-     OR = { has_character_flag = wj_fief_penalty_seized AND = { gold <= 0 NOT = { any_character_artifact = { WJ_ty_penalty_artifact = yes } } } }
-    }
-   }
    custom_tooltip = { text = WJ_ty_exile_crime_tt
     save_temporary_scope_as = wj_ty_subject
-    $OPERATOR$ = { WJ_ty_crime_grade > 0 }
+   OR = { $OPERATOR$ = { WJ_ty_crime_grade > 0 } AND = { WJ_fief_powerless = yes WJ_gs_convicted = yes } }
    }
    custom_tooltip = { text = WJ_ty_penalty_exile_scope
     NOT = { dynasty = title:h_china.holder.dynasty }
@@ -473,10 +465,10 @@ WJ_ty_arrest_candidate_for = {
   }
  }
  trigger_else_if = { limit = { scope:wj_ty_arrest_action = 2 }
-  custom_tooltip = { text = WJ_ty_arrest_heavy WJ_ty_heavy_crime = yes }
+  custom_tooltip = { text = WJ_ty_arrest_heavy WJ_gs_heavy = yes }
   custom_tooltip = { text = WJ_ty_arrest_house exists = house }
   trigger_if = { limit = { exists = house }
-   custom_tooltip = { text = WJ_ty_arrest_house_cd house = { NOT = { has_variable = wj_ty_house_arrest_cooldown } } }
+
    custom_tooltip = { text = WJ_ty_justice_not_house WJ_ty_justice_not_in_house = yes }
    custom_tooltip = { text = WJ_ty_arrest_house_changes house = { any_house_member = {
     WJ_ty_arrest_house_member = yes
@@ -536,11 +528,7 @@ WJ_ty_amnesty_current_regent = {
  is_diarch_of_target = $CROWN$
 }
 
-WJ_ty_fief_case_may_propose = {
- is_alive = yes is_imprisoned = no is_incapable = no
- WJ_ty_actual_seat = yes
- this != scope:wj_ty_fief_case_subject
-}
+
 
 # A valid conviction survives consumption of its arrest warrant.
 WJ_ty_fief_heavy_conviction = {
@@ -561,11 +549,58 @@ WJ_ty_fief_has_charge = {
  }
 }
 
-WJ_ty_fief_execution_candidate = {
- has_character_flag = wj_fief_powerless_case
- WJ_fief_powerless = yes
- WJ_ty_fief_heavy_conviction = yes
- WJ_court_prison_officer_present = yes
- WJ_court_prison_can_order = { ACTION = execute_prisoner_interaction }
- title:h_china.holder = { has_execute_reason = prev }
+WJ_ty_ai_house_arrest = {
+ NOT = { has_variable = wj_gs_reject_house }
+ WJ_gs_ai_can_round_up = yes
+ WJ_gs_heavy = yes
+ WJ_ty_arrest_candidate_for = { ACTION = 2 }
+}
+WJ_ty_ai_arrest_interest = {
+ NOT = { this = scope:wj_ty_operator }
+ NOR = { exists = var:wj_gs_pending has_variable = wj_gs_released }
+ OR = {
+  WJ_ty_ai_house_arrest = yes
+  AND = {
+   NOR = { has_variable = wj_gs_reject_arrest has_character_flag = wj_ty_recent_arrest }
+   OR = { WJ_gs_convicted = yes title:h_china.holder = { has_imprisonment_reason = prev } }
+   WJ_ty_arrest_candidate_for = { ACTION = 1 }
+  }
+ }
+}
+WJ_ty_ai_penalty_interest = {
+ NOT = { this = scope:wj_ty_operator }
+ NOT = { exists = var:wj_gs_pending }
+ WJ_ty_penalty_candidate = { OPERATOR = scope:wj_ty_operator }
+ trigger_if = { limit = { scope:wj_ty_operator.var:wj_ty_topic >= 15 } WJ_prison_unreserved = yes }
+ trigger_if = { limit = { scope:wj_ty_operator.var:wj_ty_topic = 14 }
+  NOR = { has_variable = wj_gs_reject_disbar has_character_flag = wj_ty_recent_bar }
+  OR = { WJ_gs_heavy = yes WJ_ty_heavy_crime = yes
+   AND = { WJ_gs_convicted = yes OR = { has_relation_rival = scope:wj_ty_operator scope:wj_ty_operator = { opinion = { target = prev value < -60 } } } }
+  }
+ }
+ trigger_else_if = { limit = { scope:wj_ty_operator.var:wj_ty_topic = 15 }
+  WJ_gs_ai_can_seize = yes
+  NOT = { has_variable = wj_gs_reject_seize }
+  OR = { WJ_gs_convicted = yes WJ_ty_fief_has_charge = yes has_trait = WJ_ty_infamy_1 has_trait = WJ_ty_infamy_2 has_trait = WJ_ty_infamy_3 }
+  OR = { WJ_gs_heavy = yes WJ_ty_heavy_crime = yes has_relation_rival = scope:wj_ty_operator
+   AND = { gold > 0 title:h_china.holder = { treasury < 0 } }
+  }
+ }
+ trigger_else = {
+  NOR = { has_variable = wj_gs_reject_exile has_character_flag = wj_ty_recent_exile }
+  OR = {
+   WJ_gs_convicted = yes
+   AND = {
+    OR = { title:h_china.holder = { has_banish_reason = prev } title:e_minister_of_justice.holder = { has_banish_reason = prev } }
+    scope:wj_ty_operator = { opinion = { target = prev value <= medium_negative_opinion } }
+   }
+  }
+ }
+}
+
+# Only the serving Han grand marshal gets a quarterly criminal docket check.
+WJ_ty_marshal_review_due = {
+ exists = title:h_china.holder.cp:minister_grand_marshal
+ this = title:h_china.holder.cp:minister_grand_marshal
+ is_incapable = no
 }

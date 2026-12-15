@@ -1479,7 +1479,6 @@ diarch_imprison_interaction = {
 	cooldown_against_recipient = { years = 3 }
 
 	can_send = {
-		hidden_trigger = { WJ_ty_diarch_imprison_allowed = yes }
 		scope:actor = {
 			custom_description = {
 				text = "character_interactions_hostile_actions_disabled_delay"

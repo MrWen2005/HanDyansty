@@ -1,23 +1,69 @@
-﻿# actor=proposer; recipient=beneficiary in the public grant interaction.
-WJ_mr_can_propose = {
- scope:actor = { is_alive = yes government_has_flag = government_is_celestial WJ_zw_not_superseded = yes }
- scope:recipient = { WJ_mr_eligible = yes top_liege = scope:actor.top_liege }
- custom_description = { text = WJ_failure_25
-OR = {
-  scope:actor = { OR = { WJ_inner_emperor_trigger = yes WJ_cr_crowned_king = yes WJ_zw_valid = yes has_title = title:e_minister_grand_marshal } }
-  AND = { scope:actor = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } } scope:recipient = { primary_title = { tier < tier_kingdom } any_liege_or_above = { this = scope:actor } } }
+﻿# An independent sovereign does not need a provincial contract or an external rank.
+WJ_mr_sovereign_granter = {
+ is_alive = yes is_independent_ruler = yes top_liege = this
+ government_has_flag = government_is_celestial
+ highest_held_title_tier >= tier_kingdom
+}
+# An external petition or a temporary grant flag must never confer local jurisdiction.
+WJ_mr_provincial_granter = {
+ is_independent_ruler = no highest_held_title_tier >= tier_kingdom
+ OR = { WJ_contract_sanjie_visible_trigger = yes WJ_mr_starting_eligible = yes }
+}
+WJ_mr_local_reviewer = {
+ OR = {
+  WJ_mr_provincial_granter = yes
+  AND = { highest_held_title_tier = tier_kingdom WJ_mr_sovereign_granter = yes }
  }
 }
+# Actor-only gate shared by menu discovery and the pending proposal.
+WJ_mr_grant_authority = {
+ is_alive = yes government_has_flag = government_is_celestial
+ highest_held_title_tier >= tier_kingdom
+ WJ_zw_not_superseded = yes
+ OR = {
+  WJ_mr_sovereign_granter = yes WJ_zw_valid = yes
+  has_title = title:e_minister_grand_marshal
+  WJ_mr_provincial_granter = yes
+ }
+}
+# Called on the proposer or the reviewer. The caller checks the common realm.
+WJ_mr_direct_authority_for = {
+ OR = {
+  WJ_mr_sovereign_granter = yes
+  AND = { highest_held_title_tier >= tier_kingdom WJ_zw_valid = yes }
+  AND = {
+   WJ_mr_provincial_granter = yes
+   save_temporary_scope_as = wj_mr_grant_governor
+   $TARGET$ = {
+    highest_held_title_tier < scope:wj_mr_grant_governor.highest_held_title_tier
+    is_vassal_or_below_of = scope:wj_mr_grant_governor
+   }
+  }
+ }
+}
+WJ_mr_can_propose = {
+ scope:recipient = { is_independent_ruler = no WJ_mr_eligible = yes top_liege = scope:actor.top_liege }
+ scope:actor = {
+  WJ_mr_grant_authority = yes
+  custom_description = { text = WJ_failure_25
+   OR = { has_title = title:e_minister_grand_marshal WJ_mr_direct_authority_for = { TARGET = scope:recipient } }
+  }
+ }
 }
 WJ_mr_can_request = {
- scope:actor = { WJ_mr_eligible = yes }
+ scope:actor = { is_independent_ruler = no exists = liege WJ_mr_eligible = yes }
  scope:recipient = { is_alive = yes top_liege = scope:actor.top_liege }
  custom_description = { text = WJ_failure_27
-OR = {
-  AND = { scope:actor = { liege = top_liege } scope:recipient = { OR = { this = scope:actor.top_liege WJ_zw_valid = yes has_title = title:e_minister_grand_marshal } } }
-  AND = { scope:actor = { liege != top_liege any_liege_or_above = { this = scope:recipient } } scope:recipient = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } } }
+  trigger_if = {
+   limit = { scope:actor = { liege = top_liege } }
+   scope:actor.top_liege = { WJ_mr_sovereign_granter = yes }
+   scope:recipient = { OR = { this = scope:actor.top_liege WJ_zw_valid = yes has_title = title:e_minister_grand_marshal } }
+  }
+  trigger_else = {
+   scope:recipient = { WJ_mr_local_reviewer = yes }
+   scope:actor = { highest_held_title_tier < scope:recipient.highest_held_title_tier is_vassal_or_below_of = scope:recipient }
+  }
  }
-}
 }
 # Beneficiary scope. Membership is actual liege chain, never district/de-jure.
 WJ_mr_reviewer_valid = {
@@ -29,7 +75,7 @@ WJ_mr_reviewer_valid = {
   var:WJ_mr_reviewer = var:WJ_mr_asker
   var:WJ_mr_reviewer = { hd_court_rank_grant_actor_trigger = yes hd_court_rank_no_zhongwai_trigger = yes }
  }
- trigger_else = { var:WJ_mr_reviewer = { WJ_mr_external_handler = yes } }
+ trigger_else = { var:WJ_mr_reviewer = { WJ_mr_external_handler = { CROWN = scope:WJ_mr_review_subject.var:WJ_mr_realm.holder } } }
  }
  trigger_else = {
 
@@ -37,10 +83,12 @@ WJ_mr_reviewer_valid = {
  exists = var:WJ_mr_reviewer
  var:WJ_mr_reviewer = { WJ_zw_not_superseded = yes is_alive = yes top_liege = scope:WJ_mr_review_subject.top_liege
   custom_description = { text = WJ_failure_29
-OR = { WJ_inner_emperor_trigger = yes WJ_cr_crowned_king = yes WJ_zw_valid = yes AND = { WJ_dasima_retention_trigger = yes top_liege = { NOT = { WJ_mr_has_zw_reviewer = yes } } } AND = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } scope:WJ_mr_review_subject = { primary_title = { tier < tier_kingdom } any_liege_or_above = { this = scope:WJ_mr_review_subject.var:WJ_mr_reviewer } } } }
-}
- }
-
+    OR = {
+     WJ_mr_direct_authority_for = { TARGET = scope:WJ_mr_review_subject }
+     AND = { WJ_dasima_retention_trigger = yes top_liege = { NOT = { WJ_mr_has_zw_reviewer = yes } } }
+    }
+   }
+  }
  }
 }
 WJ_mr_pending_valid = {
@@ -62,15 +110,20 @@ WJ_mr_pending_valid = {
  trigger_else = {
 
  save_temporary_scope_as = WJ_mr_pending_subject
- WJ_mr_eligible = yes exists = var:WJ_mr_asker exists = var:WJ_mr_realm
+ is_independent_ruler = no WJ_mr_eligible = yes exists = var:WJ_mr_asker exists = var:WJ_mr_realm
  top_liege.primary_title = var:WJ_mr_realm
  var:WJ_mr_asker = { WJ_zw_not_superseded = yes is_alive = yes top_liege = scope:WJ_mr_pending_subject.top_liege
   custom_description = { text = WJ_failure_28
-OR = { this = scope:WJ_mr_pending_subject WJ_inner_emperor_trigger = yes WJ_cr_crowned_king = yes WJ_zw_valid = yes has_title = title:e_minister_grand_marshal AND = { WJ_mr_eligible = yes primary_title = { tier = tier_kingdom } scope:WJ_mr_pending_subject = { primary_title = { tier < tier_kingdom } any_liege_or_above = { this = scope:WJ_mr_pending_subject.var:WJ_mr_asker } } } }
-}
- }
- WJ_mr_reviewer_valid = yes
-
+    OR = {
+     this = scope:WJ_mr_pending_subject
+     AND = {
+      WJ_mr_grant_authority = yes
+      OR = { has_title = title:e_minister_grand_marshal WJ_mr_direct_authority_for = { TARGET = scope:WJ_mr_pending_subject } }
+     }
+    }
+   }
+  }
+  WJ_mr_reviewer_valid = yes
  }
 }
 WJ_mr_event_valid = {
@@ -119,8 +172,8 @@ WJ_mr_external_option = {
 }
 WJ_mr_external_handler = {
  save_temporary_scope_as = wj_mr_check_handler
- is_alive = yes exists = title:h_china.holder
- title:h_china.holder = {
+ is_alive = yes exists = $CROWN$
+ $CROWN$ = {
   trigger_if = { limit = { WJ_mr_has_zw_reviewer = yes } var:wj_zw_holder = scope:wj_mr_check_handler }
   trigger_else_if = { limit = { WJ_mr_has_dasima_reviewer = yes } var:wj_dasima_holder = scope:wj_mr_check_handler }
   trigger_else = { this = scope:wj_mr_check_handler }
@@ -129,8 +182,8 @@ WJ_mr_external_handler = {
 WJ_mr_external_subjects_valid = {
  trigger_if = { limit = { WJ_mr_external_context = yes }
  scope:actor = { WJ_mr_external_requester = yes }
- custom_tooltip = { text = WJ_mr_external_handler_tt scope:wj_mr_effective_handler = { WJ_mr_external_handler = yes } }
- scope:WJ_mr_target = { WJ_mr_external_candidate = { CROWN = title:h_china.holder } }
+ custom_tooltip = { text = WJ_mr_external_handler_tt scope:wj_mr_effective_handler = { WJ_mr_external_handler = { CROWN = scope:actor.suzerain } } }
+ scope:WJ_mr_target = { WJ_mr_external_candidate = { CROWN = scope:actor.suzerain } }
  trigger_if = { limit = { scope:WJ_mr_target != scope:actor } scope:WJ_mr_target = { WJ_mr_external_rank_needed = yes } }
  custom_tooltip = { text = WJ_mr_external_not_enemy_tt scope:WJ_mr_target = { NOT = { is_at_war_with = scope:actor } } }
  custom_tooltip = { text = WJ_mr_external_pending_tt scope:WJ_mr_target = {
@@ -149,7 +202,7 @@ WJ_mr_external_subjects_valid = {
 }
 WJ_mr_external_prepare_valid = {
  WJ_mr_external_subjects_valid = yes
- custom_tooltip = { text = WJ_mr_external_handler_tt scope:recipient = { WJ_mr_external_handler = yes } }
+ custom_tooltip = { text = WJ_mr_external_handler_tt scope:recipient = { WJ_mr_external_handler = { CROWN = scope:actor.suzerain } } }
 }
 WJ_mr_external_terms_valid = {
  trigger_if = { limit = { WJ_mr_external_option = { NAME = wj_mr_offer_gold } } scope:actor.gold >= 150 }
@@ -178,8 +231,12 @@ WJ_mr_external_payments_valid = {
 WJ_mr_has_zw_reviewer = { exists = var:wj_zw_holder var:wj_zw_holder = { WJ_zw_valid = yes liege = prev } }
 WJ_mr_has_dasima_reviewer = { exists = var:wj_dasima_holder var:wj_dasima_holder = { WJ_dasima_retention_trigger = yes top_liege = prev } }
 # Character scope: structural entry eligibility only. Opinion and terms belong to confirmation.
+WJ_mr_external_recommendable = {
+ this != scope:actor WJ_mr_external_visible_subject = yes
+ exists = suzerain suzerain = scope:actor.suzerain
+}
 WJ_mr_external_entry = {
- WJ_mr_external_candidate = { CROWN = title:h_china.holder }
+ WJ_mr_external_candidate = { CROWN = scope:actor.suzerain }
  trigger_if = { limit = { this != scope:actor } WJ_mr_external_rank_needed = yes }
  NOT = { is_at_war_with = scope:actor }
  trigger_if = { limit = { has_variable = WJ_mr_asker }
@@ -192,12 +249,12 @@ WJ_mr_external_entry = {
 }
 # Native menus run before redirect. Every preview calculation therefore resolves its own context.
 WJ_mr_external_context = {
- trigger_if = { limit = { exists = scope:actor exists = scope:recipient exists = title:h_china.holder }
+ trigger_if = { limit = { exists = scope:actor exists = scope:recipient exists = scope:actor.suzerain }
   trigger_if = { limit = { exists = scope:wj_mr_external_final exists = scope:WJ_mr_target } }
   trigger_else_if = { limit = { exists = scope:secondary_recipient } scope:secondary_recipient = { save_temporary_scope_as = WJ_mr_target } }
   trigger_else_if = { limit = { scope:recipient = { WJ_mr_external_visible_subject = yes } } scope:recipient = { save_temporary_scope_as = WJ_mr_target } }
   trigger_else = { scope:actor = { save_temporary_scope_as = WJ_mr_target } }
-  title:h_china.holder = {
+  scope:actor.suzerain = {
    trigger_if = { limit = { WJ_mr_has_zw_reviewer = yes } var:wj_zw_holder = { save_temporary_scope_as = wj_mr_effective_handler } }
    trigger_else_if = { limit = { WJ_mr_has_dasima_reviewer = yes } var:wj_dasima_holder = { save_temporary_scope_as = wj_mr_effective_handler } }
    trigger_else = { save_temporary_scope_as = wj_mr_effective_handler }
@@ -209,13 +266,13 @@ WJ_mr_external_context = {
 # Both the raw menu and its redirected confirmation must retain the actual clicked entry target.
 WJ_mr_external_self_entry_target = {
  trigger_if = {
-  limit = { exists = title:h_china.holder }
+  limit = { exists = scope:actor.suzerain }
   OR = {
-   this = title:h_china.holder
-   AND = { WJ_zw_valid = yes liege = title:h_china.holder }
+   this = scope:actor.suzerain
+   AND = { WJ_zw_valid = yes liege = scope:actor.suzerain }
    AND = {
-    WJ_dasima_retention_trigger = yes top_liege = title:h_china.holder
-    title:h_china.holder = { NOT = { WJ_mr_has_zw_reviewer = yes } }
+    WJ_dasima_retention_trigger = yes top_liege = scope:actor.suzerain
+    scope:actor.suzerain = { NOT = { WJ_mr_has_zw_reviewer = yes } }
    }
   }
  }

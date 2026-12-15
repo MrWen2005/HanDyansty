@@ -87,3 +87,57 @@ WJ_ty_budget_military_percentage = { value = 0
  if = { limit = { var:wj_ty_budget_military = flag:budget_allocation_military_95 } value = 95 }
  if = { limit = { var:wj_ty_budget_military = flag:budget_allocation_military_100 } value = 100 }
 }
+
+# Personal traits belong to the sponsor, legitimacy and party satisfaction to the realm.
+WJ_ty_land_preference = {
+	value = 1
+	if = {
+		limit = {
+			var:wj_ty_emperor = { legitimacy_level >= 4 }
+			OR = {
+				has_trait = just
+				has_trait = zealous
+			}
+			OR = {
+				has_trait = ambitious
+				has_trait = diligent
+			}
+			NOT = { has_trait = greedy }
+			NOT = { has_trait = lazy }
+			trigger_if = {
+				limit = {
+					exists = var:wj_ty_emperor.var:hd_party_hanmen_satisfaction
+					exists = var:wj_ty_emperor.var:hd_party_shizu_satisfaction
+				}
+				var:wj_ty_emperor.var:hd_party_hanmen_satisfaction >= var:wj_ty_emperor.var:hd_party_shizu_satisfaction
+			}
+		}
+		value = 0
+	}
+	else_if = {
+		limit = {
+			OR = {
+				trigger_if = {
+					limit = {
+						exists = var:wj_ty_emperor.var:hd_party_shizu_satisfaction
+						var:wj_ty_emperor = { has_realm_law = hd_land_law_guli }
+					}
+					var:wj_ty_emperor.var:hd_party_shizu_satisfaction <= -10
+				}
+				trigger_else_if = {
+					limit = { exists = var:wj_ty_emperor.var:hd_party_shizu_satisfaction }
+					var:wj_ty_emperor.var:hd_party_shizu_satisfaction <= -30
+				}
+				trigger_else = { always = no }
+				AND = {
+					OR = {
+						has_trait = lazy
+						has_trait = content
+					}
+					NOT = { has_trait = ambitious }
+				}
+			}
+		}
+		value = 2
+	}
+}

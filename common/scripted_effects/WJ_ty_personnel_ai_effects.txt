@@ -67,11 +67,7 @@ WJ_ty_personnel_ai_consider = {
   }
   if = { limit = { WJ_ty_personnel_ai_case_legal = yes }
    WJ_ty_ai_lobby_begin = yes
-   if = { limit = { NOT = { has_variable = wj_ty_ai_player_gate } }
-   WJ_ty_ai_lobby_commit = yes
-   if = { limit = { has_variable = wj_ty_memorial } WJ_ty_memorial_submit = yes }
-   else = { WJ_ty_personnel_ai_submit = yes }
- }
+   WJ_gs_file = yes
   }
   WJ_ty_close = yes
  }
@@ -224,18 +220,18 @@ WJ_ty_personnel_ai_nominate = {
  clear_saved_scope = wj_ty_ai_family_candidate
  var:wj_ty_emperor = {
   ordered_courtier = {
-   limit = { WJ_ty_appointment_candidate = { OPERATOR = scope:wj_ty_operator } NOT = { has_variable = wj_ty_appoint_cooldown } }
+   limit = { WJ_ty_appointment_candidate = { OPERATOR = scope:wj_ty_operator } }
    order_by = WJ_ty_personnel_ai_candidate_value max = 1 check_range_bounds = no
    save_scope_as = wj_ty_ai_court_candidate
   }
   ordered_vassal_or_below = {
-   limit = { WJ_ty_appointment_candidate = { OPERATOR = scope:wj_ty_operator } NOT = { has_variable = wj_ty_appoint_cooldown } }
+   limit = { WJ_ty_appointment_candidate = { OPERATOR = scope:wj_ty_operator } }
    order_by = WJ_ty_personnel_ai_candidate_value max = 1 check_range_bounds = no
    save_scope_as = wj_ty_ai_vassal_candidate
   }
   if = { limit = { scope:wj_ty_operator = { var:wj_ty_office = 18 } }
    ordered_noble_family = {
-    limit = { exists = holder holder = { WJ_ty_appointment_candidate = { OPERATOR = scope:wj_ty_operator } NOT = { has_variable = wj_ty_appoint_cooldown } } }
+    limit = { exists = holder holder = { WJ_ty_appointment_candidate = { OPERATOR = scope:wj_ty_operator } } }
     order_by = holder.WJ_ty_personnel_ai_candidate_value max = 1 check_range_bounds = no
     holder = { save_scope_as = wj_ty_ai_family_candidate }
    }

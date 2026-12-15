@@ -165,7 +165,10 @@ WJ_cx_close_office = {
     NOT = { has_character_flag = about_to_die_but_not_dead_yet_flag }
     has_council_position = WJ_minister_cheng_xiang
    }
-   scope:wj_cx_emperor ?= { always_fire_councillor = scope:wj_cx_departing }
+   scope:wj_cx_emperor ?= {
+    custom_tooltip = WJ_ty_preview_chancellor_departure
+    hidden_effect = { always_fire_councillor = scope:wj_cx_departing }
+   }
   }
   if = {
    limit = {

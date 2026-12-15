@@ -4,6 +4,7 @@ const { read, parse, byName, one, runner } = require('./helpers/ck3_effect_harne
 const defs = file => byName(parse(read(file)));
 const triggers = {...defs('common/scripted_triggers/WJ_qin_succession_triggers.txt'), ...defs('common/scripted_triggers/WJ_kinship_triggers.txt'), ...defs('common/scripted_triggers/WJ_tianjia_royal_triggers.txt')};
 triggers.WJ_name_adopted_child_of = defs('common/scripted_triggers/WJ_name_triggers.txt').WJ_name_adopted_child_of;
+triggers.WJ_name_reigning_parent = defs('common/scripted_triggers/WJ_name_triggers.txt').WJ_name_reigning_parent;
 const values = defs('common/script_values/WJ_qin_succession_values.txt');
 const genderLaws=['male_only_law','male_preference_law','equal_law','female_preference_law','female_only_law'];
 const throne = { vars: {} };
@@ -16,6 +17,7 @@ throne.holder = crown;
 const scoped = { title: throne };
 const parents = person => [person?.father, person?.mother].filter(Boolean);
 const game = runner({ triggers, effects: {}, values, primitives: {
+  is_parent_of: (c, s, n, p) => parents(game.resolve(n.value, c, s, p)).includes(c),
   top_liege: (c, s, n, p) => c.top_liege === game.resolve(n.value, c, s, p),
   has_realm_law: (c, _, n) => c.laws.includes(n.value),
   WJ_inner_emperor_trigger: c => c === crown,
@@ -146,7 +148,7 @@ for (const [candidate, expected] of [
   [make({age:50,mother:make({mother:maternalCousin})}),'grandchild'],
 ]) assert.equal(suffixKey(candidate,forty),'WJ_heir_kinship_' + expected);
 for (const [style, key] of [
-  ['WJ_CrownHeirStyle', 'WJ_qin_heir_by_kinship'],
+  ['WJ_CrownHeirStyle', 'WJ_name_parent_honor'],
   ['WJ_DucalHeirStyle', 'WJ_fief_ducal_heir_by_kinship'],
   ['WJ_RoyalFiefHeirStyle', 'WJ_fief_royal_heir_by_kinship'],
 ]) assert.equal(one(styles[style].children.find(rule => rule.key === 'text'), 'localization_key').value, key);
@@ -206,6 +208,8 @@ for (const [trait, head, style, prefix] of [
   }
 }
 // Announcements must render from the two principals, including before installation and after dismissal.
+const officeKey = (person,second) => one(styles.WJ_ImperialHeirOffice.children.find(row=>row.key==='text' &&
+ game.check(row.children.find(n=>n.key==='trigger')?.children||[],person,{root:person,second})), 'localization_key').value;
 const appointmentLoc = read('localization/simp_chinese/mechanisms/WJ_tianjia_royal_l_simp_chinese.yml');
 const memorialLoc = read('localization/simp_chinese/WJ_ty_official_matters_l_simp_chinese.yml');
 for (const [file, key, person, ruler, expected] of [
@@ -216,11 +220,18 @@ for (const [file, key, person, ruler, expected] of [
 ]) {
   const line = file.split('\n').find(line=>line.startsWith(' '+key+':'));
   const text = line.replace("[SCOPE.sC('"+person+"').GetFirstName]",'刘轨')
-    .replace("[SCOPE.sC('"+person+"').Custom2('WJ_HeirKinshipSuffix', SCOPE.sC('"+ruler+"'))]",chinese[suffixKey(liuGui,liuXie)]);
+    .replace("[SCOPE.sC('"+person+"').Custom2('WJ_ImperialHeirOffice', SCOPE.sC('"+ruler+"'))]",chinese[officeKey(liuGui,liuXie)].replace("[ROOT.Char.Custom2('WJ_HeirKinshipSuffix', SCOPE.sC('second'))]",chinese[suffixKey(liuGui,liuXie)]));
   assert(text.includes(expected),key);
 }
 const styleKey = person => one(styles.WJ_CrownHeirStyle.children.find(row => row.key === 'text' &&
   game.check(row.children.find(n=>n.key==='trigger')?.children || [],person,{root:person})), 'localization_key').value;
+for(const relation of ['father','mother']){
+ const p=make({vars:{WJ_royal_patron:crown}, 'title:h_china':{holder:crown},is_female:relation==='mother'});
+ const prior=crown[relation]; crown[relation]=p;
+ assert.equal(styleKey(p),'WJ_name_parent_honor');
+ assert.equal(officeKey(p,crown),'WJ_qin_heir_generic');
+ crown[relation]=prior;assert.equal(styleKey(p),'WJ_qin_heir_by_kinship');
+}
 const unlinked = make({top_liege:forty,is_female:true});
 assert.equal(styleKey(unlinked),'WJ_qin_heir_no_patron_sister');
 forty.vars.WJ_royal_heir=unlinked;
@@ -294,7 +305,9 @@ console.log('PASS imperial house and allegiance weights, gender laws, collateral
 
 // An existing imperial title does not gain a second title when its king proclaims himself emperor.
 const completion=one(defs('common/scripted_effects/WJ_chinese_coronation_effects.txt').WJ_cr_complete,'if');
-const enthronement=completion.children.findIndex(node=>node.key==='add_realm_law'&&node.value==='crowned_emperor');
+const enthronement=completion.children.findIndex(node=>node.key==='if'&&
+ node.children.some(n=>n.key==='add_realm_law'&&n.value==='crowned_emperor')&&
+ one(one(one(node,'limit'),'NOT'),'has_realm_law').value==='crowned_emperor');
 const ensure=completion.children.findIndex(node=>node.key==='WJ_qin_ensure_law');
 assert(enthronement>=0&&ensure>enthronement);
 assert.equal(one(one(defs('common/on_action/WJ_harem_on_actions.txt').WJ_harem_yearly,'effect'),'WJ_qin_ensure_law').value,'yes');
@@ -435,7 +448,7 @@ for(const key of ['on_game_start','on_game_start_after_lobby'])
  assert(one(hooks[key],'on_actions').children.some(n=>n.key==='WJ_qin_law_on_start'));
 console.log('PASS: celestial hegemon male-only initialization/load maintenance, immutable laws, female heir/nominee exclusion, blocked deliberation entry and stale execution; independent empire policy remains available.');
 
-// Hidden categories use the same production scope as law enforcement.
+// Fixed succession hides the realm-law editor, but keeps a disabled entry in both proposal lists.
 const genderFixedGui=one(defs('common/scripted_guis/WJ_qin_succession_guis.txt').WJ_qin_gui_gender_fixed,'is_shown').children;
 assert(estates.check(genderFixedGui,hegemon));
 assert(!estates.check(genderFixedGui,independentEmperor));
@@ -447,9 +460,16 @@ assert.equal(realmGenderRows.length,2,'both default realm-law and succession-tab
 for(const row of realmGenderRows)assert(row.includes("HasFlag('succession_gender_laws')"));
 const tingyiGenderRows=read('gui/WJ_tingyi.gui').split('\n').filter(line=>(line.includes('WJ_ty_button =')&&line.includes('text = WJ_ty_law_kind_2'))||line.includes('name = "WJ_ty_law_case_2"'));
 assert.equal(tingyiGenderRows.length,3,'both category buttons and an already open case panel');
-for(const row of tingyiGenderRows)assert(row.includes("GetScriptedGui('WJ_ty_gui_law_kind_2').IsShown"));
-const aiConsider=defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt').WJ_ty_new_ai_consider;
-const genderChoice=one(one(aiConsider,'if'),'random_list').children.find(node=>node.children?.some(child=>child.key==='WJ_ty_new_ai_law'&&one(child,'KIND').value==='2'));
+for(const row of tingyiGenderRows){
+ if(row.includes('name = "WJ_ty_law_case_2"'))assert(row.includes("GetScriptedGui('WJ_ty_gui_law_kind_2').IsShown"));
+ else {
+  assert(!row.includes('visible ='));
+  assert(row.includes("GetScriptedGui('WJ_ty_gui_law_kind_2').IsValid("));
+ }
+}
+const ai=defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt');
+assert(one(one(ai.WJ_ty_new_ai_consider,'if'),'else').children.some(n=>n.key==='WJ_ty_governance_pick'));
+const genderChoice=one(ai.WJ_ty_governance_pick,'random_list').children.find(node=>node.children?.some(child=>child.key==='WJ_ty_new_ai_law'&&one(child,'KIND').value==='2'));
 assert(genderChoice,'gender-law choice remains defined outside the fixed scope');
 const genderVeto=genderChoice.children.find(node=>node.key==='modifier'&&node.children.some(child=>child.key==='title:h_china.holder'));
 assert.equal(one(genderVeto,'factor').value,'0');

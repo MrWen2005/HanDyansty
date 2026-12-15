@@ -10,12 +10,31 @@ const values = definitions('common/script_values/WJ_court_prison_values.txt');
 const guiSteps = definitions('common/scripted_guis/WJ_court_prison_guis.txt');
 triggers.WJ_ty_picker_close_relation = definitions('common/scripted_triggers/WJ_tingyi_triggers.txt').WJ_ty_picker_close_relation;
 
+const ledger=definitions('common/scripted_effects/WJ_gs_effects.txt');
+effects.WJ_gs_list=ledger.WJ_gs_list;
+effects.WJ_gs_field=ledger.WJ_gs_field;
 const orders = [];
+const docket=[];
+function approve(source){
+ const hearing=docket.shift();
+ assert.equal(hearing.author,source);
+ const before=orders.length;
+ r.run('WJ_prison_recheck',source,{wj_gs_case:hearing});
+ assert.equal(orders.length,before);
+ r.run('WJ_prison_execute',source,{wj_gs_case:hearing});
+ assert.equal(hearing.vars.wj_gs_unapplied,0);
+ assert.equal(hearing.vars.wj_gs_done,orders.length-before);
+}
 const players = [];
 const hooks = definitions('common/on_action/WJ_ty_justice_on_actions.txt');
 const r = runner({
  effects, triggers, values,
  primitives: {
+  has_variable_list:(c,s,n)=>!!c.lists[n.value]?.length,
+  WJ_ty_actual_seat: c=>c.seat===true,
+  has_trait: (c,s,n)=>(c.traits||[]).includes(n.value),
+  WJ_gs_heavy: c=>Boolean(c.heavy),
+  WJ_gs_convicted: c=>Boolean(c.convicted),
   always: (_, _scopes, node) => node.value === 'yes',
   WJ_has_official_position_trigger: character => character.official,
   WJ_regency_recorded_at_swing: character => character.regent,
@@ -32,6 +51,18 @@ const r = runner({
  },
  onEffect(node, character, scopes) {
   const key = node.key;
+  // Mock only the external court docket. Filing must never reach a native order.
+  if (['WJ_gs_save_draft','WJ_ty_read_seats','WJ_gs_restore'].includes(key)) return true;
+  if(key==='WJ_gs_file'){
+   assert.equal(character.vars.wj_ty_topic,25);
+   assert.equal(character.vars.wj_ty_role,4);
+   assert(r.check(triggers.WJ_prison_case_valid.children,character,scopes));
+   const hearing={author:character,vars:{...character.vars},lists:{wj_ty_prisoners:[...character.lists.wj_ty_prisoners]}};
+   scopes.wj_gs_case=hearing;
+   docket.push(hearing);
+   character.lists.wj_ty_prisoners=[];
+   return true;
+  }
   if (key === 'every_player') {
    const limit = one(node, 'limit').children;
    const body = node.children.filter(item => item.key !== 'limit');
@@ -72,6 +103,7 @@ const r = runner({
    const recipient = r.resolve(one(node, 'recipient').value, character, scopes);
    const action = one(node, 'interaction').value;
    assert.equal(recipient.gaoler, actor);
+   assert.equal(recipient.vars.wj_prison_warrant,scopes.order);
    assert.equal(one(node, 'execute_threshold').value, action === 'release_from_prison_interaction' ? 'accept' : 'decline');
    orders.push({ actor, recipient, action });
    if (action === 'release_from_prison_interaction') {
@@ -89,11 +121,11 @@ const r = runner({
  },
 });
 
-const person = extra => ({ vars: {}, lists: {}, is_ai: false, is_alive: true, official: true, ...extra });
+const person = extra => ({ vars: {}, lists: {}, is_ai: false, is_alive: true, official: true, titles: [], is_imprisoned:false, is_incapable:false, ...extra });
 const emperor = person();
 const prisonTitle = { holder: undefined };
-const world = { top_liege: emperor, 'title:h_china': { holder: emperor }, 'title:e_minister_of_justice': prisonTitle };
-Object.assign(emperor, world);
+const world = { top_liege: emperor, 'title:h_china': { holder: emperor, lists: {} }, 'title:e_minister_of_justice': prisonTitle };
+Object.assign(emperor, world, {'cp:minister_grand_marshal':person()});
 const minister = person({ ...world, councilPosition: 'minister_justice', councilOwner: emperor, captives: [] });
 const regent = person({ ...world, regent: true, vars: { wj_prison_dungeons_only: true } });
 const courtier = person(world);
@@ -180,6 +212,14 @@ assert.deepEqual(regent.lists.wj_prison_register, [secondTarget, releaseOnly, ex
 step('select', regent, { prisoner: excluded });
 step('select', regent, { prisoner: inHouse });
 assert.deepEqual(regent.lists.wj_prison_excluded, [excluded, inHouse]);
+for(const order of [2,3,4,5]) {
+ assert(valid('review_batch',regent,{order}));
+ courtier.titles=[{tier:4,is_noble_family_title:false}];
+ courtier.seat=true;
+ assert.equal(valid('review_batch',courtier,{order}),order>=4);
+ courtier.seat=false;
+ courtier.titles=[];
+}
 step('review_batch', regent, { order: 4 });
 assert.deepEqual(regent.lists.wj_prison_batch, [secondTarget]);
 assert(shows('batch_confirmation_visible', regent));
@@ -191,6 +231,8 @@ assert.deepEqual(regent.lists.wj_prison_batch, [secondTarget, releaseOnly]);
 const newArrival = captive(90, 'dungeon', { elder: regent });
 minister.captives.push(newArrival);
 step('confirm', regent, { order: 5 });
+assert.equal(orders.length,0, 'submission alone cannot authorize a native order');
+approve(regent);
 assert.deepEqual(orders, [secondTarget, releaseOnly].map(recipient => ({ actor: minister, recipient, action: 'release_from_prison_interaction' })));
 assert.equal(inHouse.gaoler, minister);
 assert.equal(excluded.gaoler, minister);
@@ -202,6 +244,8 @@ assert(!emperor.lists.wj_prison_register.includes(releaseOnly), 'each release co
 
 step('review_one', minister, { prisoner: inHouse, order: 5 });
 step('confirm', minister, { order: 5 });
+assert.equal(orders.length,2, 'submission alone cannot authorize a native order');
+approve(minister);
 assert.equal(orders.at(-1).recipient, inHouse);
 step('review_batch', emperor, { order: 4 });
 const newMinister = person({ ...world, councilPosition: 'minister_justice', councilOwner: emperor, captives: [excluded] });
@@ -216,9 +260,31 @@ assert.deepEqual(emperor.lists.wj_prison_register, [excluded]);
 step('review_batch', emperor, { order: 4 });
 assert(valid('confirm', emperor, { order: 4 }));
 step('confirm', emperor, { order: 4 });
+assert.equal(orders.length,3, 'submission alone cannot authorize a native order');
+approve(emperor);
 assert.deepEqual(orders.at(-1), { actor: newMinister, recipient: excluded, action: 'execute_prisoner_interaction' });
 assert.equal(excluded.gaoler, undefined);
 
+// A new prisoner cannot replace one who left after filing.
+{
+ const first=captive(1,'dungeon',{gaoler:newMinister,heavy:true});
+ const departed=captive(7,'dungeon',{gaoler:minister});
+ const later=captive(3,'dungeon',{gaoler:newMinister});
+ newMinister.captives=[first,later];
+ const source=person(world);
+ source.vars={wj_ty_prison_count:2,wj_ty_tier:4};
+ const doc={vars:{wj_ty_prison_count:2,wj_ty_prison_officer:newMinister},lists:{wj_ty_prisoners:[first,departed]}};
+ r.run('WJ_prison_recheck',source,{wj_gs_case:doc});
+ assert.equal(doc.vars.wj_ty_prison_count,1);
+ assert.equal(doc.vars.wj_ty_prison_heavy,1);
+ assert.equal(doc.vars.wj_ty_target,first);
+ assert.deepEqual(doc.lists.wj_ty_prisoners,[first]);
+ first.gaoler=undefined;
+ r.run('WJ_prison_recheck',source,{wj_gs_case:doc});
+ assert.equal(doc.vars.wj_ty_prison_count,0);
+ assert.equal(doc.vars.wj_ty_target,undefined);
+ assert.deepEqual(doc.lists.wj_ty_prisoners,[]);
+}
 const ui = read('gui/WJ_court_prison.gui');
 const gui = parse(ui.replace(/\btypes\s+\w+\s*\{/g, 'types = {')
  .replace(/\btype\s+(\w+)\s*=\s*\w+\s*\{/g, '$1 = {')

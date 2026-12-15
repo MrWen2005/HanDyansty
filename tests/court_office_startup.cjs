@@ -415,7 +415,13 @@ assert(engine.check(triggers.WJ_name_baron_trigger.children,baron));assert(engin
 assert(!engine.check(triggers.WJ_name_pass_county_trigger.children,baron),'baron display must not run county-contract changes');
 engine.run('WJ_title_style_reconcile',baron);assert(baron.flags.includes('WJ_title_pass_hanjin'));
 baron.titles.push({tier:4,is_noble_family_title:false,isMinister:false,vars:{}});engine.run('WJ_title_style_reconcile',baron);assert(!baron.flags.includes('WJ_title_pass_hanjin'),'promotion clears the pass display flag');
-assert.equal(one(defs('common/flavorization/WJ_hanjin_land_titles.txt').WJ_title_pass,'flag').value,'WJ_title_pass_hanjin');
+const baronyRules=defs('common/flavorization/WJ_hanjin_land_titles.txt');
+for(const key of ['WJ_title_pass','WJ_title_castle','WJ_title_market','WJ_title_ting']){
+ const rule=baronyRules[key];
+ assert(!rule.children.some(n=>n.key==='flag'),key+' must follow the holding even before the holder flag is set');
+ const governments=key==='WJ_title_pass'?['republic_government']:key==='WJ_title_castle'?['celestial_government']:['celestial_government','republic_government'];
+ assert.deepEqual(one(rule,'governments').children.map(n=>n.key),governments);
+}
 const mapLoc=read('localization/replace/simp_chinese/uuii_dm_barony_missing_l_simp_chinese.yml');
 for(const id of [4976,880,758,774,820,849,1064,1066,1748,770,1283,5097,1509,3616,1095,1135,3003])for(const adj of ['', '_adj']){
  const text=mapLoc.match(new RegExp('^ c_uuii_p_'+id+adj+': "([^"]+)"','m'))[1];assert(text.endsWith('关'),text+' must retain its actual geographical name');

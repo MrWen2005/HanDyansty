@@ -1,11 +1,26 @@
 ﻿# Native title_on_actions.txt: gain/lost root is holder; capital root is barony.
 # Append child handlers, do not overwrite native effects. No periodic scan.
-on_title_gain = { on_actions = { WJ_sili_title_changed } }
-on_title_lost = { on_actions = { WJ_sili_title_changed } }
-on_vassal_change = { on_actions = { WJ_sili_identity_changed } }
-on_government_change = { on_actions = { WJ_sili_identity_changed } }
-on_liege_government_change = { on_actions = { WJ_sili_identity_changed } }
+on_title_gain = { on_actions = { WJ_sili_title_changed WJ_sili_name_on_title } }
+on_title_lost = { on_actions = { WJ_sili_title_changed WJ_sili_name_on_title } }
+on_vassal_change = { on_actions = { WJ_sili_identity_changed WJ_sili_name_on_holder } }
+on_government_change = { on_actions = { WJ_sili_identity_changed WJ_sili_name_on_holder } }
+on_liege_government_change = { on_actions = { WJ_sili_identity_changed WJ_sili_name_on_holder } }
 on_realm_capital_change = { on_actions = { WJ_sili_capital_changed } }
+on_game_start_after_lobby = { on_actions = { WJ_sili_name_check } }
+yearly_global_pulse = { on_actions = { WJ_sili_name_check } }
+
+# One fixed title, including the first check in an existing save.
+WJ_sili_name_check = {
+ effect = { title:k_uuii_sili = { WJ_sili_refresh_name = yes } }
+}
+WJ_sili_name_on_title = {
+ trigger = { scope:title = title:k_uuii_sili }
+ effect = { scope:title = { WJ_sili_refresh_name = yes } }
+}
+WJ_sili_name_on_holder = {
+ trigger = { has_title = title:k_uuii_sili }
+ effect = { title:k_uuii_sili = { WJ_sili_refresh_name = yes } }
+}
 
 WJ_sili_title_changed = {
 	trigger = {

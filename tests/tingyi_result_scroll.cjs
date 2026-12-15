@@ -60,7 +60,7 @@ for (const pane of panes) {
  });
 }
 assert.deepEqual([...topics].sort((a, b) => a - b), Array.from({ length: 24 }, (_, i) => i + 1));
-assert.equal(viewports.size, 46, 'all current Tingyi/memorial result and explanation viewports');
+assert.equal(viewports.size, 47, 'all current Tingyi/memorial result and explanation viewports');
 for (const scroll of viewports) {
  const name = value(scroll, 'name');
  assert.ok(name, 'result viewport has a unique inspectable name');
@@ -100,7 +100,7 @@ for (const scroll of viewports) {
   }
  }
 }
-for (const kind of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13]) {
+for (const kind of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]) {
  const scroll = named(`WJ_ty_native_law_effects_${kind}`);
  assert.equal(all(scroll, n => value(n, 'text') === 'WJ_ty_law_before_after').length, 1);
  const effect = all(scroll, n => /GetEffectDescription/.test(value(n, 'text') || ''));

@@ -363,6 +363,14 @@ WJ_ty_appointment_assign_council = {
  }
   scope:wj_ty_emperor = { assign_councillor_type = { type = $POSITION$ target = scope:wj_ty_target remove_existing_councillor = yes fire_on_actions = yes } }
  }
+ # A courtier can acquire the native seat before its on_get title grant finishes.
+ # Reconcile only that exact approved seat, with an explicit real employer.
+ if = { limit = {
+  scope:wj_ty_target = { has_council_position = $POSITION$ is_councillor_of = scope:wj_ty_emperor NOT = { has_title = title:$TITLE$ } }
+ }
+  scope:wj_ty_emperor = { save_scope_as = councillor_liege }
+  scope:wj_ty_target = { got_minister_position_effect = { MINISTER_TITLE = $TITLE$ MINISTER_POSITION = $POSITION$ } }
+ }
  if = { limit = { WJ_ty_appointment_destination_valid = { TITLE = $TITLE$ POSITION = $POSITION$ } }
   if = { limit = {
    exists = var:wj_ty_incumbent

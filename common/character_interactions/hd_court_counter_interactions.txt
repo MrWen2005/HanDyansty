@@ -2,92 +2,93 @@
 # 发出者为被挟持的天子（hd_court_defender_is_held_emperor_trigger）。
 
 # 结纳：收买权臣的门客、骑士，为政变同党。玩家专用。
-hd_court_suborn_interaction = {
-	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	category = interaction_category_hostile
-	icon = icon_scheme_befriend
-	interface_priority = 60
-	desc = hd_court_suborn_interaction_desc
-	notification_text = hd_court_suborn_interaction_notification
-	greeting = positive
-	cooldown = { months = 6 }
-
-	is_shown = {
-		hd_court_privileges_active_trigger = yes
-		scope:actor = {
-			is_ai = no
-			hd_court_defender_is_held_emperor_trigger = yes
-		}
-		scope:recipient = {
-			is_adult = yes
-			is_ruler = no
-			employer ?= title:h_china.var:hd_court_regent
-			NOT = { var:hd_court_coup_for ?= scope:actor }
-		}
-	}
-	is_valid_showing_failures_only = {
-		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
-		scope:actor = {
-			custom_description = {
-				text = hd_court_closely_watched_tt
-				NOT = { has_character_modifier = hd_court_closely_watched_modifier }
-			}
-		}
-	}
-
-	cost = { gold = 50 }
-
-	on_accept = {
-		random_list = {
-			90 = {
-				scope:recipient = {
-					set_variable = { name = hd_court_coup_for value = scope:actor years = 10 }
-				}
-				scope:actor = {
-					add_to_variable_list = { name = hd_court_coup_supporters target = scope:recipient }
-				}
-			}
-			10 = {
-				custom_tooltip = hd_court_suborn_exposed_tt
-				title:h_china.var:hd_court_regent ?= {
-					add_opinion = { target = scope:actor modifier = hd_court_suspicious_opinion }
-				}
-			}
-		}
-	}
-
-	ai_accept = {
-		base = 0
-		opinion_modifier = {
-			who = scope:recipient
-			opinion_target = scope:actor
-			multiplier = 1
-		}
-		opinion_modifier = {
-			who = scope:recipient
-			opinion_target = title:h_china.var:hd_court_regent
-			multiplier = -1
-		}
-		modifier = {
-			desc = hd_court_reason_loyal
-			add = -50
-			scope:recipient = { has_trait = loyal }
-		}
-		modifier = {
-			desc = hd_court_reason_greedy
-			add = 20
-			scope:recipient = { has_trait = greedy }
-		}
-		modifier = {
-			desc = hd_court_reason_ambitious
-			add = 10
-			scope:recipient = { has_trait = ambitious }
-		}
-	}
-
-	ai_potential = { always = no }
-	ai_will_do = { base = 0 }
-}
+# 2026-12-11 用户停用旧结党入口。
+# hd_court_suborn_interaction = {
+# 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+# 	category = interaction_category_hostile
+# 	icon = icon_scheme_befriend
+# 	interface_priority = 60
+# 	desc = hd_court_suborn_interaction_desc
+# 	notification_text = hd_court_suborn_interaction_notification
+# 	greeting = positive
+# 	cooldown = { months = 6 }
+#
+# 	is_shown = {
+# 		hd_court_privileges_active_trigger = yes
+# 		scope:actor = {
+# 			is_ai = no
+# 			hd_court_defender_is_held_emperor_trigger = yes
+# 		}
+# 		scope:recipient = {
+# 			is_adult = yes
+# 			is_ruler = no
+# 			employer ?= title:h_china.var:hd_court_regent
+# 			NOT = { var:hd_court_coup_for ?= scope:actor }
+# 		}
+# 	}
+# 	is_valid_showing_failures_only = {
+# 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+# 		scope:actor = {
+# 			custom_description = {
+# 				text = hd_court_closely_watched_tt
+# 				NOT = { has_character_modifier = hd_court_closely_watched_modifier }
+# 			}
+# 		}
+# 	}
+#
+# 	cost = { gold = 50 }
+#
+# 	on_accept = {
+# 		random_list = {
+# 			90 = {
+# 				scope:recipient = {
+# 					set_variable = { name = hd_court_coup_for value = scope:actor years = 10 }
+# 				}
+# 				scope:actor = {
+# 					add_to_variable_list = { name = hd_court_coup_supporters target = scope:recipient }
+# 				}
+# 			}
+# 			10 = {
+# 				custom_tooltip = hd_court_suborn_exposed_tt
+# 				title:h_china.var:hd_court_regent ?= {
+# 					add_opinion = { target = scope:actor modifier = hd_court_suspicious_opinion }
+# 				}
+# 			}
+# 		}
+# 	}
+#
+# 	ai_accept = {
+# 		base = 0
+# 		opinion_modifier = {
+# 			who = scope:recipient
+# 			opinion_target = scope:actor
+# 			multiplier = 1
+# 		}
+# 		opinion_modifier = {
+# 			who = scope:recipient
+# 			opinion_target = title:h_china.var:hd_court_regent
+# 			multiplier = -1
+# 		}
+# 		modifier = {
+# 			desc = hd_court_reason_loyal
+# 			add = -50
+# 			scope:recipient = { has_trait = loyal }
+# 		}
+# 		modifier = {
+# 			desc = hd_court_reason_greedy
+# 			add = 20
+# 			scope:recipient = { has_trait = greedy }
+# 		}
+# 		modifier = {
+# 			desc = hd_court_reason_ambitious
+# 			add = 10
+# 			scope:recipient = { has_trait = ambitious }
+# 		}
+# 	}
+#
+# 	ai_potential = { always = no }
+# 	ai_will_do = { base = 0 }
+# }
 
 # 衣带诏：密诏军阀勤王。2026-11-27 起改为发起「衣带诏」阴谋（hd_court_yidai_edict，见 common/schemes/scheme_types/hd_court_yidai_scheme.txt），
 # 不再由对方当场接受/拒绝。成功后受诏者记 var:hd_court_qinwang_edict（5 年），攻下京城时可还政天子。键名保留以沿用各语言本地化。

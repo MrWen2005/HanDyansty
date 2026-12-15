@@ -6,7 +6,6 @@ on_government_change = { on_actions = { WJ_royal_identity_changed } }
 on_liege_government_change = { on_actions = { WJ_royal_identity_changed } }
 on_join_court = { on_actions = { WJ_royal_identity_changed } }
 on_leave_court = { on_actions = { WJ_royal_identity_changed } }
-on_death = { on_actions = { WJ_royal_prince_death } }
 WJ_royal_start = {
  effect = { every_ruler = { limit = { WJ_inner_emperor_trigger = yes } add_character_flag = { flag = wj_ty_prince_initializing days = 16 }
    trigger_event = { id = SanGong_DianZhang.015 days = 15 } } }
@@ -40,17 +39,31 @@ WJ_royal_identity_changed = {
  trigger = { WJ_has_crown_heir_trait = yes NOT = { has_variable = WJ_royal_installing } }
  effect = { trigger_event = { id = SanGong_DianZhang.901 days = 1 } }
 }
-WJ_royal_prince_death = {
- trigger = { WJ_has_crown_heir_trait = yes }
- effect = {
-  WJ_name_before_death = yes
-  if = { limit = { exists = var:WJ_royal_patron var:WJ_royal_patron = { WJ_inner_emperor_trigger = yes } house = var:WJ_royal_patron.house }
-   WJ_prince_prepare_shihao = yes
-  }
-  WJ_royal_clear_prince_effect = yes
- }
-}
 
+# First delivery stores the identity, including if the appointing ruler lost office.
 WJ_royal_store_dead_crown_prince = {
- # Retired grandson callback: keep the ID harmless for already queued old-save calls.
+ effect = {
+  if = {
+   limit = {
+    exists = scope:Taizi
+    OR = { this = scope:Taizi AND = { exists = scope:wj_prince_patron this = scope:wj_prince_patron } }
+    scope:Taizi = { is_alive = no WJ_prince_has_memorial = no }
+   }
+   scope:Taizi = { WJ_prince_store_dead_identity = yes }
+   if = { limit = { exists = scope:wj_prince_patron }
+    scope:wj_prince_patron = {
+     if = { limit = { WJ_prince_shihao_receiver = yes }
+      debug_log = "WJ_PRINCE_MEMORIAL DISPATCH"
+      if = { limit = { scope:Taizi = { is_adult = yes } } trigger_event = ZongWang_ShiHao.020 }
+      else = { trigger_event = ZongWang_ShiHao.021 }
+     }
+     else_if = { limit = { WJ_inner_emperor_trigger = no } debug_log = "WJ_PRINCE_MEMORIAL NOT_EMPEROR" }
+     else_if = { limit = { exists = scope:wj_prince_realm NOT = { scope:wj_prince_realm.holder = this } } debug_log = "WJ_PRINCE_MEMORIAL LOST_THRONE" }
+     else_if = { limit = { scope:Taizi = { NOT = { house = prev.house } } } debug_log = "WJ_PRINCE_MEMORIAL DIFFERENT_HOUSE" }
+     else = { debug_log = "WJ_PRINCE_MEMORIAL ALREADY_SETTLED" }
+    }
+   }
+   else = { debug_log = "WJ_PRINCE_MEMORIAL NO_PATRON" }
+  }
+ }
 }

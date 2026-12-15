@@ -4,6 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=p=>byName(parse(read(p))),merge=(folder,...names)=>Object.assign({},...names.map(n=>defs('common/'+folder+'/'+n+'.txt')));
 const effects=merge('scripted_effects','WJ_ty_law_matters_effects','WJ_ty_military_matters_effects','WJ_ty_new_matters_ai_effects','WJ_district_effects','WJ_zhongwai_effects');
+effects.WJ_ty_note_recent=defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_note_recent;
 effects.WJ_ty_send_case_result=defs('common/scripted_effects/WJ_tingyi_memorial_effects.txt').WJ_ty_send_case_result;
 for(const key of ['WJ_ty_finish_case','WJ_ty_return_idle','WJ_ty_leave_law','WJ_ty_law_record_success'])effects[key]=defs('common/scripted_effects/WJ_tingyi_effects.txt')[key];
 Object.assign(effects,...['WJ_ty_peerage_land_effects','WJ_tingyi_appointment_effects','WJ_tingyi_removal_effects'].map(n=>defs('common/scripted_effects/'+n+'.txt')));

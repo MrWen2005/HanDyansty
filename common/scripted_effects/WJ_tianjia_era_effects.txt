@@ -2813,8 +2813,10 @@ GaiYuan_effect = {
 		remove_character_flag = wj_era_name_chosen
 		remove_character_flag = wj_era_choice_pending
         if = { limit = { has_character_flag = wj_ty_era_enacted }
-            if = { limit = { this = title:h_china.holder is_ai = yes }
-                title:h_china = { set_variable = { name = wj_ty_era_recent_emperor value = prev years = 10 } }
+            if = { limit = { this = title:h_china.holder }
+                WJ_ty_note_recent = { TERM = era }
+                remove_character_flag = wj_ty_era_filed
+                add_character_flag = { flag = wj_ty_era_filed years = 3 }
             }
         }
         else = { add_character_flag = { flag = gaiyuan_flag years = { 15 20 } } }
@@ -2851,10 +2853,7 @@ WJ_ty_era_submit = {
  if = { limit = { WJ_ty_era_ready = yes }
   var:wj_ty_emperor = { save_scope_as = wj_era_author }
   WJ_ty_reward_capture_votes = yes
-  if = { limit = { has_variable = wj_ty_memorial }
-   set_variable = { name = wj_ty_memorial_cooldown value = yes months = 6 }
-   var:wj_ty_proposer = { remove_short_term_gold = 10 add_prestige = -20 }
-  }
+
   if = { limit = { scope:wj_ty_manager_allowed = 1 scope:wj_ty_final_score >= scope:wj_ty_final_threshold }
    WJ_ty_era_offer = yes
   }
@@ -2871,10 +2870,10 @@ WJ_era_chronicle_ensure_label = {
   create_character = { location = location culture = culture rite = rite dynasty = none gender = male age = 30 save_scope_as = wj_life_era_label }
   scope:wj_life_era_label = {
    set_variable = { name = wj_life_era_sovereign value = scope:wj_life_era_sovereign }
+   set_variable = { name = wj_era_title value = scope:wj_era_record_title }
    change_first_name = WJ_era_chronicle_frozen_name
    give_nickname = WJ_life_frozen_era
    death = natural
-   make_unprunable = yes
   }
   set_variable = { name = wj_life_era_label value = scope:wj_life_era_label }
  }
@@ -2883,13 +2882,11 @@ WJ_era_chronicle_ensure_label = {
 # Title scope; exclusive end at the instant this court next changes era or loses its sovereign.
 WJ_era_chronicle_close = {
  if = { limit = { exists = var:wj_era_active_record }
-  var:wj_era_active_record = {
-   if = { limit = { NOT = { has_dead_character_variable = wj_era_end_year } }
-    set_dead_character_variable = { name = wj_era_end_year value = current_year years = 10000 }
-    set_dead_character_variable = { name = wj_era_end_month value = current_month years = 10000 }
-    set_dead_character_variable = { name = wj_era_end_day value = current_day years = 10000 }
-   }
-  }
+  save_scope_value_as = { name = wj_era_commit_kind value = 2 }
+  save_scope_value_as = { name = wj_era_commit_end_year value = current_year }
+  save_scope_value_as = { name = wj_era_commit_end_month value = current_month }
+  save_scope_value_as = { name = wj_era_commit_end_day value = current_day }
+  var:wj_era_active_record = { WJ_era_chronicle_submit_label = yes }
   remove_variable = wj_era_active_record
  }
 }
@@ -2903,7 +2900,8 @@ WJ_era_chronicle_ensure_name = {
   scope:wj_era_name_label = {
    change_first_name = WJ_era_chronicle_frozen_era
    death = natural
-   make_unprunable = yes
+   save_scope_value_as = { name = wj_era_commit_kind value = 0 }
+   WJ_era_chronicle_submit_label = yes
   }
   set_variable = { name = wj_era_name_label value = scope:wj_era_name_label }
  }
@@ -2914,12 +2912,28 @@ WJ_era_chronicle_record = {
  if = { limit = { is_alive = yes has_variable = data_nianhao_to_SG var:SG_NianHao_data >= 1 }
   save_scope_as = wj_era_record_sovereign
   top_liege.primary_title = { save_scope_as = wj_era_record_title }
-  if = { limit = { exists = var:wj_life_era_label var:wj_life_era_label = { has_dead_character_variable = wj_era_start_year } }
+  if = { limit = { exists = var:wj_life_era_label }
    if = { limit = { NOT = { AND = { exists = scope:wj_era_record_title.var:wj_era_active_record scope:wj_era_record_title.var:wj_era_active_record = var:wj_life_era_label } } }
     var:wj_life_era_label = {
      save_scope_as = wj_era_previous_segment
-     dead_var:wj_era_title = {
-      if = { limit = { exists = var:wj_era_active_record var:wj_era_active_record = scope:wj_era_previous_segment } WJ_era_chronicle_close = yes }
+     if = { limit = { has_dead_character_variable = wj_era_title }
+      dead_var:wj_era_title = {
+       if = { limit = { exists = var:wj_era_active_record var:wj_era_active_record = scope:wj_era_previous_segment } WJ_era_chronicle_close = yes }
+      }
+     }
+     else_if = { limit = { is_alive = yes exists = var:wj_era_title }
+      var:wj_era_title = {
+       if = { limit = { exists = var:wj_era_active_record var:wj_era_active_record = scope:wj_era_previous_segment } WJ_era_chronicle_close = yes }
+      }
+     }
+     else = {
+      # Death may have cleared ordinary variables before the queued commit.
+      # The existing court index identifies its active segment without a world scan.
+      every_in_global_list = {
+       variable = wj_era_chronicle_courts
+       limit = { exists = var:wj_era_active_record var:wj_era_active_record = scope:wj_era_previous_segment }
+       WJ_era_chronicle_close = yes
+      }
      }
     }
     remove_variable = wj_life_era_label
@@ -2927,50 +2941,51 @@ WJ_era_chronicle_record = {
   }
   WJ_era_chronicle_ensure_label = yes
   WJ_era_chronicle_ensure_name = yes
-  if = { limit = { var:wj_life_era_label = { NOT = { has_dead_character_variable = wj_era_start_year } } }
+  # The active pointer also deduplicates a record whose death has not settled yet.
+  if = { limit = { NOT = { AND = { exists = scope:wj_era_record_title.var:wj_era_active_record scope:wj_era_record_title.var:wj_era_active_record = var:wj_life_era_label } } }
    scope:wj_era_record_title = {
     WJ_era_chronicle_close = yes
     set_variable = { name = wj_era_active_record value = scope:wj_era_record_sovereign.var:wj_life_era_label }
-    add_to_variable_list = { name = wj_era_title_records target = scope:wj_era_record_sovereign.var:wj_life_era_label }
     if = { limit = { NOT = { is_target_in_global_variable_list = { name = wj_era_chronicle_courts target = this } } }
      add_to_global_variable_list = { name = wj_era_chronicle_courts target = this }
     }
    }
-   var:wj_life_era_label = {
-    set_dead_character_variable = { name = wj_era_title value = scope:wj_era_record_title years = 10000 }
-    set_dead_character_variable = { name = wj_era_sovereign value = scope:wj_era_record_sovereign years = 10000 }
-    set_dead_character_variable = { name = wj_era_name_label value = scope:wj_era_record_sovereign.var:wj_era_name_label years = 10000 }
-    set_dead_character_variable = { name = wj_era_start_year value = current_year years = 10000 }
-    set_dead_character_variable = { name = wj_era_start_month value = current_month years = 10000 }
-    set_dead_character_variable = { name = wj_era_start_day value = current_day years = 10000 }
-    set_dead_character_variable = { name = wj_era_base_year value = scope:wj_era_record_sovereign.var:SG_NianHao_data years = 10000 }
-    add_to_global_variable_list = { name = wj_era_chronicle_records target = this }
-    debug_log = "WJ_ERA_CHRONICLE: sovereign segment appended"
-    WJ_era_chronicle_refresh_viewers = yes
+   save_scope_value_as = { name = wj_era_commit_kind value = 1 }
+   scope:wj_era_record_title = { save_scope_as = wj_era_commit_title }
+   save_scope_as = wj_era_commit_sovereign
+   var:wj_era_name_label = { save_scope_as = wj_era_commit_name_label }
+   save_scope_value_as = { name = wj_era_commit_start_year value = current_year }
+   save_scope_value_as = { name = wj_era_commit_start_month value = current_month }
+   save_scope_value_as = { name = wj_era_commit_start_day value = current_day }
+   if = { limit = { exists = scope:wj_era_registration_year }
+    save_scope_value_as = { name = wj_era_commit_start_year value = scope:wj_era_registration_year }
+    save_scope_value_as = { name = wj_era_commit_start_month value = scope:wj_era_registration_month }
+    save_scope_value_as = { name = wj_era_commit_start_day value = scope:wj_era_registration_day }
    }
+   save_scope_value_as = { name = wj_era_commit_base_year value = { value = var:SG_NianHao_data add = scope:wj_era_commit_start_year subtract = current_year } }
+   var:wj_life_era_label = { WJ_era_chronicle_submit_label = yes }
   }
+  clear_saved_scope = wj_era_registration_year
+  clear_saved_scope = wj_era_registration_month
+  clear_saved_scope = wj_era_registration_day
  }
 }
 
 # Root is the new sovereign, scope:title the actual changed title (never fixed to h_china).
 # Continue the court's existing era without a proclamation, new year-one, fee or forced choice.
 WJ_era_chronicle_succession = {
- save_scope_as = wj_era_successor
+ save_scope_value_as = { name = wj_era_registration_year value = current_year }
+ save_scope_value_as = { name = wj_era_registration_month value = current_month }
+ save_scope_value_as = { name = wj_era_registration_day value = current_day }
  if = { limit = { exists = scope:title.var:wj_era_active_record }
   scope:title.var:wj_era_active_record = { save_scope_as = wj_era_predecessor_record }
   scope:title = { WJ_era_chronicle_close = yes }
-  if = { limit = { scope:title = top_liege.primary_title WJ_era_adopter_trigger = yes NOT = { has_variable = data_nianhao_to_SG }
-    scope:wj_era_predecessor_record = { has_dead_character_variable = wj_era_name_label } }
-   set_variable = data_nianhao_to_SG
-   set_variable = { name = SG_NianHao_data value = { value = scope:wj_era_predecessor_record.dead_var:wj_era_base_year add = current_year subtract = scope:wj_era_predecessor_record.dead_var:wj_era_start_year } }
-   set_variable = { name = wj_era_inherited_name value = scope:wj_era_predecessor_record.dead_var:wj_era_name_label }
-   set_variable = { name = wj_era_name_label value = scope:wj_era_predecessor_record.dead_var:wj_era_name_label }
-   add_character_flag = SanGong_NianHao_flag
+  if = { limit = { scope:wj_era_predecessor_record = { has_dead_character_variable = wj_era_name_label } }
+   WJ_era_chronicle_adopt_predecessor = yes
   }
+  else = { trigger_event = { on_action = WJ_era_chronicle_resume_succession days = 1 } }
  }
- if = { limit = { scope:title = top_liege.primary_title }
-  WJ_era_chronicle_record = yes
- }
+ if = { limit = { scope:title = top_liege.primary_title } WJ_era_chronicle_record = yes }
  WJ_era_chronicle_refresh_viewers = yes
 }
 
@@ -3045,6 +3060,65 @@ WJ_era_finish_throne_handoff = {
 }
 
 # One startup sweep of actual mechanism users; no new government/rank eligibility mirror.
+
+# Native death.txt also defers conversion to dead variables by one day.
+# Snapshot scopes belong to this queued operation, not a later sovereign/era.
+WJ_era_chronicle_submit_label = {
+ if = { limit = { is_alive = no } WJ_era_chronicle_commit_label = yes }
+ else = { trigger_event = { on_action = WJ_era_chronicle_commit days = 1 } }
+}
+WJ_era_chronicle_commit_label = {
+ if = { limit = { is_alive = no exists = scope:wj_era_commit_kind }
+  make_unprunable = yes
+  if = { limit = { scope:wj_era_commit_kind = 1 NOT = { has_dead_character_variable = wj_era_start_year }
+   exists = scope:wj_era_commit_title exists = scope:wj_era_commit_sovereign exists = scope:wj_era_commit_name_label
+   exists = scope:wj_era_commit_start_year exists = scope:wj_era_commit_start_month exists = scope:wj_era_commit_start_day exists = scope:wj_era_commit_base_year
+  }
+   set_dead_character_variable = { name = wj_era_title value = scope:wj_era_commit_title years = 10000 }
+   set_dead_character_variable = { name = wj_era_sovereign value = scope:wj_era_commit_sovereign years = 10000 }
+   set_dead_character_variable = { name = wj_era_name_label value = scope:wj_era_commit_name_label years = 10000 }
+   set_dead_character_variable = { name = wj_era_start_year value = scope:wj_era_commit_start_year years = 10000 }
+   set_dead_character_variable = { name = wj_era_start_month value = scope:wj_era_commit_start_month years = 10000 }
+   set_dead_character_variable = { name = wj_era_start_day value = scope:wj_era_commit_start_day years = 10000 }
+   set_dead_character_variable = { name = wj_era_base_year value = scope:wj_era_commit_base_year years = 10000 }
+   save_scope_as = wj_era_committed_record
+   scope:wj_era_commit_title = {
+    add_to_variable_list = { name = wj_era_title_records target = scope:wj_era_committed_record }
+    if = { limit = { NOT = { is_target_in_global_variable_list = { name = wj_era_chronicle_courts target = this } } }
+     add_to_global_variable_list = { name = wj_era_chronicle_courts target = this }
+    }
+   }
+   add_to_global_variable_list = { name = wj_era_chronicle_records target = this }
+   debug_log = "WJ_ERA_CHRONICLE: sovereign segment appended"
+   WJ_era_chronicle_refresh_viewers = yes
+  }
+  else_if = { limit = { scope:wj_era_commit_kind = 2 NOT = { has_dead_character_variable = wj_era_end_year }
+   exists = scope:wj_era_commit_end_year exists = scope:wj_era_commit_end_month exists = scope:wj_era_commit_end_day
+  }
+   set_dead_character_variable = { name = wj_era_end_year value = scope:wj_era_commit_end_year years = 10000 }
+   set_dead_character_variable = { name = wj_era_end_month value = scope:wj_era_commit_end_month years = 10000 }
+   set_dead_character_variable = { name = wj_era_end_day value = scope:wj_era_commit_end_day years = 10000 }
+  }
+  else_if = { limit = { scope:wj_era_commit_kind = 1 NOT = { has_dead_character_variable = wj_era_start_year } }
+   debug_log = "WJ_ERA_CHRONICLE: start snapshot incomplete; write skipped"
+  }
+  else_if = { limit = { scope:wj_era_commit_kind = 2 NOT = { has_dead_character_variable = wj_era_end_year } }
+   debug_log = "WJ_ERA_CHRONICLE: end snapshot incomplete; write skipped"
+  }
+ }
+ else = { debug_log = "WJ_ERA_CHRONICLE: deferred label not ready; write skipped" }
+}
+WJ_era_chronicle_adopt_predecessor = {
+ if = { limit = { scope:title = top_liege.primary_title WJ_era_adopter_trigger = yes NOT = { has_variable = data_nianhao_to_SG }
+   scope:wj_era_predecessor_record = { has_dead_character_variable = wj_era_name_label has_dead_character_variable = wj_era_base_year has_dead_character_variable = wj_era_start_year } }
+  set_variable = data_nianhao_to_SG
+  set_variable = { name = SG_NianHao_data value = { value = scope:wj_era_predecessor_record.dead_var:wj_era_base_year add = current_year subtract = scope:wj_era_predecessor_record.dead_var:wj_era_start_year } }
+  set_variable = { name = wj_era_inherited_name value = scope:wj_era_predecessor_record.dead_var:wj_era_name_label }
+  set_variable = { name = wj_era_name_label value = scope:wj_era_predecessor_record.dead_var:wj_era_name_label }
+  add_character_flag = SanGong_NianHao_flag
+ }
+}
+
 WJ_era_chronicle_initialize = {
  WJ_era_chronicle_history_index = yes
  if = { limit = { NOT = { has_global_variable = wj_era_chronicle_start_year } }
@@ -3059,7 +3133,8 @@ WJ_era_chronicle_page = {
  WJ_era_chronicle_history_index = yes
  set_variable = { name = wj_era_page_count value = { value = current_year subtract = 1 divide = 25 floor = yes add = 1 } }
  set_variable = { name = wj_era_page value = { value = var:wj_era_page min = 0 max = { value = var:wj_era_page_count subtract = 1 } } }
- set_variable = { name = wj_era_page_ui value = { value = var:wj_era_page add = 1 } }
+ # Stored offset 0 follows the current year. Readers count forward from AD 1.
+ set_variable = { name = wj_era_page_ui value = { value = var:wj_era_page_count subtract = var:wj_era_page } }
  set_variable = { name = wj_era_year_1 value = { value = current_year subtract = { value = var:wj_era_page multiply = 25 } } }
  set_variable = { name = wj_era_page_low value = { value = var:wj_era_year_1 subtract = 24 min = 1 } }
  set_variable = { name = wj_era_year_2 value = { value = var:wj_era_year_1 subtract = 1 } }
@@ -3444,7 +3519,13 @@ WJ_era_chronicle_prepare_page_slot = {
  clear_variable_list = wj_era_history_$SLOT$
  save_scope_value_as = { name = wj_era_query_year value = var:wj_era_year_$SLOT$ }
  if = { limit = { scope:wj_era_query_year >= 1 }
-  every_in_list = { variable = wj_era_page_records limit = { WJ_era_chronicle_record_in_year = yes }
+  ordered_in_list = {
+    variable = wj_era_page_records
+    limit = { WJ_era_chronicle_record_in_year = yes }
+    max = { value = 0 every_in_list = { variable = wj_era_page_records add = 1 } }
+    check_range_bounds = no
+    # Ordered iterators take highest first. Sort the actual reign intervals oldest first.
+    order_by = { value = dead_var:wj_era_start_year multiply = 13 add = dead_var:wj_era_start_month multiply = 32 add = dead_var:wj_era_start_day multiply = -1 }
     save_scope_as = wj_era_page_record
     dead_var:wj_era_title = { save_scope_as = wj_era_page_title }
     scope:wj_era_page_viewer = {

@@ -1,5 +1,6 @@
 ﻿WJ_CrownHeirStyle = {
  type = character
+ text = { trigger = { WJ_name_reigning_parent = yes } localization_key = WJ_name_parent_honor }
  text = { trigger = { exists = var:WJ_royal_patron } localization_key = WJ_qin_heir_by_kinship }
  text = { trigger = { exists = top_liege.var:WJ_royal_heir top_liege.var:WJ_royal_heir = this } localization_key = WJ_qin_heir_by_liege }
  text = { trigger = { is_female = yes } localization_key = WJ_qin_heir_no_patron_sister }
@@ -40,6 +41,12 @@ WJ_RoyalFiefHeirStyle = {
   localization_key = WJ_fief_royal_heir_by_kinship
  }
  text = { fallback = yes localization_key = WJ_name_empty }
+}
+
+WJ_ImperialHeirOffice = {
+ type = character
+ text = { trigger = { exists = scope:second is_parent_of = scope:second } localization_key = WJ_qin_heir_generic }
+ text = { fallback = yes localization_key = WJ_qin_heir_by_crown }
 }
 
 WJ_HeirKinshipSuffix = {

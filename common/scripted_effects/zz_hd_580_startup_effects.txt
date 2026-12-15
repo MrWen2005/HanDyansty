@@ -343,7 +343,7 @@ hd_580_child_regent_effect = {
 			designate_diarch = character:hd_hi_yangjian
 			if = {
 				limit = { diarch ?= character:hd_hi_yangjian }
-				set_diarchy_swing = 100
+				set_diarchy_swing = 60
 				if = {
 					limit = { has_diarchy_type = grand_secretariat }
 					debug_log = "HD_580 REGENT CHILD $STAGE$ OK_GRAND"
@@ -362,7 +362,7 @@ hd_580_child_regent_effect = {
 				}
 				if = {
 					limit = { diarch ?= character:hd_hi_yangjian }
-					set_diarchy_swing = 100
+					set_diarchy_swing = 60
 					debug_log = "HD_580 REGENT CHILD $STAGE$ SWAPPED"
 				}
 				else_if = {
@@ -387,7 +387,7 @@ hd_580_child_regent_effect = {
 				}
 				if = {
 					limit = { diarch ?= character:hd_hi_yangjian }
-					set_diarchy_swing = 100
+					set_diarchy_swing = 60
 					debug_log = "HD_580 REGENT CHILD $STAGE$ STARTED"
 				}
 				else_if = {

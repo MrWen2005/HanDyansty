@@ -12,6 +12,7 @@ const defines=byName(parse(source('common/defines/00_defines.txt')));
 const nativeRelations=byName(parse(source('common/scripted_relations/00_scripted_relations.txt')));
 const coreText=read('common/script_values/WJ_tingyi_attitude_values.txt');
 const values={...defs('common/script_values/WJ_tingyi_values.txt'),...defs('common/script_values/WJ_tingyi_attitude_social_values.txt'),...(coreText?byName(parse(coreText)):{})};
+values.WJ_ty_manager_index=defs('common/script_values/WJ_ty_new_matters_values.txt').WJ_ty_manager_index;
 const budgetValues=defs('common/script_values/WJ_ty_law_matters_values.txt');
 for(const kind of ['salary','ministry','military'])values['WJ_ty_budget_'+kind+'_percentage']=budgetValues['WJ_ty_budget_'+kind+'_percentage'];
 const mufu=defs('common/scripted_triggers/WJ_mufu_triggers.txt');
@@ -19,11 +20,12 @@ const triggers=Object.fromEntries(['WJ_mufu_member_valid','WJ_mufu_owner_eligibl
 triggers.WJ_ty_case_support = defs('common/scripted_triggers/WJ_tingyi_memorial_triggers.txt').WJ_ty_case_support;
 triggers.WJ_ty_hook_subject_current = defs('common/scripted_triggers/WJ_tingyi_memorial_triggers.txt').WJ_ty_hook_subject_current;
 const eraRules=defs('common/scripted_triggers/WJ_tianjia_era_triggers.txt');
-for(const name of ['WJ_ty_era_emperor_reluctant','WJ_ty_era_emperor_objects_to_case'])triggers[name]=eraRules[name];
+triggers.WJ_ty_era_emperor_reluctant=eraRules.WJ_ty_era_emperor_reluctant;
 const managerRules=defs('common/scripted_triggers/WJ_tingyi_triggers.txt');
 for(const name of ['WJ_ty_manager_seat_filled','WJ_ty_manager_seat_ready','WJ_ty_manager_ready'])triggers[name]=managerRules[name];
 let r,activeRowTrace;
 const primitives={
+ is_ai:(c,s,n)=>Boolean(c.is_ai)===(n.value==='yes'),
  has_banish_reason:(c,s,n)=>(c.banishReasons||[]).includes(r.resolve(n.value,c,s)),
  has_execute_reason:(c,s,n)=>(c.executeReasons||[]).includes(r.resolve(n.value,c,s)),
  has_opinion_modifier:(c,s,n)=>(c.crimeOpinions?.get(r.resolve(one(n,'target').value,c,s))||[]).includes(one(n,'modifier').value),
@@ -54,7 +56,7 @@ const lay={parameters:['lay_clergy']},theocratic={parameters:[]};
 const realm={};
 const character=name=>({name,is_alive:true,clergy:false,vars:{},faith:lay,parents:[],siblings:[],spouses:[],relations:{},opinions:new Map(),diplomacy:0,prestige_level:1,piety_level:1,merit_level:0,merit:0,is_pool_guest:false,top_liege:realm,highest_held_title_tier:2,kaifu:false,minister:false,localOfficial:false,contractFlags:[]});
 let scopes;
-const pair=()=>{const observer=character('observer'),subject=character('subject');scopes={root:operator,wj_ty_operator:operator,wj_ty_observer:observer,wj_ty_subject:subject};return{observer,subject};};
+const pair=()=>{const observer=character('observer'),subject=character('subject');scopes={root:operator,wj_ty_operator:operator,wj_ty_score_context:operator,wj_ty_observer:observer,wj_ty_subject:subject};return{observer,subject};};
 const value=key=>r.number(values['WJ_ty_social_'+key],operator,scopes);
 let checks=0;
 function close(actual,expected,why){assert.ok(Math.abs(actual-expected)<1e-9,why+': '+actual+' != '+expected);checks++;}
@@ -174,7 +176,7 @@ function world(){
  for(const[name,title]of Object.entries(titles))operator['title:'+name]=title;
  operator.vars.wj_ty_seat_0=emperor;operator.vars.wj_ty_seat_2=observer;
  const realm={primary_title:{}};for(const c of all)c.top_liege=realm;
- scopes={root:operator,wj_ty_operator:operator,current_date:0};
+ scopes={root:operator,wj_ty_operator:operator,wj_ty_score_context:operator,current_date:0};
  return{emperor,proposer,observer,target,incumbent,types,titles,make};
 }
 const core=key=>{assert(values[key],'Missing integrated value: '+key);return r.number(values[key],operator,scopes);};
@@ -319,6 +321,13 @@ w.incumbent['vassal_contract_obligation_level:WJ_huangyue']=1;expect(agreement(2
 operator.vars.wj_ty_appointment_zhongwai=w.target;expect(agreement(2),-40,'candidate already holds military power: no fictional gain or loss');
 w.target['vassal_contract_obligation_level:WJ_huangyue']=1;expect(agreement(2),-40,'candidate existing yellow axe stays intact');
 
+// JS silently compares missing operands. CK3 logs an error even when that gives the intended total.
+const impacts=read("common/script_values/WJ_tingyi_attitude_values.txt").replace(/\s+/g," ");
+for(const [lhs,rhs,optional] of [
+ ['emperor.diarch','incumbent','incumbent'],['emperor.diarch','appointment_zhongwai','appointment_zhongwai'],
+ ['appointment_zhongwai','target','appointment_zhongwai'],['appointment_zhongwai','incumbent','incumbent'],
+ ['emperor.diarch','target','emperor.diarch']
+])assert(impacts.includes('NOT = { AND = { exists = var:wj_ty_'+optional+' var:wj_ty_'+lhs+' = var:wj_ty_'+rhs+' } }'));
 // Regency and new yellow-axe privileges follow the actual emperor and contract.
 w=world();Object.assign(operator.vars,{wj_ty_topic:3,wj_ty_office:1,wj_ty_appointment_mode:1});
 w.emperor['council_task:WJ_minister_cheng_xiang']={name:'chancellor'};
@@ -571,12 +580,13 @@ expect(core('WJ_ty_has_case_hook'),0,'a changed tier releases the floor');
 operator.vars.wj_ty_tier=1;delete operator.vars.wj_ty_memorial;
 operator.vars.wj_ty_reward_ai=1;operator.vars.wj_ty_seat_5=w.proposer;
 const aiMax=core('WJ_ty_max'),aiTotal=core('WJ_ty_total');
-expect(core('WJ_ty_ai_reward_supervision'),50,'the active AI supervisor receives the matter-specific score bonus');
+expect(core('WJ_ty_total'),aiTotal,'AI and memorial share the seat-only score');
 delete operator.vars.wj_ty_reward_ai;
-expect(core('WJ_ty_total'),aiTotal-50,'the supervisor share goes into the actual total once');
+expect(core('WJ_ty_total'),aiTotal,'no free supervisor bonus');
 expect(core('WJ_ty_max'),aiMax,'the theoretical maximum is unchanged');
 operator.vars.wj_ty_reward_ai=1;operator.vars.wj_ty_memorial=1;
-expect(core('WJ_ty_ai_reward_supervision'),0,'a petitioner cannot claim the supervisor bonus');
+const petitionTotal=core('WJ_ty_total');delete operator.vars.wj_ty_reward_ai;
+expect(core('WJ_ty_total'),petitionTotal,'no extra AI points on a petition');
 
 // Imperial proposals meet resistance only when the actual chancellor is present.
 w=world();Object.assign(operator.vars,{wj_ty_topic:2,wj_ty_proposer:w.emperor,wj_ty_seat_1:w.incumbent,wj_ty_seat_4:w.incumbent});
@@ -646,11 +656,12 @@ console.log('PASS succession has distinct beneficiary/losing-emperor directions,
  for(const author of [w.emperor,w.proposer]){
   operator.vars.wj_ty_proposer=author;
   w.emperor.puppeteer=w.proposer;
-  expect(agreement(0),-150,'an AI emperor cannot override his own reluctance through self-proposal or puppet support');
-  assert(!managerAllows());
-  expect(row(10,'political_recent'),-150,'the advisor hover shows the same reason');
-  assert.deepEqual(emitted().map(x=>[x.source,x.value]),[['WJ_ty_bd_political_recent',-150]]);
-  checkProjectedRows('only the emperor dislikes another immediate era change');
+  const unmarked=agreement(0);
+  w.emperor.flags=['wj_ty_recent_era'];
+  expect(agreement(0),unmarked,'no personal stance override');
+  expect(core('WJ_ty_recent_penalty'),-150,'same emperor regardless of author');
+  assert(!emitted().some(x=>x.source==='WJ_ty_bd_political_recent'));
+  w.emperor.flags=[];
  }
  operator.vars.wj_ty_proposer=w.emperor;
  w.emperor.is_ai=false;
@@ -662,4 +673,4 @@ console.log('PASS succession has distinct beneficiary/losing-emperor directions,
  delete crown.vars.wj_ty_era_recent_emperor;
  assert(managerAllows());
 }
-console.log('PASS era reform: AI imperial refusal overrides self/puppet support, projects -150, and ends on holder or player change.');
+console.log('PASS era reform: case penalty leaves emperor and controller agreement intact.');

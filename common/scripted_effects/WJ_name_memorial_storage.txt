@@ -1,4 +1,10 @@
-﻿# on_death still has living data. Save event scopes before inheritance clears it.
+﻿# Like the era chronicle, only pin frozen text records after their death is committed.
+WJ_memorial_keep_label = {
+ if = { limit = { is_alive = no } make_unprunable = yes }
+ else = { trigger_event = { on_action = WJ_memorial_pin_dead_label days = 1 } }
+}
+
+# on_death still has living data. Save event scopes before inheritance clears it.
 # Object/flag references and numeric/bool values use their respective native save interfaces.
 WJ_name_save_memorial_field = {
  clear_saved_scope = wj_memorial_$KEY$

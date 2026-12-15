@@ -2,13 +2,19 @@
  scope = character
  saved_scopes = { office_title }
  is_shown = {
-  government_has_flag = government_is_celestial
   exists = scope:office_title
+  OR = {
+   government_has_flag = government_is_celestial
+   AND = { has_government = republic_government primary_title = { tier = tier_county } scope:office_title = { tier = tier_county } }
+  }
   scope:office_title = { WJ_name_title_office_can_use_full = yes holder = root }
  }
  is_valid = {
-  government_has_flag = government_is_celestial
   exists = scope:office_title
+  OR = {
+   government_has_flag = government_is_celestial
+   AND = { has_government = republic_government primary_title = { tier = tier_county } scope:office_title = { tier = tier_county } }
+  }
   scope:office_title = { WJ_name_title_office_can_use_full = yes holder = root }
  }
  effect = {

@@ -3,7 +3,8 @@
 const assert=require('node:assert/strict');
 const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=f=>byName(parse(read(f)));
-const engine=runner({effects:{},triggers:{},values:{}});
+// These menu fixtures have no recipient. Keep the native distance check in the input.
+const engine=runner({effects:{},triggers:defs('common/scripted_triggers/hd_gx_range_triggers.txt'),values:{}});
 for(const f of ['10_tgp_interactions.txt','zzzz_WJ_district_acceptance_10_tgp_interactions.txt']){
  const n=defs('common/character_interactions/'+f).celestial_request_examination_support_interaction;
  const actor={governmentFlags:['government_is_celestial']};
@@ -24,7 +25,7 @@ for(const file of ['WJ_celestial_governors.txt','WJ_additional_minister_titles.t
   const geographic=file==='WJ_peerage_title_suffixes.txt'||['WJ_title_county','WJ_title_commandery','WJ_title_province'].includes(n.key);
   if(!oldOffice&&!marker&&!geographic)continue;
   if(geographic)assert(!get('flag'),'real title suffix must not wait for a holder display flag');
-  const governments=file==='WJ_peerage_title_suffixes.txt'&&get('tier')?.value==='county'?['celestial_government','republic_government']:['celestial_government'];
+  const governments=file==='WJ_peerage_title_suffixes.txt'&&['county','barony'].includes(get('tier')?.value)?['celestial_government','republic_government']:['celestial_government'];
   assert.deepEqual(one(n,'governments').children.map(n=>n.key),governments,n.key+' must check actual government');
   assert.equal(one(one(n,'flavourization_rules'),'top_liege').value,'no',n.key+' must not borrow the top liege government');
  }

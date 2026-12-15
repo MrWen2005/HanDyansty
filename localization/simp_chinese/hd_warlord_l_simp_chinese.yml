@@ -13,7 +13,7 @@
  # 继承法
  hd_warlord_succession_law: "欢呼继承制"
  hd_warlord_succession_law_subname: "候选分最高者继承，军阀所指定的继承人另加分"
- hd_warlord_succession_law_effects: "\n[appointment_succession_law|E]的一种。军阀死后，其[title|E]和相关[holdings|E]由[candidate_score|E]最高的候选人继承，打分同原版欢呼继承制；军阀亲自选定的[designated_heir|E]另加#P +100#!分。\n\n候选人包括军阀的近亲、军阀自己的有地[vassals|E]，以及同一[liege|E]治下的其他有地封臣和他们的家族成员（须低于该头衔的等级）。"
+ hd_warlord_succession_law_effects: "\n[appointment_succession_law|E]的一种。军阀死后，其[title|E]和相关[holdings|E]由[candidate_score|E]最高的候选人继承，推举依欢呼继承制；军阀亲自选定的[designated_heir|E]另加#P +100#!分。\n\n候选人包括军阀的近亲、军阀自己的有地[vassals|E]，以及同一[liege|E]治下的其他有地封臣和他们的家族成员（须低于该头衔的等级）。"
  hd_warlord_law_blocked_tt: "不是军阀"
  hd_warlord_law_requires_warlord_tt: "是军阀"
  hd_warlord_designated_heir_desc: "军阀指定的继承人"
@@ -26,7 +26,7 @@
  hd_warlord_declare_military_tt: "是武官（$celestial_province_military_short$或$WJ_celestial_province_sili_short$）"
  hd_warlord_declare_cooldown_tt: "近五年内未被主君收回权力"
  hd_warlord_declare_centralization_tt: "直属主君的集权法不是[GetLaw('celestial_bureaucracy_3').GetName]（直属主君本身是封臣时不受此限）"
- hd_warlord_declare_tier_tt: "主头衔至少为郡级"
+ hd_warlord_declare_tier_tt: "主头衔不低于郡府"
  hd_warlord_declare_support_tt: "至少半数[powerful_vassals|E]支持你：[obedient|E]、朋友或至交、对你的好感不低于 70，或对你[cowed|E]（没有强力封臣时不受此限）"
  hd_warlord_establish_effect_tt: "编制改为#high 军阀#!：不再向主君缴纳赋税、不出征召兵，本应上缴的赋税每季从金钱转入自家国库，朝廷不再发放俸禄；继承改为[GetLaw('hd_warlord_succession_law').GetName]，可自行指定继承人"
  hd_warlord_declared_msg: "封臣拥兵自重"

@@ -4,19 +4,25 @@
 const assert=require('node:assert/strict');
 const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=f=>byName(parse(read(f)));
-const effects=defs('common/scripted_effects/WJ_peerage_effects.txt');
+const effects={...defs('common/scripted_effects/WJ_peerage_effects.txt'),...defs('common/scripted_effects/WJ_name_memorial_storage.txt')};
+const unhosted=defs('common/on_action/WJ_peerage_memorial_on_actions.txt').WJ_peer_install_dead_trait;
+const pins=defs('common/on_action/WJ_name_memorial_on_actions.txt').WJ_memorial_pin_dead_label;
 const event=defs('events/WJ_peerage_events.txt')['WJ_peer.102'];
 const trait=defs('common/traits/WJ_peerage_memorial_traits.txt').WJ_peer_memorial_trait;
 const names={...defs('common/customizable_localization/WJ_name_death_details.txt'),...defs('common/customizable_localization/WJ_peerage_shihao_names.txt')};
-const peerLoc=Object.fromEntries(['localization/simp_chinese/mechanisms/WJ_peerage_shihao_l_simp_chinese.yml','localization/simp_chinese/mechanisms/WJ_peerage_l_simp_chinese.yml','localization/simp_chinese/custom_localization/WJ_names_l_simp_chinese.yml','localization/simp_chinese/events/WJ_abdication_l_simp_chinese.yml','localization/simp_chinese/replace/WJ_native_overrides_l_simp_chinese.yml'].flatMap(f=>[...read(f).matchAll(/^\s+([\w.]+):\d*\s+"(.*)"\s*$/gm)].map(m=>[m[1],m[2]])));
-let e,queue=[],labels=[];
-e=runner({effects,triggers:{WJ_peer_death_identity:defs('common/scripted_triggers/WJ_peerage_triggers.txt').WJ_peer_death_identity},values:{},primitives:{
- has_trait:(c,s,n)=>c.traits.includes(n.value),
+const peerLoc=Object.fromEntries(['localization/simp_chinese/mechanisms/WJ_royal_extra_l_simp_chinese.yml','localization/simp_chinese/mechanisms/WJ_peerage_shihao_l_simp_chinese.yml','localization/simp_chinese/mechanisms/WJ_peerage_l_simp_chinese.yml','localization/simp_chinese/custom_localization/WJ_names_l_simp_chinese.yml','localization/simp_chinese/events/WJ_abdication_l_simp_chinese.yml','localization/simp_chinese/replace/WJ_native_overrides_l_simp_chinese.yml'].flatMap(f=>[...read(f).matchAll(/^\s+([\w.]+):\d*\s+"(.*)"\s*$/gm)].map(m=>[m[1],m[2]])));
+let e,queue=[],labels=[],timers=[],pendingLabel=false;
+e=runner({effects,triggers:{WJ_prince_has_memorial:defs('common/scripted_triggers/WJ_peerage_shihao_triggers.txt').WJ_prince_has_memorial,WJ_peer_death_identity:defs('common/scripted_triggers/WJ_peerage_triggers.txt').WJ_peer_death_identity},values:{},primitives:{
+ has_trait:(c,s,n)=>(c.traits||[]).includes(n.value),
  has_variable:(c,s,n)=>{assert(c.is_alive,'no live-variable read on deceased');return Object.hasOwn(c.vars,n.value);},
  has_dead_character_variable:(c,s,n)=>Object.hasOwn(c.dead||{},n.value),
  'dead_var:wj_peer_shihao':(c,s,n)=>c.dead?.wj_peer_shihao===Number(n.value),
 },onEffect(n,c,s,p){
  if(n.key==='clear_saved_scope'){delete s[n.value];return true;}
+ if(n.key==='trigger_event'&&n.children.some(x=>x.key==='on_action')){
+  assert.equal(one(n,'days').value,'1');
+  timers.push({action:one(n,'on_action').value,host:c,scopes:{...s,root:c}});return true;
+ }
  if(n.key==='trigger_event'){assert(['WJ_peer.102','WJ_peer.103'].includes(one(n,'id').value));queue.push({host:c,scopes:{...s,root:c}});return true;}
  if(n.key==='create_character'){const label={is_alive:true,traits:[],vars:{}};s[one(n,'save_scope_as').value]=label;labels.push(label);return true;}
  if(n.key==='give_nickname'){
@@ -27,8 +33,8 @@ e=runner({effects,triggers:{WJ_peer_death_identity:defs('common/scripted_trigger
   assert(peer.is_alive,'freeze text before death cleanup');
   c.nickname=peer.vars.hd263_guiming?'归命':peer.vars.wj_peer_name.name;return true;
  }
- if(n.key==='make_unprunable'){c.unprunable=true;return true;}
- if(n.key==='death'){c.is_alive=false;return true;}
+ if(n.key==='make_unprunable'){assert.equal(c.is_alive,false);c.unprunable=true;return true;}
+ if(n.key==='death'){if(!pendingLabel)c.is_alive=false;return true;}
  if(n.key==='debug_log'){(c.trace||=[]).push(n.value);return true;}
  if(n.key==='remove_list_global_variable')return true;
  if(n.key==='add_trait'){assert(!c.is_alive);c.traits.push(n.value);return true;}
@@ -101,7 +107,19 @@ const oldPending={is_alive:false,vars:{},traits:['WJ_peerage_trait']},oldHost={i
 e.run('WJ_peer_write_dead_memorial',oldHost,{root:oldHost,wj_peer_deceased:oldPending,wj_peer_death_label:oldLabel,wj_peer_death_rank:2});
 assert.equal(oldPending.dead.wj_peer_memorial_parts,undefined);assert.equal(renderPeer('WJ_LastPeerage',oldPending).trim(),'旧侯','pre-update queued payload is still a full name');
 const count=queue.length;const revoked={is_alive:true,traits:[],vars:{}};e.run('WJ_peer_before_death',revoked,{root:revoked});assert.equal(queue.length,count);
-const orphan={is_alive:true,is_independent_ruler:false,traits:['WJ_peerage_trait'],vars:{wj_peer_rank:4,wj_peer_name:{}}};e.run('WJ_peer_before_death',orphan,{root:orphan});assert.equal(queue.length,count);
+const orphan={is_alive:true,is_independent_ruler:false,traits:['WJ_peerage_trait'],vars:{wj_peer_rank:4,wj_peer_name:{name:'济北',vars:{}},wj_peer_realm:{}}};pendingLabel=true;
+e.run('WJ_peer_before_death',orphan,{root:orphan});assert.equal(queue.length,count);
+const deferred=labels.at(-1);
+assert(!deferred.unprunable && deferred.is_alive);
+assert.deepEqual(timers.map(q=>q.action),['WJ_memorial_pin_dead_label','WJ_peer_install_dead_trait']);
+assert.equal(timers[0].host,deferred);assert.equal(timers[1].host,orphan);
+deferred.is_alive=false;orphan.is_alive=false;orphan.vars={};
+e.execute(one(pins,'effect').children,deferred,timers[0].scopes);
+for(let i=0;i<2;i++)e.execute(one(unhosted,'effect').children,orphan,timers[1].scopes);
+assert(deferred.unprunable);assert.equal(orphan.dead.wj_peer_frozen_label,deferred);
+assert.equal(renderPeer('WJ_LastPeerage',orphan).trim(),'济北王');
+assert.deepEqual(orphan.traits,['WJ_peer_memorial_trait']);
+assert.equal(queue.length,count,'no one is made a grantor by the storage-only callback');
 assert.equal(one(event,'hidden').value,'yes');
 const loc=read('localization/simp_chinese/mechanisms/WJ_peerage_l_simp_chinese.yml');
 assert(loc.includes('WJ_peer_frozen_juehao:0 "[Character.Custom(\'WJ_PeerName\')]"'));

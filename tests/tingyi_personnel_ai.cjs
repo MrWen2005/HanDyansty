@@ -14,7 +14,6 @@ Object.assign(effects,defs('common/scripted_effects/WJ_ty_personnel_ai_effects.t
 Object.assign(effects,defs('common/scripted_effects/WJ_tingyi_memorial_effects.txt'));
 Object.assign(values,defs('common/script_values/WJ_ty_personnel_ai_values.txt'));
 values.WJ_ty_ai_case_bonus=defs('common/script_values/WJ_tingyi_values.txt').WJ_ty_ai_case_bonus;
-const nativeBonus=values.WJ_ty_ai_reward_supervision;
 values.WJ_ty_total=c=>c.score;
 // Observe dispatch, without simulating an engine player inbox.
 effects.WJ_ty_reward_broadcast=byName(parse('WJ_ty_reward_broadcast = { save_scope_value_as = { name = personnel_notice value = flag:$RESULT$ } }')).WJ_ty_reward_broadcast;
@@ -60,12 +59,7 @@ test('refused score, imprisoned supervisor and changed incumbent cannot be turne
   const w=ready(2,true);change(w);const before=w.s.calls.length;r.run('WJ_ty_personnel_ai_submit',w.op,w.s);assert.equal(w.s.calls.length,before);assert(!w.target.council_task);
  }
 });
-test('the AI supervisor bonus is one total-only share and excludes public petitions and player proposals',()=>{
- for(const [ai,publicCase,supervisor,expected]of [[true,false,true,100],[true,true,true,0],[false,false,true,0],[true,false,false,0]]){
-  const w=ready();w.op.is_ai=ai;if(publicCase)w.op.vars.wj_ty_memorial=1;if(!supervisor)w.op.vars.wj_ty_seat_1=w.regent;
-  assert.equal(r.resolve('WJ_ty_ai_reward_supervision',w.op,w.s),expected);
- }
-});
+test('no automatic supervisor votes',()=>assert(!values.WJ_ty_ai_reward_supervision && !values.WJ_ty_ai_portfolio_contribution));
 test('one selected office compares real legal courtier and vassal pools and prepares the native swap snapshot',()=>{
  const w=ready(2,true);const aide=w.char('local unlanded aide');aide.is_ruler=false;aide.is_landed=false;aide.liege_or_court_owner=w.regent;aide.diplomacy=100;
  w.target.diplomacy=20;w.old.diplomacy=2;w.emp.vassals=[w.target,w.regent];w.regent.vassals=[];w.regent.courtiers=[aide];w.emp.courtiers=[];

@@ -14,16 +14,25 @@ WJ_mr_external_visible_subject = {
  primary_title = { tier < tier_empire }
  NOT = { has_title = title:h_china }
 }
+# Resolve the current court through the actual tributary link, including non-Han hegemonies.
+WJ_mr_external_court = {
+ hd_baiguan_owner_trigger = yes
+ top_liege = this
+}
+WJ_mr_external_petitioner = {
+ WJ_mr_external_visible_subject = yes
+ exists = suzerain
+ suzerain = { WJ_mr_external_court = yes }
+}
 WJ_mr_external_requester = {
  is_alive = yes
  is_landed = yes
  custom_tooltip = { text = WJ_mr_requester_independent_tt WJ_mr_external_independent = yes }
  custom_tooltip = { text = WJ_mr_requester_government_tt government_has_flag = government_is_celestial }
  custom_tooltip = { text = WJ_mr_requester_grade_tt highest_held_title_tier >= tier_duchy primary_title = { tier < tier_empire } }
- exists = title:h_china.holder
  NOT = { has_title = title:h_china }
  custom_tooltip = { text = WJ_mr_requester_suzerain_tt
-  trigger_if = { limit = { exists = suzerain } suzerain = { this = title:h_china.holder WJ_inner_emperor_trigger = yes } }
+  trigger_if = { limit = { exists = suzerain } suzerain = { WJ_mr_external_court = yes } }
   trigger_else = { always = no }
  }
 }
@@ -40,8 +49,14 @@ WJ_mr_external_candidate = {
 }
 WJ_mr_external_subject_valid = {
  exists = var:WJ_mr_external_kind exists = var:WJ_mr_realm.holder
- var:WJ_mr_realm = title:h_china
- var:WJ_mr_realm.holder = { WJ_inner_emperor_trigger = yes }
+ # Kind 3 is the separate Han court commission.
+ trigger_if = { limit = { var:WJ_mr_external_kind = 3 }
+  var:WJ_mr_realm = title:h_china
+  var:WJ_mr_realm.holder = { WJ_inner_emperor_trigger = yes }
+ }
+ trigger_else = {
+  var:WJ_mr_realm.holder = { WJ_mr_external_court = yes primary_title = prev.var:WJ_mr_realm }
+ }
  var:WJ_mr_realm.holder = { save_temporary_scope_as = WJ_mr_candidate_crown }
  WJ_mr_external_candidate = { CROWN = scope:WJ_mr_candidate_crown }
 }

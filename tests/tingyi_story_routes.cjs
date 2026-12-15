@@ -34,7 +34,13 @@ for (const [file, ids] of Object.entries(examples)) {
     const isProtected = node => words(node).some(key => protection.test(key)
       || (key.startsWith('WJ_ty_') && events[key] && words(events[key]).some(word => protection.test(word))));
     const options = events[id].children.filter(child => child.key === 'option');
-    const proposals = options.filter(option => names(option).some(key => key?.startsWith('WJ_ty_story_')));
+    const hire=options.find(option=>names(option).includes('WJ_ty_story_eunuch_recruit_both'));
+    if(hire){
+      assert.equal(id,'ep3_decisions_event.5010');
+      assert.equal(words(hire).filter(key=>key==='add_courtier').length,2);
+      assert(!words(hire).some(key=>mutation.test(key)||key==='WJ_ty_native_court_appoint'));
+    }
+    const proposals = options.filter(option => option!==hire && names(option).some(key => key?.startsWith('WJ_ty_story_')));
     assert(proposals.length, id + ' should offer a draft');
     for (const proposal of proposals) {
       const keys = words(one(proposal, 'trigger'));

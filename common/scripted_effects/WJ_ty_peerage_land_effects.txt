@@ -46,9 +46,14 @@ WJ_ty_peer_choose_land = {
    set_variable = { name = wj_rf_emperor value = var:wj_ty_emperor }
    set_variable = { name = wj_rf_mode value = 2 } set_variable = { name = wj_rf_stage value = 2 }
    save_scope_as = wj_ty_land_operator
-   var:wj_ty_proposer = { every_held_title = { limit = { tier = tier_kingdom var:wj_rf_rank = 1 }
-    scope:wj_ty_land_operator = { set_variable = { name = wj_rf_fief value = prev } }
-   } }
+   if = { limit = { exists = var:wj_ty_peer_fief var:wj_ty_peer_fief.holder = var:wj_ty_proposer }
+    set_variable = { name = wj_rf_fief value = var:wj_ty_peer_fief }
+   }
+   else = {
+    var:wj_ty_proposer = { every_held_title = { limit = { tier = tier_kingdom var:wj_rf_rank = 1 }
+     scope:wj_ty_land_operator = { set_variable = { name = wj_rf_fief value = prev } }
+    } }
+   }
    if = { limit = { WJ_rf_needs_reseat = yes } set_variable = { name = wj_rf_stage value = 0 } WJ_rf_collect_pool = yes }
    WJ_rf_build_choices = yes
    if = { limit = { is_ai = yes } WJ_ty_peer_show_fief = yes }

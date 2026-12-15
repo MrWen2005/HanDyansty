@@ -5,6 +5,9 @@ WJ_MemoryTitle = {
   trigger = { exists = var:wj_life_court_position }
   localization_key = wj_life_court_position_saved
  }
+ # Keep the office recorded at appointment even after the province changes name.
+ text = { trigger = { exists = var:landed_title var:landed_title = title:k_uuii_sili has_variable = wj_life_office var:wj_life_office = flag:WJ_native_sili_rank } localization_key = WJ_name_sili_office }
+ text = { trigger = { exists = var:landed_title var:landed_title = title:k_uuii_sili has_variable = wj_life_office var:wj_life_office = flag:WJ_native_province_inspector } localization_key = WJ_name_sizhou_office }
  text = {
   trigger = { exists = var:landed_title has_variable = wj_life_office }
   localization_key = wj_life_title_with_office

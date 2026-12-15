@@ -103,9 +103,19 @@ for (const p of [782,786]) assert.equal(state[`c_uuii_p_${p}`].holder, 'wj_184_c
 for (const t of ['d_fufeng','c_uuii_p_1507','c_uuii_p_6294']) {
   assert.equal(state[t].holder, 'wj_184_county_c_uuii_p_880');
 }
-// Accepted 814aecee territory IDs before Sili moved to the emperor; new hierarchy must retain them.
+// County 826 left the map in 6ab8ee14. The new 190 table places Jing (2430) under Ren Jun.
 const domain = ["c_uuii_p_1753","c_uuii_p_853","c_uuii_p_854","c_uuii_p_857","c_uuii_p_863","c_uuii_p_867","c_uuii_p_871","c_uuii_p_912","c_uuii_p_914","c_uuii_p_1507","c_uuii_p_6294","c_uuii_p_880","c_uuii_p_881","c_uuii_p_890","c_uuii_p_891","c_uuii_p_892","c_uuii_p_899","c_uuii_p_5644","c_uuii_p_900","c_uuii_p_905","c_uuii_p_904","c_uuii_p_906","c_uuii_p_895","c_uuii_p_873","c_uuii_p_5114","c_uuii_p_877","c_uuii_p_898","c_uuii_p_896","c_uuii_p_901","c_uuii_p_758","c_uuii_p_774","c_uuii_p_775","c_uuii_p_776","c_uuii_p_782","c_uuii_p_784","c_uuii_p_786","c_uuii_p_787","c_uuii_p_790","c_uuii_p_791","c_uuii_p_793","c_uuii_p_798","c_uuii_p_814","c_uuii_p_821","c_uuii_p_836","c_uuii_p_818","c_uuii_p_820","c_uuii_p_829","c_uuii_p_839","c_uuii_p_842","c_uuii_p_843","c_uuii_p_845","c_uuii_p_849","c_uuii_p_850","c_uuii_p_1000","c_uuii_p_1001","c_uuii_p_1010","c_uuii_p_1012","c_uuii_p_1014","c_uuii_p_1022","c_uuii_p_1024","c_uuii_p_1064","c_uuii_p_1066","c_uuii_p_2453","c_uuii_p_2466","c_uuii_p_980","c_uuii_p_983","c_uuii_p_992","c_uuii_p_995","c_uuii_p_996","c_uuii_p_998","c_zhouyang","c_dama","c_yubi","c_uuii_p_1751","c_uuii_p_3758","c_uuii_p_800","c_uuii_p_830","c_uuii_p_761","c_uuii_p_757","c_uuii_p_2442","c_uuii_p_2448","c_uuii_p_910","c_uuii_p_917","c_uuii_p_923","c_uuii_p_964","c_uuii_p_946","c_uuii_p_937","c_uuii_p_942","c_uuii_p_929","c_uuii_p_951","c_uuii_p_1469","c_uuii_p_1467","c_uuii_p_932","c_uuii_p_934","c_uuii_p_935","c_uuii_p_957","c_uuii_p_967","c_uuii_p_969","c_uuii_p_981","c_uuii_p_986","c_uuii_p_909","c_uuii_p_936"];
-assert.equal(domain.length, 103, 'all 103 former realm counties retained; no foreign land taken');
+assert(!landed.c_uuii_p_826);
+domain.push('c_uuii_p_2430');
+assert.equal(new Set(domain).size, 103, '102 retained counties plus Jing');
+assert.equal(state.d_rongyang.holder, 'ren_jun');
+assert.equal(state.d_rongyang.liege, 'h_china');
+assert.equal(state.c_uuii_p_761.holder, 'ren_jun');
+for (const id of [757, 761, 2442, 2430]) {
+  const title = 'c_uuii_p_' + id;
+  const entries = history.filter(e => e.title === title && e.date === 1900101);
+  assert.deepEqual(entries.flatMap(e => e.nodes.filter(n => n.key === 'liege').map(n => n.value)), ['d_rongyang'], title);
+}
 const people = new Set(domain.map(t => state[t].holder));
 for (const id of people) {
   assert(alive(id), `dead/missing county holder: ${id}`);
@@ -124,8 +134,7 @@ for (const id of people) {
 }
 // Explicit negative cases: no fabricated empty duchy/kingdom, no foreign liege.
 assert.equal(state.c_uuii_p_1751.liege, 'd_shangluo');
-for (const t of ['d_fengyi', 'd_shangjun_sili', 'd_xiabeidi', 'd_changcheng',
-  'c_uuii_p_757', 'c_uuii_p_761', 'c_uuii_p_2442']) {
+for (const t of ['d_fengyi', 'd_shangjun_sili', 'd_xiabeidi', 'd_changcheng']) {
   assert.equal(state[t].liege, 'h_china', `${t}: former direct subject of Dong Zhuo`);
   assert.equal(liege(state[t].holder), 'liu_xie');
 }
@@ -205,6 +214,7 @@ for(const [t,id]of [['d_xianyang','lu_zhi'],['d_shiping','huang_fu_song'],['d_sh
 }
 assert.equal(after190.d_ji.holder,'wang_kuang');assert.equal(chain('wj_184_county_c_uuii_p_1107').at(-1),'wang_kuang','creating Ji must not annex Wang Kuang capital county');
 assert.equal(in218.d_ji.holder,'cao_cao');
+for (const id of [757, 761, 2442, 2430]) assert.equal(after218['c_uuii_p_' + id].holder, 'cao_cao');
 assert.equal(parents.d_changcheng,'k_uuii_bingzhou','Changcheng stays outside the capital de-jure kingdom');
 assert.equal(in218.d_changcheng.holder,'0');
 for(const t of ['e_WJ_military_piaoqi','e_WJ_military_cheqi','e_WJ_military_wei']){
@@ -218,7 +228,7 @@ const effects = Object.assign({}, ...scriptFiles.map(f => byName(parse(read(`com
 function setupChain() {
   const refs = {}, calls = [];
   const make = extra => Object.assign(Object.create(refs), {vars:{}, titles:[], flags:[], is_alive:true, is_landed:false, is_ruler:false, events:[]}, extra);
-  const emperor = make(), office = make({title_capital_county:'old'}), capital = make({holder:'unchanged_county_holder'});
+  const emperor = make({capital_county:'old'}), office = make({title_capital_county:'old'}), capital = make({holder:'unchanged_county_holder'});
   const dong = make({titles:[office], is_ruler:true, top_liege:emperor});
   const yuan = make({is_landed:true, is_ruler:true, is_independent_ruler:true});
   const retainer = make({employer:emperor}), guest = make({employer:emperor});
@@ -259,7 +269,8 @@ function setupChain() {
       return true;
     }
     if (n.key === 'start_war') {
-      war = make({cb:engine.resolve(one(n,'cb').value,c,s,p), primary_defender:engine.resolve(one(n,'target').value,c,s,p)});
+      war = make({cb:one(n,'cb').value, primary_defender:engine.resolve(one(n,'target').value,c,s,p)});
+      assert.equal(war.cb, 'hd_anti_regent_punitive_cb');
       assert.equal(war.primary_defender,dong);
       assert(dong.flags.includes('hd_current_han_regent'),'retain the existing CB target flag');
       calls.push('start_war'); return true;
@@ -276,7 +287,7 @@ function setupChain() {
     }
     if (n.key === 'set_realm_capital') {
       if(c===emperor && s.start==='190.1.1') assert.equal(capital.holder,emperor,'ownership resolved before moving capital');
-      c.capital = engine.resolve(n.value,c,s,p); return true;
+      c.capital_county = c.capital = engine.resolve(n.value,c,s,p); return true;
     }
     if (n.key === 'set_capital_county') { c.title_capital_county = engine.resolve(n.value,c,s,p); return true; }
     if (n.key === 'set_location') { c.location = engine.resolve(one(n,'location').value,c,s,p); return true; }

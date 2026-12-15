@@ -7,7 +7,8 @@ const era = definitions('common/scripted_triggers/WJ_tianjia_era_triggers.txt');
 const routeEffects = definitions('common/scripted_effects/WJ_ty_route_effects.txt');
 const eraEffects = definitions('common/scripted_effects/WJ_tianjia_era_effects.txt');
 const sharedEffects = definitions('common/scripted_effects/WJ_tingyi_effects.txt');
-for (const name of ['WJ_ty_grant_gratitude','WJ_ty_grant_grievance','WJ_ty_route_editor_clear']) {
+eraEffects.WJ_ty_note_recent=sharedEffects.WJ_ty_note_recent;
+for (const name of ['WJ_ty_note_recent','WJ_ty_grant_gratitude','WJ_ty_grant_grievance','WJ_ty_route_editor_clear']) {
  routeEffects[name]=sharedEffects[name];
 }
 const editRoute = definitions('common/scripted_guis/WJ_ty_route_guis.txt');
@@ -67,7 +68,7 @@ const engine = runner({
   } else if (node.key === 'trigger_event') {
    ctx.events.push(node.value || one(node,'id').value);
   } else if (node.key === 'add_character_flag') {
-   ctx.flags.push(node.value || one(node,'flag').value);
+   (ctx.flags ||= []).push(node.value || one(node,'flag').value);
   } else if (node.key === 'remove_all_NianHao') {
    delete ctx.vars.SG_nianhao_old;
   } else if (!['WJ_mr_reconcile','hd_special_military_contract_reconcile_effect','WJ_zhoumu_reconcile',
@@ -79,6 +80,7 @@ const engine = runner({
 });
 const ruler = {tgp_is_ceremonial_liege_trigger:false};
 const target = {
+ is_alive:true,
  'title:h_china':{holder:ruler}, liege:ruler, top_liege:ruler, primary_title:{tier:4}, vars:{},
  vassal_contract_has_modifiable_obligations:true, subject_contract_is_blocked_from_modification:false,
  is_at_war_with:null, canOpenOffice:true, districtHead:false, takenOver:false,
@@ -178,7 +180,7 @@ assert.equal((modal.match(/tooltip = "\[Select_CString\(GetScriptedGui\('WJ_ty_g
 
 const editorRun = (action, author, inputs={}) => engine.execute(one(editRoute['WJ_ty_gui_route_editor_'+action],'effect').children,author,{...scopes,...inputs});
 const editorValid = (action, author, inputs={}) => engine.check(one(editRoute['WJ_ty_gui_route_editor_'+action],'is_valid').children,author,{...scopes,...inputs});
-const official = {...target, vars:{}, expiry:{}, districtHead:false, top_liege:ruler, primary_title:{tier:4}, [salary]:2, [treasury]:2, [kaifu]:0};
+const official = {...target, is_alive:true, flags:[], vars:{}, expiry:{}, districtHead:false, top_liege:ruler, primary_title:{tier:4}, [salary]:2, [treasury]:2, [kaifu]:0};
 const peer = {liege:ruler, vars:{wj_ty_topic:23,wj_ty_target:official,wj_ty_emperor:ruler}, score:700, confirmed:false};
 engine.run('WJ_ty_route_snapshot',peer,scopes);
 assert.notEqual(official.liege,peer);

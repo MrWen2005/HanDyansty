@@ -9,7 +9,7 @@
  game_concept_celestial:0 "郡国制"
  game_concept_celestials:0 "郡国制"
  game_concept_celestial_government_desc:0 "$game_concept_wj_junguozhi_desc$"
- game_concept_wj_junguozhi_desc:0 "[GetGovernment('celestial_government').GetRuleInfo][GetGovernment('celestial_government').GetFlagInfo]\n[wj_junguozhi|E]是汉晋的[government_bureaucratic_type|E][government_form|E]。天子统摄朝廷，[liege|E]任命[wj_guanyuan|E]治理地方，地方基础行政分为郡县、军戍与京畿，别制与特权依所授契约而定。\n\n角色使用[influence|E]、[noble_families|E]、[family_estates|E]与[treasury|E]。独立[rulers|E]拥有[legitimacy|E]，臣属以[merit|E]进阶仕途。\n\n士人循[wj_ruzhi|E]取得正式出身，不设科举。地方[title_men_at_arms|E]依爵级授予，县级头衔不领朝廷军队。\n\n#F 郡国并行而权归天子。中央公卿辅政，地方州郡奉诏治民。#!"
+ game_concept_wj_junguozhi_desc:0 "[GetGovernment('celestial_government').GetRuleInfo][GetGovernment('celestial_government').GetFlagInfo]\n[wj_junguozhi|E]是朝廷的[government_bureaucratic_type|E][government_form|E]。天子统摄朝廷，[liege|E]任命[wj_guanyuan|E]治理地方，地方基础行政分为郡县、军戍与京畿，别制与特权依所授契约而定。\n\n角色使用[influence|E]、[noble_families|E]、[family_estates|E]与[treasury|E]。独立[rulers|E]拥有[legitimacy|E]，臣属以[merit|E]进阶仕途。\n\n士人循[wj_ruzhi|E]取得正式出身，不设科举。地方[title_men_at_arms|E]按头衔授予，县不领朝廷军队。\n\n#F 郡国并行而权归天子。中央公卿辅政，地方州郡奉诏治民。#!"
  game_concept_merit:0 "贤望"
  game_concept_meritorious:0 "贤望卓著"
  game_concept_merit_desc:0 "$game_concept_wj_mingwang_desc$"
@@ -91,10 +91,10 @@
  set_favored_minister_interaction:0 "加侍中衔"
  set_favored_minister_interaction_desc:0 "为[recipient.GetCouncilTitle][recipient.GetFirstName]加侍中衔，提高分拨给[recipient.GetHerHis]的[treasury|E]份额，并给予[recipient.GetHerHim]既有增益。"
  favored_minister_court_position:0 "侍中"
- favored_minister_court_position_desc:0 "侍中是天子亲近之臣，出入禁中，备顾问应对，参与朝廷封赏与宫闱礼制之议。\n\n#indent_newline:4 #weak 侍中可以：\n$BULLET$在霸权朝廷列席[wj_ty_deliberation|E]，主管爵位与封国、皇储和皇后册废及加九锡。\n$BULLET$在霸权朝廷，主持[treasury|E]预算的更定。\n$BULLET$所掌部司可分得较多的[treasury|E]款项，并享有本职增益。#!#!\n\n册封、册废与赏赐议准后，按所议人物、资格与费用施行。"
+ favored_minister_court_position_desc:0 "侍中是天子亲近之臣，出入禁中，备顾问应对，参与朝廷封赏与宫闱礼制之议。\n\n#indent_newline:4 #weak 侍中可以：\n$BULLET$参与[wj_ty_deliberation|E]，主管封爵与封国、皇储与皇后的册立和废黜，以及加九锡等事。\n$BULLET$主持修订[treasury|E]预算。\n$BULLET$所掌部司可分得较多的[treasury|E]款项，并享有本职增益。#!#!\n\n册封、册废与赏赐议准后，按所议人物、资格与费用施行。"
  WJ_failure_7:0 "须属郡国制政体"
  WJ_sili_zhoumu_restriction_tt:0 "#weak 司隶校尉统领京畿，不得升为州牧。#!"
- chief_eunuch_court_position_desc:0 "中常侍是负责宫廷中宦官的受信任的内臣。内侍和宗室中没什么事情逃得过宦官的耳目。\n\n#indent_newline:4 #weak 中常侍可以：\n$BULLET$在霸权朝廷列席[wj_ty_deliberation|E]，主管[wj_ty_fabricated_charge|E]。#!#!"
+ chief_eunuch_court_position_desc:0 "中常侍是天子信任的近侍，掌管宫中宦官，熟悉内廷和宗室的动向。\n\n#indent_newline:4 #weak 中常侍可以：\n$BULLET$参与[wj_ty_deliberation|E]，主管[wj_ty_fabricated_charge|E]。#!#!"
 
  # Native province-concept singular/plural serve both the tab and assigned/unassigned groups.
  game_concept_circuit:0 "郡国"

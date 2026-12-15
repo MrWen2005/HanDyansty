@@ -1737,6 +1737,7 @@ move_to_dungeon_interaction = {
 	icon = prison
 
 	is_shown = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor ?= {
 			is_landless_ruler = no
 		}
@@ -1747,6 +1748,7 @@ move_to_dungeon_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_description = {
@@ -1865,6 +1867,7 @@ move_to_house_arrest_interaction = {
 	icon = prison
 
 	is_shown = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor ?= {
 			is_landless_ruler = no
 		}
@@ -1875,6 +1878,7 @@ move_to_house_arrest_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_description = {
@@ -7064,6 +7068,10 @@ execute_prisoner_interaction = {
 	}
 
 	ai_will_do = {
+		modifier = { factor = 0 WJ_prison_needs_vote = { ORDER = 4 }
+			save_temporary_scope_value_as = { name = order value = 4 }
+			OR = { scope:actor = { WJ_prison_proposer = no } scope:recipient = { OR = { WJ_prison_ai_interest = no WJ_prison_unreserved = no } } }
+		}
 		base = 0
 
 		opinion_modifier = {
@@ -7397,6 +7405,7 @@ execute_prisoner_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		trigger_if = { limit = { WJ_prison_needs_vote = { ORDER = 4 } } scope:recipient = { WJ_prison_unreserved = yes } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor = {
 			trigger_if = {
@@ -7445,10 +7454,12 @@ execute_prisoner_interaction = {
 
 	cost = {
 		# Usually, this action is free, but during certain diarchies, we want it to cost.
-		prestige = liege_diarchy_surcharge_interaction_execute_prisoner_interaction_value
+		prestige = { value = liege_diarchy_surcharge_interaction_execute_prisoner_interaction_value if = { limit = { WJ_prison_needs_vote = { ORDER = 4 } } value = 0 } }
 	}
 
 	on_accept = {
+		if = { limit = { WJ_prison_needs_vote = { ORDER = 4 } } WJ_prison_native_request = { ORDER = 4 } }
+		else = {
 		# If this is a co-ruler we're executing, tell us if we have alternatives.
 		scope:puppet_or_actor = {
 			if = {
@@ -7968,6 +7979,7 @@ execute_prisoner_interaction = {
 				}
 			}
 		}
+		}
 	}
 
 	options_heading = execution_options_heading
@@ -8126,7 +8138,7 @@ torture_interaction = {
 	desc = torture_interaction_desc
 
 	#cooldown = { years = 1 }
-	cooldown_against_recipient = { years = 5 }
+	cooldown_against_recipient = { years = WJ_prison_torture_years }
 
 	is_shown = {
 		scope:puppet_or_actor ?= { is_adult = yes }
@@ -8194,6 +8206,8 @@ torture_interaction = {
 	}
 
 	on_accept = {
+		if = { limit = { WJ_prison_needs_vote = { ORDER = 2 } } WJ_prison_native_request = { ORDER = 2 } }
+		else = {
 		scope:recipient = {
 			add_character_flag = {
 				flag = is_being_tortured
@@ -8298,6 +8312,7 @@ torture_interaction = {
 			CATALYST = catalyst_torture_opposite_party
 		}
 		scope:actor = { gg_involvement_catalyst_effect = yes }
+		}
 	}
 
 	auto_accept = yes
@@ -8317,6 +8332,10 @@ torture_interaction = {
 	}
 
 	ai_will_do = {
+		modifier = { factor = 0 WJ_prison_needs_vote = { ORDER = 2 }
+			save_temporary_scope_value_as = { name = order value = 2 }
+			OR = { scope:actor = { WJ_prison_proposer = no } scope:recipient = { OR = { WJ_prison_ai_interest = no WJ_prison_unreserved = no } } }
+		}
 		base = -25
 
 		modifier = {
@@ -8413,6 +8432,8 @@ castrate_interaction = {
 	}
 
 	on_accept = {
+		if = { limit = { WJ_prison_needs_vote = { ORDER = 3 } } WJ_prison_native_request = { ORDER = 3 } }
+		else = {
 		scope:recipient = {
 			add_character_flag = {
 				flag = is_being_tortured
@@ -8474,6 +8495,7 @@ castrate_interaction = {
 			CATALYST = catalyst_maim_opposite_party
 		}
 		scope:actor = { gg_involvement_catalyst_effect = yes }
+		}
 	}
 
 	auto_accept = yes
@@ -8483,6 +8505,10 @@ castrate_interaction = {
 	}
 
 	ai_will_do = {
+		modifier = { factor = 0 WJ_prison_needs_vote = { ORDER = 3 }
+			save_temporary_scope_value_as = { name = order value = 3 }
+			OR = { scope:actor = { WJ_prison_proposer = no } scope:recipient = { OR = { WJ_prison_ai_interest = no WJ_prison_unreserved = no } } }
+		}
 		base = -20
 
 		modifier = {
@@ -8541,6 +8567,7 @@ blind_interaction = {
 	desc = blind_interaction_desc
 
 	is_shown = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor ?= {
 			is_adult = yes
 			OR = {
@@ -8559,6 +8586,7 @@ blind_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:recipient = {
 			custom_description = {
@@ -8830,6 +8858,7 @@ systematically_maim_character_interaction = {
 	desc = systematically_maim_character_interaction_desc
 
 	is_shown = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor ?= {
 			liege_should_systematically_maim_co_ruler_trigger = yes
 			trigger_if = {
@@ -8844,6 +8873,7 @@ systematically_maim_character_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
 		scope:puppet_or_actor ?= {
 			is_adult = yes

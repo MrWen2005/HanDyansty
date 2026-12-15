@@ -159,12 +159,17 @@ got_minister_position_effect = {
 		if = {
 			limit = {
 				has_title = title:$MINISTER_TITLE$
-				NOT = { has_council_position = $MINISTER_POSITION$ }
+				exists = scope:councillor_liege
+				this != scope:councillor_liege
+				NOT = { AND = { has_council_position = $MINISTER_POSITION$ is_councillor_of = scope:councillor_liege } }
+				NOT = { AND = { exists = scope:councillor_liege.council_task:$MINISTER_POSITION$.councillor scope:councillor_liege.council_task:$MINISTER_POSITION$.councillor ?= this } }
 			}
-			top_liege = {
+			# Title-gain callbacks may run inside another appointment. Use the real
+			# employer and this minister, never a nested callback's new_minister alias.
+			scope:councillor_liege = {
 				assign_councillor_type = {
 					type = $MINISTER_POSITION$
-					target = scope:new_minister
+					target = prev
 					remove_existing_councillor = yes
 				}
 			}
@@ -443,7 +448,7 @@ WJ_sync_grand_secretariat_effect = {
 
 # Historical appointments retain their scripted starting power.
 WJ_install_historical_secretariat_effect = {
- WJ_install_secretariat_minister_effect = { OFFICE = $OFFICE$ POSITION = $POSITION$ LAW = $LAW$ MINIMUM_SWING = 100 }
+ WJ_install_secretariat_minister_effect = { OFFICE = $OFFICE$ POSITION = $POSITION$ LAW = $LAW$ MINIMUM_SWING = 60 }
 }
 
 # Scope: incoming minister. The law, actual seat and diarch must agree.

@@ -1,0 +1,272 @@
+﻿WJ_gs_agenda = {
+ scope = character
+ is_shown = { WJ_gs_reader = yes }
+ effect = {
+  if = { limit = { has_variable = wj_gs_read_only } remove_variable = wj_gs_read_only }
+  else_if = { limit = { WJ_gs_reader = yes }
+   if = { limit = { exists = var:wj_gs_view } WJ_gs_cancel = yes remove_variable = wj_gs_view }
+   set_variable = wj_gs_read_only
+  }
+ }
+}
+# A close request must never reopen the list, even after a simultaneous selection.
+WJ_gs_dismiss_agenda = {
+ scope = character
+ effect = { remove_variable = wj_gs_read_only }
+}
+WJ_gs_read = {
+ scope = character saved_scopes = { wj_gs_pick }
+ effect = {
+  if = { limit = { WJ_gs_reader = yes exists = scope:wj_gs_pick }
+   title:h_china = {
+    every_in_list = {
+     variable = wj_gs_cases
+     limit = { has_variable = wj_gs_serial var:wj_gs_serial = scope:wj_gs_pick NOT = { has_variable = wj_gs_result } }
+     save_scope_as = wj_gs_case
+    }
+   }
+   if = { limit = { exists = scope:wj_gs_case } WJ_gs_open = yes }
+  }
+ }
+}
+WJ_gs_close = { scope = character effect = { WJ_gs_cancel = yes remove_variable = wj_gs_view } }
+WJ_gs_cancel_trade = { scope = character effect = { WJ_gs_cancel = yes } }
+WJ_gs_confirm_trade = { scope = character is_valid = { WJ_gs_valid_trade = yes } effect = { WJ_gs_bargain = yes } }
+WJ_gs_seek_0 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_0 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_0 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_0 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+WJ_gs_seek_1 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_1 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_1 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_1 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+WJ_gs_seek_2 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_2 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_2 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_2 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+WJ_gs_seek_3 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_3 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_3 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_3 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+WJ_gs_seek_4 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_4 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_4 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_4 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+WJ_gs_seek_5 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_5 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_5 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_5 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+WJ_gs_seek_6 = {
+ scope = character
+ is_valid = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_6 } }
+ effect = {
+  if = { limit = { WJ_gs_can_approach = { WHO = root.var:wj_gs_view.var:wj_gs_voter_6 } }
+   WJ_gs_cancel = yes
+   set_variable = { name = wj_gs_lobby value = var:wj_gs_view.var:wj_gs_voter_6 }
+   set_variable = { name = wj_gs_dir value = 1 }
+  }
+ }
+}
+
+WJ_gs_vote_0 = {
+ scope = character
+ is_valid = { WJ_gs_can_vote = { N = 1 } }
+ effect = { if = { limit = { WJ_gs_can_vote = { N = 1 } }
+  save_scope_as = wj_gs_voice
+  save_scope_value_as = { name = wj_gs_request value = 1 }
+  var:wj_gs_view = { WJ_gs_cast = { METHOD = 0 } }
+ } }
+}
+
+WJ_gs_vote_1 = {
+ scope = character
+ is_valid = { WJ_gs_can_vote = { N = 0.5 } }
+ effect = { if = { limit = { WJ_gs_can_vote = { N = 0.5 } }
+  save_scope_as = wj_gs_voice
+  save_scope_value_as = { name = wj_gs_request value = 0.5 }
+  var:wj_gs_view = { WJ_gs_cast = { METHOD = 0 } }
+ } }
+}
+
+WJ_gs_vote_2 = {
+ scope = character
+ is_valid = { WJ_gs_can_vote = { N = 0 } }
+ effect = { if = { limit = { WJ_gs_can_vote = { N = 0 } }
+  save_scope_as = wj_gs_voice
+  save_scope_value_as = { name = wj_gs_request value = 0 }
+  var:wj_gs_view = { WJ_gs_cast = { METHOD = 0 } }
+ } }
+}
+
+WJ_gs_vote_3 = {
+ scope = character
+ is_valid = { WJ_gs_can_vote = { N = -0.5 } }
+ effect = { if = { limit = { WJ_gs_can_vote = { N = -0.5 } }
+  save_scope_as = wj_gs_voice
+  save_scope_value_as = { name = wj_gs_request value = -0.5 }
+  var:wj_gs_view = { WJ_gs_cast = { METHOD = 0 } }
+ } }
+}
+
+WJ_gs_vote_4 = {
+ scope = character
+ is_valid = { WJ_gs_can_vote = { N = -1 } }
+ effect = { if = { limit = { WJ_gs_can_vote = { N = -1 } }
+  save_scope_as = wj_gs_voice
+  save_scope_value_as = { name = wj_gs_request value = -1 }
+  var:wj_gs_view = { WJ_gs_cast = { METHOD = 0 } }
+ } }
+}
+
+WJ_gs_chip_gold = {
+ scope = character
+ effect = {
+  if = { limit = { has_variable = wj_gs_gold } remove_variable = wj_gs_gold }
+  else = { set_variable = wj_gs_gold remove_variable = wj_gs_treasury }
+ }
+}
+
+WJ_gs_chip_treasury = {
+ scope = character
+ effect = {
+  if = { limit = { has_variable = wj_gs_treasury } remove_variable = wj_gs_treasury }
+  else = { set_variable = wj_gs_treasury remove_variable = wj_gs_gold }
+ }
+}
+
+WJ_gs_chip_prestige = {
+ scope = character
+ effect = {
+  if = { limit = { has_variable = wj_gs_prestige } remove_variable = wj_gs_prestige }
+  else = { set_variable = wj_gs_prestige  }
+ }
+}
+
+WJ_gs_chip_influence = {
+ scope = character
+ effect = {
+  if = { limit = { has_variable = wj_gs_influence } remove_variable = wj_gs_influence }
+  else = { set_variable = wj_gs_influence  }
+ }
+}
+
+WJ_gs_chip_weak = {
+ scope = character
+ effect = {
+  if = { limit = { has_variable = wj_gs_weak } remove_variable = wj_gs_weak }
+  else = { set_variable = wj_gs_weak remove_variable = wj_gs_hook }
+ }
+}
+
+WJ_gs_chip_hook = {
+ scope = character
+ effect = {
+  if = { limit = { has_variable = wj_gs_hook } remove_variable = wj_gs_hook }
+  else = { set_variable = wj_gs_hook remove_variable = wj_gs_weak }
+ }
+}
+
+WJ_gs_for = { scope = character effect = { set_variable = { name = wj_gs_dir value = 1 } } }
+WJ_gs_against = { scope = character effect = { set_variable = { name = wj_gs_dir value = -1 } remove_variable = wj_gs_hook } }
+
+WJ_gs_ballot_panel = {
+ scope = character
+ is_shown = { exists = var:wj_gs_view var:wj_gs_view = { NOT = { has_variable = wj_gs_result } WJ_gs_has_voice = { WHO = root } } }
+}
+WJ_gs_bound_voice = {
+ scope = character
+ is_shown = {
+  exists = var:wj_gs_view
+  var:wj_gs_view = {
+   NOT = { has_variable = wj_gs_result }
+   WJ_gs_has_voice = { WHO = root }
+   NOT = { WJ_gs_free_voice = { WHO = root } }
+  }
+ }
+}
+
+WJ_gs_allowed = {
+ saved_scopes = { wj_gs_reader }
+ is_shown = {
+  trigger_if = { limit = { exists = scope:wj_gs_reader } scope:wj_gs_reader = { WJ_gs_reader = yes } }
+  trigger_else = { always = no }
+ }
+}
+WJ_gs_involved = { scope = character saved_scopes = { wj_gs_case } is_shown = { scope:wj_gs_case = { is_target_in_variable_list = { name = wj_gs_involved target = root } } } }
+
+WJ_gs_unanswered = {
+ scope = character saved_scopes = { wj_gs_case }
+ is_shown = { save_temporary_scope_as = wj_gs_viewer scope:wj_gs_case = { WJ_gs_mine = -1.5 } }
+}
+
+# Preview only. Never load a filed matter into the reader's active draft.
+WJ_gs_consequences = {
+ scope = character
+ is_shown = { exists = var:wj_gs_view }
+ effect = {
+  show_as_tooltip = {
+   var:wj_gs_view ?= {
+    if = { limit = { exists = var:wj_ty_emperor exists = var:wj_ty_target exists = var:wj_ty_proposer exists = story_owner }
+     story_owner = { save_scope_as = wj_ty_operator }
+     var:wj_ty_target = { save_scope_as = wj_ty_target }
+     var:wj_ty_emperor = { save_scope_as = wj_ty_emperor }
+     if = { limit = { var:wj_ty_topic = 4 } WJ_ty_removal_preview_lines = yes }
+     else_if = { limit = { var:wj_ty_topic = 6 }
+      WJ_ty_district_preview_lines = yes
+      if = { limit = { var:wj_ty_tier = 3 } WJ_ty_dissolve_preview = yes }
+     }
+     else_if = { limit = { var:wj_ty_topic = 10 } WJ_ty_charge_preview_line = yes }
+     else_if = { limit = { var:wj_ty_topic = 9 var:wj_ty_tier = 1 } WJ_ty_restore_preview = yes }
+     else_if = { limit = { var:wj_ty_topic = 11 } WJ_ty_arrest_preview = yes }
+     else_if = { limit = { var:wj_ty_topic = 13 } WJ_ty_royal_preview_lines = yes }
+     else_if = { limit = { var:wj_ty_topic >= 14 var:wj_ty_topic <= 16 } WJ_ty_penalty_preview_lines = yes }
+     else_if = { limit = { var:wj_ty_topic = 17 } WJ_ty_depose_relation_preview = yes }
+     else_if = { limit = { var:wj_ty_topic = 21 } WJ_ty_pardon_preview = yes }
+     WJ_ty_opinion_preview_lines = yes
+    }
+   }
+  }
+ }
+}

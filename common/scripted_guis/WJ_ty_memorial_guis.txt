@@ -19,10 +19,9 @@ WJ_ty_gui_memorial_open = {
 WJ_ty_gui_memorial_submit = {
  scope = character
  is_valid = { custom_tooltip = { text = WJ_ty_ui_memorial_only_tt is_ai = no has_variable = wj_ty_memorial }
-  custom_tooltip = { text = WJ_ty_confirm_first has_variable = wj_ty_confirmed }
-  WJ_ty_memorial_can_submit = yes
+  WJ_gs_can_file = yes
  }
- effect = { if = { limit = { is_ai = no has_variable = wj_ty_memorial has_variable = wj_ty_confirmed WJ_ty_memorial_can_submit = yes } WJ_ty_memorial_submit = yes } }
+ effect = { if = { limit = { is_ai = no has_variable = wj_ty_memorial WJ_gs_can_file = yes } WJ_gs_file = yes } }
 }
 # Review is free. Only the existing final submission pays the filing fee and starts cooldown.
 WJ_ty_gui_memorial_confirm = {

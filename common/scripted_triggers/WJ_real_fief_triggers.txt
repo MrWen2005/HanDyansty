@@ -333,6 +333,17 @@ WJ_fief_living_transfer = {
  }
 }
 
+# The scope is supplied by native title delivery, not a character identity mirror.
+WJ_fief_inheritance_transfer = {
+ exists = scope:transfer_type
+ OR = {
+  scope:transfer_type ?= flag:inheritance
+  scope:transfer_type ?= flag:abdication
+  scope:transfer_type ?= flag:stepped_down
+  scope:transfer_type ?= flag:appointment_succession
+ }
+}
+
 WJ_fief_handoff_ready = {
  is_alive = yes
  exists = scope:title

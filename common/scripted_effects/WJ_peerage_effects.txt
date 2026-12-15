@@ -480,38 +480,40 @@ WJ_peer_queue_dead_trait = {
  else_if = { limit = { exists = primary_heir primary_heir = { is_alive = yes NOT = { this = scope:wj_peer_deceased } } }
   primary_heir = { save_scope_as = wj_peer_memorial_receiver }
  }
+ # Freeze the text now, before the original title or its holder can change.
+ # ponytail: one isolated persistent name record per deceased peer; replace if native per-character frozen text becomes available.
+ create_character = {
+  location = scope:wj_peer_deceased.location culture = scope:wj_peer_deceased.culture rite = scope:wj_peer_deceased.rite
+  gender = male age = 30 save_scope_as = wj_peer_death_label
+ }
+ scope:wj_peer_death_label = {
+  # Nickname localization receives Character; event-scope aliases are not its character context.
+  set_variable = { name = wj_peer_name value = scope:wj_peer_death_name }
+  set_variable = { name = wj_peer_rank value = scope:wj_peer_death_rank }
+  if = { limit = { scope:wj_peer_death_princess = 1 } set_variable = { name = wj_peer_princess value = 1 } }
+  if = { limit = { scope:wj_peer_death_retired = 1 } set_variable = { name = wj_peer_retired_emperor value = 1 } }
+  if = { limit = { scope:wj_peer_deceased = { has_variable = hd263_guiming } } set_variable = { name = hd263_guiming value = 1 } }
+  if = { limit = { scope:wj_peer_deceased = { has_variable = hd_zgl_wuxiang } } set_variable = { name = hd_zgl_wuxiang value = 1 } }
+  give_nickname = WJ_peer_frozen_place_name
+  death = natural
+  WJ_memorial_keep_label = yes
+ }
+ debug_log = WJ_peer_memorial_frozen_log
  if = { limit = { exists = scope:wj_peer_memorial_receiver }
-  # Freeze the text now, before the original title or its holder can change.
-  # ponytail: one isolated persistent name record per deceased peer; replace if native per-character frozen text becomes available.
-  create_character = {
-   location = scope:wj_peer_deceased.location culture = scope:wj_peer_deceased.culture rite = scope:wj_peer_deceased.rite
-   gender = male age = 30 save_scope_as = wj_peer_death_label
-  }
-  scope:wj_peer_death_label = {
-   # Nickname localization receives Character; event-scope aliases are not its character context.
-   set_variable = { name = wj_peer_name value = scope:wj_peer_death_name }
-   set_variable = { name = wj_peer_rank value = scope:wj_peer_death_rank }
-   if = { limit = { scope:wj_peer_death_princess = 1 } set_variable = { name = wj_peer_princess value = 1 } }
-   if = { limit = { scope:wj_peer_death_retired = 1 } set_variable = { name = wj_peer_retired_emperor value = 1 } }
-   if = { limit = { scope:wj_peer_deceased = { has_variable = hd263_guiming } } set_variable = { name = hd263_guiming value = 1 } }
-   if = { limit = { scope:wj_peer_deceased = { has_variable = hd_zgl_wuxiang } } set_variable = { name = hd_zgl_wuxiang value = 1 } }
-   give_nickname = WJ_peer_frozen_place_name
-   death = natural
-   # make_unprunable only accepts dead characters (error.log: living character).
-   if = { limit = { is_alive = no } make_unprunable = yes }
-   else = { debug_log = "WJ_PEER_MEMORIAL LABEL_ALIVE_AFTER_DEATH" }
-  }
-  debug_log = WJ_peer_memorial_frozen_log
   scope:wj_peer_memorial_receiver = {
    trigger_event = { id = WJ_peer.102 delayed = yes }
    trigger_event = { id = WJ_peer.102 days = 1 }
   }
   debug_log = "WJ_PEER_MEMORIAL RELAY_QUEUED"
  }
- else = { debug_log = "WJ_PEER_MEMORIAL NO_LIVING_RECEIVER" }
+ else = {
+  # No ruler or heir to carry the record. Preserve the title without creating a grantor.
+  trigger_event = { on_action = WJ_peer_install_dead_trait days = 1 }
+  debug_log = "WJ_PEER_MEMORIAL NO_LIVING_RECEIVER"
+ }
 }
 
-# Hidden event ROOT is living; only the explicit deceased receives the record/trait.
+# Only a living relay can dispatch a petition. Both routes store on the deceased.
 WJ_peer_write_dead_memorial = {
  if = { limit = { exists = scope:wj_peer_deceased exists = scope:wj_peer_death_label }
   scope:wj_peer_deceased = {
@@ -526,7 +528,7 @@ WJ_peer_write_dead_memorial = {
     add_trait = WJ_peer_memorial_trait
     remove_trait = WJ_peerage_trait
     debug_log = WJ_peer_memorial_stored_log
-    if = { limit = { scope:wj_peer_death_parts = 1 OR = { exists = scope:wj_peer_shihao_realm exists = scope:wj_peer_shihao_family } }
+    if = { limit = { root = { is_alive = yes } scope:wj_peer_death_parts = 1 OR = { exists = scope:wj_peer_shihao_realm exists = scope:wj_peer_shihao_family } }
      root = { trigger_event = { id = WJ_peer.103 days = 3 } }
     }
    }

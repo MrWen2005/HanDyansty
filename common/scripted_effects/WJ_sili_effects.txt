@@ -1,4 +1,32 @@
-﻿# Native and special grants reconcile Sili with the actual capital kingdom holder.
+﻿# Title scope. Change the displayed name only on a transition, never transfer land.
+# The marker records our rename, not eligibility. An unheld title keeps its default name.
+WJ_sili_refresh_name = {
+ if = {
+  limit = { this = title:k_uuii_sili }
+  if = {
+   limit = { exists = holder holder = { NOT = { vassal_contract_has_flag = WJ_celestial_province_sili } } }
+   if = {
+    limit = { NOT = { has_variable = wj_sili_uses_sizhou } }
+    set_title_name = WJ_sili_sizhou
+    set_variable = { name = wj_sili_uses_sizhou value = yes }
+   }
+  }
+  else_if = {
+   limit = { has_variable = wj_sili_uses_sizhou }
+   reset_title_name = yes
+   remove_variable = wj_sili_uses_sizhou
+  }
+ }
+}
+# Character scope. The capital title can be secondary.
+WJ_sili_holder_name_changed = {
+ if = {
+  limit = { exists = title:k_uuii_sili.holder this = title:k_uuii_sili.holder }
+  hidden_effect = { title:k_uuii_sili = { WJ_sili_refresh_name = yes } }
+ }
+}
+
+# Native and special grants reconcile Sili with the actual capital kingdom holder.
 WJ_sili_grant_capital_holder_effect = {
 	save_temporary_scope_as = wj_sili_grant_cand
 	if = {
@@ -9,6 +37,7 @@ WJ_sili_grant_capital_holder_effect = {
 			top_liege = { NOT = { any_vassal_or_below = { this != scope:wj_sili_grant_cand vassal_contract_has_flag = WJ_celestial_province_sili } } }
 		}
 		vassal_contract_set_obligation_level = { type = celestial_provinces level = 5 }
+		WJ_sili_holder_name_changed = yes
 	}
 }
 # Release the unique office before its holder can lose the underlying land.
@@ -26,6 +55,7 @@ WJ_sili_release_capital_contract_effect = {
   }
    add_realm_law_skip_effects = celestial_military_appointment_succession_law
   }
+  WJ_sili_holder_name_changed = yes
  }
 }
 WJ_sili_reconcile_character_effect = {
@@ -193,11 +223,12 @@ WJ_ci_record_charge = {
   scope:wj_ci_court_owner = { WJ_ty_charge_bind_prefix = { PREFIX = wj_ci_charge CRIME = $CRIME$ } }
  }
  if = { limit = { scope:wj_ci_court_owner = { has_opinion_modifier = { target = scope:wj_ci_subject modifier = WJ_ty_charge_$CRIME$ } } }
+  save_scope_value_as = { name = wj_gs_offence value = flag:WJ_ty_crime_$CRIME$ }
   save_scope_value_as = { name = wj_ci_applied value = 1 }
   scope:wj_ci_subject = {
    WJ_life_record_charge = { KIND = impeached CRIME = $CRIME$ ACCUSER = scope:wj_ci_officer CROWN = scope:wj_ci_court_owner }
   }
-  WJ_ci_notify = { RESULT = succeeded_$CRIME$ }
+  if = { limit = { NOT = { exists = scope:wj_ci_fief_monthly } } WJ_ci_notify = { RESULT = succeeded_$CRIME$ } }
  }
 }
 WJ_ci_apply_selected_charge = {
@@ -223,35 +254,24 @@ WJ_ci_grievance = {
 }
 WJ_ci_emit_result = {
  if = { limit = { is_ai = no }
-  send_interface_message = {
-   type = WJ_ci_result_message title = WJ_ci_$RESULT$_title
+  send_interface_toast = {
+   type = event_generic_neutral title = WJ_ci_$RESULT$_title
    desc = WJ_ci_$RESULT$_desc left_icon = scope:wj_ci_officer right_icon = scope:wj_ci_subject
   }
  }
 }
 WJ_ci_notify = {
  if = { limit = { exists = scope:wj_ci_author exists = scope:wj_ci_officer exists = scope:wj_ci_subject exists = scope:wj_ci_court_owner }
-  every_player = {
-   limit = { OR = {
-    this = scope:wj_ci_author this = scope:wj_ci_officer
-    AND = {
-     scope:wj_ci_fief_case = yes
-     OR = {
-      AND = { this = scope:wj_ci_subject NOT = { AND = { exists = scope:wj_ci_fief_monthly scope:wj_ci_fief_monthly = yes } } }
-      AND = {
-       exists = scope:wj_ci_court_owner.capital_county.kingdom.holder
-       this = scope:wj_ci_court_owner.capital_county.kingdom.holder
-       NOT = { AND = { this = scope:wj_ci_subject exists = scope:wj_ci_fief_monthly scope:wj_ci_fief_monthly = yes } }
-      }
-     }
-    }
-    AND = {
-     NOT = { scope:wj_ci_fief_case = yes }
-     exists = scope:wj_ci_executed
-     OR = { this = scope:wj_ci_subject top_liege = scope:wj_ci_court_owner }
-    }
-   } }
-   WJ_ci_emit_result = { RESULT = $RESULT$ }
+  scope:wj_ci_author = { WJ_ci_emit_result = { RESULT = $RESULT$ } }
+  if = { limit = { scope:wj_ci_officer != scope:wj_ci_author }
+   scope:wj_ci_officer = { WJ_ci_emit_result = { RESULT = $RESULT$ } }
+  }
+  # A refused or lapsed request never became a public accusation.
+  if = { limit = { exists = scope:wj_ci_executed }
+   scope:wj_ci_subject = {
+    if = { limit = { exists = scope:wj_ci_applied } WJ_gs_prosecution_notice = { KEY = charge } }
+    else = { WJ_gs_prosecution_notice = { KEY = charge_failed } }
+   }
   }
  }
 }
@@ -283,8 +303,22 @@ WJ_ci_rebind_charge = {
 
 # One monthly check per actual Han fief holder, including those who still hold office.
 WJ_fief_sync_powerless_case = {
- if = { limit = { WJ_fief_powerless = yes } add_character_flag = wj_fief_powerless_case }
- else = { remove_character_flag = wj_fief_powerless_case }
+ if = { limit = { WJ_fief_powerless = yes }
+  add_character_flag = wj_fief_powerless_case
+  # A saved prosecution finishes once before the regular impeachment clock restarts.
+  if = { limit = { NOT = { exists = var:wj_gs_pending }
+   OR = { NOT = { has_variable = wj_gs_stage } var:wj_gs_stage > 0 has_variable = wj_gs_charges_left }
+  }
+   set_variable = { name = wj_gs_stage value = 0 }
+   remove_variable = wj_gs_charges_left remove_variable = wj_gs_stopped remove_variable = wj_gs_family
+   WJ_gs_interval = yes
+  }
+ }
+ else = {
+  remove_character_flag = wj_fief_powerless_case
+  remove_variable = wj_gs_stage remove_variable = wj_gs_charges_left remove_variable = wj_gs_wait
+  remove_variable = wj_gs_pending remove_variable = wj_gs_stopped remove_variable = wj_gs_family
+ }
  if = {
   limit = { NOT = { has_character_flag = wj_fief_impeachment_pending } WJ_fief_in_han_court = yes }
   add_character_flag = wj_fief_impeachment_pending
@@ -295,19 +329,17 @@ WJ_fief_sync_powerless_case = {
 WJ_fief_monthly_impeachment = {
  save_scope_as = wj_ci_subject
  clear_saved_scope = wj_ci_officer
+ clear_saved_scope = wj_gs_repeated
  title:h_china = { save_scope_as = wj_ci_court_title }
  title:h_china.holder = {
   save_scope_as = wj_ci_court_owner
-  if = {
-   limit = {
-    exists = capital_county.kingdom.holder
-    capital_county.kingdom.holder = { WJ_ci_is_censor = yes WJ_fief_impeachment_accuser = yes }
-   }
-   capital_county.kingdom.holder = { save_scope_as = wj_ci_officer }
+  random_vassal_or_below = {
+   limit = { WJ_fief_impeachment_accuser = yes WJ_has_substantive_office_trigger = yes has_relation_rival = scope:wj_ci_subject }
+   save_scope_as = wj_ci_officer
   }
-  else = {
-   random_councillor = {
-    limit = { WJ_fief_impeachment_accuser = yes }
+  if = { limit = { NOT = { exists = scope:wj_ci_officer } }
+   random_vassal_or_below = {
+    limit = { WJ_fief_impeachment_accuser = yes WJ_has_substantive_office_trigger = yes }
     save_scope_as = wj_ci_officer
    }
   }
@@ -320,17 +352,38 @@ WJ_fief_monthly_impeachment = {
   save_scope_value_as = { name = wj_ci_fief_case value = yes }
   save_scope_value_as = { name = wj_ci_fief_monthly value = yes }
   clear_saved_scope = wj_ci_crime
-  WJ_ci_pick_powerless_grade = yes
-  if = {
-   limit = { OR = { scope:wj_ci_medium = yes scope:wj_ci_heavy = yes } }
-   WJ_ci_pick_charge = yes
+  save_scope_value_as = { name = wj_ci_light value = no }
+  save_scope_value_as = { name = wj_ci_medium value = no }
+  save_scope_value_as = { name = wj_ci_heavy value = no }
+  random_list = {
+   30 = { save_scope_value_as = { name = wj_ci_medium value = yes } }
+   70 = { save_scope_value_as = { name = wj_ci_heavy value = yes } }
+  }
+  if = { limit = { OR = { scope:wj_ci_medium = yes scope:wj_ci_heavy = yes } }
+   clear_saved_scope = wj_ci_applied
+   if = { limit = { OR = {
+    AND = { scope:wj_ci_medium = yes OR = { WJ_ci_charge_new = { COURT = scope:wj_ci_court_owner TARGET = scope:wj_ci_subject CRIME = 4 } WJ_ci_charge_new = { COURT = scope:wj_ci_court_owner TARGET = scope:wj_ci_subject CRIME = 5 } } }
+    AND = { scope:wj_ci_heavy = yes OR = { WJ_ci_charge_new = { COURT = scope:wj_ci_court_owner TARGET = scope:wj_ci_subject CRIME = 6 } WJ_ci_charge_new = { COURT = scope:wj_ci_court_owner TARGET = scope:wj_ci_subject CRIME = 7 } WJ_ci_charge_new = { COURT = scope:wj_ci_court_owner TARGET = scope:wj_ci_subject CRIME = 8 } WJ_ci_charge_new = { COURT = scope:wj_ci_court_owner TARGET = scope:wj_ci_subject CRIME = 9 } } }
+   } } WJ_ci_pick_charge = yes }
    save_scope_value_as = { name = wj_ci_grade value = WJ_ci_grade }
-   if = {
-    limit = { exists = scope:wj_ci_crime }
-    clear_saved_scope = wj_ci_applied
+   if = { limit = { exists = scope:wj_ci_crime }
     WJ_ci_grievance = yes
     WJ_ci_apply_selected_charge = yes
-    if = { limit = { exists = scope:wj_ci_applied scope:wj_ci_applied = 1 is_ai = no } trigger_event = WJ_rf.12 }
+   }
+   else = {
+    # 同级已尽时复记旧疏，不叠加罪罚。
+    if = { limit = { scope:wj_ci_medium = yes has_trait = WJ_ty_infamy_4 } WJ_gs_repeat_charge = { N = 4 } }
+    else_if = { limit = { scope:wj_ci_medium = yes has_trait = WJ_ty_infamy_5 } WJ_gs_repeat_charge = { N = 5 } }
+    else_if = { limit = { scope:wj_ci_heavy = yes has_trait = WJ_ty_infamy_6 } WJ_gs_repeat_charge = { N = 6 } }
+    else_if = { limit = { scope:wj_ci_heavy = yes has_trait = WJ_ty_infamy_7 } WJ_gs_repeat_charge = { N = 7 } }
+    else_if = { limit = { scope:wj_ci_heavy = yes has_trait = WJ_ty_infamy_8 } WJ_gs_repeat_charge = { N = 8 } }
+    else_if = { limit = { scope:wj_ci_heavy = yes has_trait = WJ_ty_infamy_9 } WJ_gs_repeat_charge = { N = 9 } }
+   }
+   if = { limit = { exists = scope:wj_ci_applied scope:wj_ci_applied = 1 }
+    # No quota: a fifth impeachment does not protect a still-powerless fief holder.
+    WJ_gs_interval = yes
+    if = { limit = { exists = scope:wj_gs_repeated } WJ_gs_prosecution_notice = { KEY = charge_repeat } }
+    else = { WJ_gs_prosecution_notice = { KEY = charge } }
    }
   }
  }

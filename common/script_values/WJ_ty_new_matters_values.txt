@@ -15,13 +15,14 @@
   else_if = { limit = { var:wj_ty_law_kind <= 6 } value = 4 }
   else_if = { limit = { var:wj_ty_law_kind = 7 } value = 3 }
   else_if = { limit = { var:wj_ty_law_kind <= 9 } value = 2 }
-  else_if = { limit = { var:wj_ty_law_kind >= 11 var:wj_ty_law_kind <= 13 } value = 2 }
+  else_if = { limit = { var:wj_ty_law_kind >= 11 var:wj_ty_law_kind <= 14 } value = 2 }
  }
  if = { limit = { var:wj_ty_topic = 14 } value = 2 }
  if = { limit = { OR = { var:wj_ty_topic = 15 var:wj_ty_topic = 16 } } value = 4 }
  if = { limit = { OR = { var:wj_ty_topic = 17 var:wj_ty_topic = 18 } } value = 1 }
  if = { limit = { var:wj_ty_topic = 19 } value = 0 }
  if = { limit = { OR = { var:wj_ty_topic = 1 var:wj_ty_topic = 9 var:wj_ty_topic = 12 var:wj_ty_topic = 21 } } value = 2 }
+ if = { limit = { var:wj_ty_topic = 25 } value = 4 }
 }
 
 WJ_ty_nine_funding = { value = treasury min = 0 add = { value = gold min = 0 } }

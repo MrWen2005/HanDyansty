@@ -13,6 +13,8 @@ const heightValues = defs('common/script_values/WJ_tianjia_era_values.txt');
 const globals={}, lists={}, rulers=[], players=[];
 const archive=[];
 let date={year:190,month:1,day:1};
+let deferredDeath=false;
+const pendingDeaths=[], eraCallbacks=[];
 const character = name => ({vars:{},flags:[],is_alive:true,name,is_independent_ruler:true,
  highest_held_title_tier:5,governmentFlags:['government_is_celestial']});
 const historyCharacters = Object.fromEntries([...read('common/scripted_effects/WJ_tianjia_era_effects.txt').matchAll(/PERSON = (\w+)/g)]
@@ -90,7 +92,7 @@ e=runner({effects,triggers,values:{
  }
  if(n.key==='debug_log'){(s.debug||=[]).push(n.value);return true;}
  if(n.key==='make_unprunable'){assert.equal(c.is_alive,false,'Engine rejects unprunable on a living label');return true;}
- if(n.key==='death'){c.is_alive=false;return true;}
+  if(n.key==='death'){if(deferredDeath)pendingDeaths.push(c);else c.is_alive=false;return true;}
  if(n.key==='set_dead_character_variable'){
   assert(!c.is_alive);assert.equal(one(n,'years').value,'10000');
   c['dead_var:'+one(n,'name').value]=e.number(one(n,'value'),c,s,p);return true;
@@ -116,11 +118,23 @@ e=runner({effects,triggers,values:{
   return true;
  }
  if(n.key==='every_in_global_list'){iterate(lists[one(n,'variable').value]||[],n,c,s,p);return true;}
+ if(n.key==='ordered_in_list'){
+  const list=c.lists?.[one(n,'variable').value]||[];
+  const score=item=>e.number(one(n,'order_by'),item,s,p);
+  const ordered=list.filter(item=>e.check(one(n,'limit').children,item,s,p)).sort((a,b)=>score(b)-score(a));
+  const max=one(n,'max');assert.equal(one(one(max,'every_in_list'),'variable').value,one(n,'variable').value);
+  const body=n.children.filter(x=>!['max','order_by','limit','variable','check_range_bounds'].includes(x.key));
+  iterate(ordered.slice(0,list.length),{children:body},c,s,p);return true;
+ }
  if(n.key==='every_in_list'){iterate(c.lists?.[one(n,'variable').value]||[],n,c,s,p);return true;}
  if(n.key==='every_ruler'){iterate(rulers,n,c,s,p);return true;}
  if(n.key==='every_player'){iterate(players,n,c,s,p);return true;}
  if(n.key==='add_character_flag'){c.flags.push(n.value||one(n,'flag').value);return true;}
  if(n.key==='trigger_event'){
+   const action=n.children?.find(x=>x.key==='on_action')?.value;
+   if(action?.startsWith('WJ_era_chronicle_')){
+    eraCallbacks.push({actor:c,id:action,scopes:{...s,root:c}});return true;
+   }
   if(n.children?.some(x=>x.key==='on_action'))
    (s.queued ||= []).push([c,one(n,'on_action').value,one(n,'days').value]);
   return true;
@@ -143,11 +157,47 @@ e=runner({effects,triggers,values:{
 const run=(name,c,s={})=>e.run(name,c,s);
 const gui=(name,c,s={})=>e.execute(one(guis[name],'effect').children,c,s);
 const records=()=>lists.wj_era_chronicle_records||[];
-const pageYears=c=>Array.from({length:25},(_,i)=>c.vars['wj_era_year_'+(i+1)]).filter(y=>y>=1);
+const cardOrder=[...read('gui/WJ_tianjia_era_hud.gui').matchAll(/WJ_era_year_(\d+) = \{ name = "era_year_card_\d+"/g)].map(m=>+m[1]);
+assert.equal(cardOrder.length,25);
+const pageYears=c=>cardOrder.map(i=>c.vars['wj_era_year_'+i]).filter(y=>y>=1);
 const project=y=>run('WJ_era_chronicle_project_year',character('viewer'),{wj_era_query_year:y}).output||[];
 const rows=y=>project(y).filter(r=>['WJ_era_chronicle_record_first','WJ_era_chronicle_record_year'].includes(r.key));
 
+function flushEraCallbacks(){
+ for(let turn=0;pendingDeaths.length||eraCallbacks.length;turn++){
+  assert(turn<5,'bounded deferred callbacks');
+  for(const c of pendingDeaths.splice(0)){c.is_alive=false;c.vars={};}
+  const queued=eraCallbacks.splice(0);
+  for(const q of queued){
+   const action=actions[q.id];assert(action,q.id);
+   const gate=action.children.find(n=>n.key==='trigger');
+   if(!gate||e.check(gate.children,q.actor,q.scopes))e.execute(one(action,'effect').children,q.actor,q.scopes);
+  }
+ }
+}
+
 const han=king('汉','初平'), other=king('晋','建元',7);
+// A death request need not complete inside the calling effect. Capture the old
+// date/data, then run the native-style callback after death and a calendar change.
+{
+ deferredDeath=true;date={year:189,month:12,day:31};
+ const issuer=king('延期写入试验','旧号',3), before=records().length;
+ run('WJ_era_chronicle_record',issuer);
+ const label=issuer.vars.wj_life_era_label;
+ assert.equal(records().length,before,'no partially written public row');
+ issuer.era='后来的年号';issuer.vars.SG_NianHao_data=99;date={year:190,month:1,day:1};
+ const duplicate=eraCallbacks.find(q=>q.scopes.wj_era_commit_kind===1);
+ flushEraCallbacks();
+ assert.deepEqual(['year','month','day'].map(k=>label['dead_var:wj_era_start_'+k]),[189,12,31]);
+ assert.equal(label['dead_var:wj_era_base_year'],3);
+ assert.equal(label['dead_var:wj_era_name_label'].name,'旧号');
+ assert.equal(records().length,before+1);
+ assert(duplicate);e.execute(one(actions[duplicate.id],'effect').children,duplicate.actor,duplicate.scopes);
+ assert.equal(records().length,before+1,'duplicate callback cannot append twice');
+ rulers.pop();lists.wj_era_chronicle_records.splice(before);
+ lists.wj_era_chronicle_courts.splice(lists.wj_era_chronicle_courts.indexOf(issuer.primary_title),1);
+ deferredDeath=false;date={year:190,month:1,day:1};
+}
 run('WJ_era_chronicle_initialize',character('rootless-fixture'));
 assert.equal(globals.wj_era_chronicle_start_year,190);
 assert.equal(records().length,2);
@@ -182,11 +232,14 @@ annualEraPulse();
 const openingViewer=character('opening-viewer'), openingYears=[];
 gui('WJ_era_chronicle_open',openingViewer);
 assert.equal(openingViewer.vars.wj_era_page_count,8);
+assert.equal(openingViewer.vars.wj_era_page_ui,8);
+gui('WJ_era_chronicle_first',openingViewer);
 for(let page=0;page<8;page++){
+ assert.equal(openingViewer.vars.wj_era_page_ui,page+1);
  openingYears.push(...pageYears(openingViewer));
  if(page<7)gui('WJ_era_chronicle_turn',openingViewer,{wj_era_direction:1});
 }
-assert.deepEqual(openingYears,Array.from({length:190},(_,i)=>190-i));
+assert.deepEqual(openingYears,Array.from({length:190},(_,i)=>i+1));
 for(const year of openingYears){
  const entry=project(year);
  if(year<=8||year===24)assert(entry.some(r=>r.key==='WJ_era_chronicle_empty_year'));
@@ -313,29 +366,38 @@ assert(!project(196).some(r=>r.key.includes('_hist_')));
 const p1=character('player1'),p2=character('player2');players.push(p1,p2);
 gui('WJ_era_chronicle_open',p1);gui('WJ_era_chronicle_open',p2);
 const p2Rows=p2.lists.wj_era_records_1.slice();
-assert.deepEqual(pageYears(p1),Array.from({length:25},(_,i)=>195-i));
+const stamp=row=>['year','month','day'].reduce((v,k)=>v*100+row['dead_var:wj_era_start_'+k],0);
+assert.ok(p2Rows.length>=3);
+records().reverse();
+gui('WJ_era_chronicle_now',p1);
+records().reverse();
+for(const field of ['wj_era_records_1','wj_era_eras_1']){
+ const stamps=p1.lists[field].map(stamp);
+ assert.deepEqual(stamps,[...stamps].sort((a,b)=>a-b));
+}
+assert.deepEqual(pageYears(p1),Array.from({length:25},(_,i)=>171+i));
 assert.equal(p1.vars.wj_era_page_count,8);
-gui('WJ_era_chronicle_turn',p1,{wj_era_direction:1});
-assert.deepEqual(pageYears(p1),Array.from({length:25},(_,i)=>170-i));
+gui('WJ_era_chronicle_turn',p1,{wj_era_direction:-1});
+assert.deepEqual(pageYears(p1),Array.from({length:25},(_,i)=>146+i));
 assert.equal(p2.vars.wj_era_year_1,195);
 assert.deepEqual(p2.lists.wj_era_records_1,p2Rows);
 gui('WJ_era_chronicle_first',p1);
-assert.deepEqual(pageYears(p1),Array.from({length:20},(_,i)=>20-i));
+assert.deepEqual(pageYears(p1),Array.from({length:20},(_,i)=>1+i));
 assert.equal(p1.vars.wj_era_page_low,1);
-assert(!e.check(one(guis.WJ_era_chronicle_turn,'is_valid').children,p1,{wj_era_direction:1}));
+assert(!e.check(one(guis.WJ_era_chronicle_turn,'is_valid').children,p1,{wj_era_direction:-1}));
 gui('WJ_era_chronicle_now',p1);
 assert.equal(p1.vars.wj_era_page,0);
-assert(!e.check(one(guis.WJ_era_chronicle_turn,'is_valid').children,p1,{wj_era_direction:-1}));
+assert(!e.check(one(guis.WJ_era_chronicle_turn,'is_valid').children,p1,{wj_era_direction:1}));
 for(const year of [1,2,24,25,26,49,50,51,190,192,195,196,197,999,1000]){
  date.year=year;gui('WJ_era_chronicle_first',p1);
  assert.equal(p1.vars.wj_era_page_count,Math.ceil(year/25));
  assert.equal(p1.vars.wj_era_page_low,1);
  assert(p1.vars.wj_era_year_1>=1&&p1.vars.wj_era_year_1<=25);
- assert.equal(pageYears(p1).at(-1),1);
+ assert.equal(pageYears(p1)[0],1);
  assert(pageYears(p1).length<=25);
 }
 date.year=196;gui('WJ_era_chronicle_now',p1);
-assert.deepEqual(pageYears(p1),Array.from({length:25},(_,i)=>196-i));
+assert.deepEqual(pageYears(p1),Array.from({length:25},(_,i)=>172+i));
 gui('WJ_era_chronicle_close_gui',p1);
 assert(!p1.vars.wj_era_chronicle_open);assert(p2.vars.wj_era_chronicle_open);
 assert(e.check(one(guis.WJ_era_chronicle_visible,'is_shown').children,p2,{hd_hud_player:p2}));
@@ -786,7 +848,7 @@ console.log('PASS compact HUD: independent flat query / pause, small year, Chine
    assert(e.check(pulse,actor,{}));
    assert.equal(title.vars.wj_ty_era_recent_emperor,undefined);
    sovereign.is_ai=true;
-   title.vars.wj_ty_era_recent_emperor=sovereign;
+   sovereign.flags.push('wj_ty_era_filed');
    assert(!e.check(pulse,actor,{}));
   }
   sovereign.diarch=minister;
@@ -819,4 +881,66 @@ console.log('PASS compact HUD: independent flat query / pause, small year, Chine
  assert.deepEqual(issuer.memories.map(m=>m.vars.wj_life_era_label.name),['初定','再定']);
  assert(issuer.memories.every(m=>m.kind==='wj_life_era_proclaimed'&&m.vars.wj_life_era_year===1));
  console.log('PASS same-day changes keep both chronicle segments and suppress only the superseded proclamation.');
+}
+
+// Native-style delayed callbacks carry their own data through rapid changes.
+{
+ deferredDeath=true;date={year:230,month:12,day:30};
+ const issuer=king('延迟连续改元','甲号');const before=records().length;
+ run('WJ_era_chronicle_record',issuer);
+ const first=issuer.vars.wj_life_era_label;
+ titleGain(issuer); // same-holder callback must not close a pending segment
+ assert.equal(issuer.primary_title.vars.wj_era_active_record,first);
+ run('WJ_era_chronicle_record',issuer);
+ date={year:230,month:12,day:31};
+ run('WJ_era_select_prepare',issuer);issuer.era='乙号';run('GaiYuan_effect',issuer);
+ const second=issuer.vars.wj_life_era_label;
+ date={year:231,month:1,day:1};flushEraCallbacks();
+ assert.equal(records().length,before+2);
+ assert.equal(first['dead_var:wj_era_name_label'].name,'甲号');
+ assert.equal(second['dead_var:wj_era_name_label'].name,'乙号');
+ assert.deepEqual(['year','month','day'].map(k=>first['dead_var:wj_era_end_'+k]),[230,12,31]);
+ assert.deepEqual(['year','month','day'].map(k=>second['dead_var:wj_era_start_'+k]),[230,12,31]);
+ assert.equal(second['dead_var:wj_era_base_year'],1);
+ assert.equal(issuer.primary_title.vars.wj_era_active_record,second);
+ assert.equal(issuer.memories.at(-1).vars.wj_life_era_label,second['dead_var:wj_era_name_label']);
+
+ date={year:240,month:12,day:31};
+ const old=king('延迟继位','续用',7);run('WJ_era_chronicle_record',old);
+ const predecessor=old.vars.wj_life_era_label,title=old.primary_title;
+ const heir=character('delayed heir');Object.assign(heir,{top_liege:heir,primary_title:title});
+ title.holder=heir;old.is_alive=false;old.vars={};
+ date={year:241,month:1,day:1};titleGain(heir);
+ date={year:241,month:1,day:2};flushEraCallbacks();
+ assert.equal(heir.vars.SG_NianHao_data,8);
+ assert.equal(heir.vars.wj_era_name_label.name,'续用');
+ const successor=heir.vars.wj_life_era_label;
+ assert.equal(successor['dead_var:wj_era_sovereign'],heir);
+ assert.deepEqual(['year','month','day'].map(k=>predecessor['dead_var:wj_era_end_'+k]),[241,1,1]);
+ assert.deepEqual(['year','month','day'].map(k=>successor['dead_var:wj_era_start_'+k]),[241,1,1]);
+ assert.equal(successor['dead_var:wj_era_base_year'],8);
+ // The label can already be dead while its saved-data callback is still queued.
+ date={year:250,month:6,day:1};
+ const moving=king('旧朝廷索引','同号');run('WJ_era_chronicle_record',moving);
+ const oldSegment=moving.vars.wj_life_era_label,oldCourt=moving.primary_title;
+ for(const c of pendingDeaths.splice(0)){c.is_alive=false;c.vars={};}
+ titleGain(moving);
+ assert.equal(moving.primary_title.vars.wj_era_active_record,oldSegment,'same owner identified by the existing record pointer');
+ const newCourt={vars:{},name:'新朝廷索引',holder:moving};moving.primary_title=newCourt;
+ run('WJ_era_chronicle_record',moving);
+ const newSegment=moving.vars.wj_life_era_label;
+ flushEraCallbacks();
+ assert.notEqual(newSegment,oldSegment);
+ assert.equal(oldSegment['dead_var:wj_era_title'],oldCourt);
+ assert.equal(oldSegment['dead_var:wj_era_end_day'],1);
+ assert.equal(newSegment['dead_var:wj_era_title'],newCourt);
+ assert.equal(newCourt.vars.wj_era_active_record,newSegment);
+ // Invalid callbacks must not publish a partial row or use today's data instead.
+ const incomplete={...character('incomplete label'),is_alive:false};
+ const count=records().length;
+ run('WJ_era_chronicle_commit_label',incomplete,{wj_era_commit_kind:1});
+ assert.equal(records().length,count);
+ assert(!Object.hasOwn(incomplete,'dead_var:wj_era_start_year'));
+ deferredDeath=false;
+ console.log('PASS delayed death: original dates/data, once-only publication, pending same-holder/closure, rapid proclamation, pending succession and frozen memory era.');
 }

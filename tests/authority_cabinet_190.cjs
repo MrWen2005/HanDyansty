@@ -11,8 +11,31 @@ const lawEngine = runner({effects:{},triggers:{},values:{},primitives:{
  should_synchronize_liege_law:(c,s,n)=>c.synchronize === (n.value==='yes'),
  has_realm_law:(c,s,n)=>c.law===n.value,
 }});
+const routeGuis=defs('common/scripted_guis/WJ_ty_law_matters_guis.txt');
+const lawTriggers=defs('common/scripted_triggers/WJ_ty_law_matters_triggers.txt');
+const waiver=lawTriggers.WJ_ty_law_time_waived.children;
+const sovereign={}, vassal={};
+for(const subject of [sovereign,vassal]){
+ subject['title:h_china']={holder:sovereign};
+ assert.equal(lawEngine.check(waiver,subject),subject===sovereign,'Only the Han sovereign skips the waiting period');
+}
 for(let level=0;level<4;level++) {
  const key='celestial_bureaucracy_'+level, law=laws[key];
+ // The law window and the four authority circles route clicks into this draft.
+ const gui=routeGuis['WJ_ty_gui_route_law_'+key];
+ assert(gui,'Missing authority proposal '+key);
+ const route=one(gui,'effect'), draft=one(route,'if');
+ for(const guard of [one(gui,'is_valid'),one(draft,'limit')]){
+  const holder=one(guard,'title:h_china.holder');
+  assert.equal(one(holder,'WJ_ty_law_legal_'+key).value,'yes');
+ }
+ assert.equal(one(draft,'WJ_ty_open').value,'yes');
+ assert.equal(one(one(draft,'WJ_ty_law_prepare'),'KIND').value,'1');
+ const selected=one(draft,'set_variable');
+ assert.equal(one(selected,'name').value,'wj_ty_law_selected');
+ assert.equal(one(selected,'value').value,'flag:'+key);
+ assert(!JSON.stringify(route).includes('add_realm_law'));
+ assert(!JSON.stringify(one(law,'can_pass')).includes('WJ_ty_law_route_required'));
  assert(law.children.some(n=>n.key==='flag' && n.value==='authority_level_'+level));
  for(let liegeLevel=0;liegeLevel<4;liegeLevel++) {
   const c={celestial:true,synchronize:true,liege:{law:'celestial_bureaucracy_'+liegeLevel},'title:h_china':{holder:null}};
@@ -29,10 +52,22 @@ if(fs.existsSync(nativeLawPath)) {
  const native=byName(parse(fs.readFileSync(nativeLawPath,'utf8')));
  for(let level=0;level<4;level++) for(const field of ['can_pass','on_pass',...(level?['pass_cost']:[])]) {
   const current=one(laws['celestial_bureaucracy_'+level],field);
-  // The approved Tingyi route adds one gate; original costs/cooldowns remain.
-  const filtered=field==='can_pass'?{...current,children:current.children.filter(n=>!(n.key==='custom_tooltip'&&n.children.some(c=>c.key==='text'&&c.value==='WJ_ty_law_route_required')))}:current;
-  assert.deepEqual(clean(filtered),clean(one(native['celestial_bureaucracy_'+level],field)),'Native authority '+field);
-  if(field==='can_pass')assert.equal(current.children.filter(n=>n.key==='custom_tooltip'&&n.children.some(c=>c.key==='text'&&c.value==='WJ_ty_law_route_required')).length,1);
+  // Build the expected law from the installed game plus the two Han-only exceptions.
+  const expected=clean(one(native['celestial_bureaucracy_'+level],field));
+  if(level && field==='can_pass'){
+   const description=one(expected.children.find(n=>n.key==='trigger_if'&&n.children.some(x=>x.key==='custom_description')),'custom_description');
+   const cooldown=one(description,'NAND');
+   const wrapper=clean(one(parse('OR = { WJ_ty_law_time_waived = yes AND = {} }'),'OR'));
+   one(wrapper,'AND').children.push(cooldown);
+   description.children[description.children.indexOf(cooldown)]=wrapper;
+  }
+  if(field==='pass_cost'){
+   const prestige=one(expected,'prestige');
+   const wrapper=parse('if = { limit = { has_title = title:h_china } value = 0 } else = {}');
+   one(wrapper,'else').children=prestige.children;
+   prestige.children=wrapper.children.map(clean);
+  }
+  assert.deepEqual(clean(current),expected,'Authority '+level+' '+field);
  }
  const betaTriggers=defs('common/scripted_triggers/00_law_triggers.txt');
  const nativeTriggers=byName(parse(fs.readFileSync(path.join(nativeRoot,'common/scripted_triggers/00_law_triggers.txt'),'utf8')));
@@ -63,13 +98,16 @@ for(const [tier,prefix] of [[2,'county'],[3,'commandery'],[4,'province']]) for(c
 }
 
 const bookmark=defs('common/bookmarks/bookmarks/00_bookmarks.txt').bm_hd_190;
-const characters=bookmark.children.filter(n=>n.key==='character');assert.equal(characters.length,8);
+const characters=bookmark.children.filter(n=>n.key==='character');
+// Dong Zhuo's portrait is retained, but his 190 recommendation was retired on 11/27.
+assert.deepEqual(characters.map(c=>one(c,'name').value.replaceAll('"','')).sort(),
+ ['cao_cao','liu_bei','liu_chong','liu_xie','sun_jian','yuan_shao','yuan_shu'].map(k=>'bm_hd_190_'+k));
 const loc=read('localization/simp_chinese/bookmark/WJ_190_recommendations_l_simp_chinese.yml');
 for(const c of characters) {
  const key=one(c,'name').value.replaceAll('"','');
  assert(fs.existsSync(path.join(__dirname,'../common/bookmark_portraits/'+key+'.txt')),'Portrait '+key);
  const file=path.join(__dirname,'../gfx/interface/bookmarks/bm_hd_190_'+key+'.dds');
- // The two existing art-package keys are inherited; all six new keys must resolve locally.
+ // The two existing art-package keys are inherited; all five other active keys must resolve locally.
  if(!['bm_hd_190_liu_chong','bm_hd_190_yuan_shu'].includes(key)) {
   assert(loc.includes(' '+key+':0 "'),'Full bookmark name '+key);
   const dds=fs.readFileSync(file);assert.equal(dds.toString('ascii',0,4),'DDS ');
@@ -123,7 +161,7 @@ console.log('PASS: native default selection gives only the 190 first-day h_china
 if(process.argv.includes('--startup-only'))process.exit(0);
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..',p))).digest('hex');
 assert.equal(hash('gfx/interface/bookmarks/bm_hd_190_bm_hd_190_liu_xie.dds'),hash('gfx/interface/bookmarks/bm_hd_190_bm_hd_190_dong_zhuo.dds'),'Same actual court region');
-assert.equal(one(characters.find(c=>one(c,'history_id').value==='dong_zhuo_2'),'title').value,'e_WJ_minister_cheng_xiang');
+assert(!characters.some(c=>one(c,'history_id').value==='dong_zhuo_2'));
 for(const [file,id,date,trait,previous] of [['00_yuzhou.txt','yuan_shu','189.1.1','WJ_mr_jiangjun_hou','WJ_mr_zhonglang_huben'],['00_yangzhou.txt','sun_jian','190.1.1','WJ_mr_jiangjun_polu',null]]) {
  const person=defs('history/characters/'+file)[id], entry=one(person,date);
  assert.equal(one(entry,'trait').value,trait);
@@ -147,5 +185,5 @@ if(fs.existsSync(nativeLawPath)) {
  const guardian=byName(parse(fs.readFileSync(path.join(nativeRoot,'common/court_positions/tasks/00_grand_guardian_tasks.txt'),'utf8'))).grand_guardian_court_position_task_instill_martial_discipline;
  assert.deepEqual(clean(one(task,'cost')),clean(one(guardian,'cost')),'Native dynamic task cost');
 }
-assert(read('localization/simp_chinese/mechanisms/WJ_military_and_districts_l_simp_chinese.yml').includes('WJ_celestial_province_sili_short:0 "畿辅"'));
-console.log('PASS: authority follows liege, all three local cabinet tiers independent/vassal, eight bookmark characters/assets, dated military ranks and one Dasima task. Engine timing/rendering remain pending.');
+assert(read('localization/simp_chinese/mechanisms/WJ_military_and_districts_l_simp_chinese.yml').includes('WJ_celestial_province_sili_short:0 "京畿"'));
+console.log('PASS: authority follows liege, all three local cabinet tiers independent/vassal, four authority drafts, seven active bookmark characters/assets, dated military ranks and one Dasima task. Engine timing/rendering remain pending.');

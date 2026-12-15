@@ -492,7 +492,7 @@ WJ_peer.109 = {
    is_alive = no
    OR = {
     AND = { has_trait = WJ_peer_memorial_trait has_dead_character_variable = wj_peer_shihao_done has_dead_character_variable = wj_peer_shihao }
-    AND = { has_dead_character_variable = wj_prince_style_label has_dead_character_variable = wj_prince_shihao_done has_dead_character_variable = wj_prince_shihao }
+    AND = { WJ_prince_has_memorial = yes has_dead_character_variable = wj_prince_shihao_done has_dead_character_variable = wj_prince_shihao }
    }
   }
  }

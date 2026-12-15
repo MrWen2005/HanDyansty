@@ -182,7 +182,7 @@ function runner({ effects, triggers, values, primitives = {}, onEffect, onValueS
       const k = e.key;
       // Native tooltip projection preserves scopes/values but never performs world writes.
       // Other engine primitives remain explicit per-suite fixtures in onEffect.
-      if (readOnly && ['set_variable','change_variable','remove_variable','remove_character_flag','set_landless_title'].includes(k)) continue;
+      if (readOnly && ['set_variable','change_variable','remove_variable','remove_character_flag','add_character_flag','set_landless_title'].includes(k)) continue;
       if (readOnly && k === 'hidden_effect') continue;
       if (['if', 'else_if', 'else'].includes(k)) {
         if (k === 'if') taken = false;
@@ -233,6 +233,11 @@ function runner({ effects, triggers, values, primitives = {}, onEffect, onValueS
       }
       else if (k === 'set_landless_title') ctx.is_landless_type_title = e.value === 'yes';
       else if (onEffect && onEffect(e, ctx, scopes, params) === true) {}
+      else if (k === 'add_character_flag' && e.children && e.children.some(n=>n.key==='years')) {
+        const flag = one(e, 'flag').value;
+        (ctx.flags ||= []).push(flag);
+        (ctx.expiry ||= {})[flag] = (scopes.current_date ?? 0) + 365 * number(one(e,'years'), ctx, scopes, params);
+      }
       else if (effects[k]) {
         const args = e.children ? Object.fromEntries(e.children.map(n => [n.key, ['TERM','RESULT','DESC'].includes(n.key) ? expand(n.value, params) : number(n, ctx, scopes, params) ?? expand(n.value, params)])) : params;
         execute(effects[k].children, ctx, scopes, args);

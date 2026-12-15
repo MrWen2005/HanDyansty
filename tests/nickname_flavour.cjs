@@ -52,6 +52,11 @@ for (const is_alive of [true, false]) for (const government of ['celestial_gover
   }
 }
 assert.equal(loc.WJ_nickname_han_nick_the_brave,'万夫雄');
+assert.equal(loc.WJ_nickname_han_nick_monarch_of_beauty_and_noblesse_masc,'玉树临风');
+assert.equal(followAlias(combined,loc.nick_monarch_of_beauty_and_noblesse_desc),
+             followAlias(native,native.nick_monarch_of_beauty_and_noblesse_desc));
+assert.equal(loc.nick_the_faith_desc,native.nick_the_faith_desc.replace('[CharAreIs(CHARACTER)]',''));
+assert.equal(Object.fromEntries(entries(read('localization/simp_chinese/zz_hd_historical_nickname_l_simp_chinese.yml'))).nick_hd_wangzuo,'王佐之才');
 assert.equal(loc.WJ_nickname_han_nick_the_diplomat,'折冲');
 assert.equal(loc.WJ_nickname_han_nick_the_greedy,'钱癖');
 assert.notEqual(loc.WJ_nickname_han_nick_the_bald,loc.WJ_nickname_han_nick_the_bald_ironic);

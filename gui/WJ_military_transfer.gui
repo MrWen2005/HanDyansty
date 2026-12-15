@@ -609,8 +609,8 @@ button = { position = { 840.833 0 } size = { 161.167 44 } enabled = "[GetScripte
  text_single = { position = { 31 24 } size = { 127 15 }  text = WJ_mt_v6_price_hook_b font = StandardGameFont fontsize = 11 align = left|vcenter autoresize = no default_format = "#wj_mt_v6_muted" alwaystransparent = yes visible = "[Not(GetPlayer.MakeScope.Var('wj_mt_chip_hook_b').IsSet)]" }text_single = { position = { 31 24 } size = { 127 15 }  text = WJ_mt_v6_price_hook_b font = StandardGameFont fontsize = 11 align = left|vcenter autoresize = no default_format = "#high" alwaystransparent = yes visible = "[GetPlayer.MakeScope.Var('wj_mt_chip_hook_b').IsSet]" }
 } }
   hbox = { parentanchor = hcenter widgetanchor = hcenter position = { 0 685 } spacing = 8
-   icon = { size = { 9 9 } parentanchor = vcenter texture = "gfx/interface/hd_baiguan/military_transfer/light_green.dds" visible = "[GetScriptedGui('WJ_mt_ui_confirm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
-   icon = { size = { 9 9 } parentanchor = vcenter texture = "gfx/interface/hd_baiguan/military_transfer/light_red.dds" visible = "[Not(GetScriptedGui('WJ_mt_ui_confirm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" alwaystransparent = yes }
+   icon = { size = { 9 9 } texture = "gfx/interface/hd_baiguan/military_transfer/light_green.dds" visible = "[GetScriptedGui('WJ_mt_ui_confirm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" alwaystransparent = yes }
+   icon = { size = { 9 9 } texture = "gfx/interface/hd_baiguan/military_transfer/light_red.dds" visible = "[Not(GetScriptedGui('WJ_mt_ui_confirm').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]" alwaystransparent = yes }
    text_single = { text = WJ_mt_v6_total font = StandardGameFont fontsize = 13 autoresize = yes default_format = "#wj_mt_v6_ink" alwaystransparent = yes }
   }
   button = { position = { 218 708.5 } size = { 104 33 }    onclick = "[GetScriptedGui('WJ_mt_ui_close').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"

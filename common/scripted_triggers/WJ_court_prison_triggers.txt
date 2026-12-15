@@ -17,12 +17,7 @@ WJ_court_prison_viewer = {
 WJ_court_prison_session = { WJ_court_prison_viewer = yes has_variable = wj_prison_open }
 WJ_court_prison_orders = {
  WJ_court_prison_session = yes
- WJ_court_prison_officer_present = yes
- OR = {
-  this = title:h_china.holder
-  this = title:e_minister_of_justice.holder
-  WJ_regency_recorded_at_swing = { SWING = 0 }
- }
+ WJ_prison_proposer = yes
 }
 WJ_court_prison_in_custody = {
  is_alive = yes
@@ -50,6 +45,7 @@ WJ_court_prison_can_order = {
 }
 WJ_court_prison_batch_candidate = {
  WJ_court_prison_matches_filters = yes
+ WJ_prison_unreserved = yes
  save_temporary_scope_as = wj_prison_batch_subject
  scope:wj_kaoke_filter_viewer = {
   NOT = { is_target_in_variable_list = { name = wj_prison_excluded target = scope:wj_prison_batch_subject } }
@@ -65,18 +61,97 @@ WJ_court_prison_action_allowed = {
 }
 
 WJ_court_prison_can_confirm = {
- WJ_court_prison_orders = yes
+ WJ_court_prison_orders = yes WJ_prison_order_authorized = yes
  exists = var:wj_prison_pending_order
  var:wj_prison_pending_order = scope:order
  exists = var:wj_prison_pending_officer
  var:wj_prison_pending_officer = title:e_minister_of_justice.holder
  trigger_if = { limit = { exists = var:wj_prison_pending_actor }
-  var:wj_prison_pending_actor = { WJ_court_prison_action_allowed = yes }
+  var:wj_prison_pending_actor = { WJ_prison_unreserved = yes WJ_court_prison_action_allowed = yes }
  }
  trigger_else = {
-  OR = { scope:order = 4 scope:order = 5 }
   save_temporary_scope_as = wj_kaoke_filter_viewer
   any_in_list = { variable = wj_prison_batch always = yes }
   NOT = { any_in_list = { variable = wj_prison_batch NOT = { WJ_court_prison_batch_candidate = yes } } }
  }
+}
+
+WJ_prison_privilege = {
+ OR = {
+  this = title:h_china.holder
+  this = title:e_minister_of_justice.holder
+  WJ_regency_recorded_at_swing = { SWING = 0 }
+  AND = { is_councillor_of = title:h_china.holder has_council_position = minister_grand_marshal }
+ }
+}
+WJ_prison_proposer = {
+ is_alive = yes is_imprisoned = no is_incapable = no
+ exists = title:h_china.holder top_liege = title:h_china.holder
+ WJ_court_prison_officer_present = yes
+ title:e_minister_of_justice.holder = { is_imprisoned = no is_incapable = no }
+ exists = title:h_china.holder.cp:minister_grand_marshal
+ OR = {
+  WJ_prison_privilege = yes
+  WJ_ty_actual_seat = yes
+  AND = { WJ_has_official_position_trigger = yes any_held_title = { is_noble_family_title = no tier >= tier_kingdom } }
+ }
+}
+WJ_prison_order_authorized = {
+ OR = {
+  scope:order = 4 scope:order = 5
+  AND = { OR = { scope:order = 2 scope:order = 3 } WJ_prison_privilege = yes }
+ }
+}
+WJ_prison_unreserved = {
+ custom_tooltip = { text = WJ_prison_duplicate
+  save_temporary_scope_as = wj_prison_check
+  title:h_china = { NOT = { any_in_list = {
+   variable = wj_gs_cases
+   OR = {
+    AND = { var:wj_ty_topic = 25 OR = {
+     AND = { exists = var:wj_ty_target var:wj_ty_target = scope:wj_prison_check }
+     is_target_in_variable_list = { name = wj_ty_prisoners target = scope:wj_prison_check }
+    } }
+    AND = { OR = { var:wj_ty_topic = 15 var:wj_ty_topic = 16 } exists = var:wj_ty_target var:wj_ty_target = scope:wj_prison_check }
+   }
+  } } }
+ }
+}
+WJ_prison_ai_interest = {
+ trigger_if = { limit = { scope:order = 4 }
+  NOT = { has_variable = wj_gs_reject_prison_4 }
+  WJ_gs_heavy = yes
+  title:e_minister_of_justice.holder = { has_execute_reason = prev }
+ }
+ trigger_if = { limit = { scope:order = 2 } NOT = { has_variable = wj_gs_reject_prison_2 } }
+ trigger_if = { limit = { scope:order = 3 } NOT = { has_variable = wj_gs_reject_prison_3 } }
+ trigger_if = { limit = { scope:order = 5 } NOT = { has_variable = wj_gs_reject_prison_5 } }
+}
+WJ_prison_case_valid = {
+ WJ_prison_proposer = yes
+ this = var:wj_ty_proposer
+ exists = var:wj_ty_prison_officer var:wj_ty_prison_officer = title:e_minister_of_justice.holder
+ save_temporary_scope_value_as = { name = order value = var:wj_ty_tier }
+ WJ_prison_order_authorized = yes
+ any_in_list = { variable = wj_ty_prisoners always = yes }
+ trigger_if = { limit = { NOT = { exists = var:wj_gs_resolving } }
+  save_temporary_scope_as = wj_prison_filer
+  NOT = { any_in_list = { variable = wj_ty_prisoners
+   OR = {
+    WJ_prison_unreserved = no
+    WJ_court_prison_action_allowed = no
+    AND = { scope:wj_prison_filer = { is_ai = yes } WJ_prison_ai_interest = no }
+   }
+  } }
+ }
+}
+
+# Trigger scope is the original interaction. Only the matching prisoner and action can consume this authority.
+WJ_prison_needs_vote = {
+ scope:recipient = { WJ_court_prison_in_custody = yes }
+ NOT = { AND = {
+  scope:actor = title:e_minister_of_justice.holder
+  exists = scope:recipient.var:wj_prison_warrant
+  scope:recipient.var:wj_prison_warrant = $ORDER$
+ } }
 }

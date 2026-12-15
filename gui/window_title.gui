@@ -918,67 +918,72 @@ window = {
 							expand = {}
 						}
 
-						hbox = {
+						vbox = {
+							name = "WJ_faith_gate_player_checks"
+							visible = "[GetPlayer.IsValid]"
 							layoutpolicy_horizontal = expanding
-							datacontext = "[GetScriptedGui( 'empire_faith_gate_organized_faith_check' )]"
-							visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[GetScriptedGui( 'empire_faith_gate_organized_faith_check' )]"
+								visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
 
-							icon = {
-								size = { 25 25 }
-								texture = "gfx/interface/icons/symbols/icon_check.dds"
-								visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+								icon = {
+									size = { 25 25 }
+									texture = "gfx/interface/icons/symbols/icon_check.dds"
+									visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+								}
+								icon = {
+									size = { 25 25 }
+									texture = "gfx/interface/icons/symbols/icon_cross.dds"
+									visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End ) )]"
+								}
+								text_single = {
+									text = "empire_faith_gate_panel_organized_faith"
+								}
+								expand = {}
 							}
-							icon = {
-								size = { 25 25 }
-								texture = "gfx/interface/icons/symbols/icon_cross.dds"
-								visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End ) )]"
-							}
-							text_single = {
-								text = "empire_faith_gate_panel_organized_faith"
-							}
-							expand = {}
-						}
 
-						hbox = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[GetScriptedGui( 'empire_faith_gate_hof_check' )]"
-							visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[GetScriptedGui( 'empire_faith_gate_hof_check' )]"
+								visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
 
-							icon = {
-								size = { 25 25 }
-								texture = "gfx/interface/icons/symbols/icon_check.dds"
-								visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+								icon = {
+									size = { 25 25 }
+									texture = "gfx/interface/icons/symbols/icon_check.dds"
+									visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+								}
+								icon = {
+									size = { 25 25 }
+									texture = "gfx/interface/icons/symbols/icon_cross.dds"
+									visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End ) )]"
+								}
+								text_single = {
+									text = "empire_faith_gate_panel_hof_approval"
+								}
+								expand = {}
 							}
-							icon = {
-								size = { 25 25 }
-								texture = "gfx/interface/icons/symbols/icon_cross.dds"
-								visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End ) )]"
-							}
-							text_single = {
-								text = "empire_faith_gate_panel_hof_approval"
-							}
-							expand = {}
-						}
 
-						hbox = {
-							layoutpolicy_horizontal = expanding
-							datacontext = "[GetScriptedGui( 'empire_faith_gate_vassals_check' )]"
-							visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[GetScriptedGui( 'empire_faith_gate_vassals_check' )]"
+								visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
 
-							icon = {
-								size = { 25 25 }
-								texture = "gfx/interface/icons/symbols/icon_check.dds"
-								visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+								icon = {
+									size = { 25 25 }
+									texture = "gfx/interface/icons/symbols/icon_check.dds"
+									visible = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End )]"
+								}
+								icon = {
+									size = { 25 25 }
+									texture = "gfx/interface/icons/symbols/icon_cross.dds"
+									visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End ) )]"
+								}
+								text_single = {
+									text = "empire_faith_gate_panel_vassals_approve"
+								}
+								expand = {}
 							}
-							icon = {
-								size = { 25 25 }
-								texture = "gfx/interface/icons/symbols/icon_cross.dds"
-								visible = "[Not( ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'landed_title', Title.MakeScope ).End ) )]"
-							}
-							text_single = {
-								text = "empire_faith_gate_panel_vassals_approve"
-							}
-							expand = {}
 						}
 					}
 

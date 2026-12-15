@@ -58,6 +58,54 @@ for(const name of ['chengxiang','taishi','taifu','zhongzai','xiangguo','dazai'])
  assert.equal(deadChancellor({'dead_var:wj_cx_name':'flag:WJ_cx_name_'+name}),'WJ_cx_name_'+name);
 }
 
+// The same employer selects the live and memorial name for each Secretariat seat.
+const cabinetDefs = definitions('common/scripted_triggers/WJ_council_name_triggers.txt');
+const cabinet = runner({effects:{}, values:{}, triggers:cabinetDefs, primitives:{
+  WJ_cr_emperor: () => false, WJ_name_family_head_trigger: () => false,
+  tgp_has_access_to_ministry_trigger: owner => !!owner.imperial,
+  has_title: (owner, _, e) => owner.title === e.value,
+  has_council_position: (person, _, e) => person.seat === e.value,
+}});
+const owner = {is_alive:true, governmentFlags:['government_is_celestial'], primary_title:{vars:{}},
+  title:'title:e_minister_of_personnel', seat:'minister_personnel', is_landed:false};
+const gate = cabinetDefs.WJ_council_name_override_trigger.children;
+assert(cabinet.check(gate,owner));
+for (const missing of [{seat:null},{title:null},{governmentFlags:[]},{is_alive:false}])
+  assert(!cabinet.check(gate,{...owner,...missing}));
+const seats = definitions('common/council_positions/00_council_positions.txt');
+const titles = definitions('common/customizable_localization/WJ_council_names.txt');
+const capture = definitions('common/scripted_effects/WJ_name_memorial_effects.txt').WJ_name_capture_council;
+const recorded = definitions('common/customizable_localization/WJ_name_memorial.txt').WJ_LastOffice;
+const zhNames = read('localization/simp_chinese/custom_localization/WJ_names_l_simp_chinese.yml');
+const zhMemorial = read('localization/simp_chinese/custom_localization/WJ_name_memorial_l_simp_chinese.yml');
+for (const [job,label] of Object.entries({chancellor:'左民尚书',steward:'度支尚书',marshal:'五兵尚书',
+                                         spymaster:'都官尚书',court_chaplain:'祠部尚书'})) {
+  const seat = 'councillor_'+job, key = 'WJ_council_shangshutai_'+job;
+  const candidates = one(one(seats[seat],'name'),'first_valid').children;
+  const route = candidates.find(n => n.key==='triggered_desc' &&
+    one(n,'desc').value === (job==='court_chaplain' ? key : 'WJ_council_name_'+job));
+  assert(cabinet.check(one(route,'trigger').children,owner));
+  if (job==='court_chaplain') {
+    const central = candidates.find(n => n.key==='triggered_desc' && one(n,'desc').value==='WJ_baiguan_label_taichang');
+    assert(candidates.indexOf(central)<candidates.indexOf(route));
+    assert(cabinet.check(one(central,'trigger').children,{...owner,imperial:true}));
+    assert(!cabinet.check(one(route,'trigger').children,{...owner,seat:null}));
+  } else {
+    const selected = titles['WJ_CouncilName_'+job].children.find(n =>
+      n.key==='text' && cabinet.check(n.children.find(c=>c.key==='trigger')?.children||[],owner));
+    assert.equal(one(selected,'localization_key').value,key);
+  }
+  assert(zhNames.includes(' '+key+':0 "'+label+'"'));
+  const person={seat,liege_or_court_owner:owner,top_liege:{}}, scopes={wj_last_person:person};
+  cabinet.execute(capture.children,person,scopes);
+  assert.equal(scopes.wj_capture_office,'flag:'+key);
+  assert.equal(scopes.wj_capture_council_title,owner.primary_title);
+  const record=recorded.children.find(n => n.key==='text' && engine.check(
+    n.children.find(c=>c.key==='trigger')?.children||[], {'dead_var:wj_last_office':scopes.wj_capture_office}));
+  assert.equal(one(record,'localization_key').value,'WJ_snapshot_'+key);
+  assert(zhMemorial.includes("WJ_snapshot_"+key+":0 \"[ROOT.Char.Custom('WJ_LastCouncilOwner')]$"+key+"$ \""));
+}
+
 const military = definitions('common/script_values/WJ_tingyi_values.txt').WJ_ty_tt_military_seat;
 const seat = vars => engine.number(military, {vars});
 assert.equal(seat({wj_ty_seat_0: {}}), -1);

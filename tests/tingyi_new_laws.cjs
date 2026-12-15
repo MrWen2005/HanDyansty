@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const {parse,read,byName,one,runner} = require('./helpers/ck3_effect_harness');
 const defs = file => byName(parse(read(file)));
 const effects = defs('common/scripted_effects/WJ_ty_law_matters_effects.txt');
+effects.WJ_ty_note_recent=defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_note_recent;
 effects.WJ_ty_law_record_success = defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_law_record_success;
 const triggers = defs('common/scripted_triggers/WJ_ty_law_matters_triggers.txt');
 const values = {...defs('common/script_values/WJ_ty_law_matters_values.txt'),
@@ -42,6 +43,26 @@ r = runner({effects,triggers,values,primitives:{
  return true;
 }});
 let count=0;
+// Run the production draft initializer instead of the simplified AI fixture below.
+// BuildTooltip skips writes; it must also skip reads that depend on those writes.
+const initEffects={...effects};
+for(const key of ['WJ_ty_peer_land_clear','WJ_ty_new_matters_clear','WJ_ty_appointment_clear','WJ_ty_removal_clear','WJ_ty_invalidate'])
+ initEffects[key]={children:[]};
+const initValues=byName(parse('WJ_ty_manager_index = { value = 2 }'));
+for(const readOnly of [true,false]) {
+ const init=runner({effects:initEffects,values:initValues,readOnly,
+  primitives:{has_realm_law:(c,s,n)=>c.laws.has(n.value)}});
+ for(const [kind,prefix] of [[12,'hd_tax_law'],[13,'hd_guanshang']]) {
+  const emperor={vars:{},laws:new Set([prefix+'_0'])};
+  const author={vars:readOnly?{}:{wj_ty_emperor:emperor}};
+  init.run('WJ_ty_law_prepare',author,{root:author},{KIND:kind});
+  if(readOnly) assert.deepEqual(author.vars,{},'hover never reads a not-yet-created draft');
+  else {
+   assert.equal(author.vars.wj_ty_law_kind,kind);
+   assert.equal(author.vars.wj_ty_law_before,'flag:'+prefix+'_0');
+  }
+ }
+}
 for(const [kind,seat,group,prefix,length,file] of groups) {
  const native=defs('common/laws/'+file+'.txt');
  for(let i=0;i<length;i++) {
@@ -78,9 +99,10 @@ for(const [kind,seat,group,prefix,length,file] of groups) {
   author.managerAllowed=true; emperor.reject=true; r.run('WJ_ty_law_submit',author,scopes);
   assert.equal(author.notices.at(-1).result,'incomplete');
   assert.deepEqual(author['title:h_china'].vars,{},'failed execution creates no change history');
+  assert.deepEqual(emperor.flags||[],[],'no mark on refusal or failed execution');
   emperor.reject=false; r.run('WJ_ty_law_submit',author,scopes);
   assert.deepEqual(emperor.applied,[key]);
-  assert.deepEqual(Object.keys(author['title:h_china'].vars).sort(),[2,5,10].map(y=>'wj_ty_law_'+kind+'_recent_'+y).sort(),'successful real change records only its own law group');
+  assert.deepEqual(emperor.flags,['wj_ty_recent_law_'+kind],'successful real change records only its own law group');
   assert.equal(author.notices.at(-1).result,'executed');
   assert.equal(author.notices.at(-1).id,41+count);
   assert.equal(emperor.prestige,0); assert.equal(author.vars.wj_ty_target,undefined);
@@ -110,25 +132,59 @@ function checkLayout(n) {
 }
 checkLayout(tree);
 const councilUi=read('gui/WJ_tingyi.gui');
-const portfolio=role=>councilUi.indexOf('name = "WJ_ty_portfolio_'+role+'"');
-const sidebar=role=>councilUi.indexOf("'(CFixedPoint)"+role+"')]\" text_single",councilUi.indexOf("wj_ty_role"));
-const taxSide=councilUi.indexOf('position = { 0 342 } size = { 160 49 } text = WJ_ty_law_kind_12');
-const taxCatalog=councilUi.indexOf('position = { 676 144 } size = { 328 42 } text = WJ_ty_law_kind_12');
-assert(sidebar(2)>=0&&taxSide>sidebar(2)&&taxSide<sidebar(3));
-assert(portfolio(2)>=0&&taxCatalog>portfolio(2)&&taxCatalog<portfolio(3));
+// Check the actual two menus, including the common and memorial variants.
+const walk=n=>[n,...(n.children||[]).flatMap(walk)], allNodes=walk(tree);
+const xy=(n,key)=>one(n,key).children.map(v=>Number(v.key));
+const namedAgenda=id=>allNodes.find(n=>p(n,'name')?.value==='"'+id+'"');
+const column=n=>n.children.filter(x=>x.key==='WJ_ty_button');
+const menus=allNodes.filter(n=>n.key==='widget'&&p(n,'visible')?.value.includes("Var('wj_ty_role')")&&p(n,'scrollbox'));
+assert.equal(menus.length,7);
+assert(!/WJ_ty_catalog_TY(20|31)\b|WJ_ty_pending\b/.test(councilUi));
+let nextY=0;
+for (const [role,panel] of menus.entries()) {
+  assert(!p(panel,'visible').value.includes('wj_ty_memorial'));
+  assert.equal(one(one(panel,'text_single'),'text').value,'WJ_ty_role_'+role);
+  const left=one(one(one(panel,'scrollbox'),'blockoverride_scrollbox_content'),'widget');
+  const group=namedAgenda('WJ_ty_catalog_group_'+role),grid=namedAgenda('WJ_ty_portfolio_'+role);
+  for(const n of [left,group,grid])assert(!p(n,'visible'));
+  const sidebar=column(left), catalog=column(grid);
+  assert.equal(sidebar.length,[7,4,12,3,5,5,1][role]);
+  if(role===2)for(const k of [12,14])assert(sidebar.some(b=>one(b,'text').value==='WJ_ty_law_kind_'+k));
+  const titles=sidebar.flatMap(n=>one(n,'text').value==='WJ_ty_royal_title'
+    ? [12,13,14,15].map(id=>'WJ_ty_catalog_TY'+id) : [one(n,'text').value]);
+  assert.deepEqual(catalog.map(n=>one(n,'text').value),titles);
+  const height=48*Math.ceil(catalog.length/3);
+  assert.deepEqual(xy(left,'size'),[161,57*sidebar.length]);
+  assert.deepEqual(xy(grid,'size'),[1004,height]);
+  assert.deepEqual(xy(group,'position'),[0,nextY]);
+  assert.deepEqual(xy(group,'size'),[1028,height+58]);
+  nextY+=height+58+16;
+  for(const buttons of [sidebar,catalog])for(const [i,n] of buttons.entries()){
+    assert(!p(n,'visible'),'availability must disable the matter, never hide it');
+    assert.deepEqual(xy(n,'position'),buttons===sidebar?[0,57*i]:[338*(i%3),48*Math.floor(i/3)]);
+    assert.deepEqual(xy(n,'size'),buttons===sidebar?[160,51]:[328,42]);
+    const gate=one(n,'enabled').value;
+    assert(gate.includes('.IsValid(')&&p(n,'tooltip'));
+    assert.equal(p(n,'onclick').value,gate.replace('.IsValid(','.Execute('));
+    if(one(n,'text').value==='WJ_ty_catalog_TY23')assert(gate.includes("'WJ_ty_gui_appointment'"));
+    if(/^WJ_ty_law_kind_(12|14)$/.test(one(n,'text').value))assert.equal(role,2);
+  }
+}
+const listContainer=one(one(namedAgenda('WJ_ty_catalog_scroll'),'blockoverride_scrollbox_content'),'widget');
+assert.deepEqual(xy(listContainer,'size'),[1028,nextY]);
 assert.equal((councilUi.match(/text = WJ_ty_law_kind_12\b/g)||[]).length,3,'one sidebar, one catalog and one heading');
 
 const aiEntry=defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt').WJ_ty_new_ai_consider;
 const outer=one(aiEntry,'if');
-const cases=one(outer,'random_list').children;
+const cases=one(defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt').WJ_ty_governance_pick,'random_list').children;
 for(const [kind,key] of [[11,'hd_yizu_policy_2'],[12,'hd_tax_law_3'],[13,'hd_guanshang_1']]){
  const branch=cases.find(b=>b.children?.some(n=>n.key==='WJ_ty_law_prepare'&&Number(one(n,'KIND').value)===kind));
  assert(branch);
  const modifiers=branch.children.filter(n=>n.key==='modifier');
  const draft=branch.children.filter(n=>n.key!=='modifier');
- for(const [seat,is_ai,reconsider,eligible] of [[0,true,true,true],[0,true,false,false],[0,false,true,false],[1,true,true,false],[2,true,true,false],[5,true,true,false]]){
-  const author={is_ai,is_imprisoned:false,seat,reconsider,vars:{},laws:new Set(),gold:0,traits:personalities[kind]};
-  author['title:h_china']={holder:seat===0?author:{}};
+ for(const [seat,is_ai,reconsider,eligible] of [[0,true,true,true],[0,true,false,false],[0,false,true,false],[1,true,true,true],[2,true,true,true],[5,true,true,true]]){
+  const author={is_ai,is_alive:true,is_imprisoned:false,seat,reconsider,vars:{},laws:new Set(),gold:0,traits:personalities[kind]};
+  author['title:h_china']={holder:seat===0?author:{laws:new Set(),traits:[],gold:0}};
   author.vars.wj_ty_emperor=author['title:h_china'].holder;
   const s={root:author};
   const participates=r.check(one(outer,'limit').children,author,s)&&

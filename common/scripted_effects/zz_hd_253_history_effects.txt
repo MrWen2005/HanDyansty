@@ -496,7 +496,7 @@ hd253_feifang_do_effect = {
 	scope:hd253_new_emp = {
 		if = {
 			limit = { has_diarchy_type = grand_secretariat diarch ?= scope:hd253_feifang_regent }
-			set_diarchy_swing = 100
+			set_diarchy_swing = 60
 		}
 	}
 	scope:hd253_new_emp = {
@@ -907,7 +907,7 @@ hd253_swap_emperor_effect = {
 	scope:hd253_new_emp = {
 		if = {
 			limit = { has_diarchy_type = grand_secretariat diarch ?= scope:hd253_regent }
-			set_diarchy_swing = 100
+			set_diarchy_swing = 60
 		}
 	}
 	if = {

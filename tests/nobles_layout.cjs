@@ -21,8 +21,19 @@ for(const card of [one(large,'WJ_mt_general_card'),one(profile,'WJ_mt_profile_ca
 }
 const header=type(civil,'WJ_people_header'),menu=type(civil,'WJ_people_menu_button');
 assert(one(header,'text_multi').children.some(n=>n.value?.includes('WJ_GetCompactUIName')));
-assert.deepEqual(one(one(header,'text_multi'),'size').children.map(n=>n.key),['125','100%'],'the same header fits both the 28-high general and 36-high focus card');
-assert(125+52+25+4*6<=229.55,'name, health, action and both outer spacers fit the narrowest header');
+assert.deepEqual(one(one(header,'text_multi'),'size').children.map(n=>n.key),['125','28']);
+const healthSlot=one(header,'widget'),bigMenu=one(header,'WJ_people_menu_button');
+assert.equal(one(one(healthSlot,'widget'),'scale').value,'1');
+assert(125+pair(healthSlot,'size')[0]+pair(bigMenu,'size')[0]+4*Number(one(header,'spacing').value)<=229.55);
+const civilProfile=one(block(type(military,'WJ_mt_general_card'),'general_profile'),'WJ_mt_profile_card');
+const refProfile=one(over(type(military,'WJ_mt_compact_general_card'),'general_profile'),'WJ_mt_profile_card');
+const renderedScale=Number(one(one(large,'WJ_mt_general_card'),'scale').value);
+const portrait=n=>pair(over(n,'profile_portrait_layout'),'size');
+portrait(civilProfile).forEach((v,i)=>assert(Math.abs(v*renderedScale-portrait(refProfile)[i])<1,'match emperor within 1px'));
+const waiqiY=Math.min(...walk(royal).filter(n=>n.key==='WJ_people_general').map(n=>pair(one(n,'WJ_royal_waiqi_button'),'position')[1]));
+assert((pair(civilProfile,'position')[1]+pair(over(civilProfile,'profile_header_layout'),'size')[1])*renderedScale<waiqiY,'header ends before the kin button');
+const actionText=one(type(civil,'WJ_people_relation_actions'),'text_single');
+assert(pair(actionText,'size')[0]<=229.55 && Number(one(actionText,'fontsize').value)>=16);
 assert(one(menu,'onclick').value.includes("ToggleFilteredCharacterInteractionMenu(Character.Self, WJBaiguanPersonMenuFilter)"));
 assert(!civilSource.includes('DefaultOnCharacterRightClick'),'normal right-click stays on native portraits, never this dedicated button');
 assert(!walk(over(tileBody,'officer_footer_content')).some(n=>n.key==='WJ_mt_military_strength'||n.value?.includes('WJMRName')));
@@ -51,8 +62,12 @@ for(const [id,key]of [['WJ_people_heir_spouse_tile','WJ_royal_group_heir_spouses
 const royalTile=type(civil,'WJ_people_royal_tile'),relation=one(over(royalTile,'people_tile_footer'),'text_single');
 assert.equal(decls.WJ_people_royal_tile,'WJ_people_tile');
 assert.equal(walk(over(royalTile,'people_tile_footer')).filter(n=>n.key==='text_single').length,1);
-assert(one(relation.children.find(n=>n.key==='block_people_royal_relation'),'text').value.includes('WJ_RelationToViewerLight'));
-assert(walk(type(civil,'WJ_royal_member_tile')).some(n=>n.value?.includes('WJ_RoyalKinshipRelation')));
+const rosterOverride=over(type(civil,'WJ_royal_lineage_tile'),'people_royal_relation');
+assert.equal(decls.WJ_royal_lineage_tile,'WJ_royal_member_tile');
+for(const key of ['text','tooltip']){
+ assert.equal(one(block(relation,'people_royal_relation'),key).value,`"[Character.Custom2('WJ_RoyalKinshipRelation', GetTitleByKey('h_china').GetHolder)]"`);
+ assert.equal(one(rosterOverride,key).value,`"[Character.Custom2('WJ_RosterKinshipRelation', GetTitleByKey('h_china').GetHolder)]"`);
+}
 assert.deepEqual(pair(relation,'size'),[113.75,25]);assert.equal(one(relation,'fontsize').value,'13');
 assert(pair(relation,'position')[0]+pair(relation,'size')[0]<=123.75,'full relation footer stays within the small card');
 for(const id of ['WJ_people_kin_tile','WJ_people_harem_tile','WJ_people_heir_spouse_tile','WJ_people_heir_child_tile']){
@@ -71,7 +86,7 @@ for(const [file,t,id]of [['hd_nobles_secondary',nobles,'hd_nobles_secondary_fram
  const before=gui(cp.execFileSync('git',['show','HEAD:gui/'+file+'.gui'],{cwd:path.join(__dirname,'..'),encoding:'utf8'}));
  for(const k of ['visible','enabled','size','position','layer','using','datacontext','allow_outside']){
   const original=one(root(before,id),k).value;
-  const expected=file==='hd_nobles_secondary'&&k==='size'?original.replaceAll("ScaleToFitElementInside('(int32)1728', '(int32)1040')","Multiply_float('(float)0.94', ScaleToFitElementInside('(int32)1728', '(int32)1040'))"):original;
+  const expected=file==='hd_nobles_secondary'&&k==='size'&&!original.includes("'(float)0.94'")?original.replaceAll("ScaleToFitElementInside('(int32)1728', '(int32)1040')","Multiply_float('(float)0.94', ScaleToFitElementInside('(int32)1728', '(int32)1040'))"):original;
   assert.equal(one(root(t,id),k).value,expected,'preserve existing root except requested94% noble scale '+k);
  }
  if(file==='hd_nobles_secondary')assert(one(named(t,'hd_nobles_secondary_canvas'),'scale').value.includes("Multiply_float('(float)0.94'"));
@@ -89,7 +104,7 @@ for(const id of ['hd_nobles_background','hd_nobles_title']){
  assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png[25],6);assert(png.readUInt32BE(16)>=pair(n,'size')[0]);
 }
 const group=type(civil,'WJ_people_group'),grid=walk(group).find(n=>n.key==='dynamicgridbox');
-assert.equal(one(group,'layoutpolicy_vertical').value,'growing');assert.equal(one(grid,'ignoreinvisible').value,'yes');assert.equal(one(grid,'layoutpolicy_horizontal').value,'growing');
+assert.equal(one(group,'layoutpolicy_vertical').value,'growing');assert.equal(one(grid,'ignoreinvisible').value,'yes');assert.equal(one(block(grid,'group_grid_sizing'),'layoutpolicy_horizontal').value,'growing');
 for(const card of [tile,large])assert.equal(one(card,'layoutpolicy_vertical').value,'fixed');
 const listNames=t=>[...new Set(walk(t).filter(n=>n.key==='datamodel').map(n=>/GetList\('([^']+)'\)/.exec(n.value)?.[1]).filter(Boolean))].sort();
 assert.deepEqual(listNames(nobles),['wj_roster_kings','wj_roster_marquises','wj_roster_noble_dukes']);
@@ -97,15 +112,15 @@ assert.deepEqual(listNames(royal),['consorts','dowagers','grand_dowagers','heir_
 assert(!walk(nobles).some(n=>n.key==='hd_nobles_group'),'no Duke-default intermediate alias that consumes the group override slots');
 const nobleGroups=walk(nobles).filter(n=>n.key==='WJ_people_group');assert.equal(nobleGroups.length,3);
 for(const [i,title,list,probe,cols,card]of [
- [0,'WJ_royal_group_all_kings','wj_roster_kings','hd_nobles_kings_present',2,'WJ_people_general'],
- [1,'WJ_royal_group_noble_dukes','wj_roster_noble_dukes','hd_nobles_dukes_present',4,'WJ_people_tile'],
- [2,'WJ_royal_group_marquises','wj_roster_marquises','hd_nobles_marquises_present',4,'WJ_people_tile']
+ [0,'WJ_royal_group_all_kings','wj_roster_kings','hd_nobles_kings_present',4,'WJ_people_general'],
+ [1,'WJ_royal_group_noble_dukes','wj_roster_noble_dukes','hd_nobles_dukes_present',8,'WJ_people_royal_tile'],
+ [2,'WJ_royal_group_marquises','wj_roster_marquises','hd_nobles_marquises_present',8,'WJ_people_royal_tile']
 ]){
  const n=nobleGroups[i];
  for(const slot of ['people_group_size','group_title','group_empty','group_roster','group_columns','group_item']){assert(over(n,slot));assert.equal(walk(group).filter(b=>b.key==='block_'+slot).length,1,'override a slot declared by the direct base');}
  assert.equal(one(over(n,'group_title'),'text').value,title);assert(one(over(n,'group_roster'),'datamodel').value.includes("GetList('"+list+"')"));
  assert(one(over(n,'group_empty'),'visible').value.includes("GetScriptedGui('"+probe+"')"));assert.equal(Number(one(over(n,'group_columns'),'datamodel_wrap').value),cols);
- assert.equal(one(one(over(n,'group_item'),'item'),card).key,card);assert.deepEqual(pair(over(n,'people_group_size'),'size'),[684,0]);
+ assert.equal(one(one(over(n,'group_item'),'item'),card).key,card);assert.deepEqual(pair(over(n,'people_group_size'),'size'),[1284,0]);
 }
 for(const n of [...nobleGroups,...walk(royal).filter(n=>n.key==='WJ_people_group')]){
  const item=one(over(n,'group_item'),'item');assert.equal(item.children.length,1);assert.equal(one(item.children[0],'datacontext').value,'"[Scope.GetCharacter]"');
@@ -114,7 +129,7 @@ for(const n of [...nobleGroups,...walk(royal).filter(n=>n.key==='WJ_people_group
  const margin=k=>Number(card.children.find(n=>n.key===k)?.value??(big||isRoyal?4:3.125));
  assert(cols*((big?260.4:isRoyal?170:148.5)+margin('margin_left')+margin('margin_right'))<=width,'a full row fits its own group without shrinking cards');
 }
-assert(2*(260.4+8)<=684&&4*(148.5+6.25)<=684);
+assert(4*(260.4+8)<=1284&&8*(148.5+6.25)<=1284);
 for(const page of ['clan','harem']){
  const t=named(royal,'hd_royal_'+page+'_layout'),scroll=named(t,'WJ_people_'+page+'_roster'),focus=named(t,page==='clan'?'hd_royal_heir':'hd_royal_empress'),tabs=named(t,'WJ_people_'+page+'_tabs');
  assert.equal(walk(t).filter(n=>n.key==='scrollbox').length,page==='clan'?5:1,'clan has one East Palace list and two independent lists per gender page; harem keeps its one region');
@@ -182,7 +197,7 @@ for(const id of ['WJ_royal_family_roster','WJ_royal_clan_roster']){
    assert(2*row+20<=height&&3*row+20>height,'the third row expands the native scroll range');
   }
   assert(one(grid,'datamodel').value.includes("GetList('wj_roster_"+lists[i]+"')"));
-  const card=one(one(grid,'item'),'WJ_royal_member_tile');assert.equal(one(card,'datacontext').value,'"[Scope.GetCharacter]"');
+  const card=one(one(grid,'item'),isClan?'WJ_royal_lineage_tile':'WJ_royal_member_tile');assert.equal(one(card,'datacontext').value,'"[Scope.GetCharacter]"');
   if(!isClan){
    assert.equal(one(card,'margin_left').value,'1');assert.equal(one(card,'margin_right').value,'1');
   }
@@ -193,22 +208,27 @@ for(const id of ['WJ_royal_family_roster','WJ_royal_clan_roster']){
 }
 console.log('PASS: independent fixed/clipped male and female blocks, separate native scroll lists, three unchanged cards per side, fixed headings and a purely decorative middle gap. Native rendering NOT_RUN.');
 assert(loc.toString('utf8').includes(' wj_palace_management_filter_tag_desc:0 "'));
-console.log('PASS: dedicated palace menu, enlarged reserved card boxes, health-adjacent hit areas, original heir/empress candidate/removal actions,94% noble window scale, foreign-family guard, original artwork/roots/rosters, 2/3/4/5-column bounds and scroll/Esc reserves. CK3 NOT_RUN.');
+console.log('PASS: dedicated palace menu, enlarged reserved card boxes, health-adjacent hit areas, original heir/empress candidate/removal actions,94% noble window scale, foreign-family guard, original artwork/roots/rosters, 3/4/5/8-column bounds and scroll/Esc reserves. CK3 NOT_RUN.');
 
 // Evaluate the actual shared row visibility, including favourites and military rows.
 {
  const menuTree=gui(read('gui/interaction_templates.gui')),row=named(walk(menuTree).find(n=>n.key==='dynamicgridbox_interaction_list'),'interaction_widget'),predicate=one(row,'visible').value.slice(2,-2);
- const ids=['WJ_royal_peer_grant_interaction','WJ_royal_peer_revoke_interaction','WJ_harem_rank_interaction','QianSan_chuGong_interaction','SanGong_ShiQin'];
- for(const filtered of [false,true])for(const id of [...ids,'WJ_mt_pick_title_source','gift_interaction']){
-  const shown=vm.runInNewContext(predicate,{CharacterInteractionMenuWindow:{IsFiltered:filtered},InteractionItem:{IsCharacterInteraction:true,GetCharacterInteraction:id},GetCharacterInteraction:k=>k,Or:(a,b)=>a||b,Not:a=>!a,ObjectsEqual:(a,b)=>a===b});
-  assert.equal(shown,filtered||id==='gift_interaction','ordinary/favourite menus hide only card-owned actions, while military filter remains intact');
+ const peers=['WJ_royal_peer_grant_interaction','WJ_royal_peer_revoke_interaction'];
+ const palace=['WJ_harem_rank_interaction','QianSan_chuGong_interaction','SanGong_ShiQin'];
+ const rules=Object.fromEntries([...read('data_binding/WJ_baiguan_menu_filters.txt').matchAll(/definition = "(\w+)(?:\(ENTRY\))?"\s+replace_with = "([^\r\n]+)"/g)].map(([,key,value])=>[key,value]));
+ const expression=predicate.replace('WJPeerageMenuAllowsEntry',rules.WJPeerageMenuAllowsEntry).replaceAll('WJPeerageClanMenuOpen',rules.WJPeerageClanMenuOpen);
+ for(const filter of ['','wj_clan_card','wj_harem_card','wj_district_management'])for(const id of [...peers,...palace,'WJ_mt_pick_title_source','gift_interaction']){
+   const ctx={CharacterInteractionMenuWindow:{IsFiltered:!!filter,GetCharacter:owner},InteractionItem:{IsCharacterInteraction:true,GetCharacterInteraction:id},GetCharacterInteraction:k=>k,
+     IsInteractionMenuOpenForCharacterWithFilter:(c,f)=>c===owner&&filter===f,And:(a,b)=>a&&b,Or:(a,b)=>a||b,Not:a=>!a,ObjectsEqual:(a,b)=>a===b};
+   ctx.WJBaiguanCardOnly=ENTRY=>vm.runInNewContext(rules.WJBaiguanCardOnly,{...ctx,ENTRY});
+   assert.equal(vm.runInNewContext(expression,ctx),peers.includes(id)?filter==='wj_clan_card':!!filter||id==='gift_interaction',filter+' '+id);
  }
- const definitions=files=>files.flatMap(f=>parse(read(f)).children);
- const all=definitions(['common/character_interactions/WJ_peerage_interactions.txt','common/character_interactions/WJ_harem_interactions.txt','common/character_interactions/WJ_tianjia_royal_interactions.txt']);
- assert.deepEqual(all.filter(n=>n.children?.some(c=>c.key==='filter_tags'&&c.children.some(x=>x.key==='wj_palace_management'))).map(n=>n.key).sort(),ids.sort());
+ const all=['WJ_peerage_interactions','WJ_harem_interactions','WJ_tianjia_royal_interactions'].flatMap(f=>parse(read('common/character_interactions/'+f+'.txt')).children);
+ for(const [tag,ids] of [['wj_clan_card',peers],['wj_palace_management',palace]])
+   assert.deepEqual(all.filter(n=>n.children?.some(c=>c.key==='filter_tags'&&c.children.some(x=>x.key===tag))).map(n=>n.key).sort(),ids.sort());
  for(const id of ['CeLi_taizi_interaction','FeiChu_taizi_interaction','SanGong_CeliHuanghou_interaction','SanGong_divorce_character_interaction']){
   const n=all.find(n=>n.key===id);assert(!n.children.some(c=>c.key==='hidden'));assert(!n.children.some(c=>c.key==='filter_tags'),'independent crowns use the ordinary character menu');
  }
  assert(!walk(member).some(n=>n.key==='button_standard'||n.key==='WJ_royal_peer_actions'),'no leftover blank footer action target');
 }
-console.log('PASS: palace-only native filtered menu excludes all four deferred heir/empress actions; normal portrait right-click and military filters retain their own rows.');
+console.log('PASS: clan and palace card menus keep their own actions; normal portrait right-click and military filters retain their own rows.');

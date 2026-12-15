@@ -80,7 +80,8 @@ populate_location_with_trade_opportunities_effect = {
 		# Flag our pre-existing contracts if necessary.
 		if = {
 			limit = { exists = scope:toggle_distance_ignore }
-			every_character_task_contract = { add_to_list = pre_existing_trade_opportunities_list }
+			every_character_task_contract = {
+				limit = { exists = this } add_to_list = pre_existing_trade_opportunities_list }
 		}
 		# Now populate.
 		while = {
@@ -93,6 +94,7 @@ populate_location_with_trade_opportunities_effect = {
 			limit = { exists = scope:toggle_distance_ignore }
 			every_character_task_contract = {
 				limit = {
+					exists = this
 					NOT = { is_in_list = pre_existing_trade_opportunities_list }
 				}
 				set_variable = {
@@ -115,6 +117,7 @@ replace_stale_trade_opportunities_effect = {
 	}
 	every_character_task_contract = {
 		limit = {
+			exists = this
 			OR = {
 				has_task_contract_group = merchant_trade_opportunity_group
 				has_task_contract_group = merchant_silk_road_contract_group

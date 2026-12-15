@@ -1,0 +1,143 @@
+﻿namespace = wj_plot
+
+wj_plot.0001 = {
+ type = character_event
+ title = wj_plot.0001.t
+ desc = wj_plot.0001.desc
+ theme = intrigue
+ override_background = { reference = throne_room }
+ left_portrait = { character = root animation = worry }
+ right_portrait = scope:wp_lord
+ option = { name = wp_wait timeout_option = yes }
+ option = {
+  name = wp_route_0
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_idle = yes can_start_scheme = { type = wj_coup_dismissal target_character = scope:wp_lord } }
+  custom_tooltip = wj_coup_dismissal_desc_general
+  hidden_effect = {
+   if = {
+    limit = { wj_plot_idle = yes wj_plot_valid_pair = { WHO = scope:wp_lord } can_start_scheme = { type = wj_coup_dismissal target_character = scope:wp_lord } }
+    begin_scheme_with_agents_effect = {
+     SCHEME_TYPE = wj_coup_dismissal TARGET_TYPE = target_character TARGET_SCOPE = scope:wp_lord
+     AGENT_1 = agent_scribe
+     AGENT_2 = agent_scout
+     AGENT_3 = agent_lookout
+     AGENT_4 = agent_planner
+     AGENT_5 = agent_messenger
+    }
+   }
+  }
+ }
+ option = {
+  name = wp_route_1
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_idle = yes can_start_scheme = { type = wj_coup_sortie target_character = scope:wp_lord } }
+  custom_tooltip = wj_coup_sortie_desc_general
+  hidden_effect = {
+   if = {
+    limit = { wj_plot_idle = yes wj_plot_valid_pair = { WHO = scope:wp_lord } can_start_scheme = { type = wj_coup_sortie target_character = scope:wp_lord } }
+    begin_scheme_with_agents_effect = {
+     SCHEME_TYPE = wj_coup_sortie TARGET_TYPE = target_character TARGET_SCOPE = scope:wp_lord
+     AGENT_1 = agent_bodyguard
+     AGENT_2 = agent_diplomat
+     AGENT_3 = agent_commander
+     AGENT_4 = agent_herald
+     AGENT_5 = agent_messenger
+    }
+   }
+  }
+ }
+ option = {
+  name = wp_route_2
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_idle = yes can_start_scheme = { type = wj_coup_audience target_character = scope:wp_lord } }
+  custom_tooltip = wj_coup_audience_desc_general
+  hidden_effect = {
+   if = {
+    limit = { wj_plot_idle = yes wj_plot_valid_pair = { WHO = scope:wp_lord } can_start_scheme = { type = wj_coup_audience target_character = scope:wp_lord } }
+    begin_scheme_with_agents_effect = {
+     SCHEME_TYPE = wj_coup_audience TARGET_TYPE = target_character TARGET_SCOPE = scope:wp_lord
+     AGENT_1 = agent_scribe
+     AGENT_2 = agent_diplomat
+     AGENT_3 = agent_lookout
+     AGENT_4 = agent_socialite
+     AGENT_5 = agent_herald
+    }
+   }
+  }
+ }
+}
+
+wj_plot.0020 = {
+ type = character_event
+ window = scheme_preparations_event
+ theme = intrigue
+ title = scheme_critical_moments.0002.t
+ desc = scheme_critical_moments.0002.desc
+ left_portrait = root
+ right_portrait = scope:wp_lord
+ widget = { gui = "event_window_widget_scheme_preparations" container = "custom_widgets_container" }
+ option = {
+  name = scheme_critical_moments.0002.a
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_can_pay = { COST = 5 TIP = scheme_critical_moments.0002.a.tt.stymied.insufficient_opportunities } }
+  custom_tooltip = wp_cost1
+  if = {
+   limit = { wj_plot_can_pay = { COST = 5 TIP = scheme_critical_moments.0002.a.tt.stymied.insufficient_opportunities } }
+   scope:scheme = {
+    wj_plot_commit = { LEVEL = 1 COST = 5 }
+   }
+  }
+  ai_chance = { base = 0 }
+ }
+ option = {
+  name = scheme_critical_moments.0002.b
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_can_pay = { COST = 10 TIP = scheme_critical_moments.0002.b.tt.stymied.insufficient_opportunities } }
+  custom_tooltip = scheme_critical_moments.0002.b.tt.progress
+  if = {
+   limit = { wj_plot_can_pay = { COST = 10 TIP = scheme_critical_moments.0002.b.tt.stymied.insufficient_opportunities } }
+   scope:scheme = {
+    custom_tooltip = { text = scheme_critical_moments.0002.b.tt.clarify_buff add_scheme_modifier = { type = scheme_end_buff_t2_modifier } }
+    wj_plot_commit = { LEVEL = 2 COST = 10 }
+   }
+  }
+  ai_chance = { base = 10 }
+ }
+ option = {
+  name = scheme_critical_moments.0002.c
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_can_pay = { COST = 15 TIP = scheme_critical_moments.0002.c.tt.stymied.insufficient_opportunities } }
+  custom_tooltip = scheme_critical_moments.0002.c.tt.progress
+  if = {
+   limit = { wj_plot_can_pay = { COST = 15 TIP = scheme_critical_moments.0002.c.tt.stymied.insufficient_opportunities } }
+   scope:scheme = {
+    custom_tooltip = { text = scheme_critical_moments.0002.c.tt.clarify_buff add_scheme_modifier = { type = scheme_end_buff_t3_modifier } }
+    wj_plot_commit = { LEVEL = 3 COST = 15 }
+   }
+  }
+  ai_chance = { base = 15 }
+ }
+ option = {
+  name = scheme_critical_moments.0002.d
+  show_as_unavailable = { always = yes }
+  trigger = { wj_plot_can_pay = { COST = 20 TIP = scheme_critical_moments.0002.d.tt.stymied.insufficient_opportunities } }
+  custom_tooltip = scheme_critical_moments.0002.d.tt.progress
+  custom_tooltip = wp_full_tier
+  if = {
+   limit = { wj_plot_can_pay = { COST = 20 TIP = scheme_critical_moments.0002.d.tt.stymied.insufficient_opportunities } }
+   scope:scheme = {
+    custom_tooltip = { text = scheme_critical_moments.0002.d.tt.clarify_buff add_scheme_modifier = { type = scheme_end_buff_t4_modifier } }
+    wj_plot_commit = { LEVEL = 4 COST = 20 }
+   }
+  }
+  ai_chance = { base = 20 }
+ }
+ option = {
+  name = scheme_critical_moments.0002.e
+  timeout_option = yes
+  custom_tooltip = wp_later
+  ai_chance = { base = 25 }
+ }
+ after = { scope:scheme ?= { remove_variable = wp_window } }
+}

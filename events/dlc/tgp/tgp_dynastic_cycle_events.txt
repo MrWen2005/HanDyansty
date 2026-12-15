@@ -1650,6 +1650,53 @@ scripted_effect hd_cancel_chinese_naming_effect = {
 }
 
 # This is a centralized middleman event to pass the actual renaming event through, because we run the original checks from on_actions, but when China shatters the gamestate can and does change between the on_action and the actual event running
+scripted_effect tgp_ascension_rewards_effect = {
+	if = {
+		limit = {
+			highest_held_title_tier = tier_hegemony
+		}
+		add_prestige = monumental_prestige_gain
+		change_influence = massive_influence_gain
+		add_legitimacy_effect = { LEGITIMACY = massive_legitimacy_gain }
+	}
+	if = {
+		limit = {
+			highest_held_title_tier = tier_empire
+		}
+		add_prestige = massive_prestige_gain
+		change_influence = massive_influence_gain
+		add_legitimacy_effect = { LEGITIMACY = massive_legitimacy_gain }
+	}
+	if = {
+		limit = {
+			highest_held_title_tier = tier_kingdom
+		}
+		add_prestige = major_prestige_gain
+		change_influence = major_influence_gain
+		add_legitimacy_effect = { LEGITIMACY = major_legitimacy_gain }
+	}
+	dynasty = {
+		if = {
+			limit = {
+				root.highest_held_title_tier = tier_hegemony
+			}
+			add_dynasty_prestige = monumental_dynasty_prestige_gain
+		}
+		if = {
+			limit = {
+				root.highest_held_title_tier = tier_empire
+			}
+			add_dynasty_prestige = massive_dynasty_prestige_gain
+		}
+		if = {
+			limit = {
+				root.highest_held_title_tier = tier_kingdom
+			}
+			add_dynasty_prestige = major_dynasty_prestige_gain
+		}
+	}
+}
+
 tgp_dynastic_cycle.9000 = {
 	hidden = yes
 
@@ -1758,53 +1805,6 @@ tgp_dynastic_cycle.9000 = {
 			}
 			remove_character_flag = received_chinese_hegemonic_ascension_event
 			remove_variable = wj_cr_allow_naming
-		}
-	}
-}
-
-scripted_effect tgp_ascension_rewards_effect = {
-	if = {
-		limit = {
-			highest_held_title_tier = tier_hegemony
-		}
-		add_prestige = monumental_prestige_gain
-		change_influence = massive_influence_gain
-		add_legitimacy_effect = { LEGITIMACY = massive_legitimacy_gain }
-	}
-	if = {
-		limit = {
-			highest_held_title_tier = tier_empire
-		}
-		add_prestige = massive_prestige_gain
-		change_influence = massive_influence_gain
-		add_legitimacy_effect = { LEGITIMACY = massive_legitimacy_gain }
-	}
-	if = {
-		limit = {
-			highest_held_title_tier = tier_kingdom
-		}
-		add_prestige = major_prestige_gain
-		change_influence = major_influence_gain
-		add_legitimacy_effect = { LEGITIMACY = major_legitimacy_gain }
-	}
-	dynasty = {
-		if = {
-			limit = {
-				root.highest_held_title_tier = tier_hegemony
-			}
-			add_dynasty_prestige = monumental_dynasty_prestige_gain
-		}
-		if = {
-			limit = {
-				root.highest_held_title_tier = tier_empire
-			}
-			add_dynasty_prestige = massive_dynasty_prestige_gain
-		}
-		if = {
-			limit = {
-				root.highest_held_title_tier = tier_kingdom
-			}
-			add_dynasty_prestige = major_dynasty_prestige_gain
 		}
 	}
 }

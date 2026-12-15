@@ -2,18 +2,13 @@
 
 WJ_ty_war_ai_pulse = {
  trigger = {
-  this = title:h_china.holder is_ai = yes is_alive = yes is_imprisoned = no
-  is_incapable = no is_at_war = no is_in_debt = no
-  WJ_ty_war_author = yes WJ_ty_memorial_court = yes
-  NOR = { has_variable = wj_ty_open WJ_ty_war_has_permit = yes ai_has_cautious_personality = yes }
+  WJ_ty_war_ai_can_request = yes is_at_war = no
   any_neighboring_top_liege_realm_owner = {
    root = { has_any_display_cb_on = prev }
   }
  }
  effect = {
-  WJ_ty_new_ai_open = yes
-  WJ_ty_war_prepare = yes
-  WJ_ty_new_ai_finish = yes
+  WJ_ty_war_ai_request = yes
   if = { limit = { WJ_ty_war_has_permit = yes }
    ai_start_best_war = {
     recalculate_cb_targets = yes

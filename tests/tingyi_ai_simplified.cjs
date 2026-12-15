@@ -14,7 +14,7 @@ for(let i=0;i<7;i++)values['WJ_ty_agreement_'+i]=(c,s)=>{const m=c.vars['wj_ty_s
 r=runner({effects,triggers,values,primitives:{
  always:(c,s,n)=>n.value==='yes', has_trait:()=>false,
  WJ_ty_actual_seat:c=>!!c.seated,
- WJ_ty_session:()=>true,WJ_ty_inner:()=>true, WJ_ty_era_emperor_objects_to_case:(c,s,n)=>n.value==='no',
+ WJ_ty_session:()=>true,WJ_ty_inner:()=>true,
  has_realm_law:()=>false, any_court_position_holder:()=>false,
  WJ_ty_capital_environment:c=>!!c.capitalEnvironment,
  is_target_in_variable_list:(c,s,n,p)=>(c.lists[one(n,'name').value]||[]).includes(r.resolve(one(n,'target').value,c,s,p)),
@@ -32,19 +32,12 @@ function world(topic=2){
  const people=Array.from({length:7},()=>({is_ai:true,is_alive:true,is_imprisoned:false,seated:true,raw:7,prestige_level:0,influence:0,gold:0,prestige:0,treasury:0,diarchy_swing:0,vars:{},lists:{}}));
  const actor=people[5],king=people[0];Object.assign(actor.vars,{wj_ty_proposer:actor,wj_ty_emperor:king,wj_ty_topic:topic,wj_ty_tier:1,wj_ty_reward_ai:1});people.forEach((c,i)=>actor.vars['wj_ty_seat_'+i]=c);return{actor,king,people,s:{root:actor,current_date:1000}};
 }
-let w=world();let base=r.resolve('WJ_ty_total',w.actor,w.s);assert.equal(base,410,'Self seat 260, existing reward bonus 50, own portfolio bonus 100');assert(base>=r.resolve('WJ_ty_threshold',w.actor,w.s),'The AI supervisor can now pass this close ordinary vote');
-w=world();w.actor.vars.wj_ty_tier=2;w.actor.prestige_level=5;r.run('WJ_ty_ai_lobby_begin',w.actor,w.s);assert.equal(r.resolve('WJ_ty_ai_persuasion_gain',w.actor,w.s),18);assert(r.resolve('WJ_ty_total',w.actor,w.s)>=r.resolve('WJ_ty_threshold',w.actor,w.s),'Stronger proposer can pass the identical ordinary issue');assert.equal(new Set(w.actor.lists.wj_ty_ai_persuaded).size,6);r.run('WJ_ty_ai_lobby_commit',w.actor,w.s);assert(w.actor.vars.wj_ty_ai_lobby_active,'Submission sees the same political score');assert(w.people.every(c=>c.gold===0&&c.prestige===0&&c.treasury===0),'No support economy needed');r.run('WJ_ty_ai_lobby_clear',w.actor,w.s);assert.equal(r.resolve('WJ_ty_total',w.actor,w.s),410,'Political persuasion does not become a year of free paid support');
+let w=world();let base=r.resolve('WJ_ty_total',w.actor,w.s);assert.equal(base,260,'Self seat only');assert(base<r.resolve('WJ_ty_threshold',w.actor,w.s),'A self proposal earns no extra votes');
+w=world();w.actor.vars.wj_ty_tier=2;w.actor.prestige_level=5;r.run('WJ_ty_ai_lobby_begin',w.actor,w.s);assert.equal(r.resolve('WJ_ty_ai_persuasion_gain',w.actor,w.s),18);assert(r.resolve('WJ_ty_total',w.actor,w.s)>base,'Actual lobbying still raises the vote');assert.equal(new Set(w.actor.lists.wj_ty_ai_persuaded).size,6);r.run('WJ_ty_ai_lobby_commit',w.actor,w.s);assert(w.actor.vars.wj_ty_ai_lobby_active,'Submission sees the same political score');assert(w.people.every(c=>c.gold===0&&c.prestige===0&&c.treasury===0),'No support economy needed');r.run('WJ_ty_ai_lobby_clear',w.actor,w.s);assert.equal(r.resolve('WJ_ty_total',w.actor,w.s),260,'Political persuasion does not become a year of free paid support');
 for(const [topic,extras,expected]of [[3,{wj_ty_office:2,wj_ty_had_incumbent:0},100],[3,{wj_ty_office:2,wj_ty_had_incumbent:1},25],[3,{wj_ty_office:18},25],[3,{wj_ty_office:1},0],[7,{},0],[8,{wj_ty_law_kind:1},0],[8,{wj_ty_law_kind:10},25],[17,{},0],[18,{},0],[20,{},0],[21,{wj_ty_tier:1},50],[21,{wj_ty_tier:2},25],[21,{wj_ty_tier:3},0]]){w=world(topic);Object.assign(w.actor.vars,extras);assert.equal(r.resolve('WJ_ty_ai_case_bonus',w.actor,w.s),expected,'specific matter/subtype bonus '+topic);}
 w=world(18);w.actor.vars.wj_ty_new_ai=1;w.actor.vars.wj_ty_seat_1=w.actor;w.actor.prestige_level=5;w.actor.influence=1000;w.people.forEach(c=>c.raw=-100);r.run('WJ_ty_ai_lobby_begin',w.actor,w.s);assert.equal(r.resolve('WJ_ty_ai_persuasion_gain',w.actor,w.s),0);assert(r.resolve('WJ_ty_total',w.actor,w.s)<r.resolve('WJ_ty_threshold',w.actor,w.s),'Great authority does not erase dynastic opposition');w.people.forEach(c=>c.raw=100);assert(r.resolve('WJ_ty_total',w.actor,w.s)>=r.resolve('WJ_ty_threshold',w.actor,w.s),'A genuinely united coalition can still approve a major matter');
-// A real office contributes once even when its occupant holds other seats.
-for(const [seat,topic] of [[0,24],[1,17],[2,9],[3,7],[4,22],[5,2],[6,10]]){
- w=world(topic);w.actor.vars['wj_ty_seat_'+seat]=w.actor;
- assert.equal(r.resolve('WJ_ty_ai_portfolio_contribution',w.actor,w.s),100);
- w.actor.is_ai=false;assert.equal(r.resolve('WJ_ty_ai_portfolio_contribution',w.actor,w.s),0);
- w.actor.is_ai=true;w.actor.vars.wj_ty_memorial=1;assert.equal(r.resolve('WJ_ty_ai_portfolio_contribution',w.actor,w.s),0);
- delete w.actor.vars.wj_ty_memorial;delete w.actor.vars['wj_ty_seat_'+seat];
- assert.equal(r.resolve('WJ_ty_ai_portfolio_contribution',w.actor,w.s),0);
-}
+// Proposer status alone never adds a second seat.
+assert(!values.WJ_ty_ai_portfolio_contribution && !values.WJ_ty_ai_reward_supervision);
 // Raw actor, controller and zero/bounded capacity remain separate from vote points.
 w=world();w.actor.prestige_level=5;w.actor.influence=1000;assert.equal(r.resolve('WJ_ty_ai_political_capacity',w.actor,w.s),28);w.actor.vars.wj_ty_proposer=w.king;w.king.prestige_level=5;w.king.influence=1000;assert.equal(r.resolve('WJ_ty_ai_political_capacity',w.actor,w.s),30);w.king.puppeteer=w.actor;assert(r.resolve('WJ_ty_ai_political_capacity',w.actor,w.s)<30,'Puppet does not get independent emperor authority');
 // Strongly weighted capital appointment is available only for the existing paired-title gap.
@@ -123,7 +116,7 @@ assert.equal(one(districtRoute,'WJ_ty_new_ai_public_district').value,'yes');
  actor.is_ai=false;assert.equal(score(13,1),650);assert.equal(score(6,1),700);
  console.log('PASS independent royal vacancies, eligible annual offers, AI-only wartime district and royal thresholds.');
 }
-const seatDraw=one(one(defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt').WJ_ty_new_ai_consider,'if'),'random_list');
+const seatDraw=one(defs('common/scripted_effects/WJ_ty_new_matters_ai_effects.txt').WJ_ty_governance_pick,'random_list');
 for(const [action,weight] of [['1','6'],['2','4']]){
  const option=seatDraw.children.find(n=>n.children?.some(c=>c.key==='WJ_ty_new_ai_district'&&one(c,'ACTION').value===action));
  assert.equal(option.key,weight);

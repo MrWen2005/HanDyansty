@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),cp=require('node:child_process');
 const {read,parse,one}=require('./helpers/ck3_effect_harness');
 // Civilian opt-in hooks do not change the accepted military defaults.
-const militaryHooks=new Set(['profile_menu_content','officer_menu_content','profile_family_content','profile_header_text','profile_actions_content','officer_vertical_text','officer_portrait','officer_background_input','officer_name_age_content','officer_footer_content','full_name_text','full_name_style','general_profile','family_crest_slot','family_crest_art','family_name_style','profile_header_color','profile_age_style'].map(n=>'block_'+n));
+const militaryHooks=new Set(['profile_menu_content','officer_menu_content','profile_family_content','profile_header_text','profile_header_content','profile_actions_content','officer_vertical_text','officer_portrait','officer_background_input','officer_name_age_content','officer_footer_content','full_name_text','full_name_style','general_profile','family_crest_slot','family_crest_art','family_name_style','profile_header_color','profile_age_style'].map(n=>'block_'+n));
 const gui=s=>{
  const ast=parse(s.replace(/\btypes\s+\w+\s*\{/g,'types = {').replace(/\btemplate\s+(\w+)\s*\{/g,'template_$1 = {').replace(/\btype\s+(\w+)\s*=\s*\w+\s*\{/g,'$1 = {').replace(/\b(blockoverride|block)\s+"([^"]+)"\s*\{/g,'$1_$2 = {'));
  const defaults=n=>{if(n.children)n.children=n.children.flatMap(c=>{defaults(c);return militaryHooks.has(c.key)?c.children:[c];});return n;};
@@ -77,15 +77,23 @@ const fullName=type(people,'WJ_mt_full_name');assert(one(fullName,'text').value.
 assert.equal(one(fullName,'fontsize_min').value,'10');assert.equal(one(fullName,'multiline').value,'yes');
 const generalProfile=one(general,'WJ_mt_profile_card');assert.deepEqual(pair(general,'size'),[248,294]);
 for(const slot of ['portrait','status','coa','opinion']){assert(block(over(body,'halfbody_'+slot+'_layout'),'profile_'+slot+'_layout'));assert(!generalProfile.children.some(n=>n.key==='blockoverride_halfbody_'+slot+'_layout'),'array variant uses fresh profile slots');}
-assert.deepEqual(pair(over(generalProfile,'profile_card_size'),'size'),[236,280]);
-pair(over(generalProfile,'profile_figure_layout'),'size').forEach((v,i)=>close([v],[pair(block(body,'profile_figure_layout'),'size')[i]*.7]));
-pair(over(generalProfile,'profile_portrait_layout'),'size').forEach((v,i)=>close([v],[pair(block(over(body,'halfbody_portrait_layout'),'profile_portrait_layout'),'size')[i]*.7]));
-assert.deepEqual(pair(over(generalProfile,'profile_figure_layout'),'position'),[0,49]);
-assert.deepEqual(pair(over(generalProfile,'profile_full_name_position'),'position'),[0,183]);assert.deepEqual(pair(over(generalProfile,'profile_family_position'),'position'),[0,229]);
-assert.deepEqual(pair(over(generalProfile,'profile_actions_layout'),'position'),[0,254]);assert.deepEqual(pair(over(generalProfile,'profile_actions_divider_position'),'position'),[0,254]);
-assert(36<=49&&49+130.963636<=183&&183+44<=229&&229+22<=254&&254+25<=280,'array card remains within its accepted 280px inner height');
-const status=over(generalProfile,'profile_status_layout');assert(pair(status,'position')[1]+60*Number(one(status,'scale').value)<=130.963636);
-close([Number(one(over(generalProfile,'profile_coa_layout'),'scale').value)],[.65*14/11*.7]);close([Number(one(over(generalProfile,'profile_opinion_layout'),'scale').value)],[.7*14/11]);
+const slot=id=>over(generalProfile,'profile_'+id+'_layout');
+const innerSize=pair(over(generalProfile,'profile_card_size'),'size');
+assert.deepEqual(innerSize,[236,284]);
+const bands=[slot('header'),slot('figure'),over(generalProfile,'profile_full_name_position'),over(generalProfile,'profile_family_position'),slot('actions')];
+let previousEnd=0;
+for(const [i,band] of bands.entries()){
+ const [x,y]=pair(band,'position'),[w,h]=pair(i===2?over(generalProfile,'full_name_layout'):band,'size');
+ assert(y>=previousEnd && x+w<=innerSize[0],band.key);
+ previousEnd=y+h;
+}
+assert(previousEnd<=innerSize[1] && pair(generalProfile,'position')[1]+innerSize[1]<=294);
+assert.deepEqual(pair(over(generalProfile,'profile_actions_divider_position'),'position'),pair(slot('actions'),'position'));
+const status=slot('status');
+assert(pair(status,'position')[1]+60*Number(one(status,'scale').value)<=pair(slot('figure'),'size')[1]);
+assert(48*Number(one(over(generalProfile,'family_crest_art'),'scale').value)<=pair(over(generalProfile,'family_crest_slot'),'size')[0]);
+assert.equal(Number(one(slot('coa'),'scale').value),.86);
+assert.equal(Number(one(slot('opinion'),'scale').value),1.05);
 assert(!walk(profile).some(n=>n.key==='icon_trait'||n.key==='fixedgridbox'),'no dedicated traits in owner/general profile');
 assert.deepEqual(pair(tile,'size'),[123.75,163]);
 const tilePerson=one(tile,'WJ_mt_small_person');assert.deepEqual(pair(tilePerson,'position'),[29,7]);
@@ -128,7 +136,12 @@ for(const grid of walk(layout).filter(n=>n.key==='fixedgridbox'))assert(!grid.ch
 const transferSide=one(named(layout,'WJ_military_transfer_fixed'),'WJ_mt_entries');
 assert.equal(one(transferSide,'scale').value,'0.72');
 assert(324*.72<=233.55&&43+112*.72<132,'one pair entry leaves the commander band free');
-for(const side of ['a','b'])assert(one(over(transferSide,'pair_'+side+'_enabled'),'enabled').value.includes('WJ_mt_ui_district_commander'));
+const pickerGuis=parse(read('common/scripted_guis/WJ_military_transfer_guis.txt'));
+for(const side of ['a','b']){
+ const picker='WJ_mt_ui_district_picker_'+side, enabled=one(over(transferSide,'pair_'+side+'_enabled'),'enabled').value;
+ assert(enabled.includes(picker)&&enabled.includes('WJ_mt_ui_clear_'+side));
+ assert(walk(one(one(pickerGuis,picker),'is_valid')).some(n=>n.key==='WJ_mt_district_entry_allowed'&&n.value==='yes'));
+}
 const frame=type(people,'WJ_mt_people_frame');assert.deepEqual(pair(frame,'size'),[907.5,646]);assert(!one(frame,'icon').children.some(n=>n.key==='spriteType'),'one continuous paper image, matching the accepted preview');
 for(const [f,id]of [['WJ_military_transfer','WJ_military_subordinates'],['WJ_district_officers','WJ_district_officers']]){
  const win=named(sources[f],id),canvas=win.children.find(n=>n.key==='widget'),x=one(canvas,'button_close');

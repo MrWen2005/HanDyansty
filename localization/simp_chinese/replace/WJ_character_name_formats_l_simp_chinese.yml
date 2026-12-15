@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  # Revert expression injection: native tokens own names; character flavorization owns ranks.
- # The title flavorization supplies the chancellery name through the native tier token.
+ # 丞相基础等级称谓留空。职名沿头衔与人物专用称谓显示。
  CHARACTER_TITLE_NAME:0 "$TIER$"
  CHARACTER_TITLE_NAME_PATRONYM:0 "$TIER$$PATRONYM$"
  CHARACTER_TITLE_NAME_NICKNAMED_PREFIX:0 "$TIER$“$NICK$”"

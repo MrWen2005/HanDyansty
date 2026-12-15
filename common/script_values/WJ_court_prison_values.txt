@@ -17,3 +17,8 @@ WJ_court_prison_sort = {
  }
  if = { limit = { scope:wj_kaoke_filter_viewer = { has_variable = wj_prison_ascending } } multiply = -1 }
 }
+
+WJ_prison_torture_years = {
+ value = 5
+ if = { limit = { WJ_prison_needs_vote = { ORDER = 2 } } value = 0 }
+}

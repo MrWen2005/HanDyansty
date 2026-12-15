@@ -40,10 +40,10 @@ WJ_ty_subject_status = {
  value = 0
  if = { limit = { scope:wj_ty_subject = {
   OR = {
-   is_councillor_of = scope:wj_ty_operator.var:wj_ty_emperor
-   AND = { has_court_position = favored_minister_court_position is_court_position_employer = { court_position = favored_minister_court_position who = scope:wj_ty_operator.var:wj_ty_emperor } }
-   AND = { has_court_position = WJ_dasima_court_position is_court_position_employer = { court_position = WJ_dasima_court_position who = scope:wj_ty_operator.var:wj_ty_emperor } }
-   AND = { has_court_position = chief_eunuch_court_position is_court_position_employer = { court_position = chief_eunuch_court_position who = scope:wj_ty_operator.var:wj_ty_emperor } }
+   is_councillor_of = scope:wj_ty_score_context.var:wj_ty_emperor
+   AND = { has_court_position = favored_minister_court_position is_court_position_employer = { court_position = favored_minister_court_position who = scope:wj_ty_score_context.var:wj_ty_emperor } }
+   AND = { has_court_position = WJ_dasima_court_position is_court_position_employer = { court_position = WJ_dasima_court_position who = scope:wj_ty_score_context.var:wj_ty_emperor } }
+   AND = { has_court_position = chief_eunuch_court_position is_court_position_employer = { court_position = chief_eunuch_court_position who = scope:wj_ty_score_context.var:wj_ty_emperor } }
   }
  } } value = 30 }
  else_if = { limit = { scope:wj_ty_subject = { highest_held_title_tier >= tier_empire } } value = 40 }
@@ -533,7 +533,7 @@ WJ_ty_described_removal_jobs = {
   if = { limit = {
    OR = { var:wj_ty_dismiss_kind = 3 AND = { var:wj_ty_dismiss_kind = 1 var:wj_ty_removal_mode = 1 } }
    exists = var:wj_ty_target.council_task
-   var:wj_ty_target = { is_councillor_of = scope:wj_ty_operator.var:wj_ty_emperor }
+   var:wj_ty_target = { is_councillor_of = scope:wj_ty_score_context.var:wj_ty_emperor }
   }
    var:wj_ty_target.council_task = { save_temporary_scope_as = wj_ty_job }
    if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } AND = { scope:wj_ty_row_source = flag:WJ_ty_bd_council_job scope:wj_ty_row_group = scope:wj_ty_row_current_group } } }
@@ -541,7 +541,7 @@ WJ_ty_described_removal_jobs = {
  }
   }
   every_in_list = { variable = wj_ty_selected_court_positions add = WJ_ty_described_court_job }
-  if = { limit = { var:wj_ty_dismiss_kind = 3 var:wj_ty_emperor = { has_realm_law = WJ_grand_chengxiang_law diarch = scope:wj_ty_operator.var:wj_ty_target } }
+  if = { limit = { var:wj_ty_dismiss_kind = 3 var:wj_ty_emperor = { has_realm_law = WJ_grand_chengxiang_law exists = diarch diarch = scope:wj_ty_score_context.var:wj_ty_target } }
    if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } AND = { scope:wj_ty_row_source = flag:WJ_ty_bd_regent scope:wj_ty_row_group = scope:wj_ty_row_current_group } } }
  add = { value = -20 if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_regent }
  }
@@ -735,6 +735,7 @@ WJ_ty_described_impacts = {
      var:wj_ty_topic = 14
      var:wj_ty_topic = 15
      var:wj_ty_topic = 16
+     AND = { var:wj_ty_topic = 25 var:wj_ty_tier != 5 }
      AND = {
       var:wj_ty_topic = 13
       OR = {
@@ -759,6 +760,7 @@ WJ_ty_described_impacts = {
    limit = {
     OR = {
      var:wj_ty_topic = 9
+     AND = { var:wj_ty_topic = 25 var:wj_ty_tier = 5 }
      var:wj_ty_topic = 13
     }
    }
@@ -837,11 +839,9 @@ WJ_ty_described_impacts = {
      NOT = {
       title:e_minister_chancellor.holder = var:wj_ty_target
      }
-     NOT = {
-      title:e_minister_chancellor.holder = var:wj_ty_emperor.diarch
-     }
+     NOT = { AND = { exists = var:wj_ty_emperor.diarch title:e_minister_chancellor.holder = var:wj_ty_emperor.diarch } }
      title:e_minister_chancellor.holder = {
-      liege = scope:wj_ty_operator.var:wj_ty_emperor
+      liege = scope:wj_ty_score_context.var:wj_ty_emperor
       is_diarch_valid_trigger = yes
      }
     }
@@ -932,6 +932,7 @@ WJ_ty_described_impacts = {
     }
    }
   }
+  # Vacant posts have no incumbent scope. Only an actual shared holder cancels another personal impact.
   else_if = {
    limit = {
     var:wj_ty_topic = 3
@@ -1006,7 +1007,7 @@ WJ_ty_described_impacts = {
        has_court_position = favored_minister_court_position
        is_court_position_employer = {
         court_position = favored_minister_court_position
-        who = scope:wj_ty_operator.var:wj_ty_emperor
+        who = scope:wj_ty_score_context.var:wj_ty_emperor
        }
       }
      }
@@ -1018,9 +1019,7 @@ WJ_ty_described_impacts = {
    if = {
     limit = {
      var:wj_ty_office = 1
-     NOT = {
-      var:wj_ty_emperor.diarch = var:wj_ty_target
-     }
+     NOT = { AND = { exists = var:wj_ty_emperor.diarch var:wj_ty_emperor.diarch = var:wj_ty_target } }
     }
     var:wj_ty_target = {
      save_temporary_scope_as = wj_ty_subject
@@ -1071,12 +1070,8 @@ WJ_ty_described_impacts = {
      }
      if = {
       limit = {
-       NOT = {
-        var:wj_ty_emperor.diarch = var:wj_ty_incumbent
-       }
-       NOT = {
-        var:wj_ty_emperor.diarch = var:wj_ty_appointment_zhongwai
-       }
+       NOT = { AND = { exists = var:wj_ty_incumbent var:wj_ty_emperor.diarch = var:wj_ty_incumbent } }
+       NOT = { AND = { exists = var:wj_ty_appointment_zhongwai var:wj_ty_emperor.diarch = var:wj_ty_appointment_zhongwai } }
       }
       add = {
        value = -1
@@ -1113,9 +1108,7 @@ WJ_ty_described_impacts = {
    if = {
     limit = {
      var:wj_ty_office = 1
-     NOT = {
-      var:wj_ty_appointment_zhongwai = var:wj_ty_target
-     }
+     NOT = { AND = { exists = var:wj_ty_appointment_zhongwai var:wj_ty_appointment_zhongwai = var:wj_ty_target } }
     }
     var:wj_ty_target = {
      save_temporary_scope_as = wj_ty_subject
@@ -1209,9 +1202,7 @@ WJ_ty_described_impacts = {
      }
      if = {
       limit = {
-       NOT = {
-        var:wj_ty_appointment_zhongwai = var:wj_ty_incumbent
-       }
+       NOT = { AND = { exists = var:wj_ty_incumbent var:wj_ty_appointment_zhongwai = var:wj_ty_incumbent } }
       }
       add = {
        value = -1
@@ -1338,6 +1329,7 @@ WJ_ty_described_impacts = {
    }
   }
  }
+ if = { limit = { var:wj_ty_topic = 25 var:wj_ty_prison_count > 1 } add = WJ_ty_prison_impacts }
  add = WJ_ty_described_dd_members
  add = WJ_ty_political_public
 }
@@ -1347,19 +1339,19 @@ WJ_ty_paid_support = {
  value = 0
  if = { limit = { exists = scope:wj_ty_observer exists = var:wj_ty_proposer }
   scope:wj_ty_observer = {
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_package_20 target = scope:wj_ty_operator.var:wj_ty_proposer } } add = 20 }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_package_50 target = scope:wj_ty_operator.var:wj_ty_proposer } } add = 50 }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_package_100 target = scope:wj_ty_operator.var:wj_ty_proposer } } add = 100 }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_package_20 target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = 20 }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_package_50 target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = 50 }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_package_100 target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = 100 }
 
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_coin_prestige target = scope:wj_ty_operator.var:wj_ty_proposer } } add = WJ_ty_chip_gain_coin_bundle }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_coin_prestige target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = WJ_ty_chip_gain_coin_bundle }
    else = {
-   if = { limit = { OR = { is_target_in_variable_list = { name = WJ_ty_lobby_gold target = scope:wj_ty_operator.var:wj_ty_proposer } is_target_in_variable_list = { name = WJ_ty_lobby_treasury target = scope:wj_ty_operator.var:wj_ty_proposer } } } add = WJ_ty_chip_gain_gold }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_prestige target = scope:wj_ty_operator.var:wj_ty_proposer } } add = WJ_ty_chip_gain_prestige }
+   if = { limit = { OR = { is_target_in_variable_list = { name = WJ_ty_lobby_gold target = scope:wj_ty_score_context.var:wj_ty_proposer } is_target_in_variable_list = { name = WJ_ty_lobby_treasury target = scope:wj_ty_score_context.var:wj_ty_proposer } } } add = WJ_ty_chip_gain_gold }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_prestige target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = WJ_ty_chip_gain_prestige }
    }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_influence target = scope:wj_ty_operator.var:wj_ty_proposer } } add = WJ_ty_chip_gain_influence }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_weak target = scope:wj_ty_operator.var:wj_ty_proposer } } add = WJ_ty_chip_gain_weak }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_strong target = scope:wj_ty_operator.var:wj_ty_proposer } } add = WJ_ty_chip_gain_strong }
-   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_hook target = scope:wj_ty_operator.var:wj_ty_proposer } } add = WJ_ty_chip_gain_hook }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_influence target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = WJ_ty_chip_gain_influence }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_weak target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = WJ_ty_chip_gain_weak }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_strong target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = WJ_ty_chip_gain_strong }
+   if = { limit = { is_target_in_variable_list = { name = WJ_ty_lobby_hook target = scope:wj_ty_score_context.var:wj_ty_proposer } } add = WJ_ty_chip_gain_hook }
   }
  }
 
@@ -1370,9 +1362,10 @@ WJ_ty_described_lobby = {
  if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_group } scope:wj_ty_row_group = 9 } OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_support } }
   scope:wj_ty_observer = { save_temporary_scope_as = wj_ty_subject }
   add = { value = WJ_ty_paid_support if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_support }
-  if = { limit = { has_variable = wj_ty_ai_lobby_active }
+ }
+ if = { limit = { has_variable = wj_ty_ai_lobby_active OR = { NOT = { exists = scope:wj_ty_row_group } scope:wj_ty_row_group = 9 } OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_ai_persuasion } }
+  scope:wj_ty_observer = { save_temporary_scope_as = wj_ty_subject }
   add = { value = WJ_ty_ai_persuasion_score if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_ai_persuasion }
-  }
  }
 }
 # Self/empty seats replace normal calculation. Controlled emperor support is an
@@ -1410,7 +1403,7 @@ WJ_ty_independent_agreement = {
    }
    if = { limit = {
     scope:wj_ty_observer = var:wj_ty_emperor
-    var:wj_ty_emperor = { is_ai = yes exists = puppeteer puppeteer = scope:wj_ty_operator.var:wj_ty_proposer }
+    var:wj_ty_emperor = { is_ai = yes exists = puppeteer puppeteer = scope:wj_ty_score_context.var:wj_ty_proposer }
     OR = { NOT = { exists = scope:wj_ty_row_group } scope:wj_ty_row_group = 1 }
     OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_controlled }
    }
@@ -1444,16 +1437,6 @@ WJ_ty_effective_independent_agreement = { value = WJ_ty_independent_agreement }
 WJ_ty_member_agreement = {
  if = { limit = { NOT = { exists = scope:wj_ty_observer } } add = { value = 100 desc = WJ_ty_bd_empty } }
  else_if = { limit = { scope:wj_ty_observer = { is_imprisoned = yes } } add = { value = 100 desc = WJ_ty_bd_empty } }
- # This is the emperor's own decision on this matter, even when normally following a controller.
- else_if = { limit = { WJ_ty_era_emperor_objects_to_case = yes }
-  if = { limit = {
-   OR = { NOT = { exists = scope:wj_ty_row_section } scope:wj_ty_row_section = 2 }
-   OR = { NOT = { exists = scope:wj_ty_row_group } scope:wj_ty_row_group = 10 }
-   OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_recent }
-  }
-   add = { value = -150 if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_recent }
-  }
- }
  else_if = { limit = { WJ_ty_controller_seat >= 0 }
   add = {
    scope:wj_ty_observer.puppeteer = { save_temporary_scope_as = wj_ty_observer }
@@ -1464,21 +1447,28 @@ WJ_ty_member_agreement = {
  else = { value = WJ_ty_effective_independent_agreement }
 }
 WJ_ty_row_mode = {
- save_temporary_scope_as = wj_ty_operator
  value = 0
  if = { limit = { NOT = { exists = scope:wj_ty_observer } } value = 1 }
  else_if = { limit = { scope:wj_ty_observer = { is_imprisoned = yes } } value = 5 }
- else_if = { limit = { WJ_ty_era_emperor_objects_to_case = yes } value = 0 }
  else_if = { limit = { scope:wj_ty_observer = var:wj_ty_proposer } value = 2 }
  else_if = { limit = { WJ_ty_controller_seat >= 0 } value = 4 }
 
  else_if = { limit = { scope:wj_ty_observer = var:wj_ty_emperor exists = scope:wj_ty_observer.puppeteer scope:wj_ty_observer = { is_ai = yes } scope:wj_ty_observer.puppeteer = var:wj_ty_proposer } value = 3 }
 }
+# Only hover projections follow the open story. Filing and voting use their own operator.
+WJ_ty_display_row_mode = {
+ if = { limit = { exists = var:wj_gs_view } var:wj_gs_view = { value = WJ_ty_row_mode } }
+ else = { value = WJ_ty_row_mode }
+}
 WJ_ty_row_value = {
- save_temporary_scope_as = wj_ty_operator
  # A missing observer may describe an empty seat, never a personal source such as parent or diplomacy.
  value = 0
- if = { limit = { OR = { exists = scope:wj_ty_observer NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_empty } } value = WJ_ty_member_agreement }
+ if = { limit = { OR = { exists = scope:wj_ty_observer NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_empty } }
+  if = { limit = { exists = var:wj_gs_view }
+   var:wj_gs_view = { save_temporary_scope_as = wj_ty_score_context value = WJ_ty_member_agreement }
+  }
+  else = { save_temporary_scope_as = wj_ty_score_context value = WJ_ty_member_agreement }
+ }
 }
 # Absolute *individual* contributions distinguish an empty group from cancellation.
 # This transient display projection never changes production scores or stored data.
@@ -1571,7 +1561,7 @@ else_if = { limit = { var:wj_ty_topic = 16 } value = -150 if = { limit = { scope
 
 WJ_ty_political_stance = {
 value = 0
-if = { limit = { exists = scope:wj_ty_observer exists = var:wj_ty_emperor scope:wj_ty_observer = { exists = var:hd_party_my_court var:hd_party_my_court = scope:wj_ty_operator.var:wj_ty_emperor } }
+if = { limit = { exists = scope:wj_ty_observer exists = var:wj_ty_emperor scope:wj_ty_observer = { exists = var:hd_party_my_court var:hd_party_my_court = scope:wj_ty_score_context.var:wj_ty_emperor } }
  scope:wj_ty_observer = {
   if = { limit = { var:hd_party_my_stance ?= flag:zunwang } value = 1 }
   else_if = { limit = { var:hd_party_my_stance ?= flag:kaituo } value = 2 }
@@ -1628,6 +1618,9 @@ if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_before = flag:hd_yizu_pol
 if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_before = flag:hd_yizu_policy_1 } value = 1 }
 if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_before = flag:hd_yizu_policy_2 } value = 2 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_before = flag:hd_tax_law_0 } value = 0 }
+if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_before = flag:hd_land_law_jingtian } value = 0 }
+if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_before = flag:hd_land_law_sitian } value = 1 }
+if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_before = flag:hd_land_law_guli } value = 2 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_before = flag:hd_tax_law_1 } value = 1 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_before = flag:hd_tax_law_2 } value = 2 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_before = flag:hd_tax_law_3 } value = 3 }
@@ -1638,6 +1631,7 @@ if = { limit = { var:wj_ty_law_kind = 13 var:wj_ty_law_before = flag:hd_guanshan
 
 WJ_ty_law_selected_level = {
 value = 0
+if = { limit = { has_variable = wj_ty_law_kind has_variable = wj_ty_law_selected }
 if = { limit = { var:wj_ty_law_kind = 1 var:wj_ty_law_selected = flag:celestial_bureaucracy_0 } value = 0 }
 if = { limit = { var:wj_ty_law_kind = 1 var:wj_ty_law_selected = flag:celestial_bureaucracy_1 } value = 1 }
 if = { limit = { var:wj_ty_law_kind = 1 var:wj_ty_law_selected = flag:celestial_bureaucracy_2 } value = 2 }
@@ -1683,6 +1677,9 @@ if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_selected = flag:hd_yizu_p
 if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_selected = flag:hd_yizu_policy_1 } value = 1 }
 if = { limit = { var:wj_ty_law_kind = 11 var:wj_ty_law_selected = flag:hd_yizu_policy_2 } value = 2 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_0 } value = 0 }
+if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_selected = flag:hd_land_law_jingtian } value = 0 }
+if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_selected = flag:hd_land_law_sitian } value = 1 }
+if = { limit = { var:wj_ty_law_kind = 14 var:wj_ty_law_selected = flag:hd_land_law_guli } value = 2 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_1 } value = 1 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_2 } value = 2 }
 if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_law_3 } value = 3 }
@@ -1690,9 +1687,13 @@ if = { limit = { var:wj_ty_law_kind = 12 var:wj_ty_law_selected = flag:hd_tax_la
 if = { limit = { var:wj_ty_law_kind = 13 var:wj_ty_law_selected = flag:hd_guanshang_0 } value = 0 }
 if = { limit = { var:wj_ty_law_kind = 13 var:wj_ty_law_selected = flag:hd_guanshang_1 } value = 1 }
 }
+}
 
 WJ_ty_law_step = {
-value = WJ_ty_law_selected_level subtract = WJ_ty_law_before_level
+value = 0
+if = { limit = { has_variable = wj_ty_law_selected has_variable = wj_ty_law_before has_variable = wj_ty_law_kind }
+ value = WJ_ty_law_selected_level subtract = WJ_ty_law_before_level
+}
 }
 
 WJ_ty_budget_salary_current = {
@@ -1723,7 +1724,8 @@ if = { limit = { var:wj_ty_emperor = { has_realm_law = budget_allocation_salary_
 WJ_ty_budget_salary_planned = { value = WJ_ty_budget_salary_percentage }
 
 WJ_ty_budget_salary_delta = {
-value = WJ_ty_budget_salary_planned subtract = WJ_ty_budget_salary_current
+value = 0
+if = { limit = { has_variable = wj_ty_budget_salary } value = WJ_ty_budget_salary_planned subtract = WJ_ty_budget_salary_current }
 }
 
 WJ_ty_budget_ministry_current = {
@@ -1754,7 +1756,8 @@ if = { limit = { var:wj_ty_emperor = { has_realm_law = budget_allocation_ministr
 WJ_ty_budget_ministry_planned = { value = WJ_ty_budget_ministry_percentage }
 
 WJ_ty_budget_ministry_delta = {
-value = WJ_ty_budget_ministry_planned subtract = WJ_ty_budget_ministry_current
+value = 0
+if = { limit = { has_variable = wj_ty_budget_ministry } value = WJ_ty_budget_ministry_planned subtract = WJ_ty_budget_ministry_current }
 }
 
 WJ_ty_budget_military_current = {
@@ -1785,50 +1788,38 @@ if = { limit = { var:wj_ty_emperor = { has_realm_law = budget_allocation_militar
 WJ_ty_budget_military_planned = { value = WJ_ty_budget_military_percentage }
 
 WJ_ty_budget_military_delta = {
-value = WJ_ty_budget_military_planned subtract = WJ_ty_budget_military_current
+value = 0
+if = { limit = { has_variable = wj_ty_budget_military } value = WJ_ty_budget_military_planned subtract = WJ_ty_budget_military_current }
 }
 
 WJ_ty_budget_change_size = {
 value = WJ_ty_budget_salary_delta abs = yes add = { value = WJ_ty_budget_ministry_delta abs = yes } add = { value = WJ_ty_budget_military_delta abs = yes } multiply = 0.5
 }
 
-WJ_ty_law_recent_resistance = {
-value = 0
-if = { limit = { var:wj_ty_topic = 8 exists = var:wj_ty_emperor }
- if = { limit = { var:wj_ty_law_kind = 1 } title:h_china = { if = { limit = { has_variable = wj_ty_law_1_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_1_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_1_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 2 } title:h_china = { if = { limit = { has_variable = wj_ty_law_2_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_2_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_2_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 3 } title:h_china = { if = { limit = { has_variable = wj_ty_law_3_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_3_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_3_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 4 } title:h_china = { if = { limit = { has_variable = wj_ty_law_4_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_4_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_4_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 5 } title:h_china = { if = { limit = { has_variable = wj_ty_law_5_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_5_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_5_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 6 } title:h_china = { if = { limit = { has_variable = wj_ty_law_6_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_6_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_6_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 7 } title:h_china = { if = { limit = { has_variable = wj_ty_law_7_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_7_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_7_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 8 } title:h_china = { if = { limit = { has_variable = wj_ty_law_8_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_8_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_8_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 9 } title:h_china = { if = { limit = { has_variable = wj_ty_law_9_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_9_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_9_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 11 } title:h_china = { if = { limit = { has_variable = wj_ty_law_11_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_11_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_11_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 12 } title:h_china = { if = { limit = { has_variable = wj_ty_law_12_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_12_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_12_recent_10 } value = -50 } } }
-if = { limit = { var:wj_ty_law_kind = 13 } title:h_china = { if = { limit = { has_variable = wj_ty_law_13_recent_2 } value = -150 } else_if = { limit = { has_variable = wj_ty_law_13_recent_5 } value = -100 } else_if = { limit = { has_variable = wj_ty_law_13_recent_10 } value = -50 } } }
- if = { limit = { var:wj_ty_law_kind = 10 title:h_china = { has_variable = wj_ty_budget_recent } } value = WJ_ty_budget_change_size multiply = -1 min = -50 }
- if = { limit = { scope:wj_ty_observer = { has_trait = stubborn } } multiply = 1.25 }
- else_if = { limit = { scope:wj_ty_observer = { has_trait = arbitrary } } multiply = 0.75 }
-}
-}
+
 
 WJ_ty_dd_added_count = {
-value = 0 if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 2 } if = { limit = { has_variable_list = wj_ty_dd_members } every_in_list = { variable = wj_ty_dd_members limit = { is_alive = yes NOT = { this = scope:wj_ty_operator.var:wj_ty_target } } add = 1 } } else_if = { limit = { exists = var:wj_ty_dd_member } value = 1 } }
+value = 0 if = { limit = { var:wj_ty_topic = 6 var:wj_ty_tier = 2 } if = { limit = { has_variable_list = wj_ty_dd_members } every_in_list = { variable = wj_ty_dd_members limit = { is_alive = yes NOT = { this = scope:wj_ty_score_context.var:wj_ty_target } } add = 1 } } else_if = { limit = { exists = var:wj_ty_dd_member } value = 1 } }
 }
 
 WJ_ty_route_old_power = {
-value = 1
+value = 0
+if = { limit = { has_variable = wj_ty_route_old_province has_variable = wj_ty_route_new_province }
+ value = 1
 if = { limit = { var:wj_ty_route_old_province = 5 } value = 0 }
 else_if = { limit = { OR = { var:wj_ty_route_old_province = 3 var:wj_ty_route_old_province = 4 var:wj_ty_route_old_province = 7 } } value = 3 }
 else_if = { limit = { var:wj_ty_route_old_province = 6 } value = 5 }
 }
+}
 
 WJ_ty_route_new_power = {
-value = 1
+value = 0
+if = { limit = { has_variable = wj_ty_route_old_province has_variable = wj_ty_route_new_province }
+ value = 1
 if = { limit = { var:wj_ty_route_new_province = 5 } value = 0 }
 else_if = { limit = { OR = { var:wj_ty_route_new_province = 3 var:wj_ty_route_new_province = 4 var:wj_ty_route_new_province = 7 } } value = 3 }
 else_if = { limit = { var:wj_ty_route_new_province = 6 } value = 5 }
+}
 }
 
 WJ_ty_route_net_gain = {
@@ -1850,7 +1841,7 @@ if = { limit = { exists = var:wj_ty_target } if = { limit = { var:wj_ty_topic = 
 
 WJ_ty_political_justice = {
 value = 0
-if = { limit = { OR = { var:wj_ty_topic = 5 var:wj_ty_topic = 11 var:wj_ty_topic = 12 var:wj_ty_topic = 14 var:wj_ty_topic = 15 var:wj_ty_topic = 16 AND = { var:wj_ty_topic = 13 OR = { var:wj_ty_tier = 2 var:wj_ty_tier = 4 } } } NOT = { scope:wj_ty_observer = var:wj_ty_target } } if = { limit = { NOT = { var:wj_ty_topic = 5 } } value = WJ_ty_penalty_justification } else_if = { limit = { var:wj_ty_tier = 3 } value = WJ_ty_penalty_justification } }
+if = { limit = { exists = var:wj_ty_target OR = { var:wj_ty_topic = 5 var:wj_ty_topic = 11 var:wj_ty_topic = 12 var:wj_ty_topic = 14 var:wj_ty_topic = 15 var:wj_ty_topic = 16 AND = { var:wj_ty_topic = 13 OR = { var:wj_ty_tier = 2 var:wj_ty_tier = 4 } } } NOT = { scope:wj_ty_observer = var:wj_ty_target } } if = { limit = { NOT = { var:wj_ty_topic = 5 } } value = WJ_ty_penalty_justification } else_if = { limit = { var:wj_ty_tier = 3 } value = WJ_ty_penalty_justification } }
 }
 
 WJ_ty_political_legal = {
@@ -1860,27 +1851,24 @@ value = WJ_ty_political_justice multiply = { value = WJ_ty_legal_multiplier subt
 
 WJ_ty_political_collective = {
 value = 0
-if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 NOT = { scope:wj_ty_observer = var:wj_ty_target } } value = -60 }
+if = { limit = { exists = var:wj_ty_target var:wj_ty_topic = 11 var:wj_ty_tier = 2 NOT = { scope:wj_ty_observer = var:wj_ty_target } } value = -60 }
 }
 
 WJ_ty_political_collective_fairness = {
 value = 0
-if = { limit = { var:wj_ty_topic = 11 var:wj_ty_tier = 2 NOT = { scope:wj_ty_observer = var:wj_ty_target } scope:wj_ty_observer = { has_trait = just } } value = -15 }
+if = { limit = { exists = var:wj_ty_target var:wj_ty_topic = 11 var:wj_ty_tier = 2 NOT = { scope:wj_ty_observer = var:wj_ty_target } scope:wj_ty_observer = { has_trait = just } } value = -15 }
 }
 
 WJ_ty_political_compassion = {
 value = 0
-if = { limit = { OR = { var:wj_ty_topic = 11 var:wj_ty_topic = 16 } NOT = { scope:wj_ty_observer = var:wj_ty_target } scope:wj_ty_observer = { has_trait = compassionate } } value = -15 if = { limit = { var:wj_ty_topic = 16 } value = -20 } else_if = { limit = { var:wj_ty_tier = 2 } value = -30 } }
+if = { limit = { exists = var:wj_ty_target OR = { var:wj_ty_topic = 11 var:wj_ty_topic = 16 } NOT = { scope:wj_ty_observer = var:wj_ty_target } scope:wj_ty_observer = { has_trait = compassionate } } value = -15 if = { limit = { var:wj_ty_topic = 16 } value = -20 } else_if = { limit = { var:wj_ty_tier = 2 } value = -30 } }
 }
 
-WJ_ty_political_recent = {
-value = 0
-value = WJ_ty_law_recent_resistance
-}
+
 
 WJ_ty_political_power = {
 value = 0
-if = { limit = { var:wj_ty_topic = 6 } value = -10 if = { limit = { var:wj_ty_tier = 1 } multiply = var:wj_ty_jie } else_if = { limit = { var:wj_ty_tier = 2 } value = WJ_ty_dd_added_count multiply = -8 } } else_if = { limit = { var:wj_ty_topic = 7 } value = -30 } if = { limit = { OR = { var:wj_ty_topic = 6 var:wj_ty_topic = 7 } var:wj_ty_emperor = { is_at_war = yes } } subtract = 15 }
+if = { limit = { var:wj_ty_topic = 6 OR = { NOT = { var:wj_ty_tier = 1 } has_variable = wj_ty_jie } } value = -10 if = { limit = { var:wj_ty_tier = 1 } multiply = var:wj_ty_jie } else_if = { limit = { var:wj_ty_tier = 2 } value = WJ_ty_dd_added_count multiply = -8 } } else_if = { limit = { var:wj_ty_topic = 7 } value = -30 } if = { limit = { OR = { var:wj_ty_topic = 6 var:wj_ty_topic = 7 } var:wj_ty_emperor = { is_at_war = yes } } subtract = 15 }
 }
 
 WJ_ty_political_peer = {
@@ -1910,7 +1898,7 @@ if = { limit = { var:wj_ty_topic = 17 } value = -80 } else_if = { limit = { var:
 
 WJ_ty_political_amnesty = {
 value = 0
-if = { limit = { OR = { var:wj_ty_topic = 19 var:wj_ty_topic = 21 } } if = { limit = { scope:wj_ty_observer = { has_trait = compassionate } } add = 25 } if = { limit = { scope:wj_ty_observer = { has_trait = forgiving } } add = 20 } if = { limit = { scope:wj_ty_observer = { has_trait = just } } subtract = 10 } if = { limit = { scope:wj_ty_observer = { has_trait = sadistic } } subtract = 20 } if = { limit = { var:wj_ty_topic = 19 var:wj_ty_emperor = { is_at_war = yes } } add = 10 } if = { limit = { var:wj_ty_topic = 21 NOT = { scope:wj_ty_observer = var:wj_ty_target } } subtract = { value = WJ_ty_target_crime_grade multiply = var:wj_ty_tier multiply = 8 } } }
+if = { limit = { OR = { var:wj_ty_topic = 19 var:wj_ty_topic = 21 } } if = { limit = { scope:wj_ty_observer = { has_trait = compassionate } } add = 25 } if = { limit = { scope:wj_ty_observer = { has_trait = forgiving } } add = 20 } if = { limit = { scope:wj_ty_observer = { has_trait = just } } subtract = 10 } if = { limit = { scope:wj_ty_observer = { has_trait = sadistic } } subtract = 20 } if = { limit = { var:wj_ty_topic = 19 var:wj_ty_emperor = { is_at_war = yes } } add = 10 } if = { limit = { exists = var:wj_ty_target var:wj_ty_topic = 21 NOT = { scope:wj_ty_observer = var:wj_ty_target } } subtract = { value = WJ_ty_target_crime_grade multiply = var:wj_ty_tier multiply = 8 } } }
 }
 
 WJ_ty_political_nine = {
@@ -1941,7 +1929,7 @@ if = { limit = { var:wj_ty_topic = 24 } value = 5 if = { limit = { scope:wj_ty_o
 
 WJ_ty_political_budget_salary = {
 value = 0
-if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 scope:wj_ty_observer = { OR = { is_councillor_of = scope:wj_ty_operator.var:wj_ty_emperor has_court_position = WJ_dasima_court_position has_court_position = favored_minister_court_position has_court_position = chief_eunuch_court_position } } } value = WJ_ty_budget_salary_delta multiply = 0.5 min = -25 max = 25 }
+if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 scope:wj_ty_observer = { OR = { is_councillor_of = scope:wj_ty_score_context.var:wj_ty_emperor has_court_position = WJ_dasima_court_position has_court_position = favored_minister_court_position has_court_position = chief_eunuch_court_position } } } value = WJ_ty_budget_salary_delta multiply = 0.5 min = -25 max = 25 }
 }
 
 WJ_ty_political_budget_military = {
@@ -1951,18 +1939,22 @@ if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 OR = { AND = { exis
 
 WJ_ty_political_budget_ministry = {
 value = 0
-if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 scope:wj_ty_observer = { is_councillor_of = scope:wj_ty_operator.var:wj_ty_emperor } } value = WJ_ty_budget_ministry_delta multiply = 0.3 min = -15 max = 15 }
+if = { limit = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 10 scope:wj_ty_observer = { is_councillor_of = scope:wj_ty_score_context.var:wj_ty_emperor } } value = WJ_ty_budget_ministry_delta multiply = 0.3 min = -15 max = 15 }
 }
 
 WJ_ty_political_law = {
 value = 0
-if = { limit = { var:wj_ty_topic = 8 NOT = { var:wj_ty_law_kind = 3 } NOT = { var:wj_ty_law_kind = 10 } }
+if = { limit = { var:wj_ty_topic = 8 has_variable = wj_ty_law_selected NOT = { var:wj_ty_law_kind = 3 } NOT = { var:wj_ty_law_kind = 10 } }
  if = { limit = { OR = { var:wj_ty_law_kind = 1 var:wj_ty_law_kind = 4 var:wj_ty_law_kind = 5 var:wj_ty_law_kind = 6 var:wj_ty_law_kind = 7 } scope:wj_ty_observer = { WJ_contract_local_official_trigger = yes } } value = WJ_ty_law_step multiply = -10 min = -30 max = 30 }
  else_if = { limit = { var:wj_ty_law_kind = 2 } value = WJ_ty_law_step multiply = 10 if = { limit = { scope:wj_ty_observer = { is_female = no } } multiply = -1 } }
  else_if = { limit = { var:wj_ty_law_kind = 8 } if = { limit = { var:wj_ty_law_selected = flag:candidate_score_merit_law } value = scope:wj_ty_observer.merit_level subtract = 3 multiply = 5 min = -15 max = 15 } else = { value = scope:wj_ty_observer.prestige_level subtract = 2 multiply = 5 min = -15 max = 15 } }
  else_if = { limit = { var:wj_ty_law_kind = 9 scope:wj_ty_observer = { age >= 50 } } value = WJ_ty_law_step multiply = 8 min = -24 max = 24 }
  else_if = { limit = { var:wj_ty_law_kind = 11 exists = scope:wj_ty_observer.culture exists = var:wj_ty_emperor.culture NOT = { scope:wj_ty_observer.culture = var:wj_ty_emperor.culture } } value = WJ_ty_law_step multiply = 15 }
  else_if = { limit = { var:wj_ty_law_kind = 12 scope:wj_ty_observer = { has_trait = compassionate } } value = WJ_ty_law_step multiply = -8 min = -24 max = 24 }
+ else_if = { limit = { var:wj_ty_law_kind = 14 }
+  if = { limit = { scope:wj_ty_observer = { OR = { has_trait = greedy has_trait = lazy has_trait = content } } } value = WJ_ty_law_step multiply = 15 }
+  else_if = { limit = { scope:wj_ty_observer = { OR = { has_trait = just has_trait = diligent has_trait = zealous } } } value = WJ_ty_law_step multiply = -15 }
+ }
  else_if = { limit = { var:wj_ty_law_kind = 13 scope:wj_ty_observer = { hd_guanshang_opinion_subject_trigger = yes } }
   if = { limit = { scope:wj_ty_observer = { has_trait = greedy } } add = { value = WJ_ty_law_step multiply = 20 } }
   if = { limit = { scope:wj_ty_observer = { OR = { has_trait = honest has_trait = temperate } } } add = { value = WJ_ty_law_step multiply = -20 } }
@@ -1996,7 +1988,6 @@ if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_ro
 if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_collective } NOT = { WJ_ty_political_collective = 0 } } add = { value = WJ_ty_political_collective if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_collective } }
 if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_collective_fairness } NOT = { WJ_ty_political_collective_fairness = 0 } } add = { value = WJ_ty_political_collective_fairness if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_collective_fairness } }
 if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_compassion } NOT = { WJ_ty_political_compassion = 0 } } add = { value = WJ_ty_political_compassion if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_compassion } }
-if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_recent } NOT = { WJ_ty_political_recent = 0 } } add = { value = WJ_ty_political_recent if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_recent } }
 if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_power } NOT = { WJ_ty_political_power = 0 } } add = { value = WJ_ty_political_power if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_power } }
 if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_peer } NOT = { WJ_ty_political_peer = 0 } } add = { value = WJ_ty_political_peer if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_peer } }
 if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_row_source = flag:WJ_ty_bd_political_charge } NOT = { WJ_ty_political_charge = 0 } } add = { value = WJ_ty_political_charge if = { limit = { exists = scope:wj_ty_row_absolute scope:wj_ty_row_absolute = 1 } abs = yes } desc = WJ_ty_bd_political_charge } }
@@ -2020,7 +2011,7 @@ if = { limit = { OR = { NOT = { exists = scope:wj_ty_row_source } scope:wj_ty_ro
 
 WJ_ty_described_dd_member = {
 value = 0
-if = { limit = { is_alive = yes NOT = { this = scope:wj_ty_operator.var:wj_ty_target } }
+if = { limit = { is_alive = yes NOT = { this = scope:wj_ty_score_context.var:wj_ty_target } }
  save_temporary_scope_as = wj_ty_subject
  add = { value = 11 save_temporary_value_as = wj_ty_row_current_group value = 0 }
  add = { value = -1 save_temporary_value_as = wj_ty_direction value = WJ_ty_described_social }
@@ -2041,7 +2032,7 @@ WJ_ty_deep_office_skill = {
  value = diplomacy
  if = {
   limit = {
-   scope:wj_ty_operator = {
+   scope:wj_ty_score_context = {
     var:wj_ty_office = 3
    }
   }
@@ -2049,7 +2040,7 @@ WJ_ty_deep_office_skill = {
  }
  else_if = {
   limit = {
-   scope:wj_ty_operator = {
+   scope:wj_ty_score_context = {
     OR = {
      var:wj_ty_office = 4
      var:wj_ty_office = 6
@@ -2061,7 +2052,7 @@ WJ_ty_deep_office_skill = {
  }
  else_if = {
   limit = {
-   scope:wj_ty_operator = {
+   scope:wj_ty_score_context = {
     OR = {
      var:wj_ty_office = 13
      var:wj_ty_office = 16
@@ -2072,7 +2063,7 @@ WJ_ty_deep_office_skill = {
  }
  else_if = {
   limit = {
-   scope:wj_ty_operator = {
+   scope:wj_ty_score_context = {
     OR = {
      var:wj_ty_office = 14
      var:wj_ty_office = 15
@@ -2084,7 +2075,7 @@ WJ_ty_deep_office_skill = {
  multiply = 4
  if = {
   limit = {
-   scope:wj_ty_operator = {
+   scope:wj_ty_score_context = {
     var:wj_ty_office = 9
    }
   }
@@ -2116,3 +2107,24 @@ WJ_ty_deep_skill_gap = {
 }
 
 WJ_ty_dd_list_count = { value = 0 every_in_list = { variable = wj_ty_dd_members add = 1 } }
+
+# Motivation is the impact on the prospective sponsor, before self-vote and lobbying.
+WJ_ty_sponsor_interest = {
+ save_temporary_scope_as = wj_ty_score_context
+ var:wj_ty_proposer = { save_temporary_scope_as = wj_ty_observer }
+ value = WJ_ty_described_impacts
+}
+
+# A group receives one aggregate and one strongest personal interest per observer.
+WJ_ty_prison_impacts = {
+ value = -15
+ if = { limit = { var:wj_ty_prison_heavy >= { value = var:wj_ty_prison_count multiply = 0.5 } } value = 20 }
+ else_if = { limit = { var:wj_ty_prison_convicted >= { value = var:wj_ty_prison_count multiply = 0.5 } } value = 5 }
+ if = { limit = { is_target_in_variable_list = { name = wj_ty_prisoners target = scope:wj_ty_observer } } value = -100 }
+ else_if = { limit = { any_in_list = { variable = wj_ty_prisoners OR = {
+  is_close_family_of = scope:wj_ty_observer is_spouse_of = scope:wj_ty_observer has_relation_best_friend = scope:wj_ty_observer
+ } } } value = -75 }
+ else_if = { limit = { any_in_list = { variable = wj_ty_prisoners has_relation_rival = scope:wj_ty_observer } } add = 30 }
+ if = { limit = { var:wj_ty_tier = 5 } multiply = -1 }
+ min = -100 max = 100
+}

@@ -7,6 +7,7 @@ for(const f of ['WJ_ty_official_matters','WJ_ty_justice','WJ_tianjia_royal','WJ_
  Object.assign(effects,defs('common/scripted_effects/'+f+'_effects.txt'));
  if(f!=='WJ_harem')Object.assign(triggers,defs('common/scripted_triggers/'+f+'_triggers.txt'));
 }
+triggers.WJ_gs_ai_can_seize=defs('common/scripted_triggers/WJ_gs_triggers.txt').WJ_gs_ai_can_seize;
 Object.assign(triggers,defs('common/scripted_triggers/WJ_harem_triggers.txt'),defs('common/scripted_triggers/WJ_qin_succession_triggers.txt'));
 for(const key of ['WJ_has_official_position_trigger','WJ_has_substantive_office_trigger'])triggers[key]=defs('common/scripted_triggers/WJ_han_jin_office_triggers.txt')[key];
 triggers.WJ_ty_manager_seat_filled=defs('common/scripted_triggers/WJ_tingyi_triggers.txt').WJ_ty_manager_seat_filled;
@@ -17,6 +18,7 @@ for(const key of ['hd_holds_any_ministry_title_trigger','hd_is_any_ministry_titl
 effects.governor_resignation_title_transfer_effect=defs('common/scripted_effects/07_dlc_ep3_scripted_effects.txt').governor_resignation_title_transfer_effect;
 for(const key of ['WJ_laamp_eviction_send_effect','WJ_laamp_eviction_accept_effect'])effects[key]=defs('common/scripted_effects/hd_adv_scripted_effects.txt')[key];
 effects.WJ_ty_grant_gratitude=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_grant_gratitude;
+effects.WJ_ty_note_recent=defs('common/scripted_effects/WJ_tingyi_effects.txt').WJ_ty_note_recent;
 effects.WJ_ty_grant_grievance=byName(parse(read('common/scripted_effects/WJ_tingyi_effects.txt'))).WJ_ty_grant_grievance;
 const values={WJ_ty_threshold:defs('common/script_values/WJ_tingyi_values.txt').WJ_ty_threshold};
 values.WJ_ty_crime_grade=defs('common/script_values/WJ_tingyi_attitude_values.txt').WJ_ty_crime_grade;
@@ -68,7 +70,13 @@ r=runner({effects,triggers,values,primitives:{
  tgp_is_any_minister:c=>Boolean(c.minister), WJ_name_office_councillor:c=>Boolean(c.councillor),
  WJ_ty_actual_seat:c=>c.seat===true,
  WJ_ty_new_ai_portfolio:(c,s,n,p)=>c.portfolio===r.resolve(one(n,'SEAT').value,c,s,p),
+ hd_gx_range_valid_trigger:()=>true,
  WJ_ty_heavy_crime:()=>false,
+ WJ_prison_unreserved:c=>!c.reserved,
+ WJ_court_prison_officer_present:c=>!!c['title:e_minister_of_justice']?.holder,
+ WJ_gs_heavy:c=>c.traits.includes('WJ_ty_infamy_6'),
+ WJ_gs_convicted:c=>c.traits.includes('WJ_ty_infamy_6'),
+ opinion:(c,s,n)=>c.rivals?.includes(r.resolve(one(n,'target').value,c,s))||false,
  WJ_ty_close_relation:(c,s,n,p)=>(c.friends||[]).includes(r.resolve(one(n,'OTHER').value,c,s,p)),
  has_relation_rival:(c,s,n,p)=>(c.rivals||[]).includes(r.resolve(n.value,c,s,p)),
  has_trait:(c,s,n)=>c.traits.includes(n.value),
@@ -121,6 +129,12 @@ r=runner({effects,triggers,values,primitives:{
   assert.equal(holder.liege,c);
   assert.equal(one(n,'fire_on_actions').value,'no');
   c['cp:'+position]=holder;
+  return true;
+ }
+ if(n.key==='WJ_gs_file'){
+  // Simulate the subsequent docket dispatch here. Live vote aggregation is tested in tingyi_guoshi.
+  assert.equal(c.vars.wj_ty_proposer,c);
+  r.run(c.vars.wj_ty_topic>=17?'WJ_ty_succession_submit':c.vars.wj_ty_topic===13?'WJ_ty_royal_submit':'WJ_ty_penalty_submit',c,s);
   return true;
  }
  if(n.key==='WJ_ty_new_ai_lobby'){c.lobbyAttempts=(c.lobbyAttempts||0)+1;return true;}
@@ -179,7 +193,7 @@ r=runner({effects,triggers,values,primitives:{
  if(n.key==='add_trait'){if(!c.traits.includes(n.value))c.traits.push(n.value);return true;}
  if(n.key==='remove_trait'){c.traits=c.traits.filter(x=>x!==n.value);return true;}
  if(n.key==='add_character_modifier'){c.modifiers.push(one(n,'modifier').value);return true;}
- if(n.key==='remove_character_modifier'){c.modifiers=c.modifiers.filter(x=>x!==n.value);return true;}
+ if(n.key==='remove_character_modifier'){(c.removed||=[]).push(n.value);c.modifiers=c.modifiers.filter(x=>x!==n.value);return true;}
  if(n.key==='every_held_title'){
   const previous=s.prev;s.prev=c;
   try{for(const title of [...c.titles])if(r.check(one(n,'limit').children,title,s,p))r.execute(n.children.filter(x=>x.key!=='limit'),title,s,p);}
@@ -205,8 +219,8 @@ r=runner({effects,triggers,values,primitives:{
  if(n.key==='remove_short_term_gold'){c.gold-=val();return true;}
  if(['add_gold','add_treasury','add_legitimacy','add_stress','add_tyranny','add_prestige','change_influence','add_prestige_level'].includes(n.key)){const key={add_gold:'gold',add_treasury:'treasury',add_legitimacy:'legitimacy',add_stress:'stress',add_tyranny:'tyranny',add_prestige:'prestige',change_influence:'influence',add_prestige_level:'prestigeLevel'}[n.key];c[key]=(c[key]||0)+val();return true;}
  if(n.key.startsWith('every_')){const previous=s.prev;try{for(const x of [...list(c,n.key)]){s.prev=c;if(r.check(n.children.find(x=>x.key==='limit')?.children||[],x,s,p))r.execute(n.children.filter(x=>x.key!=='limit'),x,s,p);}}finally{s.prev=previous;}return true;}
- if(n.key==='ordered_child'||n.key==='random_child'||n.key==='random_consort'||n.key==='random_vassal_or_below'||n.key==='random_courtier'){
-  const pool=n.key.includes('vassal')?c.vassals||[]:n.key==='random_courtier'?c.courtiers||[]:list(c,n.key);
+ if(n.key==='ordered_child'||n.key==='random_child'||n.key==='random_consort'||n.key==='random_prisoner'||n.key==='random_vassal_or_below'||n.key==='random_courtier'){
+  const pool=n.key==='random_prisoner'?c.prisoners||[]:n.key.includes('vassal')?c.vassals||[]:n.key==='random_courtier'?c.courtiers||[]:list(c,n.key);
   const previous=s.prev;try{for(const x of pool){s.prev=c;if(r.check(n.children.find(x=>x.key==='limit')?.children||[],x,s,p)){r.execute(n.children.filter(x=>!['limit','order_by','max'].includes(x.key)),x,s,p);break;}}}finally{s.prev=previous;}return true;
  }
  if(n.key==='WJ_ty_removal_release_outer'||n.key==='WJ_cx_abolish'){c.nativeRetirement=(c.nativeRetirement||0)+1;s.wj_ty_target.positions=[];delete s.wj_ty_target.councilOwner;s.wj_ty_target.titles=s.wj_ty_target.titles.filter(x=>!x.minister);return true;}
@@ -312,10 +326,13 @@ for(const action of [1,2,3,4]){
 for(const action of [2,4]){const w=world(13,action);w.king.reasons=[];assert(!ready(w),'deposition needs a real crime');run(w);assert(!w.author.notices);}
 for(const mutate of [w=>{w.author.current=false;},w=>{w.target.top_liege=w.target;},w=>{w.target.is_alive=false;},w=>{w.author.vars.wj_ty_memorial=1;}]){const w=world();mutate(w);assert(!ready(w));}
 for(const kind of ['manager','score']){const w=world();w.author[kind]=kind==='manager'?false:0;run(w);assert(!w.target.traits.includes('SanGong_Taizi'));assert.equal(w.author.notices[0],kind==='manager'?'manager_refused':'refused');}
+for(const modifiers of [[],['WJ_maocai_modifier'],['WJ_bizhao_modifier','WJ_xiaolian_modifier']]){
+ const w=world(14);w.target.modifiers=[...modifiers];run(w);assert.deepEqual(w.target.removed||[],modifiers);
+}
 {const w=world(14);run(w);assert.equal(w.target.merit,3000);assert(w.target.modifiers.includes('WJ_ty_disbarred_modifier'));assert(!w.target.modifiers.includes('WJ_xiaolian_modifier'));assert(w.target.localRetired);assert(!w.target.councilOwner);assert.deepEqual(w.author.notices,['granted']);}
 {const w=world(14);w.author.is_ai=true;w.target.positions=['WJ_minister_cheng_xiang'];assert(!ready(w),'AI cannot dismiss a chancellor through disbarment');w.author.is_ai=false;assert(ready(w));}
 {const w=world(14);w.king.reasons=[];assert(!ready(w),'disbarment keeps its crime gate');}
-for(const amount of [100,-20]){const w=world(15);w.target.gold=amount;const a={vars:{},artifact_owner:w.target},protectedA={vars:{artifact_prevent_transfer:1},artifact_owner:w.target},seal={vars:{han_artifact_imperial_seal:1},artifact_owner:w.target};w.target.artifacts=[a,protectedA,seal];run(w);assert.equal(w.king.treasury||0,Math.max(0,amount));assert.equal(w.king.gold,100);assert.equal(w.target.gold,Math.min(0,amount));assert.equal(a.artifact_owner,w.king);assert.equal(protectedA.artifact_owner,w.target);assert.equal(seal.artifact_owner,w.target);assert.deepEqual(w.author.notices,['granted']);}
+for(const amount of [100,-20]){const w=world(15);w.target.gold=amount;const a={vars:{},artifact_owner:w.target},protectedA={vars:{artifact_prevent_transfer:1},artifact_owner:w.target},seal={vars:{han_artifact_imperial_seal:1},artifact_owner:w.target};w.target.artifacts=[a,protectedA,seal];run(w);assert(Object.hasOwn(w.target.vars,'wj_gs_confiscation_done'));assert.equal(w.king.treasury||0,Math.max(0,amount));assert.equal(w.king.gold,100);assert.equal(w.target.gold,Math.min(0,amount));assert.equal(a.artifact_owner,w.king);assert.equal(protectedA.artifact_owner,w.target);assert.equal(seal.artifact_owner,w.target);assert.deepEqual(w.author.notices,['granted']);}
 for(const topic of [15,16]){const w=world(topic);delete w.target.jailer;assert(!ready(w),'public custody required');}
 {const w=world(16);run(w);assert(w.target.is_landless_adventurer);assert.equal(w.target.top_liege,w.target);assert(!w.target.is_imprisoned);assert.equal(w.target.gold,100);assert.deepEqual(w.author.notices,['granted']);}
 {const w=world(16);w.target.dynasty=w.king.dynasty;assert(!ready(w),'royal family exile protection');}
@@ -331,7 +348,7 @@ for(const fails of [false,true]){
 for(const action of [1,2,3,4]){const w=world(13,action),id=action===1?'WJ_royal_install_prince_effect':action===2?'WJ_royal_depose_prince_effect':action===3?'WJ_harem_crown_effect':'WJ_harem_depose_effect';w.s.taizi=w.s.huanghou=w.target;r.run(id,w.king,w.s);assert(!w.king.events);}
 // Real numeric and portfolio definitions, not a second table in the implementation.
 for(const [topic,action,threshold]of [[13,1,650],[13,2,750],[13,3,650],[13,4,750],[14,1,750],[15,1,750],[16,1,750]]){const w=world(topic,action);assert.equal(r.number(values.WJ_ty_threshold,w.author,w.s),threshold);assert.equal(r.number(values.WJ_ty_manager_index,w.author,w.s),topic===14?2:topic>=15?4:5);}
-for(const action of [1,2,3,4]){const w=world(13,action);w.author.is_ai=true;w.author.seat=true;w.author.portfolio=5;w.author.vars.wj_ty_new_ai=1;r.run('WJ_ty_royal_ai_consider',w.author,w.s);assert.deepEqual(w.author.notices,['granted'],'AI selects and dispatches royal action '+action);assert(w.author.lobbyAttempts>0);assert(w.author.closed);}
+for(const action of [1,2,3,4]){const w=world(13,action);w.author.is_ai=true;w.author.seat=true;w.author.portfolio=5;w.author.vars.wj_ty_new_ai=1;w.author.rivals=[w.target];r.run('WJ_ty_royal_ai_consider',w.author,w.s);assert.deepEqual(w.author.notices,['granted'],'AI selects and dispatches royal action '+action);assert(w.author.lobbyAttempts>0);assert(w.author.closed);}
 for(const [action,choose] of [[1,'WJ_ty_royal_ai_choose_heir'],[3,'WJ_ty_royal_ai_choose_empress']]){
  const w=world(13,action);Object.assign(w.author,{is_ai:true,seat:true,portfolio:5,score:250});
  r.run('WJ_ty_royal_ai_fill',w.author,w.s,{CHOOSE:choose});
@@ -343,7 +360,7 @@ for(const [action,choose] of [[1,'WJ_ty_royal_ai_choose_heir'],[3,'WJ_ty_royal_a
   assert(!refused.target.traits.includes(grantedTrait));assert(refused.author.closed);
  }
 }
-for(const topic of [14,15,16]){const w=world(topic);w.author.is_ai=true;w.author.seat=true;w.author.portfolio=topic===14?2:4;w.author.vars.wj_ty_new_ai=1;w.target.rivals=[w.author];w.king.vassals=[w.target];r.run('WJ_ty_penalty_ai_consider',w.author,w.s,{TOPIC:topic,SEAT:w.author.portfolio});assert.deepEqual(w.author.notices,['granted'],'AI selects and dispatches penalty '+topic);assert(w.author.closed);}
+for(const topic of [14,15,16]){const w=world(topic);w.author.is_ai=true;w.author.seat=true;w.author.portfolio=topic===14?2:4;w.author.vars.wj_ty_new_ai=1;w.target.rivals=[w.author];w.target.traits.push('WJ_ty_infamy_6');w.author.rivals=[w.target];w.king.banishReasons=[w.target];w.king.vassals=topic===14?[w.target]:[];w.justice.prisoners=topic===14?[]:[w.target];r.run('WJ_ty_penalty_ai_consider',w.author,w.s,{TOPIC:topic,SEAT:w.author.portfolio});assert.deepEqual(w.author.notices,['granted'],'AI selects and dispatches penalty '+topic);assert(w.author.closed);}
 {const w=world();w.author.is_ai=true;w.author.seat=true;w.author.portfolio=4;w.author.vars.wj_ty_new_ai=1;r.run('WJ_ty_royal_ai_consider',w.author,w.s);assert(!w.author.notices,'a non-supervising ordinary seat does not consider royal matters');}
 for(const f of ['common/scripted_effects/WJ_ty_official_matters_effects.txt','common/scripted_effects/WJ_ty_justice_effects.txt','common/scripted_triggers/WJ_ty_official_matters_triggers.txt','common/scripted_triggers/WJ_ty_justice_triggers.txt'])parse(read(f));
 console.log('PASS royal four actions, actual emperor/family, source authorization, true-start exception, actual consequences/no duplicate fee, disbar/native office exits, confiscation/debt/protected artifacts, custody/exile, refusal/revalidation and thresholds. Native engine rendering, title creation and natural AI timing NOT_RUN.');

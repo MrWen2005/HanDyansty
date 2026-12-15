@@ -2,6 +2,7 @@
 # Reuse vanilla refusal. Preserve an existing long-term refusal; a new contract supersedes
 # a short appointment timeout so that expiry cannot create a gap before the next pulse.
 hd_special_military_contract_reconcile_effect = {
+	WJ_sili_holder_name_changed = yes
 	if = {
 		limit = { hd_special_military_contract_active_trigger = yes }
 		if = {

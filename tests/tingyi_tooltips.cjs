@@ -5,7 +5,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {read,parse,byName,one,runner}=require('./helpers/ck3_effect_harness');
 const defs=file=>byName(parse(read(file)));
-// Follow the validation displayed by BuildTooltip, including indirect shared triggers.
+// Follow the validation displayed by BuildTooltip and IsValidTooltip, including indirect shared triggers.
 function checkDisabledConditions(){
  const load=(folder,ext)=>fs.readdirSync(path.join(__dirname,'..',folder))
   .filter(file=>file.endsWith(ext)).map(file=>folder+'/'+file);
@@ -14,8 +14,8 @@ function checkDisabledConditions(){
  const guards=Object.assign({},...load('common/scripted_triggers','.txt').map(defs));
  const shown=new Set();
  for(const screen of screens){
-  for(const expr of read(screen).matchAll(/"[^"\n]*\.BuildTooltip\([^"\n]*"/g)){
-   for(const m of expr[0].matchAll(/'((?:WJ_ty_|WJ_mem_|WJ_tingyi_)[^']+)'/g)){
+  for(const expr of read(screen).matchAll(/"[^"\n]*\.(?:BuildTooltip|IsValidTooltip)\([^"\n]*"/g)){
+   for(const m of expr[0].matchAll(/'((?:WJ_gs_|WJ_ty_|WJ_mem_|WJ_tingyi_)[^']+)'/g)){
     if(guis[m[1]])shown.add(m[1]);
    }
   }
@@ -44,6 +44,7 @@ function checkDisabledConditions(){
    }
   }
  }
+ assert(shown.has('WJ_ty_gui_budget_store') && shown.has('WJ_gs_consequences'));
  assert(shown.has('WJ_ty_gui_confirm')&&shown.has('WJ_ty_gui_memorial_confirm')&&shown.has('WJ_ty_gui_law_kind_4'));
  for(const name of shown) for(const n of guis[name].children.filter(n=>n.key==='is_valid'))walk(n.children,name);
  console.log('PASS: '+shown.size+' tooltip bindings do not expose raw CK3 control predicates.');
@@ -54,6 +55,7 @@ if(process.argv.includes('--disabled-conditions')){
 }
 checkDisabledConditions();
 const values=defs('common/script_values/WJ_tingyi_values.txt');
+values.WJ_ty_manager_index=defs('common/script_values/WJ_ty_new_matters_values.txt').WJ_ty_manager_index;
 const lobbyModifiers=defs('common/modifiers/WJ_tingyi_modifiers.txt');
 const fixedAgreements=new Map();
 // Deliberately isolate presentation/weights from the independently tested attitude model.
@@ -61,7 +63,7 @@ for(let i=0;i<7;i++)values['WJ_ty_agreement_'+i]=()=>fixedAgreements.get(i)??0;
 const setAgreement=(seat,value)=>fixedAgreements.set(seat,value);
 const selectors={...defs('common/customizable_localization/WJ_ty_seated_master.txt'),...defs('common/customizable_localization/WJ_merit_flavor_loc.txt'),...defs('common/customizable_localization/WJ_tingyi_tooltips.txt'),WJ_PeerRank:defs('common/customizable_localization/WJ_peerage_names.txt').WJ_PeerRank};
 const triggers={...defs('common/scripted_triggers/WJ_tingyi_triggers.txt'),...defs('common/scripted_triggers/WJ_tingyi_appointment_triggers.txt'),...defs('common/scripted_triggers/WJ_han_jin_office_triggers.txt')};
-const text=read('localization/simp_chinese/WJ_tingyi_l_simp_chinese.yml')+'\n'+read('localization/simp_chinese/WJ_ty_memorial_scores_l_simp_chinese.yml'),loc={};
+const text=read('localization/simp_chinese/concepts/WJ_concepts_l_simp_chinese.yml')+'\n'+read('localization/simp_chinese/WJ_tingyi_l_simp_chinese.yml')+'\n'+read('localization/simp_chinese/WJ_ty_memorial_scores_l_simp_chinese.yml'),loc={};
 for(const line of (text+'\n'+read('localization/simp_chinese/mechanisms/WJ_office_and_assessment_l_simp_chinese.yml')+'\n'+read('localization/simp_chinese/custom_localization/WJ_names_l_simp_chinese.yml').split(/\r?\n/).filter(line=>/^ WJ_peer_rank_[1-5]:/.test(line)).join('\n')).split(/\r?\n/)){
  const m=/^\s+(\w+):\d*\s+(".*")\s*$/.exec(line);if(!m)continue;
  assert(!Object.hasOwn(loc,m[1]),'Duplicate localization '+m[1]);loc[m[1]]=JSON.parse(m[2]);
@@ -160,18 +162,20 @@ function render(key,character=player){
   const concept=/^Concept\('([^']+)',\s*(.+)\)\|E$/.exec(expr);
   if(concept)expr=concept[2];
   if(expr==='diplomacy|E')return nativeDiplomacy;
-  if(/^\w+\|E$/.test(expr))return expr.slice(0,-2);
+  if(/^\w+\|E$/.test(expr))return key.startsWith('WJ_ty_row_')||key.startsWith('WJ_ty_bd_') ? loc['game_concept_'+expr.slice(0,-2)]??expr.slice(0,-2) : expr.slice(0,-2);
   expr=expr.replace(/\|L$/,'');
   const format=/\|([=+]*([012])(%?))$/.exec(expr);if(format)expr=expr.slice(0,format.index);
   const value=vm.runInNewContext(expr,{
    GetModifier:key=>{assert(lobbyModifiers[key],'Missing actual modifier '+key);return {GetNameWithTooltip:render(key,character)};},
    GetCourtPositionType:key=>({GetName:({WJ_dasima_court_position:'大司马',favored_minister_court_position:'侍中',chief_eunuch_court_position:'中常侍'})[key]||assert.fail('Unknown court position '+key)}),
-   TopScope:{GetValue:key=>{assert.equal(key,'wj_ty_row_group');return uiGroup;},sCharacter:key=>{assert(['wj_ty_detail_subject','wj_ty_observer'].includes(key));return wrap(uiSubject);},ScriptValue:key=>{assert.equal(key,'WJ_ty_row_mode');return uiMode;}},
-   Scope:{CourtPositionType:{GetName:uiPost},Trait:{GetName:()=>uiTrait}},
+   TopScope:{GetValue:key=>{assert.equal(key,'wj_ty_row_group');return uiGroup;},sCharacter:key=>{assert(['wj_ty_detail_subject','wj_ty_observer'].includes(key));return wrap(uiSubject);},ScriptValue:key=>{assert.equal(key,'WJ_ty_display_row_mode');return uiMode;}},
+   Scope:{...wrap(player).MakeScope,CourtPositionType:{GetName:uiPost},Trait:{GetName:()=>uiTrait}},
    GetPrestigeLevelName:()=> '高贵之人',GetPietyLevelName:()=> '虔诚',
    GetPlayer:wrap(player),Character:wrap(character),Localize:k=>render(k,character),SelectLocalization:(yes,a,b)=>yes?render(a,character):(b?render(b,character):''),
    ObjectsEqual:(a,b)=>a.entity===b.entity,Select_CString:(yes,a,b)=>yes?a:b,Not:x=>!x,And:(a,b)=>a&&b,Or:(a,b)=>a||b,
    EqualTo_CFixedPoint:(a,b)=>a===Number(b.replace('(CFixedPoint)','')),
+   GreaterThan_CFixedPoint:(a,b)=>a>Number(b.replace('(CFixedPoint)','')),
+   LessThan_CFixedPoint:(a,b)=>a<Number(b.replace('(CFixedPoint)','')),
    GreaterThanOrEqualTo_CFixedPoint:(a,b)=>a>=Number(b.replace('(CFixedPoint)','')),
    LessThanOrEqualTo_CFixedPoint:(a,b)=>a<=Number(b.replace('(CFixedPoint)','')),
   });
@@ -196,7 +200,7 @@ assert(!gui.includes('GetScriptValueBreakdown('),'A nested native tree must not 
 // 1.21 rejects rebinding TopScope from itself. Score and zero filtering share each source projection.
 const projectedScores=[...display.matchAll(/blockoverride "row_score" \{ text = "\[([^"\r\n]+)\.ScriptValue\('WJ_ty_row_value'\)\|=\+2\]"/g)].map(m=>m[1]);
 const projectedVisibility=[...display.matchAll(/blockoverride "row_visible" \{ visible = "\[Not\(EqualTo_CFixedPoint\(([^"\r\n]+)\.ScriptValue\('WJ_ty_row_value'\), '\(CFixedPoint\)0'\)\)\]"/g)].map(m=>m[1]);
-assert.equal(projectedScores.length,91);assert.deepEqual(projectedScores,projectedVisibility);
+assert.equal(projectedScores.length,119);assert.deepEqual(projectedScores,projectedVisibility);
 assert(!/datacontext = "\[TopScope\.AddScope/.test(display));
 assert(!display.includes('scrollarea'),'Opinion tooltip follows content height, without a fixed-height scroll viewport');
 assert(display.includes('margin = { 8 8 }')&&display.includes('spacing = 2'));
@@ -210,7 +214,7 @@ const rowType=flat(uiTree).find(n=>n.key==='WJ_ty_attitude_row'&&n.children?.len
 assert.equal(one(rowType,'layoutpolicy_horizontal').value,'expanding');assert(rowType.children.some(n=>n.key==='expand'));
 for(const label of rowType.children.filter(n=>n.key==='text_single'))assert.equal(one(label,'align').value,'left|nobaseline');
 const socialType=flat(uiTree).find(n=>n.key==='WJ_ty_social_rows'&&n.children?.length);assert.equal(one(socialType,'layoutpolicy_horizontal').value,'expanding');
-const normalBody=flat(uiTree).find(n=>n.key==='vbox'&&n.children?.some(c=>c.key==='visible'&&c.value?.includes("EqualTo_CFixedPoint(TopScope.ScriptValue('WJ_ty_row_mode')")));
+const normalBody=flat(uiTree).find(n=>n.key==='vbox'&&n.children?.some(c=>c.key==='visible'&&c.value?.includes("EqualTo_CFixedPoint(TopScope.ScriptValue('WJ_ty_display_row_mode')")));
 assert.equal(one(normalBody,'layoutpolicy_horizontal').value,'expanding');
 const forcedLabel=flat(uiTree).find(n=>n.children?.some(c=>c.key==='text'&&c.value==='WJ_ty_row_forced'));assert.equal(one(forcedLabel,'align').value,'left|nobaseline');
 assert(!display.includes('WJ_ty_attitude_total')&&!display.includes('WJ_ty_bd_total'),'No duplicate total beneath the single summary');
@@ -227,18 +231,18 @@ for(let seat=0;seat<7;seat++){
  }
  assert(loc['WJ_ty_attitude_label_'+seat].includes("ScriptValue('WJ_ty_agreement_"+seat+"')|=+2"));cases++;
 }
-assert.equal((display.match(/WJ_ty_social_rows = \{\}/g)||[]).length,7,'Shared social rows; a swap return does not repeat personal factors');
+assert.equal((display.match(/WJ_ty_social_rows = \{\}/g)||[]).length,9,'Shared social rows; a swap return does not repeat personal factors');
 const sections=flat(uiTree).filter(n=>n.children?.some(c=>c.key==='datacontext'&&c.value?.includes("AddScope('wj_ty_row_section'")));
 assert.equal(sections.length,2,'Exactly proposer and issue sections');
 for(const [i,section]of sections.entries()){
  const prefix=i===0?'proposer':'issue';
  assert(section.children.some(n=>n.key==='block_'+prefix+'_visible'),'Cancellation-aware visibility is bound separately for each seat');
  assert(flat(section).some(n=>n.key==='block_'+prefix+'_summary'),'Clean root-scope subtotal is bound separately for each seat');
- const heading=section.children.find(n=>n.key==='hbox');
+ const heading=section.children.find(n=>n.key==='hbox'&&n.children.some(c=>c.key==='text_single'));
  assert(heading.children.some(n=>n.key==='background'),'Each subtotal has a native heading background');
  for(const node of heading.children.filter(n=>n.key==='text_single'))assert.equal(one(node,'using').value,'Font_Size_Medium','Group headings must differ visibly from small item text');
 }
-assert(sections[1].children.some(n=>n.key==='divider_light'),'Visible separator between proposer and issue');
+assert(flat(sections[1]).some(n=>n.key==='divider_light'),'Visible separator between proposer and issue');
 assert(loc.WJ_ty_row_opinion.includes("Concept('wj_ty_opinion'"));
 assert(loc.WJ_ty_row_diplomacy.includes('[diplomacy|E]'));
 assert(loc.WJ_ty_row_merit.includes("Concept('merit'"));
@@ -280,16 +284,16 @@ for(const name of ['被撤者甲','原任乙','拟任丙','你']){
 }
 uiSubject.is_female=true;assert.equal(render('WJ_ty_row_relation_parent'),'母亲：');cases++;
 uiSubject=setup().member;uiSubject.puppeteer=player.vars.wj_ty_seat_3;
-for(const [mode,cause]of [[1,'席位空缺：#P +100#!'],[2,'是提议者本人：#P +100#!'],[4,uiSubject.name+'是'+uiSubject.puppeteer.name+'的puppet，态度随其同步'],[5,'身在狱中，以缺席计：#P +100#!'],[6,'受hook所制，本议至少支持：#P +25#!']]){uiMode=mode;assert.equal(render('WJ_ty_row_forced'),cause);cases++;}
+for(const [mode,cause]of [[1,'未列席：#P +100#!'],[2,'是提议者本人：#P +100#!'],[4,uiSubject.name+'是'+uiSubject.puppeteer.name+'的puppet，态度随其同步'],[5,'身在狱中，以缺席计：#P +100#!'],[6,'受hook所制，本议至少支持：#P +25#!']]){uiMode=mode;assert.equal(render('WJ_ty_row_forced'),cause);cases++;}
 uiMode=0;
 assert.equal(flat(uiTree).filter(n=>n.key==='WJ_ty_attitude_row'&&flat(n).some(c=>c.key==='text'&&c.value?.includes("MakeScopeFlag('WJ_ty_bd_support')"))).length,1,'Single paid-support row; its visibility and score read the same projection');
 assert(!display.includes('text = WJ_ty_lobby_heading'),'No repeated heading above the single total');
 assert.equal(render('WJ_ty_row_support'),'换取支持：');assert(loc.WJ_ty_row_controlled.includes('[puppet|E]'));assert(render('WJ_ty_row_controlled').includes(player.vars.wj_ty_proposer.name));
 assert.equal(loc.WJ_ty_lobby_confirm,'换取支持');assert(loc.WJ_ty_lobby_target.startsWith('换取支持'));
-assert(!loc.WJ_ty_lobby_note.includes('一年'));assert(loc.WJ_ty_chip_prestige.includes('言语威胁'));assert(!text.includes('许以声援'));
+assert(!loc.WJ_ty_lobby_note.includes('一年'));assert(loc.WJ_ty_chip_prestige.includes('威望 150'));assert(!text.includes('许以声援'));
 function visibleInMode(node,mode){
  const expression=JSON.parse(one(node,'visible').value).slice(1,-1);
- return vm.runInNewContext(expression,{TopScope:{ScriptValue:key=>{assert.equal(key,'WJ_ty_row_mode');return mode;}},Not:x=>!x,And:(a,b)=>a&&b,Or:(a,b)=>a||b,EqualTo_CFixedPoint:(a,b)=>a===Number(b.replace('(CFixedPoint)',''))});
+ return vm.runInNewContext(expression,{TopScope:{ScriptValue:key=>{assert.equal(key,'WJ_ty_display_row_mode');return mode;}},Not:x=>!x,And:(a,b)=>a&&b,Or:(a,b)=>a||b,EqualTo_CFixedPoint:(a,b)=>a===Number(b.replace('(CFixedPoint)',''))});
 }
 for(const mode of [0,1,2,3,4,5,6]){assert.equal(visibleInMode(normalBody,mode),mode===0||mode===3);assert.equal(visibleInMode(forcedLabel,mode),mode!==0&&mode!==3);cases++;}
 // Contribution breakdown: read the actual tooltip and reconcile each displayed
@@ -372,6 +376,14 @@ for(const stance of [-1,-0.5,0,0.5,1]){
  assert.equal(sum,number('WJ_ty_total'));assert(shown.includes('wj_ty_total：'+(sum>0?'+':'')+sum));
  assert.equal(shown.split('wj_ty_total：').length-1,1);assert(!shown.includes('军权额外贡献'));cases++;
 }
+{
+ const w=setup();player.vars.wj_ty_topic=24;
+ assert(!render('WJ_ty_score_tt').includes('wj_ty_political_recent'));
+ w.emperor.flags=['wj_ty_recent_era'];
+ const shown=render('WJ_ty_score_tt');
+ assert.equal((shown.match(/wj_ty_political_recent：-150/g)||[]).length,1,shown);
+ assert.equal(number('WJ_ty_total_before_recent')-number('WJ_ty_total'),150);
+}
 // Result prose is only an object heading. Actual office/title changes are GUI
 // rows driven by the selected live snapshots, never a fixed all-removal sentence.
 {
@@ -409,26 +421,27 @@ for(const stance of [-1,-0.5,0,0.5,1]){
  assert.equal(render('WJ_ty_appointment_summary'),loc.WJ_ty_transfer_summary);cases++;
 }
 const removalGui=read('gui/WJ_tingyi.gui').split('name = "WJ_ty_dismiss_pane"')[1].split('name = "WJ_ty_lobby_pane"')[0];
-assert(removalGui.includes("GetList('wj_ty_selected_court_positions')"));
-assert(!removalGui.includes('button_checkbox'));
 assert(removalGui.includes("GetScriptedGui('WJ_ty_gui_removal_result').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)"));
-assert(removalGui.includes('datacontext = "[Scope.CourtPositionType]"'));
-assert(removalGui.includes("CourtPositionType.CalcTriggeredNameNoTooltip(GetPlayer.MakeScope.Var('wj_ty_emperor').Char)"));
-assert(!removalGui.includes('GetEmployedCourtPositions')&&!removalGui.includes('WJ_ty_gui_removal_post_included'),'display must not recollect and refilter the successful execution set');
-assert(!removalGui.includes('text = WJ_ty_effect_remove_'),'Actual effect descriptions replace hand-written removal rows');
+assert(!removalGui.includes('GetEmployedCourtPositions')&&!removalGui.includes('WJ_ty_gui_removal_post_included'));
+const removal=defs('common/scripted_effects/WJ_tingyi_removal_effects.txt');
 const resultGui=defs('common/scripted_guis/WJ_tingyi_removal_guis.txt').WJ_ty_gui_removal_result;
 const tooltipOnly=one(resultGui,'effect');
-assert.equal(tooltipOnly.children.length,1);assert.equal(tooltipOnly.children[0].key,'show_as_tooltip');
-const calls=[];walk(tooltipOnly,n=>calls.push(n.key));
-assert(calls.includes('WJ_ty_removal_apply'),'Descriptions and actual edict use the same operation dispatch');
-assert(calls.includes('tgp_step_down_title_recipient_tooltip_effect'),'Local details must use the existing native description helper');
-assert(!calls.some(k=>['custom_tooltip','custom_description','every_in_list'].includes(k)),'No hand-written local result loop or prose wrapper');
-assert(!text.includes('WJ_ty_local_result_'),'Delete the superseded local result prose');
-assert(!calls.some(k=>['WJ_ty_removal_commit','WJ_ty_commit','set_variable'].includes(k)),'Viewing a result cannot consume a draft or execute an edict');
+assert.deepEqual(tooltipOnly.children.map(x=>x.key),['show_as_tooltip']);
+const calls=flat(tooltipOnly).map(x=>x.key);
+assert(calls.includes('WJ_ty_removal_preview_lines'));
+const preview=flat(removal.WJ_ty_removal_preview_lines);
+assert(preview.some(n=>n.key==='WJ_ty_removal_apply'));
+assert(preview.some(n=>n.key==='tgp_step_down_title_recipient_tooltip_effect'));
+assert(preview.some(n=>n.value==='WJ_ty_preview_office_loss'));
+assert(flat(removal.WJ_ty_removal_apply).some(n=>n.key==='WJ_ty_selected_posts_revoke'));
+assert(flat(removal.WJ_ty_selected_posts_revoke).some(n=>n.value==='wj_ty_selected_court_positions'));
+assert(![...calls,...preview.map(n=>n.key)].some(k=>['WJ_ty_removal_commit','WJ_ty_commit','set_variable'].includes(k)),'No edict or draft mutation from the shared preview');
 const release=defs('common/scripted_effects/WJ_tingyi_appointment_effects.txt').WJ_ty_appointment_release_ministry;
 const preTitle=one(one(release,'if'),'show_as_tooltip');
 assert(preTitle,'A post-fire-only guard cannot describe title loss before the dismissal');
-let reviewedTitle=false;walk(preTitle,n=>{if(n.key==='destroy_title'){assert.equal(n.value,'title:$TITLE$');reviewedTitle=true;}});assert(reviewedTitle);
+assert(flat(preTitle).some(n=>n.key==='title:$TITLE$'));
+assert(flat(preTitle).some(n=>n.value==='WJ_ty_preview_ministry_departure'));
+assert(!flat(preTitle).some(n=>n.key==='destroy_title'));
 assert(!removalGui.includes("GetList('wj_ty_removal_fiefs')"),'Private fiefs are no longer removed through this item');
 assert(!removalGui.includes('WJ_ty_gui_removal_peerage'),'Peerage revocation has its separate item');
 assert(!loc.WJ_ty_target_name.includes('NoTooltip'),'Selected character name must remain a real character link');
@@ -449,8 +462,8 @@ for(const topic of [1,2])for(const selected of [1,2,3])for(const hovered of [1,2
  assert(shown.includes('wj_ty_threshold：#V '+threshold+'#!'),shown);
  assert.equal(shown.split('wj_ty_threshold：').length-1,1,shown);
  assert(lines.slice(1).every(line=>line.startsWith('• ')),shown);
- assert(shown.includes('主管：侍中，须在任'),shown);
- assert(shown.includes(proposer==='member'?'主管态度：#P 至少支持#!':'主管态度：至少中立'),shown);
+ assert(shown.includes('主议：侍中，须在任'),shown);
+ assert(shown.includes(proposer==='member'?'主议者态度：#P 至少支持#!':'主议者态度：至少中立'),shown);
  assert(shown.includes('本朝在世人物')&&shown.includes('选定对象与档位后确认'),shown);
  assert(!/三档分别|400[／/]600|600[／/]700/.test(shown),shown);
  if(topic===2){
@@ -477,8 +490,7 @@ assert.equal(number('WJ_ty_agreement_2'),51.8);
 // Preview vs actual settlement branch. Eligibility/GUI/events are outside this
 // fixture; run the existing reward branch itself, with native effect primitives.
 const runtimeEffects=defs('common/scripted_effects/WJ_tingyi_effects.txt');
-const commit=one(one(runtimeEffects.WJ_ty_commit,'else'),'if');
-const rewardBranch=topic=>commit.children.find(n=>['if','else_if'].includes(n.key)&&one(n,'limit').children.length===1&&one(n,'limit').children.some(x=>x.key==='var:wj_ty_topic'&&x.value===String(topic)));
+const rewardBranch=topic=>flat(runtimeEffects.WJ_ty_commit).find(n=>['if','else_if'].includes(n.key)&&one(n,'limit').children.length===1&&one(n,'limit').children.some(x=>x.key==='var:wj_ty_topic'&&x.value===String(topic)));
 const topicGuis=defs('common/scripted_guis/WJ_tingyi_guis.txt');
 for(const [id,label,wrong,effect]of [[1,'拔擢','赏赐','change_merit'],[2,'赏赐','拔擢','add_gold']]){
  setup();const effectNode=one(topicGuis['WJ_ty_gui_topic_'+id],'effect');
@@ -585,7 +597,7 @@ for(const [suffix,configure]of [
 }
 // Every new concept is real; signed arithmetic uses native positive/negative formatting.
 const native=process.env.CK3_NATIVE||'E:/SteamLibrary/steamapps/common/Crusader Kings III/game';
-const conceptText=['00_game_concepts.txt','pam_game_concepts.txt','tgp_game_concepts.txt','04_ep2_game_concepts.txt'].map(f=>fs.readFileSync(path.join(native,'common/game_concepts',f),'utf8')).join('\n')+read('common/game_concepts/WJ_tingyi_concepts.txt')+read('common/game_concepts/WJ_mingwang_game_concepts.txt')+read('common/game_concepts/WJ_peerage_concepts.txt');
+const conceptText=['00_game_concepts.txt','pam_game_concepts.txt','tgp_game_concepts.txt','04_ep2_game_concepts.txt'].map(f=>fs.readFileSync(path.join(native,'common/game_concepts',f),'utf8')).join('\n')+fs.readdirSync(path.join(__dirname,'../common/game_concepts')).filter(f=>/^WJ_.*[.]txt$/.test(f)).map(f=>read('common/game_concepts/'+f).replace(/^\uFEFF/,'')).join('\n');
 const concepts=new Set();
 for(const definition of parse(conceptText).children){
  concepts.add(definition.key);
@@ -595,7 +607,7 @@ for(const definition of parse(conceptText).children){
  for(const m of value.matchAll(/\[(?:Concept\('([^']+)',[^\]]+|([a-zA-Z_]\w*)\|E)\]/g)){
   const concept=m[1]||m[2];assert(concepts.has(concept),key+': missing concept '+concept);
  }
- for(const m of value.matchAll(/ScriptValue\('([^']+)'\)\|([^\]]+)/g))assert(m[2].includes('=+')||(/^WJ_ty_tt_(treasury|private)_payment$/.test(key)&&value.includes('#N −[')),key+': missing red/green signed format');
+ for(const m of value.matchAll(/ScriptValue\('([^']+)'\)\|([^\]]+)/g))assert(m[2].includes('=+')||(key==='WJ_ty_tt_merit_cap_increase'&&value.includes('#P +['))||(/^WJ_ty_tt_(treasury|private)_payment$/.test(key)&&value.includes('#N −[')),key+': missing red/green signed format');
 }
 assert.equal(text.charCodeAt(0),0xFEFF,'Chinese localization keeps its UTF-8 BOM');
 console.log('PASS: '+cases+' tooltip scenarios; explicit typed source bindings, dynamic labels and zero gates checked; production weight, contribution, reward settlement and actual result objects retained. Attitude execution is covered separately; CK3 rendering remains unverified.');
@@ -603,6 +615,8 @@ console.log('PASS: '+cases+' tooltip scenarios; explicit typed source bindings, 
 // Regression: a type cannot obtain its Character from a TopScope supplied by its own instance.
 const tooltipType=flat(uiTree).find(n=>n.key==='WJ_ty_attitude_breakdown_tooltip');
 assert(!tooltipType.children.some(n=>n.key==='datacontext'),'tooltip root takes Character from the seat instance');
-const tooltipBody=tooltipType.children.find(n=>n.key==='vbox');
+const agendaBody=one(tooltipType,'vbox');
+assert.equal(JSON.parse(one(one(agendaBody,'block_agenda_scope'),'datacontext').value),'[GetPlayer.MakeScope]');
+const tooltipBody=one(agendaBody,'vbox');
 assert.equal(JSON.parse(one(tooltipBody,'datacontext').value),"[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('wj_ty_observer', Character.MakeScope)]");
 console.log('PASS: seven explicit seat Character contexts; proposal TopScope is built in a separate child, not rebound on the same widget. Native rendering still requires game verification.');
