@@ -25,6 +25,16 @@ types HdPeaceRouting {
 				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('war', WarOverviewWindow.GetWar.MakeScope).End)]"
 				tooltip = "hd_peace_scripted_settle_tt"
 			}
+			# 2026-12-16 boki: ordinary annexation (hd_dc_tunbing_cb without hd_tb_kind), attacker at 100 war score may force full annexation instead of a treaty.
+			button_standard = {
+				text = "hd_tb_forced_annex"
+				size = { 400 42 }
+				datacontext = "[GetScriptedGui('hd_tb_forced_annex_gui')]"
+				visible = "[ScriptedGui.IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('war', WarOverviewWindow.GetWar.MakeScope).End)]"
+				enabled = "[ScriptedGui.IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('war', WarOverviewWindow.GetWar.MakeScope).End)]"
+				onclick = "[ScriptedGui.Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('war', WarOverviewWindow.GetWar.MakeScope).End)]"
+				tooltip = "hd_tb_forced_annex_tt"
+			}
 		}
 	}
 	type hd_peace_objective_controls = vbox {

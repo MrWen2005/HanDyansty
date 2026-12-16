@@ -187,3 +187,49 @@ hd_tb_absorb_vassals_effect = {
 	debug_log = "HD_TB ABSORB_VASSALS done"
 	debug_log_scopes = yes
 }
+
+# 2026-12-16 boki：普通吞并（hd_tb_ordinary_annex_war_trigger）攻方战分满 100 时强制吞并（全取守方）。Scope：战争
+# 入口：玩家攻方点战争窗口里的「强制吞并」按钮（hd_tb_forced_annex_gui）；电脑攻方由月度监视器 hd_peace.0400 直接调用。
+# 借原版投降的标记 hd_peace_vanilla_surrender 走 CB on_victory 的默认分支（全取守方头衔与直属封臣、发胜利威望奖励）。
+# 主守方已不是宣战时的对手（hd_tb_ordinary_defender_changed_trigger）时改为作废，绝不吞新主君。
+hd_tb_forced_annex_effect = {
+	if = {
+		limit = {
+			hd_tb_ordinary_annex_war_trigger = yes
+			NOT = { has_variable = hd_peace_resolution_started }
+		}
+		if = {
+			limit = { hd_tb_ordinary_defender_changed_trigger = yes }
+			end_war = invalidated
+		}
+		else = {
+			set_variable = { name = hd_peace_resolution_started value = 1 }
+			set_variable = { name = hd_peace_vanilla_surrender value = 1 }
+			debug_log = "HD_TUNBING FORCED_ANNEX"
+			debug_log_scopes = yes
+			end_war = attacker
+		}
+	}
+}
+
+# 2026-12-16 boki：普通吞并的原守方死后，把记录的原守方改成接战的继承人（合法继承不作废）。Scope：战争
+# 待定标记由 on_death（hd_peace_on_leader_death）挂上；次日 hd_peace.0404 调用，月度监视器兜底。
+# 此刻主守方无地或非独立则不改记，战争随即按 hd_tb_ordinary_defender_changed_trigger 作废。
+# 旧档没有记录的普通吞并战，也在这里补记当时的主守方（兜底，见 hd_tb_ordinary_defender_changed_trigger 注释）
+hd_tb_rebind_defender_effect = {
+	if = {
+		limit = { hd_tb_ordinary_annex_war_trigger = yes }
+		if = {
+			limit = { has_variable = hd_tb_defender_inherit_pending }
+			remove_variable = hd_tb_defender_inherit_pending
+			if = {
+				limit = { primary_defender = { is_landed = yes is_independent_ruler = yes } }
+				set_variable = { name = hd_tb_orig_defender value = primary_defender }
+			}
+		}
+		else_if = {
+			limit = { NOT = { exists = var:hd_tb_orig_defender } }
+			set_variable = { name = hd_tb_orig_defender value = primary_defender }
+		}
+	}
+}

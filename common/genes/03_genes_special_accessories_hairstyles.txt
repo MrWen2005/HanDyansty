@@ -1951,6 +1951,88 @@ gdp_western_hairstyles = {
 				boy = female
 				girl = female
 			}
+
+			# ===== 2026-12-16 更多华夏服饰（DM_huaxia_clothes，已获作者授权）导入：模板名沿用来源，index 取本 mod 空号，不改任何旧模板 =====
+			# 来源 index 89 与本 mod 冲突，改 91
+			dmcq_chinese_female_hairstyles = {
+				index = 91
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_01 }
+				boy = male
+				girl = female
+			}
+			# 来源 index 101 与本 mod gdp_western_hairstyles 冲突，改 92
+			dmcq_chinese_female_hairstyles_02 = {
+				index = 92
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_02 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_03 = {
+				index = 103
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_03 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_04 = {
+				index = 104
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_04 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_05 = {
+				index = 105
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_05 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_06 = {
+				index = 106
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_06 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_07 = {
+				index = 107
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_07 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_08 = {
+				index = 108
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_08 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_09 = {
+				index = 109
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_09 }
+				boy = male
+				girl = female
+			}
+			dmcq_chinese_female_hairstyles_10 = {
+				index = 110
+				male = { 1 = empty }
+				female = { 1 = female_hair_dmcq_chinese_10 }
+				boy = male
+				girl = female
+			}
+			# 来源 index 102 与本 mod hd_liu_shi_crown_hair 冲突，改 93
+			dmcq_crown_base_hair = {
+				index = 93
+				male = { 1 = male_hair_dmcq_shufa_01 }
+				female = { 1 = female_hair_dmcq_shufa_01 }
+				boy = male
+				girl = female
+			}
 }
 	}
 }

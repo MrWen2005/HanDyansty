@@ -114,7 +114,8 @@ hd_peace_demand_gold_subtract_1000_effect = { change_variable = { name = hd_peac
 hd_peace_cache_cb_territories_effect = {
  if = { limit = { has_variable_list = hd_peace_cb_reserved_counties } clear_variable_list = hd_peace_cb_reserved_counties }
  # 2026-10-29 boki：普通吞并的宣战目标只是占位，可索范围改为主守方全境（含其封臣）
- # 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制——吞并 CB 已不进和约，此分支现只对 253 姜维北伐两 CB 生效
+ # 2026-12-16 boki：撤回 12-11 的退出，普通吞并重新进和约，本分支对普通吞并与 253 姜维北伐两 CB 生效。
+ # 守方中途归附他人时战争作废（hd_tb_ordinary_defender_changed_trigger），不会把新主君全境列进来
  if = {
   limit = { var:hd_peace_treaty_war = { hd_peace_ordinary_annex_war_trigger = yes } }
   var:hd_peace_treaty_war.primary_defender = {

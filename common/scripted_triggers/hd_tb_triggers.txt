@@ -10,6 +10,36 @@ hd_tb_war_kind_trigger = {
 	root.war.var:hd_tb_kind ?= flag:$K$
 }
 
+# 2026-12-16 boki：普通吞并（吞并 CB、无 hd_tb_kind、不带其他剧情战争变量，走和约的那种）。Scope：战争
+hd_tb_ordinary_annex_war_trigger = {
+	using_cb = hd_dc_tunbing_cb
+	NOT = { has_variable = hd_tb_kind }
+	hd_peace_is_ordinary_war_trigger = yes
+}
+
+# 2026-12-16 boki：普通吞并的主守方已不是宣战时的对手——守方中途归附他人（战争按 transfer_behavior 转给新主君），
+# 或成了别人的封臣、无地廷臣。此时战争作废，新主君不受牵连。带情境的吞并战恒为假（照旧转移）。Scope：战争
+# - var:hd_tb_orig_defender：宣战时的主守方（CB on_declaration 记）；原守方死时仍有地且独立，则挂
+#   hd_tb_defender_inherit_pending，次日（hd_peace.0404，月度监视器兜底）改记接战的继承人（hd_tb_rebind_defender_effect）。
+#   先交地再处死（苏代、贝羽）死时已无地，不挂待定，继承人接战即算换人。
+# - 旧档没有该变量：只判下面「无地/非独立」一条（即 12-16 前的作废条件），月度监视器补记当时的主守方
+hd_tb_ordinary_defender_changed_trigger = {
+	hd_tb_ordinary_annex_war_trigger = yes
+	OR = {
+		primary_defender = {
+			OR = {
+				is_landed = no
+				is_independent_ruler = no
+			}
+		}
+		AND = {
+			exists = var:hd_tb_orig_defender
+			NOT = { has_variable = hd_tb_defender_inherit_pending }
+			NOT = { primary_defender = var:hd_tb_orig_defender }
+		}
+	}
+}
+
 # 史实灭国场次表（2026-10-28 boki：两晋十六国灭国战一律用吞并 CB，胜即全取守方）。
 # Scope：任意；须先 save_scope_value_as = { name = hd_tb_kind_q value = flag:<场次> }（hd_tb_hist_start_war_effect 已做）
 # 不在表内的（淝水、洛阳、寿春、北伐、边境战、称藩战、内战等）照旧走 hd_nbc_war_cb

@@ -32,6 +32,27 @@ hd_peace_on_leader_death = {
 			# to the actual new attacker after inheritance has completed.
 			primary_defender = { trigger_event = { id = hd_peace.0501 days = 1 } }
 		}
+		# 2026-12-16 boki：普通吞并的原守方（旧档未记录的也算）死时仍有地且独立，继承人接战合法：挂待定标记，
+		# 次日 hd_peace.0404 改记继承人（月度监视器兜底）。死时已无地或非独立（如先交地再处死）不挂，继承人接战即作废
+		if = {
+			limit = {
+				is_landed = yes
+				is_independent_ruler = yes
+			}
+			every_character_war = {
+				limit = {
+					primary_defender = root
+					hd_tb_ordinary_annex_war_trigger = yes
+					OR = {
+						NOT = { exists = var:hd_tb_orig_defender }
+						var:hd_tb_orig_defender = root
+					}
+				}
+				set_variable = { name = hd_tb_defender_inherit_pending value = yes }
+				save_scope_as = war
+				primary_attacker = { trigger_event = { id = hd_peace.0404 days = 1 } }
+			}
+		}
 	}
 }
 hd_peace_on_war_ended = {

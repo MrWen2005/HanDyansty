@@ -2,6 +2,7 @@
 #
 # 12-15 boki 重定：
 #   0 档 君臣（含上级领主链）、宗藩、交战双方、同一宫廷（含客居、囚犯）、对自己 —— 不限（交给引擎，维持原版）
+#        同在一场活动（12-16）—— 也算 0 档，且同 4 档一样不查引擎外交距离
 #   4 档 挚友、结义、亲信/恩主、配偶、爱人/灵魂伴侣、死敌                    —— 不限（引擎也不查）
 #   3 档 近亲、朋友、宿敌、师生（含监护、门下）、世交、客将/主公、盟友；或任一方威望等级 >= 3 —— 1500
 #   其余：基础距离取命中各条的最大值
@@ -38,6 +39,17 @@ hd_gx_range_tier0_trigger = {
 		$RECIPIENT$ = { is_foreign_court_or_pool_guest_of = $ACTOR$ }
 		$ACTOR$ = { is_imprisoned_by = $RECIPIENT$ }
 		$RECIPIENT$ = { is_imprisoned_by = $ACTOR$ }
+		hd_gx_range_same_activity_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+	}
+}
+
+# 同在一场活动（12-16 玩家反馈：同一场活动里也无法互动）。写法同原版 00_debug_interactions 的
+#   exists = involved_activity + involved_activity ?= scope:actor.involved_activity；不在活动里的人不报错、判假。
+hd_gx_range_same_activity_trigger = {
+	exists = $ACTOR$.involved_activity
+	$RECIPIENT$ = {
+		exists = involved_activity
+		involved_activity ?= $ACTOR$.involved_activity
 	}
 }
 
@@ -254,11 +266,14 @@ hd_gx_in_range_trigger = {
 	}
 }
 
-# 互动 use_diplomatic_range 用：为真时查引擎外交距离（4 档关系不查）。取不到接收者时照常查（原版行为）。
+# 互动 use_diplomatic_range 用：为真时查引擎外交距离（4 档关系、同在一场活动不查）。取不到接收者时照常查（原版行为）。
 hd_gx_range_use_engine_trigger = {
 	trigger_if = {
 		limit = { exists = $RECIPIENT$ }
-		NOT = { hd_gx_range_tier4_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+		NOR = {
+			hd_gx_range_tier4_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+			hd_gx_range_same_activity_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+		}
 	}
 }
 

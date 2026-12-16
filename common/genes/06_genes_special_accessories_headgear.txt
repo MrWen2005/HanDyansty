@@ -4688,6 +4688,37 @@ gdp_western_high_nobility_bycocket = {
 				boy = male
 				girl = female
 			}
+
+			# ===== 2026-12-16 更多华夏服饰（DM_huaxia_clothes，已获作者授权）导入：模板名沿用来源，index 取本 mod 空号，不改任何旧模板 =====
+			# 匈奴四顶沿用来源 index 529–532（本 mod 均为空号）
+			dmcq_xiongnu_jinguan = {
+				index = 529
+				male = { 1 = male_headgear_dmcq_xiongnu_jinguan_01 }
+				female = { 1 = female_headgear_dmcq_xiongnu_jinguan_01 }
+				boy = male
+				girl = female
+			}
+			dmcq_xiongnu_mao = {
+				index = 530
+				male = { 1 = male_headgear_dmcq_xiongnu_mao_01 }
+				female = { 1 = female_headgear_dmcq_xiongnu_mao_01 }
+				boy = male
+				girl = female
+			}
+			dmcq_xiongnu_jinguan_short = {
+				index = 531
+				male = { 1 = male_headgear_dmcq_xiongnu_jinguan_short_01 }
+				female = { 1 = female_headgear_dmcq_xiongnu_jinguan_short_01 }
+				boy = male
+				girl = female
+			}
+			dmcq_xiongnu_short_loose = {
+				index = 532
+				male = { 1 = male_headgear_dmcq_xiongnu_short_loose_01 }
+				female = { 1 = empty }
+				boy = male
+				girl = female
+			}
 }
 
 

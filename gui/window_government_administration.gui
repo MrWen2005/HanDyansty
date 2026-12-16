@@ -23,6 +23,7 @@
 
 		on_start = "[SetMapMode( 'admin_vassal_types_map' )]"
 		on_start = "[GetVariableSystem.Clear( 'show_prominent_appointment' )]"
+		on_start = "[GetVariableSystem.Clear( 'hd_fb_ui_date' )]" # hd_fb 国内集团：开窗时停在本页也要重建
 	}
 
 	state = {

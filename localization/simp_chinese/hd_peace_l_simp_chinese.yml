@@ -298,6 +298,8 @@
  hd_peace_open_ordinary_tt:0 "本场战争允许协商和约。仅历史／任务剧情、派系及政治制度战争使用专用结算；其他战争打开和约页不要求100战争分。"
  hd_peace_scripted_settle:0 "按专用规则结算"
  hd_peace_scripted_settle_tt:0 "任一方达到100战争分数后，执行本场剧情战争的专用胜负结果。剧情事件也可以按既定条件提前结束战争。"
+ hd_tb_forced_annex:0 "强制吞并"
+ hd_tb_forced_annex_tt:0 "进攻方[war_score|E]达到#V 100#!后，可不经和约直接吞并：夺取守方本人持有的全部领地头衔，其直属封臣一并改投\n\n#weak 守方在战争中归附他人时，本场吞并作废#!"
  hd_peace_objective_toggle:0 "加入／移除：实现进攻方战争目标"
  hd_peace_objective_tt:0 "仅进攻方可选，按本场宣战理由实现完整目标：独立、正式臣服、兑现宣称、目标领土转移，或下方列明的宝物移交、毁坏特殊建筑、迁徙安置。\n不得同时选择其他割地、整片头衔、释臣或朝贡条款。价格：[GetPlayer.MakeScope.ScriptValue('hd_peace_objective_price_value')|0]点，为完整条款价的五分之一；领土目标只计仍属对方的县，已被我方阵营占领的县只计40%。总价超过100时不能强制签署。目标失效时须重新拟约。"
  hd_peace_objective_selected:0 "已列入完整战争目标，价格[GetPlayer.MakeScope.ScriptValue('hd_peace_objective_price_value')|0]点。受益人：[GetPlayer.MakeScope.Var('hd_peace_objective_claimant').Char.GetTitledFirstName]。本场涉及的目标头衔如下（非领土战争可为空）："

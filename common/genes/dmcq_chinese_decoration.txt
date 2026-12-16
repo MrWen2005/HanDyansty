@@ -1,0 +1,29 @@
+﻿# 2026-12-16 更多华夏服饰（DM_huaxia_clothes，已获作者授权）导入：新增配饰基因（玉佩/项链）。
+# 文件名排在原版 00~10 之后，基因追加在特殊基因末尾，不挪动任何原有基因。index 0 为不佩戴。
+special_genes = {
+    accessory_genes = {
+        dmcq_chinese_decoration = {
+            dmcq_decoration_none = {
+                index = 0
+                male = { 1 = empty }
+                female = male
+                boy = male
+                girl = female
+            }
+            dmcq_decoration_qihuang = {
+                index = 1
+                male = { 1 = m_dmcq_qihuang }
+                female = { 1 = f_dmcq_qihuang }
+                boy = male
+                girl = female
+            }
+            dmcq_decoration_chu_qingyu = {
+                index = 2
+                male = { 1 = m_dmcq_chu_qingyu }
+                female = { 1 = f_dmcq_chu_qingyu }
+                boy = male
+                girl = female
+            }
+        }
+    }
+}

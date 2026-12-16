@@ -10,10 +10,26 @@ hd_peace.0400 = {
 	}
 	immediate = {
 		scope:war = {
+			# 2026-12-16 boki：普通吞并——原守方死后的继承人改记（次日事件的兜底）、旧档补记原守方
+			if = {
+				limit = { hd_tb_ordinary_annex_war_trigger = yes }
+				hd_tb_rebind_defender_effect = yes
+			}
 			if = {
 				limit = { hd_peace_is_scripted_war_trigger = yes }
 				if = { limit = { attacker_war_score >= 100 } hd_peace_end_scripted_war_effect = { RESULT = attacker } }
 				else_if = { limit = { defender_war_score >= 100 } hd_peace_end_scripted_war_effect = { RESULT = defender } }
+			}
+			else_if = {
+				# 2026-12-16 boki：普通吞并电脑攻方战分满 100 直接强制吞并（全取守方；守方已换人则作废），守方是玩家也一样。
+				# 玩家攻方满 100 不在此结算，由玩家在战争窗口自选和约或「强制吞并」
+				limit = {
+					hd_tb_ordinary_annex_war_trigger = yes
+					attacker_war_score >= 100
+					primary_attacker = { is_ai = yes }
+					NOT = { has_variable = hd_peace_resolution_started }
+				}
+				hd_tb_forced_annex_effect = yes
 			}
 			else_if = {
 				limit = { NOT = { has_variable = hd_peace_resolution_started } }
@@ -116,6 +132,13 @@ hd_peace.0403 = {
 		var:hd_peace_treaty_opponent = { save_scope_as = hd_peace_objective_defender }
 		hd_peace_finish_signed_treaty_effect = yes
 	}
+}
+
+# 2026-12-16 boki：普通吞并的原守方死后次日，把接战的继承人记为原守方（scope:war 由 hd_peace_on_leader_death 存入）
+hd_peace.0404 = {
+	type = character_event
+	hidden = yes
+	immediate = { scope:war ?= { hd_tb_rebind_defender_effect = yes } }
 }
 
 # Identity is saved in the delayed event, so an old expiry cannot erase a new offer.

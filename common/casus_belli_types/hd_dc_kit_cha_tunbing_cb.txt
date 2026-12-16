@@ -6,9 +6,14 @@
 # - 2026-12-06 胜利威望奖励（普通吞并，无 hd_tb_kind）：攻方得 100 × 守方本人直辖县数（hd_dc_tunbing_reward_value，
 #   在头衔转移前统计），必多于花费（每郡 80）；只发一次（战争变量 hd_dc_tunbing_reward_paid）。
 #   带情境的战争不发。推导见 common/script_values/hd_dc_era_values.txt
-# - 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制。普通吞并与各情境一样算剧情战争（hd_peace_is_scripted_war_trigger
-#   直接认本 CB）：不开和约、不收割地赔款条款，战分满 100 由月度监视器 hd_peace.0400 自动结算（玩家也可点「按专用规则结算」），
-#   只有打赢全吞（下面 on_victory 的默认分支）、白和、打输三种结局。下面三处 else = { hd_peace_cb_result_effect = yes } 已走不到，保留不删
+# - 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制（2026-12-16 已撤回，见下条）。
+# - 2026-12-16 boki：普通吞并（无 hd_tb_kind）重新走和约，议和规则同普通战争（守方全境可索、价格 ×0.7，见 hd_peace_annex_triggers.txt）；
+#   另加强制吞并：攻方战分满 100 时，玩家可在战争窗口点「强制吞并」，电脑攻方由月度监视器 hd_peace.0400 直接执行
+#   （hd_tb_forced_annex_effect，借 hd_peace_vanilla_surrender 落到下面 on_victory 的默认分支，全取守方）。守方投降同样全取。
+#   胜利威望奖励只在全取时发，和约不发。
+#   守方中途归附他人（战争按 transfer_behavior 转给新主君）或成了别人的封臣、无地廷臣，战争作废（hd_tb_ordinary_defender_changed_trigger）：
+#   on_declaration 记原守方 hd_tb_orig_defender，原守方有地死亡时由继承人合法接战（见 hd_tb_rebind_defender_effect）。
+#   带情境的吞并战行为不变，照旧转移
 #
 # 2026-10-21 合并：下列 8 个历史 CB 并入本 CB，由攻方临时变量 var:hd_tb_kind（宣战前由各控制器
 # hd_tb_arm_effect 写入，3 天自动过期）选择情境，on_declaration 再写到战争上（root.war.var:hd_tb_kind）：
@@ -478,6 +483,7 @@ hd_dc_tunbing_cb = {
 			OR = {
 				hd_cycle_phase_is_struggle_trigger = no
 				scope:defender = { is_independent_ruler = no }
+				root.war ?= { hd_tb_ordinary_defender_changed_trigger = yes }	# 2026-12-16 boki：守方中途归附他人（主守方已换人）则作废，新主君不受牵连
 				# 2026-10-09：清理旧存档中佣兵团长发起的吞并战争
 				scope:attacker = {
 					OR = {
@@ -532,7 +538,14 @@ hd_dc_tunbing_cb = {
 		}
 	
 		}
-		else = { hd_peace_cb_invalidated_effect = yes }
+		else = {
+			if = {	# 2026-12-16 boki：普通吞并因守方换人作废时记日志
+				limit = { root.war ?= { hd_tb_ordinary_defender_changed_trigger = yes } }
+				debug_log = "HD_TUNBING DEFENDER_CHANGED_INVALID"
+				debug_log_scopes = yes
+			}
+			hd_peace_cb_invalidated_effect = yes
+		}
 	}
 
 	cost = {
@@ -543,6 +556,11 @@ hd_dc_tunbing_cb = {
 
 	on_declaration = {
 		on_declared_war = yes
+		# 2026-12-16 boki：普通吞并记下宣战时的主守方，守方中途归附他人时据此作废（hd_tb_ordinary_defender_changed_trigger）
+		if = {
+			limit = { scope:attacker = { NOT = { has_variable = hd_tb_kind } } }
+			war ?= { set_variable = { name = hd_tb_orig_defender value = scope:defender } }
+		}
 		# 把宣战前写在攻方身上的情境标记搬到战争上（攻方变量 3 天自动过期，不在此清除，便于同一轮并行开战）
 		if = {
 			limit = { scope:attacker = { has_variable = hd_tb_kind } }
@@ -618,27 +636,25 @@ hd_dc_tunbing_cb = {
 				}
 				desc = hds_war_victory_desc
 			}
-			desc = hd_dc_tunbing_cb_victory_desc	# 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制（普通吞并与 annex：全取守方头衔与直属封臣）
+			triggered_desc = {	# 2026-12-16 boki：普通吞并按和约结束时以条款为准
+				trigger = { root.war ?= { exists = var:hd_peace_signatory } }
+				desc = hd_peace_cb_result_desc
+			}
+			desc = hd_dc_tunbing_cb_victory_desc	# 普通吞并强制吞并、守方投降与 annex：全取守方头衔与直属封臣（2026-12-16 boki）
 		}
 	}
 	on_victory = {
 		# 2026-12-06 普通吞并胜利威望奖励：攻方得 hd_dc_tunbing_reward_value（100 × 守方本人直辖县数，定价推导见 hd_dc_era_values.txt）。
 		# 放在路由之前，此时头衔还没转移。带情境（hd_tb_kind）或其他剧情标记的战争不发；战争变量防重入，只发一次。
-		# 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制。本 CB 现整个算剧情战争，原先的 hd_peace_is_ordinary_war_trigger = yes
-		# 会恒假，改为逐个排除 hd_peace_is_scripted_war_trigger 里认的剧情战争变量（排除范围与原先相同）
+		# 2026-12-16 boki：普通吞并重新走和约。奖励只在全取时发——强制吞并或守方投降（都带 hd_peace_vanilla_surrender，
+		# 走下面默认分支），和约只割部分不发；守方已换人（默认分支不转头衔）也不发
 		if = {
 			limit = {
 				exists = root.war
 				root.war = {
-					NOT = { has_variable = hd_tb_kind }
-					NOR = {
-						has_variable = hd_dc_instance_ref
-						has_variable = hd_peace_scripted_war
-						has_variable = hd_nbc_war_kind
-						has_variable = hd_world_war_kind
-						has_variable = hd_sg218_war_kind
-						has_variable = hd_j16_dir_war
-					}
+					hd_tb_ordinary_annex_war_trigger = yes
+					has_variable = hd_peace_vanilla_surrender
+					NOT = { hd_tb_ordinary_defender_changed_trigger = yes }
 					NOT = { has_variable = hd_dc_tunbing_reward_paid }
 				}
 			}
@@ -779,6 +795,14 @@ hd_dc_tunbing_cb = {
 				}
 			}
 		}
+		else_if = {
+			# 2026-12-16 boki：最后一道闸——普通吞并的主守方已不是宣战时的对手（守方归附他人后战争转给了新主君），
+			# 作废检查还没来得及跑就结算了（如守方投降），不转任何头衔，按作废处理
+			limit = { root.war = { hd_tb_ordinary_defender_changed_trigger = yes } }
+			scope:attacker = { show_pow_release_message_effect = yes }
+			debug_log = "HD_TUNBING DEFENDER_CHANGED_INVALID on_victory"
+			debug_log_scopes = yes
+		}
 		else = {
 			scope:attacker = { show_pow_release_message_effect = yes }
 			add_legitimacy_attacker_victory_effect = yes
@@ -868,7 +892,11 @@ hd_dc_tunbing_cb = {
 				}
 				desc = hds_war_no_conquest_desc
 			}
-			desc = hd_historical_war_white_peace_desc	# 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制（普通吞并与 annex 白和：疆界如故）
+			triggered_desc = {	# 2026-12-16 boki：普通吞并按和约结束时以条款为准（割地换和也按白和结束）
+				trigger = { root.war ?= { exists = var:hd_peace_signatory } }
+				desc = hd_peace_cb_result_desc
+			}
+			desc = hd_historical_war_white_peace_desc	# 普通吞并原版白和与 annex 白和：疆界如故
 		}
 	}
 	on_white_peace = {
@@ -954,7 +982,11 @@ hd_dc_tunbing_cb = {
 				}
 				desc = hds_war_no_conquest_desc
 			}
-			desc = hd_historical_war_defeat_desc	# 2026-12-11 boki：吞并打赢即全吞，整场战争退出议和机制（普通吞并与 annex 打输：疆界如故，赔款与停战见效果提示）
+			triggered_desc = {	# 2026-12-16 boki：普通吞并按和约结束时以条款为准
+				trigger = { root.war ?= { exists = var:hd_peace_signatory } }
+				desc = hd_peace_cb_result_desc
+			}
+			desc = hd_historical_war_defeat_desc	# 普通吞并攻方投降与 annex 打输：疆界如故，赔款与停战见效果提示
 		}
 	}
 	on_defeat = {

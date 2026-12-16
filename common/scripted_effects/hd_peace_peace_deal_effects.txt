@@ -400,7 +400,14 @@ hd_peace_apply_humiliation_effect = {
 hd_peace_end_negotiated_war_effect = {
  # The border may have changed while a player's answer was pending.
  hd_peace_rebuild_title_connections_effect = yes
+	# 2026-12-16 boki：普通吞并的主守方已不是宣战时的对手（守方归附他人，战争转给了新主君）时不签和约，战争作废，
+	# 免得按新主君全境割地（hd_peace_cache_cb_territories_effect 取的是主守方全境）
 	if = {
+		limit = { var:hd_peace_treaty_war ?= { hd_tb_ordinary_defender_changed_trigger = yes } }
+		var:hd_peace_treaty_war = { end_war = invalidated }
+		hd_peace_clear_treaty_state_effect = yes
+	}
+	else_if = {
 		limit = {
 			hd_peace_all_clauses_valid_trigger = yes
 			hd_peace_has_any_treaty_clause_trigger = yes

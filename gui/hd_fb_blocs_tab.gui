@@ -1,7 +1,8 @@
 ﻿# 家族四机制深化 · 政体窗口第四个页签「国内集团」（2026-12-04）
 # 用在 gui/window_government_administration.gui（搜「hd_fb 国内集团」）。
 # 数据：玩家变量列表 hd_fb_ui_blocs（各集团盟主），同盟变量列表 hd_fb_ui_members（除盟主家族外的成员族长），
-#   国内集团页显示时，按开页、游玩日期及集团变更重建。
+#   国内集团页显示时，按开页、游玩日期、玩家换人及集团变更重建。
+#   列表存在玩家角色身上，所以界面变量 hd_fb_ui_date 记的是「角色ID_日期」：同一天里换人，键也会变，必定重建。
 
 types HdFbBlocsTab
 {
@@ -22,8 +23,8 @@ types HdFbBlocsTab
 
 		state = {
 			name = hd_fb_ui_refresh
-			trigger_when = "[And( And3( IsGameViewOpen( 'government_administration' ), IsDefaultGUIMode, GetVariableSystem.Exists( 'hd_fb_blocs' ) ), And( GetScriptedGui( 'hd_fb_ui_tab_gui' ).IsShown( GuiScope.AddScope( 'hd_fb_ui_p', GetPlayer.MakeScope ).End ), Or( Not( GetVariableSystem.HasValue( 'hd_fb_ui_date', GetCurrentDate.GetString ) ), GetPlayer.MakeScope.Var( 'hd_fb_ui_dirty' ).IsSet ) ) )]"
-			on_start = "[GetVariableSystem.Set( 'hd_fb_ui_date', GetCurrentDate.GetString )]"
+			trigger_when = "[And( And3( IsGameViewOpen( 'government_administration' ), IsDefaultGUIMode, GetVariableSystem.Exists( 'hd_fb_blocs' ) ), And( GetScriptedGui( 'hd_fb_ui_tab_gui' ).IsShown( GuiScope.AddScope( 'hd_fb_ui_p', GetPlayer.MakeScope ).End ), Or( Not( GetVariableSystem.HasValue( 'hd_fb_ui_date', Concatenate( UIntToString( GetPlayer.GetID ), Concatenate( '_', GetCurrentDate.GetString ) ) ) ), GetPlayer.MakeScope.Var( 'hd_fb_ui_dirty' ).IsSet ) ) )]"
+			on_start = "[GetVariableSystem.Set( 'hd_fb_ui_date', Concatenate( UIntToString( GetPlayer.GetID ), Concatenate( '_', GetCurrentDate.GetString ) ) )]"
 			on_start = "[GetScriptedGui( 'hd_fb_ui_rebuild_gui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		}
 
@@ -360,7 +361,9 @@ types HdFbBlocsTab
 				default_format = "#T"
 			}
 
-			# 君主对本盟盟主的快捷互动（照原版人物列表的快捷互动按钮：不可见即隐藏，条件不满足置灰，提示含不可用原因）
+			# 君主对本盟盟主的快捷互动：三个按钮对所有玩家常驻
+			#   互动可显示（玩家是本朝最高领主）：用互动自带的可用判断与提示（含冷却、花费等原因）
+			#   互动不可显示：换成同位置的禁用按钮 button_hd_fb_ruler_blocked，原因写在本地化 HD_FB_UI_BLOCKED_*，须与互动的 is_shown 逐条对应
 			hbox = {
 				margin_left = 8
 				spacing = 2
@@ -382,6 +385,14 @@ types HdFbBlocsTab
 						alpha = "[Select_float( Character.IsPlayerInteractionValid( 'hd_fb_ruler_fuzhi_interaction' ), '(float)1.0', '(float)0.4' )]"
 					}
 				}
+				button_hd_fb_ruler_blocked = {
+					visible = "[Not( Character.IsPlayerInteractionShown( 'hd_fb_ruler_fuzhi_interaction' ) )]"
+					tooltip = "HD_FB_UI_BLOCKED_FUZHI_TT"
+
+					blockoverride "hd_fb_blocked_icon" {
+						texture = "gfx/interface/icons/character_interactions/support_candidacy.dds"
+					}
+				}
 				# 查禁
 				button_round = {
 					visible = "[Character.IsPlayerInteractionShown( 'hd_fb_ruler_chajin_interaction' )]"
@@ -399,6 +410,14 @@ types HdFbBlocsTab
 						alpha = "[Select_float( Character.IsPlayerInteractionValid( 'hd_fb_ruler_chajin_interaction' ), '(float)1.0', '(float)0.4' )]"
 					}
 				}
+				button_hd_fb_ruler_blocked = {
+					visible = "[Not( Character.IsPlayerInteractionShown( 'hd_fb_ruler_chajin_interaction' ) )]"
+					tooltip = "HD_FB_UI_BLOCKED_CHAJIN_TT"
+
+					blockoverride "hd_fb_blocked_icon" {
+						texture = "gfx/interface/icons/character_interactions/icon_hostile.dds"
+					}
+				}
 				# 要求效忠
 				button_round = {
 					visible = "[Character.IsPlayerInteractionShown( 'hd_fb_court_demand_loyalty_interaction' )]"
@@ -414,6 +433,14 @@ types HdFbBlocsTab
 						alwaystransparent = yes
 						texture = "gfx/interface/icons/character_interactions/demand_obedience.dds"
 						alpha = "[Select_float( Character.IsPlayerInteractionValid( 'hd_fb_court_demand_loyalty_interaction' ), '(float)1.0', '(float)0.4' )]"
+					}
+				}
+				button_hd_fb_ruler_blocked = {
+					visible = "[Not( Character.IsPlayerInteractionShown( 'hd_fb_court_demand_loyalty_interaction' ) )]"
+					tooltip = "HD_FB_UI_BLOCKED_LOYALTY_TT"
+
+					blockoverride "hd_fb_blocked_icon" {
+						texture = "gfx/interface/icons/character_interactions/demand_obedience.dds"
 					}
 				}
 			}
@@ -495,6 +522,23 @@ types HdFbBlocsTab
 			}
 
 			expand = {}
+		}
+	}
+
+	# 君主快捷互动的禁用样子（互动不可显示时用）
+	type button_hd_fb_ruler_blocked = button_round
+	{
+		size = { 22 22 }
+		enabled = no
+		using = tooltip_se
+
+		icon = {
+			parentanchor = center
+			size = { 20 20 }
+			alwaystransparent = yes
+			alpha = 0.4
+
+			block "hd_fb_blocked_icon" {}
 		}
 	}
 

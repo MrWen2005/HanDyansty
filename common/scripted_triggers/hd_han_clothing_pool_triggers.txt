@@ -474,7 +474,123 @@ hd_han_pre500_female_trigger = {
 }
 hd_han_pre500_female_zhiju_trigger = {
 	hd_han_pre500_female_trigger = yes
+	hd_early_era_noble_trigger = no	# 2026-12-16 贵族女性改穿新女装池（hd_han_female_noble_pool_trigger），素袍只留给平民
 	has_tgp_dlc_trigger = yes
 	hd_early_era_special_outfit_trigger = no
 	hd_early_era_wear_armor_trigger = no
+}
+
+# ===== 2026-12-16 更多华夏服饰接入日常服装池（HanJIn_Clothes 对应规则见各条注释） =====
+# 汉家成年女性日常（701 年前，与 hd_early_era 范围一致）：非特殊服装、非盔甲。
+hd_han_female_daily_trigger = {
+	exists = this
+	is_female = yes
+	is_adult = yes
+	current_date < 701.1.1
+	has_tgp_dlc_trigger = yes
+	hd_han_pool_culture_trigger = yes
+	hd_early_era_special_outfit_trigger = no
+	hd_early_era_wear_armor_trigger = no
+}
+# 宗教人员（虔信、高阶、教首）不进新女装池与配饰，保留原版宗教服饰。
+hd_han_religious_figure_trigger = {
+	OR = {
+		portrait_religious_devoted_trigger = yes
+		portrait_religious_high_trigger = yes
+		portrait_religious_head_trigger = yes
+	}
+}
+# 新女装池：汉家贵族成年女性（06_zz_hd_han_female_noble_clothes.txt）。500 年前的平民仍穿直裾素袍。
+hd_han_female_noble_pool_trigger = {
+	hd_han_female_daily_trigger = yes
+	hd_early_era_noble_trigger = yes
+	hd_han_religious_figure_trigger = no
+}
+# 新发型：汉家成年女性（贵族与平民），701 年前（04_hd_han_female_hairstyles.txt）。
+# 头盔/冠帽由发型自身的 cap/helmet/hat 分支处理；宗教发型（priority 3）与理发店（5）照旧优先。
+hd_han_female_hairstyle_trigger = {
+	exists = this
+	is_female = yes
+	is_adult = yes
+	current_date < 701.1.1
+	hd_han_pool_culture_trigger = yes
+}
+# 701 年前汉家成年女性：原版自动妆容一律不触发（portrait_shared_makeup_trigger 末尾引用），改由下面的贵族面妆组给妆。
+hd_han_pre701_female_trigger = {
+	exists = this
+	is_female = yes
+	is_adult = yes
+	current_date < 701.1.1
+	hd_han_pool_culture_trigger = yes
+}
+# 贵族面妆：701 年前汉家贵族成年女性约 25% 化妆（原版妆容已由 portrait_shared_makeup_trigger 挡掉）；平民不化妆。
+# 裸体、生病、在军中、宗教人员不化妆，条件照抄原版 portrait_shared_makeup_trigger。
+hd_han_noble_makeup_trigger = {
+	hd_han_pre701_female_trigger = yes
+	hd_early_era_noble_trigger = yes
+	should_be_naked_trigger = no
+	portrait_sickness_trigger = no
+	portrait_wear_armor_trigger = no
+	NOR = {
+		has_trait = devoted
+		government_has_flag = government_is_theocracy
+		has_council_position = councillor_court_chaplain
+	}
+}
+# 配饰（玉佩/项链）：汉家成年贵族日常。男性只给无官职贵族（直裾人群），女性给新女装池人群。
+# 官服、冕服、盔甲、特殊服装、孝服、祭司、汉代官服候选者一律不戴（01_zz_hd_han_decoration.txt）。
+hd_han_decoration_trigger = {
+	exists = this
+	is_adult = yes
+	has_tgp_dlc_trigger = yes
+	hd_han_pool_culture_trigger = yes
+	hd_early_era_noble_trigger = yes
+	current_date < 701.1.1
+	hd_early_era_special_outfit_trigger = no
+	hd_early_era_wear_armor_trigger = no
+	hd_funeral_mourning_trigger = no
+	hd_han_religious_figure_trigger = no
+	OR = {
+		hd_han_female_noble_pool_trigger = yes
+		AND = {
+			is_male = yes
+			current_date < 600.1.1
+			hd_han_pool_daily_trigger = yes
+			hd_han_priest_identity_trigger = no
+			hd_han_guanfu_eligible_trigger = no
+			OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes }
+		}
+		AND = {
+			is_male = yes
+			current_date >= 600.1.1
+			hd_early_era_daily_noble_trigger = yes
+		}
+	}
+}
+# 匈奴（heritage_uuii_xiongnu）成年男女日常冠帽（06_zz_hd_xiongnu_headgear.txt），1—700 年。
+hd_xiongnu_daily_headgear_trigger = {
+	exists = this
+	is_adult = yes
+	current_date < 701.1.1
+	culture = { has_cultural_pillar = heritage_uuii_xiongnu }
+	hd_early_era_special_outfit_trigger = no
+	hd_early_era_wear_armor_trigger = no
+	portrait_wear_no_headgear_trigger = no
+	hd_han_religious_figure_trigger = no
+}
+hd_xiongnu_ruler_headgear_trigger = {
+	hd_xiongnu_daily_headgear_trigger = yes
+	is_ruler = yes
+	highest_held_title_tier >= tier_kingdom
+}
+# 北方胡人成年女性日常胡服（06_zz_hd_northern_female_hufu.txt），1—700 年。
+hd_northern_female_hufu_trigger = {
+	exists = this
+	is_female = yes
+	is_adult = yes
+	current_date < 701.1.1
+	hd_early_era_northern_trigger = yes
+	hd_early_era_special_outfit_trigger = no
+	hd_early_era_wear_armor_trigger = no
+	hd_han_religious_figure_trigger = no
 }

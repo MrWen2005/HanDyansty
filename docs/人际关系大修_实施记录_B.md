@@ -74,6 +74,16 @@ boki 原话：「独立统治者之间的外交距离为700。同级统治者外
 - 两条都留：引擎那条仍受 `diplomatic_range_mult` 和「限制外交距离」规则影响；新加的这条保证 AI 不会挑中一个互动发不出去的远方主君。
 - 文件括号配平（126/126）。00.5 列的其余地方没动，等 boki 定。
 
+### 00.5b 同一场活动内互动的豁免（12-16，玩家反馈「哪怕在同一场活动中也无法互动」）
+
+- 原因：距离锚点对有地者取首都，而 0 档里没有「同在一场活动」，所以活动中两位首都相距较远的宾客互相够不着。
+- 新增 `hd_gx_range_same_activity_trigger = { ACTOR RECIPIENT }`：发起者 `involved_activity` 存在，接收者 `exists = involved_activity` 且 `involved_activity ?= <发起者>.involved_activity`（写法同原版 `00_debug_interactions.txt` 约 4149 行）。不在活动里的人判假、不报错。
+- 加进 `hd_gx_range_tier0_trigger` 的 OR：距离判定和失败提示都直接通过。
+- `hd_gx_range_use_engine_trigger` 改成 NOR（4 档、同一活动）：同一活动也跳过引擎外交距离，否则首都相距超过引擎上限的仍被拦。
+- 只豁免同一场活动，不扩大到同在一地等情形。固定键、包装触发器名字参数不变。括号配平 138/138；生成器 `--check` 0 个文件变化。
+- 核对互动文件里另写的距离判定（只报告，没改）：常见的活动社交互动（送礼、交友、引诱、邀约等）没有另写 `in_diplomatic_range`。另写的都在与活动无关的互动里：`buy_artifact_claim`、`monastic_donation_interaction`、`lease_title_to_existing_monastic_order_interaction`、`start_dispute_border_interaction`、`start_subsume_province_interaction`、`start_teach_governor_interaction`、`steal_herd_interaction`、`gdp_pay_off_debt_for_hook_interaction`、`start_steal_trade_post_interaction`、`start_leverage_contribution_interaction` 的 `is_shown` / `is_valid` 中，以及若干互动的 `populate_recipient_list`、`ai_will_do`；`squared_distance` 也只出现在 AI 权重和候选筛选里。这些在活动中仍按引擎外交距离判。
+- 未验证：`involved_activity` 是否在宾客到场前（受邀、在途）就已存在；若是，在途宾客之间也会被豁免。另外 use_diplomatic_range 触发器里 `scope:actor.involved_activity` 能否取到值没有实测。
+
 ### 00.6 未验证（12-15 新增）
 
 1. `squared_distance` 的 `value <=` 能否接受内联脚本值，以及内联值里 `save_temporary_value_as` + `multiply = scope:x` 是否生效：只有同结构的先例，没有直接先例。若不生效，可能整条判定恒假（远处的人全挡）或报错。进游戏后先看 error.log 有没有 `hd_gx_range` 相关报错，再拿一对相距 300~700 的独立统治者试一下。

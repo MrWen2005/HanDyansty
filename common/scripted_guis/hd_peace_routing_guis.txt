@@ -57,3 +57,25 @@ hd_peace_scripted_settle_gui = {
 		}
 	}
 }
+# 2026-12-16 boki：普通吞并攻方战分满 100 时，玩家可不谈和约、直接强制吞并（全取守方；守方已换人则作废）。
+# 按钮在战争窗口「和约」页签上方（gui/hd_peace_routing.gui）；和约页签照常可用
+hd_tb_forced_annex_gui = {
+	scope = character
+	saved_scopes = { war }
+	is_shown = {
+		exists = scope:war
+		scope:war = { hd_tb_ordinary_annex_war_trigger = yes primary_attacker = root }
+	}
+	is_valid = {
+		exists = scope:war
+		scope:war = {
+			hd_tb_ordinary_annex_war_trigger = yes
+			primary_attacker = root
+			attacker_war_score >= 100
+			NOT = { has_variable = hd_peace_resolution_started }
+		}
+	}
+	effect = {
+		scope:war = { hd_tb_forced_annex_effect = yes }
+	}
+}
