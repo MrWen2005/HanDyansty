@@ -70,7 +70,7 @@ hd_popclean_protected_trigger = {
 		is_ai = no
 		is_ruler = yes
 		any_held_title = { }
-		any_claim = { has_title_law = sot_school_elective_succession_law } # 学派门人；掌门已由上一行保护
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title } # 学派门人；掌门已由上一行保护
 		has_character_flag = hd_popclean_protect
 		has_character_flag = hd_historical_actor_protection_received
 		any_consort = { is_ruler = yes }
@@ -117,7 +117,7 @@ hd_popclean_still_valid_trigger = {
 	is_ai = yes
 	NOR = {
 		any_held_title = { }
-		any_claim = { has_title_law = sot_school_elective_succession_law } # 学派门人
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title } # 学派门人
 		has_character_flag = hd_popclean_protect
 		has_character_flag = hd_historical_actor_protection_received
 		any_consort = { is_ruler = yes }

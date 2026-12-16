@@ -56,15 +56,8 @@
  sot_imbue_theory_desc:0 "Masters the school's Theory"
  sot_imbue_tenet_desc:0 "Embraces the school's Tenet"
 
- # Election
- sot_vote_candidate_mentor:0 "The headmaster is [candidate.GetHerHis] mentor: $VALUE|=+0$"
- sot_vote_candidate_lineage:0 "Orthodox Lineage values learning and discipleship: $VALUE|=+0$"
- sot_vote_candidate_open:0 "Open Gates values diplomacy and standing: $VALUE|=+0$"
- sot_vote_candidate_debate:0 "Disputation values learning and diplomacy: $VALUE|=+0$"
- sot_vote_candidate_practice:0 "[candidate.GetSheHe|U] has mastered the school's Craft: $VALUE|=+0$"
- sot_vote_candidate_recluse:0 "[candidate.GetSheHe|U] has withdrawn into reclusion: $VALUE|=+0$"
-
  # Recruitment conditions
+ sot_join_school_tt:0 "Becomes a disciple of [sot_school.GetName]"
  sot_recipient_in_school_tt:0 "[recipient.GetShortUIName|U] already leads or belongs to a school"
  sot_recipient_out_of_range_tt:0 "[recipient.GetShortUIName|U] is outside the reach of your school"
  sot_recipient_below_entry_tt:0 "[recipient.GetShortUIName|U] does not meet the entry requirements of your school's code"

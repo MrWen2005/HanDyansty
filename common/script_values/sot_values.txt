@@ -3,7 +3,8 @@
 # 头衔：在世门人数
 sot_school_disciple_count_value = {
 	value = 0
-	every_claimant = {
+	every_in_list = {
+		variable = sot_disciples
 		limit = { is_alive = yes }
 		add = 1
 	}
@@ -71,7 +72,8 @@ sot_school_book_count_value = {
 			add = 1
 		}
 	}
-	every_claimant = {
+	every_in_list = {
+		variable = sot_disciples
 		limit = { is_alive = yes }
 		every_character_artifact = {
 			limit = { var:sot_school ?= scope:sot_renown_school }
@@ -135,12 +137,14 @@ sot_school_renown_value = {
 		add = sot_school_disciple_count_value
 	}
 	# 门人地位
-	every_claimant = {
+	every_in_list = {
+		variable = sot_disciples
 		limit = { is_alive = yes }
 		add = sot_disciple_ruler_renown_value
 	}
 	# 门人学识 15 以上每人 1；师法 ×3
-	every_claimant = {
+	every_in_list = {
+		variable = sot_disciples
 		limit = {
 			is_alive = yes
 			learning >= 15
@@ -149,7 +153,8 @@ sot_school_renown_value = {
 	}
 	if = {
 		limit = { var:sot_code ?= flag:lineage }
-		every_claimant = {
+		every_in_list = {
+			variable = sot_disciples
 			limit = {
 				is_alive = yes
 				learning >= 15
@@ -266,8 +271,9 @@ sot_school_ban_count_value = {
 sot_imprisoned_disciples_value = {
 	value = 0
 	every_held_title = {
-		limit = { has_title_law = sot_school_elective_succession_law }
-		every_claimant = {
+		limit = { has_variable = kuzhu_is_sot_title }
+		every_in_list = {
+			variable = sot_disciples
 			limit = { is_imprisoned = yes }
 			add = 10
 		}
@@ -352,4 +358,92 @@ sot_teach_chance_value = {
 sot_teach_fail_chance_value = {
 	value = 100
 	subtract = sot_teach_chance_value
+}
+
+# 人物（门人）：接掌本派的评分，掌门去世时取在世门人中最高者；照原学派推举的打分
+# 好感项近似原版 elector_voting_pattern_opinion_feudal_elective_modifier：掌门对他的好感（夹到 ±100），朋友或情人 +30，死敌 -50
+sot_successor_score_value = {
+	value = learning
+	multiply = 2
+	save_temporary_scope_as = sot_score_candidate
+	if = {
+		limit = { is_playable_character = yes }
+		add = 1000
+	}
+	# 出师归隐者只在无人可选时接掌
+	if = {
+		limit = { has_character_modifier = sot_p1_recluse_modifier }
+		add = -2000
+	}
+	if = {
+		limit = { exists = var:sot_my_school }
+		var:sot_my_school = {
+			save_temporary_scope_as = sot_score_school
+			# 门规加分
+			if = {
+				limit = { var:sot_code ?= flag:lineage }
+				add = scope:sot_score_candidate.learning
+			}
+			else_if = {
+				limit = { var:sot_code ?= flag:open }
+				add = {
+					value = scope:sot_score_candidate.diplomacy
+					multiply = 2
+				}
+				if = {
+					limit = { scope:sot_score_candidate = { is_landed = yes } }
+					add = 30
+				}
+			}
+			else_if = {
+				limit = { var:sot_code ?= flag:debate }
+				add = scope:sot_score_candidate.learning
+				add = scope:sot_score_candidate.diplomacy
+			}
+			else_if = {
+				limit = {
+					var:sot_code ?= flag:practice
+					has_variable = sot_craft
+				}
+				var:sot_craft = { save_temporary_scope_as = sot_score_craft }
+				if = {
+					limit = { scope:sot_score_candidate = { has_trait = scope:sot_score_craft } }
+					add = 40
+				}
+			}
+			if = {
+				limit = { exists = holder }
+				holder = {
+					save_temporary_scope_as = sot_score_master
+					# 掌门是他的导师；师法再加一次
+					if = {
+						limit = { scope:sot_score_candidate = { has_relation_mentor = scope:sot_score_master } }
+						add = 50
+						if = {
+							limit = { scope:sot_score_school.var:sot_code ?= flag:lineage }
+							add = 50
+						}
+					}
+					add = {
+						value = "opinion(scope:sot_score_candidate)"
+						min = -100
+						max = 100
+					}
+					if = {
+						limit = {
+							OR = {
+								has_relation_friend = scope:sot_score_candidate
+								has_relation_lover = scope:sot_score_candidate
+							}
+						}
+						add = 30
+					}
+					if = {
+						limit = { has_relation_rival = scope:sot_score_candidate }
+						add = -50
+					}
+				}
+			}
+		}
+	}
 }

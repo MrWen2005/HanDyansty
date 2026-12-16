@@ -1,9 +1,23 @@
 ﻿# 第二期：学派之间与朝廷
 
-# 人物（门人）：从 FROM 改投 TO，只换宣称；门人修正本来就在
+# 人物（门人）：从 FROM 改投 TO，只换名单和所属学派；门人修正本来就在
 sot_p2_transfer_disciple_effect = {
-	remove_claim = $FROM$
-	add_unpressed_claim = $TO$
+	$FROM$ = {
+		remove_list_variable = {
+			name = sot_disciples
+			target = prev
+		}
+	}
+	set_variable = {
+		name = sot_my_school
+		value = $TO$
+	}
+	$TO$ = {
+		add_to_variable_list = {
+			name = sot_disciples
+			target = prev
+		}
+	}
 }
 
 #################################
@@ -85,7 +99,8 @@ sot_p2_debate_conclude_effect = {
 		if = {
 			limit = { exists = scope:sot_rival_school }
 			scope:sot_rival_school = {
-				random_claimant = {
+				random_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						is_adult = yes
@@ -108,7 +123,8 @@ sot_p2_debate_conclude_effect = {
 		if = {
 			limit = { exists = scope:sot_rival_school }
 			scope:sot_school = {
-				random_claimant = {
+				random_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						is_adult = yes
@@ -145,12 +161,12 @@ sot_p2_debate_victory_effect = {
 		if = {
 			limit = {
 				$LOSER$ = {
-					any_held_title = { has_title_law = sot_school_elective_succession_law }
+					any_held_title = { has_variable = kuzhu_is_sot_title }
 				}
 			}
 			every_held_title = {
 				limit = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					var:sot_code ?= flag:debate
 					NOT = {
 						is_target_in_variable_list = {
@@ -188,17 +204,21 @@ sot_p2_debate_victory_effect = {
 # 战果：要走败方学识最高的门人
 sot_p2_debate_take_disciple_effect = {
 	$FROM$ = {
-		ordered_claimant = {
+		ordered_in_list = {
+			variable = sot_disciples
 			limit = {
 				is_alive = yes
 				is_adult = yes
 				NOT = { sot_p2_under_ban_trigger = { SCHOOL = $TO$ } }
 			}
 			order_by = learning
-			sot_p2_transfer_disciple_effect = {
-				FROM = $FROM$
-				TO = $TO$
-			}
+			save_temporary_scope_as = sot_taken_disciple
+		}
+	}
+	scope:sot_taken_disciple ?= {
+		sot_p2_transfer_disciple_effect = {
+			FROM = $FROM$
+			TO = $TO$
 		}
 	}
 }
@@ -245,7 +265,7 @@ sot_p2_debate_spare_effect = {
 # 闭门、别传、合流
 #################################
 
-# 人物（掌门）：交出学派头衔 SCHOOL 给 TO，不留宣称；原版退位写法 stepped_down
+# 人物（掌门）：交出学派头衔 SCHOOL 给 TO，门人遣散；原版退位写法 stepped_down
 sot_p2_close_school_effect = {
 	create_title_and_vassal_change = {
 		type = stepped_down
@@ -259,10 +279,13 @@ sot_p2_close_school_effect = {
 		}
 	}
 	resolve_title_and_vassal_change = scope:title_change
-	$SCHOOL$ = { add_title_law = sot_school_elective_succession_law }
+	$SCHOOL$ = {
+		add_title_law = sot_school_elective_succession_law
+		sot_clear_disciples_effect = yes
+	}
 	if = {
 		limit = {
-			NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+			NOT = { any_held_title = { has_variable = kuzhu_is_sot_title } }
 		}
 		remove_character_modifier = sot_headmaster_modifier
 		remove_character_modifier = sot_p2_legacy_lineage_modifier
@@ -283,6 +306,7 @@ sot_p2_found_branch_effect = {
 		save_scope_as = sot_rival_school
 	}
 	scope:sot_rival_school = {
+		set_variable = kuzhu_is_sot_title
 		generate_coa = yes
 		add_title_law = sot_school_elective_succession_law
 		set_variable = {
@@ -328,10 +352,14 @@ sot_p2_found_branch_effect = {
 }
 
 # 人物：DROP 并入 KEEP；门人改投 KEEP，KEEP 的空槽位用 DROP 的补上，禁令、胜绩、终局一并带过来，DROP 销毁
-# 先清 DROP 的全部宣称，学派头衔销毁钩子就不会授还
+# 先清空 DROP 的门人名单，学派头衔销毁钩子就不会授还
 sot_p2_merge_schools_effect = {
 	$DROP$ = {
-		every_claimant = { add_to_temporary_list = sot_merged_disciples }
+		every_in_list = {
+			variable = sot_disciples
+			limit = { is_alive = yes }
+			add_to_temporary_list = sot_merged_disciples
+		}
 		every_in_list = {
 			variable = sot_banned_by
 			$KEEP$ = {
@@ -373,12 +401,12 @@ sot_p2_merge_schools_effect = {
 	}
 	every_in_list = {
 		list = sot_merged_disciples
-		remove_claim = $DROP$
-		if = {
-			limit = { NOT = { has_claim_on = $KEEP$ } }
-			add_unpressed_claim = $KEEP$
+		sot_p2_transfer_disciple_effect = {
+			FROM = $DROP$
+			TO = $KEEP$
 		}
 	}
+	$DROP$ = { clear_variable_list = sot_disciples }
 	if = {
 		limit = {
 			exists = $DROP$.var:sot_virtue
@@ -493,7 +521,8 @@ sot_p2_check_legacy_effect = {
 			var:sot_code ?= flag:open
 			sot_school_disciple_count_value >= 25
 		}
-		every_claimant = {
+		every_in_list = {
+			variable = sot_disciples
 			limit = { is_alive = yes }
 			top_liege = { add_to_temporary_list = sot_realms }
 		}

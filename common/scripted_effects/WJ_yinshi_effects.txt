@@ -56,7 +56,7 @@ WJ_yinshi_resign_effect = {
    add_claim_on_loss = no
   }
   every_held_title = {
-   limit = { is_noble_family_title = no NOT = { has_title_law = sot_school_elective_succession_law } } # 学派头衔不随辞官交出
+   limit = { is_noble_family_title = no NOT = { has_variable = kuzhu_is_sot_title } } # 学派头衔不随辞官交出
    change_title_holder = {
     holder = scope:wj_yinshi_title_receiver
     change = scope:wj_yinshi_change

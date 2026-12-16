@@ -132,10 +132,11 @@
  # Restore the North decision (2026-12-05)
  hd_yiguan_restore_north_decision:0 "Restore the North"
  hd_yiguan_restore_north_decision_desc:0 "When the gentry's cause was lost, the northern provinces fell out of the realm of All Under Heaven and were recorded under the \"Northern Realm\". Now the royal armies hold the north again; it is time to write these provinces back into the registers of [GetTitleByKey('h_china').GetName]."
- hd_yiguan_restore_north_decision_tooltip:0 "Return the three northern regions to [GetTitleByKey('h_china').GetName]"
+ hd_yiguan_restore_north_decision_tooltip:0 "Return the four northern regions to [GetTitleByKey('h_china').GetName]"
  hd_yiguan_restore_north_decision_confirm:0 "The realm is whole once more!"
  hd_yiguan_restore_north_zhongyuan_tt:0 "In every province de jure under #V [GetTitleByKey('e_zhongyuan').GetName]#!, at least 90% of the counties must be within your realm (provinces still short: #Z [SCOPE.ScriptValue('hd_yiguan_restore_short_e_zhongyuan_value')|0]#!)"
+ hd_yiguan_restore_north_haidai_tt:0 "In every province de jure under #V [GetTitleByKey('e_haidai').GetName]#!, at least 90% of the counties must be within your realm (provinces still short: #Z [SCOPE.ScriptValue('hd_yiguan_restore_short_e_haidai_value')|0]#!)"
  hd_yiguan_restore_north_youyan_tt:0 "In every province de jure under #V [GetTitleByKey('e_youyan').GetName]#!, at least 90% of the counties must be within your realm (provinces still short: #Z [SCOPE.ScriptValue('hd_yiguan_restore_short_e_youyan_value')|0]#!)"
  hd_yiguan_restore_north_bingzhou_tt:0 "In every province de jure under #V [GetTitleByKey('e_bingzhou').GetName]#!, at least 90% of the counties must be within your realm (provinces still short: #Z [SCOPE.ScriptValue('hd_yiguan_restore_short_e_bingzhou_value')|0]#!)"
- hd_yiguan_restore_north_effect_tt:0 "#V [GetTitleByKey('e_zhongyuan').GetName]#!, #V [GetTitleByKey('e_youyan').GetName]#! and #V [GetTitleByKey('e_bingzhou').GetName]#! become de jure part of [GetTitleByKey('h_china').GetName] again"
+ hd_yiguan_restore_north_effect_tt:0 "#V [GetTitleByKey('e_zhongyuan').GetName]#!, #V [GetTitleByKey('e_haidai').GetName]#!, #V [GetTitleByKey('e_youyan').GetName]#! and #V [GetTitleByKey('e_bingzhou').GetName]#! become de jure part of [GetTitleByKey('h_china').GetName] again"
  hd_yiguan_restore_north_toast:0 "The northern provinces return to the de jure realm of [GetTitleByKey('h_china').GetName]."

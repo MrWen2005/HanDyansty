@@ -2688,10 +2688,11 @@ c_nanmut = { 218.1.1 = { holder = hd184_independent_d_golong liege = d_golong } 
 c_gande = { 218.1.1 = { holder = hd184_independent_d_golong liege = d_golong } }
 c_bailan = { 218.1.1 = { holder = hd184_independent_d_golong liege = d_golong } }
 
-# 夷州土著：184 年挂的夷州郡头衔无人持有，改写为独立
-c_uuii_p_5085 = { 218.1.1 = { holder = hd_fictional_governor_d_taibei_184 liege = 0 } }
-c_uuii_p_5090 = { 218.1.1 = { holder = 300000100001 liege = 0 } }
-c_uuii_p_5095 = { 218.1.1 = { holder = 300000100003 liege = 0 } }
+# 夷州土著：全岛三县与夷州郡头衔同归一位酋长，独立
+d_taibei = { 218.1.1 = { holder = hd_fictional_governor_d_taibei_184 liege = 0 government = tribal_government } }
+c_uuii_p_5085 = { 218.1.1 = { holder = hd_fictional_governor_d_taibei_184 liege = d_taibei } }
+c_uuii_p_5090 = { 218.1.1 = { holder = hd_fictional_governor_d_taibei_184 liege = d_taibei } }
+c_uuii_p_5095 = { 218.1.1 = { holder = hd_fictional_governor_d_taibei_184 liege = d_taibei } }
 
 # 珠崖土著（郡头衔已在上文改为独立）
 c_uuii_p_5194 = { 218.1.1 = { holder = hd_fictional_governor_k_uuii_guangzhou_184 liege = d_zhuya } }

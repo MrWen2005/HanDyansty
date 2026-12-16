@@ -8,8 +8,8 @@
 		NOT = { scope:recipient = scope:actor }
 		scope:actor = {
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
-				NOT = { any_claimant = { this = scope:recipient } }
+				has_variable = kuzhu_is_sot_title
+				NOT = { any_in_list = { variable = sot_disciples this = scope:recipient } }
 			}
 		}
 	}
@@ -27,7 +27,7 @@
 			text = sot_school_full_tt
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					NOT = { sot_school_full_trigger = yes }
 				}
 			}
@@ -36,7 +36,7 @@
 			text = sot_recipient_out_of_range_tt
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 			}
@@ -48,7 +48,7 @@
 			text = sot_recipient_below_entry_tt
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 			}
@@ -61,7 +61,7 @@
 			text = sot_recipient_under_ban_tt
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 			}
@@ -76,7 +76,7 @@
 	on_accept = {
 		scope:actor = {
 			random_held_title = {
-				limit = { has_title_law = sot_school_elective_succession_law }
+				limit = { has_variable = kuzhu_is_sot_title }
 				save_scope_as = sot_school
 			}
 		}
@@ -112,7 +112,7 @@
 			desc = sot_p2_ai_accept_official_school
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 			}
@@ -128,7 +128,7 @@
 			desc = sot_p2_ai_accept_heretical
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 				sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school }
@@ -140,7 +140,7 @@
 			desc = sot_p2_ai_accept_heretical_foreign
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 				sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school }
@@ -153,8 +153,8 @@
 			scope:actor = {
 				has_character_modifier = sot_p2_defiant_modifier
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
-					any_claimant = { is_imprisoned = yes }
+					has_variable = kuzhu_is_sot_title
+					any_in_list = { variable = sot_disciples is_imprisoned = yes }
 				}
 			}
 			add = scope:actor.sot_imprisoned_disciples_value
@@ -163,7 +163,7 @@
 			desc = sot_p2_ai_accept_legacy_open
 			scope:actor = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					var:sot_legacy ?= flag:open
 				}
 			}
@@ -215,8 +215,8 @@ sot_expel_disciple_interaction = {
 	is_shown = {
 		scope:actor = {
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
-				any_claimant = { this = scope:recipient }
+				has_variable = kuzhu_is_sot_title
+				any_in_list = { variable = sot_disciples this = scope:recipient }
 			}
 		}
 	}
@@ -224,15 +224,6 @@ sot_expel_disciple_interaction = {
 	auto_accept = yes
 
 	on_accept = {
-		scope:actor = {
-			every_held_title = {
-				limit = {
-					has_title_law = sot_school_elective_succession_law
-					any_claimant = { this = scope:recipient }
-				}
-				scope:recipient = { remove_claim = prev }
-			}
-		}
-		scope:recipient = { remove_character_modifier = sot_disciple_modifier }
+		scope:recipient = { sot_remove_from_school_effect = yes }
 	}
 }

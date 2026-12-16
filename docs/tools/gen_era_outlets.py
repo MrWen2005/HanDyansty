@@ -136,7 +136,9 @@ def iter_children(text, start, end, indent):
 def rewrite_outlet(src, dst, body, ls):
     """body: 出口块内文本（不含外层花括号）。返回新内文本"""
     body = re.sub(r'takeover_type = \w+', 'takeover_type = points', body)
-    body = re.sub(r'takeover_points = [@\w]+', 'takeover_points = @hd_dc_era_threshold', body)
+    # 2026-12-16：群雄逐鹿 -> 鼎足对峙 单独用 5000
+    th = '@hd_dc_standoff_threshold' if dst.endswith('hd_standoff') else '@hd_dc_era_threshold'
+    body = re.sub(r'takeover_points = [@\w]+', 'takeover_points = ' + th, body)
     cm = re.search(r'catalysts = \{', body)
     if not cm:
         raise ValueError('出口无 catalysts: %s -> %s' % (src, dst))
@@ -297,6 +299,8 @@ def main():
     # 门槛常量（takeover_points 不认 script value 名，必须用文件内 @ 常量）
     if not re.search(r'^@hd_dc_era_threshold\s*=', text, re.M):
         text = '@hd_dc_era_threshold = 10000\t# 时代特色：所有出口门槛（与 hd_dc_era_values.txt 同步）\n' + text
+    if not re.search(r'^@hd_dc_standoff_threshold\s*=', text, re.M):
+        text = '@hd_dc_standoff_threshold = 5000\t# 群雄逐鹿 -> 鼎足对峙 单独门槛\n' + text
     with open(SIT, 'w', encoding='utf-8-sig', newline='\n') as f:
         f.write(text)
 

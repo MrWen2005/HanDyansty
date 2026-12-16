@@ -1,0 +1,31 @@
+﻿# 夷州王国纹章，图样同夷州郡 d_taibei
+k_hd_yizhou = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue_light"
+	color2 = "white"
+	color3 = "red"
+	colored_emblem = {
+		color1 = white
+		color2 = yellow
+		texture = "max_coa_ornate_circle_frame_6.dds"
+		instance = {
+			position = { 0.5 0.5 }
+			scale = { 1.0 1.0 }
+		}
+	}
+	colored_emblem = {
+		color1 = white
+		color2 = red
+		texture = "max_coa_emblems_71.dds"
+		instance = {
+			position = { 0.38 0.50 }
+			scale = { 0.68 0.68 }
+			rotation = 180
+		}
+		instance = {
+			position = { 0.62 0.50 }
+			scale = { 0.68 0.68 }
+			rotation = 180
+		}
+	}
+}

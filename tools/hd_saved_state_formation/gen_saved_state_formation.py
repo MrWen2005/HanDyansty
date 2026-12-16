@@ -29,7 +29,8 @@ STATES = [
     ('k_luozhou', 3103, 5, ['d_henan', 'd_hongnong', 'd_hedong', 'd_shangluo', 'd_henan_yuzhou'], ['d_luoyang']),
     ('k_sizhou', 3104, 4, ['d_ji', 'd_weijun_sili', 'd_weijun', 'd_yangping_yanzhou', 'd_henei'], []),
     ('k_uuii_bingzhou', 3105, 10, ['d_xinxing', 'd_taiyuan', 'd_xihe', 'd_shangdang', 'd_dingxiang', 'd_xihe_sili', 'd_pingyang', 'd_shangdang_sili', 'd_jianxing', 'd_wuxiang', 'd_yanmen_youzhou', 'd_daijun'], []),
-    ('k_jiangzhou', 3106, 11, ['d_jinanjun', 'd_taibei', 'd_nanhai_jiangzhou', 'd_jianan', 'd_linhai_jiangzhou', 'd_linchuan', 'd_nankang', 'd_luling', 'd_poyang', 'd_xindou_jiangzhou', 'd_yuzhang', 'd_jianan_yangzhou', 'd_ancheng'], []),
+    # 2026-12-16 夷州（d_taibei）另立夷州王国，不再归江州；十二郡至少十郡
+    ('k_jiangzhou', 3106, 10, ['d_jinanjun', 'd_nanhai_jiangzhou', 'd_jianan', 'd_linhai_jiangzhou', 'd_linchuan', 'd_nankang', 'd_luling', 'd_poyang', 'd_xindou_jiangzhou', 'd_yuzhang', 'd_jianan_yangzhou', 'd_ancheng'], []),
     ('k_xiangzhou', 3107, 8, ['d_xiangdong', 'd_guiyang', 'd_yingyang', 'd_hengyang', 'd_lingling', 'd_shaoling', 'd_changsha', 'd_jiangxia', 'd_hengyang_jingzhou'], []),
     ('k_suozhou', 3108, 10, ['d_shangjun', 'd_tiefu', 'd_hexi', 'd_shuofang', 'd_tuoba', 'd_yunzhong', 'd_xuegan', 'd_beidi_bingzhou', 'd_zhaoxing', 'd_beidi', 'd_hexixianbei_liangzhou', 'd_wuhai'], []),
     # 2026-12-03 加新日南郡 d_rinan（tools/hd_rinan），用户定计入门槛：七郡至少六郡
@@ -70,7 +71,7 @@ NEW_LOC = {
         DEC: '设立州府',
         DEC + '_desc': '天下州郡，旧名犹在，统属却已散乱。凡我已据有其大半诸郡之州，皆可召集属吏，重定州府，使政令复有所归。',
         DEC + '_tooltip': '统合旧辖诸郡，设立一州',
-        DEC + '_confirm': '立州定制。',
+        DEC + '_confirm': '立州定制',
         DEC + '_next_step': '选择州名',
         DEC + '_effect': '你执掌所选之州，其旧辖诸郡改归该州的[de_jure|E]统属',
         DEC + '_any_ready_tt': '至少有一州已满足设立条件',

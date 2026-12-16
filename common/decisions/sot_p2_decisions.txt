@@ -4,8 +4,8 @@ sot_found_branch_decision = {
 	ai_check_interval = 60
 
 	is_shown = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
-		NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
+		NOT = { any_held_title = { has_variable = kuzhu_is_sot_title } }
 	}
 
 	is_valid = {
@@ -19,15 +19,15 @@ sot_found_branch_decision = {
 		}
 		custom_tooltip = {
 			text = sot_branch_tier_tt
-			any_claim = {
-				has_title_law = sot_school_elective_succession_law
+			var:sot_my_school ?= {
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 3 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_branch_reason_tt
-			any_claim = {
-				has_title_law = sot_school_elective_succession_law
+			var:sot_my_school ?= {
+				has_variable = kuzhu_is_sot_title
 				save_temporary_scope_as = sot_school
 			}
 			OR = {
@@ -35,9 +35,7 @@ sot_found_branch_decision = {
 					target = scope:sot_school.holder
 					value < 0
 				}
-				scope:sot_school.current_heir ?= {
-					NOT = { this = root }
-				}
+				NOT = { sot_is_successor_trigger = { SCHOOL = scope:sot_school } }
 			}
 		}
 	}
@@ -70,8 +68,8 @@ sot_found_branch_decision = {
 		}
 		modifier = {
 			add = 30
-			any_claim = {
-				has_title_law = sot_school_elective_succession_law
+			var:sot_my_school ?= {
+				has_variable = kuzhu_is_sot_title
 				holder ?= {
 					reverse_opinion = {
 						target = root
@@ -90,7 +88,7 @@ sot_merge_schools_decision = {
 
 	is_shown = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			count >= 2
 		}
 	}

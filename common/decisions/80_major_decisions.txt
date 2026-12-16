@@ -1011,7 +1011,8 @@ found_kingdom_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds"
 	}
-	decision_group_type = major
+	decision_group_type = realm
+	sort_order = 50
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1025,11 +1026,12 @@ found_kingdom_decision = {
 
 	is_shown = {
 		highest_held_title_tier = tier_duchy
-		is_landed_or_landless_administrative = yes
-		is_confederation_member = no
 		NOT = {
 			has_game_rule = off_custom_kingdoms
 		}
+		is_landed_or_landless_administrative = yes
+		NOT = { government_has_flag = government_is_republic }
+		is_confederation_member = no
 	}
 
     #Titles outside your realm that you can choose to add
@@ -1041,15 +1043,15 @@ found_kingdom_decision = {
 		item = { # Newly-exclaved duchies
 			value = newly_exclaved_duchies
 			is_valid = {
-				custom_tooltip = {
+            	custom_tooltip = {
 					text = consecrate_kingdom_exclave_duchies_available_tt
-					any_sub_realm_county = {
-						kingdom = {
-							any_direct_de_jure_vassal_title = {
-								pam_custom_kingdom_can_claim_duchy_exclave_trigger = { NEW_KING = root }
-							}
-						}
-					}
+            		any_sub_realm_county = {
+        				kingdom = {
+        					any_direct_de_jure_vassal_title = {
+                	   			pam_custom_kingdom_can_claim_duchy_exclave_trigger = { NEW_KING = root }
+                	   		}
+        				}
+                	}
                 }
 			}
 			current_description = newly_exclaved_duchies_decision
@@ -1057,7 +1059,7 @@ found_kingdom_decision = {
 			ai_chance = {
 				value = 100
 			}
-		}
+		} 
 		item = { # Only Sub-Realm Duchies
 			value = only_sub_realm_duchies
 			is_valid = {
@@ -1095,20 +1097,20 @@ found_kingdom_decision = {
 			}
 		}
         trigger_if = {
-			limit = {
-				any_held_title = {
-					tier = tier_duchy
-					is_landless_type_title = yes
-				}
-			}
-			custom_tooltip = {
-				text = any_landed_duchy_title_tt
-				any_held_title = {
-					tier = tier_duchy
-					is_landless_type_title = no
-				}
-			}
-		}
+    		limit = {
+    			any_held_title = {
+    				tier = tier_duchy
+    				is_landless_type_title = yes
+    			}
+    		}
+    		custom_tooltip = {
+    			text = any_landed_duchy_title_tt
+    			any_held_title = {
+    				tier = tier_duchy
+    				is_landless_type_title = no
+    			}
+    		}
+    	}
 	}
 
 	is_valid_showing_failures_only = {
@@ -1138,7 +1140,7 @@ found_kingdom_decision = {
 				multiply = 0
 			}
 		}
-		prestige = 500
+		prestige = 750
 		piety = {
 			value = 200
 			if = {
@@ -1201,7 +1203,8 @@ found_empire_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
 	}
-	decision_group_type = major
+	decision_group_type = realm
+	sort_order = 50
 	ai_check_interval_by_tier = {
 		barony = 0
 		county = 0
@@ -1222,15 +1225,15 @@ found_empire_decision = {
 		item = { # Newly-exclaved kingdoms
 			value = newly_exclaved_kingdoms
 			is_valid = {
-				custom_tooltip = {
+            	custom_tooltip = {
 					text = consecrate_kingdom_exclave_kingdoms_available_tt
-					any_sub_realm_county = {
-						empire = {
-							any_direct_de_jure_vassal_title = {
-								pam_custom_empire_can_claim_kingdom_exclave_trigger = { NEW_EMPEROR = root }
-							}
-						}
-					}
+            		any_sub_realm_county = {
+        				empire = {
+        					any_direct_de_jure_vassal_title = {
+                	   			pam_custom_empire_can_claim_kingdom_exclave_trigger = { NEW_EMPEROR = root }
+                	   		}
+        				}
+                	}
                 }
 			}
 			current_description = newly_exclaved_kingdoms_decision
@@ -1238,7 +1241,7 @@ found_empire_decision = {
 			ai_chance = {
 				value = 100
 			}
-		}
+		} 
 		item = { # Only Sub-Realm Kingdoms
 			value = only_sub_realm_kingdoms
 			is_valid = {
@@ -1265,6 +1268,7 @@ found_empire_decision = {
 			has_game_rule = off_custom_kingdoms
 		}
 		is_landed_or_landless_administrative = yes
+		NOT = { government_has_flag = government_is_republic }
 		is_confederation_member = no
 	}
 
@@ -1328,9 +1332,9 @@ found_empire_decision = {
 				any_realm_county = {
  					title_province = {
  						OR = {
-							always = no
-							always = no
-							always = no
+ 							always = no
+ 							always = no
+ 							always = no
 					 	}
  					}
  				}
@@ -1347,20 +1351,20 @@ found_empire_decision = {
 
 		rule_title_creation_imperial_power_projection_title_creation_trigger = yes
         trigger_if = {
-			limit = {
-				any_held_title = {
-					tier = tier_kingdom
-					is_landless_type_title = yes
-				}
-			}
-			custom_tooltip = {
-				text = any_landed_duchy_title_tt
-				any_held_title = {
-					tier = tier_kingdom
-					is_landless_type_title = no
-				}
-			}
-		}
+    		limit = {
+    			any_held_title = {
+    				tier = tier_kingdom
+    				is_landless_type_title = yes
+    			}
+    		}
+    		custom_tooltip = {
+    			text = any_landed_duchy_title_tt
+    			any_held_title = {
+    				tier = tier_kingdom
+    				is_landless_type_title = no
+    			}
+    		}
+    	}
 	}
 
 	is_valid_showing_failures_only = {
@@ -1391,7 +1395,7 @@ found_empire_decision = {
 				multiply = 0
 			}
 		}
-		prestige = 2000
+		prestige = 2500
 		piety = {
 			value = 600
 			if = {

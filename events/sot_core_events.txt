@@ -9,7 +9,7 @@ sot_core.0100 = {
 		create_title_and_vassal_change = {
 			type = created
 			save_scope_as = title_change
-			add_claim_on_loss = yes
+			add_claim_on_loss = no
 		}
 		scope:sot_school = {
 			change_title_holder = {
@@ -30,13 +30,13 @@ sot_core.0101 = {
 	hidden = yes
 
 	trigger = {
-		primary_title = { has_title_law = sot_school_elective_succession_law }
+		primary_title ?= { has_variable = kuzhu_is_sot_title }
 	}
 
 	immediate = {
 		random_held_title = {
 			limit = {
-				NOT = { has_title_law = sot_school_elective_succession_law }
+				NOT = { has_variable = kuzhu_is_sot_title }
 				tier >= tier_county
 			}
 			root = { set_primary_title_to = prev }
@@ -125,7 +125,7 @@ sot_core.0200 = {
 		}
 		first_valid = {
 			triggered_desc = {
-				trigger = { exists = scope:sot_school.current_heir }
+				trigger = { exists = scope:sot_successor }
 				desc = sot_core.0200.current_heir
 			}
 			desc = sot_core.0200.no_current_heir
@@ -134,6 +134,11 @@ sot_core.0200 = {
 	theme = learning
 	override_background = { reference = study }
 	left_portrait = root
+
+	# 与掌门去世时 sot_on_death 的人选一致
+	immediate = {
+		scope:sot_school = { sot_pick_disciple_effect = yes }
+	}
 
 	option = { name = sot_core.0200.a }
 }

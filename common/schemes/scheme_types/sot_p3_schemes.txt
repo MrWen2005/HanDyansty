@@ -32,21 +32,21 @@ sot_lobby_culture = {
 		custom_tooltip = {
 			text = sot_lobby_school_theory_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_theory_has_modifier_trigger = yes
 			}
 		}
 		custom_tooltip = {
 			text = sot_lobby_culture_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 4 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_lobby_culture_has_theory_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				save_temporary_scope_as = sot_school
 			}
 			scope:target.culture = {
@@ -57,7 +57,7 @@ sot_lobby_culture = {
 
 	valid = {
 		is_incapable = no
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 		scope:target = { culture.culture_head ?= this }
 	}
 
@@ -82,7 +82,7 @@ sot_lobby_culture = {
 			desc = sot_scheme_school_tier_5
 			scope:owner = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					sot_school_tier_trigger = { TIER = 5 }
 				}
 			}
@@ -123,7 +123,7 @@ sot_lobby_culture = {
 			scope:target = {
 				sot_in_school_trigger = yes
 				NOT = {
-					any_claim = {
+					var:sot_my_school ?= {
 						holder ?= scope:owner
 					}
 				}
@@ -186,21 +186,21 @@ sot_lobby_rite = {
 		custom_tooltip = {
 			text = sot_lobby_school_tenet_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				has_variable = sot_tenet
 			}
 		}
 		custom_tooltip = {
 			text = sot_lobby_rite_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 5 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_lobby_rite_has_tenet_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				has_variable = sot_tenet
 				var:sot_tenet = { save_temporary_scope_as = sot_item }
 			}
@@ -214,7 +214,7 @@ sot_lobby_rite = {
 	valid = {
 		is_incapable = no
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			has_variable = sot_tenet
 		}
 		scope:target = { rite.head_of_rite ?= this }
@@ -272,7 +272,7 @@ sot_lobby_rite = {
 			add = 20
 			desc = sot_scheme_target_disciple_of_mine
 			scope:target = {
-				any_claim = {
+				var:sot_my_school ?= {
 					holder ?= scope:owner
 				}
 			}

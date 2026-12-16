@@ -61,8 +61,8 @@
  sot_core.0200.education:0 "理念：[sot_school.MakeScope.Var('sot_education').Trait.GetNameNoTooltip( GetNullCharacter )]\n"
  sot_core.0200.innovation:0 "理论：[sot_school.MakeScope.Var('sot_innovation').CultureInnovationType.GetName]\n"
  sot_core.0200.tenet:0 "信条：[sot_school.MakeScope.Var('sot_tenet').TenetType.GetNameNoTooltip( ROOT.Char.GetRite )]\n"
- sot_core.0200.current_heir:0 "当前继承人：[sot_school.GetHeir.GetUIName]"
- sot_core.0200.no_current_heir:0 "当前继承人：#X 无#!（我去世时由一名门人接掌；没有门人则学派断绝）"
+ sot_core.0200.current_heir:0 "当前继承人：[sot_successor.GetUIName]"
+ sot_core.0200.no_current_heir:0 "当前继承人：#X 无#!（本派没有在世门人，掌门去世时学派断绝）"
  sot_core.0200.a:0 "合上档册。"
  # 档册：朝廷状态（对掌门的最高领主）、别传、论战胜绩、终局
  sot_core.0200.court_banned:0 "朝廷：#N 禁学#!（[sot_school.GetHolder.GetTopLiege.GetShortUIName]查禁本派）\n"
@@ -79,17 +79,15 @@
 
  # 选举继承
  sot_school_elective_succession_law:0 "学派推举"
- sot_school_elective_succession_law_effects:0 "由掌门从学派头衔的[claimant|E]中推举一位[title_heir|E]。门人入门时即获得学派头衔的[unpressed_claim|E]。"
- sot_school_elective_candidates:0 "宣称者"
- sot_school_elective_candidates_tooltip:0 "要想成为学派推举的有效候选人，角色必须符合以下全部条件：\n$EFFECT_LIST_BULLET$是该头衔的[claimant|E]（门人入门时即获得[unpressed_claim|E]）\n$EFFECT_LIST_BULLET$不是游牧或牧民政体，也不在游牧领主治下"
+ sot_school_elective_succession_law_effects:0 "掌门去世时，由本派评分最高的在世门人接掌学派；没有在世门人则学派断绝。"
+ sot_school_elective_candidates:0 "门人"
+ sot_school_elective_candidates_tooltip:0 "要想成为学派推举的有效候选人，角色必须符合以下全部条件：\n$EFFECT_LIST_BULLET$是本派的在世门人\n$EFFECT_LIST_BULLET$不是游牧或牧民政体，也不在游牧领主治下"
  sot_school_elective_electors:0 "掌门"
  sot_school_elective_electors_tooltip:0 "只有该头衔的持有者，也就是掌门本人，可以投票。"
- sot_vote_candidate_learning:0 "[candidate.GetHerHis|U]的[learning|E]：$VALUE|=+0$"
- sot_vote_candidate_playable:0 "[candidate.GetSheHe|U]自有基业：$VALUE|=+0$"
 
  # 门人互动
  sot_recruit_disciple_interaction:0 "收为门人"
- sot_recruit_disciple_interaction_desc:0 "邀请[recipient.GetShortUIName]拜入本派门下。门人会获得学派头衔的[unpressed_claim|E]，成为日后接掌学派的候选人。"
+ sot_recruit_disciple_interaction_desc:0 "邀请[recipient.GetShortUIName]拜入本派门下。门人日后可接掌学派。"
  sot_ai_accept_master_learning:0 "你的[learning|E]"
  sot_ai_accept_own_learning:0 "[recipient.GetSheHe|U]好学"
  sot_expel_disciple_interaction:0 "逐出师门"

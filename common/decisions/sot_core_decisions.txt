@@ -9,7 +9,7 @@
 			faith = faith:mahayana_faith
 		}
 		NOT = {
-			any_held_title = { has_title_law = sot_school_elective_succession_law }
+			any_held_title = { has_variable = kuzhu_is_sot_title }
 		}
 	}
 
@@ -23,7 +23,7 @@
 		custom_tooltip = {
 			text = sot_found_not_disciple_tt
 			NOT = {
-				any_claim = { has_title_law = sot_school_elective_succession_law }
+				var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 			}
 		}
 	}
@@ -304,11 +304,11 @@ sot_view_school_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_dangce.dds" }
 	ai_check_interval = 0
 	is_shown = {
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		random_held_title = {
-			limit = { has_title_law = sot_school_elective_succession_law }
+			limit = { has_variable = kuzhu_is_sot_title }
 			save_scope_as = sot_school
 		}
 		trigger_event = sot_core.0200
@@ -319,7 +319,7 @@ sot_leave_school_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_tuichu.dds" }
 	ai_check_interval = 0
 	is_shown = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		# 师法算叛出师门，见 sot_leave_school_effect

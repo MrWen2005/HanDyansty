@@ -133,8 +133,8 @@ hd_370_era_effect = {
 
 # 国号与称谓。一律不记到王朝上（FIXED = no）
 hd_370_realm_display_effect = {
-	# 主头衔：慕容暐固定燕蓟（否则国号落在并代上），苻坚固定关中（开局另授的夏不抢主头衔）
-	hd_nbc_primary_effect = { WHO = changli_murong_077 TITLE = e_youyan }
+	# 主头衔：慕容暐固定河北（都邺；否则国号落在并代上），苻坚固定关中（开局另授的夏不抢主头衔）
+	hd_nbc_primary_effect = { WHO = changli_murong_077 TITLE = e_haidai }
 	hd_nbc_primary_effect = { WHO = lueyang_fu_020 TITLE = e_han }
 	hd_nbc_realm_name_effect = { WHO = si_ma_yi_4 NAME = dynn_title_jin FIXED = no }
 	hd_nbc_realm_name_effect = { WHO = lueyang_fu_020 NAME = dynn_title_qin FIXED = no }

@@ -130,20 +130,20 @@ def load_ocean_adjacency():
 
 # ---------------------------------------------------------------- 区域规则（设计 §3）
 
-CHINA_SOUTH_RAIN = {'k_uuii_yizhou', 'k_uuii_ningzhou', 'k_uuii_jingzhou', 'k_uuii_yangzhou', 'k_uuii_jiaozhou',
+CHINA_SOUTH_RAIN = {'k_uuii_yizhou', 'k_uuii_ningzhou', 'k_uuii_jingzhou', 'k_uuii_yangzhou', 'k_hd_yizhou', 'k_uuii_jiaozhou',
                     'k_uuii_sili', 'k_uuii_liangzhou', 'k_uuii_yamatai_region', 'k_uuii_kunu_region', 'k_azuma',
                     'k_hitakami', 'k_uuii_mahan_region', 'k_uuii_byeonhan_region', 'k_uuii_fuyu_region',
                     'k_uuii_goguryeo_region'}
-SNOW_EXCLUDE = {'k_uuii_ningzhou', 'k_uuii_jiaozhou', 'k_uuii_jingzhou', 'k_uuii_yangzhou', 'k_uuii_xuzhou',
+SNOW_EXCLUDE = {'k_uuii_ningzhou', 'k_uuii_jiaozhou', 'k_uuii_jingzhou', 'k_uuii_yangzhou', 'k_hd_yizhou', 'k_uuii_xuzhou',
                 'k_uuii_qingzhou', 'k_uuii_yuzhou', 'k_uuii_yanzhou', 'k_uuii_mahan_region', 'k_uuii_byeonhan_region',
                 'k_uuii_yamatai_region', 'k_uuii_kunu_region'}
 SNOW_LIGHT = {'k_uuii_jizhou', 'k_uuii_sili', 'k_azuma'}
 SAND_EMPIRES = {'e_mongolia', 'e_andong', 'e_bingliang', 'e_xiyu', 'e_bingzhou', 'e_youyan'}
-COAST_KINGDOMS = {'k_uuii_youzhou', 'k_uuii_jizhou', 'k_uuii_qingzhou', 'k_uuii_xuzhou', 'k_uuii_yangzhou',
+COAST_KINGDOMS = {'k_uuii_youzhou', 'k_uuii_jizhou', 'k_uuii_qingzhou', 'k_uuii_xuzhou', 'k_uuii_yangzhou', 'k_hd_yizhou',
                   'k_uuii_jiaozhou', 'k_uuii_mahan_region', 'k_uuii_byeonhan_region', 'k_uuii_fuyu_region',
                   'k_uuii_yamatai_region', 'k_uuii_kunu_region', 'k_azuma', 'k_hitakami', 'k_aynumosir',
                   'k_balhae', 'k_luzhen'}
-COAST_CHINA = {'k_uuii_youzhou', 'k_uuii_jizhou', 'k_uuii_qingzhou', 'k_uuii_xuzhou', 'k_uuii_yangzhou',
+COAST_CHINA = {'k_uuii_youzhou', 'k_uuii_jizhou', 'k_uuii_qingzhou', 'k_uuii_xuzhou', 'k_uuii_yangzhou', 'k_hd_yizhou',
                'k_uuii_jiaozhou'}
 TIBET = {'k_hdtb_faqiang', 'k_hdtb_zhangzhung'}
 VOLCANO = ['c_uuii_p_4010', 'c_uuii_p_3514', 'c_uuii_p_3976', 'c_uuii_p_4352', 'c_kai', 'c_BAL_east_hyeondeok']
@@ -162,7 +162,7 @@ def classify(c, x):
         # 重区按地域（漠北、东胡、青藏、吐谷浑）：汉晋的冬季严酷度并州大半 ≥0.95，按数值划会把并州划成重区
         heavy = e in ('e_mongolia', 'e_andong', 'e_tibet') or k == 'k_tuyuhun'
         r['snowstorm'] = {'heavy': heavy, 'light': k in SNOW_LIGHT and not heavy}
-    if e in SAND_EMPIRES and (t in ('desert', 'drylands', 'oasis', 'desert_mountains') or (t == 'steppe' and w >= 0.7)):
+    if (e in SAND_EMPIRES or k == 'k_uuii_jizhou') and (t in ('desert', 'drylands', 'oasis', 'desert_mountains') or (t == 'steppe' and w >= 0.7)):
         r['sandstorm'] = {'heavy': t in ('desert', 'desert_mountains'), 'light': t == 'steppe'}
     if t in ('mountains', 'desert_mountains') and w >= 0.8 and (
             e in ('e_tibet', 'e_xiyu') or k in ('k_uuii_liangzhou', 'k_tuyuhun', 'k_uuii_yizhou')):

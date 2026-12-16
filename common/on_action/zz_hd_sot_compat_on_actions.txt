@@ -33,7 +33,7 @@ hd_sot_compat_member_yearly = {
 	effect = {
 		if = {
 			limit = {
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 			}
 			sot_master_setup_effect = yes
 		}
@@ -54,7 +54,7 @@ hd_sot_compat_member_yearly = {
 		# 月旦评：当选记忆不满一年的掌门
 		if = {
 			limit = {
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 				any_memory = {
 					has_memory_type = wj_life_yuedan
 					memory_age_years < 1
@@ -69,7 +69,7 @@ hd_sot_compat_member_yearly = {
 		if = {
 			limit = {
 				exists = var:hd_party_my_court
-				NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+				NOT = { any_held_title = { has_variable = kuzhu_is_sot_title } }
 				var:hd_party_my_court = {
 					exists = var:hd_party_favored
 					sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school }
@@ -120,7 +120,7 @@ hd_sot_compat_title_gain = {
 	trigger = {
 		exists = scope:previous_holder
 		scope:title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			NOT = { has_variable = hd_sot_compat_returning }
 		}
 		scope:previous_holder = {
@@ -137,7 +137,7 @@ hd_sot_compat_title_gain = {
 		NAND = {
 			scope:transfer_type = flag:stepped_down
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				NOT = { this = scope:title }
 			}
 		}

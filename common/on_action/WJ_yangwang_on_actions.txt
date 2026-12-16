@@ -5,7 +5,7 @@ WJ_yinshi_title_gain = {
  trigger = {
   has_trait = WJ_yangwang_trait
   exists = scope:title
-  scope:title = { is_noble_family_title = no NOT = { has_title_law = sot_school_elective_succession_law } } # 学派头衔不弹授官
+  scope:title = { is_noble_family_title = no NOT = { has_variable = kuzhu_is_sot_title } } # 学派头衔不弹授官
   NOT = { has_character_flag = wj_yinshi_title_event_pending }
  }
  effect = {

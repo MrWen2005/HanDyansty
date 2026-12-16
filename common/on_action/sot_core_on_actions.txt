@@ -19,88 +19,98 @@ random_yearly_everyone_pulse = {
 }
 
 # root 此时仍活着、仍持有头衔，引擎继承尚未执行
+# 学派头衔只在这里传位：在世门人中评分最高者接掌；没有在世门人则学派断绝
 sot_on_death = {
 	effect = {
+		# 门人去世：出名单
+		if = {
+			limit = { exists = var:sot_my_school }
+			sot_remove_from_school_effect = yes
+		}
 		every_held_title = {
-			limit = {
-				has_title_law = sot_school_elective_succession_law
-				any_claimant = {
-					is_alive = yes
-				}
-			}
+			limit = { has_variable = kuzhu_is_sot_title }
 			save_temporary_scope_as = kuzhu_sot_title
-			# 推举已选出的继承人优先；没有再按学识排
+			sot_pick_disciple_effect = yes
 			if = {
-				limit = {
-					current_heir ?= {
-						is_alive = yes
-						any_claim = { this = scope:kuzhu_sot_title }
-					}
-				}
-				current_heir = { save_temporary_scope_as = sot_successor }
-			}
-			else = {
-				#苦竹：给弟子排名
-				ordered_claimant = {
+				limit = { exists = scope:sot_successor }
+				#发现弟子不能继承头衔
+				if = {
 					limit = {
-						is_alive = yes
-					}
-					order_by = {
-						value = learning
-						if = {
-							limit = { is_playable_character = yes }
-							add = 1000
+						scope:sot_successor = {
+							is_playable_character = no
 						}
 					}
-					save_temporary_scope_as = sot_successor
-				}
-			}
-			#发现弟子不能继承头衔
-			if = {
-				limit = {
 					scope:sot_successor = {
-						is_playable_character = no
-					}					
-				}
-				scope:sot_successor = {
-					create_landless_adventurer_title_effect = {
-						REASON = flag:voluntary
-						FLAVOR_CHAR = root
+						create_landless_adventurer_title_effect = {
+							REASON = flag:voluntary
+							FLAVOR_CHAR = root
+						}
+						add_realm_law = camp_purpose_scholars
 					}
-					add_realm_law = camp_purpose_scholars
-				}				
-			}
-			#苦竹：确认弟子可以继承头衔
-			create_title_and_vassal_change = {
-				type = created
-				save_scope_as = title_change
-				add_claim_on_loss = yes
-			}
-			scope:kuzhu_sot_title = {
-				change_title_holder = {
-					holder = scope:sot_successor
-					change = scope:title_change			
+				}
+				#苦竹：确认弟子可以继承头衔
+				create_title_and_vassal_change = {
+					type = created
+					save_scope_as = title_change
+					add_claim_on_loss = no
+				}
+				scope:kuzhu_sot_title = {
+					change_title_holder = {
+						holder = scope:sot_successor
+						change = scope:title_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:title_change
+				# 第四期转玩传人：玩家掌门次日可改玩新掌门（原先挂在 sot_p4_on_death，排在本钩子之后时头衔已转走）
+				if = {
+					limit = {
+						root = { is_ai = no }
+						exists = root.player_heir
+					}
+					save_scope_as = sot_school
+					root.player_heir = {
+						trigger_event = {
+							id = sot_p4.0001
+							days = 1
+						}
+					}
 				}
 			}
-			resolve_title_and_vassal_change = scope:title_change
-			scope:kuzhu_sot_title = {
-				add_title_law = sot_school_elective_succession_law
+			else = {
+				add_to_temporary_list = sot_ended_schools
 			}
-			
+		}
+		# 断绝：原版 on_death 里销毁所持头衔的先例见 death.txt（蒙古帝国）
+		every_in_list = {
+			list = sot_ended_schools
+			sot_clear_disciples_effect = yes
+			save_temporary_scope_as = sot_ended_school
+			root = { destroy_title = scope:sot_ended_school }
 		}
 	}
 }
 
-# 创派时继承法还没挂上，不会进这里；掌门修正由创派决议直接加
+# 创派时头衔变量还没设，不会进这里；掌门修正由创派决议直接加
+# 门人接掌本派（或别派）即出名单；推举法丢了在这里补挂，但任何逻辑都不依赖它
 sot_on_title_gain = {
 	trigger = {
-		scope:title = { has_title_law = sot_school_elective_succession_law }
+		scope:title = { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
+		if = {
+			limit = { exists = var:sot_my_school }
+			sot_remove_from_school_effect = yes
+		}
 		remove_character_modifier = sot_disciple_modifier
 		if = {
 			limit = { NOT = { has_character_modifier = sot_headmaster_modifier } }
 			add_character_modifier = sot_headmaster_modifier
+		}
+		scope:title = {
+			if = {
+				limit = { NOT = { has_title_law = sot_school_elective_succession_law } }
+				add_title_law = sot_school_elective_succession_law
+			}
 		}
 	}
 }
@@ -109,8 +119,9 @@ sot_on_title_gain = {
 sot_on_title_destroyed = {
 	trigger = {
 		scope:landed_title = {
-			has_title_law = sot_school_elective_succession_law
-			any_claimant = {
+			has_variable = kuzhu_is_sot_title
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 			}
 		}
@@ -139,7 +150,7 @@ sot_on_title_destroyed = {
 # 学派头衔成了主头衔：次日换成同级或更高的非学派头衔
 sot_on_primary_title_change = {
 	trigger = {
-		primary_title = { has_title_law = sot_school_elective_succession_law }
+		primary_title ?= { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		trigger_event = {
@@ -154,15 +165,16 @@ sot_yearly_idle_pulse = {
 	trigger = {
 		is_ai = yes
 		is_playable_character = no
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		random_list = {
 			60 = {
 				random_held_title = {
 					limit = {
-						has_title_law = sot_school_elective_succession_law
-						any_claimant = {
+						has_variable = kuzhu_is_sot_title
+						any_in_list = {
+							variable = sot_disciples
 							is_alive = yes
 							is_playable_character = yes
 						}

@@ -264,7 +264,7 @@ title_revocation_standard_can_pick_title_trigger = {
 		text = "revoke_title_not_noble_family_title"
 		is_noble_family_title = no
 	}
-	NOT = { has_title_law = sot_school_elective_succession_law } # 学派头衔不可收回
+	NOT = { has_variable = kuzhu_is_sot_title } # 学派头衔不可收回
 	NOT = {
 		recent_history = {
 			type = granted

@@ -283,7 +283,8 @@ hd_sot_e_establish_official_effect = {
 	}
 	else = {
 		scope:sot_school = {
-			ordered_claimant = {
+			ordered_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					sot_p2_summon_candidate_trigger = yes

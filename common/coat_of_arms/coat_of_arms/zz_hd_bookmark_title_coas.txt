@@ -165,7 +165,20 @@ k_luozhou = {
 	}
 }
 
-# 370 年：慕容暐，幽燕。
+# 346 年：石虎；370 年：慕容暐，河北（两人共用同一头衔，取北方玄武，不用任何一族的徽记）。
+e_haidai = {
+	pattern = "pattern_solid.dds"
+	color1 = black
+	color2 = yellow
+	color3 = white
+	colored_emblem = {
+		texture = "max_coa_black_tortoise.dds"
+		color1 = yellow
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 } }
+	}
+}
+
+# 幽燕（370 年慕容暐原主头衔，2026-12-16 主头衔改河北）。
 e_youyan = {
 	pattern = "pattern_solid.dds"
 	color1 = black

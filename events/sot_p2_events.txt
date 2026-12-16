@@ -218,7 +218,8 @@ sot_p2.0103 = {
 		if = {
 			limit = { scope:sot_school.var:sot_code ?= flag:debate }
 			scope:sot_school = {
-				every_claimant = {
+				every_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						sot_imbue_any_pending_trigger = yes
@@ -236,7 +237,8 @@ sot_p2.0103 = {
 			exists = scope:sot_rival_school
 			scope:sot_school = { NOT = { sot_school_full_trigger = yes } }
 			scope:sot_rival_school = {
-				any_claimant = {
+				any_in_list = {
+					variable = sot_disciples
 					is_alive = yes
 					is_adult = yes
 					NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
@@ -391,7 +393,8 @@ sot_p2.0105 = {
 			exists = scope:sot_rival_school
 			scope:sot_rival_school = { NOT = { sot_school_full_trigger = yes } }
 			scope:sot_school = {
-				any_claimant = {
+				any_in_list = {
+					variable = sot_disciples
 					is_alive = yes
 					is_adult = yes
 					NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_rival_school } }
@@ -530,7 +533,7 @@ sot_p2.0107 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { has_claim_on = scope:sot_school }
+				trigger = { var:sot_my_school ?= scope:sot_school }
 				desc = sot_p2.0107.desc_master_lost
 			}
 			desc = sot_p2.0107.desc_rival_lost
@@ -539,20 +542,24 @@ sot_p2.0107 = {
 	theme = learning
 	override_background = { reference = courtyard }
 	left_portrait = root
-	right_portrait = {
-		trigger = { has_claim_on = scope:sot_school }
-		character = scope:sot_rival_master
-	}
-	right_portrait = {
-		trigger = { has_claim_on = scope:sot_rival_school }
-		character = scope:sot_master
-	}
+	# 对方掌门：本派败了是胜方掌门，对方败了是本派掌门
+	right_portrait = scope:sot_other_master
 
 	trigger = {
 		is_alive = yes
 		OR = {
-			has_claim_on = scope:sot_school
-			has_claim_on = scope:sot_rival_school
+			var:sot_my_school ?= scope:sot_school
+			var:sot_my_school ?= scope:sot_rival_school
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { var:sot_my_school ?= scope:sot_school }
+			scope:sot_rival_master = { save_scope_as = sot_other_master }
+		}
+		else = {
+			scope:sot_master = { save_scope_as = sot_other_master }
 		}
 	}
 
@@ -562,19 +569,19 @@ sot_p2.0107 = {
 		trigger = {
 			OR = {
 				AND = {
-					has_claim_on = scope:sot_school
+					var:sot_my_school ?= scope:sot_school
 					scope:sot_rival_school = { NOT = { sot_school_full_trigger = yes } }
 					NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_rival_school } }
 				}
 				AND = {
-					has_claim_on = scope:sot_rival_school
+					var:sot_my_school ?= scope:sot_rival_school
 					scope:sot_school = { NOT = { sot_school_full_trigger = yes } }
 					NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
 				}
 			}
 		}
 		if = {
-			limit = { has_claim_on = scope:sot_school }
+			limit = { var:sot_my_school ?= scope:sot_school }
 			scope:sot_master = {
 				add_opinion = {
 					target = root
@@ -620,7 +627,7 @@ sot_p2.0107 = {
 		name = sot_p2.0107.b
 		add_stress = minor_stress_gain
 		if = {
-			limit = { has_claim_on = scope:sot_school }
+			limit = { var:sot_my_school ?= scope:sot_school }
 			scope:sot_master = {
 				add_opinion = {
 					target = root
@@ -693,7 +700,8 @@ sot_p2.0200 = {
 		}
 		add_realm_law = camp_purpose_scholars
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_playable_character = no
@@ -754,7 +762,7 @@ sot_p2.0201 = {
 
 	trigger = {
 		is_imprisoned = no
-		has_claim_on = scope:sot_school
+		var:sot_my_school ?= scope:sot_school
 		scope:sot_ruler = {
 			is_alive = yes
 			sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school }
@@ -1090,10 +1098,7 @@ sot_p2.0300 = {
 			}
 			else_if = {
 				limit = { sot_in_school_trigger = yes }
-				random_claim = {
-					limit = { has_title_law = sot_school_elective_succession_law }
-					save_scope_as = sot_rival_school
-				}
+				var:sot_my_school ?= { save_scope_as = sot_rival_school }
 				sot_p2_transfer_disciple_effect = {
 					FROM = scope:sot_rival_school
 					TO = scope:sot_school
@@ -1203,7 +1208,7 @@ sot_p2.0310 = {
 		scope:scheme = { end_scheme = yes }
 		scope:target = {
 			random_held_title = {
-				limit = { has_title_law = sot_school_elective_succession_law }
+				limit = { has_variable = kuzhu_is_sot_title }
 				if = {
 					limit = { NOT = { sot_school_tier_trigger = { TIER = 2 } } }
 					save_scope_value_as = {
@@ -1290,7 +1295,8 @@ sot_p2.0311 = {
 		}
 		else = {
 			scope:sot_school = {
-				random_claimant = {
+				random_in_list = {
+					variable = sot_disciples
 					limit = { is_alive = yes }
 					save_scope_as = sot_disciple
 				}
@@ -1415,7 +1421,8 @@ sot_p2.0320 = {
 		name = sot_p2.0320.b
 		add_piety = minor_piety_gain
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				custom = sot_p1_every_disciple
 				add_opinion = {
@@ -1601,20 +1608,20 @@ sot_p2.0401 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			count >= 2
 		}
 	}
 
 	immediate = {
 		ordered_held_title = {
-			limit = { has_title_law = sot_school_elective_succession_law }
+			limit = { has_variable = kuzhu_is_sot_title }
 			order_by = sot_school_renown_value
 			save_scope_as = sot_school
 		}
 		random_held_title = {
 			limit = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				NOT = { this = scope:sot_school }
 			}
 			save_scope_as = sot_rival_school
@@ -1758,7 +1765,8 @@ sot_p2.0503 = {
 	option = {
 		name = sot_p2.0503.a
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				custom = sot_p1_every_disciple
 				add_opinion = {

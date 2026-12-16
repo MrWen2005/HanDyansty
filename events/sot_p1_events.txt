@@ -14,7 +14,7 @@ sot_p1.0100 = {
 	right_portrait = scope:sot_master
 
 	trigger = {
-		any_claim = { this = scope:sot_school }
+		var:sot_my_school ?= scope:sot_school
 		exists = scope:sot_school.holder
 		NOT = { sot_disciple_finished_trigger = yes }
 	}
@@ -366,7 +366,8 @@ sot_p1.0400 = {
 			scope:sot_school.var:sot_craft = { save_scope_as = sot_item }
 		}
 		scope:sot_school = {
-			ordered_claimant = {
+			ordered_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -491,9 +492,10 @@ sot_p1.1001 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:lineage
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -503,7 +505,8 @@ sot_p1.1001 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -585,7 +588,7 @@ sot_p1.1002 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:lineage
 		}
 	}
@@ -611,12 +614,13 @@ sot_p1.1002 = {
 		name = sot_p1.1002.b
 		trigger = {
 			scope:sot_school = {
-				any_claimant = { is_alive = yes }
+				any_in_list = { variable = sot_disciples is_alive = yes }
 			}
 		}
 		add_prestige = minor_prestige_gain
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				custom = sot_p1_every_disciple
 				add_learning_lifestyle_xp = minor_lifestyle_xp
@@ -651,9 +655,10 @@ sot_p1.1003 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:lineage
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				count >= 2
 				is_alive = yes
 				is_adult = yes
@@ -664,7 +669,8 @@ sot_p1.1003 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			ordered_claimant = {
+			ordered_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -672,7 +678,8 @@ sot_p1.1003 = {
 				order_by = learning
 				save_scope_as = sot_disciple
 			}
-			ordered_claimant = {
+			ordered_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -762,9 +769,10 @@ sot_p1.1101 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:open
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -774,7 +782,8 @@ sot_p1.1101 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -850,9 +859,10 @@ sot_p1.1102 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:open
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -862,7 +872,8 @@ sot_p1.1102 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -936,7 +947,7 @@ sot_p1.1103 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:open
 			NOT = { sot_school_full_trigger = yes }
 		}
@@ -995,9 +1006,10 @@ sot_p1.1201 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:debate
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				count >= 2
 				is_alive = yes
 				is_adult = yes
@@ -1008,14 +1020,16 @@ sot_p1.1201 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
 				}
 				save_scope_as = sot_disciple
 			}
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -1095,9 +1109,10 @@ sot_p1.1202 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:debate
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -1107,7 +1122,8 @@ sot_p1.1202 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			ordered_claimant = {
+			ordered_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -1187,7 +1203,7 @@ sot_p1.1203 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:debate
 		}
 		any_courtier_or_guest = {
@@ -1278,9 +1294,10 @@ sot_p1.1301 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:practice
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -1290,7 +1307,8 @@ sot_p1.1301 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -1346,7 +1364,7 @@ sot_p1.1302 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:practice
 		}
 	}
@@ -1402,9 +1420,10 @@ sot_p1.1303 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:practice
-			any_claimant = {
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -1414,7 +1433,8 @@ sot_p1.1303 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -1476,8 +1496,9 @@ sot_p1.2001 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
-			any_claimant = {
+			has_variable = kuzhu_is_sot_title
+			any_in_list = {
+				variable = sot_disciples
 				is_alive = yes
 				is_adult = yes
 			}
@@ -1487,7 +1508,8 @@ sot_p1.2001 = {
 	immediate = {
 		sot_master_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -1545,7 +1567,7 @@ sot_p1.2002 = {
 	cooldown = { years = 8 }
 
 	trigger = {
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 	}
 
 	immediate = {
@@ -1585,7 +1607,7 @@ sot_p1.2003 = {
 
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			sot_school_tier_trigger = { TIER = 2 }
 			NOT = { sot_school_full_trigger = yes }
 		}
@@ -1620,7 +1642,7 @@ sot_p1.2003 = {
 			modifier = {
 				add = 30
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					var:sot_code ?= flag:lineage
 				}
 			}
@@ -1644,9 +1666,10 @@ sot_p1.2101 = {
 	cooldown = { years = 5 }
 
 	trigger = {
-		any_claim = {
-			has_title_law = sot_school_elective_succession_law
-			any_claimant = {
+		var:sot_my_school ?= {
+			has_variable = kuzhu_is_sot_title
+			any_in_list = {
+				variable = sot_disciples
 				count >= 2
 				is_alive = yes
 				is_adult = yes
@@ -1657,7 +1680,8 @@ sot_p1.2101 = {
 	immediate = {
 		sot_disciple_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -1731,8 +1755,8 @@ sot_p1.2102 = {
 	cooldown = { years = 5 }
 
 	trigger = {
-		any_claim = {
-			has_title_law = sot_school_elective_succession_law
+		var:sot_my_school ?= {
+			has_variable = kuzhu_is_sot_title
 			holder ?= { is_alive = yes }
 		}
 	}
@@ -1787,8 +1811,8 @@ sot_p1.2103 = {
 	cooldown = { years = 8 }
 
 	trigger = {
-		any_claim = {
-			has_title_law = sot_school_elective_succession_law
+		var:sot_my_school ?= {
+			has_variable = kuzhu_is_sot_title
 			holder ?= { is_alive = yes }
 		}
 	}

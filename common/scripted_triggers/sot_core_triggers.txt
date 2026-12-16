@@ -1,14 +1,31 @@
 ﻿# 头衔：学派头衔且某槽位未填
 sot_school_lacks_trigger = {
-	has_title_law = sot_school_elective_succession_law
+	has_variable = kuzhu_is_sot_title
 	NOT = { has_variable = $SLOT$ }
 }
 
-# 人物：已是某学派的掌门或门人（一人只属一派）
+# 人物：已是某学派的掌门或门人（一人只属一派）；所属学派已无人持有的不算
 sot_in_school_trigger = {
 	OR = {
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
+		var:sot_my_school ?= { exists = holder }
+	}
+}
+
+# 人物：是学派 SCHOOL 眼下的继任者，即在世门人中 sot_successor_score_value 最高（同分都算）
+# 与 sot_pick_disciple_effect 同一口径
+sot_is_successor_trigger = {
+	is_alive = yes
+	var:sot_my_school ?= $SCHOOL$
+	save_temporary_scope_as = sot_candidate
+	$SCHOOL$ = {
+		NOT = {
+			any_in_list = {
+				variable = sot_disciples
+				is_alive = yes
+				sot_successor_score_value > scope:sot_candidate.sot_successor_score_value
+			}
+		}
 	}
 }
 
@@ -57,6 +74,7 @@ sot_meets_entry_trigger = {
 		limit = { scope:sot_school.var:sot_code ?= flag:practice }
 		any_character_trait = { has_trait_category = lifestyle }
 	}
+	trigger_else = { always = yes }
 }
 
 # 人物：得过理念加成（一生一次）

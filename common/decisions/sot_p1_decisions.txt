@@ -12,10 +12,10 @@ sot_write_book_decision = {
 		custom_tooltip = {
 			text = sot_write_book_graduated_tt
 			OR = {
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 				AND = {
-					any_claim = {
-						has_title_law = sot_school_elective_succession_law
+					var:sot_my_school ?= {
+						has_variable = kuzhu_is_sot_title
 						save_temporary_scope_as = sot_school
 					}
 					sot_disciple_graduated_trigger = yes
@@ -26,11 +26,11 @@ sot_write_book_decision = {
 			text = sot_write_book_tier_tt
 			OR = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					sot_school_tier_trigger = { TIER = 2 }
 				}
-				any_claim = {
-					has_title_law = sot_school_elective_succession_law
+				var:sot_my_school ?= {
+					has_variable = kuzhu_is_sot_title
 					sot_school_tier_trigger = { TIER = 2 }
 				}
 			}
@@ -49,18 +49,15 @@ sot_write_book_decision = {
 	effect = {
 		if = {
 			limit = {
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 			}
 			random_held_title = {
-				limit = { has_title_law = sot_school_elective_succession_law }
+				limit = { has_variable = kuzhu_is_sot_title }
 				save_scope_as = sot_school
 			}
 		}
 		else = {
-			random_claim = {
-				limit = { has_title_law = sot_school_elective_succession_law }
-				save_scope_as = sot_school
-			}
+			var:sot_my_school ?= { save_scope_as = sot_school }
 		}
 		if = {
 			limit = { scope:sot_school = { has_variable = sot_craft } }
@@ -155,7 +152,7 @@ sot_open_lecture_decision = {
 
 	is_shown = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:open
 		}
 	}
@@ -166,7 +163,7 @@ sot_open_lecture_decision = {
 		custom_tooltip = {
 			text = sot_school_full_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				NOT = { sot_school_full_trigger = yes }
 			}
 		}
@@ -187,7 +184,7 @@ sot_open_lecture_decision = {
 		modifier = {
 			add = 30
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				NOT = { sot_school_tier_trigger = { TIER = 2 } }
 			}
 		}
@@ -202,7 +199,7 @@ sot_pure_talk_decision = {
 
 	is_shown = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:debate
 		}
 	}
@@ -245,7 +242,7 @@ sot_dispatch_disciple_decision = {
 
 	is_shown = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:practice
 		}
 	}
@@ -254,8 +251,9 @@ sot_dispatch_disciple_decision = {
 		custom_tooltip = {
 			text = sot_dispatch_no_disciple_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
-				any_claimant = {
+				has_variable = kuzhu_is_sot_title
+				any_in_list = {
+					variable = sot_disciples
 					is_alive = yes
 					is_adult = yes
 					is_imprisoned = no

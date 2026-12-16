@@ -242,13 +242,14 @@ sot_p3.0101 = {
 	right_portrait = scope:sot_fellow
 
 	trigger = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 	}
 
 	immediate = {
 		sot_disciple_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes
@@ -334,11 +335,11 @@ sot_p3.0102 = {
 			OR = {
 				AND = {
 					NOT = { this = root }
-					any_held_title = { has_title_law = sot_school_elective_succession_law }
+					any_held_title = { has_variable = kuzhu_is_sot_title }
 				}
 				any_courtier = {
 					NOT = { this = root }
-					any_held_title = { has_title_law = sot_school_elective_succession_law }
+					any_held_title = { has_variable = kuzhu_is_sot_title }
 				}
 			}
 		}
@@ -349,7 +350,7 @@ sot_p3.0102 = {
 			if = {
 				limit = {
 					NOT = { this = root }
-					any_held_title = { has_title_law = sot_school_elective_succession_law }
+					any_held_title = { has_variable = kuzhu_is_sot_title }
 				}
 				save_scope_as = sot_master
 			}
@@ -357,7 +358,7 @@ sot_p3.0102 = {
 				random_courtier = {
 					limit = {
 						NOT = { this = root }
-						any_held_title = { has_title_law = sot_school_elective_succession_law }
+						any_held_title = { has_variable = kuzhu_is_sot_title }
 					}
 					save_scope_as = sot_master
 				}
@@ -365,7 +366,7 @@ sot_p3.0102 = {
 		}
 		scope:sot_master = {
 			random_held_title = {
-				limit = { has_title_law = sot_school_elective_succession_law }
+				limit = { has_variable = kuzhu_is_sot_title }
 				save_scope_as = sot_school
 			}
 		}
@@ -490,7 +491,8 @@ sot_p3.0201 = {
 		}
 		add_prestige = major_prestige_gain
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				custom = sot_p1_every_disciple
 				add_learning_lifestyle_xp = medium_lifestyle_xp
@@ -582,7 +584,8 @@ sot_p3.0203 = {
 		add_piety = major_piety_gain
 		add_prestige = major_prestige_gain
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				custom = sot_p1_every_disciple
 				add_learning_lifestyle_xp = medium_lifestyle_xp
@@ -683,7 +686,8 @@ sot_p3.1002 = {
 	immediate = {
 		sot_school_setup_effect = yes
 		scope:sot_school = {
-			random_claimant = {
+			random_in_list = {
+				variable = sot_disciples
 				limit = {
 					is_alive = yes
 					is_adult = yes

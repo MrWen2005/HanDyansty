@@ -560,10 +560,21 @@ hd_370_check_yanfall_effect = {
 				}
 			}
 		}
-		# 燕主：慕容暐在世且有地就是他（被俘也算，效果开头先放人）；他已死或失地，改认燕蓟帝国的持有者（执行后复核必改 1）
+		# 燕主：慕容暐在世且有地就是他（被俘也算，效果开头先放人）；他已死或失地，依次改认河北、燕蓟帝国的持有者（执行后复核必改 1）
 		if = {
 			limit = { character:changli_murong_077 ?= { is_alive = yes is_landed = yes } }
 			set_global_variable = { name = hd_370_yan_ruler value = character:changli_murong_077 }
+		}
+		else_if = {
+			limit = {
+				title:e_haidai.holder ?= {
+					is_alive = yes
+					is_landed = yes
+					is_independent_ruler = yes
+					NOT = { this = character:lueyang_fu_020 }
+				}
+			}
+			set_global_variable = { name = hd_370_yan_ruler value = title:e_haidai.holder }
 		}
 		else_if = {
 			limit = {

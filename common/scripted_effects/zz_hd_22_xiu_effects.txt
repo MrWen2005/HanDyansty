@@ -707,24 +707,24 @@ hd_22_xiu_emperor_effect = {
 	hd_22_xiu_release_effect = yes
 	character:liu_xiu = { save_scope_as = hd_22_xiu }
 	if = {
-		# 已持 h_china（当过长安陷落的执行人）：不建燕蓟、不在 h_china 设称谓，只改元
+		# 已持 h_china（当过长安陷落的执行人）：不建河北（e_haidai）、不在 h_china 设称谓，只改元
 		limit = { scope:hd_22_xiu = { has_title = title:h_china } }
 		debug_log = "HD_22 XIU G6 HOLDS_H_CHINA_ERA_ONLY"
 	}
 	else = {
 		if = {
-			limit = { NOT = { exists = title:e_youyan.holder } }
+			limit = { NOT = { exists = title:e_haidai.holder } }
 			create_title_and_vassal_change = { type = created save_scope_as = hd_22_xiu_emp_change add_claim_on_loss = no }
-			title:e_youyan = { change_title_holder = { holder = scope:hd_22_xiu change = scope:hd_22_xiu_emp_change } }
+			title:e_haidai = { change_title_holder = { holder = scope:hd_22_xiu change = scope:hd_22_xiu_emp_change } }
 			resolve_title_and_vassal_change = scope:hd_22_xiu_emp_change
 		}
 		scope:hd_22_xiu = {
 			if = {
-				limit = { has_title = title:e_youyan }
-				set_primary_title_to = title:e_youyan
-				debug_log = "HD_22 XIU G6 E_YOUYAN_PRIMARY"
+				limit = { has_title = title:e_haidai }
+				set_primary_title_to = title:e_haidai
+				debug_log = "HD_22 XIU G6 E_HAIDAI_PRIMARY"
 			}
-			else = { debug_log = "HD_22 XIU G6 E_YOUYAN_HELD_BY_OTHER" }
+			else = { debug_log = "HD_22 XIU G6 E_HAIDAI_HELD_BY_OTHER" }
 		}
 		scope:hd_22_xiu = {
 			if = {

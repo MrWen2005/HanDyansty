@@ -83,12 +83,12 @@ sot_craft_letters_trigger = {
 sot_craft_user_trigger = {
 	OR = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			save_temporary_scope_as = sot_school
 		}
 		AND = {
-			any_claim = {
-				has_title_law = sot_school_elective_succession_law
+			var:sot_my_school ?= {
+				has_variable = kuzhu_is_sot_title
 				save_temporary_scope_as = sot_school
 			}
 			sot_disciple_graduated_trigger = yes
@@ -132,7 +132,7 @@ sot_has_mediation_party_trigger = {
 # 人物：持有学派头衔且三教大业未办
 sot_grand_deed_open_trigger = {
 	any_held_title = {
-		has_title_law = sot_school_elective_succession_law
+		has_variable = kuzhu_is_sot_title
 		NOT = { has_variable = sot_grand_deed }
 	}
 }

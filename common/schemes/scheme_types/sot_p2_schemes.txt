@@ -26,14 +26,14 @@ sot_persuade_scheme = {
 		custom_tooltip = {
 			text = sot_p2_scheme_tier_3_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 3 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_persuade_target_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				save_temporary_scope_as = sot_school
 			}
 			scope:target = { sot_p2_persuadable_trigger = yes }
@@ -41,7 +41,7 @@ sot_persuade_scheme = {
 		custom_tooltip = {
 			text = sot_p2_persuade_ban_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				save_temporary_scope_as = sot_school
 			}
 			scope:target = {
@@ -52,13 +52,13 @@ sot_persuade_scheme = {
 
 	valid = {
 		is_imprisoned = no
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 		scope:target = {
 			is_alive = yes
-			NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+			NOT = { any_held_title = { has_variable = kuzhu_is_sot_title } }
 		}
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			save_temporary_scope_as = sot_school
 		}
 		scope:target = {
@@ -102,7 +102,7 @@ sot_persuade_scheme = {
 			add = 15
 			scope:owner = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					var:sot_code ?= flag:open
 				}
 			}
@@ -172,24 +172,24 @@ sot_denounce_scheme = {
 		custom_tooltip = {
 			text = sot_p2_scheme_tier_3_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 3 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_denounce_target_tt
 			scope:target = {
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 			}
 		}
 	}
 
 	valid = {
 		is_imprisoned = no
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 		scope:target = {
 			is_alive = yes
-			any_held_title = { has_title_law = sot_school_elective_succession_law }
+			any_held_title = { has_variable = kuzhu_is_sot_title }
 		}
 	}
 
@@ -216,7 +216,7 @@ sot_denounce_scheme = {
 			add = 15
 			scope:owner = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					var:sot_code ?= flag:debate
 				}
 			}
@@ -226,7 +226,7 @@ sot_denounce_scheme = {
 			add = 20
 			scope:target = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_rival_school
 				}
 			}
@@ -297,14 +297,14 @@ sot_lecture_scheme = {
 		custom_tooltip = {
 			text = sot_p2_scheme_tier_4_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 4 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_lecture_no_tenet_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				has_variable = sot_tenet
 			}
 		}
@@ -316,7 +316,7 @@ sot_lecture_scheme = {
 
 	valid = {
 		is_imprisoned = no
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 		scope:target = {
 			is_alive = yes
 			is_landed = yes
@@ -354,7 +354,7 @@ sot_lecture_scheme = {
 			add = -30
 			scope:owner = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					save_temporary_scope_as = sot_school
 				}
 			}

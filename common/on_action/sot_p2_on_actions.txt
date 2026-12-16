@@ -12,7 +12,7 @@ on_title_gain = {
 # 门人每年：清掉禁令名单里的已故君主；当君主的门人让掌门得弱把柄；禁学之下可能被捕
 sot_p2_disciple_yearly_pulse = {
 	trigger = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		sot_disciple_setup_effect = yes
@@ -98,7 +98,7 @@ sot_p2_disciple_yearly_pulse = {
 # 掌门每年：官学则其君主得少量威望；判定终局
 sot_p2_master_yearly_pulse = {
 	trigger = {
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		sot_master_setup_effect = yes
@@ -124,7 +124,7 @@ sot_p2_master_yearly_pulse = {
 sot_p2_on_title_gain = {
 	trigger = {
 		scope:title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			has_variable = sot_legacy
 		}
 	}

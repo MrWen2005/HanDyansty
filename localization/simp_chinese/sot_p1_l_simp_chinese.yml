@@ -56,15 +56,8 @@
  sot_imbue_theory_desc:0 "通晓本派理论"
  sot_imbue_tenet_desc:0 "奉行本派信条"
 
- # 推举
- sot_vote_candidate_mentor:0 "掌门是[candidate.GetHerHis]的导师：$VALUE|=+0$"
- sot_vote_candidate_lineage:0 "门规（师法）看重学识与师承：$VALUE|=+0$"
- sot_vote_candidate_open:0 "门规（有教无类）看重外交与地位：$VALUE|=+0$"
- sot_vote_candidate_debate:0 "门规（论辩）看重学识与外交：$VALUE|=+0$"
- sot_vote_candidate_practice:0 "[candidate.GetSheHe|U]精通本派专精：$VALUE|=+0$"
- sot_vote_candidate_recluse:0 "[candidate.GetSheHe|U]已学成归隐：$VALUE|=+0$"
-
  # 收徒、求学的条件
+ sot_join_school_tt:0 "成为[sot_school.GetName]的门人"
  sot_recipient_in_school_tt:0 "[recipient.GetShortUIName|U]已是某一学派的掌门或门人"
  sot_recipient_out_of_range_tt:0 "[recipient.GetShortUIName|U]不在你的收徒范围内"
  sot_recipient_below_entry_tt:0 "[recipient.GetShortUIName|U]不符合本派门规的入门条件"

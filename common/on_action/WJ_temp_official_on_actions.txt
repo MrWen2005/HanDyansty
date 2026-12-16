@@ -16,7 +16,7 @@ WJ_yinju_office_gain_action = {
 		scope:title = {
 			tier >= tier_barony
 			is_noble_family_title = no
-			NOT = { has_title_law = sot_school_elective_succession_law } # 学派头衔不是官职
+			NOT = { has_variable = kuzhu_is_sot_title } # 学派头衔不是官职
 			NOT = { this = title:h_china }
 		}
 	}
@@ -31,7 +31,7 @@ WJ_temp_official_title_gain_action = {
 		scope:title = {
 			tier >= tier_barony
 			is_noble_family_title = no
-			NOT = { has_title_law = sot_school_elective_succession_law } # 学派头衔不是官职
+			NOT = { has_variable = kuzhu_is_sot_title } # 学派头衔不是官职
 			NOT = { this = title:h_china }
 		}
 		WJ_is_valid_temp_official_trigger = yes

@@ -1,22 +1,26 @@
-﻿# 头衔：选出合格门人，可玩者优先、其次学识，存为 scope:sot_successor
+﻿# 头衔（学派）：在世门人中 sot_successor_score_value 最高者存为 scope:sot_successor；没有门人则不存
 sot_pick_disciple_effect = {
-	ordered_claimant = {
-		limit = {
-			is_alive = yes
-		}
-		order_by = {
-			value = learning
-			if = {
-				limit = { is_playable_character = yes }
-				add = 1000
-			}
-		}
+	clear_saved_scope = sot_successor
+	ordered_in_list = {
+		variable = sot_disciples
+		limit = { is_alive = yes }
+		order_by = sot_successor_score_value
 		save_scope_as = sot_successor
 	}
 }
 
-# 头衔：交给 scope:sot_successor
-
+# 头衔（学派）：闭派、断绝时遣散全部门人
+# 门人名单只在这里和 sot_join_school_effect、sot_remove_from_school_effect、sot_p2_transfer_disciple_effect 里改
+sot_clear_disciples_effect = {
+	save_temporary_scope_as = sot_cleared_school
+	every_in_list = {
+		variable = sot_disciples
+		limit = { var:sot_my_school ?= scope:sot_cleared_school }
+		remove_variable = sot_my_school
+		remove_character_modifier = sot_disciple_modifier
+	}
+	clear_variable_list = sot_disciples
+}
 
 # 人物（持有学派头衔）：手里只有学派头衔时，按领主政体建世族头衔，否则建冒险者头衔
 sot_keep_ruler_effect = {
@@ -24,7 +28,7 @@ sot_keep_ruler_effect = {
 		limit = {
 			NOT = {
 				any_held_title = {
-					NOT = { has_title_law = sot_school_elective_succession_law }
+					NOT = { has_variable = kuzhu_is_sot_title }
 				}
 			}
 		}

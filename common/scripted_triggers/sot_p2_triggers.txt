@@ -3,7 +3,7 @@
 # 人物：是 SCHOOL 的掌门或门人
 sot_p2_member_of_school_trigger = {
 	OR = {
-		has_claim_on = $SCHOOL$
+		var:sot_my_school ?= $SCHOOL$
 		any_held_title = { this = $SCHOOL$ }
 	}
 }
@@ -25,8 +25,8 @@ sot_p2_ruler_official_school_trigger = {
 # 君主：帝师＝本人或继承人是 SCHOOL 的门人
 sot_p2_ruler_tutored_school_trigger = {
 	OR = {
-		has_claim_on = $SCHOOL$
-		primary_heir ?= { has_claim_on = $SCHOOL$ }
+		var:sot_my_school ?= $SCHOOL$
+		primary_heir ?= { var:sot_my_school ?= $SCHOOL$ }
 	}
 }
 
@@ -148,11 +148,11 @@ sot_p2_summon_candidate_trigger = {
 sot_p2_persuadable_trigger = {
 	is_adult = yes
 	is_imprisoned = no
-	NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
-	NOT = { has_claim_on = scope:sot_school }
+	NOT = { any_held_title = { has_variable = kuzhu_is_sot_title } }
+	NOT = { var:sot_my_school ?= scope:sot_school }
 	NOT = {
-		any_claim = {
-			has_title_law = sot_school_elective_succession_law
+		var:sot_my_school ?= {
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:lineage
 		}
 	}

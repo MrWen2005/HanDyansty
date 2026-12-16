@@ -5,7 +5,7 @@
 hd_sot_e_school_alive_trigger = {
 	exists = global_var:hd_sot_s_$K$
 	global_var:hd_sot_s_$K$ = {
-		has_title_law = sot_school_elective_succession_law
+		has_variable = kuzhu_is_sot_title
 		holder ?= { is_alive = yes }
 	}
 }

@@ -22,18 +22,16 @@ hd_sot_compat_taixue_effect = {
 			every_in_list = {
 				list = hd_sot_compat_officials_$COUNTY$
 				every_held_title = {
-					limit = { has_title_law = sot_school_elective_succession_law }
+					limit = { has_variable = kuzhu_is_sot_title }
 					add_to_list = hd_sot_compat_schools_$COUNTY$
 				}
-				every_claim = {
-					limit = { has_title_law = sot_school_elective_succession_law }
-					add_to_list = hd_sot_compat_schools_$COUNTY$
-				}
+				var:sot_my_school ?= { add_to_list = hd_sot_compat_schools_$COUNTY$ }
 			}
 			every_in_list = {
 				list = hd_sot_compat_schools_$COUNTY$
 				save_scope_as = sot_school
-				every_claimant = {
+				every_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						is_courtier_of = scope:sot_ruler
@@ -74,7 +72,7 @@ hd_sot_compat_hermit_refusal_effect = {
 		add_prestige = medium_prestige_gain
 		if = {
 			limit = {
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 			}
 			add_character_modifier = {
 				modifier = sot_p2_acknowledged_modifier
@@ -82,8 +80,7 @@ hd_sot_compat_hermit_refusal_effect = {
 			}
 		}
 		else = {
-			random_claim = {
-				limit = { has_title_law = sot_school_elective_succession_law }
+			var:sot_my_school ?= {
 				holder ?= { add_prestige = minor_prestige_gain }
 			}
 		}
@@ -121,7 +118,7 @@ hd_sot_compat_fo_monk_effect = {
 			every_courtier = {
 				limit = { sot_faith_fo_trigger = yes }
 				every_held_title = {
-					limit = { has_title_law = sot_school_elective_succession_law }
+					limit = { has_variable = kuzhu_is_sot_title }
 					add_to_list = hd_sot_compat_fo_schools
 				}
 			}

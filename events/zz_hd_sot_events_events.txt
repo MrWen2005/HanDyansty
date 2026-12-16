@@ -147,7 +147,7 @@ hd_sot_e.0021 = {
 		# 本人是掌门则书归本派，否则不标学派
 		clear_saved_scope = sot_school
 		if = {
-			limit = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+			limit = { any_held_title = { has_variable = kuzhu_is_sot_title } }
 			sot_master_setup_effect = yes
 		}
 		else = {
@@ -459,7 +459,8 @@ hd_sot_e.0042 = {
 		custom_tooltip = hd_sot_e.0042.a.tt
 		hidden_effect = {
 			scope:sot_school = {
-				random_claimant = {
+				random_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						is_adult = yes
@@ -629,7 +630,8 @@ hd_sot_e.0050 = {
 		custom_tooltip = hd_sot_e.0050.a.tt
 		hidden_effect = {
 			scope:sot_school = {
-				every_claimant = {
+				every_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						is_adult = yes
@@ -705,7 +707,7 @@ hd_sot_e.0051 = {
 	right_portrait = { character = scope:sot_master animation = sadness }
 
 	trigger = {
-		has_claim_on = scope:sot_school
+		var:sot_my_school ?= scope:sot_school
 	}
 
 	# 仍守师门
@@ -776,13 +778,10 @@ hd_sot_e.0060 = {
 		every_in_list = {
 			list = hd_sot_e_officials
 			every_held_title = {
-				limit = { has_title_law = sot_school_elective_succession_law }
+				limit = { has_variable = kuzhu_is_sot_title }
 				add_to_list = hd_sot_e_schools
 			}
-			every_claim = {
-				limit = { has_title_law = sot_school_elective_succession_law }
-				add_to_list = hd_sot_e_schools
-			}
+			var:sot_my_school ?= { add_to_list = hd_sot_e_schools }
 		}
 	}
 
@@ -901,7 +900,8 @@ hd_sot_e.0070 = {
 	option = {
 		name = hd_sot_e.0070.c
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				add_opinion = {
 					target = root
@@ -957,7 +957,8 @@ hd_sot_e.0080 = {
 			}
 		}
 		scope:sot_school = {
-			every_claimant = {
+			every_in_list = {
+				variable = sot_disciples
 				limit = { is_alive = yes }
 				add_opinion = {
 					target = root
@@ -992,7 +993,8 @@ hd_sot_e.0080 = {
 		custom_tooltip = hd_sot_e.0080.b.tt
 		hidden_effect = {
 			scope:sot_school = {
-				every_claimant = {
+				every_in_list = {
+					variable = sot_disciples
 					limit = {
 						is_alive = yes
 						is_adult = yes

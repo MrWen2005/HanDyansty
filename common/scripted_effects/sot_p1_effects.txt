@@ -1,6 +1,24 @@
 ﻿# 人物（新门人）：入门；调用方已存 scope:sot_school，并已保证此人不在任何学派
+# 学派头衔存名单 sot_disciples，人物存所属学派 sot_my_school
 sot_join_school_effect = {
-	add_unpressed_claim = scope:sot_school
+	custom_tooltip = sot_join_school_tt
+	# 所属学派已无人持有（销毁后待授还）时仍在旧名单里，先去掉
+	var:sot_my_school ?= {
+		remove_list_variable = {
+			name = sot_disciples
+			target = prev
+		}
+	}
+	set_variable = {
+		name = sot_my_school
+		value = scope:sot_school
+	}
+	scope:sot_school = {
+		add_to_variable_list = {
+			name = sot_disciples
+			target = prev
+		}
+	}
 	if = {
 		limit = { NOT = { has_character_modifier = sot_disciple_modifier } }
 		add_character_modifier = sot_disciple_modifier
@@ -204,40 +222,43 @@ sot_imbue_step_effect = {
 
 # 人物：给学派专精加经验，只认带经验轨的技艺特质；调用方已存 scope:sot_school
 sot_add_craft_xp_effect = {
-	scope:sot_school.var:sot_craft = { save_temporary_scope_as = sot_item }
 	if = {
-		limit = { has_trait = scope:sot_item }
+		limit = { scope:sot_school = { has_variable = sot_craft } }
+		scope:sot_school.var:sot_craft = { save_temporary_scope_as = sot_item }
 		if = {
-			limit = { scope:sot_item = { this = trait:lifestyle_hunter } }
-			add_trait_xp = {
-				trait = lifestyle_hunter
-				track = hunter
-				value = $VALUE$
-			}
-		}
-		else_if = {
-			limit = { scope:sot_item = { this = trait:lifestyle_traveler } }
-			add_trait_xp = {
-				trait = lifestyle_traveler
-				track = travel
-				value = $VALUE$
-			}
-		}
-		else_if = {
-			limit = {
-				scope:sot_item = {
-					OR = {
-						this = trait:lifestyle_physician
-						this = trait:lifestyle_mystic
-						this = trait:lifestyle_blademaster
-						this = trait:lifestyle_reveler
-						this = trait:lifestyle_poet
-					}
+			limit = { has_trait = scope:sot_item }
+			if = {
+				limit = { scope:sot_item = { this = trait:lifestyle_hunter } }
+				add_trait_xp = {
+					trait = lifestyle_hunter
+					track = hunter
+					value = $VALUE$
 				}
 			}
-			add_trait_xp = {
-				trait = scope:sot_item
-				value = $VALUE$
+			else_if = {
+				limit = { scope:sot_item = { this = trait:lifestyle_traveler } }
+				add_trait_xp = {
+					trait = lifestyle_traveler
+					track = travel
+					value = $VALUE$
+				}
+			}
+			else_if = {
+				limit = {
+					scope:sot_item = {
+						OR = {
+							this = trait:lifestyle_physician
+							this = trait:lifestyle_mystic
+							this = trait:lifestyle_blademaster
+							this = trait:lifestyle_reveler
+							this = trait:lifestyle_poet
+						}
+					}
+				}
+				add_trait_xp = {
+					trait = scope:sot_item
+					value = $VALUE$
+				}
 			}
 		}
 	}
@@ -370,7 +391,7 @@ sot_dispatch_success_effect = {
 sot_master_setup_effect = {
 	save_scope_as = sot_master
 	random_held_title = {
-		limit = { has_title_law = sot_school_elective_succession_law }
+		limit = { has_variable = kuzhu_is_sot_title }
 		save_scope_as = sot_school
 	}
 }
@@ -378,16 +399,19 @@ sot_master_setup_effect = {
 # 人物（门人）：存 scope:sot_disciple、scope:sot_school、scope:sot_master
 sot_disciple_setup_effect = {
 	save_scope_as = sot_disciple
-	random_claim = {
-		limit = { has_title_law = sot_school_elective_succession_law }
-		save_scope_as = sot_school
-	}
+	var:sot_my_school ?= { save_scope_as = sot_school }
 	scope:sot_school.holder ?= { save_scope_as = sot_master }
 }
 
-# 人物（门人）：离开 scope:sot_school
+# 人物（门人）：离开所属学派
 sot_remove_from_school_effect = {
-	remove_claim = scope:sot_school
+	var:sot_my_school ?= {
+		remove_list_variable = {
+			name = sot_disciples
+			target = prev
+		}
+	}
+	remove_variable = sot_my_school
 	remove_character_modifier = sot_disciple_modifier
 }
 

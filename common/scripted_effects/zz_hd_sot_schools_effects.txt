@@ -862,7 +862,8 @@ hd_sot_s_convert_school_effect = {
 		}
 	}
 	scope:sot_school = {
-		every_claimant = {
+		every_in_list = {
+			variable = sot_disciples
 			limit = {
 				is_alive = yes
 				NOT = { rite = $RITE$ }

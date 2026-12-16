@@ -8,7 +8,7 @@ hd_sot_s_kaizong_decision = {
 
 	is_shown = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			NOT = { has_variable = hd_sot_s_kaizong }
 		}
 		OR = {
@@ -22,7 +22,7 @@ hd_sot_s_kaizong_decision = {
 		custom_tooltip = {
 			text = hd_sot_s_kaizong_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 5 }
 			}
 		}
@@ -37,7 +37,7 @@ hd_sot_s_kaizong_decision = {
 			custom_tooltip = {
 				text = hd_sot_s_kaizong_tenet_tt
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					has_variable = sot_tenet
 					var:sot_tenet = { save_temporary_scope_as = hd_sot_s_tenet }
 				}

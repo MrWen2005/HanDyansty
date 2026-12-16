@@ -61,8 +61,8 @@
  sot_core.0200.education:0 "Ideal: [sot_school.MakeScope.Var('sot_education').Trait.GetNameNoTooltip( GetNullCharacter )]\n"
  sot_core.0200.innovation:0 "Theory: [sot_school.MakeScope.Var('sot_innovation').CultureInnovationType.GetName]\n"
  sot_core.0200.tenet:0 "Tenet: [sot_school.MakeScope.Var('sot_tenet').TenetType.GetNameNoTooltip( ROOT.Char.GetRite )]\n"
- sot_core.0200.current_heir:0 "Current heir: [sot_school.GetHeir.GetUIName]"
- sot_core.0200.no_current_heir:0 "Current heir: #X none#! (when I die a disciple takes over; without disciples the school ends)"
+ sot_core.0200.current_heir:0 "Current heir: [sot_successor.GetUIName]"
+ sot_core.0200.no_current_heir:0 "Current heir: #X none#! (the school has no living disciples and ends when the headmaster dies)"
  sot_core.0200.court_banned:0 "Court: #N Banned#! (proscribed by [sot_school.GetHolder.GetTopLiege.GetShortUIName])\n"
  sot_core.0200.court_official:0 "Court: #P Official Learning#! (a member serves [sot_school.GetHolder.GetTopLiege.GetShortUIName] as Court Tutor or Court Scholar)\n"
  sot_core.0200.court_tutored:0 "Court: #P Imperial Tutor#! ([sot_school.GetHolder.GetTopLiege.GetShortUIName] or their heir is a disciple)\n"
@@ -78,17 +78,15 @@
 
  # Election succession
  sot_school_elective_succession_law:0 "School Election"
- sot_school_elective_succession_law_effects:0 "The headmaster chooses a [title_heir|E] from among the [claimants|E] of the school title. Disciples receive an [unpressed_claim|E] on the school title when they join."
- sot_school_elective_candidates:0 "Claimants"
- sot_school_elective_candidates_tooltip:0 "In order to be a valid Candidate under School Election, a character must fulfill all the following conditions:\n$EFFECT_LIST_BULLET$Be a [claimant|E] to the title (disciples receive an [unpressed_claim|E] when they join)\n$EFFECT_LIST_BULLET$Not be a nomad or herder, nor serve under a nomadic liege"
+ sot_school_elective_succession_law_effects:0 "When the headmaster dies, the school's highest-ranked living disciple takes over the school. If there are no living disciples, the school ends."
+ sot_school_elective_candidates:0 "Disciples"
+ sot_school_elective_candidates_tooltip:0 "In order to be a valid Candidate under School Election, a character must fulfill all the following conditions:\n$EFFECT_LIST_BULLET$Be a living disciple of the school\n$EFFECT_LIST_BULLET$Not be a nomad or herder, nor serve under a nomadic liege"
  sot_school_elective_electors:0 "Headmaster"
  sot_school_elective_electors_tooltip:0 "Only the holder of the title, the headmaster, can vote."
- sot_vote_candidate_learning:0 "[candidate.GetHerHis|U] [learning|E]: $VALUE|=+0$"
- sot_vote_candidate_playable:0 "[candidate.GetSheHe|U] is a ruler in [candidate.GetHerHis] own right: $VALUE|=+0$"
 
  # Disciple interactions
  sot_recruit_disciple_interaction:0 "Take as Disciple"
- sot_recruit_disciple_interaction_desc:0 "Invite [recipient.GetShortUIName] to study under you. Disciples receive an [unpressed_claim|E] on the school title and become candidates to lead the school one day."
+ sot_recruit_disciple_interaction_desc:0 "Invite [recipient.GetShortUIName] to study under you. Disciples may one day take over the school."
  sot_ai_accept_master_learning:0 "Your [learning|E]"
  sot_ai_accept_own_learning:0 "[recipient.GetSheHe|U] is studious"
  sot_expel_disciple_interaction:0 "Expel Disciple"

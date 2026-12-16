@@ -3,13 +3,13 @@ sot_grandmaster = {
 	type = holy
 	quality = illustrious
 	is_shown = {
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 	}
 	is_valid = {
 		custom_tooltip = {
 			text = sot_grandmaster_legend_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 5 }
 			}
 		}

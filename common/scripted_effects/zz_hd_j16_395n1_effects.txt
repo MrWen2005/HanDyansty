@@ -508,7 +508,7 @@ hd_j16_n1_news_effect = {
 # 本路加 n1 前缀，免与 6-E4 / 6-N2 同名定义冲突（报告列汇总人合并）
 ############################################################
 
-# 后燕主：中山 → 冀州王冠 → 扶黎（龙城）→ 平州王冠 → 燕蓟帝国，取其 top_liege（独立、dynasty:murong）。
+# 后燕主：中山 → 冀州王冠 → 扶黎（龙城）→ 平州王冠 → 河北帝国 → 燕蓟帝国，取其 top_liege（独立、dynasty:murong）。
 # 排除南燕：先解析南燕之主（scope:hd_j16_n1_ny_tmp），与之相同者不取；另排除南燕入侵首领（hd_hi_key = murongde）
 hd_j16_n1_get_houyan_ruler_effect = {
 	hd_j16_n1_clear_effect = { S = $AS$ }
@@ -517,6 +517,7 @@ hd_j16_n1_get_houyan_ruler_effect = {
 	hd_j16_n1_houyan_try_effect = { T = title:k_uuii_jizhou.holder.top_liege AS = $AS$ }
 	hd_j16_n1_houyan_try_effect = { T = title:c_uuii_p_3479.holder.top_liege AS = $AS$ }
 	hd_j16_n1_houyan_try_effect = { T = title:k_pingzhou.holder.top_liege AS = $AS$ }
+	hd_j16_n1_houyan_try_effect = { T = title:e_haidai.holder AS = $AS$ }
 	hd_j16_n1_houyan_try_effect = { T = title:e_youyan.holder AS = $AS$ }
 }
 hd_j16_n1_houyan_try_effect = {

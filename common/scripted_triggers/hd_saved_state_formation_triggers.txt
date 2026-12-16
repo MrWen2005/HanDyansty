@@ -142,9 +142,8 @@ hd_saved_k_jiangzhou_can_form_trigger = {
     is_independent_ruler = yes
     title:k_jiangzhou = { NOT = { exists = holder } }
     calc_true_if = {
-        amount >= 11
+        amount >= 10
         completely_controls = title:d_jinanjun
-        completely_controls = title:d_taibei
         completely_controls = title:d_nanhai_jiangzhou
         completely_controls = title:d_jianan
         completely_controls = title:d_linhai_jiangzhou

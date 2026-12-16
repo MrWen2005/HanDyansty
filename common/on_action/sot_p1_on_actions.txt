@@ -14,7 +14,7 @@ on_title_gain = {
 # 门人每年：熏陶一次；躬行加专精经验；学成未出师则召见
 sot_p1_disciple_yearly_pulse = {
 	trigger = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 	}
 	effect = {
 		sot_disciple_setup_effect = yes
@@ -47,7 +47,7 @@ sot_p1_disciple_yearly_pulse = {
 sot_p1_master_yearly_pulse = {
 	trigger = {
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:practice
 		}
 	}
@@ -71,7 +71,7 @@ sot_p1_master_yearly_pulse = {
 # 掌门年度事件：每门规三个、通用三个
 sot_p1_master_yearly_events = {
 	trigger = {
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 		is_adult = yes
 		is_imprisoned = no
 	}
@@ -98,7 +98,7 @@ sot_p1_master_yearly_events = {
 # 门人年度事件：受业三个
 sot_p1_disciple_yearly_events = {
 	trigger = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 		is_adult = yes
 		is_imprisoned = no
 	}
@@ -113,8 +113,8 @@ sot_p1_disciple_yearly_events = {
 # 有教无类「门生故吏」：门人得到县级以上有地头衔时，掌门得弱把柄、双方互加好感
 sot_p1_on_title_gain = {
 	trigger = {
-		any_claim = {
-			has_title_law = sot_school_elective_succession_law
+		var:sot_my_school ?= {
+			has_variable = kuzhu_is_sot_title
 			var:sot_code ?= flag:open
 		}
 		scope:title = {

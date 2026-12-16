@@ -14,7 +14,7 @@ sot_stone_classics_decision = {
 		custom_tooltip = {
 			text = sot_grand_deed_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 4 }
 			}
 		}
@@ -70,7 +70,7 @@ sot_daoist_parish_decision = {
 		custom_tooltip = {
 			text = sot_grand_deed_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 4 }
 			}
 		}
@@ -126,7 +126,7 @@ sot_translation_field_decision = {
 		custom_tooltip = {
 			text = sot_grand_deed_tier_tt
 			any_held_title = {
-				has_title_law = sot_school_elective_succession_law
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 4 }
 			}
 		}
@@ -175,21 +175,21 @@ sot_study_tour_decision = {
 	cooldown = { years = 5 }
 
 	is_shown = {
-		any_claim = { has_title_law = sot_school_elective_succession_law }
+		var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 	}
 
 	is_valid = {
 		custom_tooltip = {
 			text = sot_study_tour_tier_tt
-			any_claim = {
-				has_title_law = sot_school_elective_succession_law
+			var:sot_my_school ?= {
+				has_variable = kuzhu_is_sot_title
 				sot_school_tier_trigger = { TIER = 2 }
 			}
 		}
 		custom_tooltip = {
 			text = sot_study_tour_master_away_tt
-			any_claim = {
-				has_title_law = sot_school_elective_succession_law
+			var:sot_my_school ?= {
+				has_variable = kuzhu_is_sot_title
 				holder ?= {
 					is_imprisoned = no
 					NOT = { location = root.location }

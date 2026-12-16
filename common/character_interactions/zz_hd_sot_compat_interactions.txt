@@ -12,7 +12,7 @@ hd_sot_compat_libo_shi_interaction = {
 		NOT = { scope:recipient = scope:actor }
 		scope:actor = { hd_sot_compat_taixue_holder_trigger = yes }
 		scope:recipient = {
-			any_held_title = { has_title_law = sot_school_elective_succession_law }
+			any_held_title = { has_variable = kuzhu_is_sot_title }
 			OR = {
 				any_liege_or_above = { this = scope:actor }
 				is_foreign_court_or_pool_guest_of = scope:actor
@@ -33,8 +33,9 @@ hd_sot_compat_libo_shi_interaction = {
 				OR = {
 					sot_p2_summon_candidate_trigger = yes
 					any_held_title = {
-						has_title_law = sot_school_elective_succession_law
-						any_claimant = {
+						has_variable = kuzhu_is_sot_title
+						any_in_list = {
+							variable = sot_disciples
 							is_alive = yes
 							sot_p2_summon_candidate_trigger = yes
 						}
@@ -46,7 +47,7 @@ hd_sot_compat_libo_shi_interaction = {
 			text = sot_summon_banned_tt
 			scope:recipient = {
 				any_held_title = {
-					has_title_law = sot_school_elective_succession_law
+					has_variable = kuzhu_is_sot_title
 					NOT = {
 						is_target_in_variable_list = {
 							name = sot_banned_by

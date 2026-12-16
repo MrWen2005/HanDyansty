@@ -7732,6 +7732,7 @@ gok_world_conquest_generic_rewards_effect = {
 					exists = hegemony
 					OR = {
 						this = title:e_zhongyuan
+						this = title:e_haidai # 青州原属 e_zhongyuan，法理重划后随冀州入此
 						always = no # HD 2026-12-06：原版头衔 e_yongliang 不在本 mod 地图
 						always = no # HD 2026-12-06：原版头衔 e_jingyang 不在本 mod 地图
 						this = title:e_liangyi

@@ -176,9 +176,8 @@ hd_form_saved_state_decision = {
             is_shown = { hd_saved_k_jiangzhou_shown_trigger = yes }
             is_valid = {
                 calc_true_if = {
-                    amount >= 11
+                    amount >= 10
                     completely_controls = title:d_jinanjun
-                    completely_controls = title:d_taibei
                     completely_controls = title:d_nanhai_jiangzhou
                     completely_controls = title:d_jianan
                     completely_controls = title:d_linhai_jiangzhou

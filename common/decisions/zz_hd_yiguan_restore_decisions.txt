@@ -1,6 +1,6 @@
 ﻿# 衣冠南渡·恢复北方决议（2026-12-05 复查修复，共用约定 §1、§5 甲-4）
-# 衣冠沦丧结局把 e_zhongyuan、e_youyan、e_bingzhou 改挂占位霸权「北国」，并设全局变量 hd_yiguan_north_detached。
-# 此后汉霸权 h_china 的持有者或挟天子的权臣，若三帝国法理下每一个州都至少有九成的县在其势力内，可将三帝国挂回 h_china。
+# 衣冠沦丧结局把 e_zhongyuan、e_haidai、e_youyan、e_bingzhou 改挂占位霸权「北国」，并设全局变量 hd_yiguan_north_detached。
+# 此后汉霸权 h_china 的持有者或挟天子的权臣，若四帝国法理下每一个州都至少有九成的县在其势力内，可将四帝国挂回 h_china。
 # 那时局势早已结束，决议只出现在决议面板（不登记到局势窗口）。
 # 州按运行时法理取（every_in_de_jure_hierarchy、tier = kingdom），不写死州名；计数见 zz_hd_yiguan_main_values.txt 末尾。
 
@@ -25,6 +25,10 @@ hd_yiguan_restore_north_decision = {
 		custom_tooltip = {
 			text = hd_yiguan_restore_north_zhongyuan_tt
 			hd_yiguan_restore_short_e_zhongyuan_value <= 0
+		}
+		custom_tooltip = {
+			text = hd_yiguan_restore_north_haidai_tt
+			hd_yiguan_restore_short_e_haidai_value <= 0
 		}
 		custom_tooltip = {
 			text = hd_yiguan_restore_north_youyan_tt

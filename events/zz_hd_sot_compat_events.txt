@@ -17,7 +17,7 @@ hd_sot_e.0200 = {
 
 	trigger = {
 		scope:hd_sot_compat_leader = { is_alive = yes }
-		has_claim_on = scope:sot_school
+		var:sot_my_school ?= scope:sot_school
 	}
 
 	# 同病相怜
@@ -79,11 +79,11 @@ hd_sot_e.0300 = {
 
 	trigger = {
 		scope:activity = { has_activity_type = activity_wj_qingyi }
-		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_held_title = { has_variable = kuzhu_is_sot_title }
 		scope:activity = {
 			any_attending_character = {
 				NOT = { this = root }
-				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				any_held_title = { has_variable = kuzhu_is_sot_title }
 			}
 		}
 	}
@@ -94,11 +94,11 @@ hd_sot_e.0300 = {
 			random_attending_character = {
 				limit = {
 					NOT = { this = root }
-					any_held_title = { has_title_law = sot_school_elective_succession_law }
+					any_held_title = { has_variable = kuzhu_is_sot_title }
 				}
 				save_scope_as = sot_rival_master
 				random_held_title = {
-					limit = { has_title_law = sot_school_elective_succession_law }
+					limit = { has_variable = kuzhu_is_sot_title }
 					save_scope_as = sot_rival_school
 				}
 			}
@@ -192,8 +192,8 @@ hd_sot_e.0301 = {
 
 	trigger = {
 		scope:activity = { has_activity_type = activity_wj_qingyi }
-		any_claim = {
-			has_title_law = sot_school_elective_succession_law
+		var:sot_my_school ?= {
+			has_variable = kuzhu_is_sot_title
 			holder ?= { is_alive = yes }
 		}
 	}
@@ -294,7 +294,7 @@ hd_sot_e.0400 = {
 		if = {
 			limit = {
 				NOT = {
-					any_held_title = { has_title_law = sot_school_elective_succession_law }
+					any_held_title = { has_variable = kuzhu_is_sot_title }
 				}
 			}
 			remove_character_modifier = sot_headmaster_modifier
@@ -302,7 +302,7 @@ hd_sot_e.0400 = {
 			remove_character_modifier = sot_p2_legacy_debate_modifier
 			if = {
 				limit = {
-					any_claim = { has_title_law = sot_school_elective_succession_law }
+					var:sot_my_school ?= { has_variable = kuzhu_is_sot_title }
 					NOT = { has_character_modifier = sot_disciple_modifier }
 				}
 				add_character_modifier = sot_disciple_modifier

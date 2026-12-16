@@ -1,4 +1,5 @@
-﻿sot_school_elective = {
+﻿# 学派头衔的推举只保留最小定义，免得旧存档读不到；实际传位由 sot_on_death 按 sot_successor_score_value 决定
+sot_school_elective = {
 	electors = {
 		character_sets = {
 			sot_school_electors_holder = {
@@ -17,72 +18,5 @@
 
 	candidate_score = {
 		base = 0
-		elector_voting_pattern_opinion_feudal_elective_modifier = yes
-		modifier = {
-			desc = sot_vote_candidate_learning
-			add = {
-				value = scope:candidate.learning
-				multiply = 2
-			}
-		}
-		modifier = {
-			desc = sot_vote_candidate_playable
-			add = 1000
-			scope:candidate = { is_playable_character = yes }
-		}
-		# 掌门是他的导师（留守师门、传经）
-		modifier = {
-			desc = sot_vote_candidate_mentor
-			add = 50
-			scope:candidate = { has_relation_mentor = scope:holder }
-		}
-		# 门规加分
-		modifier = {
-			desc = sot_vote_candidate_lineage
-			scope:title = { var:sot_code ?= flag:lineage }
-			add = {
-				value = scope:candidate.learning
-				if = {
-					limit = { scope:candidate = { has_relation_mentor = scope:holder } }
-					add = 50
-				}
-			}
-		}
-		modifier = {
-			desc = sot_vote_candidate_open
-			scope:title = { var:sot_code ?= flag:open }
-			add = {
-				value = scope:candidate.diplomacy
-				multiply = 2
-				if = {
-					limit = { scope:candidate = { is_landed = yes } }
-					add = 30
-				}
-			}
-		}
-		modifier = {
-			desc = sot_vote_candidate_debate
-			scope:title = { var:sot_code ?= flag:debate }
-			add = {
-				value = scope:candidate.learning
-				add = scope:candidate.diplomacy
-			}
-		}
-		modifier = {
-			desc = sot_vote_candidate_practice
-			scope:title = {
-				var:sot_code ?= flag:practice
-				has_variable = sot_craft
-			}
-			scope:title.var:sot_craft ?= { save_temporary_scope_as = sot_item }
-			scope:candidate = { has_trait = scope:sot_item }
-			add = 40
-		}
-		# 出师归隐者退出推举，但仍可在无人可选时接掌
-		modifier = {
-			desc = sot_vote_candidate_recluse
-			add = -2000
-			scope:candidate = { has_character_modifier = sot_p1_recluse_modifier }
-		}
 	}
 }

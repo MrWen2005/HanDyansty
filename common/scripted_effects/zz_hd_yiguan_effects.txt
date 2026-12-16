@@ -13,7 +13,7 @@
 #   hd_yiguan_outcome = flag:guangfu / heliu / lunsang；hd_yiguan_ender（宣布者，兜底时无）
 #   hd_yiguan_restore_window / hd_yiguan_restorer  光复那年 / 宣布者，均无时限；20 年窗口读 hd_yiguan_restore_window_open_trigger
 #   hd_yiguan_tuduan_window                          结局那年（无时限）；10 年土断窗口读 hd_yiguan_tuduan_window_open_trigger
-#   hd_yiguan_north_detached                        衣冠沦丧已把三帝国改挂「北国」（无时限；恢复北方决议清除）
+#   hd_yiguan_north_detached                        衣冠沦丧已把四帝国改挂「北国」（无时限；恢复北方决议清除）
 # 县变量：hd_yiguan_occ（沦陷，配县修正 hd_yiguan_occupied_county_modifier）；
 #         hd_yiguan_han_capital（汉人政权都城，值为该政权君主；无时限，每月按全局列表 hd_yiguan_han_capital_list 清旧再重打）
 # 角色变量：hd_yiguan_slain_counted（汉人君主被胡人所俘已计"君主被杀或俘"，获释时移除，处决时不再重计）
@@ -1053,7 +1053,7 @@ hd_yiguan_outcome_lunsang_effect = {
 	hd_yiguan_lunsang_detach_effect = yes
 }
 
-# 汉霸权失去北方法理（§1 第 9 轮、§6 第 7 条）：e_zhongyuan（豫兖青徐）、e_youyan（幽冀）、e_bingzhou（并）
+# 汉霸权失去北方法理（§1 第 9 轮、§6 第 7 条）：e_zhongyuan（豫兖徐）、e_haidai（冀青）、e_youyan（幽）、e_bingzhou（并）
 # 整体改挂占位霸权"北国" h_hd_yiguan_beifang（核心框架定义）；司隶仍在 e_han
 # 写法先例：原版 00_major_decisions_scripted_effects.txt:697（set_de_jure_liege_title 到霸权）
 # 剥离时设无时限全局变量 hd_yiguan_north_detached；「恢复北方」决议（zz_hd_yiguan_restore_decisions.txt）据此显示、挂回后清除
@@ -1061,15 +1061,17 @@ hd_yiguan_lunsang_detach_effect = {
 	if = {
 		limit = { exists = title:h_hd_yiguan_beifang }
 		title:e_zhongyuan ?= { set_de_jure_liege_title = title:h_hd_yiguan_beifang }
+		title:e_haidai ?= { set_de_jure_liege_title = title:h_hd_yiguan_beifang }
 		title:e_youyan ?= { set_de_jure_liege_title = title:h_hd_yiguan_beifang }
 		title:e_bingzhou ?= { set_de_jure_liege_title = title:h_hd_yiguan_beifang }
 		set_global_variable = { name = hd_yiguan_north_detached value = 1 }
 	}
 }
 
-# 「恢复北方」：三帝国挂回 h_china，清除 hd_yiguan_north_detached（决议效果调用）
+# 「恢复北方」：四帝国挂回 h_china，清除 hd_yiguan_north_detached（决议效果调用）
 hd_yiguan_restore_north_effect = {
 	title:e_zhongyuan ?= { set_de_jure_liege_title = title:h_china }
+	title:e_haidai ?= { set_de_jure_liege_title = title:h_china }
 	title:e_youyan ?= { set_de_jure_liege_title = title:h_china }
 	title:e_bingzhou ?= { set_de_jure_liege_title = title:h_china }
 	remove_global_variable = hd_yiguan_north_detached

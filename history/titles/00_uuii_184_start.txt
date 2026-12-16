@@ -1320,7 +1320,11 @@ d_shuofang = {
 	}
 }
 d_taibei = {
-	184.1.1 = { }
+	184.1.1 = {
+		holder = hd_fictional_governor_d_taibei_184
+		government = tribal_government
+		liege = 0
+	}
 }
 d_taishan = {
 	184.1.1 = {
@@ -10803,7 +10807,7 @@ c_uuii_p_5085 = {
 c_uuii_p_5090 = {
 	184.1.1 = {
 		change_prosperity_level = 0
-		holder = 300000100001
+		holder = hd_fictional_governor_d_taibei_184
 		government = tribal_government
 		liege = d_taibei
 	}
@@ -10811,7 +10815,7 @@ c_uuii_p_5090 = {
 c_uuii_p_5095 = {
 	184.1.1 = {
 		change_prosperity_level = 0
-		holder = 300000100003
+		holder = hd_fictional_governor_d_taibei_184
 		government = tribal_government
 		liege = d_taibei
 	}

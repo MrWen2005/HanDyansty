@@ -231,7 +231,7 @@ hd_j16_get_qin_ruler_effect = {
 	}
 }
 
-# 燕主（照旧 S3 的回退方式，R4 §3.1）：慕容暐在世且有地就是他（被俘也算）；否则取燕蓟帝国 e_youyan 的持有者
+# 燕主（照旧 S3 的回退方式，R4 §3.1）：慕容暐在世且有地就是他（被俘也算）；否则依次取河北 e_haidai、燕蓟 e_youyan 的持有者
 # （有地、独立、dynasty:murong，R6）。取不到则不存
 hd_j16_get_yan_ruler_effect = {
 	if = {
@@ -245,6 +245,19 @@ hd_j16_get_yan_ruler_effect = {
 			scope:$AS$ = { is_landed = no }
 		}
 		clear_saved_scope = $AS$
+	}
+	if = {
+		limit = { NOT = { exists = scope:$AS$ } }
+		title:e_haidai.holder ?= {
+			if = {
+				limit = {
+					is_landed = yes
+					is_independent_ruler = yes
+					dynasty ?= dynasty:murong
+				}
+				save_scope_as = $AS$
+			}
+		}
 	}
 	if = {
 		limit = { NOT = { exists = scope:$AS$ } }

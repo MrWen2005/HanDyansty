@@ -641,7 +641,7 @@ sot_lobby_culture_interaction = {
 		is_adult = yes
 		is_imprisoned = no
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			sot_school_theory_has_modifier_trigger = yes
 		}
 	}
@@ -720,7 +720,7 @@ sot_lobby_rite_interaction = {
 		is_adult = yes
 		is_imprisoned = no
 		any_held_title = {
-			has_title_law = sot_school_elective_succession_law
+			has_variable = kuzhu_is_sot_title
 			has_variable = sot_tenet
 		}
 	}
