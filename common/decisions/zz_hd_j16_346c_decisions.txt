@@ -12,7 +12,7 @@
 #   本决议直接 set_title_name，不受成汉已用 dynn_title_han 影响（两国同显「汉」；卡判定只读 hd_j16_lxuan_han，不读名字）。
 ############################################################
 hd_j16_lxuan_juhanzhi_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_qibing.dds" }
 	desc = hd_j16_lxuan_juhanzhi_decision_desc
 	selection_tooltip = hd_j16_lxuan_juhanzhi_decision_tooltip
 	confirm_text = hd_j16_lxuan_juhanzhi_decision_confirm
@@ -81,7 +81,7 @@ hd_j16_lxuan_juhanzhi_decision = {
 # 刘玄随即独立，得该县所在郡的宣称（已持该郡时不给），在该县生成 3000 事件兵，收 hd_j16.1401 通报。只能用一次。
 ############################################################
 hd_j16_lxuan_qibing_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_qibing.dds" }
 	desc = hd_j16_lxuan_qibing_decision_desc
 	selection_tooltip = hd_j16_lxuan_qibing_decision_tooltip
 	confirm_text = hd_j16_lxuan_qibing_decision_confirm

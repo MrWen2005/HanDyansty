@@ -1,0 +1,169 @@
+﻿# 汉晋事件背景。照原版同类背景复制，只换兜底图；草原分支、灯光与环境声沿用原版
+
+hd_taichang_han = {
+	background = {	#Indian Corridor
+		reference = "gfx/interface/illustrations/event_scenes/hd_taichang_han.dds"
+		environment = "environment_event_bp1_corridor_indian_day"
+		ambience = "event:/SFX/Events/Backgrounds/castle_corridor_day"
+	}
+}
+
+hd_junfu_han = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_junfu_han.dds"
+		environment = "environment_frontend_east_main"
+		ambience = "event:/SFX/Events/Backgrounds/throneroom_middleeastern_african"
+	}
+}
+
+hd_camp_day = {
+	background = { #Nomads
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char = {
+					culture ?= { has_graphical_steppe_culture_group_trigger = yes }
+				}
+			}
+			trigger_else = {
+				culture ?= { has_graphical_steppe_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_camp_steppe.dds"
+		environment = "environment_mpo_camp_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_camp_steppe"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_camp_day.dds"
+		environment = "environment_ep3_arid_camp"
+		ambience = "event:/DLC/EP2/SFX/Events/Grand_Activities/Hunts/ep2_event_grand_hunt_praire"
+	}
+}
+
+hd_camp_night = {
+	background = {
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char = {
+					culture = { has_graphical_steppe_culture_group_trigger = yes }
+				}
+			}
+			trigger_else = {
+				culture = { has_graphical_steppe_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
+		environment = "environment_mpo_campfire_steppe"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_camp_night.dds"
+		environment = "environment_ep3_camp_fire"
+		ambience = "event:/DLC/EP3/SFX/Events/Event_Images/ep3_evn_eventimage_campfire"
+	}
+}
+
+hd_camp_tent = {
+	background = { #Nomads
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char = {
+					culture ?= { has_graphical_steppe_culture_group_trigger = yes }
+				}
+			}
+			trigger_else = {
+				culture ?= { has_graphical_steppe_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		environment = "environment_mpo_tent_interior_mongol"
+		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_tent_interior_mongol"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_camp_tent.dds"
+		environment = "environment_ep3_military_tent_interior"
+		ambience = "event:/DLC/EP3/SFX/Events/Event_Images/ep3_evn_eventimage_living_tent_interior"
+	}
+}
+
+hd_smithy_han = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_smithy_han.dds"
+		environment = "environment_event_feast" # TODO_GDP
+		ambience = "event:/DLC/EP5/SFX/Events/Event_Backgrounds/ep5_evn_smithy_workshop"
+	}	
+}
+
+hd_shipyard_han = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_shipyard_han.dds"
+		environment = "environment_event_feast" # TODO_GDP
+		ambience = "event:/DLC/EP5/SFX/Events/Event_Backgrounds/ep5_evn_carpentry_workshop"
+	}	
+}
+
+hd_yiqiao = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_yiqiao.dds"
+		environment = "environment_travel_bridge"
+		ambience = "event:/SFX/Events/Backgrounds/mountains_day"
+	}
+}
+
+hd_yingshe = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_yingshe.dds"
+		environment = "environment_hunt_falconry_mews"
+		ambience = "event:/DLC/EP2/SFX/Events/Grand_Activities/Hunts/ep2_event_grand_hunt_falconry/ep2_event_grand_hunt_falconry_room"
+	}
+}
+
+hd_liepeng = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_liepeng.dds"
+		environment = "environment_event_forest_pine"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_dark_forest"
+	}
+}
+
+hd_lingtai_night = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_lingtai_night.dds"
+		environment = "environment_event_fp3_courtyard_night"
+		ambience = "event:/DLC/FP2/SFX/Events/corridor_night"
+	}
+}
+
+hd_yaosi = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_yaosi.dds"
+		environment = "environment_event_market_east"
+		ambience = "event:/SFX/Events/Backgrounds/town_market_middleeastern_day"
+	}
+}
+
+hd_lari = {
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/hd_lari.dds"
+		environment = "environment_ep2_horse_racing"
+		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_festival_generic_japan"
+	}
+}
+
+hd_huaize = {
+	background = { #South-East Asian - Seaside Village
+		reference = "gfx/interface/illustrations/event_scenes/hd_huaize.dds"
+		environment = "environment_tgp_village_sea"
+		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_docks_asia"
+	}
+}
+
+hd_jiangnan_village = {
+	background = { #South-East Asian - Seaside Village
+		reference = "gfx/interface/illustrations/event_scenes/hd_jiangnan_village.dds"
+		environment = "environment_tgp_village_sea"
+		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_docks_asia"
+	}
+}

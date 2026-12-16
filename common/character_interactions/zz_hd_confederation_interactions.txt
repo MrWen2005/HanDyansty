@@ -3,7 +3,7 @@
 hd_offer_defensive_league_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = alliance
+	icon = hd_mengyue
 	desc = hd_offer_defensive_league_interaction_desc
 	popup_on_receive = yes
 	pause_on_receive = yes
@@ -107,7 +107,7 @@ hd_demand_defensive_league_vote_interaction = {
 hd_call_defensive_league_to_war_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = alliance
+	icon = hd_mengyue
 	desc = hd_call_defensive_league_to_war_interaction_desc
 	auto_accept = yes
 	cost = { prestige = 300 }
@@ -138,7 +138,7 @@ hd_call_defensive_league_to_war_interaction = {
 hd_join_defensive_league_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = alliance
+	icon = hd_mengyue
 	desc = hd_join_defensive_league_interaction_desc
 	popup_on_receive = yes
 	pause_on_receive = yes

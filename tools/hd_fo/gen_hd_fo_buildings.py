@@ -254,7 +254,7 @@ def gen_values_decisions():
                  f'\tif = {{ limit = {{ exists = global_var:hd_fo_ruined_{key} global_var:hd_fo_ruined_{key} >= 2 }} value = {costs[1]} }}\n'
                  f'\tif = {{ limit = {{ exists = global_var:hd_fo_ruined_{key} global_var:hd_fo_ruined_{key} >= 3 }} value = {costs[2]} }}\n}}\n'
                  f'hd_fo_rebuild_ai_gold_{key} = {{\n\tvalue = hd_fo_rebuild_cost_{key}\n\tmultiply = 1.5\n}}\n\n')
-        d.append(f'# {zh}\nhd_fo_rebuild_{key}_decision = {{\n\tpicture = {{\n\t\treference = "gfx/interface/illustrations/decisions/decision_realm.dds"\n\t}}\n'
+        d.append(f'# {zh}\nhd_fo_rebuild_{key}_decision = {{\n\tpicture = {{\n\t\treference = "gfx/interface/illustrations/decisions/{"hd_dec_shiku" if kind == "cave" else "hd_dec_fosi"}.dds"\n\t}}\n'
                  f'\ttitle = hd_fo_rebuild_{key}_decision\n\tdesc = hd_fo_rebuild_{key}_decision_desc\n'
                  f'\tselection_tooltip = hd_fo_rebuild_{key}_decision_tooltip\n\tconfirm_text = hd_fo_rebuild_decision_confirm\n'
                  '\tdecision_group_type = major\n\n'

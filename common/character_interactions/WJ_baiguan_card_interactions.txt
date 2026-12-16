@@ -1,6 +1,6 @@
 ﻿WJ_royal_card_install_heir = {
  filter_tags = { wj_clan_card }
- category = interaction_category_diplomacy icon = heir auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_huangchu auto_accept = yes use_diplomatic_range = no
  is_shown = { WJ_royal_card_valid = { ACTION = WJ_royal_card_check_1 } }
  needs_confirmation = { always = no }
  on_accept = { WJ_royal_card_submit = { ACTION = 1 LEGACY = CeLi_taizi_interaction } }
@@ -9,7 +9,7 @@
 
 WJ_royal_card_depose_heir = {
  filter_tags = { wj_clan_card }
- category = interaction_category_diplomacy icon = heir auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_huangchu auto_accept = yes use_diplomatic_range = no
  is_shown = { WJ_royal_card_valid = { ACTION = WJ_royal_card_check_2 } }
  needs_confirmation = { always = no }
  on_accept = { WJ_royal_card_submit = { ACTION = 2 LEGACY = FeiChu_taizi_interaction } }
@@ -27,7 +27,7 @@ WJ_royal_card_crown_empress = {
 
 WJ_royal_card_depose_empress = {
  filter_tags = { wj_harem_card }
- category = interaction_category_diplomacy icon = icon_adultery auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_feihou auto_accept = yes use_diplomatic_range = no
  is_shown = { WJ_royal_card_valid = { ACTION = WJ_royal_card_check_4 } }
  needs_confirmation = { always = no }
  on_accept = { WJ_royal_card_submit = { ACTION = 4 LEGACY = SanGong_divorce_character_interaction } }
@@ -36,7 +36,7 @@ WJ_royal_card_depose_empress = {
 
 WJ_harem_promote_meiren_interaction = {
  filter_tags = { wj_harem_card }
- category = interaction_category_diplomacy icon = icon_scheme_romance auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_weifen auto_accept = yes use_diplomatic_range = no
  desc = WJ_harem_promote_meiren_interaction_desc
  is_shown = { WJ_harem_manage_rank = yes scope:recipient = { OR = { has_trait = WJ_harem_gongren has_trait = WJ_harem_cainv } } }
  on_accept = {
@@ -50,7 +50,7 @@ WJ_harem_promote_meiren_interaction = {
 
 WJ_harem_demote_interaction = {
  filter_tags = { wj_harem_card }
- category = interaction_category_diplomacy icon = icon_adultery auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_feihou auto_accept = yes use_diplomatic_range = no
  desc = WJ_harem_demote_interaction_desc
  is_shown = { WJ_harem_manage_rank = yes scope:recipient = { NOT = { has_trait = WJ_harem_cainv } } }
  on_accept = {
@@ -88,7 +88,7 @@ WJ_harem_cold_palace_interaction = {
 
 WJ_harem_end_cold_palace_interaction = {
  filter_tags = { wj_harem_card }
- category = interaction_category_diplomacy icon = courtier_interaction auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_shuli auto_accept = yes use_diplomatic_range = no
  desc = WJ_harem_end_cold_palace_interaction_desc
  is_shown = { WJ_harem_cold_palace_can_release = yes }
  on_accept = {
@@ -125,7 +125,7 @@ WJ_harem_pressure_interaction = {
 
 WJ_royal_card_military_merit = {
  filter_tags = { wj_nobles_card wj_district_management }
- category = interaction_category_diplomacy icon = support_candidacy auto_accept = yes use_diplomatic_range = no
+ category = interaction_category_diplomacy icon = hd_cexun auto_accept = yes use_diplomatic_range = no
  desc = WJ_royal_card_military_merit_desc
  is_shown = { WJ_royal_card_military_merit_allowed = yes }
  is_valid_showing_failures_only = { scope:actor = { prestige >= hd_dc_exp_merit_prestige_cost } }

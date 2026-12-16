@@ -318,7 +318,7 @@ hd_yiguan_offer_funding_interaction = {
 hd_yiguan_request_qiaozhi_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
-	icon = request_land_interaction
+	icon = hd_qingdi
 	desc = hd_yiguan_request_qiaozhi_interaction_desc
 
 	is_shown = {
@@ -442,7 +442,7 @@ hd_yiguan_request_qiaozhi_interaction = {
 hd_yiguan_grant_qiaozhi_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
-	icon = grant_titles_interaction
+	icon = hd_fengtu
 	desc = hd_yiguan_grant_qiaozhi_interaction_desc
 	auto_accept = yes
 
@@ -553,7 +553,7 @@ hd_yiguan_grant_qiaozhi_interaction = {
 ############################################################
 hd_yiguan_qiaowu_marriage_interaction = {
 	category = interaction_category_diplomacy
-	icon = icon_marriage
+	icon = hd_lianyin
 	desc = hd_yiguan_qiaowu_marriage_interaction_desc
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range was: use_diplomatic_range = yes
 

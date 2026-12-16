@@ -215,7 +215,7 @@ hd_dc_col_amnesty_rebels_interaction = {
 hd_dc_col_authorize_militia_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
-	icon = icon_combat
+	icon = hd_yuanzheng
 	interface_priority = 60
 	desc = hd_dc_col_authorize_militia_interaction_desc
 	greeting = positive

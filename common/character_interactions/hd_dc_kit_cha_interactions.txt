@@ -9,7 +9,7 @@
 hd_dc_cha_buy_claim_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = vassal_claim_liege_title_interaction
+	icon = hd_zhengjue
 	interface_priority = 40
 	desc = hd_dc_cha_buy_claim_interaction_desc
 
@@ -205,7 +205,7 @@ hd_dc_cha_request_incursion_interaction = {
 	category = interaction_category_hostile
 	cooldown_against_recipient = { years = 2 }
 
-	icon = request_mercenary
+	icon = hd_qingruqin
 	desc = hd_dc_cha_request_incursion_interaction_desc
 
 	is_available = {

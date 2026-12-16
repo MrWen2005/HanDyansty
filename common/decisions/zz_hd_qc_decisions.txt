@@ -4,7 +4,7 @@
 
 # 归政：秉政中，君主成年且能视事时，交还权柄
 hd_qc_return_power_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_retire.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_huanzheng.dds" }
 	desc = hd_qc_return_power_decision_desc
 	selection_tooltip = hd_qc_return_power_decision_tooltip
 	confirm_text = hd_qc_return_power_decision_confirm
@@ -68,7 +68,7 @@ hd_qc_return_power_decision = {
 
 # 受禅：数代经营，加九锡、封公王之后，受君主禅让。天子一支启动 WJ 三辞三让流程（流程走完才记结局 D）
 hd_qc_accept_abdication_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_byz_throne.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_shanrang.dds" }
 	desc = hd_qc_accept_abdication_decision_desc
 	selection_tooltip = hd_qc_accept_abdication_decision_tooltip
 	confirm_text = hd_qc_accept_abdication_decision_confirm
@@ -150,7 +150,7 @@ hd_qc_accept_abdication_decision = {
 
 # 自立：受禅的条件未齐，强行称帝
 hd_qc_usurp_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_byz_throne.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_shanrang.dds" }
 	desc = hd_qc_usurp_decision_desc
 	selection_tooltip = hd_qc_usurp_decision_tooltip
 	confirm_text = hd_qc_usurp_decision_confirm

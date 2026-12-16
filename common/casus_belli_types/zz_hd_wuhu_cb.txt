@@ -6,7 +6,7 @@
 ############################
 hd_wuhu_petition_cb = {
 	group = event
-	icon = invasion
+	icon = hd_invasion
 	interface_priority = 8
 	war_name = "HD_WUHU_PETITION_WAR_NAME"
 	war_name_base = "INVASION_WAR_NAME_BASE"
@@ -175,7 +175,7 @@ hd_wuhu_petition_cb = {
 # 史实大单于起兵（照原版 hungarian_migration_cb 的战争分）。目标为王国，夺取守方在该王国法理内的全部土地。
 ############################
 hd_wuhu_chanyu_cb = {
-	icon = invasion
+	icon = hd_invasion
 	group = event
 
 	allowed_for_character = { always = yes }

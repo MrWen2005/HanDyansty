@@ -21,7 +21,7 @@ OR = { primary_spouse = scope:actor has_trait = WJ_harem_guiren }
 }
 SanGong_divorce_character_interaction = {
  use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
- category = interaction_category_diplomacy common_interaction = yes icon = icon_adultery auto_accept = yes
+ category = interaction_category_diplomacy common_interaction = yes icon = hd_feihou auto_accept = yes
  desc = WJ_harem_depose_desc
  is_shown = { scope:actor = { NOT = { has_title = title:h_china } } scope:actor = { WJ_inner_emperor_trigger = yes } scope:recipient = { is_spouse_of = scope:actor has_trait = SanGong_GongWei_1 } }
  is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } scope:actor = { has_imprisonment_reason = scope:recipient } } # hd_gx_range was: is_valid_showing_failures_only = { scope:actor = { has_imprisonment_reason = scope:recipient } }
@@ -34,7 +34,7 @@ WJ_harem_rank_interaction = {
  use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  filter_tags = { wj_palace_management wj_harem_card }
- category = interaction_category_diplomacy common_interaction = yes icon = icon_scheme_romance auto_accept = yes
+ category = interaction_category_diplomacy common_interaction = yes icon = hd_weifen auto_accept = yes
  is_shown = { scope:actor = { WJ_inner_emperor_trigger = yes } scope:recipient = { WJ_harem_candidate = { EMPEROR = scope:actor } NOT = { has_trait = SanGong_GongWei_1 } is_imprisoned = no } }
  on_accept = { scope:actor = { trigger_event = WJ_harem.003 } }
  ai_will_do = 0
@@ -43,7 +43,7 @@ QianSan_chuGong_interaction = {
  use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  filter_tags = { wj_palace_management wj_harem_card }
-	icon = concubine_interaction
+	icon = hd_chugong
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  is_shown = { scope:actor = { WJ_inner_emperor_trigger = yes } scope:recipient = { WJ_harem_candidate = { EMPEROR = scope:actor } NOT = { has_trait = SanGong_GongWei_1 } is_imprisoned = no is_ruler = no } }
  on_accept = {

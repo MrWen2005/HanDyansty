@@ -6,7 +6,7 @@
 
 hd_refill_maa_gold_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_soldier_survivor
+	icon = hd_shizu
 	category = interaction_category_uncategorized
 	common_interaction = yes
 	desc = hd_refill_maa_gold_interaction_desc
@@ -90,7 +90,7 @@ hd_refill_maa_gold_interaction = {
 
 # 头衔兵：军事窗口每个头衔下一个按钮，只补该头衔的头衔兵（含借出的），冷却记在头衔上（变量 hd_refill_title_maa_cd），换人持有不重置
 hd_refill_title_maa_gold_interaction = {
-	icon = icon_soldier_survivor
+	icon = hd_shizu
 	category = interaction_category_uncategorized
 	hidden = yes
 	desc = hd_refill_title_maa_gold_interaction_desc

@@ -8,7 +8,7 @@
 
 hd_wubao_raze_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = oust_from_trade_post_interaction
+	icon = hd_huiwubao
 	category = interaction_category_diplomacy
 	desc = hd_wubao_raze_interaction_desc
 	notification_text = hd_wubao_raze_interaction_notification
@@ -250,7 +250,7 @@ hd_wubao_raze_interaction = {
 hd_wubao_dismantle_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = dismantle_trade_post_interaction
+	icon = hd_chaiwubao
 	category = interaction_category_vassal
 	desc = hd_wubao_dismantle_interaction_desc
 	interface_priority = 90

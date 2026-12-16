@@ -2,18 +2,6 @@
 # 照原版 innovation_french_peerage（00_high_medieval_innovations.txt）的写法：can_progress 永不成立，平时不会自然研究出来
 # 每个革新对应一个人物承学修正 <革新键>_bearer_modifier，见 common/modifiers/sot_ideas_modifiers.txt
 
-@sot_misc_inventions = "gfx/interface/icons/culture_innovations/innovation_misc_inventions.dds"
-@sot_majesty_01 = "gfx/interface/icons/culture_innovations/innovation_majesty_01.dds"
-@sot_majesty_02 = "gfx/interface/icons/culture_innovations/innovation_majesty_02.dds"
-@sot_majesty_03 = "gfx/interface/icons/culture_innovations/innovation_majesty_03.dds"
-@sot_administration_01 = "gfx/interface/icons/culture_innovations/innovation_administration_01.dds"
-@sot_administration_02 = "gfx/interface/icons/culture_innovations/innovation_administration_02.dds"
-@sot_administration_03 = "gfx/interface/icons/culture_innovations/innovation_administration_03.dds"
-@sot_block_printing = "gfx/interface/icons/culture_innovations/innovation_block_printing.dds"
-@sot_pharmacopoeia = "gfx/interface/icons/culture_innovations/innovation_pharmacopoeia.dds"
-@sot_plenary_assemblies = "gfx/interface/icons/culture_innovations/innovation_plenary_assemblies.dds"
-@sot_farm = "gfx/interface/icons/culture_innovations/innovation_farm.dds"
-@sot_welfare_02 = "gfx/interface/icons/culture_innovations/innovation_welfare_02.dds"
 
 ########################
 # 儒
@@ -24,7 +12,7 @@ sot_innovation_zhangju = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_block_printing
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_zhangju.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -47,7 +35,7 @@ sot_innovation_guwen = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_misc_inventions
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_guwen.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -74,7 +62,7 @@ sot_innovation_tianren = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_majesty_03
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_tianren.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -98,7 +86,7 @@ sot_innovation_mingjiao = {
 	skill = stewardship
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_administration_02
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_mingjiao.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -126,7 +114,7 @@ sot_innovation_guiwu = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_majesty_02
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_guiwu.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -149,7 +137,7 @@ sot_innovation_ziran = {
 	skill = diplomacy
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_majesty_01
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_ziran.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -173,7 +161,7 @@ sot_innovation_jindan = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_pharmacopoeia
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_jindan.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -196,7 +184,7 @@ sot_innovation_fushui = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_welfare_02
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_fushui.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -227,7 +215,7 @@ sot_innovation_geyi = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_plenary_assemblies
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_geyi.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -251,7 +239,7 @@ sot_innovation_bore = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_administration_03
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_bore.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -275,7 +263,7 @@ sot_innovation_chanshu = {
 	skill = learning
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_administration_01
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_chanshu.dds"
 
 	can_progress = {
 		custom_tooltip = {
@@ -302,7 +290,7 @@ sot_innovation_nianfo = {
 	skill = diplomacy
 	group = culture_group_civic
 	culture_era = culture_era_early_medieval
-	icon = @sot_farm
+	icon = "gfx/interface/icons/culture_innovations/sot_innovation_nianfo.dds"
 
 	can_progress = {
 		custom_tooltip = {

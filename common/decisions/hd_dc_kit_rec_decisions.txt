@@ -6,7 +6,7 @@
 ############################################################
 hd_dc_rec_light_taxes_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+		reference = "gfx/interface/illustrations/decisions/hd_dec_quannong.dds"
 	}
 	decision_group_type = dynastic_cycle
 	title = hd_dc_rec_light_taxes_decision
@@ -70,7 +70,7 @@ hd_dc_rec_light_taxes_decision = {
 ############################################################
 hd_dc_rec_cancel_light_taxes_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/fp3_decision_tax_collector.dds"
+		reference = "gfx/interface/illustrations/decisions/hd_dec_quannong.dds"
 	}
 	decision_group_type = dynastic_cycle
 	title = hd_dc_rec_cancel_light_taxes_decision
@@ -115,7 +115,7 @@ hd_dc_rec_cancel_light_taxes_decision = {
 ############################################################
 hd_dc_rec_resettle_refugees_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+		reference = "gfx/interface/illustrations/decisions/hd_dec_liumin.dds"
 	}
 	decision_group_type = dynastic_cycle
 	title = hd_dc_rec_resettle_refugees_decision
@@ -196,7 +196,7 @@ hd_dc_rec_resettle_refugees_decision = {
 # 大赦天下：事件二选一（只放天子之囚 / 连封臣之囚一并放）；冷却 10 年
 ############################################################
 hd_dc_rec_grand_amnesty_decision = { # Retain the decision ID for older saves.
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_prison.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_zhaoyu.dds" }
 	is_shown = { always = no }
 	is_valid = { always = no }
 	ai_check_interval = 0
@@ -209,7 +209,7 @@ hd_dc_rec_grand_amnesty_decision = { # Retain the decision ID for older saves.
 ############################################################
 hd_dc_rec_seek_talent_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds"
+		reference = "gfx/interface/illustrations/decisions/hd_dec_qiuxian.dds"
 	}
 	decision_group_type = dynastic_cycle
 	title = hd_dc_rec_seek_talent_decision

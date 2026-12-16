@@ -4,7 +4,7 @@
 
 # 尊王攘夷，参考原版的 征服周边
 zgrc_county_rangyi_cb = {
-	icon = county_conquest_cb        # 沿用原版图标（同 TGP china_seize_county_cb 做法）
+	icon = hd_county_conquest        # 沿用原版图标（同 TGP china_seize_county_cb 做法）
 	group = zgrc_jiaohua_cb_group
 
 	combine_into_one = yes
@@ -301,7 +301,7 @@ zgrc_county_rangyi_cb = {
 }
 
 zgrc_duchy_rangyi_cb = {
-	icon = duchy_conquest_cb
+	icon = hd_duchy_conquest
 	group = zgrc_jiaohua_cb_group
 
 	combine_into_one = yes
@@ -736,7 +736,7 @@ zgrc_duchy_rangyi_cb = {
 # 断环：被合法处决者死因＝death_execution → 其亲属不复仇（见 zgrc_dachou_on_death_effect）
 # ============================================================
 zgrc_dafuchou_cb = {
-	icon = county_conquest_cb
+	icon = hd_county_conquest
 	group = zgrc_jiaohua_cb_group
 
 	combine_into_one = yes

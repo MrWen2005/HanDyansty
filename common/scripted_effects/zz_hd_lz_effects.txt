@@ -1129,7 +1129,7 @@ hd_lz_neifu_rebel_one_effect = {
 	if = {
 		limit = { is_ai = no }
 		send_interface_message = {
-			type = msg_ghibelline_neutral_with_text
+			type = msg_hd_lz_hu_neutral_with_text
 			title = hd_lz_neifu_rebel_msg
 			desc = hd_lz_neifu_rebel_msg_self_desc
 		}
@@ -1141,7 +1141,7 @@ hd_lz_neifu_rebel_one_effect = {
 				NOT = { this = scope:hd_lz_rebel }
 			}
 			send_interface_message = {
-				type = msg_ghibelline_neutral_with_text
+				type = msg_hd_lz_hu_neutral_with_text
 				title = hd_lz_neifu_rebel_msg
 				desc = hd_lz_neifu_rebel_msg_liege_desc
 			}
@@ -1153,7 +1153,7 @@ hd_lz_neifu_rebel_one_effect = {
 # 主循环（局势 on_monthly / on_yearly 调用；局势作用域）
 ############################################################
 
-# 切换阶段并通知玩家参与者。$PHASE$ = 新阶段，$MSG$ = 原版消息类型（复用归尔甫/吉伯林那一组）
+# 切换阶段并通知玩家参与者。$PHASE$ = 新阶段，$MSG$ = 消息类型（common/messages/hd_lz_messages.txt）
 hd_lz_switch_phase_effect = {
 	every_situation_participant = {
 		limit = { is_ai = no }
@@ -1177,11 +1177,11 @@ hd_lz_monthly_phase_check_effect = {
 			limit = { situation_current_phase = hd_lz_xianggong }
 			if = {
 				limit = { hd_lz_hu_score >= hd_lz_score_advantage_threshold }
-				hd_lz_switch_phase_effect = { PHASE = hd_lz_hu_advantage MSG = msg_ghibelline_advantage_neutral_text }
+				hd_lz_switch_phase_effect = { PHASE = hd_lz_hu_advantage MSG = msg_hd_lz_hu_advantage_neutral_text }
 			}
 			else_if = {
 				limit = { hd_lz_han_score >= hd_lz_score_advantage_threshold }
-				hd_lz_switch_phase_effect = { PHASE = hd_lz_han_advantage MSG = msg_guelph_advantage_neutral_text }
+				hd_lz_switch_phase_effect = { PHASE = hd_lz_han_advantage MSG = msg_hd_lz_han_advantage_neutral_text }
 			}
 		}
 		else_if = {
@@ -1194,10 +1194,10 @@ hd_lz_monthly_phase_check_effect = {
 			}
 			if = {
 				limit = { hd_lz_han_score >= hd_lz_score_advantage_threshold }
-				hd_lz_switch_phase_effect = { PHASE = hd_lz_han_advantage MSG = msg_guelph_advantage_neutral_text }
+				hd_lz_switch_phase_effect = { PHASE = hd_lz_han_advantage MSG = msg_hd_lz_han_advantage_neutral_text }
 			}
 			else = {
-				hd_lz_switch_phase_effect = { PHASE = hd_lz_xianggong MSG = msg_guelph_ghibelline_agitation_neutral_text }
+				hd_lz_switch_phase_effect = { PHASE = hd_lz_xianggong MSG = msg_hd_lz_xianggong_neutral_text }
 			}
 		}
 		else_if = {
@@ -1210,10 +1210,10 @@ hd_lz_monthly_phase_check_effect = {
 			}
 			if = {
 				limit = { hd_lz_hu_score >= hd_lz_score_advantage_threshold }
-				hd_lz_switch_phase_effect = { PHASE = hd_lz_hu_advantage MSG = msg_ghibelline_advantage_neutral_text }
+				hd_lz_switch_phase_effect = { PHASE = hd_lz_hu_advantage MSG = msg_hd_lz_hu_advantage_neutral_text }
 			}
 			else = {
-				hd_lz_switch_phase_effect = { PHASE = hd_lz_xianggong MSG = msg_guelph_ghibelline_agitation_neutral_text }
+				hd_lz_switch_phase_effect = { PHASE = hd_lz_xianggong MSG = msg_hd_lz_xianggong_neutral_text }
 			}
 		}
 	}

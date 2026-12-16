@@ -3,7 +3,8 @@
 
 hd_story_liu_xie_life = {
 	visible = yes
-	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds" }
+	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_hd_miaotang.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/hd_story_bg_miaotang.dds" }
 	on_setup = { set_variable = hd_benji }
 	visualization = { custom_string_key = "HD_LIU_XIE_LIFE_STORY_STATUS" }
 	on_owner_death = { scope:story = { end_story = yes } }
@@ -12,7 +13,8 @@ hd_story_liu_xie_life = {
 # 马氏：马腾死后若马超在世，本纪随之传给马超（与野望名单链一致）
 hd_story_ma_life = {
 	visible = yes
-	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds" }
+	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_hd_jiangshuai.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/hd_story_bg_jiangshuai.dds" }
 	on_setup = { set_variable = hd_benji }
 	visualization = { custom_string_key = "HD_MA_LIFE_STORY_STATUS" }
 	on_owner_death = {
@@ -36,7 +38,8 @@ hd_story_ma_life = {
 
 hd_story_liu_chong_life = {
 	visible = yes
-	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds" }
+	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_hd_miaotang.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/hd_story_bg_miaotang.dds" }
 	on_setup = { set_variable = hd_benji }
 	visualization = { custom_string_key = "HD_LIU_CHONG_LIFE_STORY_STATUS" }
 	on_owner_death = { scope:story = { end_story = yes } }

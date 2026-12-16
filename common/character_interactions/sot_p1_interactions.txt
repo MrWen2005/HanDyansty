@@ -274,7 +274,7 @@ sot_seek_master_interaction = {
 # 传经（师法）：掌门把一部本派著作传给门人，并做他的导师
 sot_pass_classic_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = artifact
+	icon = hd_chuanjing
 	category = interaction_category_friendly
 	desc = sot_pass_classic_interaction_desc
 	cooldown = { years = 5 }

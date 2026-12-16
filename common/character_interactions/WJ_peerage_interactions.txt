@@ -2,7 +2,7 @@
  use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  redirect = { WJ_edict_select_emperor = yes }
- icon = support_candidacy
+ icon = hd_cexun
  is_shown = {
   WJ_peer_ordinary_grant_entry = yes
  }
@@ -31,7 +31,7 @@ WJ_peer_revoke_interaction = {
  use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  redirect = { WJ_edict_select_emperor = yes }
- icon = revoke_title
+ icon = hd_duojue
  is_shown = {
   trigger_if = { limit = { exists = scope:secondary_actor } WJ_peer_ordinary_revoke_entry = { CROWN = scope:secondary_actor } }
   trigger_else = { WJ_peer_ordinary_revoke_entry = { CROWN = scope:actor.top_liege } }
@@ -85,7 +85,7 @@ WJ_royal_peer_grant_interaction = {
  name = WJ_peer_appoint_royal
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  redirect = { WJ_edict_select_emperor = yes }
- icon = support_candidacy
+ icon = hd_cexun
  is_shown = {
   scope:actor = { WJ_peer_royal_grant_crown = { CANDIDATE = scope:recipient } }
   scope:recipient = { WJ_peer_base_candidate = { EMPEROR = scope:actor } }
@@ -119,7 +119,7 @@ WJ_royal_peer_revoke_interaction = {
  name = WJ_peer_revoke_interaction
  category = interaction_category_diplomacy common_interaction = yes auto_accept = yes
  redirect = { WJ_edict_select_emperor = yes }
- icon = revoke_title
+ icon = hd_duojue
  is_shown = {
   trigger_if = { limit = { exists = scope:secondary_actor } WJ_peer_royal_revoke_entry = { CROWN = scope:secondary_actor } }
   trigger_else = { WJ_peer_royal_revoke_entry = { CROWN = scope:actor.top_liege } }

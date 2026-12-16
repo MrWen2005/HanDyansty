@@ -7,7 +7,7 @@ hd_court_grant_rank_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_vassal
-	icon = honorary_titles
+	icon = hd_junzhi
 	interface_priority = 60
 	common_interaction = yes
 	desc = hd_court_grant_rank_interaction_desc
@@ -98,7 +98,7 @@ hd_court_grant_rank_interaction = {
 hd_court_yaoling_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = icon_claim_pressed
+	icon = hd_yaoshou
 	interface_priority = 59
 	desc = hd_court_yaoling_interaction_desc
 	notification_text = hd_court_yaoling_interaction_notification
@@ -506,7 +506,7 @@ hd_court_return_land_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = grant_titles_interaction
+	icon = hd_fengtu
 	interface_priority = 55
 	desc = hd_court_return_land_interaction_desc
 	notification_text = hd_court_return_land_interaction_notification

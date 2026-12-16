@@ -23,7 +23,7 @@
 # }
 
 WJ_capital_impeach_request_interaction = {
- category = interaction_category_hostile icon = icon_force_governor_removal interface_priority = 133 common_interaction = yes
+ category = interaction_category_hostile icon = hd_tanhe interface_priority = 133 common_interaction = yes
  name = { first_valid = {
   triggered_desc = { trigger = { scope:recipient = { WJ_ci_is_censor = yes } } desc = WJ_ci_request_officer }
   triggered_desc = { trigger = { scope:recipient = { WJ_ci_is_capital_yin = yes } } desc = WJ_ci_request_officer }
@@ -225,7 +225,7 @@ WJ_capital_impeach_request_interaction = {
 }
 
 WJ_capital_impeach_interaction = {
- category = interaction_category_hostile icon = icon_force_governor_removal interface_priority = 134 common_interaction = yes
+ category = interaction_category_hostile icon = hd_tanhe interface_priority = 134 common_interaction = yes
  desc = { first_valid = {
   triggered_desc = { trigger = { WJ_ci_base_valid = yes WJ_ci_no_cooldown = yes } desc = WJ_ci_direct_desc_preview }
   desc = WJ_ci_direct_desc

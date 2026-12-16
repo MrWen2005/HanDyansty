@@ -455,6 +455,30 @@ armory = {
 		environment = "environment_ep3_military_tent_interior"
 		ambience = "event:/DLC/EP3/SFX/Events/Event_Images/ep3_evn_eventimage_living_tent_interior"
 	}
+	background = { # 汉晋：东亚
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char.location ?= {
+					OR = {
+						culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+						steppe_building_gfx_use_east_asian_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				location ?= {
+					OR = {
+						culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+						steppe_building_gfx_use_east_asian_trigger = yes
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/hd_armory_han.dds"
+		environment = "environment_event_armory"
+		ambience = "event:/SFX/Events/Backgrounds/armory"
+	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/armory.dds"
 		environment = "environment_event_armory"
@@ -2455,6 +2479,30 @@ dungeon = {
 		reference = "gfx/interface/illustrations/event_scenes/fp2_prison.dds"
 		environment = "environment_event_fp2_prison"
 		ambience = "event:/DLC/FP2/SFX/Events/prison"
+	}
+	background = { # 汉晋：东亚
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char.location ?= {
+					OR = {
+						culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+						steppe_building_gfx_use_east_asian_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				location ?= {
+					OR = {
+						culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+						steppe_building_gfx_use_east_asian_trigger = yes
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/hd_dungeon_han.dds"
+		environment = "environment_event_dungeon"
+		ambience = "event:/SFX/Events/Backgrounds/dungeon"
 	}
 	background = {	#Fallback
 		reference = "gfx/interface/illustrations/event_scenes/dungeon.dds"
@@ -5550,6 +5598,30 @@ gallows = {
 		reference = "gfx/interface/illustrations/event_scenes/mpo_campfire_steppe.dds"
 		environment = "environment_mpo_campfire_steppe"
 		ambience = "event:/DLC/CE2/Events/Event_Images/mpo_campfire_steppe"
+	}
+	background = { # 汉晋：东亚
+		trigger = {
+			trigger_if = {
+				limit = { exists = scope:bg_override_char }
+				scope:bg_override_char.location ?= {
+					OR = {
+						culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+						steppe_building_gfx_use_east_asian_trigger = yes
+					}
+				}
+			}
+			trigger_else = {
+				location ?= {
+					OR = {
+						culture ?= { has_graphical_east_asia_culture_group_trigger = yes }
+						steppe_building_gfx_use_east_asian_trigger = yes
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/event_scenes/hd_gallows_han.dds"
+		environment = "environment_event_gallows"
+		ambience = "event:/SFX/Events/Backgrounds/gallows_execution_platform"
 	}
 	background = {
 		reference = "gfx/interface/illustrations/event_scenes/gallows.dds"

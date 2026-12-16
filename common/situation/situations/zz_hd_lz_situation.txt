@@ -23,10 +23,10 @@ hd_lz_liangzhou = {
 	is_unique = yes
 	keep_full_history = yes
 	map_mode = participant_groups_inside_realm
-	illustration = "gfx/interface/illustrations/event_scenes/ep3_constantinople_riot.dds"	# 美术后换
+	illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_xianggong.dds"
 
 	icon = {
-		reference = "gfx/interface/icons/situation_types/guelph_ghibelline.dds"	# 美术后换
+		reference = "gfx/interface/icons/situation_types/hd_lz_liangzhou.dds"
 	}
 
 	##################################################
@@ -34,7 +34,7 @@ hd_lz_liangzhou = {
 	##################################################
 	sub_regions = {
 		hd_lz_core = {
-			icon = "gfx/interface/icons/situation_types/guelph_ghibelline.dds"
+			icon = "gfx/interface/icons/situation_types/hd_lz_liangzhou.dds"
 			map_color = { 0.7 0.55 0.3 }
 			geographical_regions = { hd_rb_hexi_longyou_region }
 			center_province = 1564	# 姑臧（武威郡治，凉州州治）
@@ -120,7 +120,7 @@ hd_lz_liangzhou = {
 	##################################################
 	participant_groups = {
 		hd_lz_hu_leader = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/ghibelline_leader_group.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_hu_leader_group.dds"
 			map_color = { 200 90 30 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -135,7 +135,7 @@ hd_lz_liangzhou = {
 			}
 		}
 		hd_lz_han_leader = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_leader_group.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_han_leader_group.dds"
 			map_color = { 150 30 30 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -150,7 +150,7 @@ hd_lz_liangzhou = {
 			}
 		}
 		hd_lz_court = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/outsider_group.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_court_group.dds"
 			map_color = { 220 180 60 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -164,7 +164,7 @@ hd_lz_liangzhou = {
 			}
 		}
 		hd_lz_neifu = {
-			icon = "gfx/interface/icons/flat_icons/election_preference_over_my_candidate.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_neifu_group.dds"
 			map_color = { 120 160 90 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -174,7 +174,7 @@ hd_lz_liangzhou = {
 			}
 		}
 		hd_lz_hu_warlord = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/ghibelline_member_group.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_hu_warlord_group.dds"
 			map_color = { 240 150 60 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -188,7 +188,7 @@ hd_lz_liangzhou = {
 			}
 		}
 		hd_lz_han_warlord = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_member_group.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_han_warlord_group.dds"
 			map_color = { 200 70 70 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -213,8 +213,8 @@ hd_lz_liangzhou = {
 	phases = {
 		# 前奏一：羌胡杂处 → 吏民侵渔（40 点）
 		hd_lz_zachu = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_in_nomine_domini.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/pam_cathedral_construction.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_zachu.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_zachu.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_zachu }
 			}
@@ -224,7 +224,7 @@ hd_lz_liangzhou = {
 			}
 			modifier_sets = {
 				hd_lz_zachu_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_in_nomine_domini.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_zachu.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain_is_half = yes
@@ -264,8 +264,8 @@ hd_lz_liangzhou = {
 		}
 		# 前奏二：吏民侵渔 → 边衅将开（75 点）
 		hd_lz_qinyu = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_dictatus_papae.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/pam_gothic_cathedral_interior.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_qinyu.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_qinyu.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_qinyu }
 			}
@@ -275,7 +275,7 @@ hd_lz_liangzhou = {
 			}
 			modifier_sets = {
 				hd_lz_qinyu_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_dictatus_papae.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_qinyu.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain_is_half = yes
@@ -315,8 +315,8 @@ hd_lz_liangzhou = {
 		}
 		# 前奏三：边衅将开 → 胡汉相攻（75 点）；或由领袖抉择进入羁縻相安（第三期决议）
 		hd_lz_bianxin = {
-			icon = "gfx/interface/icons/situation_types/guelph_ghibelline.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/ep3_constantinople_riot.dds"
+			icon = "gfx/interface/icons/situation_types/hd_lz_liangzhou.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_xianggong.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_bianxin }
 			}
@@ -326,7 +326,7 @@ hd_lz_liangzhou = {
 			}
 			modifier_sets = {
 				hd_lz_bianxin_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_dictatus_papae.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_qinyu.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain_is_half = yes
@@ -367,8 +367,8 @@ hd_lz_liangzhou = {
 		}
 		# 主循环：胡汉相攻（战争阶段）
 		hd_lz_xianggong = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_agitation.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/ep3_constantinople_riot.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_xianggong.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_xianggong.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_xianggong }
 				hd_lz_phase_years_reset_effect = { RESET_AGITATION = no }	# 第二期
@@ -378,7 +378,7 @@ hd_lz_liangzhou = {
 			}
 			modifier_sets = {
 				hd_lz_military_effects = {
-					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_military.dds"
 					all = {
 						parameters = {
 							hd_lz_cheaper_wars_against_opposite_side = yes	# 宣战花费降低：只声明，CB 未接
@@ -398,7 +398,7 @@ hd_lz_liangzhou = {
 					}
 				}
 				hd_lz_xianggong_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_agitation.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_xianggong.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain_is_double = yes
@@ -414,8 +414,8 @@ hd_lz_liangzhou = {
 		}
 		# 主循环：汉人占优
 		hd_lz_han_advantage = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_advantage.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/pam_gothic_cathedral_interior.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_han_advantage.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_han.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_han_advantage }
 				hd_lz_phase_years_reset_effect = { RESET_AGITATION = no }	# 第二期
@@ -425,7 +425,7 @@ hd_lz_liangzhou = {
 			}
 			modifier_sets = {
 				hd_lz_military_effects = {
-					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_military.dds"
 					hd_lz_hu_leader = {
 						parameters = {
 							hd_lz_cheaper_wars_against_han = yes	# 只声明，CB 未接
@@ -469,7 +469,7 @@ hd_lz_liangzhou = {
 					}
 				}
 				hd_lz_han_advantage_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_guelph_advantage.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_han.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain_is_double = yes
@@ -485,8 +485,8 @@ hd_lz_liangzhou = {
 		}
 		# 主循环：胡人占优
 		hd_lz_hu_advantage = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/ghibelline_advantage.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/throneroom_west.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_hu_advantage.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_hu.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_hu_advantage }
 				hd_lz_phase_years_reset_effect = { RESET_AGITATION = no }	# 第二期
@@ -496,7 +496,7 @@ hd_lz_liangzhou = {
 			}
 			modifier_sets = {
 				hd_lz_military_effects = {
-					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_military.dds"
 					hd_lz_han_leader = {
 						parameters = {
 							hd_lz_cheaper_wars_against_hu = yes	# 只声明，CB 未接
@@ -556,7 +556,7 @@ hd_lz_liangzhou = {
 					}
 				}
 				hd_lz_hu_advantage_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_ghibelline_advantage.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_hu.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain_is_double = yes
@@ -572,8 +572,8 @@ hd_lz_liangzhou = {
 		}
 		# 主循环：羁縻相安（和平阶段）→ 胡汉相攻（15 点）
 		hd_lz_xiangan = {
-			icon = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_repose.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/gdp_italian_market.dds"
+			icon = "gfx/interface/icons/situations/hd_lz/hd_lz_xiangan.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_lz_bg_xiangan.dds"
 			on_start = {
 				hd_lz_phase_entry_effect = { PHASE = hd_lz_xiangan }
 				hd_lz_phase_years_reset_effect = { RESET_AGITATION = yes }	# 第二期
@@ -594,7 +594,7 @@ hd_lz_liangzhou = {
 					}
 				}
 				hd_lz_xiangan_effects = {
-					icon = "gfx/interface/icons/situations/guelph_ghibelline/situation_modifier_repose.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_lz_xiangan.dds"
 					all = {
 						parameters = {
 							hd_lz_involvement_gain = yes

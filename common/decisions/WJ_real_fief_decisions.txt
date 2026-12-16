@@ -1,5 +1,5 @@
 ﻿WJ_rf_expand_decision = {
- picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+ picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_tingyi.dds" }
  desc = WJ_rf_expand_decision_desc selection_tooltip = WJ_rf_expand_decision_tooltip confirm_text = WJ_rf_expand_decision_confirm
  is_shown = { NOT = { top_liege = title:h_china.holder }
   is_ai = no WJ_rf_has_fief = yes NOT = { this = top_liege }
@@ -14,7 +14,7 @@
 }
 
 WJ_rf_return_ducal_decision = {
- picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+ picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_tingyi.dds" }
  desc = WJ_rf_return_ducal_desc
  selection_tooltip = WJ_rf_return_ducal_tooltip
  confirm_text = WJ_rf_return_ducal_confirm

@@ -157,7 +157,7 @@ hd_fb_declare_rival_interaction = {
 hd_fb_make_peace_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_diplomacy
-	icon = alliance
+	icon = hd_mengyue
 	desc = hd_fb_make_peace_interaction_desc
 	cooldown_against_recipient = { years = 2 }
 

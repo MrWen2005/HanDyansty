@@ -10,7 +10,7 @@
 	answer_accept_key = hd_adv_offer_laamp_INVASION_SPONSORSHIP_ACCEPT
 	answer_reject_key = hd_adv_offer_laamp_INVASION_SPONSORSHIP_REJECT
 
-	icon = request_invasion_sponsorship_interaction
+	icon = hd_zizhu
 	desc = hd_adv_offer_laamp_invasion_sponsorship_interaction_desc
 
 	is_shown = {
@@ -598,7 +598,7 @@
 
 hd_adv_challenge_for_dominance_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_combat
+	icon = hd_yuanzheng
 	interface_priority = 30
 	common_interaction = yes
 	category = interaction_category_hostile
@@ -2144,7 +2144,7 @@ hd_adv_offer_laamp_legitimist_support = {
 
 	greeting = positive
 
-	icon = request_invasion_sponsorship_interaction
+	icon = hd_zizhu
 	desc = hd_adv_offer_laamp_legitimist_support_interaction_desc
 
 	notification_text = {
@@ -2436,7 +2436,7 @@ hd_adv_offer_laamp_legitimist_support = {
 }
 
 hd_adv_offer_to_merge_camps = {
-	icon = icon_ally
+	icon = hd_heying
 	desc = hd_adv_offer_to_merge_camps_desc
     greeting = positive
 	interface_priority = 100

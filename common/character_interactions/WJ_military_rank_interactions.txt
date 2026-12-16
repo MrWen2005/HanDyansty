@@ -1,5 +1,5 @@
 ﻿WJ_mr_propose = {
- category = interaction_category_vassal icon = icon_soldier_survivor filter_tags = { wj_district_management } use_diplomatic_range = no desc = WJ_mr_propose_desc greeting = positive
+ category = interaction_category_vassal icon = hd_shizu filter_tags = { wj_district_management } use_diplomatic_range = no desc = WJ_mr_propose_desc greeting = positive
  auto_accept = { custom_description = { text = WJ_mr_prepare_accept always = yes } }
  is_available = { WJ_mr_grant_authority = yes }
  is_shown = { WJ_mr_can_propose = yes }
@@ -17,7 +17,7 @@
  ai_will_do = { base = 60 modifier = { add = 20 scope:recipient = { NOT = { WJ_mr_has_rank = yes } } } modifier = { add = 20 scope:recipient = { has_trait = WJ_mingshi_trait has_trait_xp = { trait = WJ_mingshi_trait track = jungong value >= 50 } } } }
 }
 WJ_mr_request = {
- category = interaction_category_vassal icon = icon_soldier_survivor filter_tags = { wj_district_management } use_diplomatic_range = no desc = WJ_mr_request_desc greeting = positive
+ category = interaction_category_vassal icon = hd_shizu filter_tags = { wj_district_management } use_diplomatic_range = no desc = WJ_mr_request_desc greeting = positive
  auto_accept = { custom_description = { text = WJ_mr_prepare_accept always = yes } }
  is_available = { is_independent_ruler = no WJ_mr_eligible = yes }
  is_shown = { WJ_mr_can_request = yes }
@@ -38,7 +38,7 @@ WJ_mr_request = {
 }
 # Native confirmation AFTER choosing the requested title. Hidden from right-click.
 WJ_mr_submit = {
- category = interaction_category_vassal icon = icon_soldier_survivor filter_tags = { wj_district_management } use_diplomatic_range = no hidden = yes desc = WJ_mr_submit_desc secondary_scopes_optional = no
+ category = interaction_category_vassal icon = hd_shizu filter_tags = { wj_district_management } use_diplomatic_range = no hidden = yes desc = WJ_mr_submit_desc secondary_scopes_optional = no
  auto_accept = { scope:recipient = { is_ai = no } }
  ai_maybe = no popup_on_receive = no
  is_shown = { exists = scope:secondary_recipient scope:secondary_recipient = { WJ_mr_pending_valid = yes var:WJ_mr_asker = scope:actor var:WJ_mr_reviewer = scope:recipient } }
@@ -63,7 +63,7 @@ WJ_mr_submit = {
 }
 
 WJ_mr_external_self = {
- category = interaction_category_vassal icon = icon_soldier_survivor use_diplomatic_range = no common_interaction = yes
+ category = interaction_category_vassal icon = hd_shizu use_diplomatic_range = no common_interaction = yes
  desc = WJ_mr_external_self_desc greeting = positive send_name = WJ_mr_external_prepare_send
  options_heading = WJ_mr_external_options send_options_exclusive = no
  ai_maybe = no can_send_despite_rejection = no
@@ -120,7 +120,7 @@ WJ_mr_external_self = {
 }
 
 WJ_mr_external_other = {
- category = interaction_category_vassal icon = icon_soldier_survivor use_diplomatic_range = no common_interaction = yes
+ category = interaction_category_vassal icon = hd_shizu use_diplomatic_range = no common_interaction = yes
  desc = WJ_mr_external_other_desc greeting = positive send_name = WJ_mr_external_prepare_send
  options_heading = WJ_mr_external_options send_options_exclusive = no
  ai_maybe = no can_send_despite_rejection = no

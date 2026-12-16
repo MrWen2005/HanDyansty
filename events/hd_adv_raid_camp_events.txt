@@ -637,7 +637,7 @@ hd_adv_raid_camp_events.8033 = {
 		animation = prisonhouse
 		override_imprisonment_visuals = yes
 	}
-	override_background = { reference = ep3_camp }
+	override_background = { reference = hd_camp_day }
 
 	immediate = {
 		play_music_cue = "mx_cue_murder"
@@ -804,7 +804,7 @@ hd_adv_raid_camp_events.8034 = {
 		trigger = {
 			NOT = { exists = scope:scheme_successful }
 		}
-		reference = ep3_campfire
+		reference = hd_camp_night
 		#reference = ep3_camp
 	}
 
@@ -1004,7 +1004,7 @@ hd_adv_raid_camp_events.8035 = {
 	}
 
 	right_portrait = scope:target
-	override_background = { reference = ep3_military_tent }
+	override_background = { reference = hd_camp_tent }
 
 	trigger = {
 		scope:scheme.scheme_target_character = {

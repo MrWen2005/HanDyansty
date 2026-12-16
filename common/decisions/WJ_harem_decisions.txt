@@ -1,5 +1,5 @@
 ﻿SanGong_XuanXiu_decisions = {
- picture = { reference = "gfx/interface/illustrations/decisions/decision_physician.dds" }
+ picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_caixuan.dds" }
  desc = WJ_harem_selection_decision_desc selection_tooltip = WJ_harem_selection_decision_desc confirm_text = WJ_harem_selection_confirm
  is_shown = { WJ_inner_emperor_trigger = yes }
  is_valid = { age >= 18 is_imprisoned = no not_involved_activity_trigger = yes primary_spouse ?= { has_trait = SanGong_GongWei_1 } } # 无正妻时按不满足处理，不再报错
@@ -13,7 +13,7 @@
  ai_check_interval = 36 ai_will_do = { base = 0 }
 }
 SanGong_FaSongXiuNV_decisions = {
- picture = { reference = "gfx/interface/illustrations/decisions/decision_physician.dds" }
+ picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_caixuan.dds" }
  desc = WJ_harem_release_desc selection_tooltip = WJ_harem_release_desc confirm_text = WJ_harem_release_confirm
  is_shown = { WJ_inner_emperor_trigger = yes any_courtier = { has_trait = WJ_harem_cainv age >= 25 NOT = { is_consort_of = root } } }
  cooldown = { years = 1 }

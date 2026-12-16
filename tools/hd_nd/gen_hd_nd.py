@@ -178,7 +178,7 @@ def classify(c, x):
 
 TYPES = {
     #  类型: (中文, 地图色, 预警插图, 冲击插图, 地图特效, 大工程兜底插图, 饥荒掷骰(重,中) 或 None)
-    'bushfire': ('野火', '{ 1 0.45 0.1 }', 'forest.dds', 'raid_burning.dds', 'drought', 'raid_burning.dds', (40, 15)),
+    'bushfire': ('野火', '{ 1 0.45 0.1 }', 'forest.dds', 'hd_bushfire_village.dds', 'drought', 'hd_bushfire_village.dds', (40, 15)),
     'landslide': ('山崩', '{ 0.6 0.4 0.2 }', 'mountains.dds', 'mountains.dds', 'drought', 'mountains.dds', None),
     'snowstorm': ('雪灾', '{ 0.75 0.9 1 }', 'bp3_steppe_winter.dds', 'bp3_steppe_winter.dds', 'snow',
                   'bp3_plains_winter.dds', (40, 15)),
@@ -254,6 +254,8 @@ def gen_great_projects():
         s = must_sub(r'^great_project_earthquake = \{', 'great_project_%s = {\t# %s重建' % (t, zh), s, expect=1)
         s = must_sub(r'reference = @disaster_relief_generic_earthquake',
                      'reference = "gfx/interface/illustrations/event_scenes/%s"' % gp_illu, s, expect=1)
+        s = must_sub(r'(?s)\ticon = \{\n\t\ttrigger = \{.*?\n\t\}\n\ticon = \{\n\t\treference = @icon_generic_great_project\n\t\}',
+                     '\ticon = {\n\t\treference = "gfx/interface/icons/great_projects/great_project_%s.dds"\n\t}' % t, s, expect=1)
         s = must_sub(r'desc = great_project_type_great_project_earthquake',
                      'desc = great_project_type_great_project_%s' % t, s, expect=1)
         s = must_sub(r'tgp_natural_disaster_great_project_trigger = \{ TYPE = earthquake \}',

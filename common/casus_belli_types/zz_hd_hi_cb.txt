@@ -1,7 +1,7 @@
 ﻿# 历史入侵宣战理由（见 docs/历史入侵_设计草案.md）。只由脚本发起（valid_to_start = no）。
 # 目标为当前阶段的一个公爵领；胜利夺取守方在本阶段全部公爵领内的伯爵领（玩家封臣豁免，照 hd_wuhu_chanyu_cb）。
 hd_hi_invasion_cb = {
-	icon = invasion
+	icon = hd_invasion
 	group = event
 
 	allowed_for_character = { always = yes }

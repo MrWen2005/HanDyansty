@@ -18,7 +18,7 @@
 # 守方为胡人时计入催化剂"沦陷区汉人起义"，失败计入"起义或北还失败"
 ############################
 hd_yiguan_uprising_cb = {
-	icon = peasant_war
+	icon = hd_peasant_war
 	group = civil_war
 	combine_into_one = no
 	should_show_war_goal_subview = yes
@@ -420,7 +420,7 @@ hd_yiguan_beifa_cb = {
 # 花威望 75（只对玩家计）。胜利夺取守方体系在该郡北方区域内的县，威望 +中、王朝威望 +中，王师北定，免费补一次招集流民
 ############################
 hd_yiguan_taohu_cb = {
-	icon = duchy_conquest_cb
+	icon = hd_duchy_conquest
 	group = celestial
 
 	combine_into_one = yes
@@ -669,7 +669,7 @@ hd_yiguan_taohu_cb = {
 # 攻方无军即判负（landless_attacker_needs_armies = yes）：调用方须在 start_war 后同一效果内立即生成部队
 ############################
 hd_yiguan_beihuan_cb = {
-	icon = laamp_invasion
+	icon = hd_beihuan
 	group = event
 
 	combine_into_one = yes
@@ -870,7 +870,7 @@ hd_yiguan_beihuan_cb = {
 # 界面不显示：allowed_for_character = { always = no }（脚本宣战不查，先例原版 05_fp3_wars.txt:419）
 ############################
 hd_yiguan_qiyi_cb = {
-	icon = independence_faction_war
+	icon = hd_independence
 	group = independence
 	ai = no
 	target_top_liege_if_outside_realm = no

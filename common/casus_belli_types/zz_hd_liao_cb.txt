@@ -2,7 +2,7 @@
 # 目标固定为 k_uuii_yizhou，夺取守方在 hd_liao_target_region 内的土地；胜利后执行 hd_liao_migration_effect。
 
 hd_liao_migration_cb = {
-	icon = invasion
+	icon = hd_invasion
 	group = invasion	# 改成 event 组会让宣战理由不可见（原版注释）
 	ai = no			# AI 由年度脉冲脚本宣战
 

@@ -8,7 +8,7 @@
 ############################################################
 hd_lz_p3_zhaofu_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = recruit_partisan_guelph_interaction
+	icon = hd_zhaofu
 	category = interaction_category_situation
 	common_interaction = yes
 
@@ -235,7 +235,7 @@ hd_lz_p3_lalong_interaction = {
 		trigger = { scope:actor = { hd_lz_is_han_side_trigger = yes } }
 		reference = recruit_partisan_guelph_interaction
 	}
-	icon = recruit_partisan_ghibelline_interaction
+	icon = hd_lalong
 	category = interaction_category_situation
 	common_interaction = yes
 
@@ -500,7 +500,7 @@ hd_lz_p3_lalong_interaction = {
 ############################################################
 hd_lz_p3_qiuyuan_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = recruit_partisan_guelph_interaction
+	icon = hd_zhaofu
 	category = interaction_category_situation
 	common_interaction = yes
 

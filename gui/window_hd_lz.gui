@@ -8,7 +8,7 @@
 #     → hd_lz_zachu/hd_lz_qinyu/hd_lz_bianxin/hd_lz_xiangan/hd_lz_xianggong/hd_lz_han_advantage/hd_lz_hu_advantage；
 #   脚本值、决议、界面变量、类型名、文字键一律换成 hd_lz_ 前缀（对照表见 common/script_values/zz_hd_lz_values.txt 文件头）。
 # 删去：两块「妥协」互动（草案已否决妥协结局）、两个「招揽流亡者」互动按钮（第三期「拉拢」再接）。
-# 贴图：仍引用原版 gfx/interface/window_guelph_ghibelline/ 与 icons/situations/guelph_ghibelline/，美术后换。
+# 贴图：gfx/interface/window_hd_lz/ 与 icons/situations/hd_lz/。
 # 左侧（原归尔甫派）= 汉方，右侧（原吉伯林派）= 胡方。
 window = {
 	name = "window_hd_lz"
@@ -137,7 +137,7 @@ window = {
 						}
 
 						background = {
-							texture = "gfx/interface/window_guelph_ghibelline/ghibelline_pattern.dds"
+							texture = "gfx/interface/window_hd_lz/hd_lz_hu_pattern.dds"
 							margin = { 0 12 }
 
 							texture_density = 5
@@ -205,7 +205,7 @@ window = {
 						}
 
 						background = {
-							texture = "gfx/interface/window_guelph_ghibelline/guelph_pattern.dds"
+							texture = "gfx/interface/window_hd_lz/hd_lz_han_pattern.dds"
 							margin = { 0 12 }
 							texture_density = 5
 							spriteType = Corneredtiled
@@ -256,10 +256,10 @@ window = {
 								text = "hd_lz_han_concept"
 							}
 							blockoverride "group_icon" {
-								texture = "gfx/interface/icons/situations/guelph_ghibelline/guelph_icon.dds"
+								texture = "gfx/interface/window_hd_lz/hd_lz_han_icon.dds"
 							}
 							blockoverride "group_banner_texture" {
-								texture = "gfx/interface/window_guelph_ghibelline/group_banner.dds"
+								texture = "gfx/interface/window_hd_lz/group_banner.dds"
 								color = { 0.4 0.5 0.6 1}
 							}
 						}
@@ -274,10 +274,10 @@ window = {
 								text = "hd_lz_hu_concept"
 							}
 							blockoverride "group_icon" {
-								texture = "gfx/interface/icons/situations/guelph_ghibelline/ghibelline_icon.dds"
+								texture = "gfx/interface/window_hd_lz/hd_lz_hu_icon.dds"
 							}
 							blockoverride "group_banner_texture" {
-								texture = "gfx/interface/window_guelph_ghibelline/group_banner.dds"
+								texture = "gfx/interface/window_hd_lz/group_banner.dds"
 								color = { 0.65 0.55 0.4 1}
 							}
 						}
@@ -526,7 +526,7 @@ window = {
 							visible = "[Not( SituationWindow.GetSelectedFuturePhaseType.IsValid )]"
 
 							background = {
-								texture = "gfx/interface/window_guelph_ghibelline/phase_banner.dds"
+								texture = "gfx/interface/window_hd_lz/phase_banner.dds"
 							}
 
 							vbox = {
@@ -693,7 +693,7 @@ window = {
 						icon = {
 							size = { 132 25 }
 							position = { 58 15 }
-							texture = "gfx/interface/window_guelph_ghibelline/guelph_wall.dds"
+							texture = "gfx/interface/window_hd_lz/hd_lz_han_wall.dds"
 						}
 
 						hd_lz_group_score = {
@@ -716,7 +716,7 @@ window = {
 							size = { 132 25 }
 							position = { -58 15 }
 							parentanchor = right
-							texture = "gfx/interface/window_guelph_ghibelline/ghibelline_wall.dds"
+							texture = "gfx/interface/window_hd_lz/hd_lz_hu_wall.dds"
 						}
 
 						icon = {
@@ -1168,7 +1168,7 @@ window = {
 											icon = {
 												size = { 30 30 }
 												parentanchor = center
-												texture = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_repose.dds"
+												texture = "gfx/interface/icons/situations/hd_lz/hd_lz_xiangan.dds"
 											}
 										}
 
@@ -1189,7 +1189,7 @@ window = {
 											icon = {
 												size = { 38 38 }
 												parentanchor = center
-												texture = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_agitation.dds"
+												texture = "gfx/interface/icons/situations/hd_lz/hd_lz_xianggong.dds"
 											}
 										}
 
@@ -1378,7 +1378,7 @@ window = {
 											icon = {
 												size = { 30 30 }
 												parentanchor = center
-												texture = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_in_nomine_domini.dds"
+												texture = "gfx/interface/icons/situations/hd_lz/hd_lz_zachu.dds"
 											}
 										}
 
@@ -1399,7 +1399,7 @@ window = {
 											icon = {
 												size = { 38 38 }
 												parentanchor = center
-												texture = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_dictatus_papae.dds"
+												texture = "gfx/interface/icons/situations/hd_lz/hd_lz_qinyu.dds"
 											}
 										}
 									}
@@ -1500,7 +1500,7 @@ window = {
 											icon = {
 												size = { 30 30 }
 												parentanchor = center
-												texture = "gfx/interface/icons/situations/guelph_ghibelline/guelph_ghibelline_dictatus_papae.dds"
+												texture = "gfx/interface/icons/situations/hd_lz/hd_lz_qinyu.dds"
 											}
 										}
 
@@ -1521,7 +1521,7 @@ window = {
 											icon = {
 												size = { 38 38 }
 												parentanchor = center
-												texture = "gfx/interface/icons/situation_types/guelph_ghibelline.dds"
+												texture = "gfx/interface/icons/situation_types/hd_lz_liangzhou.dds"
 											}
 										}
 									}

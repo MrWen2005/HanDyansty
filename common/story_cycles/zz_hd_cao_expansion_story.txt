@@ -2,7 +2,8 @@
 # its native timer; there is no chain of orphaned delayed pulse events.
 hd_story_cao_expansion = {
 	visible = yes
-	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds" }
+	icon = { trigger = { always = yes } reference = "gfx/interface/icons/story_cycles/story_icon_hd_jiangshuai.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/hd_story_bg_jiangshuai.dds" }
 	on_setup = {
 		set_variable = { name = hd_cao_expansion_story_region value = story_owner.var:hd_cao_expansion_region }
 	}

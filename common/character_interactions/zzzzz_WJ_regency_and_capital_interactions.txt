@@ -631,7 +631,7 @@ declare_me_regent_interaction = {
 WJ_grant_capital_titles_interaction = {
  use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
  is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
- category = interaction_category_vassal icon = grant_governorship
+ category = interaction_category_vassal icon = hd_baoju
  is_shown = { always = no } is_available = { always = no }
  ai_will_do = { base = 0 }
 }

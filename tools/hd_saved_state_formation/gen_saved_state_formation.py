@@ -158,7 +158,7 @@ def gen():
         HEADER.rstrip('\n'),
         '# 原 12 个 hd_form_saved_k_*_decision 合为一个决议，照原版 recruit_court_position_decision 的子选项写法。',
         DEC + ' = {',
-        I + 'picture = { reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds" }',
+        I + 'picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_tingyi.dds" }',
         I + 'title = ' + DEC,
         I + 'desc = %s_desc' % DEC,
         I + 'selection_tooltip = %s_tooltip' % DEC,

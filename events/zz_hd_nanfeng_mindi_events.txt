@@ -232,7 +232,7 @@ hd_nanfeng.1304 = {
 		}
 	}
 	theme = stewardship
-	override_background = { reference = gdp_carpentry_workshop }
+	override_background = { reference = hd_shipyard_han }
 	left_portrait = { character = root animation = shock }
 	trigger = {
 		OR = {
@@ -295,7 +295,7 @@ hd_nanfeng.1305 = {
 	title = hd_nanfeng.1305.t
 	desc = hd_nanfeng.1305.desc
 	theme = learning
-	override_background = { reference = tgp_village_sea }
+	override_background = { reference = hd_jiangnan_village }
 	left_portrait = { character = root animation = interested }
 	trigger = {
 		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1305 }
@@ -543,7 +543,7 @@ hd_nanfeng.1309 = {
 	title = hd_nanfeng.1309.t
 	desc = hd_nanfeng.1309.desc
 	theme = stewardship
-	override_background = { reference = gdp_smithy_workshop }
+	override_background = { reference = hd_smithy_han }
 	left_portrait = { character = root animation = interested }
 	trigger = {
 		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1309 }

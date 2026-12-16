@@ -486,7 +486,7 @@ def gen_decisions():
     w('common/decisions/zz_hd_bk_artifacts_decisions.txt', HEADER + '''# 注解《孙子》：曹操专属；军事 >20、王国级以上、年过五十。AI 必点。
 hd_bk_sunzi_luejie_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds"
+		reference = "gfx/interface/illustrations/decisions/hd_dec_sunzi.dds"
 	}
 	title = hd_bk_sunzi_luejie_decision
 	desc = hd_bk_sunzi_luejie_decision_desc
@@ -515,7 +515,7 @@ hd_bk_sunzi_luejie_decision = {
 # 练习五禽戏：装备《五禽戏》后可用，五年一次
 hd_bk_wuqinxi_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_physician.dds"
+		reference = "gfx/interface/illustrations/decisions/hd_dec_yangsheng.dds"
 	}
 	title = hd_bk_wuqinxi_decision
 	desc = hd_bk_wuqinxi_decision_desc

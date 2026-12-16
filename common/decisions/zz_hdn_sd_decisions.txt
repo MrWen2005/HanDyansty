@@ -10,7 +10,7 @@
 
 # 北伐襄樊：荆州之主（蜀主封臣）
 hdn_sd_xiangfan_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_gongcheng.dds" }
 	title = hdn_sd_xiangfan_decision
 	desc = hdn_sd_xiangfan_decision_desc
 	selection_tooltip = hdn_sd_xiangfan_decision_tooltip
@@ -81,7 +81,7 @@ hdn_sd_xiangfan_decision = {
 
 # 袭取荆州：吴主
 hdn_sd_baiyi_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_shuishi.dds" }
 	title = hdn_sd_baiyi_decision
 	desc = hdn_sd_baiyi_decision_desc
 	selection_tooltip = hdn_sd_baiyi_decision_tooltip
@@ -155,7 +155,7 @@ hdn_sd_baiyi_decision = {
 
 # 东征复荆州：蜀主。关羽脱身而荆州已失时才有（关羽死于吴时沿用现有夷陵入口）
 hdn_sd_yiling_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_chuzheng.dds" }
 	title = hdn_sd_yiling_decision
 	desc = hdn_sd_yiling_decision_desc
 	selection_tooltip = hdn_sd_yiling_decision_tooltip
@@ -223,7 +223,7 @@ hdn_sd_yiling_decision = {
 
 # 出师北伐：蜀主，或蜀主是电脑时的首辅、丞相。按状态接现有第一至第五次北伐
 hdn_sd_beifa_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_chuzheng.dds" }
 	title = hdn_sd_beifa_decision
 	desc = hdn_sd_beifa_decision_desc
 	selection_tooltip = hdn_sd_beifa_decision_tooltip
@@ -293,7 +293,7 @@ hdn_sd_beifa_decision = {
 
 # 平定南中：蜀主，或蜀主是电脑时的首辅、丞相。南中叛首独立时，接现有南征（每个叛首一场）
 hdn_sd_nanzheng_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_chuzheng.dds" }
 	title = hdn_sd_nanzheng_decision
 	desc = hdn_sd_nanzheng_decision_desc
 	selection_tooltip = hdn_sd_nanzheng_decision_tooltip
@@ -349,7 +349,7 @@ hdn_sd_nanzheng_decision = {
 
 # 遣使修好：蜀主，或蜀主是电脑时的首辅、丞相 → 吴蜀复盟（魏蜀块实装前不显示）
 hdn_sd_wushu_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_shijie.dds" }
 	title = hdn_sd_wushu_decision
 	desc = hdn_sd_wushu_decision_desc
 	selection_tooltip = hdn_sd_wushu_decision_tooltip
@@ -421,7 +421,7 @@ hdn_sd_wushu_decision = {
 
 # 受禅：魏王兼权臣，嗣位满 240 天
 hdn_sd_shouchan_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_shanrang.dds" }
 	title = hdn_sd_shouchan_decision
 	desc = hdn_sd_shouchan_decision_desc
 	selection_tooltip = hdn_sd_shouchan_decision_tooltip
@@ -481,7 +481,7 @@ hdn_sd_shouchan_decision = {
 
 # 北伐中原：蜀汉持梁州或汉中的边将，或蜀主。脚本宣战（照开局出洮西：hd253_beifa_opening_cb），羌胡助战、粮尽退兵随理由自动排期
 hdn_sd_bf253_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_chuzheng.dds" }
 	title = hdn_sd_bf253_decision
 	desc = hdn_sd_bf253_decision_desc
 	selection_tooltip = hdn_sd_bf253_decision_tooltip
@@ -544,7 +544,7 @@ hdn_sd_bf253_decision = {
 
 # 废立：魏的权臣，任权臣满一年，有可立的曹氏宗室 → 现有废曹芳事件 hd253.0300
 hdn_sd_feifang_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_quanchen.dds" }
 	title = hdn_sd_feifang_decision
 	desc = hdn_sd_feifang_decision_desc
 	selection_tooltip = hdn_sd_feifang_decision_tooltip
@@ -601,7 +601,7 @@ hdn_sd_feifang_decision = {
 
 # 起兵讨司马：魏天子直属的州郡封臣，非司马氏 → 现有起兵效果 hd253_rebel_effect（要求独立理由），吴主可应援
 hdn_sd_qibing_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_qibing.dds" }
 	title = hdn_sd_qibing_decision
 	desc = hdn_sd_qibing_decision_desc
 	selection_tooltip = hdn_sd_qibing_decision_tooltip
@@ -680,7 +680,7 @@ hdn_sd_qibing_decision = {
 
 # 北伐淮南：吴的首辅 → 现有围新城写法（hd253_start_history_war_effect，攻合肥），可重复
 hdn_sd_huainan_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_chuzheng.dds" }
 	title = hdn_sd_huainan_decision
 	desc = hdn_sd_huainan_decision_desc
 	selection_tooltip = hdn_sd_huainan_decision_tooltip
@@ -736,7 +736,7 @@ hdn_sd_huainan_decision = {
 
 # 诛权臣·魏：天子（成年、被司马氏权臣架空） → 现有南阙之变（hd253_cao_mao_strike_effect）
 hdn_sd_zhuquan_wei_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_gongbian.dds" }
 	title = hdn_sd_zhuquan_wei_decision
 	desc = hdn_sd_zhuquan_wei_decision_desc
 	selection_tooltip = hdn_sd_zhuquan_wei_decision_tooltip
@@ -800,7 +800,7 @@ hdn_sd_zhuquan_wei_decision = {
 
 # 诛权臣·吴：吴主（成年、被首辅架空） → 孙綝废立第三拍（吴块实装前不显示）
 hdn_sd_zhuquan_wu_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_gongbian.dds" }
 	title = hdn_sd_zhuquan_wu_decision
 	desc = hdn_sd_zhuquan_wu_decision_desc
 	selection_tooltip = hdn_sd_zhuquan_wu_decision_tooltip
@@ -861,7 +861,7 @@ hdn_sd_zhuquan_wu_decision = {
 
 # 伐蜀：魏的权臣。253 链（含接力）走 hd253_fashu_decide_effect；263 开局走 hd263_s1_*。263 开局仍自动宣战，这条给 253 局和重试用
 hdn_sd_fashu_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_chuzheng.dds" }
 	title = hdn_sd_fashu_decision
 	desc = hdn_sd_fashu_decision_desc
 	selection_tooltip = hdn_sd_fashu_decision_tooltip
@@ -968,7 +968,7 @@ hdn_sd_fashu_decision = {
 
 # 据蜀自立：伐蜀将领中持益州或梁州、直属天子者 → hd263_rebel_effect（同玩家钟会起兵，二万）
 hdn_sd_jushu_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_qibing.dds" }
 	title = hdn_sd_jushu_decision
 	desc = hdn_sd_jushu_decision_desc
 	selection_tooltip = hdn_sd_jushu_decision_tooltip
@@ -1022,7 +1022,7 @@ hdn_sd_jushu_decision = {
 
 # 复汉：蜀汉降将（蜀亡前是汉帝直属封臣），蜀亡不满两年、旧蜀主在世 → hd263_rebel_effect（同姜维趁乱复汉，一万）
 hdn_sd_fuhan_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_qibing.dds" }
 	title = hdn_sd_fuhan_decision
 	desc = hdn_sd_fuhan_decision_desc
 	selection_tooltip = hdn_sd_fuhan_decision_tooltip
@@ -1079,7 +1079,7 @@ hdn_sd_fuhan_decision = {
 
 # 伐吴：天子，或天子的权臣 → 伐吴之议（晋块实装前不显示）
 hdn_sd_fawu_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_shuishi.dds" }
 	title = hdn_sd_fawu_decision
 	desc = hdn_sd_fawu_decision_desc
 	selection_tooltip = hdn_sd_fawu_decision_tooltip

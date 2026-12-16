@@ -62,7 +62,7 @@ WJ_mufu_move_5_interaction = {
 
 WJ_mufu_dismiss_interaction = {
  name = WJ_mufu_dismiss_label category = interaction_category_vassal
- icon = courtier_interaction filter_tags = { wj_mufu_management }
+ icon = hd_shuli filter_tags = { wj_mufu_management }
  common_interaction = yes interface_priority = 90 use_diplomatic_range = no
  needs_confirmation = { always = no } auto_accept = yes
  is_available = { has_variable = wj_mufu_view }
@@ -73,7 +73,7 @@ WJ_mufu_dismiss_interaction = {
 }
 WJ_mufu_resign_interaction = {
  name = WJ_mufu_resign_label category = interaction_category_vassal
- icon = courtier_interaction filter_tags = { wj_mufu_management }
+ icon = hd_shuli filter_tags = { wj_mufu_management }
  common_interaction = yes interface_priority = 90 use_diplomatic_range = no
  needs_confirmation = { always = no } auto_accept = yes
  is_available = { has_variable = wj_mufu_view }

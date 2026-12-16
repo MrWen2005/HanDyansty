@@ -5,7 +5,7 @@ natural_disaster_hd_famine = {
 
 	sub_regions = {
 		disaster_area = {
-			icon = "gfx/interface/icons/modifiers/county_modifier_prosperity_negative.dds"
+			icon = "gfx/interface/icons/situation_types/natural_disaster_hd_famine.dds"
 			map_color = { 0.85 0.65 0.2 }
 		}
 	}
@@ -52,7 +52,7 @@ natural_disaster_hd_famine = {
 		warning = {	# 歉收
 			max_duration = { days = 40 }
 			icon = "gfx/interface/icons/icon_event_effect.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/tgp_overflowing_river.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_famine_warning.dds"
 			future_phases = {
 				impact = {
 					takeover_type = duration
@@ -62,8 +62,8 @@ natural_disaster_hd_famine = {
 		}
 		impact = {	# 饥荒（歉收 40 + 饥荒 360 = 400 天）
 			max_duration = { days = 360 }
-			icon = "gfx/interface/icons/modifiers/county_modifier_prosperity_negative.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/tgp_overflowing_river.dds"
+			icon = "gfx/interface/icons/situation_types/natural_disaster_hd_famine.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_famine_impact.dds"
 			on_start = {
 				hd_famine_impact_effect = yes
 			}
@@ -76,7 +76,7 @@ natural_disaster_hd_famine = {
 		}
 		recovery = {	# 恢复
 			icon = "gfx/interface/icons/icon_great_project.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/tgp_overflowing_river.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/hd_famine_recovery.dds"
 			max_duration = { years = 15 }
 			modifier_sets = {
 				recovery_effects = {

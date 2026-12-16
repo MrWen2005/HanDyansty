@@ -17,23 +17,23 @@ hd_yiguan_nandu = {
 	sort_order = 5
 	is_unique = yes
 	map_mode = participant_groups
-	illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_opportunity_bg.dds"
+	illustration = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_taowang_bg.dds"
 
 	# 按阶段换图标（先例：原版 tgp_dynastic_cycle.txt:1935-1968）；末条无条件为兜底
 	icon = {
 		trigger = { situation_current_phase = hd_yiguan_phase_taowang }
-		reference = "gfx/interface/icons/struggle_types/struggle_iberia_phase_opportunity.dds"
+		reference = "gfx/interface/icons/situation_types/hd_yiguan_taowang.dds"
 	}
 	icon = {
 		trigger = { situation_current_phase = hd_yiguan_phase_chongtu }
-		reference = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds"
+		reference = "gfx/interface/icons/situation_types/hd_yiguan_chongtu.dds"
 	}
 	icon = {
 		trigger = { situation_current_phase = hd_yiguan_phase_tingzhi }
-		reference = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds"
+		reference = "gfx/interface/icons/situation_types/hd_yiguan_tingzhi.dds"
 	}
 	icon = {
-		reference = "gfx/interface/icons/struggle_types/struggle.dds"
+		reference = "gfx/interface/icons/situation_types/hd_yiguan_nandu.dds"
 	}
 
 	##################################################
@@ -41,8 +41,8 @@ hd_yiguan_nandu = {
 	##################################################
 	sub_regions = {
 		hd_yiguan_core = {
-			icon = "gfx/interface/icons/struggle_types/struggle.dds"
-			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_opportunity_bg.dds"
+			icon = "gfx/interface/icons/situation_types/hd_yiguan_nandu.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_taowang_bg.dds"
 			map_color = { 0.6 0.55 0.45 }
 			geographical_regions = { hd_yiguan_north_region hd_yiguan_south_region }
 			center_province = 787	# 洛阳
@@ -69,7 +69,7 @@ hd_yiguan_nandu = {
 	##################################################
 	participant_groups = {
 		hd_yiguan_grp_sinicized = {	# 1 汉化政权（必须在南方政权、沦陷区汉人之前：汉化混合文化也带华夏传承）
-			icon = "gfx/interface/icons/flat_icons/cultural_acceptance.dds"
+			icon = "gfx/interface/icons/flat_icons/hd_yiguan_grp_sinicized.dds"
 			map_color = { 0.6 0.4 0.8 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -78,7 +78,7 @@ hd_yiguan_nandu = {
 			}
 		}
 		hd_yiguan_grp_hu = {	# 2 胡人政权
-			icon = "gfx/interface/icons/flat_icons/yurt.dds"
+			icon = "gfx/interface/icons/flat_icons/hd_yiguan_grp_hu.dds"
 			map_color = { 0.75 0.25 0.2 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -87,7 +87,7 @@ hd_yiguan_nandu = {
 			}
 		}
 		hd_yiguan_grp_south = {	# 3 南方政权
-			icon = "gfx/interface/icons/flat_icons/royal_court.dds"
+			icon = "gfx/interface/icons/flat_icons/hd_yiguan_grp_south.dds"
 			map_color = { 0.25 0.5 0.85 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -96,7 +96,7 @@ hd_yiguan_nandu = {
 			}
 		}
 		hd_yiguan_grp_north_han = {	# 4 北方汉人
-			icon = "gfx/interface/icons/flat_icons/tower_construction.dds"
+			icon = "gfx/interface/icons/flat_icons/hd_yiguan_grp_north_han.dds"
 			map_color = { 0.9 0.7 0.25 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = no
@@ -105,7 +105,7 @@ hd_yiguan_nandu = {
 			}
 		}
 		hd_yiguan_grp_occupied = {	# 5 沦陷区汉人：伯爵级起的有地封臣 + 无地士族
-			icon = "gfx/interface/icons/flat_icons/migrate.dds"
+			icon = "gfx/interface/icons/flat_icons/hd_yiguan_grp_occupied.dds"
 			map_color = { 0.9 0.55 0.47 }
 			auto_add_rulers = yes
 			auto_add_landless_rulers = yes
@@ -124,9 +124,9 @@ hd_yiguan_nandu = {
 
 	phases = {
 		hd_yiguan_phase_taowang = {	# 逃亡
-			icon = "gfx/interface/icons/struggle_types/struggle_iberia_phase_opportunity.dds"
-			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_opportunity_bg.dds"
-			texture = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_opportunity_bg.dds"
+			icon = "gfx/interface/icons/situation_types/hd_yiguan_taowang.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_taowang_bg.dds"
+			texture = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_taowang_bg.dds"
 			parameters = {
 				hd_yiguan_beihuan_open = yes	# 起兵北还开放（非冲突期花费加倍）
 			}
@@ -167,7 +167,7 @@ hd_yiguan_nandu = {
 			}
 			modifier_sets = {
 				hd_yiguan_war_effects = {	# 军事
-					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_military.dds"
 					hd_yiguan_grp_hu = {
 						character_modifier = {
 							levy_size = 0.15
@@ -223,9 +223,9 @@ hd_yiguan_nandu = {
 		}
 
 		hd_yiguan_phase_chongtu = {	# 冲突
-			icon = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds"
-			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_hostility_bg.dds"
-			texture = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_hostility_bg.dds"
+			icon = "gfx/interface/icons/situation_types/hd_yiguan_chongtu.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_chongtu_bg.dds"
+			texture = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_chongtu_bg.dds"
 			parameters = {
 				hd_yiguan_beihuan_open = yes	# 起兵北还开放（冲突期原价）
 			}
@@ -268,7 +268,7 @@ hd_yiguan_nandu = {
 			}
 			modifier_sets = {
 				hd_yiguan_war_effects = {	# 军事
-					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					icon = "gfx/interface/icons/situations/hd_lz/situation_modifier_hd_military.dds"
 					hd_yiguan_grp_sinicized = {
 						character_modifier = {
 							levy_size = 0.05
@@ -315,9 +315,9 @@ hd_yiguan_nandu = {
 		}
 
 		hd_yiguan_phase_tingzhi = {	# 停滞（两个去向都不随时间推进）
-			icon = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds"
-			illustration = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_compromise_bg.dds"
-			texture = "gfx/interface/illustrations/struggle_backgrounds/struggle_iberia_phase_compromise_bg.dds"
+			icon = "gfx/interface/icons/situation_types/hd_yiguan_tingzhi.dds"
+			illustration = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_tingzhi_bg.dds"
+			texture = "gfx/interface/illustrations/struggle_backgrounds/hd_yiguan_phase_tingzhi_bg.dds"
 			parameters = {
 				hd_yiguan_beihuan_open = yes	# 起兵北还开放（非冲突期花费加倍）
 			}

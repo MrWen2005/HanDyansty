@@ -233,7 +233,7 @@ sot_divination_interaction = {
 sot_gift_writing_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = inspiration
+	icon = hd_zengwen
 	category = interaction_category_friendly
 	desc = sot_gift_writing_interaction_desc
 	cooldown = { years = 1 }
@@ -324,7 +324,7 @@ sot_gift_writing_interaction = {
 #################################
 sot_spar_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_combat
+	icon = hd_yuanzheng
 	category = interaction_category_friendly
 	desc = sot_spar_interaction_desc
 	cooldown = { years = 1 }
@@ -509,7 +509,7 @@ sot_advise_policy_interaction = {
 #################################
 sot_mediate_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = alliance
+	icon = hd_mengyue
 	category = interaction_category_diplomacy
 	desc = sot_mediate_interaction_desc
 	cooldown = { years = 2 }

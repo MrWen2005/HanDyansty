@@ -9,7 +9,7 @@
 hd_fb_act_pingji_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_hostile
-	icon = antagonistic
+	icon = hd_pingji
 	desc = {
 		desc = hd_fb_act_pingji_interaction_desc
 		desc = hd_fb_act_pingji_odds_desc
@@ -79,7 +79,7 @@ hd_fb_act_pingji_interaction = {
 hd_fb_act_baoju_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
 	category = interaction_category_friendly
-	icon = grant_governorship
+	icon = hd_baoju
 	desc = {
 		desc = hd_fb_act_baoju_interaction_desc
 		desc = hd_fb_act_ally_n_desc

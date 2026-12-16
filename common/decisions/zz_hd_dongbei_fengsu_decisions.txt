@@ -29,7 +29,7 @@ hd_dongbei_suishi_decision = {
 		trigger = { hd_dongbei_donghu_culture_trigger = yes }
 		reference = "gfx/interface/illustrations/decisions/mpo_decision_confederation.dds"
 	}
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_activity.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_suishi.dds" }
 	decision_group_type = religious
 	desc = {
 		first_valid = {
@@ -115,7 +115,7 @@ hd_dongbei_hushi_decision = {
 			desc = hd_dongbei_hushi_decision
 		}
 	}
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_huling.dds" }
 	decision_group_type = realm
 	desc = {
 		first_valid = {
@@ -163,7 +163,7 @@ hd_dongbei_hushi_decision = {
 
 # 延请避地士人：190 至 238，据辽东，每人一次
 hd_dongbei_yanshi_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_bidi.dds" }
 	decision_group_type = realm
 	desc = hd_dongbei_yanshi_decision_desc
 	selection_tooltip = hd_dongbei_yanshi_decision_tooltip
@@ -195,7 +195,7 @@ hd_dongbei_yanshi_decision = {
 
 # 申八条之教：据乐浪或带方
 hd_dongbei_bajiao_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_lvling.dds" }
 	decision_group_type = realm
 	desc = hd_dongbei_bajiao_decision_desc
 	selection_tooltip = hd_dongbei_bajiao_decision_tooltip
@@ -230,7 +230,7 @@ hd_dongbei_bajiao_decision = {
 
 # 造戾陵堰：据广阳、渔阳，220 起。阶段记在全局变量 hd_dongbei_liling_stage（building / done / broken / repaired）
 hd_dongbei_liling_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_beitang.dds" }
 	decision_group_type = realm
 	desc = hd_dongbei_liling_decision_desc
 	selection_tooltip = hd_dongbei_liling_decision_tooltip
@@ -274,7 +274,7 @@ hd_dongbei_liling_decision = {
 
 # 立侨郡安流民：据昌黎或辽东，304 起。只加修正和人物，不建头衔
 hd_dongbei_qiaojun_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_liumin.dds" }
 	decision_group_type = realm
 	desc = hd_dongbei_qiaojun_decision_desc
 	selection_tooltip = hd_dongbei_qiaojun_decision_tooltip
@@ -313,7 +313,7 @@ hd_dongbei_qiaojun_decision = {
 
 # 令民种桑柘：据昌黎、辽西或辽东，300 起
 hd_dongbei_sangzhe_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_quannong.dds" }
 	decision_group_type = realm
 	desc = hd_dongbei_sangzhe_decision_desc
 	selection_tooltip = hd_dongbei_sangzhe_decision_tooltip
@@ -353,7 +353,7 @@ hd_dongbei_sangzhe_decision = {
 
 # 营建龙城：据昌黎与白庚县，337 起。用现成的龙城特殊建筑一级；建成与否直接看建筑
 hd_dongbei_longcheng_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_zhucheng.dds" }
 	decision_group_type = major
 	desc = hd_dongbei_longcheng_decision_desc
 	selection_tooltip = hd_dongbei_longcheng_decision_tooltip

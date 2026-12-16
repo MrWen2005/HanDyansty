@@ -720,7 +720,7 @@ sot_summon_interaction = {
 #################################
 sot_counsel_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_liege
+	icon = hd_guifu
 	category = interaction_category_friendly
 	desc = sot_counsel_interaction_desc
 	notification_text = sot_counsel_interaction_notification
@@ -945,7 +945,7 @@ sot_counsel_interaction = {
 # 劝学：对别派门人，或不够格被普通收徒的人
 sot_persuade_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_scheme_sway
+	icon = hd_youshui
 	category = interaction_category_friendly
 	send_name = START_SCHEME
 	scheme = sot_persuade_scheme

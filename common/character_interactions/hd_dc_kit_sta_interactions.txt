@@ -228,7 +228,7 @@ hd_dc_sta_cede_land_interaction = {
 ##################################################
 hd_dc_sta_incite_independence_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_scheme_seizure
+	icon = hd_ceduli
 	category = interaction_category_hostile
 	send_name = START_SCHEME
 	interface_priority = 60
@@ -311,7 +311,7 @@ hd_dc_sta_incite_independence_interaction = {
 
 hd_dc_sta_incite_defection_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_scheme_sway
+	icon = hd_youshui
 	category = interaction_category_hostile
 	send_name = START_SCHEME
 	interface_priority = 60
@@ -502,7 +502,7 @@ hd_dc_sta_incite_defection_interaction = {
 
 hd_dc_sta_incite_faction_interaction = {
 	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
-	icon = icon_scheme_depose
+	icon = hd_shandong
 	category = interaction_category_hostile
 	send_name = START_SCHEME
 	interface_priority = 60

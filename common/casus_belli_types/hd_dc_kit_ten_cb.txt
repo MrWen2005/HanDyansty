@@ -10,7 +10,7 @@
 # 判别：宣战时按双方身份把情境写进战争变量 hd_dc_qjc_mode（flag:qjc / flag:taocuan / flag:fengzhao），
 #       此后结算、作废、描述一律读该变量，避免战争中途因头衔易手而串线。
 hd_dc_ten_qingjunce_cb = {
-	icon = dissolution_war
+	icon = hd_qingjunce
 	group = conquest
 	target_titles = none
 	target_top_liege_if_outside_realm = no

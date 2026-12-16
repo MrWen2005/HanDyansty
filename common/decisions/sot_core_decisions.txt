@@ -1,5 +1,5 @@
 ﻿sot_found_school_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_kaimen.dds" }
 	ai_check_interval = 120
 
 	is_shown = {
@@ -80,7 +80,7 @@
 }
 
 sot_set_virtue_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_jingshen.dds" }
 	ai_check_interval = 60
 	is_shown = {
 		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_virtue } }
@@ -124,7 +124,7 @@ sot_set_virtue_decision = {
 }
 
 sot_set_craft_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_zhuanjing.dds" }
 	ai_check_interval = 60
 	is_shown = {
 		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_craft } }
@@ -168,7 +168,7 @@ sot_set_craft_decision = {
 }
 
 sot_set_education_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_linian.dds" }
 	ai_check_interval = 60
 	is_shown = {
 		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_education } }
@@ -212,7 +212,7 @@ sot_set_education_decision = {
 }
 
 sot_set_innovation_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_lilun.dds" }
 	ai_check_interval = 60
 	is_shown = {
 		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_innovation } }
@@ -263,7 +263,7 @@ sot_set_innovation_decision = {
 }
 
 sot_set_tenet_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_xintiao.dds" }
 	ai_check_interval = 60
 	is_shown = {
 		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_tenet } }
@@ -301,7 +301,7 @@ sot_set_tenet_decision = {
 }
 
 sot_view_school_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_dangce.dds" }
 	ai_check_interval = 0
 	is_shown = {
 		any_held_title = { has_title_law = sot_school_elective_succession_law }
@@ -316,7 +316,7 @@ sot_view_school_decision = {
 }
 
 sot_leave_school_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_dec_sot_tuichu.dds" }
 	ai_check_interval = 0
 	is_shown = {
 		any_claim = { has_title_law = sot_school_elective_succession_law }
