@@ -1,6 +1,6 @@
 ﻿namespace = hd_sot_e
 
-# 学派与主 mod 系统对接（第四期乙）：朋党、清议。须与学派 mod 同开
+# 学派与主 mod 系统对接（第四期乙）：朋党、清议。学派基础在本 mod 的 sot_* 文件
 
 #################################
 # 0200 朋党：被查禁学派的门人与在野一党走近
@@ -239,6 +239,81 @@ hd_sot_e.0301 = {
 					has_trait = ambitious
 					has_trait = arrogant
 				}
+			}
+		}
+	}
+}
+
+#################################
+# 0400 总闸归还：学派头衔被误移后次日还给原掌门
+# root = 误得者；由 hd_sot_compat_title_gain 触发，已存 scope:hd_sot_compat_school、scope:hd_sot_compat_master
+# 头衔已转到第三人、误得者已死、原掌门已死都不动
+#################################
+hd_sot_e.0400 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		exists = scope:hd_sot_compat_school.holder
+		scope:hd_sot_compat_school.holder = root
+		scope:hd_sot_compat_master ?= {
+			is_alive = yes
+			NOT = { this = root }
+		}
+	}
+
+	immediate = {
+		# 防重入：归还本身也会触发 on_title_gain；不确定钩子是否同步触发，所以用计时变量而不在交接后立刻删
+		scope:hd_sot_compat_school = {
+			set_variable = {
+				name = hd_sot_compat_returning
+				days = 3
+			}
+		}
+		create_title_and_vassal_change = {
+			type = returned
+			save_scope_as = hd_sot_compat_change
+			add_claim_on_loss = no
+		}
+		scope:hd_sot_compat_school = {
+			change_title_holder = {
+				holder = scope:hd_sot_compat_master
+				change = scope:hd_sot_compat_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:hd_sot_compat_change
+		scope:hd_sot_compat_school = {
+			if = {
+				limit = {
+					NOT = { has_title_law = sot_school_elective_succession_law }
+				}
+				add_title_law = sot_school_elective_succession_law
+			}
+		}
+		# 原掌门的掌门、终局修正由 sot_on_title_gain、sot_p2_on_title_gain 补；误得者手里没有学派了就照闭派摘掉这三个修正，仍有别派宣称则补回门人修正
+		if = {
+			limit = {
+				NOT = {
+					any_held_title = { has_title_law = sot_school_elective_succession_law }
+				}
+			}
+			remove_character_modifier = sot_headmaster_modifier
+			remove_character_modifier = sot_p2_legacy_lineage_modifier
+			remove_character_modifier = sot_p2_legacy_debate_modifier
+			if = {
+				limit = {
+					any_claim = { has_title_law = sot_school_elective_succession_law }
+					NOT = { has_character_modifier = sot_disciple_modifier }
+				}
+				add_character_modifier = sot_disciple_modifier
+			}
+		}
+		scope:hd_sot_compat_master = {
+			if = {
+				limit = {
+					NOT = { has_character_modifier = sot_headmaster_modifier }
+				}
+				add_character_modifier = sot_headmaster_modifier
 			}
 		}
 	}

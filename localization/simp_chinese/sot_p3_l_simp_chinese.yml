@@ -1,0 +1,279 @@
+﻿l_simp_chinese:
+ # 义诊
+ sot_free_clinic_interaction:0 "义诊"
+ sot_free_clinic_interaction_desc:0 "为[recipient.GetShortUINameNoTooltip]诊病施药；[recipient.GetSheHe]若无病而有封地，便到[recipient.GetHerHis]的首府施医防疫"
+ sot_free_clinic_interaction.success:0 "药到病除"
+ sot_free_clinic_interaction.failure:0 "病势未减"
+ sot_free_clinic_no_need_tt:0 "[recipient.GetShortUIName|U]身患可治之病，或拥有封地"
+
+ # 占候
+ sot_divination_interaction:0 "占候"
+ sot_divination_interaction_desc:0 "观天象、察气候，为[recipient.GetShortUINameNoTooltip]卜问一事"
+ sot_divination_interaction.good:0 "所卜为吉"
+ sot_divination_interaction.bad:0 "所卜为凶"
+
+ # 赠文
+ sot_gift_writing_interaction:0 "赠文"
+ sot_gift_writing_interaction_desc:0 "作一篇诗文赠给[recipient.GetShortUINameNoTooltip]"
+
+ # 较艺
+ sot_spar_interaction:0 "较艺"
+ sot_spar_interaction_desc:0 "与[recipient.GetShortUINameNoTooltip]切磋武艺"
+
+ # 献策
+ sot_advise_policy_interaction:0 "献策"
+ sot_advise_policy_interaction_desc:0 "为[recipient.GetShortUINameNoTooltip]筹划首府的政务"
+
+ # 游说
+ sot_mediate_interaction:0 "游说"
+ sot_mediate_interaction_desc:0 "替[recipient.GetShortUINameNoTooltip]去说服[recipient.GetHerHis]的对头；没有对头时，去说服[recipient.GetHerHis]的[liege|E]"
+ sot_mediate_no_party_tt:0 "[recipient.GetShortUIName|U]有在世的对头，或有[liege|E]，且都不是你本人"
+
+ # AI 接受理由
+ sot_ai_accept_is_sick:0 "我正患病：$VALUE|=+0$"
+ sot_ai_accept_paranoid:0 "我生性多疑：$VALUE|=+0$"
+ sot_ai_accept_zealous:0 "我笃信天命：$VALUE|=+0$"
+ sot_ai_accept_cynical:0 "我不信这一套：$VALUE|=+0$"
+ sot_ai_accept_same_faith:0 "同一[faith|E]：$VALUE|=+0$"
+ sot_ai_accept_rival:0 "你是我的对头：$VALUE|=+0$"
+ sot_ai_accept_brave:0 "我生性勇敢：$VALUE|=+0$"
+ sot_ai_accept_craven:0 "我生性怯懦：$VALUE|=+0$"
+ sot_ai_accept_arrogant:0 "我生性傲慢：$VALUE|=+0$"
+ sot_ai_accept_stewardship:0 "你的[stewardship|E]胜过我：$VALUE|=+0$"
+ sot_ai_accept_vengeful:0 "我有仇必报：$VALUE|=+0$"
+
+ # 游说文化首领
+ sot_lobby_culture:0 "推行学说"
+ sot_lobby_culture_action:0 "推行学说"
+ sot_lobby_culture_desc:0 "我要说服[SCHEME.GetTargetCharacter.GetShortUINameNoTooltip]，让本派之说在[SCHEME.GetTargetCharacter.GetHerHis]的族人中流传开来！"
+ sot_lobby_culture_desc_general:0 "推行学说是一种[personal_scheme|E]，学派掌门以此游说一位[culture_head|E]，意图让其[culture|E]接受本派的理论。该计谋主要基于你的[learning|E]。\n\n成功时，对方的[culture|E]直接获得本派理论对应的[innovation|E]。无论成败，计谋都会在一个阶段后结束。"
+ SOT_LOBBY_CULTURE_SUCCESS_DESC:0 "[TARGET_CHARACTER.GetShortUINamePossessive][culture|E]将获得本派理论对应的[innovation|E]"
+ sot_lobby_culture_interaction:0 "推行学说#weak （计谋）#!"
+ sot_lobby_culture_interaction_desc:0 "游说[recipient.GetShortUINameNoTooltip]，让[recipient.GetHerHis]的[culture|E]接受本派的理论"
+ sot_lobby_culture_interaction_notification:0 "你开始游说[recipient.GetShortUIName]推行本派学说"
+ sot_lobby_school_theory_tt:0 "你执掌的学派已立可以推行的理论"
+ sot_lobby_culture_tier_tt:0 "你执掌的学派的声望至少达到显学"
+ sot_lobby_culture_has_theory_tt:0 "[target.GetShortUIName|U]的[culture|E]尚未掌握本派理论对应的[innovation|E]"
+
+ # 游说礼仪首领
+ sot_lobby_rite:0 "推行信条"
+ sot_lobby_rite_action:0 "推行信条"
+ sot_lobby_rite_desc:0 "我要说服[SCHEME.GetTargetCharacter.GetShortUINameNoTooltip]，让本派的信条成为[SCHEME.GetTargetCharacter.GetHerHis]所主持的[rite|E]的一部分！"
+ sot_lobby_rite_desc_general:0 "推行信条是一种[personal_scheme|E]，天下宗师以此游说一位[head_of_rite|E]，意图让其[rite|E]采纳本派的信条。该计谋主要基于你的[learning|E]与[piety_level|E]。\n\n成功时，该[rite|E]换入本派信条，换掉一条与本派不合的[core_tenet|E]；失败则与对方结怨。无论成败，计谋都会在一个阶段后结束。"
+ SOT_LOBBY_RITE_SUCCESS_DESC:0 "[TARGET_CHARACTER.GetShortUIName|U]主持的[rite|E]将换入本派信条"
+ sot_lobby_rite_interaction:0 "推行信条#weak （计谋）#!"
+ sot_lobby_rite_interaction_desc:0 "游说[recipient.GetShortUINameNoTooltip]，让[recipient.GetHerHis]主持的[rite|E]采纳本派的信条"
+ sot_lobby_rite_interaction_notification:0 "你开始游说[recipient.GetShortUIName]推行本派信条"
+ sot_lobby_school_tenet_tt:0 "你执掌的学派已立信条"
+ sot_lobby_rite_tier_tt:0 "你执掌的学派的声望达到天下宗师"
+ sot_lobby_rite_has_tenet_tt:0 "[target.GetShortUIName|U]主持的[rite|E]尚无本派信条，且可以采纳它"
+
+ # 计谋成功率理由
+ sot_scheme_school_tier_5:0 "你的学派是天下宗师：$VALUE|=+0$"
+ sot_scheme_same_culture:0 "同一[culture|E]：$VALUE|=+0$"
+ sot_scheme_same_faith:0 "同一[faith|E]：$VALUE|=+0$"
+ sot_scheme_target_likes_me:0 "[target.GetShortUIName|U]对你颇有好感：$VALUE|=+0$"
+ sot_scheme_target_dislikes_me:0 "[target.GetShortUIName|U]对你心怀不满：$VALUE|=+0$"
+ sot_scheme_target_disciple_of_other:0 "[target.GetShortUIName|U]另有师门：$VALUE|=+0$"
+ sot_scheme_target_disciple_of_mine:0 "[target.GetShortUIName|U]是你的门人：$VALUE|=+0$"
+
+ # 三教大业
+ sot_grand_deed_tier_tt:0 "你执掌的学派的声望至少达到显学"
+ sot_stone_classics_decision:0 "刊立石经"
+ sot_stone_classics_decision_desc:0 "经书辗转传抄，文字日益讹乱，诸家各执一本，争讼不休。我当校定正文，刻石立于门外，使天下学者有所取正。"
+ sot_stone_classics_decision_tooltip:0 "校定经文、刻石立碑，留下一部本派的石经拓本"
+ sot_stone_classics_decision_confirm:0 "刊石正文！"
+ sot_stone_classics_decision_effect_tt:0 "数月后石经刻成，你将得到一部本派的石经拓本\n本派此生只能举办一项三教大业"
+ sot_daoist_parish_decision:0 "开治立观"
+ sot_daoist_parish_decision_desc:0 "道在民间，不在山林。我当设治立观，置祭酒、立义舍，让往来百姓有处求符问病、有处歇脚饮食。"
+ sot_daoist_parish_decision_tooltip:0 "设治立观，长久造福一县"
+ sot_daoist_parish_decision_confirm:0 "设治布化！"
+ sot_daoist_parish_decision_effect_tt:0 "数月后道观落成，你将选择把它立在哪个县\n本派此生只能举办一项三教大业"
+ sot_translation_field_decision:0 "设场译经"
+ sot_translation_field_decision_desc:0 "西来的经卷堆满了箱箧，懂梵语的僧人却屈指可数。我当开设译场，延请胡僧口诵、汉僧笔受，把这些经典译成中土的文字。"
+ sot_translation_field_decision_tooltip:0 "开设译场，译出一部本派的经典"
+ sot_translation_field_decision_confirm:0 "开场译经！"
+ sot_translation_field_decision_effect_tt:0 "数月后译事告成，你将得到一部本派译出的经典\n本派此生只能举办一项三教大业"
+ sot_p3_stone_classics_name:0 "《[sot_school.GetNameNoTooltip]石经拓本》"
+ sot_p3_stone_classics_desc:0 "从[sot_school.GetNameNoTooltip]所立石经上拓下的全本，字字经掌门亲手校定，学者视之为定本。"
+ sot_p3_translated_sutra_name:0 "《[sot_school.GetNameNoTooltip]新译经》"
+ sot_p3_translated_sutra_desc:0 "[sot_school.GetNameNoTooltip]译场所出的经典，胡僧口诵、汉僧笔受，几易其稿方成。"
+
+ # 游学
+ sot_study_tour_decision:0 "游学"
+ sot_study_tour_decision_desc:0 "书中读来的终究隔了一层。我想负笈远行，到师门去住上一阵，当面请益，也见一见四方来的同门。"
+ sot_study_tour_decision_tooltip:0 "前往掌门所在之地，在师门下受教一段时间"
+ sot_study_tour_decision_confirm:0 "负笈远行！"
+ sot_study_tour_decision_effect_tt:0 "你将启程前往掌门所在之地，到达后在门下受教"
+ sot_study_tour_tier_tt:0 "你所在的学派的声望至少达到乡里之学"
+ sot_study_tour_master_away_tt:0 "掌门未被囚禁，且不在你所在之地"
+
+ # 宗师传奇
+ sot_grandmaster_legend_tier_tt:0 "你执掌的学派的声望达到天下宗师"
+ legend_sot_grandmaster:0 "一代宗师"
+ legend_sot_grandmaster_desc:0 "开门授徒、弟子遍于四方的学派宗师，身后为人传颂。"
+ legend_sot_grandmaster_life_name:0 "[protagonist.GetTitledFirstNameNoTooltip]传道记"
+ legend_sot_grandmaster_life_desc:0 "[protagonist.GetTitledFirstNameNoTooltip]开门授徒，弟子遍于四方，后人尊之为一代宗师。"
+ legend_chapter_opening_sot_grandmaster:0 "[ROOT.Legend.GetProtagonist.GetTitledFirstNameNoTooltip]少时家贫，借书而读，往往通宵不寐。乡里老儒见了，叹道：“此子他日必为人师。”"
+ legend_chapter_motivation_sot_grandmaster:0 "世道纷乱，经义晦暗，信奉[religion.GetNameNoTooltip]的人们各执一说，莫衷一是。[ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip]立下誓愿：要把所学传给天下有志之人。"
+ legend_chapter_famous_deed_sot_grandmaster:0 "[ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip]开坛讲学之日，四方学子负笈而来，执经问难的人坐满了庭院，连墙头树上都挤满了听讲的少年。"
+ legend_chapter_extra_deed_sot_grandmaster:0 "有权贵以高官厚禄相邀，[ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip]只回了一句：“道之所在，不在朝堂。”仍旧闭门授徒，著书不辍。"
+ legend_chapter_conclusion_sot_grandmaster:0 "[ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip]终老于讲席之间。门人为[ROOT.Legend.GetProtagonist.GetHerHim]守丧三年，此后各回乡里，开门授徒，所传之学遂遍于天下。"
+
+ # 修正
+ sot_p3_omen_good_modifier:0 "吉兆在身"
+ sot_p3_omen_good_modifier_desc:0 "该角色新近得了吉兆，心中笃定。"
+ sot_p3_omen_bad_modifier:0 "凶兆缠身"
+ sot_p3_omen_bad_modifier_desc:0 "该角色新近得了凶兆，终日惴惴不安。"
+ sot_p3_clinic_county_modifier:0 "义诊施药"
+ sot_p3_clinic_county_modifier_desc:0 "该伯爵领新近有学派中人前来施医送药。"
+ sot_p3_policy_build_county_modifier:0 "依策营建"
+ sot_p3_policy_build_county_modifier_desc:0 "该伯爵领依学派中人所献之策兴修营造。"
+ sot_p3_policy_order_county_modifier:0 "依策安民"
+ sot_p3_policy_order_county_modifier_desc:0 "该伯爵领依学派中人所献之策整饬治安。"
+ sot_p3_daoist_parish_modifier:0 "道治义舍"
+ sot_p3_daoist_parish_modifier_desc:0 "该伯爵领有学派设立的道观与义舍，百姓有处求符问病。"
+ sot_p3_study_tour_modifier:0 "游学师门"
+ sot_p3_study_tour_modifier_desc:0 "该角色新近远赴师门，当面受教。"
+ sot_p3_literary_fame_modifier:0 "文名远播"
+ sot_p3_literary_fame_modifier_desc:0 "该角色新近在文会上一鸣惊人。"
+ sot_p3_county_epidemic_relief_modifier:0 "施药救疫"
+ sot_p3_county_epidemic_relief_modifier_desc:0 "该伯爵领新近有学派中人亲来施药救疫。"
+
+ # 0001 推行学说成功
+ sot_p3.0001.t:0 "学说推行"
+ sot_p3.0001.desc:0 "[target.GetFirstName]终于点了头。[target.GetSheHe]召集族中耆老，当众宣布：此后族中子弟读书，当以本派之说为宗。\n\n消息传开，前来求书的人络绎不绝。"
+ sot_p3.0001.a:0 "此皆君之明断。"
+ sot_p3.0001.b:0 "吾道将行于天下！"
+
+ # 0002 推行学说失败
+ sot_p3.0002.t:0 "游说无功"
+ sot_p3.0002.desc:0 "[target.GetFirstName]客客气气地听我讲完，然后说：“先生之说虽好，族中自有成法，不敢轻易更张。”\n\n话说到这里，已经没有转圜的余地了。"
+ sot_p3.0002.a:0 "且留薄礼，以俟来日。"
+ sot_p3.0002.b:0 "竖子不足与谋！"
+
+ # 0011 推行信条成功
+ sot_p3.0011.t:0 "信条入礼"
+ sot_p3.0011.desc:0 "[target.GetFirstName]沉吟良久，终于提笔改定了礼法，把本派的信条写了进去，又删去了一条旧说。\n\n从今往后，信众所奉的礼仪里，有了我们的一席之地。"
+ sot_p3.0011.a:0 "此乃君之大德。"
+ sot_p3.0011.b:0 "此吾派百年之功！"
+
+ # 0012 推行信条失败
+ sot_p3.0012.t:0 "礼不可改"
+ sot_p3.0012.desc:0 "[target.GetFirstName]当着众人的面，把我呈上的文书掷还回来：“祖宗礼法，岂容外人置喙！”\n\n堂上一片寂静，人人都看出[target.GetSheHe]动了真怒。"
+ sot_p3.0012.a:0 "遣使谢罪，以释其怒。"
+ sot_p3.0012.b:0 "道不同，不相为谋。"
+
+ # 0101 游学到达
+ sot_p3.0101.t:0 "游学师门"
+ sot_p3.0101.desc:0 "一路风尘，终于到了师门。掌门留我在门下住些时日，早晚听讲，有疑便问。\n\n同门里有一位[sot_fellow.GetFirstName]，与我年岁相仿，见识却颇不寻常。"
+ sot_p3.0101.a:0 "愿与君朝夕切磋。"
+ sot_p3.0101.b:0 "且看谁先得师传。"
+ sot_p3.0101.c:0 "闭户读书，不问他事。"
+
+ # 0102 登门问学
+ sot_p3.0102.t:0 "登门问学"
+ sot_p3.0102.desc:0 "听说[sot_master.GetFirstName]就在本地，我备了一份薄礼登门求见。[sot_master.GetSheHe]正在堂上讲学，见我进来，示意我在末座坐下。\n\n讲罢，[sot_master.GetSheHe]问我远道而来，所为何事。"
+ sot_p3.0102.a:0 "愿执弟子之礼，忝列门墙。"
+ sot_p3.0102.b:0 "久仰盛名，特来请益。"
+ sot_p3.0102.c:0 "学生有一事不明，敢请赐教。"
+ sot_p3.0102.c.success:0 "问得对方一时语塞"
+ sot_p3.0102.c.failure:0 "反被对方问住"
+
+ # 0201 刊立石经
+ sot_p3.0201.t:0 "石经刻成"
+ sot_p3.0201.desc:0 "石工们在门外凿了整整几个月，一块块碑石终于立了起来。来观看摹写的人从早到晚不断，车马塞满了街巷。\n\n还剩最后一道工序：拓下全本，交付门人传习。"
+ sot_p3.0201.a:0 "一字一句，吾当亲校。"
+ sot_p3.0201.b:0 "众弟子分任之。"
+
+ # 0202 开治立观
+ sot_p3.0202.t:0 "道观落成"
+ sot_p3.0202.desc:0 "木料、砖瓦都已备齐，祭酒和义舍的执事也选好了人。只剩一件事要我拿主意：道观立在哪里。"
+ sot_p3.0202.a:0 "立于治所，以化一方。"
+ sot_p3.0202.b:0 "立于此地，就近施惠。"
+
+ # 0203 设场译经
+ sot_p3.0203.t:0 "译事告成"
+ sot_p3.0203.desc:0 "译场里，胡僧执梵本口诵，汉僧持笔受写，再由众人反复校对。如今最后一卷已经译毕，却有人主张直译原文，有人主张润色文辞。"
+ sot_p3.0203.a:0 "宁质毋文，不失本旨。"
+ sot_p3.0203.b:0 "文质相兼，使人易晓。"
+
+ # 1001 疫起乡里
+ sot_p3.1001.t:0 "疫起乡里"
+ sot_p3.1001.desc:0 "附近几个村子接连有人发热、腹泻，已经死了好几个。里正跑来求我，说乡里的医生都躲起来了。\n\n我懂些医术，可疫病不认人，去了未必能全身而退。"
+ sot_p3.1001.a:0 "医者之责，岂可避之。"
+ sot_p3.1001.b:0 "授方于人，代吾施药。"
+ sot_p3.1001.c:0 "闭门自守，以待疫退。"
+
+ # 1002 入山采药
+ sot_p3.1002.t:0 "入山采药"
+ sot_p3.1002.desc:0 "方子里缺了一味药，只有深山崖壁上才有。山路险峻，常有采药人跌落。"
+ sot_p3.1002.a:0 "吾当亲往。"
+ sot_p3.1002.b:0 "烦请同门代劳。"
+ sot_p3.1002.c:0 "多出钱帛，托人收来。"
+
+ # 1101 天象有异
+ sot_p3.1101.t:0 "天象有异"
+ sot_p3.1101.desc:0 "昨夜观星，荧惑侵入心宿，久久不去。按旧说，这是兵戈之象。\n\n此事若说出去，或许能让人早作防备，也可能被人当作妖言惑众。"
+ sot_p3.1101.a:0 "天象示警，不可不言。"
+ sot_p3.1101.b:0 "天机不可轻泄。"
+ sot_p3.1101.a.right:0 "所言应验"
+ sot_p3.1101.a.wrong:0 "所言落空"
+
+ # 1102 有人问卜
+ sot_p3.1102.t:0 "有人问卜"
+ sot_p3.1102.desc:0 "[sot_guest.GetFirstName]悄悄来找我，请我为[sot_guest.GetHerHis]卜一卜前程。卦象一出，却是大凶。\n\n[sot_guest.GetSheHe]紧盯着我的脸，等我开口。"
+ sot_p3.1102.a:0 "卦象如此，不敢相欺。"
+ sot_p3.1102.b:0 "吉凶由人，不必在意。"
+
+ # 1201 文会
+ sot_p3.1201.t:0 "文会"
+ sot_p3.1201.desc:0 "园中设了酒席，宾客们以落花为题，依次赋诗。轮到我时，满座的人都放下了酒杯。"
+ sot_p3.1201.a:0 "援笔立就，一座皆惊。"
+ sot_p3.1201.b:0 "今日但饮酒，诗让诸君。"
+
+ # 1202 求文者
+ sot_p3.1202.t:0 "求文者"
+ sot_p3.1202.desc:0 "[sot_patron.GetFirstName]派人送来厚礼，请我为[sot_patron.GetHerHis]亡父撰写碑文。来人再三叮嘱，务必要把先人的功业写得体面些。"
+ sot_p3.1202.a:0 "受人之托，自当尽力。"
+ sot_p3.1202.b:0 "谀墓之文，吾所不为。"
+
+ # 1301 少年求艺
+ sot_p3.1301.t:0 "少年求艺"
+ sot_p3.1301.desc:0 "[sot_guest.GetFirstName]一早便等在院中，见我出来，抱拳就拜，说想跟我学几手真本事。"
+ sot_p3.1301.a:0 "孺子可教，倾囊授之。"
+ sot_p3.1301.b:0 "先试其志，再作计较。"
+
+ # 1302 道遇盗贼
+ sot_p3.1302.t:0 "道遇盗贼"
+ sot_p3.1302.desc:0 "行至山口，林中忽然窜出几个持刀的汉子，拦住去路，喝令留下财物。"
+ sot_p3.1302.a:0 "鼠辈安敢！"
+ sot_p3.1302.b:0 "钱财身外之物，予之。"
+ sot_p3.1302.a.win:0 "击退盗贼"
+ sot_p3.1302.a.hurt:0 "混战中负伤"
+
+ # 1401 县令问政
+ sot_p3.1401.t:0 "县令问政"
+ sot_p3.1401.desc:0 "[sot_official.GetFirstName]登门拜访，说治下盗贼时起、民心不安，想听听我的主意。"
+ sot_p3.1401.a:0 "条陈利弊，以供采择。"
+ sot_p3.1401.b:0 "不在其位，不谋其政。"
+
+ # 1402 清查簿籍
+ sot_p3.1402.t:0 "清查簿籍"
+ sot_p3.1402.desc:0 "账房送来了一年的簿籍，厚厚一摞。粗看之下，好几处数目对不上。"
+ sot_p3.1402.a:0 "逐笔核算，务求分明。"
+ sot_p3.1402.b:0 "水至清则无鱼。"
+
+ # 1501 远客传闻
+ sot_p3.1501.t:0 "远客传闻"
+ sot_p3.1501.desc:0 "[sot_guest.GetFirstName]刚从远方回来，席间说起沿途的山川风俗、各地的人物短长，说得眉飞色舞。"
+ sot_p3.1501.a:0 "愿闻其详。"
+ sot_p3.1501.b:0 "君乃知我者也。"
+
+ # 1502 关津阻滞
+ sot_p3.1502.t:0 "关津阻滞"
+ sot_p3.1502.desc:0 "到了渡口，守关的吏卒横竖不肯放行，说是上头有令，过往行人一律要查验。看他们的神色，倒像是在等人塞钱。"
+ sot_p3.1502.a:0 "晓之以理。"
+ sot_p3.1502.b:0 "破些小财，免生事端。"
+ sot_p3.1502.a.pass:0 "说动吏卒"
+ sot_p3.1502.a.fail:0 "白费口舌"

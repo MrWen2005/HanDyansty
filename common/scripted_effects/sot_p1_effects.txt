@@ -1,0 +1,414 @@
+﻿# 人物（新门人）：入门；调用方已存 scope:sot_school，并已保证此人不在任何学派
+sot_join_school_effect = {
+	add_unpressed_claim = scope:sot_school
+	if = {
+		limit = { NOT = { has_character_modifier = sot_disciple_modifier } }
+		add_character_modifier = sot_disciple_modifier
+	}
+}
+
+# 人物（门人）：精神。先去掉一个相反特质，再加上
+sot_imbue_virtue_effect = {
+	scope:sot_school.var:sot_virtue = { save_temporary_scope_as = sot_item }
+	random_character_trait = {
+		limit = {
+			any_opposite_trait = { this = scope:sot_item }
+		}
+		save_temporary_scope_as = sot_old_trait
+	}
+	if = {
+		limit = { exists = scope:sot_old_trait }
+		remove_trait = scope:sot_old_trait
+	}
+	add_trait = scope:sot_item
+}
+
+# 人物（门人）：专精
+sot_imbue_craft_effect = {
+	scope:sot_school.var:sot_craft = { save_temporary_scope_as = sot_item }
+	add_trait = scope:sot_item
+}
+
+# 人物（门人）：理念。按教育特质门类给一生一次的属性修正
+sot_imbue_ideal_effect = {
+	scope:sot_school.var:sot_education = { save_temporary_scope_as = sot_item }
+	if = {
+		limit = {
+			scope:sot_item = {
+				OR = {
+					this = trait:education_diplomacy_1
+					this = trait:education_diplomacy_2
+					this = trait:education_diplomacy_3
+					this = trait:education_diplomacy_4
+					this = trait:education_diplomacy_5
+				}
+			}
+		}
+		add_character_modifier = sot_p1_ideal_diplomacy_modifier
+	}
+	else_if = {
+		limit = {
+			scope:sot_item = {
+				OR = {
+					this = trait:education_martial_1
+					this = trait:education_martial_2
+					this = trait:education_martial_3
+					this = trait:education_martial_4
+					this = trait:education_martial_5
+					this = trait:education_martial_prowess_1
+					this = trait:education_martial_prowess_2
+					this = trait:education_martial_prowess_3
+					this = trait:education_martial_prowess_4
+				}
+			}
+		}
+		add_character_modifier = sot_p1_ideal_martial_modifier
+	}
+	else_if = {
+		limit = {
+			scope:sot_item = {
+				OR = {
+					this = trait:education_stewardship_1
+					this = trait:education_stewardship_2
+					this = trait:education_stewardship_3
+					this = trait:education_stewardship_4
+					this = trait:education_stewardship_5
+					this = trait:education_republican_knowledge_1
+					this = trait:education_republican_knowledge_2
+					this = trait:education_republican_knowledge_3
+				}
+			}
+		}
+		add_character_modifier = sot_p1_ideal_stewardship_modifier
+	}
+	else_if = {
+		limit = {
+			scope:sot_item = {
+				OR = {
+					this = trait:education_intrigue_1
+					this = trait:education_intrigue_2
+					this = trait:education_intrigue_3
+					this = trait:education_intrigue_4
+					this = trait:education_intrigue_5
+				}
+			}
+		}
+		add_character_modifier = sot_p1_ideal_intrigue_modifier
+	}
+	else = {
+		add_character_modifier = sot_p1_ideal_learning_modifier
+	}
+}
+
+# 人物（门人）：理论。只认本 mod 的十二个革新
+sot_imbue_theory_effect = {
+	if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_zhangju }
+		add_character_modifier = sot_innovation_zhangju_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guwen }
+		add_character_modifier = sot_innovation_guwen_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_tianren }
+		add_character_modifier = sot_innovation_tianren_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_mingjiao }
+		add_character_modifier = sot_innovation_mingjiao_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guiwu }
+		add_character_modifier = sot_innovation_guiwu_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_ziran }
+		add_character_modifier = sot_innovation_ziran_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_jindan }
+		add_character_modifier = sot_innovation_jindan_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_fushui }
+		add_character_modifier = sot_innovation_fushui_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_geyi }
+		add_character_modifier = sot_innovation_geyi_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_bore }
+		add_character_modifier = sot_innovation_bore_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_chanshu }
+		add_character_modifier = sot_innovation_chanshu_bearer_modifier
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_nianfo }
+		add_character_modifier = sot_innovation_nianfo_bearer_modifier
+	}
+}
+
+# 人物（门人）：信条
+sot_imbue_tenet_effect = {
+	scope:sot_school.var:sot_tenet = { save_temporary_scope_as = sot_item }
+	pam_replace_personal_tenet_effect = { TENET = scope:sot_item }
+}
+
+# 人物（门人）：从尚未得到的项目里推进一项；调用方已存 scope:sot_school，并已判 sot_imbue_any_pending_trigger
+# 权重随门规：有教无类偏精神，躬行偏专精、理论最慢
+sot_imbue_step_effect = {
+	random_list = {
+		20 = {
+			trigger = { sot_imbue_virtue_pending_trigger = yes }
+			modifier = {
+				add = 20
+				scope:sot_school.var:sot_code ?= flag:open
+			}
+			desc = sot_imbue_virtue_desc
+			sot_imbue_virtue_effect = yes
+		}
+		20 = {
+			trigger = { sot_imbue_craft_pending_trigger = yes }
+			modifier = {
+				add = 40
+				scope:sot_school.var:sot_code ?= flag:practice
+			}
+			desc = sot_imbue_craft_desc
+			sot_imbue_craft_effect = yes
+		}
+		20 = {
+			trigger = { sot_imbue_ideal_pending_trigger = yes }
+			desc = sot_imbue_ideal_desc
+			sot_imbue_ideal_effect = yes
+		}
+		20 = {
+			trigger = { sot_imbue_theory_pending_trigger = yes }
+			modifier = {
+				factor = 0.25
+				scope:sot_school.var:sot_code ?= flag:practice
+			}
+			desc = sot_imbue_theory_desc
+			sot_imbue_theory_effect = yes
+		}
+		20 = {
+			trigger = { sot_imbue_tenet_pending_trigger = yes }
+			desc = sot_imbue_tenet_desc
+			sot_imbue_tenet_effect = yes
+		}
+	}
+}
+
+# 人物：给学派专精加经验，只认带经验轨的技艺特质；调用方已存 scope:sot_school
+sot_add_craft_xp_effect = {
+	scope:sot_school.var:sot_craft = { save_temporary_scope_as = sot_item }
+	if = {
+		limit = { has_trait = scope:sot_item }
+		if = {
+			limit = { scope:sot_item = { this = trait:lifestyle_hunter } }
+			add_trait_xp = {
+				trait = lifestyle_hunter
+				track = hunter
+				value = $VALUE$
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item = { this = trait:lifestyle_traveler } }
+			add_trait_xp = {
+				trait = lifestyle_traveler
+				track = travel
+				value = $VALUE$
+			}
+		}
+		else_if = {
+			limit = {
+				scope:sot_item = {
+					OR = {
+						this = trait:lifestyle_physician
+						this = trait:lifestyle_mystic
+						this = trait:lifestyle_blademaster
+						this = trait:lifestyle_reveler
+						this = trait:lifestyle_poet
+					}
+				}
+			}
+			add_trait_xp = {
+				trait = scope:sot_item
+				value = $VALUE$
+			}
+		}
+	}
+}
+
+# 人物（掌门）：给门生 RECIPIENT 一个弱把柄、互加好感；双方都是考绩政体时顺带建立原版师门关系
+# 调用方已存 scope:sot_master（即本作用域）
+sot_patron_protege_effect = {
+	if = {
+		limit = {
+			can_add_hook = {
+				target = $RECIPIENT$
+				type = favor_hook
+			}
+		}
+		add_hook = {
+			target = $RECIPIENT$
+			type = favor_hook
+		}
+	}
+	add_opinion = {
+		target = $RECIPIENT$
+		modifier = respect_opinion
+		opinion = 15
+	}
+	$RECIPIENT$ = {
+		add_opinion = {
+			target = scope:sot_master
+			modifier = grateful_opinion
+			opinion = 15
+		}
+	}
+	if = {
+		limit = {
+			government_allows = merit
+			$RECIPIENT$ = { government_allows = merit }
+		}
+		set_elder_relation_no_breakup_effect = {
+			ELDER = scope:sot_master
+			DISCIPLE = $RECIPIENT$
+		}
+	}
+}
+
+# 掌门：开坛讲学，从 sot_candidates 名单里收一名尚无师门的人；调用方已存 scope:sot_school
+sot_lecture_take_one_effect = {
+	if = {
+		limit = {
+			scope:sot_school = {
+				NOT = { sot_school_full_trigger = yes }
+			}
+			any_in_list = {
+				list = sot_candidates
+				NOT = { sot_in_school_trigger = yes }
+			}
+		}
+		random_in_list = {
+			list = sot_candidates
+			limit = {
+				NOT = { sot_in_school_trigger = yes }
+			}
+			weight = {
+				base = 1
+				modifier = { add = learning }
+			}
+			sot_join_school_effect = yes
+		}
+	}
+}
+
+# 遣门人行事成功：县得受惠修正（按专精门类），门人得经验，掌门得威望
+# 调用方已存 scope:sot_school、scope:sot_master、scope:sot_disciple、scope:sot_county
+sot_dispatch_success_effect = {
+	if = {
+		limit = { scope:sot_school = { has_variable = sot_craft } }
+		scope:sot_school.var:sot_craft = { save_temporary_scope_as = sot_item }
+	}
+	scope:sot_county = {
+		if = {
+			limit = { scope:sot_item ?= { sot_craft_medicine_trigger = yes } }
+			add_county_modifier = {
+				modifier = sot_p1_benefit_clinic_modifier
+				years = 5
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item ?= { sot_craft_martial_trigger = yes } }
+			add_county_modifier = {
+				modifier = sot_p1_benefit_militia_modifier
+				years = 5
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item ?= { sot_craft_governance_trigger = yes } }
+			add_county_modifier = {
+				modifier = sot_p1_benefit_canal_modifier
+				years = 5
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item ?= { sot_craft_travel_trigger = yes } }
+			add_county_modifier = {
+				modifier = sot_p1_benefit_relief_modifier
+				years = 5
+			}
+		}
+		else = {
+			add_county_modifier = {
+				modifier = sot_p1_benefit_teaching_modifier
+				years = 5
+			}
+		}
+	}
+	scope:sot_disciple = {
+		if = {
+			limit = {
+				exists = scope:sot_item
+				has_trait = scope:sot_item
+			}
+			sot_add_craft_xp_effect = { VALUE = 20 }
+		}
+		else = {
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+		}
+	}
+	scope:sot_master = { add_prestige = minor_prestige_gain }
+}
+
+# 人物（掌门）：存 scope:sot_master、scope:sot_school
+sot_master_setup_effect = {
+	save_scope_as = sot_master
+	random_held_title = {
+		limit = { has_title_law = sot_school_elective_succession_law }
+		save_scope_as = sot_school
+	}
+}
+
+# 人物（门人）：存 scope:sot_disciple、scope:sot_school、scope:sot_master
+sot_disciple_setup_effect = {
+	save_scope_as = sot_disciple
+	random_claim = {
+		limit = { has_title_law = sot_school_elective_succession_law }
+		save_scope_as = sot_school
+	}
+	scope:sot_school.holder ?= { save_scope_as = sot_master }
+}
+
+# 人物（门人）：离开 scope:sot_school
+sot_remove_from_school_effect = {
+	remove_claim = scope:sot_school
+	remove_character_modifier = sot_disciple_modifier
+}
+
+# 人物（门人）：自行退出；师法算叛出师门。调用方已存 scope:sot_school、scope:sot_master
+sot_leave_school_effect = {
+	if = {
+		limit = {
+			scope:sot_school.var:sot_code ?= flag:lineage
+			exists = scope:sot_master
+		}
+		scope:sot_master = {
+			add_opinion = {
+				target = scope:sot_disciple
+				modifier = betrayal_opinion
+				opinion = -60
+			}
+		}
+		create_character_memory = {
+			type = sot_p1_betrayed_master_memory
+			participants = { master = scope:sot_master }
+		}
+	}
+	sot_remove_from_school_effect = yes
+}

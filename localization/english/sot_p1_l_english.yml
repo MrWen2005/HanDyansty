@@ -1,0 +1,294 @@
+﻿l_english:
+ # School record
+ sot_core.0200.renown:0 "Renown: [sot_school.MakeScope.ScriptValue('sot_school_renown_value')|0] ([sot_school.Custom('SotSchoolTier')])\nLiving disciples: [sot_school.MakeScope.ScriptValue('sot_school_disciple_count_value')|0]\n"
+ sot_school_tier_1:0 "Family Learning"
+ sot_school_tier_2:0 "Local School"
+ sot_school_tier_3:0 "Regional School"
+ sot_school_tier_4:0 "Eminent School"
+ sot_school_tier_5:0 "Grand Masters of the Realm"
+
+ # Modifiers
+ sot_p1_ideal_diplomacy_modifier:0 "Schooled in Rhetoric"
+ sot_p1_ideal_diplomacy_modifier_desc:0 "This character learned the art of persuasion from their school."
+ sot_p1_ideal_martial_modifier:0 "Schooled in Strategy"
+ sot_p1_ideal_martial_modifier_desc:0 "This character learned the art of war from their school."
+ sot_p1_ideal_stewardship_modifier:0 "Schooled in Statecraft"
+ sot_p1_ideal_stewardship_modifier_desc:0 "This character learned the art of governing from their school."
+ sot_p1_ideal_intrigue_modifier:0 "Schooled in Cunning"
+ sot_p1_ideal_intrigue_modifier_desc:0 "This character learned to read the hearts of others from their school."
+ sot_p1_ideal_learning_modifier:0 "Schooled in the Classics"
+ sot_p1_ideal_learning_modifier_desc:0 "This character learned the study of the classics from their school."
+ sot_p1_stayed_modifier:0 "Stayed at the Master's Side"
+ sot_p1_stayed_modifier_desc:0 "Having completed their studies, this character stayed with the headmaster to carry on the teaching."
+ sot_p1_served_modifier:0 "Graduate of a Great School"
+ sot_p1_served_modifier_desc:0 "Having completed their studies, this character went out into the world to serve."
+ sot_p1_recluse_modifier:0 "Learned Recluse"
+ sot_p1_recluse_modifier_desc:0 "Having completed their studies, this character left the school and sought no fame."
+ sot_p1_benefit_clinic_modifier:0 "Disciples' Free Clinic"
+ sot_p1_benefit_clinic_modifier_desc:0 "Disciples of a school came to this county to treat the sick."
+ sot_p1_benefit_teaching_modifier:0 "Disciples' Village School"
+ sot_p1_benefit_teaching_modifier_desc:0 "Disciples of a school came to this county to teach its children."
+ sot_p1_benefit_canal_modifier:0 "Disciples' Canals"
+ sot_p1_benefit_canal_modifier_desc:0 "Disciples of a school came to this county to oversee the digging of canals."
+ sot_p1_benefit_militia_modifier:0 "Disciples' Militia Drill"
+ sot_p1_benefit_militia_modifier_desc:0 "Disciples of a school came to this county to drill the local militia."
+ sot_p1_benefit_relief_modifier:0 "Disciples' Relief"
+ sot_p1_benefit_relief_modifier_desc:0 "Disciples of a school came to this county to relieve the poor."
+ sot_p1_pure_talk_modifier:0 "Afterglow of Pure Conversation"
+ sot_p1_pure_talk_modifier_desc:0 "This character recently spent a whole night in pure conversation."
+ sot_p1_lecture_modifier:0 "Renowned Lecturer"
+ sot_p1_lecture_modifier_desc:0 "This character recently gave public lectures that were talked about far and wide."
+
+ # Memories
+ sot_p1_betrayed_master_memory:0 "betrayed my master"
+ sot_p1_betrayed_master_memory_desc:0 "I abandoned the school of [master.GetFirstName]"
+ sot_p1_betrayed_master_memory_desc_second_perspective:0 "you abandoned the school of [master.GetFirstName]"
+ sot_p1_betrayed_master_memory_desc_third_perspective:0 "[owner.GetTitledFirstName] abandoned the school of [master.GetFirstName]"
+ sot_p1_graduated_memory:0 "completed my studies"
+ sot_p1_graduated_memory_desc:0 "I completed my studies under [master.GetFirstName]"
+ sot_p1_graduated_memory_desc_second_perspective:0 "you completed your studies under [master.GetFirstName]"
+ sot_p1_graduated_memory_desc_third_perspective:0 "[owner.GetTitledFirstName] completed [owner.GetHerHis] studies under [master.GetFirstName]"
+
+ # Imbuing
+ sot_imbue_virtue_desc:0 "Takes in the school's Virtue"
+ sot_imbue_craft_desc:0 "Picks up the school's Craft"
+ sot_imbue_ideal_desc:0 "Absorbs the school's Ideal"
+ sot_imbue_theory_desc:0 "Masters the school's Theory"
+ sot_imbue_tenet_desc:0 "Embraces the school's Tenet"
+
+ # Election
+ sot_vote_candidate_mentor:0 "The headmaster is [candidate.GetHerHis] mentor: $VALUE|=+0$"
+ sot_vote_candidate_lineage:0 "Orthodox Lineage values learning and discipleship: $VALUE|=+0$"
+ sot_vote_candidate_open:0 "Open Gates values diplomacy and standing: $VALUE|=+0$"
+ sot_vote_candidate_debate:0 "Disputation values learning and diplomacy: $VALUE|=+0$"
+ sot_vote_candidate_practice:0 "[candidate.GetSheHe|U] has mastered the school's Craft: $VALUE|=+0$"
+ sot_vote_candidate_recluse:0 "[candidate.GetSheHe|U] has withdrawn into reclusion: $VALUE|=+0$"
+
+ # Recruitment conditions
+ sot_recipient_in_school_tt:0 "[recipient.GetShortUIName|U] already leads or belongs to a school"
+ sot_recipient_out_of_range_tt:0 "[recipient.GetShortUIName|U] is outside the reach of your school"
+ sot_recipient_below_entry_tt:0 "[recipient.GetShortUIName|U] does not meet the entry requirements of your school's code"
+ sot_school_full_tt:0 "The school has no room for more disciples"
+ sot_actor_in_school_tt:0 "You already lead or belong to a school"
+ sot_actor_out_of_range_tt:0 "You are outside the reach of [recipient.GetShortUIName]'s school"
+ sot_actor_below_entry_tt:0 "You do not meet the entry requirements of [recipient.GetShortUIName]'s school"
+ sot_found_not_disciple_tt:0 "You are not a disciple of any school"
+
+ # Teach
+ sot_teach_disciple_interaction:0 "Teach Disciple"
+ sot_teach_disciple_interaction_desc:0 "Personally instruct [recipient.GetShortUINameNoTooltip] in the teachings of your school"
+ sot_teach_disciple_interaction.success:0 "The disciple understands"
+ sot_teach_disciple_interaction.failure:0 "The disciple fails to grasp it"
+ sot_teach_nothing_left_tt:0 "[recipient.GetShortUIName|U] has already received everything your school passes on"
+
+ # Seek a master
+ sot_seek_master_interaction:0 "Ask to Become a Disciple"
+ sot_seek_master_interaction_desc:0 "Ask [recipient.GetShortUINameNoTooltip] to accept you as a disciple of [recipient.GetHerHis] school"
+ sot_seek_master_interaction_notification:0 "I have long admired your learning. I wish to become your disciple and study at your feet."
+ sot_ai_accept_seeker_learning:0 "[actor.GetShortUIName|U]'s [learning|E]"
+ sot_ai_accept_code_open:0 "Code: Open Gates"
+ sot_ai_accept_code_lineage:0 "Code: Orthodox Lineage"
+
+ # Pass on the classic
+ sot_pass_classic_interaction:0 "Pass On the Classic"
+ sot_pass_classic_interaction_desc:0 "Give a work of your school to [recipient.GetShortUINameNoTooltip] and become [recipient.GetHerHis] mentor"
+ sot_pass_classic_no_book_tt:0 "You hold no work of your school"
+
+ # Write a book
+ sot_write_book_decision:0 "Write a Treatise"
+ sot_write_book_decision_desc:0 "Years of study have given me insights I should not keep to myself. Let me set them down in a book, for my fellow disciples and for those who come after."
+ sot_write_book_decision_tooltip:0 "Write a work of your school"
+ sot_write_book_decision_confirm:0 "Take Up the Brush"
+ sot_write_book_graduated_tt:0 "You are the headmaster of a school, or a disciple who has completed their studies"
+ sot_write_book_tier_tt:0 "Your school is at least a Local School in renown"
+ sot_p1_book_name:0 "Essentials of the [sot_school.GetNameNoTooltip]"
+
+ # Open lecture
+ sot_open_lecture_decision:0 "Give Public Lectures"
+ sot_open_lecture_decision_desc:0 "My gates are open to all who wish to learn. Let me set up a lectern here and invite anyone with a will to study."
+ sot_open_lecture_decision_tooltip:0 "Lecture in public and gain new disciples"
+ sot_open_lecture_decision_confirm:0 "Begin the Lecture"
+ sot_open_lecture_decision_effect_tt:0 "You will lecture here and see who comes to listen"
+
+ # Pure conversation
+ sot_pure_talk_decision:0 "Pure Conversation"
+ sot_pure_talk_decision_desc:0 "The night is quiet, the hour right for pure conversation. Let me invite a kindred spirit to sit by the lamp and talk of being and non-being."
+ sot_pure_talk_decision_tooltip:0 "Spend a night in conversation with a courtier or guest"
+ sot_pure_talk_decision_confirm:0 "Light the Lamp"
+ sot_pure_talk_no_guest_tt:0 "You have an adult courtier or guest with at least #V 8#! [learning|E] to talk with"
+ sot_pure_talk_decision_effect_tt:0 "You will invite a courtier or guest to talk through the night"
+
+ # Dispatch a disciple
+ sot_dispatch_disciple_decision:0 "Send a Disciple into the World"
+ sot_dispatch_disciple_decision_desc:0 "Learning that cannot be used is empty talk. Let me send one of my disciples to the villages, to put what we teach to work for the people."
+ sot_dispatch_disciple_decision_tooltip:0 "Send a disciple to a county held by you or your [liege|E], benefiting it according to your school's Craft"
+ sot_dispatch_disciple_decision_confirm:0 "Send Them"
+ sot_dispatch_no_disciple_tt:0 "Your school has at least one adult disciple who is not imprisoned"
+ sot_dispatch_no_county_tt:0 "At least one county held by you or your [liege|E] is not currently benefiting from your disciples"
+ sot_dispatch_disciple_decision_effect_tt:0 "You will choose a disciple and send them to a county"
+
+ # Shared
+ sot_p1_every_disciple:0 "All disciples of the school"
+
+ # 0100 Graduation
+ sot_p1.0100.t:0 "Completing My Studies"
+ sot_p1.0100.desc:0 "[sot_master.GetFirstName] called me in, leafed through my latest notes and nodded. \"You have learned all that this school can teach you. The road from here is yours to walk.\"\n\nAfter all these years under [sot_master.GetHerHis] roof, I must decide where I go next."
+ sot_p1.0100.a:0 "I will stay at my master's side."
+ sot_p1.0100.b:0 "Learning is meant to be used. I will serve."
+ sot_p1.0100.c:0 "I will withdraw from the world."
+
+ # 0200 Lecture
+ sot_p1.0200.t:0 "Public Lectures"
+ sot_p1.0200.desc:0 "The lectern stood in an open field, and as soon as I sat down a crowd gathered: young people from nearby courts, wandering scholars, and a few ragged youths craning their necks at the very back.\n\nWhen I finished, several came forward to ask to study with me. Whom should I take?"
+ sot_p1.0200.a:0 "All who come are welcome."
+ sot_p1.0200.b:0 "I will choose the most gifted."
+ sot_p1.0200.c:0 "Even the poor may love learning."
+ sot_p1.0200.a.tt:0 "Up to #V 3#! local people without a school become your disciples"
+ sot_p1.0200.b.tt:0 "The local person with the highest [learning|E] and no school becomes your disciple"
+ sot_p1.0200.c.tt:0 "#V 1#! or #V 2#! poor students join your court as your disciples"
+
+ # 0300 Pure conversation
+ sot_p1.0300.t:0 "A Night of Pure Conversation"
+ sot_p1.0300.desc:0 "By the flickering candle, [sot_guest.GetFirstName] sat across from me. We talked from being and non-being to the teachings of the sages and the ways of nature, and before we knew it the window was growing pale.\n\nAt the height of our talk, [sot_guest.GetFirstName] posed a question and waited to see how I would answer."
+ sot_p1.0300.a:0 "Let us talk till dawn of things beyond this world."
+ sot_p1.0300.b:0 "Wine! And let the words flow freely!"
+ sot_p1.0300.c:0 "I will refute this, before everyone."
+ sot_p1.0300.b.friend:0 "Kindred spirits"
+ sot_p1.0300.b.rival:0 "A drunken insult"
+ sot_p1.0300.b.nothing:0 "A merry night, and nothing more"
+
+ # 0400 Dispatch
+ sot_p1.0400.t:0 "Learning Put to Work"
+ sot_p1.0400.desc:0 "The elders of [sot_county.GetNameNoTooltip] sent word that their villages lack healers and teachers. I thought of [sot_disciple.GetFirstName], who has studied with me for years and ought to see the real world.\n\nBut the country roads are hard, and the journey may not go smoothly."
+ sot_p1.0400.a:0 "Go, and do not waste what you have learned."
+ sot_p1.0400.b:0 "I will go with you."
+ sot_p1.0400.c:0 "Not yet. Another time."
+ sot_p1.0400.success:0 "The disciple succeeds"
+ sot_p1.0400.failure:0 "The disciple returns empty-handed"
+ sot_p1.0400.ill:0 "The disciple falls ill on the road"
+ sot_p1.0400.wounded:0 "The disciple meets danger on the road"
+
+ # 1001
+ sot_p1.1001.t:0 "Departing from the Master's Teaching"
+ sot_p1.1001.desc:0 "Someone left a new essay by [sot_disciple.GetFirstName] on my desk. Its reading of the classics differs from mine at every turn, and in places it openly calls the old interpretation wrong.\n\nOur school has always passed its teaching down word for word. If this spreads among the disciples, whom will the young ones believe?"
+ sot_p1.1001.a:0 "The school's teaching is not to be altered!"
+ sot_p1.1001.b:0 "No one master holds all truth. Let me hear it."
+ sot_p1.1001.c:0 "Heresy! Out of my school!"
+
+ # 1002
+ sot_p1.1002.t:0 "Collating the Commentaries"
+ sot_p1.1002.desc:0 "Copied by hand over generations, our commentaries have gathered errors. At a lecture the other day two disciples, each holding a different copy, argued red-faced over a single character.\n\nIf they are not collated now, a few more generations will leave them unrecognizable."
+ sot_p1.1002.a:0 "I will shut my door and check every word."
+ sot_p1.1002.b:0 "Many hands make light work."
+ sot_p1.1002.c:0 "Commentaries are a small matter."
+
+ # 1003
+ sot_p1.1003.t:0 "Rivalry for the Mantle"
+ sot_p1.1003.desc:0 "Everyone in the school whispers that the next headmaster will be either [sot_disciple.GetFirstName] or [sot_disciple_two.GetFirstName]. The two are polite to each other in public but compete behind each other's backs, and the disciples have split into two camps.\n\nSooner or later, I will have to say something."
+ sot_p1.1003.a:0 "By learning, the elder deserves it."
+ sot_p1.1003.b:0 "The younger may yet surpass them."
+ sot_p1.1003.c:0 "It is too soon to say."
+
+ # 1101
+ sot_p1.1101.t:0 "A Disciple Run Wild"
+ sot_p1.1101.desc:0 "Word has spread through the market: [sot_disciple.GetFirstName] picks quarrels and throws my name around, boasting, \"My master has three thousand students. Who are you to cross me?\"\n\nOur gates are open to all, so some bad sorts are bound to slip in. But talk like this ruins the name of the whole school."
+ sot_p1.1101.a:0 "Such a disgrace cannot stay!"
+ sot_p1.1101.b:0 "Youthful spirit. I will answer for it."
+ sot_p1.1101.c:0 "A stern warning, and no more."
+
+ # 1102
+ sot_p1.1102.t:0 "Trouble at the Gate"
+ sot_p1.1102.desc:0 "Late at night, [sot_disciple.GetFirstName] came to me in a panic. [sot_disciple.GetSheHe|U] has been dragged into a shady affair, and people asking questions are already at the door.\n\n[sot_disciple.GetSheHe|U] knelt and begged me to help, for the sake of our bond as master and disciple."
+ sot_p1.1102.a:0 "I cannot abandon one of my own."
+ sot_p1.1102.b:0 "My school has no part in this."
+ sot_p1.1102.c:0 "You cannot stay here any longer."
+
+ # 1103
+ sot_p1.1103.t:0 "A Poor Student at the Gate"
+ sot_p1.1103.desc:0 "A youth stood outside my gate the whole day. When I came out, he dropped to his knees: his family cannot afford the tuition, and he asks only to sweep the floors and listen to the lectures.\n\nIn his hands he clutches an old copy of a book, crammed with notes, its corners worn through."
+ sot_p1.1103.a:0 "Teaching knows no class. Come in."
+ sot_p1.1103.b:0 "I already have more students than I can teach."
+ sot_p1.1103.a.tt:0 "A poor student joins your court as your disciple"
+
+ # 1201
+ sot_p1.1201.t:0 "Disciples at Odds"
+ sot_p1.1201.desc:0 "No sooner had the lecture ended than [sot_disciple.GetFirstName] and [sot_disciple_two.GetFirstName] began to argue, from principles to each other's character, until they nearly came to blows.\n\nThe other disciples are all looking at me."
+ sot_p1.1201.a:0 "A gentleman may differ in harmony."
+ sot_p1.1201.b:0 "Truth grows clearer in debate. Let them be."
+ sot_p1.1201.c:0 "I will settle this for you."
+
+ # 1202
+ sot_p1.1202.t:0 "The Young Are to Be Respected"
+ sot_p1.1202.desc:0 "At today's lecture, [sot_disciple.GetFirstName] stood up before everyone and asked three questions in a row that left me lost for words. The hall fell silent, waiting to see how I would respond.\n\nIn all honesty, [sot_disciple.GetSheHe] has a point."
+ sot_p1.1202.a:0 "The young surpass me. I concede."
+ sot_p1.1202.b:0 "How dare you!"
+ sot_p1.1202.b.leave:0 "[sot_disciple.GetShortUIName|U] may leave the school over this"
+
+ # 1203
+ sot_p1.1203.t:0 "A Challenger Calls"
+ sot_p1.1203.desc:0 "[sot_guest.GetFirstName] came to see me and, barely past the greetings, said plainly, \"I have long heard of your learning, and I have come to put it to the test.\" In other words, a public debate.\n\nMy disciples have heard and are already gathering in the hall."
+ sot_p1.1203.a:0 "If you have come to debate, so be it."
+ sot_p1.1203.b:0 "I will not trade words with such a person."
+ sot_p1.1203.a.win:0 "The challenger is won over"
+ sot_p1.1203.a.lose:0 "The challenger prevails"
+
+ # 1301
+ sot_p1.1301.t:0 "A Disciple Asks to Go"
+ sot_p1.1301.desc:0 "[sot_disciple.GetFirstName] came to take leave of me, saying [sot_disciple.GetSheHe] has read enough books and wants to go to the villages and do real work with [sot_disciple.GetHerHis] own hands.\n\n[sot_disciple.GetSheHe|U] means well, but [sot_disciple.GetHerHis] learning is still green."
+ sot_p1.1301.a:0 "Go, and practice what you have learned."
+ sot_p1.1301.b:0 "You are not ready yet."
+
+ # 1302
+ sot_p1.1302.t:0 "The Villagers Ask for Help"
+ sot_p1.1302.desc:0 "A group of villagers came together to my gate. The harvest was poor this year and some have fallen ill; they heard that our school does good for the common people and came to ask.\n\nThey stand at the door, wringing their hands, not daring to come in."
+ sot_p1.1302.a:0 "I will give all I can."
+ sot_p1.1302.b:0 "I will go myself and do what I can."
+ sot_p1.1302.c:0 "This is beyond my power."
+
+ # 1303
+ sot_p1.1303.t:0 "The Hardship of Labor"
+ sot_p1.1303.desc:0 "Our rule is that every disciple works in the fields each day, for learning comes through the hands. But [sot_disciple.GetFirstName] recently worked until [sot_disciple.GetSheHe] fell ill, and many disciples complain in private that they came to study, not to be tenant farmers."
+ sot_p1.1303.a:0 "Learning without labor is not our way."
+ sot_p1.1303.b:0 "A little rest will do no harm."
+
+ # 2001
+ sot_p1.2001.t:0 "A Disciple's Question"
+ sot_p1.2001.desc:0 "[sot_disciple.GetFirstName] came to me with a book, saying there is a passage [sot_disciple.GetSheHe] has puzzled over for days without making sense of it.\n\nI looked at the passage [sot_disciple.GetSheHe] pointed to. It is indeed hard to understand."
+ sot_p1.2001.a:0 "Show one corner, and let them find the other three."
+ sot_p1.2001.b:0 "Study without thought is wasted. Think it through yourself."
+
+ # 2002
+ sot_p1.2002.t:0 "Old Manuscripts"
+ sot_p1.2002.desc:0 "Clearing out my book chest, I found a stack of my early writings. Rereading them, some ideas still seem sound to me; others are so naive they make me blush."
+ sot_p1.2002.a:0 "These need revising."
+ sot_p1.2002.b:0 "Into the fire with them."
+
+ # 2003
+ sot_p1.2003.t:0 "Drawn by Reputation"
+ sot_p1.2003.desc:0 "A scholar has come from far away, saying they have read the works of our school, long admired it, and wish to start over as a disciple.\n\nThe way my school's name is spreading, there will be more like this."
+ sot_p1.2003.a:0 "A guest from afar is welcome."
+ sot_p1.2003.b:0 "My school has no need of this one."
+ sot_p1.2003.a.tt:0 "A scholar joins your court as your disciple"
+
+ # 2101
+ sot_p1.2101.t:0 "Fellow Disciples"
+ sot_p1.2101.desc:0 "[sot_disciple_two.GetFirstName] came to me, saying [sot_disciple_two.GetSheHe] had gained some insight from recent reading and wanted to compare notes. We sat down in the courtyard and began with a single line of scripture."
+ sot_p1.2101.a:0 "Among any three, one can be my teacher."
+ sot_p1.2101.b:0 "Let us see whose learning runs deeper."
+ sot_p1.2101.b.win:0 "Slightly the better"
+ sot_p1.2101.b.lose:0 "Bested"
+
+ # 2102
+ sot_p1.2102.t:0 "A Master's Request"
+ sot_p1.2102.desc:0 "[sot_master.GetFirstName] has asked me to run an errand: borrow a book from an old friend of [sot_master.GetHerHis] and copy it out word for word. The road is long and the book thick; it will take months at least."
+ sot_p1.2102.a:0 "I dare not refuse my master."
+ sot_p1.2102.b:0 "I have other duties."
+
+ # 2103
+ sot_p1.2103.t:0 "Doubting the Master"
+ sot_p1.2103.desc:0 "Lately, the more I read, the more certain points in [sot_master.GetFirstName]'s teaching seem not to hold. Yet the rule of our school has always been to believe first and doubt later.\n\nShould I speak these doubts aloud?"
+ sot_p1.2103.a:0 "I will keep my doubts for now."
+ sot_p1.2103.b:0 "In virtue, one need not yield even to one's teacher."
+ sot_p1.2103.c:0 "Our paths have parted."
+ sot_p1.2103.b.good:0 "The master approves"
+ sot_p1.2103.b.bad:0 "The master is displeased"

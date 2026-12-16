@@ -1,0 +1,242 @@
+﻿# 第三期决议：三教大业（一派一次，学派头衔记 sot_grand_deed）、游学
+
+# 儒：刊立石经
+sot_stone_classics_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	ai_check_interval = 120
+
+	is_shown = {
+		sot_faith_ru_trigger = yes
+		sot_grand_deed_open_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_grand_deed_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 4 }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		gold = major_gold_value
+		prestige = major_prestige_value
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		hidden_effect = {
+			scope:sot_school = {
+				set_variable = {
+					name = sot_grand_deed
+					value = flag:stone_classics
+				}
+			}
+		}
+		custom_tooltip = sot_stone_classics_decision_effect_tt
+		trigger_event = {
+			id = sot_p3.0201
+			days = { 90 180 }
+		}
+	}
+
+	ai_will_do = {
+		base = 50
+		modifier = {
+			add = 30
+			has_trait = diligent
+		}
+	}
+}
+
+# 道：开治立观
+sot_daoist_parish_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	ai_check_interval = 120
+
+	is_shown = {
+		sot_faith_dao_trigger = yes
+		sot_grand_deed_open_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_grand_deed_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 4 }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		gold = medium_gold_value
+		piety = major_piety_value
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		hidden_effect = {
+			scope:sot_school = {
+				set_variable = {
+					name = sot_grand_deed
+					value = flag:daoist_parish
+				}
+			}
+		}
+		custom_tooltip = sot_daoist_parish_decision_effect_tt
+		trigger_event = {
+			id = sot_p3.0202
+			days = { 90 180 }
+		}
+	}
+
+	ai_will_do = {
+		base = 50
+		modifier = {
+			add = 30
+			has_trait = zealous
+		}
+	}
+}
+
+# 佛：设场译经
+sot_translation_field_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	ai_check_interval = 120
+
+	is_shown = {
+		sot_faith_fo_trigger = yes
+		sot_grand_deed_open_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_grand_deed_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 4 }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		gold = major_gold_value
+		piety = major_piety_value
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		hidden_effect = {
+			scope:sot_school = {
+				set_variable = {
+					name = sot_grand_deed
+					value = flag:translation_field
+				}
+			}
+		}
+		custom_tooltip = sot_translation_field_decision_effect_tt
+		trigger_event = {
+			id = sot_p3.0203
+			days = { 90 180 }
+		}
+	}
+
+	ai_will_do = {
+		base = 50
+		modifier = {
+			add = 30
+			has_trait = zealous
+		}
+	}
+}
+
+# 游学：门人启程前往掌门所在地，到达后受教（学派须到乡里之学）
+sot_study_tour_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_career.dds" }
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+
+	is_shown = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_study_tour_tier_tt
+			any_claim = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 2 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_study_tour_master_away_tt
+			any_claim = {
+				has_title_law = sot_school_elective_succession_law
+				holder ?= {
+					is_imprisoned = no
+					NOT = { location = root.location }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		is_travelling = no
+		is_at_war = no
+	}
+
+	cost = {
+		gold = minor_gold_value
+	}
+
+	effect = {
+		sot_disciple_setup_effect = yes
+		custom_tooltip = sot_study_tour_decision_effect_tt
+		start_travel_plan = {
+			destination = scope:sot_master.location
+			on_arrival_event = sot_p3.0101
+			on_arrival_destinations = last
+		}
+	}
+
+	ai_potential = {
+		is_adult = yes
+		NOT = { sot_disciple_finished_trigger = yes }
+	}
+
+	ai_will_do = {
+		base = 15
+		modifier = {
+			add = 20
+			has_trait = diligent
+		}
+		modifier = {
+			add = 15
+			has_trait = lifestyle_traveler
+		}
+		modifier = {
+			factor = 0.5
+			is_landed = yes
+		}
+	}
+}

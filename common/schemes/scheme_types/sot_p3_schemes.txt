@@ -1,0 +1,304 @@
+﻿# 第三期计谋：游说文化首领、游说礼仪首领
+# 结构照原版 study_faith / sway：个人计谋、basic（不用特工）；basic 计谋完成一阶段会重开，故结果事件里手动 end_scheme
+
+#################################
+# 游说文化首领：成功则对方文化得到本派理论对应的革新（显学可用）
+#################################
+sot_lobby_culture = {
+	skill = learning
+	desc = sot_lobby_culture_desc_general
+	success_desc = "SOT_LOBBY_CULTURE_SUCCESS_DESC"
+	icon = icon_scheme_culture
+	illustration = "gfx/interface/illustrations/event_scenes/study.dds"
+	target_type = character
+	is_secret = no
+	is_basic = yes
+	cooldown = { years = 5 }
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 545
+	base_maximum_success = 90
+	minimum_success = 5
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+		custom_tooltip = {
+			text = sot_lobby_school_theory_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_theory_has_modifier_trigger = yes
+			}
+		}
+		custom_tooltip = {
+			text = sot_lobby_culture_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 4 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_lobby_culture_has_theory_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				save_temporary_scope_as = sot_school
+			}
+			scope:target.culture = {
+				NOT = { sot_culture_has_school_theory_trigger = yes }
+			}
+		}
+	}
+
+	valid = {
+		is_incapable = no
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		scope:target = { culture.culture_head ?= this }
+	}
+
+	odds_prediction = {
+		add = odds_skill_contribution_learning_value
+		add = 10
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 10
+		modifier = {
+			add = {
+				value = scope:owner.learning
+				multiply = 2
+			}
+			desc = SCHEME_LEARNING_MODIFIER
+			scope:owner.learning > 0
+		}
+		modifier = {
+			add = 15
+			desc = sot_scheme_school_tier_5
+			scope:owner = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					sot_school_tier_trigger = { TIER = 5 }
+				}
+			}
+		}
+		modifier = {
+			add = 10
+			desc = sot_scheme_same_culture
+			scope:owner.culture = scope:target.culture
+		}
+		modifier = {
+			add = 10
+			desc = sot_scheme_same_faith
+			scope:owner.faith = scope:target.faith
+		}
+		modifier = {
+			add = 15
+			desc = sot_scheme_target_likes_me
+			scope:target = {
+				opinion = {
+					target = scope:owner
+					value >= 50
+				}
+			}
+		}
+		modifier = {
+			add = -20
+			desc = sot_scheme_target_dislikes_me
+			scope:target = {
+				opinion = {
+					target = scope:owner
+					value < 0
+				}
+			}
+		}
+		modifier = {
+			add = -10
+			desc = sot_scheme_target_disciple_of_other
+			scope:target = {
+				sot_in_school_trigger = yes
+				NOT = {
+					any_claim = {
+						holder ?= scope:owner
+					}
+				}
+			}
+		}
+		personal_scheme_base_success_chance_modifiers = yes
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = scheme_successful
+				value = yes
+			}
+		}
+		scope:owner = {
+			if = {
+				limit = { exists = scope:scheme_successful }
+				trigger_event = sot_p3.0001
+			}
+			else = {
+				trigger_event = sot_p3.0002
+			}
+		}
+	}
+}
+
+#################################
+# 游说礼仪首领：成功则该礼仪换入本派信条（天下宗师可用）
+#################################
+sot_lobby_rite = {
+	skill = learning
+	desc = sot_lobby_rite_desc_general
+	success_desc = "SOT_LOBBY_RITE_SUCCESS_DESC"
+	icon = icon_scheme_study_scriptures
+	illustration = "gfx/interface/illustrations/event_scenes/temple.dds"
+	target_type = character
+	is_secret = no
+	is_basic = yes
+	cooldown = { years = 10 }
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 730
+	base_maximum_success = 75
+	minimum_success = 5
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+		custom_tooltip = {
+			text = sot_lobby_school_tenet_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				has_variable = sot_tenet
+			}
+		}
+		custom_tooltip = {
+			text = sot_lobby_rite_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 5 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_lobby_rite_has_tenet_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				has_variable = sot_tenet
+				var:sot_tenet = { save_temporary_scope_as = sot_item }
+			}
+			scope:target.rite = {
+				NOT = { rite_has_tenet = scope:sot_item }
+				rite_can_choose_tenet = scope:sot_item
+			}
+		}
+	}
+
+	valid = {
+		is_incapable = no
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			has_variable = sot_tenet
+		}
+		scope:target = { rite.head_of_rite ?= this }
+	}
+
+	odds_prediction = {
+		add = odds_skill_contribution_learning_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 0
+		modifier = {
+			add = {
+				value = scope:owner.learning
+				multiply = 2
+			}
+			desc = SCHEME_LEARNING_MODIFIER
+			scope:owner.learning > 0
+		}
+		modifier = {
+			add = {
+				value = scope:owner.piety_level
+				multiply = 5
+			}
+			desc = SCHEME_PIETY_LEVEL_MODIFIER
+			scope:owner.piety_level > 0
+		}
+		modifier = {
+			add = 10
+			desc = sot_scheme_same_faith
+			scope:owner.faith = scope:target.faith
+		}
+		modifier = {
+			add = 15
+			desc = sot_scheme_target_likes_me
+			scope:target = {
+				opinion = {
+					target = scope:owner
+					value >= 50
+				}
+			}
+		}
+		modifier = {
+			add = -25
+			desc = sot_scheme_target_dislikes_me
+			scope:target = {
+				opinion = {
+					target = scope:owner
+					value < 0
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			desc = sot_scheme_target_disciple_of_mine
+			scope:target = {
+				any_claim = {
+					holder ?= scope:owner
+				}
+			}
+		}
+		personal_scheme_base_success_chance_modifiers = yes
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = scheme_successful
+				value = yes
+			}
+		}
+		scope:owner = {
+			if = {
+				limit = { exists = scope:scheme_successful }
+				trigger_event = sot_p3.0011
+			}
+			else = {
+				trigger_event = sot_p3.0012
+			}
+		}
+	}
+}

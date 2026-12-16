@@ -1,0 +1,322 @@
+﻿# 学派理论：汉晋十二革新，只能由学派推行解锁（add_innovation）
+# 照原版 innovation_french_peerage（00_high_medieval_innovations.txt）的写法：can_progress 永不成立，平时不会自然研究出来
+# 每个革新对应一个人物承学修正 <革新键>_bearer_modifier，见 common/modifiers/sot_ideas_modifiers.txt
+
+@sot_misc_inventions = "gfx/interface/icons/culture_innovations/innovation_misc_inventions.dds"
+@sot_majesty_01 = "gfx/interface/icons/culture_innovations/innovation_majesty_01.dds"
+@sot_majesty_02 = "gfx/interface/icons/culture_innovations/innovation_majesty_02.dds"
+@sot_majesty_03 = "gfx/interface/icons/culture_innovations/innovation_majesty_03.dds"
+@sot_administration_01 = "gfx/interface/icons/culture_innovations/innovation_administration_01.dds"
+@sot_administration_02 = "gfx/interface/icons/culture_innovations/innovation_administration_02.dds"
+@sot_administration_03 = "gfx/interface/icons/culture_innovations/innovation_administration_03.dds"
+@sot_block_printing = "gfx/interface/icons/culture_innovations/innovation_block_printing.dds"
+@sot_pharmacopoeia = "gfx/interface/icons/culture_innovations/innovation_pharmacopoeia.dds"
+@sot_plenary_assemblies = "gfx/interface/icons/culture_innovations/innovation_plenary_assemblies.dds"
+@sot_farm = "gfx/interface/icons/culture_innovations/innovation_farm.dds"
+@sot_welfare_02 = "gfx/interface/icons/culture_innovations/innovation_welfare_02.dds"
+
+########################
+# 儒
+########################
+
+# 章句之学
+sot_innovation_zhangju = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_block_printing
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 古文训诂
+sot_innovation_guwen = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_misc_inventions
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		trade_good_books_paper_production_mult = 0.1
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 天人感应
+sot_innovation_tianren = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_majesty_03
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.05
+		clergy_opinion = 5
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 名教之治
+sot_innovation_mingjiao = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_administration_02
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		vassal_opinion = 3
+		monthly_control_change_when_below_baseline_mult = 0.1
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+########################
+# 道
+########################
+
+# 贵无
+sot_innovation_guiwu = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_majesty_02
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		stress_loss_mult = 0.1
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 任自然
+sot_innovation_ziran = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_majesty_01
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		stress_gain_mult = -0.05
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 金丹
+sot_innovation_jindan = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_pharmacopoeia
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		negate_health_penalty_add = 0.1
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 符水
+sot_innovation_fushui = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_welfare_02
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		epidemic_resistance = 5
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+########################
+# 佛
+########################
+
+# 格义
+sot_innovation_geyi = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_plenary_assemblies
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		different_faith_opinion = 5
+		faith_conversion_piety_cost_mult = -0.1
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 般若性空
+sot_innovation_bore = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_administration_03
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		stress_gain_mult = -0.05
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 禅数
+sot_innovation_chanshu = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_administration_01
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.05
+	}
+
+	county_modifier = {
+		religious_tax_mult = 0.05
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}
+
+# 念佛往生
+sot_innovation_nianfo = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_early_medieval
+	icon = @sot_farm
+
+	can_progress = {
+		custom_tooltip = {
+			text = sot_innovation_unlocked_by_school_tt
+			always = no
+		}
+	}
+
+	county_modifier = {
+		popular_opinion_add = 3
+		religious_tax_mult = 0.03
+	}
+
+	ai_weight_for_fascination = {
+		value = 0
+	}
+}

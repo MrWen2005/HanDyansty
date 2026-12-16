@@ -1,0 +1,87 @@
+﻿# 论战获胜
+sot_p2_debate_won_memory = {
+	categories = { positive }
+	icon = "prestige_memory.dds"
+
+	description = {
+		random_valid = {
+			desc = sot_p2_debate_won_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = sot_p2_debate_won_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = sot_p2_debate_won_memory_desc_third_perspective
+		}
+	}
+
+	participants = { opponent }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+# 不就征辟；三条得绰号
+sot_p2_declined_summons_memory = {
+	categories = { positive }
+	icon = "title.dds"
+
+	description = {
+		random_valid = {
+			desc = sot_p2_declined_summons_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = sot_p2_declined_summons_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = sot_p2_declined_summons_memory_desc_third_perspective
+		}
+	}
+
+	participants = { ruler }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+# 学派终局
+sot_p2_legacy_memory = {
+	categories = { positive }
+	icon = "legend.dds"
+
+	description = {
+		random_valid = {
+			desc = sot_p2_legacy_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = sot_p2_legacy_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = sot_p2_legacy_memory_desc_third_perspective
+		}
+	}
+
+	duration = {
+		years = memory_default_duration
+	}
+}

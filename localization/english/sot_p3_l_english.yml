@@ -1,0 +1,279 @@
+﻿l_english:
+ # Free clinic
+ sot_free_clinic_interaction:0 "Free Clinic"
+ sot_free_clinic_interaction_desc:0 "Treat [recipient.GetShortUINameNoTooltip]; if [recipient.GetSheHe] is healthy but landed, hold a clinic in [recipient.GetHerHis] capital instead"
+ sot_free_clinic_interaction.success:0 "The illness is cured"
+ sot_free_clinic_interaction.failure:0 "The illness lingers"
+ sot_free_clinic_no_need_tt:0 "[recipient.GetShortUIName|U] has a treatable illness, or holds land"
+
+ # Divination
+ sot_divination_interaction:0 "Read the Omens"
+ sot_divination_interaction_desc:0 "Watch the heavens and the seasons to divine a matter for [recipient.GetShortUINameNoTooltip]"
+ sot_divination_interaction.good:0 "An auspicious reading"
+ sot_divination_interaction.bad:0 "An ill-omened reading"
+
+ # Gift of writing
+ sot_gift_writing_interaction:0 "Present a Composition"
+ sot_gift_writing_interaction_desc:0 "Write a poem or essay as a gift for [recipient.GetShortUINameNoTooltip]"
+
+ # Sparring
+ sot_spar_interaction:0 "Spar"
+ sot_spar_interaction_desc:0 "Test your martial skills against [recipient.GetShortUINameNoTooltip]"
+
+ # Policy advice
+ sot_advise_policy_interaction:0 "Offer Counsel"
+ sot_advise_policy_interaction_desc:0 "Advise [recipient.GetShortUINameNoTooltip] on the affairs of [recipient.GetHerHis] capital"
+
+ # Mediation
+ sot_mediate_interaction:0 "Mediate"
+ sot_mediate_interaction_desc:0 "Persuade [recipient.GetShortUINameNoTooltip]'s rival to make peace; if [recipient.GetSheHe] has no rival, persuade [recipient.GetHerHis] [liege|E] instead"
+ sot_mediate_no_party_tt:0 "[recipient.GetShortUIName|U] has a living rival or a [liege|E] other than you"
+
+ # AI acceptance reasons
+ sot_ai_accept_is_sick:0 "I am ill: $VALUE|=+0$"
+ sot_ai_accept_paranoid:0 "I am paranoid: $VALUE|=+0$"
+ sot_ai_accept_zealous:0 "I trust in Heaven's will: $VALUE|=+0$"
+ sot_ai_accept_cynical:0 "I do not believe in such things: $VALUE|=+0$"
+ sot_ai_accept_same_faith:0 "Same [faith|E]: $VALUE|=+0$"
+ sot_ai_accept_rival:0 "You are my rival: $VALUE|=+0$"
+ sot_ai_accept_brave:0 "I am brave: $VALUE|=+0$"
+ sot_ai_accept_craven:0 "I am craven: $VALUE|=+0$"
+ sot_ai_accept_arrogant:0 "I am arrogant: $VALUE|=+0$"
+ sot_ai_accept_stewardship:0 "Your [stewardship|E] is greater than mine: $VALUE|=+0$"
+ sot_ai_accept_vengeful:0 "I never forgive: $VALUE|=+0$"
+
+ # Lobby culture head
+ sot_lobby_culture:0 "Promote Teachings"
+ sot_lobby_culture_action:0 "Promote Teachings"
+ sot_lobby_culture_desc:0 "I will persuade [SCHEME.GetTargetCharacter.GetShortUINameNoTooltip] to spread my school's teachings among [SCHEME.GetTargetCharacter.GetHerHis] people!"
+ sot_lobby_culture_desc_general:0 "Promote Teachings is a [personal_scheme|E] in which a school's master lobbies a [culture_head|E] to adopt the school's theory for their [culture|E]. It is primarily based on your [learning|E].\n\nOn success, the target's [culture|E] immediately gains the [innovation|E] matching the school's theory. Whether it succeeds or fails, the scheme ends after one phase."
+ SOT_LOBBY_CULTURE_SUCCESS_DESC:0 "[TARGET_CHARACTER.GetShortUINamePossessive] [culture|E] will gain the [innovation|E] matching your school's theory"
+ sot_lobby_culture_interaction:0 "Promote Teachings#weak  (Scheme)#!"
+ sot_lobby_culture_interaction_desc:0 "Lobby [recipient.GetShortUINameNoTooltip] to make [recipient.GetHerHis] [culture|E] adopt your school's theory"
+ sot_lobby_culture_interaction_notification:0 "You begin lobbying [recipient.GetShortUIName] to promote your teachings"
+ sot_lobby_school_theory_tt:0 "The school you lead has a theory that can be promoted"
+ sot_lobby_culture_tier_tt:0 "The renown of the school you lead is at least Eminent School"
+ sot_lobby_culture_has_theory_tt:0 "[target.GetShortUIName|U]'s [culture|E] does not yet have the [innovation|E] matching your school's theory"
+
+ # Lobby head of rite
+ sot_lobby_rite:0 "Promote Tenet"
+ sot_lobby_rite_action:0 "Promote Tenet"
+ sot_lobby_rite_desc:0 "I will persuade [SCHEME.GetTargetCharacter.GetShortUINameNoTooltip] to write my school's tenet into the [rite|E] [SCHEME.GetTargetCharacter.GetSheHe] leads!"
+ sot_lobby_rite_desc_general:0 "Promote Tenet is a [personal_scheme|E] in which a grand master lobbies a [head_of_rite|E] to adopt the school's tenet into their [rite|E]. It is primarily based on your [learning|E] and [piety_level|E].\n\nOn success, the [rite|E] takes the school's tenet in place of a [core_tenet|E] at odds with the school; on failure, the target becomes hostile. Whether it succeeds or fails, the scheme ends after one phase."
+ SOT_LOBBY_RITE_SUCCESS_DESC:0 "The [rite|E] led by [TARGET_CHARACTER.GetShortUIName] will adopt your school's tenet"
+ sot_lobby_rite_interaction:0 "Promote Tenet#weak  (Scheme)#!"
+ sot_lobby_rite_interaction_desc:0 "Lobby [recipient.GetShortUINameNoTooltip] to adopt your school's tenet into the [rite|E] [recipient.GetSheHe] leads"
+ sot_lobby_rite_interaction_notification:0 "You begin lobbying [recipient.GetShortUIName] to promote your tenet"
+ sot_lobby_school_tenet_tt:0 "The school you lead has chosen a tenet"
+ sot_lobby_rite_tier_tt:0 "The renown of the school you lead is Grand Masters of the Realm"
+ sot_lobby_rite_has_tenet_tt:0 "The [rite|E] led by [target.GetShortUIName] lacks your school's tenet and can adopt it"
+
+ # Scheme success reasons
+ sot_scheme_school_tier_5:0 "Your school is among the Grand Masters of the Realm: $VALUE|=+0$"
+ sot_scheme_same_culture:0 "Same [culture|E]: $VALUE|=+0$"
+ sot_scheme_same_faith:0 "Same [faith|E]: $VALUE|=+0$"
+ sot_scheme_target_likes_me:0 "[target.GetShortUIName|U] thinks well of you: $VALUE|=+0$"
+ sot_scheme_target_dislikes_me:0 "[target.GetShortUIName|U] resents you: $VALUE|=+0$"
+ sot_scheme_target_disciple_of_other:0 "[target.GetShortUIName|U] follows another master: $VALUE|=+0$"
+ sot_scheme_target_disciple_of_mine:0 "[target.GetShortUIName|U] is your disciple: $VALUE|=+0$"
+
+ # Great works of the three teachings
+ sot_grand_deed_tier_tt:0 "The renown of the school you lead is at least Eminent School"
+ sot_stone_classics_decision:0 "Carve the Stone Classics"
+ sot_stone_classics_decision_desc:0 "The classics have been copied by hand so often that their texts have grown corrupt, and every house argues from its own copy. I shall fix the correct text and carve it in stone outside my gate, so that all scholars may have a standard."
+ sot_stone_classics_decision_tooltip:0 "Fix the classics in stone and gain a rubbing of your school's Stone Classics"
+ sot_stone_classics_decision_confirm:0 "Carve the true text!"
+ sot_stone_classics_decision_effect_tt:0 "In some months the steles will be finished and you will gain a rubbing of your school's Stone Classics\nA school may only accomplish one great work in its lifetime"
+ sot_daoist_parish_decision:0 "Found a Parish and Temple"
+ sot_daoist_parish_decision_desc:0 "The Way lives among the people, not in the mountains. I shall found a parish and a temple, appoint libationers and open charity lodges, so that travellers and villagers have somewhere to seek talismans, healing and a meal."
+ sot_daoist_parish_decision_tooltip:0 "Found a parish and temple that will benefit a county for a long time"
+ sot_daoist_parish_decision_confirm:0 "Spread the Way!"
+ sot_daoist_parish_decision_effect_tt:0 "In some months the temple will be finished and you will choose the county where it stands\nA school may only accomplish one great work in its lifetime"
+ sot_translation_field_decision:0 "Open a Translation Bureau"
+ sot_translation_field_decision_desc:0 "Scriptures from the west fill our chests, but monks who read Sanskrit are few. I shall open a translation bureau where foreign monks recite and our own monks write, until these sutras speak in the tongue of the Middle Kingdom."
+ sot_translation_field_decision_tooltip:0 "Open a translation bureau and produce a scripture of your school"
+ sot_translation_field_decision_confirm:0 "Begin the translation!"
+ sot_translation_field_decision_effect_tt:0 "In some months the work will be done and you will gain a scripture translated by your school\nA school may only accomplish one great work in its lifetime"
+ sot_p3_stone_classics_name:0 "Stone Classics of [sot_school.GetNameNoTooltip]"
+ sot_p3_stone_classics_desc:0 "A full rubbing taken from the steles raised by [sot_school.GetNameNoTooltip]. Every character was checked by the master, and scholars treat it as the standard text."
+ sot_p3_translated_sutra_name:0 "New Sutra of [sot_school.GetNameNoTooltip]"
+ sot_p3_translated_sutra_desc:0 "A scripture produced by the translation bureau of [sot_school.GetNameNoTooltip], recited by foreign monks, written down by native ones and revised many times."
+
+ # Study tour
+ sot_study_tour_decision:0 "Study Tour"
+ sot_study_tour_decision_desc:0 "What I read in books is always one step removed. I want to shoulder my books and travel to my master's door, to ask in person and to meet my fellow students from every quarter."
+ sot_study_tour_decision_tooltip:0 "Travel to your master's location and study under them for a time"
+ sot_study_tour_decision_confirm:0 "Set out!"
+ sot_study_tour_decision_effect_tt:0 "You will travel to your master's location and study under them when you arrive"
+ sot_study_tour_tier_tt:0 "The renown of your school is at least Local School"
+ sot_study_tour_master_away_tt:0 "Your master is not imprisoned and is not at your location"
+
+ # Grand master legend
+ sot_grandmaster_legend_tier_tt:0 "The renown of the school you lead is Grand Masters of the Realm"
+ legend_sot_grandmaster:0 "A Master of the Age"
+ legend_sot_grandmaster_desc:0 "A great master whose disciples spread to every corner of the realm, remembered long after death."
+ legend_sot_grandmaster_life_name:0 "The Teaching of [protagonist.GetTitledFirstNameNoTooltip]"
+ legend_sot_grandmaster_life_desc:0 "[protagonist.GetTitledFirstNameNoTooltip] opened [protagonist.GetHerHis] gate to students, whose disciples spread to every corner of the realm; later ages honoured [protagonist.GetHerHim] as a great master."
+ legend_chapter_opening_sot_grandmaster:0 "[ROOT.Legend.GetProtagonist.GetTitledFirstNameNoTooltip] grew up poor, borrowing books and reading through the night. An old scholar of the village saw this and sighed, 'This child will one day be a teacher of men.'"
+ legend_chapter_motivation_sot_grandmaster:0 "The world was in turmoil and the classics obscure; the followers of [religion.GetNameNoTooltip] each held to their own reading. [ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip] vowed to pass what [ROOT.Legend.GetProtagonist.GetSheHe] had learned to everyone with the will to learn."
+ legend_chapter_famous_deed_sot_grandmaster:0 "On the day [ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip] first lectured, students came carrying their books from every direction. The courtyard filled with those holding classics and questions, and youths crowded the walls and trees to listen."
+ legend_chapter_extra_deed_sot_grandmaster:0 "When the powerful offered high office and rich rewards, [ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip] replied only, 'The Way is not found at court,' and went on teaching and writing behind closed doors."
+ legend_chapter_conclusion_sot_grandmaster:0 "[ROOT.Legend.GetProtagonist.GetFirstNameNoTooltip] died among [ROOT.Legend.GetProtagonist.GetHerHis] students. They mourned [ROOT.Legend.GetProtagonist.GetHerHim] for three years, then returned home to open their own gates, and the teaching spread across the realm."
+
+ # Modifiers
+ sot_p3_omen_good_modifier:0 "Auspicious Omen"
+ sot_p3_omen_good_modifier_desc:0 "This character recently received a favourable omen and is confident."
+ sot_p3_omen_bad_modifier:0 "Ill Omen"
+ sot_p3_omen_bad_modifier_desc:0 "This character recently received an ill omen and lives in dread."
+ sot_p3_clinic_county_modifier:0 "Free Clinic"
+ sot_p3_clinic_county_modifier_desc:0 "A scholar of a school recently came to this county to treat the sick."
+ sot_p3_policy_build_county_modifier:0 "Building by Counsel"
+ sot_p3_policy_build_county_modifier_desc:0 "This county is building according to a scholar's counsel."
+ sot_p3_policy_order_county_modifier:0 "Order by Counsel"
+ sot_p3_policy_order_county_modifier_desc:0 "This county is keeping order according to a scholar's counsel."
+ sot_p3_daoist_parish_modifier:0 "Parish and Charity Lodge"
+ sot_p3_daoist_parish_modifier_desc:0 "A school has founded a temple and charity lodge in this county, where the people seek talismans and healing."
+ sot_p3_study_tour_modifier:0 "Studying at the Master's Gate"
+ sot_p3_study_tour_modifier_desc:0 "This character recently travelled to study under their master in person."
+ sot_p3_literary_fame_modifier:0 "Literary Fame"
+ sot_p3_literary_fame_modifier_desc:0 "This character recently astonished a literary gathering."
+ sot_p3_county_epidemic_relief_modifier:0 "Plague Relief"
+ sot_p3_county_epidemic_relief_modifier_desc:0 "A scholar of a school recently came to this county to fight an outbreak."
+
+ # 0001 Promote Teachings succeeds
+ sot_p3.0001.t:0 "The Teachings Adopted"
+ sot_p3.0001.desc:0 "At last [target.GetFirstName] nodded. [target.GetSheHe|U] gathered the elders of [target.GetHerHis] people and announced that from now on their children would study by my school's teachings.\n\nWhen word spread, people came in a steady stream asking for our books."
+ sot_p3.0001.a:0 "The wisdom is all yours."
+ sot_p3.0001.b:0 "Our Way shall prevail across the land!"
+
+ # 0002 Promote Teachings fails
+ sot_p3.0002.t:0 "Lobbying in Vain"
+ sot_p3.0002.desc:0 "[target.GetFirstName] heard me out politely, then said, 'Your teachings are fine, sir, but my people have their own ways and I dare not change them lightly.'\n\nThere was nothing more to say."
+ sot_p3.0002.a:0 "Leave a gift, and wait for another day."
+ sot_p3.0002.b:0 "There is no reasoning with such a one!"
+
+ # 0011 Promote Tenet succeeds
+ sot_p3.0011.t:0 "A Tenet Written into the Rite"
+ sot_p3.0011.desc:0 "[target.GetFirstName] pondered for a long while, then took up the brush and amended the rite, writing in my school's tenet and striking out an old one.\n\nFrom now on, the rite the faithful keep has a place for us."
+ sot_p3.0011.a:0 "This is your great virtue."
+ sot_p3.0011.b:0 "This is the work of my school's century!"
+
+ # 0012 Promote Tenet fails
+ sot_p3.0012.t:0 "The Rite Shall Not Change"
+ sot_p3.0012.desc:0 "Before everyone, [target.GetFirstName] threw my memorial back at me: 'The rites of our ancestors are not for outsiders to meddle with!'\n\nThe hall fell silent. Everyone could see [target.GetSheHe] was truly angry."
+ sot_p3.0012.a:0 "Send an envoy to apologise."
+ sot_p3.0012.b:0 "Those on different paths cannot plan together."
+
+ # 0101 Study tour arrival
+ sot_p3.0101.t:0 "At the Master's Gate"
+ sot_p3.0101.desc:0 "After a dusty road I finally reached my master's door. The master let me stay a while, to hear the lectures morning and evening and ask whatever I doubted.\n\nAmong my fellow students was [sot_fellow.GetFirstName], about my age but of uncommon insight."
+ sot_p3.0101.a:0 "Let us study together day and night."
+ sot_p3.0101.b:0 "We shall see who masters the teaching first."
+ sot_p3.0101.c:0 "I will shut my door and read."
+
+ # 0102 Calling on a master
+ sot_p3.0102.t:0 "Calling on a Master"
+ sot_p3.0102.desc:0 "Hearing that [sot_master.GetFirstName] was in this very place, I brought a small gift and called at [sot_master.GetHerHis] door. [sot_master.GetSheHe|U] was lecturing in the hall and waved me to the last seat.\n\nWhen the lecture ended, [sot_master.GetSheHe] asked why I had come so far."
+ sot_p3.0102.a:0 "I wish to become your disciple."
+ sot_p3.0102.b:0 "I have long admired you and come to learn."
+ sot_p3.0102.c:0 "There is something I do not understand. Enlighten me."
+ sot_p3.0102.c.success:0 "The master is left speechless"
+ sot_p3.0102.c.failure:0 "The master turns the question on you"
+
+ # 0201 Stone classics
+ sot_p3.0201.t:0 "The Stone Classics Completed"
+ sot_p3.0201.desc:0 "For months the masons chiselled outside my gate, and now the steles stand at last. From dawn to dusk people come to view and copy them, and carriages choke the streets.\n\nOne task remains: to take a full rubbing and hand it to my disciples."
+ sot_p3.0201.a:0 "I will check every character myself."
+ sot_p3.0201.b:0 "Let my disciples share the task."
+
+ # 0202 Parish and temple
+ sot_p3.0202.t:0 "The Temple Completed"
+ sot_p3.0202.desc:0 "Timber and tiles are ready, and the libationers and stewards of the charity lodge have been chosen. Only one thing is left for me to decide: where the temple shall stand."
+ sot_p3.0202.a:0 "At my seat of rule, to transform the region."
+ sot_p3.0202.b:0 "Here, where the people can be helped at once."
+
+ # 0203 Translation bureau
+ sot_p3.0203.t:0 "The Translation Completed"
+ sot_p3.0203.desc:0 "In the bureau, foreign monks recited from the Sanskrit while our own monks wrote, and all checked the text again and again. Now the last scroll is done, but some urge a literal rendering while others want polished prose."
+ sot_p3.0203.a:0 "Plain but faithful to the original."
+ sot_p3.0203.b:0 "Both faithful and graceful, so all may understand."
+
+ # 1001 Outbreak in the villages
+ sot_p3.1001.t:0 "Outbreak in the Villages"
+ sot_p3.1001.desc:0 "In several nearby villages people are falling ill with fever and flux, and some have already died. The village head came running to beg my help; the local physicians have all gone into hiding.\n\nI know something of medicine, but plague spares no one, and I may not come back unharmed."
+ sot_p3.1001.a:0 "A healer cannot turn away."
+ sot_p3.1001.b:0 "Teach others the cure in my stead."
+ sot_p3.1001.c:0 "Shut the gates and wait it out."
+
+ # 1002 Gathering herbs
+ sot_p3.1002.t:0 "Herbs in the Mountains"
+ sot_p3.1002.desc:0 "My prescription lacks one herb, which grows only on the high cliffs of the deep mountains. The paths are treacherous, and herb gatherers often fall."
+ sot_p3.1002.a:0 "I will go myself."
+ sot_p3.1002.b:0 "Ask a fellow student to go."
+ sot_p3.1002.c:0 "Pay someone to bring it back."
+
+ # 1101 Strange signs in the sky
+ sot_p3.1101.t:0 "Strange Signs in the Sky"
+ sot_p3.1101.desc:0 "Last night Mars entered the Heart Mansion and lingered there. By the old teachings, this portends war.\n\nIf I speak of it, people may prepare in time, or they may call me a sorcerer spreading rumours."
+ sot_p3.1101.a:0 "Heaven has given warning; I must speak."
+ sot_p3.1101.b:0 "Heaven's secrets are not lightly told."
+ sot_p3.1101.a.right:0 "The prediction comes true"
+ sot_p3.1101.a.wrong:0 "The prediction comes to nothing"
+
+ # 1102 A consultation
+ sot_p3.1102.t:0 "A Request for Divination"
+ sot_p3.1102.desc:0 "[sot_guest.GetFirstName] came to me quietly and asked me to divine [sot_guest.GetHerHis] future. The reading was gravely ill-omened.\n\n[sot_guest.GetSheHe|U] watches my face, waiting for me to speak."
+ sot_p3.1102.a:0 "The signs are what they are; I will not lie."
+ sot_p3.1102.b:0 "Fortune is in your own hands. Do not worry."
+
+ # 1201 Literary gathering
+ sot_p3.1201.t:0 "A Literary Gathering"
+ sot_p3.1201.desc:0 "Wine was set out in the garden and the guests took turns composing poems on fallen blossoms. When my turn came, everyone put down their cups."
+ sot_p3.1201.a:0 "Compose at once and astonish them all."
+ sot_p3.1201.b:0 "Today I only drink; the poems are yours."
+
+ # 1202 A commission
+ sot_p3.1202.t:0 "A Commission"
+ sot_p3.1202.desc:0 "[sot_patron.GetFirstName] sent rich gifts asking me to write the epitaph for [sot_patron.GetHerHis] late father. The messenger urged me again and again to make the ancestor's deeds look fine."
+ sot_p3.1202.a:0 "Entrusted with it, I shall do my best."
+ sot_p3.1202.b:0 "I do not flatter the dead."
+
+ # 1301 A youth seeks training
+ sot_p3.1301.t:0 "A Youth Seeks Training"
+ sot_p3.1301.desc:0 "[sot_guest.GetFirstName] was waiting in the courtyard at dawn. As soon as I came out, [sot_guest.GetSheHe] bowed and asked to learn some real skill from me."
+ sot_p3.1301.a:0 "This one can be taught; I hold nothing back."
+ sot_p3.1301.b:0 "First test the resolve, then decide."
+
+ # 1302 Bandits on the road
+ sot_p3.1302.t:0 "Bandits on the Road"
+ sot_p3.1302.desc:0 "At the mouth of a pass, several armed men burst from the woods, blocked the road and demanded our valuables."
+ sot_p3.1302.a:0 "Rats, how dare you!"
+ sot_p3.1302.b:0 "Wealth is nothing; give it to them."
+ sot_p3.1302.a.win:0 "The bandits are driven off"
+ sot_p3.1302.a.hurt:0 "Wounded in the fray"
+
+ # 1401 A magistrate seeks advice
+ sot_p3.1401.t:0 "A Magistrate Seeks Advice"
+ sot_p3.1401.desc:0 "[sot_official.GetFirstName] came to call, saying that bandits trouble [sot_official.GetHerHis] lands and the people are uneasy, and asked for my ideas."
+ sot_p3.1401.a:0 "I shall set out the gains and losses for you."
+ sot_p3.1401.b:0 "Not in office, I do not meddle in its affairs."
+
+ # 1402 Auditing the ledgers
+ sot_p3.1402.t:0 "Auditing the Ledgers"
+ sot_p3.1402.desc:0 "The clerks brought a year's ledgers in a thick stack. At a glance, several figures do not tally."
+ sot_p3.1402.a:0 "Check every entry until all is clear."
+ sot_p3.1402.b:0 "Water too clear holds no fish."
+
+ # 1501 News from afar
+ sot_p3.1501.t:0 "News from Afar"
+ sot_p3.1501.desc:0 "[sot_guest.GetFirstName] has just returned from distant lands and, over wine, talks with relish of the mountains and customs along the way and the merits of the people met."
+ sot_p3.1501.a:0 "Tell me everything."
+ sot_p3.1501.b:0 "You are one who truly understands me."
+
+ # 1502 Held at the ford
+ sot_p3.1502.t:0 "Held at the Ford"
+ sot_p3.1502.desc:0 "At the ford, the guards refused to let us pass, saying orders from above required every traveller to be searched. By their looks, they were waiting for a bribe."
+ sot_p3.1502.a:0 "Reason with them."
+ sot_p3.1502.b:0 "Pay a little and avoid trouble."
+ sot_p3.1502.a.pass:0 "The guards are persuaded"
+ sot_p3.1502.a.fail:0 "Words are wasted"

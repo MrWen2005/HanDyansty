@@ -1,0 +1,106 @@
+﻿# 另立门户（别传）：门人学识 16、本派到一方之学、与掌门不睦或推举落选
+sot_found_branch_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+
+	is_shown = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+		NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+	}
+
+	is_valid = {
+		learning >= 16
+		custom_tooltip = {
+			text = sot_branch_landed_tt
+			any_held_title = {
+				tier >= tier_county
+				is_landless_type_title = no
+			}
+		}
+		custom_tooltip = {
+			text = sot_branch_tier_tt
+			any_claim = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 3 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_branch_reason_tt
+			any_claim = {
+				has_title_law = sot_school_elective_succession_law
+				save_temporary_scope_as = sot_school
+			}
+			OR = {
+				opinion = {
+					target = scope:sot_school.holder
+					value < 0
+				}
+				scope:sot_school.current_heir ?= {
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+	}
+
+	cost = {
+		prestige = 200
+	}
+
+	effect = {
+		sot_disciple_setup_effect = yes
+		custom_tooltip = sot_found_branch_decision_effect_tt
+		hidden_effect = { sot_p2_found_branch_effect = yes }
+	}
+
+	ai_potential = {
+		learning >= 16
+		is_landed = yes
+	}
+
+	ai_will_do = {
+		base = 5
+		modifier = {
+			add = 20
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 30
+			any_claim = {
+				has_title_law = sot_school_elective_succession_law
+				holder ?= {
+					reverse_opinion = {
+						target = root
+						value < -25
+					}
+				}
+			}
+		}
+	}
+}
+
+# 合流：一人同时持有两个学派头衔时并成一个
+sot_merge_schools_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	ai_check_interval = 12
+
+	is_shown = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			count >= 2
+		}
+	}
+
+	effect = {
+		custom_tooltip = sot_merge_schools_decision_effect_tt
+		trigger_event = sot_p2.0401
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

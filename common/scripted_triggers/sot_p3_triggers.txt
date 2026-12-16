@@ -1,0 +1,138 @@
+﻿# 第三期公用触发器
+
+# 人物：三教归属，与创派决议的宗教条件一致
+sot_faith_ru_trigger = {
+	has_religion = religion:confucianism_religion
+}
+
+sot_faith_dao_trigger = {
+	has_religion = religion:taoism_religion
+}
+
+sot_faith_fo_trigger = {
+	faith = faith:mahayana_faith
+}
+
+# 文化：已掌握本派理论对应的革新；调用方已存 scope:sot_school
+sot_culture_has_school_theory_trigger = {
+	OR = {
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_zhangju
+			has_innovation = sot_innovation_zhangju
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guwen
+			has_innovation = sot_innovation_guwen
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_tianren
+			has_innovation = sot_innovation_tianren
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_mingjiao
+			has_innovation = sot_innovation_mingjiao
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guiwu
+			has_innovation = sot_innovation_guiwu
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_ziran
+			has_innovation = sot_innovation_ziran
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_jindan
+			has_innovation = sot_innovation_jindan
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_fushui
+			has_innovation = sot_innovation_fushui
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_geyi
+			has_innovation = sot_innovation_geyi
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_bore
+			has_innovation = sot_innovation_bore
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_chanshu
+			has_innovation = sot_innovation_chanshu
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_nianfo
+			has_innovation = sot_innovation_nianfo
+		}
+	}
+}
+
+# 特质（专精）：「文」类＝不在医、术、武、政、游五类里的技艺特质
+sot_craft_letters_trigger = {
+	NOR = {
+		sot_craft_medicine_trigger = yes
+		sot_craft_mystic_trigger = yes
+		sot_craft_martial_trigger = yes
+		sot_craft_governance_trigger = yes
+		sot_craft_travel_trigger = yes
+	}
+}
+
+# 人物：可行某门类本事——掌门或学成门人，学派专精属于 CATEGORY 类（medicine/mystic/letters/martial/governance/travel），且本人持有该专精特质
+# 会存临时 scope:sot_school
+sot_craft_user_trigger = {
+	OR = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			save_temporary_scope_as = sot_school
+		}
+		AND = {
+			any_claim = {
+				has_title_law = sot_school_elective_succession_law
+				save_temporary_scope_as = sot_school
+			}
+			sot_disciple_graduated_trigger = yes
+		}
+	}
+	scope:sot_school = { has_variable = sot_craft }
+	scope:sot_school.var:sot_craft = {
+		save_temporary_scope_as = sot_item
+		sot_craft_$CATEGORY$_trigger = yes
+	}
+	has_trait = scope:sot_item
+}
+
+# 人物：身患义诊能治的常见病（与 sot_cure_disease_effect 的病种一致）
+sot_curable_sick_trigger = {
+	OR = {
+		has_trait = ill
+		has_trait = pneumonic
+		has_trait = dysentery
+		has_trait = typhus
+		has_trait = measles
+		has_trait = smallpox
+	}
+}
+
+# 人物（游说的委托人）：有可去说和的第三人——在世的对头，或非独立者的领主；都不能是游说者 ACTOR 本人
+sot_has_mediation_party_trigger = {
+	OR = {
+		any_relation = {
+			type = rival
+			is_alive = yes
+			NOT = { this = $ACTOR$ }
+		}
+		AND = {
+			is_independent_ruler = no
+			NOT = { liege ?= $ACTOR$ }
+		}
+	}
+}
+
+# 人物：持有学派头衔且三教大业未办
+sot_grand_deed_open_trigger = {
+	any_held_title = {
+		has_title_law = sot_school_elective_succession_law
+		NOT = { has_variable = sot_grand_deed }
+	}
+}

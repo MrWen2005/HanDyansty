@@ -1,0 +1,22 @@
+﻿# 宗师传奇：天下宗师档学派的掌门可用；类型照原版 holy（圣地、圣徒行传一类）
+sot_grandmaster = {
+	type = holy
+	quality = illustrious
+	is_shown = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = sot_grandmaster_legend_tier_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 5 }
+			}
+		}
+	}
+
+	chronicle = sot_grandmaster_life
+	chronicle_properties = {
+		religion = root.religion
+	}
+}

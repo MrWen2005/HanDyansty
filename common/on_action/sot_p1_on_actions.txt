@@ -1,0 +1,137 @@
+﻿random_yearly_everyone_pulse = {
+	on_actions = {
+		sot_p1_disciple_yearly_pulse
+		sot_p1_master_yearly_pulse
+		sot_p1_master_yearly_events
+		sot_p1_disciple_yearly_events
+	}
+}
+
+on_title_gain = {
+	on_actions = { sot_p1_on_title_gain }
+}
+
+# 门人每年：熏陶一次；躬行加专精经验；学成未出师则召见
+sot_p1_disciple_yearly_pulse = {
+	trigger = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		sot_disciple_setup_effect = yes
+		if = {
+			limit = { sot_imbue_any_pending_trigger = yes }
+			random = {
+				chance = sot_imbue_chance_value
+				sot_imbue_step_effect = yes
+			}
+		}
+		if = {
+			limit = { scope:sot_school.var:sot_code ?= flag:practice }
+			sot_add_craft_xp_effect = { VALUE = 10 }
+		}
+		if = {
+			limit = {
+				is_adult = yes
+				NOT = { sot_disciple_finished_trigger = yes }
+				sot_disciple_graduated_trigger = yes
+			}
+			trigger_event = {
+				id = sot_p1.0100
+				days = { 7 30 }
+			}
+		}
+	}
+}
+
+# 掌门每年：躬行「以身作则」——自己的专精经验上涨，与学派精神相悖则得压力
+sot_p1_master_yearly_pulse = {
+	trigger = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			var:sot_code ?= flag:practice
+		}
+	}
+	effect = {
+		sot_master_setup_effect = yes
+		sot_add_craft_xp_effect = { VALUE = 15 }
+		if = {
+			limit = {
+				scope:sot_school = { has_variable = sot_virtue }
+				scope:sot_school.var:sot_virtue = {
+					any_opposite_trait = {
+						scope:sot_master = { has_trait = prev }
+					}
+				}
+			}
+			add_stress = minor_stress_gain
+		}
+	}
+}
+
+# 掌门年度事件：每门规三个、通用三个
+sot_p1_master_yearly_events = {
+	trigger = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		is_adult = yes
+		is_imprisoned = no
+	}
+	random_events = {
+		1000 = 0
+		100 = sot_p1.1001
+		100 = sot_p1.1002
+		100 = sot_p1.1003
+		100 = sot_p1.1101
+		100 = sot_p1.1102
+		100 = sot_p1.1103
+		100 = sot_p1.1201
+		100 = sot_p1.1202
+		100 = sot_p1.1203
+		100 = sot_p1.1301
+		100 = sot_p1.1302
+		100 = sot_p1.1303
+		100 = sot_p1.2001
+		100 = sot_p1.2002
+		100 = sot_p1.2003
+	}
+}
+
+# 门人年度事件：受业三个
+sot_p1_disciple_yearly_events = {
+	trigger = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+		is_adult = yes
+		is_imprisoned = no
+	}
+	random_events = {
+		400 = 0
+		100 = sot_p1.2101
+		100 = sot_p1.2102
+		100 = sot_p1.2103
+	}
+}
+
+# 有教无类「门生故吏」：门人得到县级以上有地头衔时，掌门得弱把柄、双方互加好感
+sot_p1_on_title_gain = {
+	trigger = {
+		any_claim = {
+			has_title_law = sot_school_elective_succession_law
+			var:sot_code ?= flag:open
+		}
+		scope:title = {
+			tier >= tier_county
+			is_landless_type_title = no
+		}
+	}
+	effect = {
+		sot_disciple_setup_effect = yes
+		scope:sot_master ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { has_hook = scope:sot_disciple }
+				}
+				sot_patron_protege_effect = { RECIPIENT = scope:sot_disciple }
+			}
+		}
+	}
+}

@@ -50,6 +50,7 @@ hd_fra_on_title_gain = {
 		scope:title = {
 			tier >= tier_county
 			is_noble_family_title = no
+			NOT = { has_title_law = sot_school_elective_succession_law } # 学派推举、传位不算升迁
 		}
 		OR = {
 			scope:transfer_type = flag:granted

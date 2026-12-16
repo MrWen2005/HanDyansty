@@ -1,0 +1,139 @@
+﻿namespace = sot_core
+
+# 由学派头衔销毁钩子延后一天触发，root = scope:sot_successor
+sot_core.0100 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = title_change
+			add_claim_on_loss = yes
+		}
+		scope:sot_school = {
+			change_title_holder = {
+				holder = scope:sot_successor
+				change = scope:title_change			
+			}
+		}
+		resolve_title_and_vassal_change = scope:title_change
+		scope:sot_school = {
+			add_title_law = sot_school_elective_succession_law
+		}
+	}
+}
+
+# 由主头衔变更钩子延后一天触发；学派头衔总是县级，所以只找县级及以上的非学派头衔
+sot_core.0101 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		primary_title = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	immediate = {
+		random_held_title = {
+			limit = {
+				NOT = { has_title_law = sot_school_elective_succession_law }
+				tier >= tier_county
+			}
+			root = { set_primary_title_to = prev }
+		}
+	}
+}
+
+# 由查看学派决议触发，调用方已存 scope:sot_school
+sot_core.0200 = {
+	type = character_event
+	title = sot_core.0200.t
+	desc = {
+		desc = sot_core.0200.base
+		desc = sot_core.0200.renown
+		# 第二期：对掌门最高领主的朝廷状态、查禁数、别传出处、论战胜绩、终局
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:sot_school.holder.top_liege = { sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school } }
+				}
+				desc = sot_core.0200.court_banned
+			}
+			triggered_desc = {
+				trigger = {
+					scope:sot_school.holder.top_liege = { sot_p2_ruler_official_school_trigger = { SCHOOL = scope:sot_school } }
+				}
+				desc = sot_core.0200.court_official
+			}
+			triggered_desc = {
+				trigger = {
+					scope:sot_school.holder.top_liege = { sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_school } }
+				}
+				desc = sot_core.0200.court_tutored
+			}
+			desc = sot_core.0200.court_none
+		}
+		triggered_desc = {
+			trigger = {
+				scope:sot_school = { sot_school_ban_count_value > 0 }
+			}
+			desc = sot_core.0200.bans
+		}
+		triggered_desc = {
+			trigger = { exists = scope:sot_school.var:sot_origin }
+			desc = sot_core.0200.origin
+		}
+		triggered_desc = {
+			trigger = { scope:sot_school.var:sot_code ?= flag:debate }
+			desc = sot_core.0200.debate_wins
+		}
+		triggered_desc = {
+			trigger = { scope:sot_school.var:sot_legacy ?= flag:lineage }
+			desc = sot_core.0200.legacy_lineage
+		}
+		triggered_desc = {
+			trigger = { scope:sot_school.var:sot_legacy ?= flag:open }
+			desc = sot_core.0200.legacy_open
+		}
+		triggered_desc = {
+			trigger = { scope:sot_school.var:sot_legacy ?= flag:debate }
+			desc = sot_core.0200.legacy_debate
+		}
+		triggered_desc = {
+			trigger = { scope:sot_school.var:sot_legacy ?= flag:practice }
+			desc = sot_core.0200.legacy_practice
+		}
+		triggered_desc = {
+			trigger = { exists = scope:sot_school.var:sot_virtue }
+			desc = sot_core.0200.virtue
+		}
+		triggered_desc = {
+			trigger = { exists = scope:sot_school.var:sot_craft }
+			desc = sot_core.0200.craft
+		}
+		triggered_desc = {
+			trigger = { exists = scope:sot_school.var:sot_education }
+			desc = sot_core.0200.education
+		}
+		triggered_desc = {
+			trigger = { exists = scope:sot_school.var:sot_innovation }
+			desc = sot_core.0200.innovation
+		}
+		triggered_desc = {
+			trigger = { exists = scope:sot_school.var:sot_tenet }
+			desc = sot_core.0200.tenet
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:sot_school.current_heir }
+				desc = sot_core.0200.current_heir
+			}
+			desc = sot_core.0200.no_current_heir
+		}
+	}
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = root
+
+	option = { name = sot_core.0200.a }
+}

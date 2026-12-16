@@ -1,0 +1,404 @@
+﻿#### Schools of Thought - 6 school tenets ####
+# Structure copied from vanilla tenet_pursuit_of_knowledge (common/religion/tenet_types/00_tenet_types.txt),
+# minus requires_dlc_flag / is_shown (no DLC gate) and without parameters (no code behind custom parameters).
+# Localization: <key>_name and <key>_desc.
+# Icons reuse existing files in gfx/interface/icons/faith_tenets.
+# Characters learn them via add_known_tenet; rites gain them via add_rite_tenet (rite scope).
+
+# Self-Cultivation
+sot_tenet_self_cultivation = {
+	icon = tenet_benevolent_governance
+
+	can_pick = {
+		OR = {
+			religion = religion:buddhism_religion
+			custom_description = {
+				text = requires_sinitic_family_trigger
+				religion = { is_in_family = rf_sinitic }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				religion = religion:confucianism_religion
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = {
+					is_in_family = rf_sinitic
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else_if = {
+			limit = {
+				religion = religion:buddhism_religion
+			}
+			value = faith_tenet_cost_mid
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = sot_tenet_self_cultivation }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.05
+		stress_gain_mult = -0.05
+	}
+
+	personal_tenet_modifier = {
+		learning = 1
+		stress_gain_mult = -0.1
+	}
+
+	traits = {
+		virtues = {
+			temperate = { weight = 15 scale = 1 }
+			patient = { weight = 10 scale = 1 }
+		}
+		sins = {
+			wrathful = { weight = 10 scale = 1 }
+		}
+	}
+}
+
+# Veneration of Teachers
+sot_tenet_teacher_veneration = {
+	icon = tenet_filial_piety
+
+	can_pick = {
+		OR = {
+			religion = religion:buddhism_religion
+			custom_description = {
+				text = requires_sinitic_family_trigger
+				religion = { is_in_family = rf_sinitic }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				religion = religion:confucianism_religion
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = {
+					is_in_family = rf_sinitic
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = religion:buddhism_religion
+			}
+			value = faith_tenet_cost_mid
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = sot_tenet_teacher_veneration }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		monthly_lifestyle_xp_gain_mult = 0.05
+		clergy_opinion = 5
+	}
+
+	personal_tenet_modifier = {
+		monthly_learning_lifestyle_xp_gain_mult = 0.15
+		monthly_prestige_gain_mult = 0.05
+	}
+
+	traits = {
+		virtues = {
+			loyal = { weight = 15 scale = 1 }
+			humble = { weight = 15 scale = 1 }
+		}
+		sins = {
+			arrogant = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+# Quiet Sitting
+sot_tenet_quiet_sitting = {
+	icon = tenet_no_mind
+
+	can_pick = {
+		OR = {
+			religion = religion:buddhism_religion
+			custom_description = {
+				text = requires_sinitic_family_trigger
+				religion = { is_in_family = rf_sinitic }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				OR = {
+					religion = religion:buddhism_religion
+					religion = religion:taoism_religion
+				}
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = {
+					is_in_family = rf_sinitic
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = sot_tenet_quiet_sitting }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		stress_loss_mult = 0.15
+	}
+
+	personal_tenet_modifier = {
+		stress_gain_mult = -0.1
+		negate_health_penalty_add = 0.1
+	}
+
+	traits = {
+		virtues = {
+			calm = { weight = 15 scale = 1 }
+			patient = { weight = 10 scale = 1 }
+		}
+		sins = {
+			impatient = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+# Unity of Knowledge and Action
+sot_tenet_knowledge_and_action = {
+	icon = tenet_pursuit_of_knowledge
+
+	can_pick = {
+		OR = {
+			religion = religion:buddhism_religion
+			custom_description = {
+				text = requires_sinitic_family_trigger
+				religion = { is_in_family = rf_sinitic }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				religion = religion:confucianism_religion
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = {
+					is_in_family = rf_sinitic
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else_if = {
+			limit = {
+				religion = religion:buddhism_religion
+			}
+			value = faith_tenet_cost_mid
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = sot_tenet_knowledge_and_action }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+	}
+
+	county_modifier = {
+		prosperity_growth_factor = 0.05
+	}
+
+	personal_tenet_modifier = {
+		stewardship = 1
+		learning = 1
+	}
+
+	traits = {
+		virtues = {
+			diligent = { weight = 20 scale = 1 }
+		}
+		sins = {
+			lazy = { weight = 20 scale = 1 }
+		}
+	}
+}
+
+# Dual Cultivation of Nature and Life
+sot_tenet_dual_cultivation = {
+	icon = tenet_inner_journey
+
+	can_pick = {
+		OR = {
+			religion = religion:buddhism_religion
+			custom_description = {
+				text = requires_sinitic_family_trigger
+				religion = { is_in_family = rf_sinitic }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				religion = religion:taoism_religion
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = {
+					is_in_family = rf_sinitic
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else_if = {
+			limit = {
+				religion = religion:buddhism_religion
+			}
+			value = faith_tenet_cost_mid
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = sot_tenet_dual_cultivation }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		life_expectancy = 2
+	}
+
+	personal_tenet_modifier = {
+		health = 0.2
+		stress_loss_mult = 0.1
+	}
+
+	traits = {
+		virtues = {
+			content = { weight = 15 scale = 1 }
+			temperate = { weight = 10 scale = 1 }
+		}
+		sins = {
+			gluttonous = { weight = 15 scale = 1 }
+		}
+	}
+}
+
+# Public Lectures
+sot_tenet_public_lectures = {
+	icon = tenet_mendicant_preachers
+
+	can_pick = {
+		OR = {
+			religion = religion:buddhism_religion
+			custom_description = {
+				text = requires_sinitic_family_trigger
+				religion = { is_in_family = rf_sinitic }
+			}
+		}
+	}
+
+	piety_cost = {
+		if = {
+			limit = {
+				religion = religion:confucianism_religion
+			}
+			value = faith_tenet_cost_low
+		}
+		else_if = {
+			limit = {
+				religion = {
+					is_in_family = rf_sinitic
+				}
+			}
+			value = faith_tenet_cost_mid
+		}
+		else_if = {
+			limit = {
+				religion = religion:buddhism_religion
+			}
+			value = faith_tenet_cost_low
+		}
+		else = {
+			value = faith_tenet_cost_high
+		}
+
+		# Multiplier for keeping same tenet
+		if = {
+			limit = { rite_has_tenet = sot_tenet_public_lectures }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+	}
+
+	character_modifier = {
+		monthly_prestige_gain_mult = 0.05
+		faith_conversion_piety_cost_mult = -0.1
+	}
+
+	personal_tenet_modifier = {
+		diplomacy = 1
+		popular_opinion_add = 5
+	}
+
+	traits = {
+		virtues = {
+			gregarious = { weight = 15 scale = 1 }
+		}
+		sins = {
+			shy = { weight = 15 scale = 1 }
+		}
+	}
+}

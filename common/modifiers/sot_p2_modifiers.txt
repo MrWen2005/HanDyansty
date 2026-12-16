@@ -1,0 +1,75 @@
+﻿# 论战胜方要对方公开承认，有期限；声望值读它
+sot_p2_acknowledged_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+}
+
+# 争正统胜出，有期限
+sot_p2_orthodox_modifier = {
+	icon = piety_positive
+	same_faith_opinion = 10
+	monthly_piety = 0.3
+}
+
+# 被斥为异端，三年；收徒接受度下降
+sot_p2_denounced_modifier = {
+	icon = social_negative
+	same_faith_opinion = -10
+}
+
+# 禁学应对：闭门避祸（声望掉一档、门人不被捕）、硬抗
+sot_p2_lying_low_modifier = {
+	icon = stress_positive
+	stress_loss_mult = 0.1
+	monthly_prestige_gain_mult = -0.2
+}
+
+sot_p2_defiant_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	stress_gain_mult = 0.1
+}
+
+# 帝师进言被采纳后，君主身上有期限的修正
+sot_p2_mercy_modifier = {
+	icon = piety_positive
+	monthly_piety = 0.5
+	general_opinion = 3
+}
+
+sot_p2_light_tax_modifier = {
+	icon = county_modifier_opinion_positive
+	domain_tax_mult = -0.15
+	vassal_opinion = 5
+}
+
+sot_p2_restraint_modifier = {
+	icon = learning_positive
+	dread_decay_mult = 0.25
+	learning = 1
+}
+
+# 征辟有人应征的君主：尊师重道
+sot_p2_honored_scholars_modifier = {
+	icon = learning_positive
+	monthly_prestige = 0.3
+}
+
+# 终局：立于学官、一时谈宗；此后每任掌门都有
+sot_p2_legacy_lineage_modifier = {
+	icon = learning_positive
+	learning = 2
+	monthly_prestige = 0.5
+}
+
+sot_p2_legacy_debate_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 2
+	monthly_prestige = 0.5
+}
+
+# 终局：泽被一方，县修正
+sot_p2_legacy_practice_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}

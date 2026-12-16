@@ -1,0 +1,772 @@
+﻿# 第三期互动：六门专精各一（掌门与学成门人可用），另有两个游说计谋的发起互动
+
+#################################
+# 医：义诊——治好对方一种常见病；对方无病而有封地时，给其首府县去疫
+#################################
+sot_free_clinic_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = plague
+	category = interaction_category_friendly
+	desc = sot_free_clinic_interaction_desc
+	cooldown = { years = 1 }
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		sot_craft_user_trigger = { CATEGORY = medicine }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:recipient = { is_imprisoned = no }
+		custom_tooltip = {
+			text = sot_free_clinic_no_need_tt
+			scope:recipient = {
+				OR = {
+					sot_curable_sick_trigger = yes
+					is_landed = yes
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			sot_school_setup_effect = yes
+			sot_add_craft_xp_effect = { VALUE = 10 }
+			add_prestige = minor_prestige_gain
+		}
+		scope:recipient = {
+			if = {
+				limit = { sot_curable_sick_trigger = yes }
+				random_list = {
+					75 = {
+						desc = sot_free_clinic_interaction.success
+						sot_cure_disease_effect = yes
+						add_opinion = {
+							target = scope:actor
+							modifier = grateful_opinion
+							opinion = 25
+						}
+					}
+					25 = {
+						desc = sot_free_clinic_interaction.failure
+						add_opinion = {
+							target = scope:actor
+							modifier = grateful_opinion
+							opinion = 5
+						}
+					}
+				}
+			}
+			else = {
+				capital_county ?= {
+					add_county_modifier = {
+						modifier = sot_p3_clinic_county_modifier
+						years = 5
+					}
+				}
+				add_opinion = {
+					target = scope:actor
+					modifier = grateful_opinion
+					opinion = 10
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 30
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_ai_accept_is_sick
+			scope:recipient = { sot_curable_sick_trigger = yes }
+			add = 50
+		}
+		modifier = {
+			desc = sot_ai_accept_paranoid
+			scope:recipient = { has_trait = paranoid }
+			add = -30
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = family
+	}
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_frequency = 12
+
+	ai_will_do = {
+		base = 10
+		modifier = {
+			add = 60
+			scope:recipient = { sot_curable_sick_trigger = yes }
+		}
+		modifier = {
+			add = 20
+			scope:actor = { has_trait = compassionate }
+		}
+	}
+}
+
+#################################
+# 术：占候——为一名统治者卜一事，对方得吉或凶的修正，自己得虔诚
+#################################
+sot_divination_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_rite
+	category = interaction_category_religion
+	desc = sot_divination_interaction_desc
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 5 }
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		sot_craft_user_trigger = { CATEGORY = mystic }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_landed = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:recipient = { is_imprisoned = no }
+	}
+
+	on_accept = {
+		scope:actor = {
+			sot_school_setup_effect = yes
+			sot_add_craft_xp_effect = { VALUE = 10 }
+			add_piety = minor_piety_gain
+		}
+		scope:recipient = {
+			random_list = {
+				60 = {
+					desc = sot_divination_interaction.good
+					add_character_modifier = {
+						modifier = sot_p3_omen_good_modifier
+						years = 3
+					}
+				}
+				40 = {
+					desc = sot_divination_interaction.bad
+					add_character_modifier = {
+						modifier = sot_p3_omen_bad_modifier
+						years = 3
+					}
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 0
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 1
+			step = 5
+		}
+		modifier = {
+			desc = sot_ai_accept_zealous
+			scope:recipient = { has_trait = zealous }
+			add = 25
+		}
+		modifier = {
+			desc = sot_ai_accept_cynical
+			scope:recipient = { has_trait = cynical }
+			add = -40
+		}
+		modifier = {
+			desc = sot_ai_accept_same_faith
+			scope:recipient.faith = scope:actor.faith
+			add = 15
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 5
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 40
+		modifier = {
+			add = 20
+			scope:recipient = { is_liege_or_above_of = scope:actor }
+		}
+	}
+}
+
+#################################
+# 文：赠文——赠诗文给对方，长期好感上升；对方是统治者时自己得威望
+#################################
+sot_gift_writing_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = inspiration
+	category = interaction_category_friendly
+	desc = sot_gift_writing_interaction_desc
+	cooldown = { years = 1 }
+	cooldown_against_recipient = { years = 5 }
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		sot_craft_user_trigger = { CATEGORY = letters }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_adult = yes }
+	}
+
+	on_accept = {
+		scope:actor = {
+			sot_school_setup_effect = yes
+			sot_add_craft_xp_effect = { VALUE = 10 }
+			if = {
+				limit = { scope:recipient = { is_landed = yes } }
+				add_prestige = minor_prestige_gain
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = admiration_opinion
+				opinion = 25
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 40
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_ai_accept_rival
+			scope:recipient = { has_relation_rival = scope:actor }
+			add = -100
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+		max = 5
+	}
+	ai_frequency = 12
+
+	ai_will_do = {
+		base = 30
+		modifier = {
+			add = 30
+			scope:recipient = { is_liege_or_above_of = scope:actor }
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = {
+				opinion = {
+					target = scope:actor
+					value >= 80
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 武：较艺——与对方切磋，双方得军事经验
+#################################
+sot_spar_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_combat
+	category = interaction_category_friendly
+	desc = sot_spar_interaction_desc
+	cooldown = { years = 1 }
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		is_physically_able = yes
+		sot_craft_user_trigger = { CATEGORY = martial }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_adult = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:recipient = {
+			is_imprisoned = no
+			is_physically_able = yes
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			sot_school_setup_effect = yes
+			sot_add_craft_xp_effect = { VALUE = 10 }
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+		}
+		scope:recipient = {
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			add_opinion = {
+				target = scope:actor
+				modifier = respect_opinion
+				opinion = 10
+			}
+			random = {
+				chance = 10
+				increase_wounds_no_death_effect = { REASON = fight }
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 10
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_ai_accept_brave
+			scope:recipient = { has_trait = brave }
+			add = 25
+		}
+		modifier = {
+			desc = sot_ai_accept_craven
+			scope:recipient = { has_trait = craven }
+			add = -40
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = family
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 25
+		modifier = {
+			add = 20
+			scope:actor = { has_trait = brave }
+		}
+	}
+}
+
+#################################
+# 政：献策——给对方首府县一个有期限的建设或治安修正
+#################################
+sot_advise_policy_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = council
+	category = interaction_category_diplomacy
+	desc = sot_advise_policy_interaction_desc
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 5 }
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		sot_craft_user_trigger = { CATEGORY = governance }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_landed = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:recipient = { is_imprisoned = no }
+	}
+
+	on_accept = {
+		scope:actor = {
+			sot_school_setup_effect = yes
+			sot_add_craft_xp_effect = { VALUE = 10 }
+			add_prestige = minor_prestige_gain
+		}
+		scope:recipient = {
+			capital_county ?= {
+				if = {
+					limit = { scope:actor = { has_trait = architect } }
+					add_county_modifier = {
+						modifier = sot_p3_policy_build_county_modifier
+						years = 5
+					}
+				}
+				else = {
+					add_county_modifier = {
+						modifier = sot_p3_policy_order_county_modifier
+						years = 5
+					}
+				}
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 15
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 20
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_ai_accept_arrogant
+			scope:recipient = { has_trait = arrogant }
+			add = -25
+		}
+		modifier = {
+			desc = sot_ai_accept_stewardship
+			scope:actor.stewardship > scope:recipient.stewardship
+			add = 15
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 35
+		modifier = {
+			add = 25
+			scope:recipient = { is_liege_or_above_of = scope:actor }
+		}
+	}
+}
+
+#################################
+# 游：游说——替对方去说服其对头或领主，改善两人关系
+#################################
+sot_mediate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = alliance
+	category = interaction_category_diplomacy
+	desc = sot_mediate_interaction_desc
+	cooldown = { years = 2 }
+	cooldown_against_recipient = { years = 5 }
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		sot_craft_user_trigger = { CATEGORY = travel }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_landed = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:recipient = { is_imprisoned = no }
+		custom_tooltip = {
+			text = sot_mediate_no_party_tt
+			scope:recipient = { sot_has_mediation_party_trigger = { ACTOR = scope:actor } }
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			sot_school_setup_effect = yes
+			sot_add_craft_xp_effect = { VALUE = 10 }
+			add_prestige = minor_prestige_gain
+		}
+		scope:recipient = {
+			if = {
+				limit = {
+					any_relation = {
+						type = rival
+						is_alive = yes
+						NOT = { this = scope:actor }
+					}
+				}
+				random_relation = {
+					type = rival
+					limit = {
+						is_alive = yes
+						NOT = { this = scope:actor }
+					}
+					save_scope_as = sot_third
+				}
+			}
+			else = {
+				liege = { save_scope_as = sot_third }
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 15
+			}
+		}
+		scope:sot_third = {
+			add_opinion = {
+				target = scope:recipient
+				modifier = pleased_opinion
+				opinion = 25
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:sot_third
+				modifier = pleased_opinion
+				opinion = 10
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 20
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_ai_accept_vengeful
+			scope:recipient = { has_trait = vengeful }
+			add = -30
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = peer_vassals
+		max = 5
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 30
+		modifier = {
+			add = 20
+			scope:recipient = {
+				any_relation = {
+					type = rival
+					is_alive = yes
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 游说文化首领（计谋 sot_lobby_culture 的发起）
+#################################
+sot_lobby_culture_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_culture
+	category = interaction_category_friendly
+	send_name = START_SCHEME
+	scheme = sot_lobby_culture
+	ignores_pending_interaction_block = yes
+	desc = sot_lobby_culture_interaction_desc
+
+	# 只看发起人的便宜条件；档位等在计谋的 allow 里
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			sot_school_theory_has_modifier_trigger = yes
+		}
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { culture.culture_head ?= this }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = {
+			can_start_scheme = {
+				type = sot_lobby_culture
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_lobby_culture_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = sot_lobby_culture
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = peer_vassals
+		max = 10
+	}
+	ai_frequency = 36
+
+	ai_will_do = {
+		base = 60
+		modifier = {
+			add = 30
+			scope:recipient.culture = scope:actor.culture
+		}
+	}
+}
+
+#################################
+# 游说礼仪首领（计谋 sot_lobby_rite 的发起）
+#################################
+sot_lobby_rite_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_rite
+	category = interaction_category_religion
+	send_name = START_SCHEME
+	scheme = sot_lobby_rite
+	ignores_pending_interaction_block = yes
+	desc = sot_lobby_rite_interaction_desc
+
+	is_available = {
+		is_adult = yes
+		is_imprisoned = no
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			has_variable = sot_tenet
+		}
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { rite.head_of_rite ?= this }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = {
+			can_start_scheme = {
+				type = sot_lobby_rite
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_lobby_rite_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = sot_lobby_rite
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = head_of_rite
+	}
+	ai_targets = {
+		ai_recipients = head_of_faith
+	}
+	ai_frequency = 60
+
+	ai_will_do = {
+		base = 50
+	}
+}

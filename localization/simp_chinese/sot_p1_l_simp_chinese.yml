@@ -1,0 +1,294 @@
+﻿l_simp_chinese:
+ # 档册
+ sot_core.0200.renown:0 "声望：[sot_school.MakeScope.ScriptValue('sot_school_renown_value')|0]（[sot_school.Custom('SotSchoolTier')]）\n在世门人：[sot_school.MakeScope.ScriptValue('sot_school_disciple_count_value')|0]人\n"
+ sot_school_tier_1:0 "家学"
+ sot_school_tier_2:0 "乡里之学"
+ sot_school_tier_3:0 "一方之学"
+ sot_school_tier_4:0 "显学"
+ sot_school_tier_5:0 "天下宗师"
+
+ # 修正
+ sot_p1_ideal_diplomacy_modifier:0 "承学：辞令"
+ sot_p1_ideal_diplomacy_modifier_desc:0 "该角色在师门中学得了应对辞令之道。"
+ sot_p1_ideal_martial_modifier:0 "承学：兵法"
+ sot_p1_ideal_martial_modifier_desc:0 "该角色在师门中学得了用兵之道。"
+ sot_p1_ideal_stewardship_modifier:0 "承学：治术"
+ sot_p1_ideal_stewardship_modifier_desc:0 "该角色在师门中学得了理财治民之道。"
+ sot_p1_ideal_intrigue_modifier:0 "承学：权谋"
+ sot_p1_ideal_intrigue_modifier_desc:0 "该角色在师门中学得了揣摩人心之道。"
+ sot_p1_ideal_learning_modifier:0 "承学：经术"
+ sot_p1_ideal_learning_modifier_desc:0 "该角色在师门中学得了治经之道。"
+ sot_p1_stayed_modifier:0 "留侍师门"
+ sot_p1_stayed_modifier_desc:0 "该角色学成后留在师门，随侍掌门，以传衣钵。"
+ sot_p1_served_modifier:0 "出自名门"
+ sot_p1_served_modifier_desc:0 "该角色学成出师，以门下士的身份出而用世。"
+ sot_p1_recluse_modifier:0 "学成归隐"
+ sot_p1_recluse_modifier_desc:0 "该角色学成后辞别师门，不求闻达。"
+ sot_p1_benefit_clinic_modifier:0 "门人义诊"
+ sot_p1_benefit_clinic_modifier_desc:0 "该伯爵领曾有学派门人前来施医送药。"
+ sot_p1_benefit_teaching_modifier:0 "门人教化"
+ sot_p1_benefit_teaching_modifier_desc:0 "该伯爵领曾有学派门人前来教授乡里子弟。"
+ sot_p1_benefit_canal_modifier:0 "门人修渠"
+ sot_p1_benefit_canal_modifier_desc:0 "该伯爵领曾有学派门人前来督修沟渠。"
+ sot_p1_benefit_militia_modifier:0 "门人练勇"
+ sot_p1_benefit_militia_modifier_desc:0 "该伯爵领曾有学派门人前来操练乡勇。"
+ sot_p1_benefit_relief_modifier:0 "门人赈济"
+ sot_p1_benefit_relief_modifier_desc:0 "该伯爵领曾有学派门人前来赈济贫乏。"
+ sot_p1_pure_talk_modifier:0 "清谈余兴"
+ sot_p1_pure_talk_modifier_desc:0 "该角色新近与人彻夜清谈，意兴未尽。"
+ sot_p1_lecture_modifier:0 "讲学之名"
+ sot_p1_lecture_modifier_desc:0 "该角色新近开坛讲学，声名传于四方。"
+
+ # 记忆
+ sot_p1_betrayed_master_memory:0 "背师"
+ sot_p1_betrayed_master_memory_desc:0 "我叛出了[master.GetFirstName]的师门"
+ sot_p1_betrayed_master_memory_desc_second_perspective:0 "你叛出了[master.GetFirstName]的师门"
+ sot_p1_betrayed_master_memory_desc_third_perspective:0 "[owner.GetTitledFirstName]叛出了[master.GetFirstName]的师门"
+ sot_p1_graduated_memory:0 "学成出师"
+ sot_p1_graduated_memory_desc:0 "我在[master.GetFirstName]门下学成出师"
+ sot_p1_graduated_memory_desc_second_perspective:0 "你在[master.GetFirstName]门下学成出师"
+ sot_p1_graduated_memory_desc_third_perspective:0 "[owner.GetTitledFirstName]在[master.GetFirstName]门下学成出师"
+
+ # 熏陶
+ sot_imbue_virtue_desc:0 "领会本派精神"
+ sot_imbue_craft_desc:0 "习得本派专精"
+ sot_imbue_ideal_desc:0 "得本派理念"
+ sot_imbue_theory_desc:0 "通晓本派理论"
+ sot_imbue_tenet_desc:0 "奉行本派信条"
+
+ # 推举
+ sot_vote_candidate_mentor:0 "掌门是[candidate.GetHerHis]的导师：$VALUE|=+0$"
+ sot_vote_candidate_lineage:0 "门规（师法）看重学识与师承：$VALUE|=+0$"
+ sot_vote_candidate_open:0 "门规（有教无类）看重外交与地位：$VALUE|=+0$"
+ sot_vote_candidate_debate:0 "门规（论辩）看重学识与外交：$VALUE|=+0$"
+ sot_vote_candidate_practice:0 "[candidate.GetSheHe|U]精通本派专精：$VALUE|=+0$"
+ sot_vote_candidate_recluse:0 "[candidate.GetSheHe|U]已学成归隐：$VALUE|=+0$"
+
+ # 收徒、求学的条件
+ sot_recipient_in_school_tt:0 "[recipient.GetShortUIName|U]已是某一学派的掌门或门人"
+ sot_recipient_out_of_range_tt:0 "[recipient.GetShortUIName|U]不在你的收徒范围内"
+ sot_recipient_below_entry_tt:0 "[recipient.GetShortUIName|U]不符合本派门规的入门条件"
+ sot_school_full_tt:0 "学派的门人已满"
+ sot_actor_in_school_tt:0 "你已是某一学派的掌门或门人"
+ sot_actor_out_of_range_tt:0 "你不在[recipient.GetShortUIName]的收徒范围内"
+ sot_actor_below_entry_tt:0 "你不符合[recipient.GetShortUIName]门规的入门条件"
+ sot_found_not_disciple_tt:0 "你不是任何学派的门人"
+
+ # 授业
+ sot_teach_disciple_interaction:0 "授业"
+ sot_teach_disciple_interaction_desc:0 "向[recipient.GetShortUINameNoTooltip]传授本派之学，当面推进[recipient.GetHerHis]的修习"
+ sot_teach_disciple_interaction.success:0 "门人有所领悟"
+ sot_teach_disciple_interaction.failure:0 "门人未能领会"
+ sot_teach_nothing_left_tt:0 "[recipient.GetShortUIName|U]已得本派所传的全部学问"
+
+ # 求学
+ sot_seek_master_interaction:0 "求学"
+ sot_seek_master_interaction_desc:0 "请求拜入[recipient.GetShortUINameNoTooltip]门下，成为[recipient.GetHerHis]学派的门人"
+ sot_seek_master_interaction_notification:0 "久闻你学问精深，我愿执弟子之礼，拜入门下。"
+ sot_ai_accept_seeker_learning:0 "[actor.GetShortUIName|U]的[learning|E]"
+ sot_ai_accept_code_open:0 "门规：有教无类"
+ sot_ai_accept_code_lineage:0 "门规：师法"
+
+ # 传经
+ sot_pass_classic_interaction:0 "传经"
+ sot_pass_classic_interaction_desc:0 "把一部本派著作传给[recipient.GetShortUINameNoTooltip]，并做[recipient.GetHerHis]的导师"
+ sot_pass_classic_no_book_tt:0 "你手中没有本派的著作"
+
+ # 著书
+ sot_write_book_decision:0 "著书立说"
+ sot_write_book_decision_desc:0 "我在学问上沉潜多年，所得不敢自秘。当把心得写成一书，传诸同门，留于后世。"
+ sot_write_book_decision_tooltip:0 "撰写一部本派的著作"
+ sot_write_book_decision_confirm:0 "援笔成书"
+ sot_write_book_graduated_tt:0 "你是学派的掌门，或已学成的门人"
+ sot_write_book_tier_tt:0 "学派的声望至少达到乡里之学"
+ sot_p1_book_name:0 "《[sot_school.GetNameNoTooltip]要义》"
+
+ # 开坛讲学
+ sot_open_lecture_decision:0 "开坛讲学"
+ sot_open_lecture_decision_desc:0 "有教无类，来者不拒。我当在此地设坛讲学，让四方有志于学的人都来听讲。"
+ sot_open_lecture_decision_tooltip:0 "公开讲学，招来新的门人"
+ sot_open_lecture_decision_confirm:0 "设坛开讲"
+ sot_open_lecture_decision_effect_tt:0 "你将在当地设坛讲学，看看有谁前来听讲"
+
+ # 清谈
+ sot_pure_talk_decision:0 "清谈"
+ sot_pure_talk_decision_desc:0 "夜深人静，正宜清谈。我想请一位知己挑灯对坐，论一论有无本末之理。"
+ sot_pure_talk_decision_tooltip:0 "与一名廷臣或宾客彻夜清谈"
+ sot_pure_talk_decision_confirm:0 "挑灯夜谈"
+ sot_pure_talk_no_guest_tt:0 "你身边至少有一名[learning|E]不低于#V 8#!的成年廷臣或宾客"
+ sot_pure_talk_decision_effect_tt:0 "你将邀一名廷臣或宾客夜谈"
+
+ # 遣门人行事
+ sot_dispatch_disciple_decision:0 "遣门人行事"
+ sot_dispatch_disciple_decision_desc:0 "学问若不能用于世，便是空谈。我当派一名门人下到乡里，把本派所学用在百姓身上。"
+ sot_dispatch_disciple_decision_tooltip:0 "派一名门人到你或你[liege|E]的直辖县做事，按本派专精给该县带来好处"
+ sot_dispatch_disciple_decision_confirm:0 "遣之"
+ sot_dispatch_no_disciple_tt:0 "学派至少有一名成年且未被囚禁的门人"
+ sot_dispatch_no_county_tt:0 "你或你的[liege|E]直辖的县里，至少有一个县眼下没有门人施惠"
+ sot_dispatch_disciple_decision_effect_tt:0 "你将挑选一名门人，派往一个县"
+
+ # 事件通用
+ sot_p1_every_disciple:0 "本派所有门人"
+
+ # 0100 出师
+ sot_p1.0100.t:0 "学成出师"
+ sot_p1.0100.desc:0 "[sot_master.GetFirstName]把我叫到跟前，翻了翻我近来的札记，点头道：“本门所能教你的，你都学到了。往后的路，要你自己去走。”\n\n我在门下受教多年，如今该想一想，此后何去何从。"
+ sot_p1.0100.a:0 "愿侍师侧，以传衣钵。"
+ sot_p1.0100.b:0 "学以致用，出而仕之。"
+ sot_p1.0100.c:0 "辞师远去，归卧林泉。"
+
+ # 0200 开坛讲学
+ sot_p1.0200.t:0 "设坛讲学"
+ sot_p1.0200.desc:0 "讲坛设在一片空地上，我刚落座，四周便聚满了人：有附近宫廷里的子弟，有路过此地的游士，还有几个衣衫褴褛的少年，挤在人群最外面，伸长了脖子听。\n\n讲罢，有人上前执礼求教。我该收哪些人？"
+ sot_p1.0200.a:0 "来者不拒，一并收之。"
+ sot_p1.0200.b:0 "择其英才，悉心教之。"
+ sot_p1.0200.c:0 "寒门亦有向学之士。"
+ sot_p1.0200.a.tt:0 "当地最多#V 3#!名尚无师门的人拜入你的门下"
+ sot_p1.0200.b.tt:0 "当地[learning|E]最高的一名尚无师门的人拜入你的门下"
+ sot_p1.0200.c.tt:0 "#V 1#!至#V 2#!名寒门学子来到你的宫廷，拜入你的门下"
+
+ # 0300 清谈
+ sot_p1.0300.t:0 "夜坐清谈"
+ sot_p1.0300.desc:0 "烛影摇红，[sot_guest.GetFirstName]与我隔案对坐。从有无之辨说到名教与自然，又从自然说回圣人有情无情，不知不觉，窗外已经泛白。\n\n话到兴头，[sot_guest.GetFirstName]忽然抛出一个问题，看我如何作答。"
+ sot_p1.0300.a:0 "清言达旦，不及世务。"
+ sot_p1.0300.b:0 "乘醉放言，任诞而已！"
+ sot_p1.0300.c:0 "必欲折之，以服众口。"
+ sot_p1.0300.b.friend:0 "意气相投"
+ sot_p1.0300.b.rival:0 "醉中失言，结下嫌隙"
+ sot_p1.0300.b.nothing:0 "一夜尽欢，各自散去"
+
+ # 0400 遣门人行事
+ sot_p1.0400.t:0 "躬行于乡"
+ sot_p1.0400.desc:0 "[sot_county.GetNameNoTooltip]的父老托人捎来口信，说乡里缺医少教，盼有人前去。我想到了[sot_disciple.GetFirstName]，[sot_disciple.GetSheHe]跟我学了这些年，正该去见一见真正的世事。\n\n只是乡间道路难行，此去未必顺遂。"
+ sot_p1.0400.a:0 "汝其往，勿负所学。"
+ sot_p1.0400.b:0 "吾与汝偕行。"
+ sot_p1.0400.c:0 "时犹未可，且待来日。"
+ sot_p1.0400.success:0 "门人不负所托"
+ sot_p1.0400.failure:0 "门人无功而返"
+ sot_p1.0400.ill:0 "门人途中染病"
+ sot_p1.0400.wounded:0 "门人途中遇险"
+
+ # 1001 门人改易师说
+ sot_p1.1001.t:0 "改易师说"
+ sot_p1.1001.desc:0 "有人把[sot_disciple.GetFirstName]新写的一篇文章送到我案头。文中解经，处处与我所传不同，有几处甚至直斥旧说之非。\n\n本门向来家法相承，一字一句都有来历。这样的文章若在门中传开，后生们该信谁的？"
+ sot_p1.1001.a:0 "家法所在，岂容擅改！"
+ sot_p1.1001.b:0 "学无常师，姑听其说。"
+ sot_p1.1001.c:0 "离经叛道，逐出门墙！"
+
+ # 1002 校订章句
+ sot_p1.1002.t:0 "校订章句"
+ sot_p1.1002.desc:0 "本门传习的章句，经几代人手抄，讹误渐多。前日讲学，竟有两名门人各执一本，为一个字争得面红耳赤。\n\n若不重加校订，再传几代，只怕就面目全非了。"
+ sot_p1.1002.a:0 "闭门校书，一字不苟。"
+ sot_p1.1002.b:0 "众手分校，各尽其能。"
+ sot_p1.1002.c:0 "章句小道，何必如此。"
+
+ # 1003 首徒之争
+ sot_p1.1003.t:0 "首徒之争"
+ sot_p1.1003.desc:0 "门中都在私下议论，将来接掌本门的，不是[sot_disciple.GetFirstName]，便是[sot_disciple_two.GetFirstName]。两人表面客气，暗里较劲，连带着门人也分成了两拨。\n\n这件事，迟早要我说一句话。"
+ sot_p1.1003.a:0 "以学问论，当推长者。"
+ sot_p1.1003.b:0 "后来居上，亦未可知。"
+ sot_p1.1003.c:0 "来日方长，尚难论定。"
+
+ # 1101 门人仗师名横行
+ sot_p1.1101.t:0 "门下之徒"
+ sot_p1.1101.desc:0 "市上传开了：[sot_disciple.GetFirstName]在外与人争执，动辄搬出我的名号压人，还说“我师门下三千人，你惹得起谁？”\n\n本门来者不拒，难免鱼龙混杂。可这样的话传出去，坏的是整个师门的名声。"
+ sot_p1.1101.a:0 "败坏门风，岂能留之！"
+ sot_p1.1101.b:0 "少年意气，吾为担待。"
+ sot_p1.1101.c:0 "严加训诫，下不为例。"
+
+ # 1102 门人卷入阴谋
+ sot_p1.1102.t:0 "祸起萧墙"
+ sot_p1.1102.desc:0 "深夜，[sot_disciple.GetFirstName]慌慌张张地来找我。[sot_disciple.GetSheHe]被人牵连进一桩见不得光的事，眼下四处打探的人已经找上门来。\n\n[sot_disciple.GetSheHe]跪在地上，求我看在师徒一场的份上救一救。"
+ sot_p1.1102.a:0 "同门之谊，不可坐视。"
+ sot_p1.1102.b:0 "吾门不与此事。"
+ sot_p1.1102.c:0 "此人不可再留。"
+
+ # 1103 寒门求学
+ sot_p1.1103.t:0 "寒门求学"
+ sot_p1.1103.desc:0 "一个少年在门外站了整整一天。我出门时，他扑通一声跪下，说家中无钱置办束脩，只求能在门下洒扫，旁听讲学。\n\n他手里攥着一卷抄得密密麻麻的旧书，书角早已磨破了。"
+ sot_p1.1103.a:0 "有教无类，何问出身。"
+ sot_p1.1103.b:0 "门下已众，力有不逮。"
+ sot_p1.1103.a.tt:0 "一名寒门学子来到你的宫廷，拜入你的门下"
+
+ # 1201 门人相讥
+ sot_p1.1201.t:0 "门人相讥"
+ sot_p1.1201.desc:0 "讲席刚散，[sot_disciple.GetFirstName]与[sot_disciple_two.GetFirstName]便争了起来，从名理说到为人，越说越难听，最后几乎要动手。\n\n旁边的门人都看着我，等我开口。"
+ sot_p1.1201.a:0 "和而不同，君子之道。"
+ sot_p1.1201.b:0 "理越辩越明，由他去。"
+ sot_p1.1201.c:0 "吾为汝等断之。"
+
+ # 1202 后生驳倒了我
+ sot_p1.1202.t:0 "后生可畏"
+ sot_p1.1202.desc:0 "今日讲学，[sot_disciple.GetFirstName]当众起身，一连三问，问得我一时语塞。满座寂然，人人都在等我怎样收场。\n\n平心而论，[sot_disciple.GetSheHe]说得不无道理。"
+ sot_p1.1202.a:0 "后生可畏，吾不如也。"
+ sot_p1.1202.b:0 "竖子安敢如此！"
+ sot_p1.1202.b.leave:0 "[sot_disciple.GetShortUIName|U]可能因此离开师门"
+
+ # 1203 客来问难
+ sot_p1.1203.t:0 "客来问难"
+ sot_p1.1203.desc:0 "[sot_guest.GetFirstName]登门求见，寒暄未毕便直言：“久闻先生之学，今日特来请教。”言下之意，是要当众与我辩上一辩。\n\n门人都已闻讯赶来，围在堂下。"
+ sot_p1.1203.a:0 "既来问难，敢不奉陪。"
+ sot_p1.1203.b:0 "不与此辈争口舌。"
+ sot_p1.1203.a.win:0 "折服来客"
+ sot_p1.1203.a.lose:0 "为客所屈"
+
+ # 1301 门人请命
+ sot_p1.1301.t:0 "门人请命"
+ sot_p1.1301.desc:0 "[sot_disciple.GetFirstName]来向我辞行，说书已读得够多，想到乡间去，亲手做些实事。\n\n[sot_disciple.GetSheHe]的心是好的，只是学问还嫩，出去难免碰壁。"
+ sot_p1.1301.a:0 "去吧，躬行所学。"
+ sot_p1.1301.b:0 "学未成，不可轻出。"
+
+ # 1302 乡人求助
+ sot_p1.1302.t:0 "乡人求助"
+ sot_p1.1302.desc:0 "附近的乡民结伴而来，说今年收成不好，又有人生了病，听说本门向来肯为百姓做事，便来求一求。\n\n他们站在门口，局促地搓着手，不敢进来。"
+ sot_p1.1302.a:0 "倾囊相助，义不容辞。"
+ sot_p1.1302.b:0 "吾当亲往，略尽绵力。"
+ sot_p1.1302.c:0 "非吾力所能及也。"
+
+ # 1303 劳作之苦
+ sot_p1.1303.t:0 "劳作之苦"
+ sot_p1.1303.desc:0 "本门的规矩，门人每日都要下田做工，学问要从手上来。可近来[sot_disciple.GetFirstName]累得病了一场，私下里有不少门人抱怨，说来此是求学，不是来当佃户的。"
+ sot_p1.1303.a:0 "不劳而学，非吾门之道。"
+ sot_p1.1303.b:0 "稍作休整，亦无不可。"
+
+ # 2001 门人问学
+ sot_p1.2001.t:0 "门人问学"
+ sot_p1.2001.desc:0 "[sot_disciple.GetFirstName]捧着书来找我，说有一处怎么也想不通，已经琢磨了好几天。\n\n我看了看[sot_disciple.GetHerHis]指的那一段，确实不易索解。"
+ sot_p1.2001.a:0 "举一隅，当以三隅反。"
+ sot_p1.2001.b:0 "学而不思则罔，汝自求之。"
+
+ # 2002 整理旧稿
+ sot_p1.2002.t:0 "整理旧稿"
+ sot_p1.2002.desc:0 "收拾书箧时，翻出了我早年写的一叠旧稿。重读之下，有些见解至今仍觉得不错，有些却幼稚得让我脸红。"
+ sot_p1.2002.a:0 "旧作多疏，今当重订。"
+ sot_p1.2002.b:0 "敝帚何须自珍。"
+
+ # 2003 慕名来投
+ sot_p1.2003.t:0 "慕名来投"
+ sot_p1.2003.desc:0 "一位学者远道而来，自称读过本门的著述，仰慕已久，愿意执弟子礼，从头学起。\n\n看本门如今的声势，这样的人往后只会越来越多。"
+ sot_p1.2003.a:0 "远来是客，收之何妨。"
+ sot_p1.2003.b:0 "门下不缺此人。"
+ sot_p1.2003.a.tt:0 "一名学者来到你的宫廷，拜入你的门下"
+
+ # 2101 同门切磋
+ sot_p1.2101.t:0 "同门切磋"
+ sot_p1.2101.desc:0 "[sot_disciple_two.GetFirstName]来找我，说近来读书有些心得，想与我切磋一番。我们在院中坐下，从一句经文说开去。"
+ sot_p1.2101.a:0 "三人行，必有我师。"
+ sot_p1.2101.b:0 "且看谁的学问更深。"
+ sot_p1.2101.b.win:0 "略胜一筹"
+ sot_p1.2101.b.lose:0 "甘拜下风"
+
+ # 2102 师命难违
+ sot_p1.2102.t:0 "师命难违"
+ sot_p1.2102.desc:0 "[sot_master.GetFirstName]托我去办一件事：去一位老友那里借一部书，再一字一字抄回来。路远，书厚，少说也要忙上几个月。"
+ sot_p1.2102.a:0 "师命不敢辞。"
+ sot_p1.2102.b:0 "弟子另有要务。"
+
+ # 2103 与师说不合
+ sot_p1.2103.t:0 "与师说不合"
+ sot_p1.2103.desc:0 "这些日子，我越读越觉得[sot_master.GetFirstName]所讲的有几处说不通。可师门的规矩，向来是先信而后疑。\n\n这些疑问，该不该说出口？"
+ sot_p1.2103.a:0 "姑存其疑，以待来日。"
+ sot_p1.2103.b:0 "当仁不让于师。"
+ sot_p1.2103.c:0 "道不同，不相为谋。"
+ sot_p1.2103.b.good:0 "师长嘉许"
+ sot_p1.2103.b.bad:0 "师长不悦"

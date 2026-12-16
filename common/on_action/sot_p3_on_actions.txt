@@ -1,0 +1,40 @@
+﻿random_yearly_everyone_pulse = {
+	on_actions = { sot_p3_craft_yearly_events }
+}
+
+# 原版大学访问的学习阶段每月一次；父 on_action 的 trigger 已限定学习阶段
+adult_education_destination_events = {
+	on_actions = { sot_p3_university_visit_events }
+}
+
+# 掌门与门人每年：专精门类事件（事件自身判门类与学成）
+sot_p3_craft_yearly_events = {
+	trigger = {
+		is_adult = yes
+		is_imprisoned = no
+		sot_in_school_trigger = yes
+	}
+	random_events = {
+		800 = 0
+		100 = sot_p3.1001
+		100 = sot_p3.1002
+		100 = sot_p3.1101
+		100 = sot_p3.1102
+		100 = sot_p3.1201
+		100 = sot_p3.1202
+		100 = sot_p3.1301
+		100 = sot_p3.1302
+		100 = sot_p3.1401
+		100 = sot_p3.1402
+		100 = sot_p3.1501
+		100 = sot_p3.1502
+	}
+}
+
+# 访学所在地的统治者或其宫廷里有学派掌门时：登门问学
+sot_p3_university_visit_events = {
+	random_events = {
+		300 = 0
+		100 = sot_p3.0102
+	}
+}

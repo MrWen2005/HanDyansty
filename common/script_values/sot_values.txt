@@ -1,0 +1,355 @@
+﻿# 学派公用计算值。头衔作用域的都在学派头衔上算；人物作用域的写明调用方要先存哪个 scope
+
+# 头衔：在世门人数
+sot_school_disciple_count_value = {
+	value = 0
+	every_claimant = {
+		limit = { is_alive = yes }
+		add = 1
+	}
+}
+
+# 头衔：门人上限；有教无类对玩家不设限，对 AI 30
+sot_school_disciple_cap_value = {
+	value = 0
+	if = {
+		limit = { var:sot_code ?= flag:lineage }
+		add = 8
+	}
+	else_if = {
+		limit = { var:sot_code ?= flag:debate }
+		add = 12
+	}
+	else_if = {
+		limit = { var:sot_code ?= flag:practice }
+		add = 16
+	}
+	else_if = {
+		limit = { holder ?= { is_ai = yes } }
+		add = 30
+	}
+	else = {
+		add = 9999
+	}
+}
+
+# 人物：门人是统治者时的声望加分
+sot_disciple_ruler_renown_value = {
+	value = 0
+	if = {
+		limit = { is_landed = yes }
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			add = 20
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add = 12
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			add = 6
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_county }
+			add = 3
+		}
+		else = {
+			add = 1
+		}
+	}
+}
+
+# 头衔：掌门和门人手里标了本派的书
+sot_school_book_count_value = {
+	value = 0
+	# 临时名不用 sot_school，免得算别派声望时改掉调用方的 scope:sot_school
+	save_temporary_scope_as = sot_renown_school
+	holder ?= {
+		every_character_artifact = {
+			limit = { var:sot_school ?= scope:sot_renown_school }
+			add = 1
+		}
+	}
+	every_claimant = {
+		limit = { is_alive = yes }
+		every_character_artifact = {
+			limit = { var:sot_school ?= scope:sot_renown_school }
+			add = 1
+		}
+	}
+}
+
+# 头衔：著作分，每部 5，上限 25；师法上限 40
+sot_school_book_renown_value = {
+	value = 0
+	add = {
+		value = sot_school_book_count_value
+		multiply = 5
+		max = 25
+	}
+	if = {
+		limit = { var:sot_code ?= flag:lineage }
+		add = {
+			value = sot_school_book_count_value
+			multiply = 5
+			subtract = 25
+			min = 0
+			max = 15
+		}
+	}
+}
+
+# 头衔：掌门和掌门直属领主的直辖县里带受惠修正的县数
+sot_school_benefit_county_count_value = {
+	value = 0
+	holder ?= {
+		every_held_title = {
+			title_tier = county
+			limit = { sot_county_benefited_trigger = yes }
+			add = 1
+		}
+		if = {
+			limit = { is_independent_ruler = no }
+			liege ?= {
+				every_held_title = {
+					title_tier = county
+					limit = { sot_county_benefited_trigger = yes }
+					add = 1
+				}
+			}
+		}
+	}
+}
+
+# 头衔：声望，当场算
+sot_school_renown_value = {
+	value = 0
+	# 门人人头，每人 2；有教无类 ×1.5
+	add = {
+		value = sot_school_disciple_count_value
+		multiply = 2
+	}
+	if = {
+		limit = { var:sot_code ?= flag:open }
+		add = sot_school_disciple_count_value
+	}
+	# 门人地位
+	every_claimant = {
+		limit = { is_alive = yes }
+		add = sot_disciple_ruler_renown_value
+	}
+	# 门人学识 15 以上每人 1；师法 ×3
+	every_claimant = {
+		limit = {
+			is_alive = yes
+			learning >= 15
+		}
+		add = 1
+	}
+	if = {
+		limit = { var:sot_code ?= flag:lineage }
+		every_claimant = {
+			limit = {
+				is_alive = yes
+				learning >= 15
+			}
+			add = 2
+		}
+	}
+	# 掌门学识、威望等级、虔诚等级
+	holder ?= {
+		add = learning
+		add = {
+			value = prestige_level
+			multiply = 3
+		}
+		add = {
+			value = piety_level
+			multiply = 3
+		}
+	}
+	# 已填槽位每个 5
+	if = {
+		limit = { has_variable = sot_code }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = sot_virtue }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = sot_craft }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = sot_education }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = sot_innovation }
+		add = 5
+	}
+	if = {
+		limit = { has_variable = sot_tenet }
+		add = 5
+	}
+	# 本派著作
+	add = sot_school_book_renown_value
+	# 躬行：受惠之县每县 3，上限 30
+	if = {
+		limit = { var:sot_code ?= flag:practice }
+		add = {
+			value = sot_school_benefit_county_count_value
+			multiply = 3
+			max = 30
+		}
+	}
+	# 论辩：赢过的不同掌门每人 5，上限 25
+	if = {
+		limit = { var:sot_code ?= flag:debate }
+		add = {
+			value = sot_school_debate_wins_value
+			multiply = 5
+			max = 25
+		}
+	}
+	# 朝廷：都按掌门的最高领主算；官学 +20、帝师 +15、禁学 -30
+	save_temporary_scope_as = sot_renown_school
+	holder ?= {
+		top_liege = {
+			if = {
+				limit = { sot_p2_ruler_official_school_trigger = { SCHOOL = scope:sot_renown_school } }
+				add = 20
+			}
+			if = {
+				limit = { sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_renown_school } }
+				add = 15
+			}
+			if = {
+				limit = { sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_renown_school } }
+				add = -30
+			}
+		}
+		# 论战中对方公开承认期间 +10；闭门避祸期间 -40
+		if = {
+			limit = { has_character_modifier = sot_p2_acknowledged_modifier }
+			add = 10
+		}
+		if = {
+			limit = { has_character_modifier = sot_p2_lying_low_modifier }
+			add = -40
+		}
+	}
+}
+
+# 头衔：论辩学派赢过的不同掌门数（累计，含已故）
+sot_school_debate_wins_value = {
+	value = 0
+	every_in_list = {
+		variable = sot_defeated_masters
+		add = 1
+	}
+}
+
+# 头衔：查禁本派的在世君主数
+sot_school_ban_count_value = {
+	value = 0
+	every_in_list = {
+		variable = sot_banned_by
+		limit = { is_alive = yes }
+		add = 1
+	}
+}
+
+# 人物（掌门）：硬抗禁令时，每有一名门人下狱，收徒接受度 +10，上限 30
+sot_imprisoned_disciples_value = {
+	value = 0
+	every_held_title = {
+		limit = { has_title_law = sot_school_elective_succession_law }
+		every_claimant = {
+			limit = { is_imprisoned = yes }
+			add = 10
+		}
+	}
+	max = 30
+}
+
+# 人物（论战发起方）：三回合里赢了几回合
+sot_debate_rounds_won_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:sot_round1_won }
+		add = 1
+	}
+	if = {
+		limit = { exists = scope:sot_round2_won }
+		add = 1
+	}
+	if = {
+		limit = { exists = scope:sot_round3_won }
+		add = 1
+	}
+}
+
+# 头衔：声望档位 1~5，分数线 25/60/120/200
+sot_school_renown_tier_value = {
+	value = 1
+	if = {
+		limit = { sot_school_renown_value >= 200 }
+		add = 4
+	}
+	else_if = {
+		limit = { sot_school_renown_value >= 120 }
+		add = 3
+	}
+	else_if = {
+		limit = { sot_school_renown_value >= 60 }
+		add = 2
+	}
+	else_if = {
+		limit = { sot_school_renown_value >= 25 }
+		add = 1
+	}
+}
+
+# 人物（门人）：每年熏陶的概率；调用方已存 scope:sot_school
+sot_imbue_chance_value = {
+	value = 0
+	if = {
+		limit = { scope:sot_school.var:sot_code ?= flag:lineage }
+		add = 80
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_code ?= flag:practice }
+		add = 55
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_code ?= flag:debate }
+		add = 50
+	}
+	else = {
+		add = 35
+	}
+}
+
+# 人物（门人）：授业成功率；调用方已存 scope:sot_master
+sot_teach_chance_value = {
+	value = 50
+	add = {
+		value = scope:sot_master.learning
+		subtract = learning
+		multiply = 3
+	}
+	add = {
+		value = "opinion(scope:sot_master)"
+		divide = 4
+	}
+	min = 10
+	max = 95
+}
+
+sot_teach_fail_chance_value = {
+	value = 100
+	subtract = sot_teach_chance_value
+}

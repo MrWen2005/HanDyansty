@@ -1,0 +1,45 @@
+﻿# 头衔：选出合格门人，可玩者优先、其次学识，存为 scope:sot_successor
+sot_pick_disciple_effect = {
+	ordered_claimant = {
+		limit = {
+			is_alive = yes
+		}
+		order_by = {
+			value = learning
+			if = {
+				limit = { is_playable_character = yes }
+				add = 1000
+			}
+		}
+		save_scope_as = sot_successor
+	}
+}
+
+# 头衔：交给 scope:sot_successor
+
+
+# 人物（持有学派头衔）：手里只有学派头衔时，按领主政体建世族头衔，否则建冒险者头衔
+sot_keep_ruler_effect = {
+	if = {
+		limit = {
+			NOT = {
+				any_held_title = {
+					NOT = { has_title_law = sot_school_elective_succession_law }
+				}
+			}
+		}
+		if = {
+			limit = {
+				liege ?= { government_allows = noble_families }
+			}
+			create_noble_family_effect = { GOVERNMENT_GIVER = liege }
+		}
+		else = {
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = this
+			}
+		}
+	}
+}
+

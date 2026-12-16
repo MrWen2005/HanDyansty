@@ -1,0 +1,180 @@
+﻿on_death = {
+	on_actions = { sot_on_death }
+}
+
+on_title_gain = {
+	on_actions = { sot_on_title_gain }
+}
+
+on_title_destroyed = {
+	on_actions = { sot_on_title_destroyed }
+}
+
+on_primary_title_change = {
+	on_actions = { sot_on_primary_title_change }
+}
+
+random_yearly_everyone_pulse = {
+	on_actions = { sot_yearly_idle_pulse }
+}
+
+# root 此时仍活着、仍持有头衔，引擎继承尚未执行
+sot_on_death = {
+	effect = {
+		every_held_title = {
+			limit = {
+				has_title_law = sot_school_elective_succession_law
+				any_claimant = {
+					is_alive = yes
+				}
+			}
+			save_temporary_scope_as = kuzhu_sot_title
+			# 推举已选出的继承人优先；没有再按学识排
+			if = {
+				limit = {
+					current_heir ?= {
+						is_alive = yes
+						any_claim = { this = scope:kuzhu_sot_title }
+					}
+				}
+				current_heir = { save_temporary_scope_as = sot_successor }
+			}
+			else = {
+				#苦竹：给弟子排名
+				ordered_claimant = {
+					limit = {
+						is_alive = yes
+					}
+					order_by = {
+						value = learning
+						if = {
+							limit = { is_playable_character = yes }
+							add = 1000
+						}
+					}
+					save_temporary_scope_as = sot_successor
+				}
+			}
+			#发现弟子不能继承头衔
+			if = {
+				limit = {
+					scope:sot_successor = {
+						is_playable_character = no
+					}					
+				}
+				scope:sot_successor = {
+					create_landless_adventurer_title_effect = {
+						REASON = flag:voluntary
+						FLAVOR_CHAR = root
+					}
+					add_realm_law = camp_purpose_scholars
+				}				
+			}
+			#苦竹：确认弟子可以继承头衔
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = title_change
+				add_claim_on_loss = yes
+			}
+			scope:kuzhu_sot_title = {
+				change_title_holder = {
+					holder = scope:sot_successor
+					change = scope:title_change			
+				}
+			}
+			resolve_title_and_vassal_change = scope:title_change
+			scope:kuzhu_sot_title = {
+				add_title_law = sot_school_elective_succession_law
+			}
+			
+		}
+	}
+}
+
+# 创派时继承法还没挂上，不会进这里；掌门修正由创派决议直接加
+sot_on_title_gain = {
+	trigger = {
+		scope:title = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		remove_character_modifier = sot_disciple_modifier
+		if = {
+			limit = { NOT = { has_character_modifier = sot_headmaster_modifier } }
+			add_character_modifier = sot_headmaster_modifier
+		}
+	}
+}
+
+# root = 销毁前的持有者，可能已死或不存在；次日把同一头衔授还给他，他不在了就给选出的合格门人
+sot_on_title_destroyed = {
+	trigger = {
+		scope:landed_title = {
+			has_title_law = sot_school_elective_succession_law
+			any_claimant = {
+				is_alive = yes
+			}
+		}
+	}
+	effect = {
+		scope:landed_title = { save_scope_as = sot_school }
+		if = {
+			limit = {
+				exists = this
+				is_alive = yes
+			}
+			save_scope_as = sot_successor
+		}
+		else = {
+			scope:sot_school = { sot_pick_disciple_effect = yes }
+			scope:sot_successor = {
+				trigger_event = {
+					id = sot_core.0100
+					days = 1
+				}
+			}			
+		}
+	}
+}
+
+# 学派头衔成了主头衔：次日换成同级或更高的非学派头衔
+sot_on_primary_title_change = {
+	trigger = {
+		primary_title = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		trigger_event = {
+			id = sot_core.0101
+			days = 1
+		}
+	}
+}
+
+# 只拿学派头衔、不可玩的 AI：60% 传给可玩门人（没有就落空），10% 自立，30% 不动
+sot_yearly_idle_pulse = {
+	trigger = {
+		is_ai = yes
+		is_playable_character = no
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		random_list = {
+			60 = {
+				random_held_title = {
+					limit = {
+						has_title_law = sot_school_elective_succession_law
+						any_claimant = {
+							is_alive = yes
+							is_playable_character = yes
+						}
+					}
+					sot_pick_disciple_effect = yes
+					sot_pass_to_disciple_effect = yes
+				}
+			}
+			10 = {
+				sot_keep_ruler_effect = yes
+			}
+			30 = {}
+		}
+	}
+}

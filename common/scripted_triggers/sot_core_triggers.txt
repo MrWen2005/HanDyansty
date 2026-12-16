@@ -1,0 +1,293 @@
+﻿# 头衔：学派头衔且某槽位未填
+sot_school_lacks_trigger = {
+	has_title_law = sot_school_elective_succession_law
+	NOT = { has_variable = $SLOT$ }
+}
+
+# 人物：已是某学派的掌门或门人（一人只属一派）
+sot_in_school_trigger = {
+	OR = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+	}
+}
+
+# 头衔：声望至少到第 TIER 档
+sot_school_tier_trigger = {
+	sot_school_renown_tier_value >= $TIER$
+}
+
+# 头衔：门人已满
+sot_school_full_trigger = {
+	sot_school_disciple_count_value >= sot_school_disciple_cap_value
+}
+
+# 人物（候选人）：在 MASTER 的收徒范围内；调用方已存 scope:sot_school
+# 一档：宫廷与直属封臣；二档：同一最高领主境内；三档起：外交范围
+sot_in_recruit_range_trigger = {
+	OR = {
+		is_courtier_of = $MASTER$
+		is_vassal_of = $MASTER$
+		AND = {
+			scope:sot_school = { sot_school_tier_trigger = { TIER = 2 } }
+			top_liege = $MASTER$.top_liege
+		}
+		AND = {
+			scope:sot_school = { sot_school_tier_trigger = { TIER = 3 } }
+			in_diplomatic_range = $MASTER$
+		}
+	}
+}
+
+# 人物（候选人）：符合门规的入门门槛；调用方已存 scope:sot_school
+sot_meets_entry_trigger = {
+	trigger_if = {
+		limit = { scope:sot_school.var:sot_code ?= flag:lineage }
+		learning >= 12
+		faith = $MASTER$.faith
+	}
+	trigger_else_if = {
+		limit = { scope:sot_school.var:sot_code ?= flag:debate }
+		OR = {
+			learning >= 10
+			diplomacy >= 10
+		}
+	}
+	trigger_else_if = {
+		limit = { scope:sot_school.var:sot_code ?= flag:practice }
+		any_character_trait = { has_trait_category = lifestyle }
+	}
+}
+
+# 人物：得过理念加成（一生一次）
+sot_has_ideal_trigger = {
+	OR = {
+		has_character_modifier = sot_p1_ideal_diplomacy_modifier
+		has_character_modifier = sot_p1_ideal_martial_modifier
+		has_character_modifier = sot_p1_ideal_stewardship_modifier
+		has_character_modifier = sot_p1_ideal_intrigue_modifier
+		has_character_modifier = sot_p1_ideal_learning_modifier
+	}
+}
+
+# 头衔：理论槽位是本 mod 的十二个革新之一（原版革新没有对应修正，熏陶跳过）
+sot_school_theory_has_modifier_trigger = {
+	OR = {
+		var:sot_innovation ?= culture_innovation:sot_innovation_zhangju
+		var:sot_innovation ?= culture_innovation:sot_innovation_guwen
+		var:sot_innovation ?= culture_innovation:sot_innovation_tianren
+		var:sot_innovation ?= culture_innovation:sot_innovation_mingjiao
+		var:sot_innovation ?= culture_innovation:sot_innovation_guiwu
+		var:sot_innovation ?= culture_innovation:sot_innovation_ziran
+		var:sot_innovation ?= culture_innovation:sot_innovation_jindan
+		var:sot_innovation ?= culture_innovation:sot_innovation_fushui
+		var:sot_innovation ?= culture_innovation:sot_innovation_geyi
+		var:sot_innovation ?= culture_innovation:sot_innovation_bore
+		var:sot_innovation ?= culture_innovation:sot_innovation_chanshu
+		var:sot_innovation ?= culture_innovation:sot_innovation_nianfo
+	}
+}
+
+# 人物：已得本派理论对应的承学修正；调用方已存 scope:sot_school
+sot_has_school_theory_trigger = {
+	OR = {
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_zhangju
+			has_character_modifier = sot_innovation_zhangju_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guwen
+			has_character_modifier = sot_innovation_guwen_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_tianren
+			has_character_modifier = sot_innovation_tianren_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_mingjiao
+			has_character_modifier = sot_innovation_mingjiao_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guiwu
+			has_character_modifier = sot_innovation_guiwu_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_ziran
+			has_character_modifier = sot_innovation_ziran_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_jindan
+			has_character_modifier = sot_innovation_jindan_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_fushui
+			has_character_modifier = sot_innovation_fushui_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_geyi
+			has_character_modifier = sot_innovation_geyi_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_bore
+			has_character_modifier = sot_innovation_bore_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_chanshu
+			has_character_modifier = sot_innovation_chanshu_bearer_modifier
+		}
+		AND = {
+			scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_nianfo
+			has_character_modifier = sot_innovation_nianfo_bearer_modifier
+		}
+	}
+}
+
+# 以下五个：人物（门人）某项熏陶尚未得到；调用方已存 scope:sot_school
+# 有教无类只传精神和信条
+sot_imbue_virtue_pending_trigger = {
+	trigger_if = {
+		limit = { scope:sot_school = { has_variable = sot_virtue } }
+		scope:sot_school.var:sot_virtue = { save_temporary_scope_as = sot_item }
+		NOT = { has_trait = scope:sot_item }
+	}
+	trigger_else = { always = no }
+}
+
+sot_imbue_craft_pending_trigger = {
+	trigger_if = {
+		limit = {
+			scope:sot_school = {
+				has_variable = sot_craft
+				NOT = { var:sot_code ?= flag:open }
+			}
+		}
+		scope:sot_school.var:sot_craft = { save_temporary_scope_as = sot_item }
+		NOT = { has_trait = scope:sot_item }
+	}
+	trigger_else = { always = no }
+}
+
+sot_imbue_ideal_pending_trigger = {
+	scope:sot_school = {
+		has_variable = sot_education
+		NOT = { var:sot_code ?= flag:open }
+	}
+	NOT = { sot_has_ideal_trigger = yes }
+}
+
+sot_imbue_theory_pending_trigger = {
+	scope:sot_school = {
+		has_variable = sot_innovation
+		NOT = { var:sot_code ?= flag:open }
+		sot_school_theory_has_modifier_trigger = yes
+	}
+	NOT = { sot_has_school_theory_trigger = yes }
+}
+
+# 个人信条照原版传播信条的前提：可玩人物、尚未持有、本礼仪未禁止
+sot_imbue_tenet_pending_trigger = {
+	trigger_if = {
+		limit = {
+			scope:sot_school = { has_variable = sot_tenet }
+			is_playable_character = yes
+		}
+		scope:sot_school.var:sot_tenet = { save_temporary_scope_as = sot_item }
+		NOT = { has_personal_tenet = scope:sot_item }
+		faith.main_rite = {
+			NOT = {
+				has_tenet_status = {
+					tenet = scope:sot_item
+					status = prohibited
+				}
+			}
+		}
+	}
+	trigger_else = { always = no }
+}
+
+sot_imbue_any_pending_trigger = {
+	OR = {
+		sot_imbue_virtue_pending_trigger = yes
+		sot_imbue_craft_pending_trigger = yes
+		sot_imbue_ideal_pending_trigger = yes
+		sot_imbue_theory_pending_trigger = yes
+		sot_imbue_tenet_pending_trigger = yes
+	}
+}
+
+# 人物（门人）：学成＝学派至少填了一项可传的槽位，且可传的都已得到；调用方已存 scope:sot_school
+sot_disciple_graduated_trigger = {
+	scope:sot_school = {
+		OR = {
+			has_variable = sot_virtue
+			has_variable = sot_tenet
+			AND = {
+				NOT = { var:sot_code ?= flag:open }
+				OR = {
+					has_variable = sot_craft
+					has_variable = sot_education
+				}
+			}
+		}
+	}
+	NOT = { sot_imbue_any_pending_trigger = yes }
+}
+
+# 人物：已出师（留守、出仕、归隐三种修正之一）
+sot_disciple_finished_trigger = {
+	OR = {
+		has_character_modifier = sot_p1_stayed_modifier
+		has_character_modifier = sot_p1_served_modifier
+		has_character_modifier = sot_p1_recluse_modifier
+	}
+}
+
+# 县：带受惠修正
+sot_county_benefited_trigger = {
+	OR = {
+		has_county_modifier = sot_p1_benefit_clinic_modifier
+		has_county_modifier = sot_p1_benefit_teaching_modifier
+		has_county_modifier = sot_p1_benefit_canal_modifier
+		has_county_modifier = sot_p1_benefit_militia_modifier
+		has_county_modifier = sot_p1_benefit_relief_modifier
+	}
+}
+
+# 以下五个：特质（专精）所属门类（§6.2）；不在这些表里的技艺特质都算「文」
+sot_craft_medicine_trigger = {
+	OR = {
+		this = trait:lifestyle_physician
+		this = trait:lifestyle_herbalist
+	}
+}
+
+sot_craft_mystic_trigger = {
+	OR = {
+		this = trait:lifestyle_mystic
+		this = trait:theologian
+	}
+}
+
+sot_craft_martial_trigger = {
+	OR = {
+		this = trait:lifestyle_blademaster
+		this = trait:lifestyle_hunter
+		this = trait:strategist
+	}
+}
+
+sot_craft_governance_trigger = {
+	OR = {
+		this = trait:administrator
+		this = trait:architect
+		this = trait:diplomat
+	}
+}
+
+sot_craft_travel_trigger = {
+	OR = {
+		this = trait:lifestyle_traveler
+		this = trait:lifestyle_voyager
+		this = trait:schemer
+	}
+}

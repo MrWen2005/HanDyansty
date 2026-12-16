@@ -1,0 +1,96 @@
+﻿l_simp_chinese:
+ # 头衔
+ title_type_sot_school:0 "学派"
+ SOT_SCHOOL_TITLE_NAME:0 "[sot_founder.GetDynastyNameNoTooltip]氏[sot_founder.GetCapitalLocation.GetCounty.GetTitle.GetBaseNameNoTierNoTooltip]学"
+
+ # 修正
+ sot_headmaster_modifier:0 "掌门"
+ sot_headmaster_modifier_desc:0 "此人执掌一个学派，向门人传授其学。"
+ sot_disciple_modifier:0 "门人"
+ sot_disciple_modifier_desc:0 "此人拜在某一学派门下求学。"
+
+ # 门规
+ sot_code_lineage:0 "师法"
+ sot_code_open:0 "有教无类"
+ sot_code_debate:0 "论辩"
+ sot_code_practice:0 "躬行"
+
+ # 决议
+ sot_found_school_decision:0 "开门立派"
+ sot_found_school_decision_desc:0 "学有所成，自成一家之言。是时候开门授徒，把所得传给后人了。凡学派皆有门规：收什么人，怎样论学，如何传道。"
+ sot_found_school_decision_tooltip:0 "创立一个学派，自任掌门，并定下门规。"
+ sot_found_school_decision_confirm:0 "开门授徒"
+
+ sot_set_virtue_decision:0 "立学派精神"
+ sot_set_virtue_decision_desc:0 "从自己的美德中择一，作为每个门人都当修持的风范。"
+ sot_set_virtue_decision_tooltip:0 "填写学派的精神一栏。"
+ sot_set_virtue_decision_confirm:0 "$CONFIRM$"
+ sot_set_craft_decision:0 "立学派专精"
+ sot_set_craft_decision_desc:0 "从自己的技艺中择一，作为本派扬名的专长。"
+ sot_set_craft_decision_tooltip:0 "填写学派的专精一栏。"
+ sot_set_craft_decision_confirm:0 "$CONFIRM$"
+ sot_set_education_decision:0 "立学派理念"
+ sot_set_education_decision_desc:0 "依自己所受的教育，定下本派门人的修学方向。"
+ sot_set_education_decision_tooltip:0 "填写学派的理念一栏。"
+ sot_set_education_decision_confirm:0 "$CONFIRM$"
+ sot_set_innovation_decision:0 "立学派理论"
+ sot_set_innovation_decision_desc:0 "选定本派学说的核心理论。"
+ sot_set_innovation_decision_tooltip:0 "填写学派的理论一栏。"
+ sot_set_innovation_decision_confirm:0 "$CONFIRM$"
+ sot_set_tenet_decision:0 "立学派信条"
+ sot_set_tenet_decision_desc:0 "从自己奉行的信条中择一，作为本派共守之义。"
+ sot_set_tenet_decision_tooltip:0 "填写学派的信条一栏。"
+ sot_set_tenet_decision_confirm:0 "$CONFIRM$"
+ sot_select_item_tt:0 "必须选择一项"
+
+ sot_view_school_decision:0 "查看学派"
+ sot_view_school_decision_desc:0 "翻检本派档册：门规学旨，以及眼下由谁承继。"
+ sot_view_school_decision_tooltip:0 "列出学派的门规、各项学旨与当前继承人。"
+ sot_view_school_decision_confirm:0 "$CONFIRM$"
+
+ sot_leave_school_decision:0 "退出学派"
+ sot_leave_school_decision_desc:0 "道不同，不相为谋。我要离开师门。"
+ sot_leave_school_decision_tooltip:0 "不再做学派的门人。"
+ sot_leave_school_decision_confirm:0 "辞别师门"
+
+ # 档册
+ sot_core.0200.t:0 "学派档册"
+ sot_core.0200.base:0 "#bold [sot_school.GetName]#!\n门规：[sot_school.Custom('SotSchoolCode')]\n"
+ sot_core.0200.virtue:0 "精神：[sot_school.MakeScope.Var('sot_virtue').Trait.GetNameNoTooltip( GetNullCharacter )]\n"
+ sot_core.0200.craft:0 "专精：[sot_school.MakeScope.Var('sot_craft').Trait.GetNameNoTooltip( GetNullCharacter )]\n"
+ sot_core.0200.education:0 "理念：[sot_school.MakeScope.Var('sot_education').Trait.GetNameNoTooltip( GetNullCharacter )]\n"
+ sot_core.0200.innovation:0 "理论：[sot_school.MakeScope.Var('sot_innovation').CultureInnovationType.GetName]\n"
+ sot_core.0200.tenet:0 "信条：[sot_school.MakeScope.Var('sot_tenet').TenetType.GetNameNoTooltip( ROOT.Char.GetRite )]\n"
+ sot_core.0200.current_heir:0 "当前继承人：[sot_school.GetHeir.GetUIName]"
+ sot_core.0200.no_current_heir:0 "当前继承人：#X 无#!（我去世时由一名门人接掌；没有门人则学派断绝）"
+ sot_core.0200.a:0 "合上档册。"
+ # 档册：朝廷状态（对掌门的最高领主）、别传、论战胜绩、终局
+ sot_core.0200.court_banned:0 "朝廷：#N 禁学#!（[sot_school.GetHolder.GetTopLiege.GetShortUIName]查禁本派）\n"
+ sot_core.0200.court_official:0 "朝廷：#P 官学#!（本派有人任[sot_school.GetHolder.GetTopLiege.GetShortUIName]的宫廷教师或宫廷学者）\n"
+ sot_core.0200.court_tutored:0 "朝廷：#P 帝师#!（[sot_school.GetHolder.GetTopLiege.GetShortUIName]或其继承人是本派门人）\n"
+ sot_core.0200.court_none:0 "朝廷：在野\n"
+ sot_core.0200.bans:0 "查禁本派的在世君主：[sot_school.MakeScope.ScriptValue('sot_school_ban_count_value')|0]位\n"
+ sot_core.0200.origin:0 "别传：出自[sot_school.MakeScope.Var('sot_origin').Title.GetName]\n"
+ sot_core.0200.debate_wins:0 "论战胜绩：赢过[sot_school.MakeScope.ScriptValue('sot_school_debate_wins_value')|0]位掌门\n"
+ sot_core.0200.legacy_lineage:0 "终局：#P 立于学官#!\n"
+ sot_core.0200.legacy_open:0 "终局：#P 弟子三千#!\n"
+ sot_core.0200.legacy_debate:0 "终局：#P 一时谈宗#!\n"
+ sot_core.0200.legacy_practice:0 "终局：#P 泽被一方#!\n"
+
+ # 选举继承
+ sot_school_elective_succession_law:0 "学派推举"
+ sot_school_elective_succession_law_effects:0 "由掌门从学派头衔的[claimant|E]中推举一位[title_heir|E]。门人入门时即获得学派头衔的[unpressed_claim|E]。"
+ sot_school_elective_candidates:0 "宣称者"
+ sot_school_elective_candidates_tooltip:0 "要想成为学派推举的有效候选人，角色必须符合以下全部条件：\n$EFFECT_LIST_BULLET$是该头衔的[claimant|E]（门人入门时即获得[unpressed_claim|E]）\n$EFFECT_LIST_BULLET$不是游牧或牧民政体，也不在游牧领主治下"
+ sot_school_elective_electors:0 "掌门"
+ sot_school_elective_electors_tooltip:0 "只有该头衔的持有者，也就是掌门本人，可以投票。"
+ sot_vote_candidate_learning:0 "[candidate.GetHerHis|U]的[learning|E]：$VALUE|=+0$"
+ sot_vote_candidate_playable:0 "[candidate.GetSheHe|U]自有基业：$VALUE|=+0$"
+
+ # 门人互动
+ sot_recruit_disciple_interaction:0 "收为门人"
+ sot_recruit_disciple_interaction_desc:0 "邀请[recipient.GetShortUIName]拜入本派门下。门人会获得学派头衔的[unpressed_claim|E]，成为日后接掌学派的候选人。"
+ sot_ai_accept_master_learning:0 "你的[learning|E]"
+ sot_ai_accept_own_learning:0 "[recipient.GetSheHe|U]好学"
+ sot_expel_disciple_interaction:0 "逐出师门"
+ sot_expel_disciple_interaction_desc:0 "把[recipient.GetShortUIName]逐出本派。"

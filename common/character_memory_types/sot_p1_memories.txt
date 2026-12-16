@@ -1,0 +1,59 @@
+﻿# 师法学派门人叛出师门
+sot_p1_betrayed_master_memory = {
+	categories = { negative }
+	icon = "grudge.dds"
+
+	description = {
+		random_valid = {
+			desc = sot_p1_betrayed_master_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = sot_p1_betrayed_master_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = sot_p1_betrayed_master_memory_desc_third_perspective
+		}
+	}
+
+	participants = { master }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+# 出师
+sot_p1_graduated_memory = {
+	categories = { positive }
+	icon = "prestige_memory.dds"
+
+	description = {
+		random_valid = {
+			desc = sot_p1_graduated_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		random_valid = {
+			desc = sot_p1_graduated_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		random_valid = {
+			desc = sot_p1_graduated_memory_desc_third_perspective
+		}
+	}
+
+	participants = { master }
+
+	duration = {
+		years = memory_default_duration
+	}
+}

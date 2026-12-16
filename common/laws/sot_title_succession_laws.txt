@@ -1,0 +1,18 @@
+﻿sot_school_elective_succession_law = {
+	law_group_type = title_succession_laws
+	index = 80
+
+	# 原版其他县级无地头衔都是世族/商人家族头衔
+	can_title_have = {
+		tier = tier_county
+		is_noble_family_title = no
+	}
+	should_show_for_title = {
+		always = no
+	}
+	succession = {
+		order_of_succession = election
+		election_type = sot_school_elective
+	}
+	flag = elective_succession_law
+}

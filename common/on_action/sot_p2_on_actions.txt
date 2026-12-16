@@ -1,0 +1,158 @@
+﻿random_yearly_everyone_pulse = {
+	on_actions = {
+		sot_p2_disciple_yearly_pulse
+		sot_p2_master_yearly_pulse
+	}
+}
+
+on_title_gain = {
+	on_actions = { sot_p2_on_title_gain }
+}
+
+# 门人每年：清掉禁令名单里的已故君主；当君主的门人让掌门得弱把柄；禁学之下可能被捕
+sot_p2_disciple_yearly_pulse = {
+	trigger = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		sot_disciple_setup_effect = yes
+		scope:sot_school = {
+			if = {
+				limit = {
+					any_in_list = {
+						variable = sot_banned_by
+						is_alive = no
+					}
+				}
+				every_in_list = {
+					variable = sot_banned_by
+					limit = { is_alive = no }
+					add_to_temporary_list = sot_dead_rulers
+				}
+				every_in_list = {
+					list = sot_dead_rulers
+					save_temporary_scope_as = sot_ruler
+					scope:sot_school = {
+						remove_list_variable = {
+							name = sot_banned_by
+							target = scope:sot_ruler
+						}
+					}
+				}
+			}
+		}
+		# 帝师：门人身为君主时，掌门对其有弱把柄
+		if = {
+			limit = {
+				is_landed = yes
+				scope:sot_master ?= {
+					is_alive = yes
+					NOT = { has_hook = root }
+					can_add_hook = {
+						target = root
+						type = favor_hook
+					}
+				}
+			}
+			scope:sot_master = {
+				add_hook = {
+					target = root
+					type = favor_hook
+				}
+			}
+		}
+		# 禁学：无地门人在查禁本派的君主境内，每年有被捕之虞；掌门闭门避祸时不捕，硬抗时加倍
+		if = {
+			limit = {
+				is_landed = no
+				is_adult = yes
+				is_imprisoned = no
+				scope:sot_master ?= {
+					NOT = { has_character_modifier = sot_p2_lying_low_modifier }
+				}
+				any_liege_or_above = {
+					sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school }
+				}
+			}
+			random_liege_or_above = {
+				limit = {
+					sot_p2_ruler_bans_school_trigger = { SCHOOL = scope:sot_school }
+				}
+				save_scope_as = sot_ruler
+			}
+			random = {
+				chance = 15
+				modifier = {
+					add = 15
+					scope:sot_master ?= { has_character_modifier = sot_p2_defiant_modifier }
+				}
+				trigger_event = {
+					id = sot_p2.0201
+					days = { 30 180 }
+				}
+			}
+		}
+	}
+}
+
+# 掌门每年：官学则其君主得少量威望；判定终局
+sot_p2_master_yearly_pulse = {
+	trigger = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		sot_master_setup_effect = yes
+		top_liege = {
+			if = {
+				limit = {
+					NOT = { this = root }
+					sot_p2_ruler_official_school_trigger = { SCHOOL = scope:sot_school }
+				}
+				add_prestige = minor_prestige_gain
+			}
+		}
+		scope:sot_school = {
+			if = {
+				limit = { NOT = { has_variable = sot_legacy } }
+				sot_p2_check_legacy_effect = yes
+			}
+		}
+	}
+}
+
+# 终局的传承：立于学官、一时谈宗的修正给每任掌门；泽被一方的掌门死后，继任者得一部祠记
+sot_p2_on_title_gain = {
+	trigger = {
+		scope:title = {
+			has_title_law = sot_school_elective_succession_law
+			has_variable = sot_legacy
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				scope:title.var:sot_legacy = flag:lineage
+				NOT = { has_character_modifier = sot_p2_legacy_lineage_modifier }
+			}
+			add_character_modifier = sot_p2_legacy_lineage_modifier
+		}
+		else_if = {
+			limit = {
+				scope:title.var:sot_legacy = flag:debate
+				NOT = { has_character_modifier = sot_p2_legacy_debate_modifier }
+			}
+			add_character_modifier = sot_p2_legacy_debate_modifier
+		}
+		else_if = {
+			limit = {
+				scope:title.var:sot_legacy = flag:practice
+				exists = scope:previous_holder
+			}
+			scope:title = { save_scope_as = sot_school }
+			trigger_event = {
+				id = sot_p2.0504
+				days = 1
+			}
+		}
+	}
+}

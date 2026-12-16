@@ -1,0 +1,1219 @@
+﻿# 第二期：学派之间与朝廷
+
+#################################
+# 论战：掌门对另一名掌门，或对学识不低于 12 的无学派名士
+#################################
+sot_debate_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_scheme_challenge_status
+	category = interaction_category_friendly
+	desc = sot_debate_interaction_desc
+	notification_text = sot_debate_interaction_notification
+	cooldown = { years = 1 }
+	cooldown_against_recipient = { years = 5 }
+
+	is_available = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			OR = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				AND = {
+					learning >= 12
+					NOT = { sot_in_school_trigger = yes }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = { is_imprisoned = no }
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+		custom_tooltip = {
+			text = sot_debate_tier_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					sot_p2_school_can_debate_trigger = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_debate_branch_tt
+			scope:actor = {
+				NOT = { sot_p2_branch_recognized_trigger = { OTHER = scope:recipient } }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = { sot_master_setup_effect = yes }
+		scope:recipient = {
+			save_scope_as = sot_rival_master
+			random_held_title = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				save_scope_as = sot_rival_school
+			}
+		}
+		# 先读对方学派的档位，再用本派；本派的 scope 不会被改
+		if = {
+			limit = {
+				exists = scope:sot_rival_school
+				OR = {
+					sot_p2_schools_opposed_trigger = yes
+					sot_p2_schools_contest_orthodoxy_trigger = yes
+				}
+			}
+			save_scope_value_as = {
+				name = sot_debate_doubled
+				value = yes
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:sot_rival_school
+				sot_p2_schools_contest_orthodoxy_trigger = yes
+			}
+			save_scope_value_as = {
+				name = sot_debate_orthodoxy
+				value = yes
+			}
+		}
+		custom_tooltip = sot_debate_interaction_effect_tt
+		scope:actor = { trigger_event = sot_p2.0100 }
+	}
+
+	on_decline = {
+		scope:recipient = { add_prestige = minor_prestige_loss }
+		scope:actor = { add_prestige = minor_prestige_gain }
+	}
+
+	ai_accept = {
+		base = 10
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 0.5
+			step = 5
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_debate_learning
+			add = {
+				value = scope:recipient.learning
+				subtract = scope:actor.learning
+				multiply = 3
+			}
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_debate_bold
+			scope:recipient = {
+				OR = {
+					has_trait = arrogant
+					has_trait = brave
+				}
+			}
+			add = 20
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_debate_timid
+			scope:recipient = {
+				OR = {
+					has_trait = shy
+					has_trait = craven
+				}
+			}
+			add = -20
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_debate_code
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:debate
+				}
+			}
+			add = 25
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = guests
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 36
+
+	ai_will_do = {
+		base = 10
+		modifier = {
+			add = 30
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:debate
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			scope:actor = { has_trait = arrogant }
+		}
+		modifier = {
+			add = {
+				value = scope:actor.learning
+				subtract = scope:recipient.learning
+				multiply = 3
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:actor = { learning < scope:recipient.learning }
+		}
+	}
+}
+
+#################################
+# 查禁其学：君主对境内掌门
+#################################
+sot_ban_school_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_hostile
+	category = interaction_category_hostile
+	desc = sot_ban_school_interaction_desc
+
+	is_available = {
+		is_landed = yes
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				NOT = {
+					is_target_in_variable_list = {
+						name = sot_banned_by
+						target = scope:actor
+					}
+				}
+			}
+			any_liege_or_above = { this = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		custom_tooltip = {
+			text = sot_ban_own_school_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					NOT = { any_claimant = { this = scope:actor } }
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = { save_scope_as = sot_ruler }
+		scope:recipient = { sot_master_setup_effect = yes }
+		custom_tooltip = {
+			text = sot_ban_school_interaction_effect_tt
+			scope:sot_school = {
+				add_to_variable_list = {
+					name = sot_banned_by
+					target = scope:sot_ruler
+				}
+			}
+		}
+		scope:sot_master = {
+			add_opinion = {
+				target = scope:sot_ruler
+				modifier = angry_opinion
+				opinion = -30
+			}
+			trigger_event = sot_p2.0200
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 60
+
+	# §5.2：信条为本信仰所禁、掌门是对头、门人里有反叛封臣
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school } }
+		}
+		# §5.3：信条为掌门自己的信仰所禁，视为异端之学
+		modifier = {
+			add = 25
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+				sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school }
+			}
+		}
+		modifier = {
+			add = 40
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+		modifier = {
+			add = 40
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					any_claimant = {
+						is_vassal_of = scope:actor
+						is_a_faction_member = yes
+					}
+				}
+			}
+		}
+		modifier = {
+			add = 15
+			scope:actor = {
+				opinion = {
+					target = scope:recipient
+					value <= -25
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = { sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_school } }
+		}
+	}
+}
+
+#################################
+# 弛禁：下令者解除自己的禁令
+#################################
+sot_lift_ban_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = forgiving
+	category = interaction_category_friendly
+	desc = sot_lift_ban_interaction_desc
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				is_target_in_variable_list = {
+					name = sot_banned_by
+					target = scope:actor
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = { save_scope_as = sot_ruler }
+		scope:recipient = { sot_master_setup_effect = yes }
+		custom_tooltip = {
+			text = sot_lift_ban_interaction_effect_tt
+			scope:sot_school = {
+				remove_list_variable = {
+					name = sot_banned_by
+					target = scope:sot_ruler
+				}
+			}
+		}
+		scope:sot_master = {
+			# 再没有在世君主查禁时，应对禁学的修正一并撤去
+			if = {
+				limit = {
+					scope:sot_school = {
+						NOT = {
+							any_in_list = {
+								variable = sot_banned_by
+								is_alive = yes
+							}
+						}
+					}
+				}
+				remove_character_modifier = sot_p2_lying_low_modifier
+				remove_character_modifier = sot_p2_defiant_modifier
+			}
+			trigger_event = sot_p2.0203
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 60
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 30
+			scope:actor = {
+				opinion = {
+					target = scope:recipient
+					value >= 25
+				}
+			}
+		}
+		modifier = {
+			add = 50
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = { sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_school } }
+		}
+		modifier = {
+			add = 10
+			scope:actor = {
+				OR = {
+					has_trait = forgiving
+					has_trait = just
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school } }
+		}
+		modifier = {
+			factor = 0
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+	}
+}
+
+#################################
+# 征辟：君主请境内掌门出任宫廷学者（不能任就任宫廷教师）；掌门本人不能任职时荐一名门人
+#################################
+sot_summon_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = council
+	category = interaction_category_diplomacy
+	desc = sot_summon_interaction_desc
+	notification_text = sot_summon_interaction_notification
+	cooldown_against_recipient = { years = 5 }
+	can_send_despite_rejection = yes
+
+	is_available = {
+		is_landed = yes
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+			OR = {
+				any_liege_or_above = { this = scope:actor }
+				is_foreign_court_or_pool_guest_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		custom_tooltip = {
+			text = sot_summon_no_position_tt
+			scope:actor = {
+				OR = {
+					AND = {
+						can_employ_court_position_type = court_scholar_court_position
+						NOT = { employs_court_position = court_scholar_court_position }
+					}
+					AND = {
+						can_employ_court_position_type = court_tutor_court_position
+						NOT = { employs_court_position = court_tutor_court_position }
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_summon_no_candidate_tt
+			scope:recipient = {
+				OR = {
+					sot_p2_summon_candidate_trigger = yes
+					any_held_title = {
+						has_title_law = sot_school_elective_succession_law
+						any_claimant = {
+							is_alive = yes
+							sot_p2_summon_candidate_trigger = yes
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_summon_banned_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					NOT = {
+						is_target_in_variable_list = {
+							name = sot_banned_by
+							target = scope:actor
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = { save_scope_as = sot_ruler }
+		scope:recipient = { sot_master_setup_effect = yes }
+		if = {
+			limit = {
+				scope:sot_master = { sot_p2_summon_candidate_trigger = yes }
+			}
+			sot_p2_summon_appoint_effect = {
+				RULER = scope:sot_ruler
+				WHO = scope:sot_master
+			}
+		}
+		else = {
+			scope:sot_school = {
+				ordered_claimant = {
+					limit = {
+						is_alive = yes
+						sot_p2_summon_candidate_trigger = yes
+					}
+					order_by = learning
+					save_scope_as = sot_disciple
+				}
+			}
+			custom_tooltip = sot_summon_disciple_tt
+			sot_p2_summon_appoint_effect = {
+				RULER = scope:sot_ruler
+				WHO = scope:sot_disciple
+			}
+		}
+		scope:sot_master = {
+			add_prestige = minor_prestige_gain
+			add_opinion = {
+				target = scope:sot_ruler
+				modifier = grateful_opinion
+				opinion = 15
+			}
+		}
+	}
+
+	# 不仕：辞谢得威望和记忆；记忆满三条得绰号
+	on_decline = {
+		scope:actor = { save_scope_as = sot_ruler }
+		scope:recipient = {
+			save_scope_as = sot_master
+			create_character_memory = {
+				type = sot_p2_declined_summons_memory
+				participants = { ruler = scope:sot_ruler }
+			}
+			if = {
+				limit = {
+					any_held_title = {
+						has_title_law = sot_school_elective_succession_law
+						OR = {
+							var:sot_code ?= flag:practice
+							var:sot_code ?= flag:debate
+						}
+					}
+				}
+				add_prestige = medium_prestige_gain
+			}
+			else = {
+				add_prestige = minor_prestige_gain
+			}
+			if = {
+				limit = {
+					has_any_nickname = no
+					any_memory = {
+						has_memory_type = sot_p2_declined_summons_memory
+						count >= 3
+					}
+				}
+				give_nickname = nick_the_wise
+			}
+		}
+		scope:sot_ruler = { trigger_event = sot_p2.0210 }
+	}
+
+	ai_accept = {
+		base = 10
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 1
+			step = 5
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_summon_aloof
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					OR = {
+						var:sot_code ?= flag:practice
+						var:sot_code ?= flag:debate
+					}
+				}
+			}
+			add = -30
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_summon_court
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					OR = {
+						var:sot_code ?= flag:lineage
+						var:sot_code ?= flag:open
+					}
+				}
+			}
+			add = 15
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_summon_ambitious
+			scope:recipient = {
+				OR = {
+					has_trait = ambitious
+					has_trait = greedy
+				}
+			}
+			add = 20
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_summon_content
+			scope:recipient = {
+				OR = {
+					has_trait = content
+					has_trait = humble
+					has_trait = shy
+				}
+			}
+			add = -20
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = guests
+	}
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 60
+
+	ai_will_do = {
+		base = 5
+		modifier = {
+			add = {
+				value = scope:recipient.learning
+				multiply = 2
+			}
+		}
+		# 进讲成功、终局「立于学官」都让君主更想征辟该派
+		modifier = {
+			add = 50
+			scope:actor = {
+				has_opinion_modifier = {
+					modifier = sot_p2_lectured_opinion
+					target = scope:recipient
+				}
+			}
+		}
+		modifier = {
+			add = 40
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_legacy ?= flag:lineage
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+	}
+}
+
+#################################
+# 帝师进言：君主本人或继承人是本派门人，五年一次
+#################################
+sot_counsel_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_liege
+	category = interaction_category_friendly
+	desc = sot_counsel_interaction_desc
+	notification_text = sot_counsel_interaction_notification
+	cooldown = { years = 5 }
+	can_send_despite_rejection = yes
+
+	is_available = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_landed = yes }
+		scope:actor = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				save_temporary_scope_as = sot_school
+			}
+		}
+		scope:recipient = { sot_p2_ruler_tutored_school_trigger = { SCHOOL = scope:sot_school } }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = { is_imprisoned = no }
+	}
+
+	options_heading = sot_counsel_options_heading
+	send_options_exclusive = yes
+	send_option = {
+		flag = sot_advice_mercy
+		localization = sot_advice_mercy
+		current_description = sot_advice_mercy_desc
+	}
+	send_option = {
+		flag = sot_advice_tax
+		localization = sot_advice_tax
+		current_description = sot_advice_tax_desc
+	}
+	send_option = {
+		flag = sot_advice_restraint
+		localization = sot_advice_restraint
+		current_description = sot_advice_restraint_desc
+	}
+
+	on_accept = {
+		scope:recipient = {
+			if = {
+				limit = { scope:sot_advice_mercy ?= yes }
+				every_prisoner = {
+					limit = { is_landed = no }
+					custom = sot_counsel_every_prisoner
+					release_from_prison = yes
+				}
+				add_character_modifier = {
+					modifier = sot_p2_mercy_modifier
+					years = 5
+				}
+			}
+			else_if = {
+				limit = { scope:sot_advice_tax ?= yes }
+				add_character_modifier = {
+					modifier = sot_p2_light_tax_modifier
+					years = 5
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = sot_p2_restraint_modifier
+					years = 5
+				}
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = respect_opinion
+				opinion = 10
+			}
+		}
+		scope:actor = { add_prestige = medium_prestige_gain }
+	}
+
+	on_decline = {
+		scope:recipient = { save_scope_as = sot_ruler }
+		scope:actor = { trigger_event = sot_p2.0220 }
+	}
+
+	ai_accept = {
+		base = 10
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 1
+			step = 5
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_mercy_good
+			scope:sot_advice_mercy ?= yes
+			scope:recipient = {
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+				}
+			}
+			add = 25
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_mercy_bad
+			scope:sot_advice_mercy ?= yes
+			scope:recipient = {
+				OR = {
+					has_trait = vengeful
+					has_trait = sadistic
+					has_trait = paranoid
+				}
+			}
+			add = -30
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_tax_good
+			scope:sot_advice_tax ?= yes
+			scope:recipient = { has_trait = generous }
+			add = 25
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_tax_bad
+			scope:sot_advice_tax ?= yes
+			scope:recipient = { has_trait = greedy }
+			add = -40
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_restraint_good
+			scope:sot_advice_restraint ?= yes
+			scope:recipient = {
+				OR = {
+					has_trait = calm
+					has_trait = content
+				}
+			}
+			add = 25
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_restraint_bad
+			scope:sot_advice_restraint ?= yes
+			scope:recipient = {
+				OR = {
+					has_trait = wrathful
+					has_trait = ambitious
+				}
+			}
+			add = -30
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_counsel_pride
+			scope:recipient = {
+				OR = {
+					has_trait = arrogant
+					has_trait = stubborn
+				}
+			}
+			add = -15
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 30
+		modifier = {
+			add = 30
+			scope:sot_advice_mercy ?= yes
+			scope:actor = {
+				OR = {
+					has_trait = compassionate
+					has_trait = forgiving
+				}
+			}
+		}
+		modifier = {
+			add = 30
+			scope:sot_advice_tax ?= yes
+			scope:actor = {
+				OR = {
+					has_trait = generous
+					has_trait = just
+				}
+			}
+		}
+		modifier = {
+			add = 30
+			scope:sot_advice_restraint ?= yes
+			scope:actor = {
+				OR = {
+					has_trait = calm
+					has_trait = content
+					has_trait = humble
+				}
+			}
+		}
+	}
+}
+
+#################################
+# 三个计谋的发起
+#################################
+
+# 劝学：对别派门人，或不够格被普通收徒的人
+sot_persuade_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_scheme_sway
+	category = interaction_category_friendly
+	send_name = START_SCHEME
+	scheme = sot_persuade_scheme
+	ignores_pending_interaction_block = yes
+	desc = sot_persuade_interaction_desc
+
+	is_available = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			is_adult = yes
+			NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+		}
+		scope:actor = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				NOT = { any_claimant = { this = scope:recipient } }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = {
+			can_start_scheme = {
+				type = sot_persuade_scheme
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_persuade_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = sot_persuade_scheme
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 36
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 30
+			scope:recipient = { learning >= 12 }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { is_landed = yes }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { sot_in_school_trigger = yes }
+		}
+		modifier = {
+			factor = 0
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					sot_school_full_trigger = yes
+				}
+			}
+		}
+	}
+}
+
+# 斥异端：对别派掌门
+sot_denounce_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_scheme_slander
+	category = interaction_category_hostile
+	send_name = START_SCHEME
+	scheme = sot_denounce_scheme
+	ignores_pending_interaction_block = yes
+	desc = sot_denounce_interaction_desc
+
+	is_available = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = {
+			can_start_scheme = {
+				type = sot_denounce_scheme
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_denounce_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = sot_denounce_scheme
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 60
+
+	ai_will_do = {
+		base = 5
+		modifier = {
+			add = 40
+			scope:actor = { has_relation_rival = scope:recipient }
+		}
+		modifier = {
+			add = 30
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_rival_school
+				}
+			}
+			scope:actor = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_rival_school } }
+		}
+		modifier = {
+			add = 20
+			scope:actor = {
+				OR = {
+					has_trait = zealous
+					has_trait = arrogant
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:debate
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:actor = { sot_p2_branch_recognized_trigger = { OTHER = scope:recipient } }
+		}
+	}
+}
+
+# 进讲：对统治者，要求显学
+sot_lecture_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = icon_scheme_study_faith
+	category = interaction_category_friendly
+	send_name = START_SCHEME
+	scheme = sot_lecture_scheme
+	ignores_pending_interaction_block = yes
+	desc = sot_lecture_interaction_desc
+
+	is_available = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = { is_landed = yes }
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = {
+			can_start_scheme = {
+				type = sot_lecture_scheme
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_lecture_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = sot_lecture_scheme
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 36
+
+	ai_will_do = {
+		base = 10
+		modifier = {
+			add = 40
+			scope:actor.top_liege = scope:recipient
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { highest_held_title_tier >= tier_kingdom }
+		}
+	}
+}

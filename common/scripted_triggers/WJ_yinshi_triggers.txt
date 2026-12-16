@@ -53,7 +53,7 @@ WJ_yinshi_not_hermit_trigger = {
 
 # 持有男爵级以上非家族头衔（授官事件判定）。
 WJ_yinshi_holds_office_title_trigger = {
- any_held_title = { is_noble_family_title = no }
+ any_held_title = { is_noble_family_title = no NOT = { has_title_law = sot_school_elective_succession_law } } # 学派头衔不算官职
 }
 
 # 朋友类事件的人选。

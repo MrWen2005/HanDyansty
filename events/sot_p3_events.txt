@@ -1,0 +1,1391 @@
+﻿namespace = sot_p3
+
+#################################
+# 0001 / 0002 游说文化首领：成功、失败
+# 由计谋 sot_lobby_culture 触发，root = 掌门，已存 scope:scheme、scope:owner、scope:target
+#################################
+sot_p3.0001 = {
+	type = character_event
+	title = sot_p3.0001.t
+	desc = sot_p3.0001.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = root
+	right_portrait = scope:target
+
+	immediate = {
+		scope:scheme ?= { end_scheme = yes }
+		sot_master_setup_effect = yes
+		scope:target.culture = { save_scope_as = sot_culture }
+	}
+
+	# 归功于对方
+	option = {
+		name = sot_p3.0001.a
+		scope:sot_culture = { sot_culture_add_school_theory_effect = yes }
+		add_prestige = medium_prestige_gain
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 30
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = humble
+			}
+		}
+	}
+
+	# 广布其说
+	option = {
+		name = sot_p3.0001.b
+		scope:sot_culture = { sot_culture_add_school_theory_effect = yes }
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = arrogant
+			}
+		}
+	}
+}
+
+sot_p3.0002 = {
+	type = character_event
+	title = sot_p3.0002.t
+	desc = sot_p3.0002.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = root
+	right_portrait = scope:target
+
+	immediate = {
+		scope:scheme ?= { end_scheme = yes }
+	}
+
+	# 厚礼致意，留待来日
+	option = {
+		name = sot_p3.0002.a
+		remove_short_term_gold = minor_gold_value
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = patient
+			}
+		}
+	}
+
+	# 拂袖而去
+	option = {
+		name = sot_p3.0002.b
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = wrathful
+			}
+		}
+	}
+}
+
+#################################
+# 0011 / 0012 游说礼仪首领：成功、失败
+# 由计谋 sot_lobby_rite 触发，root = 掌门，已存 scope:scheme、scope:owner、scope:target
+#################################
+sot_p3.0011 = {
+	type = character_event
+	title = sot_p3.0011.t
+	desc = sot_p3.0011.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = root
+	right_portrait = scope:target
+
+	immediate = {
+		scope:scheme ?= { end_scheme = yes }
+		sot_master_setup_effect = yes
+		scope:target.rite = { save_scope_as = sot_rite }
+	}
+
+	# 归功于对方
+	option = {
+		name = sot_p3.0011.a
+		scope:sot_rite = { sot_rite_adopt_school_tenet_effect = yes }
+		add_prestige = major_prestige_gain
+		add_piety = major_piety_gain
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 30
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = humble
+			}
+		}
+	}
+
+	# 昭告天下
+	option = {
+		name = sot_p3.0011.b
+		scope:sot_rite = { sot_rite_adopt_school_tenet_effect = yes }
+		add_prestige = massive_prestige_gain
+		add_piety = major_piety_gain
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -10
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = arrogant
+			}
+		}
+	}
+}
+
+sot_p3.0012 = {
+	type = character_event
+	title = sot_p3.0012.t
+	desc = sot_p3.0012.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = root
+	right_portrait = scope:target
+
+	immediate = {
+		scope:scheme ?= { end_scheme = yes }
+	}
+
+	# 遣使谢过
+	option = {
+		name = sot_p3.0012.a
+		remove_short_term_gold = minor_gold_value
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -20
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = patient
+			}
+		}
+	}
+
+	# 道不同，不相为谋
+	option = {
+		name = sot_p3.0012.b
+		scope:target = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -40
+			}
+		}
+		progress_towards_rival_effect = {
+			REASON = rival_plotting_against_me
+			CHARACTER = scope:target
+			OPINION = default_rival_opinion
+		}
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				has_trait = stubborn
+			}
+		}
+	}
+}
+
+#################################
+# 0101 游学：到达师门
+# 决议 sot_study_tour_decision 的到达事件，root = 门人
+#################################
+sot_p3.0101 = {
+	type = character_event
+	title = sot_p3.0101.t
+	desc = sot_p3.0101.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = root
+	right_portrait = scope:sot_fellow
+
+	trigger = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+	}
+
+	immediate = {
+		sot_disciple_setup_effect = yes
+		scope:sot_school = {
+			random_claimant = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					NOT = { this = root }
+				}
+				save_scope_as = sot_fellow
+			}
+		}
+	}
+
+	# 与同门切磋
+	option = {
+		name = sot_p3.0101.a
+		trigger = { exists = scope:sot_fellow }
+		sot_study_tour_arrival_effect = yes
+		progress_towards_friend_effect = {
+			REASON = friend_scholarly_matters
+			CHARACTER = scope:sot_fellow
+			OPINION = 15
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = gregarious
+			}
+		}
+	}
+
+	# 与同门争胜
+	option = {
+		name = sot_p3.0101.b
+		trigger = { exists = scope:sot_fellow }
+		sot_study_tour_arrival_effect = yes
+		add_learning_lifestyle_xp = medium_lifestyle_xp
+		progress_towards_rival_effect = {
+			REASON = rival_humiliated_in_debate
+			CHARACTER = scope:sot_fellow
+			OPINION = default_rival_opinion
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 40
+				OR = {
+					has_trait = arrogant
+					has_trait = ambitious
+				}
+			}
+		}
+	}
+
+	# 闭户读书
+	option = {
+		name = sot_p3.0101.c
+		sot_study_tour_arrival_effect = yes
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 40
+				has_trait = shy
+			}
+		}
+	}
+}
+
+#################################
+# 0102 大学访问：登门问学
+# 接原版 adult_education_destination_events，root = 访学者，已存 scope:activity
+#################################
+sot_p3.0102 = {
+	type = activity_event
+	title = sot_p3.0102.t
+	desc = sot_p3.0102.desc
+	theme = university
+	left_portrait = root
+	right_portrait = scope:sot_master
+	cooldown = { years = 1 }
+
+	trigger = {
+		scope:activity.activity_location.county.holder ?= {
+			OR = {
+				AND = {
+					NOT = { this = root }
+					any_held_title = { has_title_law = sot_school_elective_succession_law }
+				}
+				any_courtier = {
+					NOT = { this = root }
+					any_held_title = { has_title_law = sot_school_elective_succession_law }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		scope:activity.activity_location.county.holder = {
+			if = {
+				limit = {
+					NOT = { this = root }
+					any_held_title = { has_title_law = sot_school_elective_succession_law }
+				}
+				save_scope_as = sot_master
+			}
+			else = {
+				random_courtier = {
+					limit = {
+						NOT = { this = root }
+						any_held_title = { has_title_law = sot_school_elective_succession_law }
+					}
+					save_scope_as = sot_master
+				}
+			}
+		}
+		scope:sot_master = {
+			random_held_title = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				save_scope_as = sot_school
+			}
+		}
+	}
+
+	# 执弟子礼，请入门墙
+	option = {
+		name = sot_p3.0102.a
+		trigger = {
+			NOT = { sot_in_school_trigger = yes }
+			scope:sot_school = {
+				NOT = { sot_school_full_trigger = yes }
+			}
+			NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+		}
+		sot_join_school_effect = yes
+		scope:activity = { activity_special_type_progression_medium = yes }
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				learning >= 12
+			}
+		}
+	}
+
+	# 虚心请益
+	option = {
+		name = sot_p3.0102.b
+		add_learning_lifestyle_xp = medium_lifestyle_xp
+		scope:activity = { activity_special_type_progression_medium = yes }
+		scope:sot_master = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = humble
+			}
+		}
+	}
+
+	# 当面问难
+	option = {
+		name = sot_p3.0102.c
+		duel = {
+			skill = learning
+			target = scope:sot_master
+			40 = {
+				desc = sot_p3.0102.c.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+				}
+				add_prestige = medium_prestige_gain
+				scope:activity = { activity_special_type_progression_major = yes }
+			}
+			60 = {
+				desc = sot_p3.0102.c.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+				}
+				add_prestige = minor_prestige_loss
+				add_learning_lifestyle_xp = minor_lifestyle_xp
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 40
+				has_trait = arrogant
+			}
+		}
+	}
+}
+
+#################################
+# 0201 刊立石经（儒） 0202 开治立观（道） 0203 设场译经（佛）
+# 由三教大业决议触发，root = 掌门，已存 scope:sot_master、scope:sot_school
+#################################
+sot_p3.0201 = {
+	type = character_event
+	title = sot_p3.0201.t
+	desc = sot_p3.0201.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = root
+
+	# 亲自校定
+	option = {
+		name = sot_p3.0201.a
+		sot_create_grand_book_effect = {
+			NAME = sot_p3_stone_classics_name
+			DESC = sot_p3_stone_classics_desc
+			QUALITY = 90
+		}
+		add_prestige = major_prestige_gain
+		add_learning_lifestyle_xp = major_lifestyle_xp
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 40
+				has_trait = diligent
+			}
+		}
+	}
+
+	# 集众共校
+	option = {
+		name = sot_p3.0201.b
+		sot_create_grand_book_effect = {
+			NAME = sot_p3_stone_classics_name
+			DESC = sot_p3_stone_classics_desc
+			QUALITY = 70
+		}
+		add_prestige = major_prestige_gain
+		scope:sot_school = {
+			every_claimant = {
+				limit = { is_alive = yes }
+				custom = sot_p1_every_disciple
+				add_learning_lifestyle_xp = medium_lifestyle_xp
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+sot_p3.0202 = {
+	type = character_event
+	title = sot_p3.0202.t
+	desc = sot_p3.0202.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = root
+
+	# 立观于治所
+	option = {
+		name = sot_p3.0202.a
+		trigger = {
+			is_landed = yes
+			exists = capital_county
+		}
+		capital_county = {
+			add_county_modifier = sot_p3_daoist_parish_modifier
+		}
+		add_piety = major_piety_gain
+		add_prestige = medium_prestige_gain
+		ai_chance = { base = 60 }
+	}
+
+	# 立观于所居之地
+	option = {
+		name = sot_p3.0202.b
+		location.county = {
+			add_county_modifier = sot_p3_daoist_parish_modifier
+		}
+		add_piety = major_piety_gain
+		location.county.holder ?= {
+			if = {
+				limit = { NOT = { this = root } }
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 25
+				}
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+sot_p3.0203 = {
+	type = character_event
+	title = sot_p3.0203.t
+	desc = sot_p3.0203.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = root
+
+	# 宁质毋文
+	option = {
+		name = sot_p3.0203.a
+		sot_create_grand_book_effect = {
+			NAME = sot_p3_translated_sutra_name
+			DESC = sot_p3_translated_sutra_desc
+			QUALITY = 90
+		}
+		add_piety = massive_piety_gain
+		add_learning_lifestyle_xp = major_lifestyle_xp
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 40
+				has_trait = zealous
+			}
+		}
+	}
+
+	# 文质相兼
+	option = {
+		name = sot_p3.0203.b
+		sot_create_grand_book_effect = {
+			NAME = sot_p3_translated_sutra_name
+			DESC = sot_p3_translated_sutra_desc
+			QUALITY = 70
+		}
+		add_piety = major_piety_gain
+		add_prestige = major_prestige_gain
+		scope:sot_school = {
+			every_claimant = {
+				limit = { is_alive = yes }
+				custom = sot_p1_every_disciple
+				add_learning_lifestyle_xp = medium_lifestyle_xp
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+#################################
+# 专精年度事件：每门类两个，挂在 sot_p3_craft_yearly_events
+#################################
+
+# 1001 医：疫起乡里
+sot_p3.1001 = {
+	type = character_event
+	title = sot_p3.1001.t
+	desc = sot_p3.1001.desc
+	theme = learning_medicine_focus
+	override_background = { reference = physicians_study }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = medicine }
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+	}
+
+	# 亲往施药
+	option = {
+		name = sot_p3.1001.a
+		location.county = {
+			add_county_modifier = {
+				modifier = sot_p3_county_epidemic_relief_modifier
+				years = 3
+			}
+		}
+		add_prestige = medium_prestige_gain
+		random = {
+			chance = 20
+			contract_disease_effect = {
+				DISEASE = ill
+				TREATMENT_EVENT = no
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 40
+				has_trait = compassionate
+			}
+		}
+	}
+
+	# 授方于人
+	option = {
+		name = sot_p3.1001.b
+		remove_short_term_gold = minor_gold_value
+		sot_add_craft_xp_effect = { VALUE = 15 }
+		add_prestige = minor_prestige_gain
+		ai_chance = { base = 40 }
+	}
+
+	# 闭门自守
+	option = {
+		name = sot_p3.1001.c
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 40
+				has_trait = craven
+			}
+		}
+	}
+}
+
+# 1002 医：入山采药
+sot_p3.1002 = {
+	type = character_event
+	title = sot_p3.1002.t
+	desc = sot_p3.1002.desc
+	theme = learning_medicine_focus
+	override_background = { reference = wilderness }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = medicine }
+		is_physically_able = yes
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+		scope:sot_school = {
+			random_claimant = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					NOT = { this = root }
+				}
+				save_scope_as = sot_disciple_two
+			}
+		}
+	}
+
+	# 亲入深山
+	option = {
+		name = sot_p3.1002.a
+		sot_add_craft_xp_effect = { VALUE = 20 }
+		random = {
+			chance = 15
+			increase_wounds_no_death_effect = { REASON = fight }
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = brave
+			}
+		}
+	}
+
+	# 遣同门代往
+	option = {
+		name = sot_p3.1002.b
+		trigger = { exists = scope:sot_disciple_two }
+		sot_add_craft_xp_effect = { VALUE = 5 }
+		scope:sot_disciple_two = {
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 10
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# 托人收购
+	option = {
+		name = sot_p3.1002.c
+		remove_short_term_gold = minor_gold_value
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				has_trait = lazy
+			}
+		}
+	}
+}
+
+# 1101 术：天象有异
+sot_p3.1101 = {
+	type = character_event
+	title = sot_p3.1101.t
+	desc = sot_p3.1101.desc
+	theme = learning_theology_focus
+	override_background = { reference = courtyard }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = mystic }
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+	}
+
+	# 宣示于众
+	option = {
+		name = sot_p3.1101.a
+		random_list = {
+			60 = {
+				desc = sot_p3.1101.a.right
+				add_prestige = medium_prestige_gain
+			}
+			40 = {
+				desc = sot_p3.1101.a.wrong
+				add_prestige = minor_prestige_loss
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = gregarious
+			}
+		}
+	}
+
+	# 秘而不宣
+	option = {
+		name = sot_p3.1101.b
+		add_piety = minor_piety_gain
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 1102 术：有人问卜
+sot_p3.1102 = {
+	type = character_event
+	title = sot_p3.1102.t
+	desc = sot_p3.1102.desc
+	theme = learning_theology_focus
+	override_background = { reference = sitting_room }
+	left_portrait = root
+	right_portrait = scope:sot_guest
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = mystic }
+		OR = {
+			any_courtier_or_guest = { is_adult = yes }
+			liege ?= {
+				any_courtier = {
+					is_adult = yes
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+		random_courtier_or_guest = {
+			limit = { is_adult = yes }
+			save_scope_as = sot_guest
+		}
+		if = {
+			limit = { NOT = { exists = scope:sot_guest } }
+			liege ?= {
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						NOT = { this = root }
+					}
+					save_scope_as = sot_guest
+				}
+			}
+		}
+	}
+
+	# 直言其凶
+	option = {
+		name = sot_p3.1102.a
+		add_piety = medium_piety_gain
+		scope:sot_guest = {
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -10
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = honest
+			}
+		}
+	}
+
+	# 婉言慰之
+	option = {
+		name = sot_p3.1102.b
+		scope:sot_guest = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 15
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# 1201 文：文会
+sot_p3.1201 = {
+	type = character_event
+	title = sot_p3.1201.t
+	desc = sot_p3.1201.desc
+	theme = learning_scholarship_focus
+	override_background = { reference = garden }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = letters }
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+	}
+
+	# 即席赋诗
+	option = {
+		name = sot_p3.1201.a
+		add_character_modifier = {
+			modifier = sot_p3_literary_fame_modifier
+			years = 2
+		}
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = gregarious
+			}
+		}
+	}
+
+	# 推让他人
+	option = {
+		name = sot_p3.1201.b
+		add_stress = medium_stress_loss
+		add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = humble
+			}
+		}
+	}
+}
+
+# 1202 文：求文者
+sot_p3.1202 = {
+	type = character_event
+	title = sot_p3.1202.t
+	desc = sot_p3.1202.desc
+	theme = learning_scholarship_focus
+	override_background = { reference = study }
+	left_portrait = root
+	right_portrait = scope:sot_patron
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = letters }
+		is_independent_ruler = no
+		liege ?= { is_alive = yes }
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+		liege = { save_scope_as = sot_patron }
+	}
+
+	# 欣然命笔
+	option = {
+		name = sot_p3.1202.a
+		add_gold = minor_gold_value
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		scope:sot_patron = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 15
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = greedy
+			}
+		}
+	}
+
+	# 辞以不敏
+	option = {
+		name = sot_p3.1202.b
+		add_prestige = minor_prestige_gain
+		scope:sot_patron = {
+			add_opinion = {
+				target = root
+				modifier = refusal_opinion
+				opinion = -10
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				has_trait = arrogant
+			}
+		}
+	}
+}
+
+# 1301 武：少年求艺
+sot_p3.1301 = {
+	type = character_event
+	title = sot_p3.1301.t
+	desc = sot_p3.1301.desc
+	theme = martial_chivalry_focus
+	override_background = { reference = courtyard }
+	left_portrait = root
+	right_portrait = scope:sot_guest
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = martial }
+		OR = {
+			any_courtier_or_guest = {
+				is_adult = yes
+				age <= 25
+			}
+			liege ?= {
+				any_courtier = {
+					is_adult = yes
+					age <= 25
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+		random_courtier_or_guest = {
+			limit = {
+				is_adult = yes
+				age <= 25
+			}
+			save_scope_as = sot_guest
+		}
+		if = {
+			limit = { NOT = { exists = scope:sot_guest } }
+			liege ?= {
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						age <= 25
+						NOT = { this = root }
+					}
+					save_scope_as = sot_guest
+				}
+			}
+		}
+	}
+
+	# 倾囊相授
+	option = {
+		name = sot_p3.1301.a
+		add_stress = minor_stress_gain
+		scope:sot_guest = {
+			add_martial_lifestyle_xp = medium_lifestyle_xp
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 20
+			}
+		}
+		sot_add_craft_xp_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = generous
+			}
+		}
+	}
+
+	# 先试其志
+	option = {
+		name = sot_p3.1301.b
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+		scope:sot_guest = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 5
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# 1302 武：道遇盗贼
+sot_p3.1302 = {
+	type = character_event
+	title = sot_p3.1302.t
+	desc = sot_p3.1302.desc
+	theme = martial
+	override_background = { reference = wilderness }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = martial }
+		is_physically_able = yes
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+	}
+
+	# 拔剑相向
+	option = {
+		name = sot_p3.1302.a
+		random_list = {
+			70 = {
+				desc = sot_p3.1302.a.win
+				add_prestige = medium_prestige_gain
+				sot_add_craft_xp_effect = { VALUE = 15 }
+			}
+			30 = {
+				desc = sot_p3.1302.a.hurt
+				increase_wounds_no_death_effect = { REASON = fight }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = brave
+			}
+		}
+	}
+
+	# 破财消灾
+	option = {
+		name = sot_p3.1302.b
+		remove_short_term_gold = minor_gold_value
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 40
+				has_trait = craven
+			}
+		}
+	}
+}
+
+# 1401 政：县令问政
+sot_p3.1401 = {
+	type = character_event
+	title = sot_p3.1401.t
+	desc = sot_p3.1401.desc
+	theme = stewardship_domain_focus
+	override_background = { reference = council_chamber }
+	left_portrait = root
+	right_portrait = scope:sot_official
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = governance }
+		OR = {
+			any_vassal = { is_landed = yes }
+			AND = {
+				is_independent_ruler = no
+				liege ?= {
+					any_vassal = {
+						is_landed = yes
+						NOT = { this = root }
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+		random_vassal = {
+			limit = { is_landed = yes }
+			save_scope_as = sot_official
+		}
+		if = {
+			limit = { NOT = { exists = scope:sot_official } }
+			liege ?= {
+				random_vassal = {
+					limit = {
+						is_landed = yes
+						NOT = { this = root }
+					}
+					save_scope_as = sot_official
+				}
+			}
+		}
+	}
+
+	# 条陈利弊
+	option = {
+		name = sot_p3.1401.a
+		scope:sot_official = {
+			capital_county ?= {
+				add_county_modifier = {
+					modifier = sot_p3_policy_order_county_modifier
+					years = 3
+				}
+			}
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 15
+			}
+		}
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		ai_chance = { base = 60 }
+	}
+
+	# 不涉其事
+	option = {
+		name = sot_p3.1401.b
+		add_stewardship_lifestyle_xp = minor_lifestyle_xp
+		scope:sot_official = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -5
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				add = 30
+				has_trait = lazy
+			}
+		}
+	}
+}
+
+# 1402 政：清查簿籍
+sot_p3.1402 = {
+	type = character_event
+	title = sot_p3.1402.t
+	desc = sot_p3.1402.desc
+	theme = stewardship_wealth_focus
+	override_background = { reference = study }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = governance }
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+	}
+
+	# 秉笔核算
+	option = {
+		name = sot_p3.1402.a
+		add_stress = minor_stress_gain
+		add_gold = minor_gold_value
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				has_trait = diligent
+			}
+		}
+	}
+
+	# 大而化之
+	option = {
+		name = sot_p3.1402.b
+		add_stress = minor_stress_loss
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 30
+				has_trait = lazy
+			}
+		}
+	}
+}
+
+# 1501 游：远客传闻
+sot_p3.1501 = {
+	type = character_event
+	title = sot_p3.1501.t
+	desc = sot_p3.1501.desc
+	theme = travel
+	override_background = { reference = tavern }
+	left_portrait = root
+	right_portrait = scope:sot_guest
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = travel }
+		OR = {
+			any_courtier_or_guest = { is_adult = yes }
+			liege ?= {
+				any_courtier = {
+					is_adult = yes
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+		random_courtier_or_guest = {
+			limit = { is_adult = yes }
+			save_scope_as = sot_guest
+		}
+		if = {
+			limit = { NOT = { exists = scope:sot_guest } }
+			liege ?= {
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						NOT = { this = root }
+					}
+					save_scope_as = sot_guest
+				}
+			}
+		}
+	}
+
+	# 详问四方
+	option = {
+		name = sot_p3.1501.a
+		add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		sot_add_craft_xp_effect = { VALUE = 10 }
+		ai_chance = { base = 50 }
+	}
+
+	# 引为知交
+	option = {
+		name = sot_p3.1501.b
+		progress_towards_friend_effect = {
+			REASON = friend_scholarly_matters
+			CHARACTER = scope:sot_guest
+			OPINION = 15
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 30
+				has_trait = gregarious
+			}
+		}
+	}
+}
+
+# 1502 游：关津阻滞
+sot_p3.1502 = {
+	type = character_event
+	title = sot_p3.1502.t
+	desc = sot_p3.1502.desc
+	theme = travel
+	override_background = { reference = terrain_travel }
+	left_portrait = root
+	cooldown = { years = 5 }
+
+	trigger = {
+		sot_craft_user_trigger = { CATEGORY = travel }
+	}
+
+	immediate = {
+		sot_school_setup_effect = yes
+	}
+
+	# 以言说之
+	option = {
+		name = sot_p3.1502.a
+		random_list = {
+			60 = {
+				desc = sot_p3.1502.a.pass
+				modifier = {
+					add = diplomacy
+				}
+				add_prestige = minor_prestige_gain
+				sot_add_craft_xp_effect = { VALUE = 15 }
+			}
+			40 = {
+				desc = sot_p3.1502.a.fail
+				remove_short_term_gold = minor_gold_value
+				add_stress = minor_stress_gain
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 30
+				diplomacy >= 12
+			}
+		}
+	}
+
+	# 纳贿而过
+	option = {
+		name = sot_p3.1502.b
+		remove_short_term_gold = minor_gold_value
+		ai_chance = { base = 40 }
+	}
+}

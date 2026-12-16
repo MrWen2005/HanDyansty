@@ -1,0 +1,329 @@
+﻿sot_found_school_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 120
+
+	is_shown = {
+		OR = {
+			has_religion = religion:confucianism_religion
+			has_religion = religion:taoism_religion
+			faith = faith:mahayana_faith
+		}
+		NOT = {
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+		}
+	}
+
+	is_valid = {
+		is_adult = yes
+		any_held_title = {
+			tier >= tier_county
+			is_landless_type_title = no
+		}
+		learning >= 14
+		custom_tooltip = {
+			text = sot_found_not_disciple_tt
+			NOT = {
+				any_claim = { has_title_law = sot_school_elective_succession_law }
+			}
+		}
+	}
+
+	cost = {
+		prestige = 300
+		piety = 150
+	}
+
+	effect = {
+		save_scope_as = sot_founder
+		create_dynamic_title = {
+			tier = county
+			type = title_type_sot_school
+			holder = scope:sot_founder
+			name = SOT_SCHOOL_TITLE_NAME
+			save_scope_as = sot_school
+		}
+		scope:sot_school = {
+			#set_landless_title = yes
+			#set_destroy_if_invalid_heir = no
+			#set_capital_county = scope:founder.capital_county
+			set_variable = kuzhu_is_sot_title
+			generate_coa = yes
+			add_title_law = sot_school_elective_succession_law
+			if = { limit = { scope:lineage ?= yes } set_variable = { name = sot_code value = flag:lineage } }
+			if = { limit = { scope:open ?= yes } set_variable = { name = sot_code value = flag:open } }
+			if = { limit = { scope:debate ?= yes } set_variable = { name = sot_code value = flag:debate } }
+			if = { limit = { scope:practice ?= yes } set_variable = { name = sot_code value = flag:practice } }
+		}
+		add_character_modifier = sot_headmaster_modifier
+	}
+
+	# 门规是固定取值，不是游戏对象，只能用静态选项
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		item = { value = lineage localization = sot_code_lineage ai_chance = { value = 25 if = { limit = { has_trait = stubborn } add = 20 } } }
+		item = { value = open localization = sot_code_open ai_chance = { value = 25 if = { limit = { has_trait = generous } add = 20 } } }
+		item = { value = debate localization = sot_code_debate ai_chance = { value = 25 if = { limit = { has_trait = arrogant } add = 20 } } }
+		item = { value = practice localization = sot_code_practice ai_chance = { value = 25 if = { limit = { has_trait = diligent } add = 20 } } }
+	}
+
+	ai_potential = {
+		learning >= 18
+	}
+
+	ai_will_do = {
+		base = 20
+	}
+}
+
+sot_set_virtue_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+	is_shown = {
+		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_virtue } }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = sot_select_item_tt
+			exists = scope:selected_item
+		}
+	}
+	effect = {
+		random_held_title = {
+			limit = { sot_school_lacks_trigger = { SLOT = sot_virtue } }
+			set_variable = { name = sot_virtue value = scope:selected_item }
+		}
+	}
+	widget = {
+		gui = "decision_view_widget_sot_select_trait"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_character_trait = {
+					limit = { scope:actor.rite = { trait_is_virtue_rite = prev } }
+					add_to_list = item_list
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_character_trait = {
+					limit = { scope:actor.rite = { trait_is_virtue_rite = prev } }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+	ai_will_do = { base = 100 }
+}
+
+sot_set_craft_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+	is_shown = {
+		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_craft } }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = sot_select_item_tt
+			exists = scope:selected_item
+		}
+	}
+	effect = {
+		random_held_title = {
+			limit = { sot_school_lacks_trigger = { SLOT = sot_craft } }
+			set_variable = { name = sot_craft value = scope:selected_item }
+		}
+	}
+	widget = {
+		gui = "decision_view_widget_sot_select_trait"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_character_trait = {
+					limit = { has_trait_category = lifestyle }
+					add_to_list = item_list
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_character_trait = {
+					limit = { has_trait_category = lifestyle }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+	ai_will_do = { base = 100 }
+}
+
+sot_set_education_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+	is_shown = {
+		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_education } }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = sot_select_item_tt
+			exists = scope:selected_item
+		}
+	}
+	effect = {
+		random_held_title = {
+			limit = { sot_school_lacks_trigger = { SLOT = sot_education } }
+			set_variable = { name = sot_education value = scope:selected_item }
+		}
+	}
+	widget = {
+		gui = "decision_view_widget_sot_select_trait"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor = {
+				every_character_trait = {
+					limit = { has_trait_category = education }
+					add_to_list = item_list
+				}
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_character_trait = {
+					limit = { has_trait_category = education }
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+	ai_will_do = { base = 100 }
+}
+
+sot_set_innovation_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+	is_shown = {
+		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_innovation } }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = sot_select_item_tt
+			exists = scope:selected_item
+		}
+	}
+	effect = {
+		random_held_title = {
+			limit = { sot_school_lacks_trigger = { SLOT = sot_innovation } }
+			set_variable = { name = sot_innovation value = scope:selected_item }
+		}
+	}
+	widget = {
+		gui = "decision_view_widget_sot_select_innovation"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		setup_items = {
+			scope:actor.culture = {
+				every_known_innovation = { add_to_list = item_list }
+			}
+			# 另加本 mod 十二理论里与掌门宗教相符的四个（文化已掌握的已在上面列出）
+			scope:actor = { sot_add_faith_theories_to_list_effect = { LIST = item_list } }
+		}
+		# AI 优先选与宗教相符的理论，其次才是文化已掌握的
+		ai_select_item = {
+			scope:actor = { sot_add_faith_theories_to_list_effect = { LIST = sot_ai_theories } }
+			if = {
+				limit = { any_in_list = { list = sot_ai_theories } }
+				random_in_list = {
+					list = sot_ai_theories
+					save_scope_as = selected_item
+				}
+			}
+			else = {
+				scope:actor.culture = {
+					random_known_innovation = { save_scope_as = selected_item }
+				}
+			}
+		}
+	}
+	ai_will_do = { base = 100 }
+}
+
+sot_set_tenet_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+	is_shown = {
+		any_held_title = { sot_school_lacks_trigger = { SLOT = sot_tenet } }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = sot_select_item_tt
+			exists = scope:selected_item
+		}
+	}
+	effect = {
+		random_held_title = {
+			limit = { sot_school_lacks_trigger = { SLOT = sot_tenet } }
+			set_variable = { name = sot_tenet value = scope:selected_item }
+		}
+	}
+	widget = {
+		gui = "decision_view_widget_select_tenet"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT_TENET"
+
+		setup_items = {
+			scope:actor = {
+				every_personal_tenet = { add_to_list = item_list }
+			}
+		}
+		ai_select_item = {
+			scope:actor = {
+				random_personal_tenet = { save_scope_as = selected_item }
+			}
+		}
+	}
+	ai_will_do = { base = 100 }
+}
+
+sot_view_school_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 0
+	is_shown = {
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		random_held_title = {
+			limit = { has_title_law = sot_school_elective_succession_law }
+			save_scope_as = sot_school
+		}
+		trigger_event = sot_core.0200
+	}
+}
+
+sot_leave_school_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 0
+	is_shown = {
+		any_claim = { has_title_law = sot_school_elective_succession_law }
+	}
+	effect = {
+		# 师法算叛出师门，见 sot_leave_school_effect
+		sot_disciple_setup_effect = yes
+		sot_leave_school_effect = yes
+	}
+}

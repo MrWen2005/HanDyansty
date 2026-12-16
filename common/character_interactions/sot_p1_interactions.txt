@@ -1,0 +1,379 @@
+﻿# 授业：掌门对本派门人，一年一次，立刻推进一项熏陶
+sot_teach_disciple_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = mentor
+	category = interaction_category_friendly
+	desc = sot_teach_disciple_interaction_desc
+	cooldown = { years = 1 }
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:actor = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				any_claimant = { this = scope:recipient }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = { is_imprisoned = no }
+		scope:recipient = { is_imprisoned = no }
+		custom_tooltip = {
+			text = sot_teach_nothing_left_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:recipient = { sot_imbue_any_pending_trigger = yes }
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = { sot_master_setup_effect = yes }
+		scope:recipient = {
+			save_scope_as = sot_disciple
+			random_list = {
+				1 = {
+					modifier = { add = sot_teach_chance_value }
+					desc = sot_teach_disciple_interaction.success
+					sot_imbue_step_effect = yes
+					add_opinion = {
+						target = scope:sot_master
+						modifier = respect_opinion
+						opinion = 10
+					}
+				}
+				1 = {
+					modifier = { add = sot_teach_fail_chance_value }
+					desc = sot_teach_disciple_interaction.failure
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_targets = {
+		ai_recipients = guests
+	}
+	ai_targets = {
+		ai_recipients = scripted_relations
+	}
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 12
+
+	ai_will_do = {
+		base = 50
+		modifier = {
+			add = 30
+			scope:recipient = {
+				OR = {
+					is_courtier_of = scope:actor
+					is_vassal_of = scope:actor
+				}
+			}
+		}
+	}
+}
+
+# 求学：任何成年人对一名掌门请求入门
+sot_seek_master_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = mentor
+	category = interaction_category_friendly
+	desc = sot_seek_master_interaction_desc
+	notification_text = sot_seek_master_interaction_notification
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:recipient = {
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+		}
+		scope:actor = {
+			NOT = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = { is_adult = yes }
+		custom_tooltip = {
+			text = sot_actor_in_school_tt
+			scope:actor = {
+				NOT = { sot_in_school_trigger = yes }
+			}
+		}
+		custom_tooltip = {
+			text = sot_school_full_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					NOT = { sot_school_full_trigger = yes }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_actor_out_of_range_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = {
+				sot_in_recruit_range_trigger = { MASTER = scope:recipient }
+			}
+		}
+		custom_tooltip = {
+			text = sot_actor_below_entry_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = {
+				sot_meets_entry_trigger = { MASTER = scope:recipient }
+			}
+		}
+		# 第二期：查禁该派的君主境内不能入门
+		custom_tooltip = {
+			text = sot_actor_under_ban_tt
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:actor = {
+				NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+			}
+		}
+	}
+
+	cooldown_against_recipient = { years = 2 }
+
+	on_accept = {
+		scope:recipient = { sot_master_setup_effect = yes }
+		scope:actor = { sot_join_school_effect = yes }
+	}
+
+	ai_accept = {
+		base = 0
+
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 1
+			step = 5
+		}
+
+		modifier = {
+			desc = sot_ai_accept_seeker_learning
+			add = {
+				value = scope:actor.learning
+				subtract = 8
+				multiply = 2
+			}
+		}
+
+		modifier = {
+			desc = sot_ai_accept_code_open
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:open
+				}
+			}
+			add = 25
+		}
+
+		modifier = {
+			desc = sot_ai_accept_code_lineage
+			scope:recipient = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:lineage
+				}
+			}
+			add = -15
+		}
+	}
+
+	ai_potential = {
+		is_adult = yes
+		learning >= 8
+		NOT = { sot_in_school_trigger = yes }
+	}
+
+	ai_targets = {
+		ai_recipients = liege
+	}
+	ai_targets = {
+		ai_recipients = top_liege
+	}
+	ai_targets = {
+		ai_recipients = peer_vassals
+	}
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+	}
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 60
+
+	ai_will_do = {
+		base = 10
+		modifier = {
+			add = 30
+			scope:actor = { learning >= 12 }
+		}
+		modifier = {
+			add = 20
+			scope:actor = {
+				OR = {
+					has_trait = diligent
+					has_trait = ambitious
+					has_trait = humble
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { learning >= 15 }
+		}
+	}
+}
+
+# 传经（师法）：掌门把一部本派著作传给门人，并做他的导师
+sot_pass_classic_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = artifact
+	category = interaction_category_friendly
+	desc = sot_pass_classic_interaction_desc
+	cooldown = { years = 5 }
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:actor = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				var:sot_code ?= flag:lineage
+				any_claimant = { this = scope:recipient }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:actor = { is_imprisoned = no }
+		scope:recipient = { is_imprisoned = no }
+		custom_tooltip = {
+			text = sot_pass_classic_no_book_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+				any_character_artifact = { var:sot_school ?= scope:sot_school }
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			sot_master_setup_effect = yes
+			random_character_artifact = {
+				limit = { var:sot_school ?= scope:sot_school }
+				save_scope_as = sot_book
+			}
+		}
+		scope:sot_book = {
+			set_owner = {
+				target = scope:recipient
+				history = {
+					type = given
+					actor = scope:actor
+					recipient = scope:recipient
+				}
+			}
+		}
+		scope:recipient = {
+			if = {
+				limit = {
+					NOT = { has_relation_mentor = scope:actor }
+				}
+				set_relation_mentor = scope:actor
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 20
+			}
+		}
+		scope:actor = { add_prestige = minor_prestige_gain }
+	}
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	ai_targets = {
+		ai_recipients = scripted_relations
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 36
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 40
+			scope:recipient = { learning >= 15 }
+		}
+		modifier = {
+			add = 40
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					current_heir ?= scope:recipient
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			scope:recipient = { has_relation_mentor = scope:actor }
+		}
+	}
+}

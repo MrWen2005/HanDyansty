@@ -1,0 +1,45 @@
+﻿namespace = sot_p4
+
+#################################
+# 转玩传人：root = 玩家刚接手的家族继承人；scope:sot_school 由 sot_p4_on_death 存好
+#################################
+
+sot_p4.0001 = {
+	type = character_event
+	title = sot_p4.0001.t
+	desc = sot_p4.0001.desc
+	theme = learning
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:sot_master
+		animation = personality_rational
+	}
+
+	trigger = {
+		is_ai = no
+		scope:sot_school.holder ?= {
+			is_alive = yes
+			is_ai = yes
+			is_playable_character = yes
+			NOT = { this = root }
+		}
+	}
+
+	immediate = {
+		scope:sot_school.holder = { save_scope_as = sot_master }
+	}
+
+	# 照常玩继承人
+	option = {
+		name = sot_p4.0001.a
+	}
+
+	# 改玩新掌门
+	option = {
+		name = sot_p4.0001.b
+		set_player_character = scope:sot_master
+	}
+}

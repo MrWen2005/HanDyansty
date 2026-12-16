@@ -1,0 +1,31 @@
+﻿# 第四期：转玩传人（设计稿 §7.5、§8.5）
+# 玩家掌门去世时，次日给接手的家族继承人一次选择：照常玩继承人，或改玩新掌门。
+# 先例：原版 death.txt 在 on_death 里判 player_heir 后给他发延迟事件（ep3_laamps.0012→0011），事件选项里 set_player_character（ep3_laamps.0010）。
+# 新掌门由 sot_on_death 选定并交接，事件里直接读 scope:sot_school.holder，不另算。
+
+on_death = {
+	on_actions = { sot_p4_on_death }
+}
+
+sot_p4_on_death = {
+	trigger = {
+		is_ai = no
+		exists = player_heir
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			any_claimant = { is_alive = yes }
+		}
+	}
+	effect = {
+		random_held_title = {
+			limit = { has_title_law = sot_school_elective_succession_law }
+			save_scope_as = sot_school
+		}
+		player_heir = {
+			trigger_event = {
+				id = sot_p4.0001
+				days = 1
+			}
+		}
+	}
+}

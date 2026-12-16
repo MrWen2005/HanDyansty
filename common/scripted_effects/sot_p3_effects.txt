@@ -1,0 +1,222 @@
+﻿# 第三期公用效果
+
+# 人物：存 scope:sot_school 等——掌门走 sot_master_setup_effect，门人走 sot_disciple_setup_effect
+sot_school_setup_effect = {
+	if = {
+		limit = {
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+		}
+		sot_master_setup_effect = yes
+	}
+	else = {
+		sot_disciple_setup_effect = yes
+	}
+}
+
+# 人物（掌门）：把十二理论里与本人宗教相符、本人文化尚未掌握的四个加入名单 LIST
+sot_add_faith_theories_to_list_effect = {
+	if = {
+		limit = { sot_faith_ru_trigger = yes }
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_zhangju } } }
+			culture_innovation:sot_innovation_zhangju = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_guwen } } }
+			culture_innovation:sot_innovation_guwen = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_tianren } } }
+			culture_innovation:sot_innovation_tianren = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_mingjiao } } }
+			culture_innovation:sot_innovation_mingjiao = { add_to_list = $LIST$ }
+		}
+	}
+	else_if = {
+		limit = { sot_faith_dao_trigger = yes }
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_guiwu } } }
+			culture_innovation:sot_innovation_guiwu = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_ziran } } }
+			culture_innovation:sot_innovation_ziran = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_jindan } } }
+			culture_innovation:sot_innovation_jindan = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_fushui } } }
+			culture_innovation:sot_innovation_fushui = { add_to_list = $LIST$ }
+		}
+	}
+	else_if = {
+		limit = { sot_faith_fo_trigger = yes }
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_geyi } } }
+			culture_innovation:sot_innovation_geyi = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_bore } } }
+			culture_innovation:sot_innovation_bore = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_chanshu } } }
+			culture_innovation:sot_innovation_chanshu = { add_to_list = $LIST$ }
+		}
+		if = {
+			limit = { culture = { NOT = { has_innovation = sot_innovation_nianfo } } }
+			culture_innovation:sot_innovation_nianfo = { add_to_list = $LIST$ }
+		}
+	}
+}
+
+# 文化：得到本派理论对应的革新；调用方已存 scope:sot_school
+sot_culture_add_school_theory_effect = {
+	if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_zhangju }
+		add_innovation = sot_innovation_zhangju
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guwen }
+		add_innovation = sot_innovation_guwen
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_tianren }
+		add_innovation = sot_innovation_tianren
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_mingjiao }
+		add_innovation = sot_innovation_mingjiao
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_guiwu }
+		add_innovation = sot_innovation_guiwu
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_ziran }
+		add_innovation = sot_innovation_ziran
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_jindan }
+		add_innovation = sot_innovation_jindan
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_fushui }
+		add_innovation = sot_innovation_fushui
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_geyi }
+		add_innovation = sot_innovation_geyi
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_bore }
+		add_innovation = sot_innovation_bore
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_chanshu }
+		add_innovation = sot_innovation_chanshu
+	}
+	else_if = {
+		limit = { scope:sot_school.var:sot_innovation ?= culture_innovation:sot_innovation_nianfo }
+		add_innovation = sot_innovation_nianfo
+	}
+}
+
+# 礼仪：换入本派信条。先换掉一条掌门所在礼仪没有的核心信条（视为与本派冲突），没有就随机换一条
+# 调用方已存 scope:sot_school、scope:sot_master
+sot_rite_adopt_school_tenet_effect = {
+	scope:sot_school.var:sot_tenet = { save_scope_as = sot_new_tenet }
+	random_rite_tenet = {
+		status = core
+		limit = {
+			save_temporary_scope_as = sot_tenet_check
+			NOT = {
+				scope:sot_master.rite = { rite_has_tenet = scope:sot_tenet_check }
+			}
+		}
+		save_scope_as = sot_old_tenet
+	}
+	if = {
+		limit = { NOT = { exists = scope:sot_old_tenet } }
+		random_rite_tenet = {
+			status = core
+			save_scope_as = sot_old_tenet
+		}
+	}
+	remove_rite_tenet = scope:sot_old_tenet
+	add_rite_tenet = scope:sot_new_tenet
+}
+
+# 人物：义诊，治好身上一种常见病（照原版 recover_from_disease_effect 的逐病写法）
+sot_cure_disease_effect = {
+	if = {
+		limit = { has_trait = ill }
+		recover_from_disease_effect = { DISEASE = ill }
+	}
+	else_if = {
+		limit = { has_trait = pneumonic }
+		recover_from_disease_effect = { DISEASE = pneumonic }
+	}
+	else_if = {
+		limit = { has_trait = dysentery }
+		recover_from_disease_effect = { DISEASE = dysentery }
+	}
+	else_if = {
+		limit = { has_trait = typhus }
+		recover_from_disease_effect = { DISEASE = typhus }
+	}
+	else_if = {
+		limit = { has_trait = measles }
+		recover_from_disease_effect = { DISEASE = measles }
+	}
+	else_if = {
+		limit = { has_trait = smallpox }
+		recover_from_disease_effect = { DISEASE = smallpox }
+	}
+}
+
+# 门人：游学到达师门——受教修正，并当场推进一次熏陶；调用方已存 scope:sot_school
+sot_study_tour_arrival_effect = {
+	add_character_modifier = {
+		modifier = sot_p3_study_tour_modifier
+		years = 2
+	}
+	if = {
+		limit = { sot_imbue_any_pending_trigger = yes }
+		sot_imbue_step_effect = yes
+	}
+}
+
+# 掌门：三教大业产出一部标了本派的书（石经拓本、译经）；调用方已存 scope:sot_school
+# NAME、DESC 为本地化键，QUALITY 为品质与财富
+sot_create_grand_book_effect = {
+	save_scope_value_as = {
+		name = quality
+		value = $QUALITY$
+	}
+	save_scope_value_as = {
+		name = wealth
+		value = $QUALITY$
+	}
+	create_artifact_book_effect = {
+		OWNER = root
+		CREATOR = root
+		SET_SUBJECT = flag:learning
+		SET_TOPIC = flag:no
+	}
+	hidden_effect_new_object = {
+		scope:newly_created_artifact = {
+			set_artifact_name = $NAME$
+			set_artifact_description = $DESC$
+			set_artifact_rarity = illustrious
+			set_variable = {
+				name = sot_school
+				value = scope:sot_school
+			}
+		}
+	}
+}

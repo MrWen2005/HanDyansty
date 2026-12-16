@@ -1,0 +1,557 @@
+﻿# 第二期：学派之间与朝廷
+
+# 人物（门人）：从 FROM 改投 TO，只换宣称；门人修正本来就在
+sot_p2_transfer_disciple_effect = {
+	remove_claim = $FROM$
+	add_unpressed_claim = $TO$
+}
+
+#################################
+# 论战
+#################################
+
+# 一回合，root = 发起方；已存 scope:sot_master、scope:sot_rival_master（名士对手时没有 scope:sot_rival_school）
+# MYSKILL：本方所比能力；MYCHALLENGE：本方是否诘难；WON：本回合胜时存的 scope 值名；BOOK：本回合计不计持书加成
+# 对方打法按其三项能力加权随机
+sot_p2_debate_round_effect = {
+	random_list = {
+		5 = {
+			modifier = { add = scope:sot_rival_master.learning }
+			sot_p2_debate_bout_effect = { MYSKILL = $MYSKILL$ MYCHALLENGE = $MYCHALLENGE$ RIVALSKILL = learning RIVALCHALLENGE = no WON = $WON$ BOOK = $BOOK$ }
+		}
+		5 = {
+			modifier = { add = scope:sot_rival_master.diplomacy }
+			sot_p2_debate_bout_effect = { MYSKILL = $MYSKILL$ MYCHALLENGE = $MYCHALLENGE$ RIVALSKILL = diplomacy RIVALCHALLENGE = no WON = $WON$ BOOK = $BOOK$ }
+		}
+		5 = {
+			modifier = { add = scope:sot_rival_master.intrigue }
+			sot_p2_debate_bout_effect = { MYSKILL = $MYSKILL$ MYCHALLENGE = $MYCHALLENGE$ RIVALSKILL = intrigue RIVALCHALLENGE = yes WON = $WON$ BOOK = $BOOK$ }
+		}
+	}
+}
+
+# 一回合的胜负：比双方所选能力；诘难者胜则对方得压力，负则自己丢威望
+sot_p2_debate_bout_effect = {
+	random_list = {
+		5 = {
+			modifier = { add = root.$MYSKILL$ }
+			modifier = {
+				add = 8
+				always = $BOOK$
+				trigger_if = {
+					limit = { exists = scope:sot_rival_school }
+					root = { sot_p2_holds_book_of_trigger = { SCHOOL = scope:sot_rival_school } }
+				}
+				trigger_else = { always = no }
+			}
+			save_scope_value_as = {
+				name = $WON$
+				value = yes
+			}
+			if = {
+				limit = { always = $MYCHALLENGE$ }
+				scope:sot_rival_master = { add_stress = minor_stress_gain }
+			}
+			if = {
+				limit = { always = $RIVALCHALLENGE$ }
+				scope:sot_rival_master = { add_prestige = minor_prestige_loss }
+			}
+		}
+		5 = {
+			modifier = { add = scope:sot_rival_master.$RIVALSKILL$ }
+			modifier = {
+				add = 8
+				always = $BOOK$
+				scope:sot_rival_master = { sot_p2_holds_book_of_trigger = { SCHOOL = scope:sot_school } }
+			}
+			if = {
+				limit = { always = $MYCHALLENGE$ }
+				add_prestige = minor_prestige_loss
+			}
+			if = {
+				limit = { always = $RIVALCHALLENGE$ }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+
+# 收尾，root = 发起方：三回合胜两回合者胜；败方学派的一名门人可能当场动摇
+sot_p2_debate_conclude_effect = {
+	if = {
+		limit = { sot_debate_rounds_won_value >= 2 }
+		trigger_event = sot_p2.0103
+		scope:sot_rival_master = { trigger_event = sot_p2.0106 }
+		if = {
+			limit = { exists = scope:sot_rival_school }
+			scope:sot_rival_school = {
+				random_claimant = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						is_imprisoned = no
+					}
+					random = {
+						chance = 30
+						trigger_event = {
+							id = sot_p2.0107
+							days = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		trigger_event = sot_p2.0104
+		scope:sot_rival_master = { trigger_event = sot_p2.0105 }
+		if = {
+			limit = { exists = scope:sot_rival_school }
+			scope:sot_school = {
+				random_claimant = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						is_imprisoned = no
+					}
+					random = {
+						chance = 30
+						trigger_event = {
+							id = sot_p2.0107
+							days = 3
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 胜负的共同结果；争正统、槽位相攻时幅度加倍
+sot_p2_debate_victory_effect = {
+	$WINNER$ = {
+		if = {
+			limit = { exists = scope:sot_debate_doubled }
+			add_prestige = major_prestige_gain
+		}
+		else = {
+			add_prestige = medium_prestige_gain
+		}
+		create_character_memory = {
+			type = sot_p2_debate_won_memory
+			participants = { opponent = $LOSER$ }
+		}
+		# 论辩学派记下赢过的掌门（不清已故者，累计用）
+		if = {
+			limit = {
+				$LOSER$ = {
+					any_held_title = { has_title_law = sot_school_elective_succession_law }
+				}
+			}
+			every_held_title = {
+				limit = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:debate
+					NOT = {
+						is_target_in_variable_list = {
+							name = sot_defeated_masters
+							target = $LOSER$
+						}
+					}
+				}
+				add_to_variable_list = {
+					name = sot_defeated_masters
+					target = $LOSER$
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:sot_debate_orthodoxy }
+			add_character_modifier = {
+				modifier = sot_p2_orthodox_modifier
+				years = 10
+			}
+		}
+	}
+	$LOSER$ = {
+		if = {
+			limit = { exists = scope:sot_debate_doubled }
+			add_prestige = major_prestige_loss
+		}
+		else = {
+			add_prestige = medium_prestige_loss
+		}
+		add_stress = minor_stress_gain
+	}
+}
+
+# 战果：要走败方学识最高的门人
+sot_p2_debate_take_disciple_effect = {
+	$FROM$ = {
+		ordered_claimant = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				NOT = { sot_p2_under_ban_trigger = { SCHOOL = $TO$ } }
+			}
+			order_by = learning
+			sot_p2_transfer_disciple_effect = {
+				FROM = $FROM$
+				TO = $TO$
+			}
+		}
+	}
+}
+
+# 战果：要对方公开承认
+sot_p2_debate_acknowledge_effect = {
+	$WINNER$ = {
+		add_character_modifier = {
+			modifier = sot_p2_acknowledged_modifier
+			years = 10
+		}
+	}
+	$LOSER$ = {
+		add_opinion = {
+			target = $WINNER$
+			modifier = sot_p2_acknowledged_opinion
+		}
+	}
+}
+
+# 战果：放过对方，换交友的机会
+sot_p2_debate_spare_effect = {
+	$LOSER$ = {
+		add_opinion = {
+			target = $WINNER$
+			modifier = respect_opinion
+			opinion = 20
+		}
+	}
+	$WINNER$ = {
+		add_prestige = minor_prestige_gain
+		random = {
+			chance = 50
+			progress_towards_friend_effect = {
+				REASON = friend_scholarly_matters
+				CHARACTER = $LOSER$
+				OPINION = 10
+			}
+		}
+	}
+}
+
+#################################
+# 闭门、别传、合流
+#################################
+
+# 人物（掌门）：交出学派头衔 SCHOOL 给 TO，不留宣称；原版退位写法 stepped_down
+sot_p2_close_school_effect = {
+	create_title_and_vassal_change = {
+		type = stepped_down
+		save_scope_as = title_change
+		add_claim_on_loss = no
+	}
+	$SCHOOL$ = {
+		change_title_holder = {
+			holder = $TO$
+			change = scope:title_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:title_change
+	$SCHOOL$ = { add_title_law = sot_school_elective_succession_law }
+	if = {
+		limit = {
+			NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+		}
+		remove_character_modifier = sot_headmaster_modifier
+		remove_character_modifier = sot_p2_legacy_lineage_modifier
+		remove_character_modifier = sot_p2_legacy_debate_modifier
+	}
+}
+
+# 人物（门人）：另立门户；调用方已存 scope:sot_school（原学派）
+# 新学派存为 scope:sot_rival_school：抄门规和精神、专精、理念三个槽位，记出处
+sot_p2_found_branch_effect = {
+	save_scope_as = sot_founder
+	sot_remove_from_school_effect = yes
+	create_dynamic_title = {
+		tier = county
+		type = title_type_sot_school
+		holder = scope:sot_founder
+		name = SOT_SCHOOL_TITLE_NAME
+		save_scope_as = sot_rival_school
+	}
+	scope:sot_rival_school = {
+		generate_coa = yes
+		add_title_law = sot_school_elective_succession_law
+		set_variable = {
+			name = sot_origin
+			value = scope:sot_school
+		}
+		if = {
+			limit = { exists = scope:sot_school.var:sot_code }
+			set_variable = {
+				name = sot_code
+				value = scope:sot_school.var:sot_code
+			}
+		}
+		if = {
+			limit = { exists = scope:sot_school.var:sot_virtue }
+			set_variable = {
+				name = sot_virtue
+				value = scope:sot_school.var:sot_virtue
+			}
+		}
+		if = {
+			limit = { exists = scope:sot_school.var:sot_craft }
+			set_variable = {
+				name = sot_craft
+				value = scope:sot_school.var:sot_craft
+			}
+		}
+		if = {
+			limit = { exists = scope:sot_school.var:sot_education }
+			set_variable = {
+				name = sot_education
+				value = scope:sot_school.var:sot_education
+			}
+		}
+	}
+	add_character_modifier = sot_headmaster_modifier
+	scope:sot_school.holder ?= {
+		trigger_event = {
+			id = sot_p2.0400
+			days = 1
+		}
+	}
+}
+
+# 人物：DROP 并入 KEEP；门人改投 KEEP，KEEP 的空槽位用 DROP 的补上，禁令、胜绩、终局一并带过来，DROP 销毁
+# 先清 DROP 的全部宣称，学派头衔销毁钩子就不会授还
+sot_p2_merge_schools_effect = {
+	$DROP$ = {
+		every_claimant = { add_to_temporary_list = sot_merged_disciples }
+		every_in_list = {
+			variable = sot_banned_by
+			$KEEP$ = {
+				if = {
+					limit = {
+						NOT = {
+							is_target_in_variable_list = {
+								name = sot_banned_by
+								target = prev
+							}
+						}
+					}
+					add_to_variable_list = {
+						name = sot_banned_by
+						target = prev
+					}
+				}
+			}
+		}
+		every_in_list = {
+			variable = sot_defeated_masters
+			$KEEP$ = {
+				if = {
+					limit = {
+						NOT = {
+							is_target_in_variable_list = {
+								name = sot_defeated_masters
+								target = prev
+							}
+						}
+					}
+					add_to_variable_list = {
+						name = sot_defeated_masters
+						target = prev
+					}
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = sot_merged_disciples
+		remove_claim = $DROP$
+		if = {
+			limit = { NOT = { has_claim_on = $KEEP$ } }
+			add_unpressed_claim = $KEEP$
+		}
+	}
+	if = {
+		limit = {
+			exists = $DROP$.var:sot_virtue
+			NOT = { exists = $KEEP$.var:sot_virtue }
+		}
+		$KEEP$ = { set_variable = { name = sot_virtue value = $DROP$.var:sot_virtue } }
+	}
+	if = {
+		limit = {
+			exists = $DROP$.var:sot_craft
+			NOT = { exists = $KEEP$.var:sot_craft }
+		}
+		$KEEP$ = { set_variable = { name = sot_craft value = $DROP$.var:sot_craft } }
+	}
+	if = {
+		limit = {
+			exists = $DROP$.var:sot_education
+			NOT = { exists = $KEEP$.var:sot_education }
+		}
+		$KEEP$ = { set_variable = { name = sot_education value = $DROP$.var:sot_education } }
+	}
+	if = {
+		limit = {
+			exists = $DROP$.var:sot_innovation
+			NOT = { exists = $KEEP$.var:sot_innovation }
+		}
+		$KEEP$ = { set_variable = { name = sot_innovation value = $DROP$.var:sot_innovation } }
+	}
+	if = {
+		limit = {
+			exists = $DROP$.var:sot_tenet
+			NOT = { exists = $KEEP$.var:sot_tenet }
+		}
+		$KEEP$ = { set_variable = { name = sot_tenet value = $DROP$.var:sot_tenet } }
+	}
+	if = {
+		limit = {
+			exists = $DROP$.var:sot_legacy
+			NOT = { exists = $KEEP$.var:sot_legacy }
+		}
+		$KEEP$ = { set_variable = { name = sot_legacy value = $DROP$.var:sot_legacy } }
+	}
+	destroy_title = $DROP$
+}
+
+#################################
+# 朝廷
+#################################
+
+# 君主 RULER 征辟 WHO 入朝：先收为廷臣，能任宫廷学者就任，否则任宫廷教师
+sot_p2_summon_appoint_effect = {
+	if = {
+		limit = {
+			$WHO$ = {
+				NOT = { is_courtier_of = $RULER$ }
+			}
+		}
+		$RULER$ = { add_courtier = $WHO$ }
+	}
+	$RULER$ = {
+		if = {
+			limit = {
+				can_employ_court_position_type = court_scholar_court_position
+				NOT = { employs_court_position = court_scholar_court_position }
+				$WHO$ = { can_be_employed_as = court_scholar_court_position }
+			}
+			appoint_court_position = {
+				recipient = $WHO$
+				court_position = court_scholar_court_position
+			}
+		}
+		else_if = {
+			limit = {
+				can_employ_court_position_type = court_tutor_court_position
+				NOT = { employs_court_position = court_tutor_court_position }
+				$WHO$ = { can_be_employed_as = court_tutor_court_position }
+			}
+			appoint_court_position = {
+				recipient = $WHO$
+				court_position = court_tutor_court_position
+			}
+		}
+		add_character_modifier = {
+			modifier = sot_p2_honored_scholars_modifier
+			years = 5
+		}
+	}
+}
+
+#################################
+# 终局
+#################################
+
+# 头衔（学派）：判定四门规的终局，达成则记下并通知掌门；调用方已存 scope:sot_school（即本头衔）
+sot_p2_check_legacy_effect = {
+	if = {
+		limit = {
+			var:sot_code ?= flag:lineage
+			sot_school_tier_trigger = { TIER = 4 }
+			holder ?= {
+				top_liege = {
+					highest_held_title_tier >= tier_kingdom
+					sot_p2_ruler_official_school_trigger = { SCHOOL = scope:sot_school }
+				}
+			}
+		}
+		set_variable = { name = sot_legacy value = flag:lineage }
+		holder = { trigger_event = sot_p2.0500 }
+	}
+	else_if = {
+		limit = {
+			var:sot_code ?= flag:open
+			sot_school_disciple_count_value >= 25
+		}
+		every_claimant = {
+			limit = { is_alive = yes }
+			top_liege = { add_to_temporary_list = sot_realms }
+		}
+		if = {
+			limit = {
+				any_in_list = {
+					list = sot_realms
+					count >= 3
+				}
+			}
+			set_variable = { name = sot_legacy value = flag:open }
+			holder = { trigger_event = sot_p2.0501 }
+		}
+	}
+	else_if = {
+		limit = {
+			var:sot_code ?= flag:debate
+			sot_school_debate_wins_value >= 5
+		}
+		set_variable = { name = sot_legacy value = flag:debate }
+		holder = { trigger_event = sot_p2.0502 }
+	}
+	else_if = {
+		limit = {
+			var:sot_code ?= flag:practice
+			sot_school_benefit_county_count_value >= 8
+		}
+		set_variable = { name = sot_legacy value = flag:practice }
+		holder = { trigger_event = sot_p2.0503 }
+	}
+}
+
+# 头衔（躬行学派）：受惠之县所在法理公国的各县长期民心上升
+sot_p2_legacy_practice_counties_effect = {
+	holder ?= {
+		every_held_title = {
+			title_tier = county
+			limit = { sot_county_benefited_trigger = yes }
+			de_jure_liege ?= { add_to_temporary_list = sot_duchies }
+		}
+		if = {
+			limit = { is_independent_ruler = no }
+			liege ?= {
+				every_held_title = {
+					title_tier = county
+					limit = { sot_county_benefited_trigger = yes }
+					de_jure_liege ?= { add_to_temporary_list = sot_duchies }
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = sot_duchies
+		every_de_jure_county = {
+			add_county_modifier = {
+				modifier = sot_p2_legacy_practice_modifier
+				years = 50
+			}
+		}
+	}
+}

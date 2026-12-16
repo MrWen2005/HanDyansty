@@ -1,0 +1,238 @@
+﻿sot_recruit_disciple_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = mentor
+	category = interaction_category_diplomacy
+	desc = sot_recruit_disciple_interaction_desc
+
+	is_shown = {
+		NOT = { scope:recipient = scope:actor }
+		scope:actor = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				NOT = { any_claimant = { this = scope:recipient } }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		scope:recipient = { is_adult = yes }
+		custom_tooltip = {
+			text = sot_recipient_in_school_tt
+			scope:recipient = {
+				NOT = { sot_in_school_trigger = yes }
+			}
+		}
+		custom_tooltip = {
+			text = sot_school_full_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					NOT = { sot_school_full_trigger = yes }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_recipient_out_of_range_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:recipient = {
+				sot_in_recruit_range_trigger = { MASTER = scope:actor }
+			}
+		}
+		custom_tooltip = {
+			text = sot_recipient_below_entry_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:recipient = {
+				sot_meets_entry_trigger = { MASTER = scope:actor }
+			}
+		}
+		# 第二期：查禁本派的君主境内不能收徒
+		custom_tooltip = {
+			text = sot_recipient_under_ban_tt
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:recipient = {
+				NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+			}
+		}
+	}
+
+	cooldown_against_recipient = { years = 2 }
+
+	on_accept = {
+		scope:actor = {
+			random_held_title = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				save_scope_as = sot_school
+			}
+		}
+		scope:recipient = { sot_join_school_effect = yes }
+	}
+
+	ai_accept = {
+		base = -20
+
+		opinion_modifier = {
+			opinion_target = scope:actor
+			multiplier = 1
+			step = 5
+		}
+
+		modifier = {
+			desc = sot_ai_accept_master_learning
+			add = {
+				value = scope:actor.learning
+				subtract = 10
+				multiply = 2
+			}
+		}
+
+		modifier = {
+			desc = sot_ai_accept_own_learning
+			scope:recipient = { learning >= 10 }
+			add = 15
+		}
+
+		# 第二期：官学、被斥、信条被禁、硬抗禁令、弟子三千
+		modifier = {
+			desc = sot_p2_ai_accept_official_school
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:recipient.liege ?= { sot_p2_ruler_official_school_trigger = { SCHOOL = scope:sot_school } }
+			add = 15
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_denounced
+			scope:actor = { has_character_modifier = sot_p2_denounced_modifier }
+			add = -30
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_heretical
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+				sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school }
+			}
+			scope:recipient.faith = scope:actor.faith
+			add = -20
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_heretical_foreign
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+				sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school }
+			}
+			NOT = { scope:recipient.faith = scope:actor.faith }
+			add = 15
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_defiant
+			scope:actor = {
+				has_character_modifier = sot_p2_defiant_modifier
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					any_claimant = { is_imprisoned = yes }
+				}
+			}
+			add = scope:actor.sot_imprisoned_disciples_value
+		}
+		modifier = {
+			desc = sot_p2_ai_accept_legacy_open
+			scope:actor = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_legacy ?= flag:open
+				}
+			}
+			NOT = { scope:recipient.faith = scope:actor.faith }
+			add = 20
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = courtiers
+	}
+	ai_targets = {
+		ai_recipients = vassals
+	}
+	# 二档起收徒范围扩大，AI 也从境内与邻国挑人
+	ai_targets = {
+		ai_recipients = realm_characters
+		max = 20
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 10
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = { learning >= 10 }
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { is_landed = yes }
+		}
+	}
+}
+
+sot_expel_disciple_interaction = {
+	use_diplomatic_range = { hd_gx_range_use_engine_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	is_valid_showing_failures_only = { hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } } # hd_gx_range
+	icon = guest
+	category = interaction_category_diplomacy
+	desc = sot_expel_disciple_interaction_desc
+
+	is_shown = {
+		scope:actor = {
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				any_claimant = { this = scope:recipient }
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			every_held_title = {
+				limit = {
+					has_title_law = sot_school_elective_succession_law
+					any_claimant = { this = scope:recipient }
+				}
+				scope:recipient = { remove_claim = prev }
+			}
+		}
+		scope:recipient = { remove_character_modifier = sot_disciple_modifier }
+	}
+}

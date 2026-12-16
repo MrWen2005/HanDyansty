@@ -1,0 +1,159 @@
+﻿# 第二期：学派之间与朝廷
+
+# 人物：是 SCHOOL 的掌门或门人
+sot_p2_member_of_school_trigger = {
+	OR = {
+		has_claim_on = $SCHOOL$
+		any_held_title = { this = $SCHOOL$ }
+	}
+}
+
+# 君主：官学＝SCHOOL 的掌门或门人任其宫廷教师或宫廷学者
+sot_p2_ruler_official_school_trigger = {
+	OR = {
+		any_court_position_holder = {
+			type = court_tutor_court_position
+			sot_p2_member_of_school_trigger = { SCHOOL = $SCHOOL$ }
+		}
+		any_court_position_holder = {
+			type = court_scholar_court_position
+			sot_p2_member_of_school_trigger = { SCHOOL = $SCHOOL$ }
+		}
+	}
+}
+
+# 君主：帝师＝本人或继承人是 SCHOOL 的门人
+sot_p2_ruler_tutored_school_trigger = {
+	OR = {
+		has_claim_on = $SCHOOL$
+		primary_heir ?= { has_claim_on = $SCHOOL$ }
+	}
+}
+
+# 君主：禁学＝在 SCHOOL 的查禁名单里
+sot_p2_ruler_bans_school_trigger = {
+	$SCHOOL$ = {
+		is_target_in_variable_list = {
+			name = sot_banned_by
+			target = prev
+		}
+	}
+}
+
+# 人物：本人或任一上级领主查禁了 SCHOOL（名单里的已故者不会是在世人物的领主）
+sot_p2_under_ban_trigger = {
+	OR = {
+		sot_p2_ruler_bans_school_trigger = { SCHOOL = $SCHOOL$ }
+		any_liege_or_above = {
+			sot_p2_ruler_bans_school_trigger = { SCHOOL = $SCHOOL$ }
+		}
+	}
+}
+
+# 人物：SCHOOL 的信条为此人所在信仰禁止
+sot_p2_tenet_prohibited_for_trigger = {
+	trigger_if = {
+		limit = { $SCHOOL$ = { has_variable = sot_tenet } }
+		$SCHOOL$.var:sot_tenet = { save_temporary_scope_as = sot_item }
+		faith.main_rite = {
+			has_tenet_status = {
+				tenet = scope:sot_item
+				status = prohibited
+			}
+		}
+	}
+	trigger_else = { always = no }
+}
+
+# 人物：持有标了 SCHOOL 的书
+sot_p2_holds_book_of_trigger = {
+	any_character_artifact = { var:sot_school ?= $SCHOOL$ }
+}
+
+# 头衔：声望够发起论战；三档，论辩二档
+sot_p2_school_can_debate_trigger = {
+	OR = {
+		sot_school_tier_trigger = { TIER = 3 }
+		AND = {
+			var:sot_code ?= flag:debate
+			sot_school_tier_trigger = { TIER = 2 }
+		}
+	}
+}
+
+# 论战双方槽位针锋相对：一方精神是另一方礼仪的罪过，或一方信条为另一方信仰所禁
+# 调用方已存 scope:sot_school、scope:sot_rival_school、scope:sot_master、scope:sot_rival_master
+sot_p2_schools_opposed_trigger = {
+	OR = {
+		trigger_if = {
+			limit = { scope:sot_school = { has_variable = sot_virtue } }
+			scope:sot_school.var:sot_virtue = { save_temporary_scope_as = sot_item }
+			scope:sot_rival_master.rite = { trait_is_sin_rite = scope:sot_item }
+		}
+		trigger_else = { always = no }
+		trigger_if = {
+			limit = { scope:sot_rival_school = { has_variable = sot_virtue } }
+			scope:sot_rival_school.var:sot_virtue = { save_temporary_scope_as = sot_item }
+			scope:sot_master.rite = { trait_is_sin_rite = scope:sot_item }
+		}
+		trigger_else = { always = no }
+		scope:sot_rival_master = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school } }
+		scope:sot_master = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_rival_school } }
+	}
+}
+
+# 争正统：双方同礼仪，且都到一方之学；调用方同上
+sot_p2_schools_contest_orthodoxy_trigger = {
+	scope:sot_master = { rite = scope:sot_rival_master.rite }
+	scope:sot_school = { sot_school_tier_trigger = { TIER = 3 } }
+	scope:sot_rival_school = { sot_school_tier_trigger = { TIER = 3 } }
+}
+
+# 两名掌门之间已认作别传，论战互不相攻
+sot_p2_branch_recognized_trigger = {
+	OR = {
+		has_opinion_modifier = {
+			modifier = sot_p2_branch_recognized_opinion
+			target = $OTHER$
+		}
+		$OTHER$ = {
+			has_opinion_modifier = {
+				modifier = sot_p2_branch_recognized_opinion
+				target = prev
+			}
+		}
+	}
+}
+
+# 人物（门人）：可另立门户；调用方已存 scope:sot_school
+sot_p2_can_found_branch_trigger = {
+	is_adult = yes
+	learning >= 16
+	any_held_title = {
+		tier >= tier_county
+		is_landless_type_title = no
+	}
+	scope:sot_school = { sot_school_tier_trigger = { TIER = 3 } }
+}
+
+# 人物：可被征辟出任宫廷职位（无地、不可玩、成年、未被囚）
+sot_p2_summon_candidate_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	is_playable_character = no
+	is_landed = no
+}
+
+# 人物：可作劝学的对象（不是掌门；师法门人守师说）；调用方已存 scope:sot_school
+sot_p2_persuadable_trigger = {
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+	NOT = { has_claim_on = scope:sot_school }
+	NOT = {
+		any_claim = {
+			has_title_law = sot_school_elective_succession_law
+			var:sot_code ?= flag:lineage
+		}
+	}
+}

@@ -1,4 +1,4 @@
-﻿# 学派与主 mod 系统对接（第四期乙）：入口。须与学派 mod 同开
+﻿# 学派与主 mod 系统对接（第四期乙）：入口。学派基础在本 mod 的 sot_* 文件
 
 yearly_global_pulse = {
 	on_actions = { hd_sot_compat_yearly }
@@ -105,5 +105,49 @@ hd_sot_compat_qingyi_events = {
 		400 = 0
 		20 = hd_sot_e.0300
 		20 = hd_sot_e.0301
+	}
+}
+
+# 总闸：学派头衔被别处脚本连同其他头衔一并移走（前任仍在世）时，次日还给原掌门，见 hd_sot_e.0400
+# 不归还的合法转手：立派/别传/历史学派重立（新建，无前任）；同一人授还；引擎继承（inheritance/election/abdication/appointment_succession，含废黜）；
+# 去世传位、销毁后授还（次日前任已死，事件里复查）；
+# 斥异端闭派（stepped_down，接手的发起者本人持有别的学派）；本闸自己的归还（头衔上的 hd_sot_compat_returning）
+on_title_gain = {
+	on_actions = { hd_sot_compat_title_gain }
+}
+
+hd_sot_compat_title_gain = {
+	trigger = {
+		exists = scope:previous_holder
+		scope:title = {
+			has_title_law = sot_school_elective_succession_law
+			NOT = { has_variable = hd_sot_compat_returning }
+		}
+		scope:previous_holder = {
+			is_alive = yes
+			NOT = { this = root }
+		}
+		# 引擎继承（含前任在世时的废黜、退位）
+		NOR = {
+			scope:transfer_type = flag:inheritance
+			scope:transfer_type = flag:election
+			scope:transfer_type = flag:abdication
+			scope:transfer_type = flag:appointment_succession
+		}
+		NAND = {
+			scope:transfer_type = flag:stepped_down
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				NOT = { this = scope:title }
+			}
+		}
+	}
+	effect = {
+		scope:title = { save_scope_as = hd_sot_compat_school }
+		scope:previous_holder = { save_scope_as = hd_sot_compat_master }
+		trigger_event = {
+			id = hd_sot_e.0400
+			days = 1
+		}
 	}
 }

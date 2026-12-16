@@ -1,0 +1,44 @@
+﻿SotSchoolCode = {
+	type = landed_title
+	text = {
+		trigger = { var:sot_code ?= flag:lineage }
+		localization_key = sot_code_lineage
+	}
+	text = {
+		trigger = { var:sot_code ?= flag:open }
+		localization_key = sot_code_open
+	}
+	text = {
+		trigger = { var:sot_code ?= flag:debate }
+		localization_key = sot_code_debate
+	}
+	text = {
+		trigger = { var:sot_code ?= flag:practice }
+		localization_key = sot_code_practice
+	}
+}
+
+# 学派声望档位名
+SotSchoolTier = {
+	type = landed_title
+	text = {
+		trigger = { sot_school_renown_tier_value >= 5 }
+		localization_key = sot_school_tier_5
+	}
+	text = {
+		trigger = { sot_school_renown_tier_value = 4 }
+		localization_key = sot_school_tier_4
+	}
+	text = {
+		trigger = { sot_school_renown_tier_value = 3 }
+		localization_key = sot_school_tier_3
+	}
+	text = {
+		trigger = { sot_school_renown_tier_value = 2 }
+		localization_key = sot_school_tier_2
+	}
+	text = {
+		trigger = { sot_school_renown_tier_value <= 1 }
+		localization_key = sot_school_tier_1
+	}
+}

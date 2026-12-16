@@ -94,6 +94,7 @@ OR = {
 		any_held_title = {
 			tier >= tier_barony
 			is_noble_family_title = no
+			NOT = { has_title_law = sot_school_elective_succession_law } # 学派头衔不算官职
 		}
 	}
 }
@@ -193,6 +194,7 @@ WJ_is_landless_shizu_without_office_trigger = {
 		any_held_title = {
 			tier >= tier_barony
 			is_noble_family_title = no
+			NOT = { has_title_law = sot_school_elective_succession_law } # 学派头衔不算官职
 		}
 		tgp_is_any_minister = yes
 		has_character_modifier = WJ_temp_official_modifier

@@ -1,0 +1,300 @@
+﻿# 著书：掌门和学成门人，十年一次，学派须到乡里之学
+sot_write_book_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	ai_check_interval = 60
+	cooldown = { years = 10 }
+
+	is_shown = {
+		sot_in_school_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_write_book_graduated_tt
+			OR = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+				AND = {
+					any_claim = {
+						has_title_law = sot_school_elective_succession_law
+						save_temporary_scope_as = sot_school
+					}
+					sot_disciple_graduated_trigger = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_write_book_tier_tt
+			OR = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					sot_school_tier_trigger = { TIER = 2 }
+				}
+				any_claim = {
+					has_title_law = sot_school_elective_succession_law
+					sot_school_tier_trigger = { TIER = 2 }
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_adult = yes
+	}
+
+	cost = {
+		gold = minor_gold_value
+	}
+
+	effect = {
+		if = {
+			limit = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+			}
+			random_held_title = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				save_scope_as = sot_school
+			}
+		}
+		else = {
+			random_claim = {
+				limit = { has_title_law = sot_school_elective_succession_law }
+				save_scope_as = sot_school
+			}
+		}
+		if = {
+			limit = { scope:sot_school = { has_variable = sot_craft } }
+			scope:sot_school.var:sot_craft = { save_scope_as = sot_item }
+		}
+		# 学科随专精门类：医、术→学识；武→军事；政→管理；游→谋略；文与未填→外交
+		if = {
+			limit = {
+				scope:sot_item ?= {
+					OR = {
+						sot_craft_medicine_trigger = yes
+						sot_craft_mystic_trigger = yes
+					}
+				}
+			}
+			create_artifact_book_effect = {
+				OWNER = root
+				CREATOR = root
+				SET_SUBJECT = flag:learning
+				SET_TOPIC = flag:no
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item ?= { sot_craft_martial_trigger = yes } }
+			create_artifact_book_effect = {
+				OWNER = root
+				CREATOR = root
+				SET_SUBJECT = flag:martial
+				SET_TOPIC = flag:no
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item ?= { sot_craft_governance_trigger = yes } }
+			create_artifact_book_effect = {
+				OWNER = root
+				CREATOR = root
+				SET_SUBJECT = flag:stewardship
+				SET_TOPIC = flag:no
+			}
+		}
+		else_if = {
+			limit = { scope:sot_item ?= { sot_craft_travel_trigger = yes } }
+			create_artifact_book_effect = {
+				OWNER = root
+				CREATOR = root
+				SET_SUBJECT = flag:intrigue
+				SET_TOPIC = flag:no
+			}
+		}
+		else = {
+			create_artifact_book_effect = {
+				OWNER = root
+				CREATOR = root
+				SET_SUBJECT = flag:diplomacy
+				SET_TOPIC = flag:no
+			}
+		}
+		hidden_effect_new_object = {
+			scope:newly_created_artifact = {
+				set_artifact_name = sot_p1_book_name
+				set_variable = {
+					name = sot_school
+					value = scope:sot_school
+				}
+			}
+		}
+		add_prestige = minor_prestige_gain
+	}
+
+	ai_potential = {
+		sot_in_school_trigger = yes
+	}
+
+	ai_will_do = {
+		base = 30
+		modifier = {
+			add = 30
+			learning >= 15
+		}
+		modifier = {
+			add = 20
+			has_trait = diligent
+		}
+	}
+}
+
+# 开坛讲学（有教无类）：五年一次，在所在地公开讲学，带来一到三名新门人
+sot_open_lecture_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+
+	is_shown = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			var:sot_code ?= flag:open
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_at_war = no
+		custom_tooltip = {
+			text = sot_school_full_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				NOT = { sot_school_full_trigger = yes }
+			}
+		}
+	}
+
+	cost = {
+		gold = minor_gold_value
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		custom_tooltip = sot_open_lecture_decision_effect_tt
+		trigger_event = sot_p1.0200
+	}
+
+	ai_will_do = {
+		base = 50
+		modifier = {
+			add = 30
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				NOT = { sot_school_tier_trigger = { TIER = 2 } }
+			}
+		}
+	}
+}
+
+# 清谈（论辩）：三年一次，邀门人或宾客夜谈
+sot_pure_talk_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_debate.dds" }
+	ai_check_interval = 60
+	cooldown = { years = 3 }
+
+	is_shown = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			var:sot_code ?= flag:debate
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_pure_talk_no_guest_tt
+			any_courtier_or_guest = {
+				is_adult = yes
+				is_imprisoned = no
+				learning >= 8
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		custom_tooltip = sot_pure_talk_decision_effect_tt
+		trigger_event = sot_p1.0300
+	}
+
+	ai_will_do = {
+		base = 40
+		modifier = {
+			add = 40
+			stress >= 30
+		}
+	}
+}
+
+# 遣门人行事（躬行）：两年一次，派一名门人到自己或领主的直辖县做事
+sot_dispatch_disciple_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_physician.dds" }
+	ai_check_interval = 60
+	cooldown = { years = 2 }
+
+	is_shown = {
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			var:sot_code ?= flag:practice
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sot_dispatch_no_disciple_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				any_claimant = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+				}
+			}
+		}
+		custom_tooltip = {
+			text = sot_dispatch_no_county_tt
+			OR = {
+				any_held_title = {
+					title_tier = county
+					is_landless_type_title = no
+					NOT = { sot_county_benefited_trigger = yes }
+				}
+				AND = {
+					is_independent_ruler = no
+					liege ?= {
+						any_held_title = {
+							title_tier = county
+							is_landless_type_title = no
+							NOT = { sot_county_benefited_trigger = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+	}
+
+	effect = {
+		sot_master_setup_effect = yes
+		custom_tooltip = sot_dispatch_disciple_decision_effect_tt
+		trigger_event = sot_p1.0400
+	}
+
+	ai_will_do = {
+		base = 60
+	}
+}

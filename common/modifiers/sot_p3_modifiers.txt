@@ -1,0 +1,60 @@
+﻿# 第三期修正
+
+# 占候：吉、凶（人物，有期限）
+sot_p3_omen_good_modifier = {
+	icon = magic_positive
+	monthly_prestige_gain_mult = 0.1
+	stress_loss_mult = 0.1
+}
+
+sot_p3_omen_bad_modifier = {
+	icon = magic_negative
+	stress_gain_mult = 0.1
+	monthly_prestige_gain_mult = -0.05
+}
+
+# 义诊：县去疫（有期限）
+sot_p3_clinic_county_modifier = {
+	icon = treatment_positive
+	epidemic_resistance = 10
+	popular_opinion_add = 5
+}
+
+# 献策：建设、治安（县，有期限）
+sot_p3_policy_build_county_modifier = {
+	icon = county_modifier_prosperity_positive
+	build_speed = -0.15
+	prosperity_growth = 0.1
+}
+
+sot_p3_policy_order_county_modifier = {
+	icon = county_modifier_control_positive
+	control_baseline_add = 10
+	popular_opinion_add = 5
+}
+
+# 开治立观（县，长期）
+sot_p3_daoist_parish_modifier = {
+	icon = piety_positive
+	popular_opinion_add = 10
+	epidemic_resistance = 10
+	religious_tax_mult = 0.1
+}
+
+# 游学：在师门受教（人物，有期限）
+sot_p3_study_tour_modifier = {
+	icon = learning_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.2
+	learning = 1
+}
+
+# 年度事件的短期修正
+sot_p3_literary_fame_modifier = {
+	icon = letter_positive
+	monthly_prestige_gain_mult = 0.1
+}
+
+sot_p3_county_epidemic_relief_modifier = {
+	icon = treatment_positive
+	epidemic_resistance = 20
+}

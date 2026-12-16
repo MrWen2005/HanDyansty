@@ -1,0 +1,85 @@
+﻿# 理念熏陶：对应属性 +1，一生一次（持有即算已得）
+sot_p1_ideal_diplomacy_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+}
+
+sot_p1_ideal_martial_modifier = {
+	icon = martial_positive
+	martial = 1
+}
+
+sot_p1_ideal_stewardship_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+}
+
+sot_p1_ideal_intrigue_modifier = {
+	icon = intrigue_positive
+	intrigue = 1
+}
+
+sot_p1_ideal_learning_modifier = {
+	icon = learning_positive
+	learning = 1
+}
+
+# 出师三途，永久；同时用来判断「已出师」
+sot_p1_stayed_modifier = {
+	icon = learning_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+	monthly_prestige = 0.1
+}
+
+sot_p1_served_modifier = {
+	icon = stewardship_positive
+	diplomacy = 1
+	stewardship = 1
+}
+
+sot_p1_recluse_modifier = {
+	icon = stress_positive
+	stress_loss_mult = 0.1
+	monthly_piety = 0.2
+}
+
+# 躬行：遣门人行事后县里的受惠修正，有期限
+sot_p1_benefit_clinic_modifier = {
+	icon = county_modifier_opinion_positive
+	epidemic_resistance = 10
+	popular_opinion_add = 5
+}
+
+sot_p1_benefit_teaching_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+sot_p1_benefit_canal_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth = 0.2
+}
+
+sot_p1_benefit_militia_modifier = {
+	icon = county_modifier_control_positive
+	levy_size = 0.1
+	garrison_size = 0.2
+}
+
+sot_p1_benefit_relief_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	control_baseline_add = 5
+}
+
+# 清谈、开坛讲学的短期修正
+sot_p1_pure_talk_modifier = {
+	icon = social_positive
+	stress_loss_mult = 0.15
+	diplomacy = 1
+}
+
+sot_p1_lecture_modifier = {
+	icon = prestige_positive
+	monthly_prestige_gain_mult = 0.1
+}

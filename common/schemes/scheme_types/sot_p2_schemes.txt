@@ -1,0 +1,400 @@
+﻿# 第二期三个计谋，都照原版 sway 写成基础计谋（is_basic，不用特工）
+
+# 劝学：对别派门人，或不够格被普通收徒的人；成功则改投本派
+sot_persuade_scheme = {
+	skill = learning
+	desc = sot_persuade_scheme_desc_general
+	success_desc = "SOT_PERSUADE_SCHEME_SUCCESS_DESC"
+	icon = icon_scheme_sway
+	illustration = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
+	category = personal
+	target_type = character
+	is_secret = no
+	is_basic = yes
+	cooldown = { years = 5 }
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 365
+	base_maximum_success = 90
+	minimum_success = 5
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		custom_tooltip = {
+			text = sot_p2_scheme_tier_3_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 3 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_persuade_target_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				save_temporary_scope_as = sot_school
+			}
+			scope:target = { sot_p2_persuadable_trigger = yes }
+		}
+		custom_tooltip = {
+			text = sot_p2_persuade_ban_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				save_temporary_scope_as = sot_school
+			}
+			scope:target = {
+				NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+			}
+		}
+	}
+
+	valid = {
+		is_imprisoned = no
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		scope:target = {
+			is_alive = yes
+			NOT = { any_held_title = { has_title_law = sot_school_elective_succession_law } }
+		}
+		any_held_title = {
+			has_title_law = sot_school_elective_succession_law
+			save_temporary_scope_as = sot_school
+		}
+		scope:target = {
+			NOT = { sot_p2_under_ban_trigger = { SCHOOL = scope:sot_school } }
+		}
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_learning_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 20
+		compare_modifier = {
+			desc = SCHEME_YOUR_LEARNING
+			value = scope:owner.learning
+			multiplier = 2
+		}
+		compare_modifier = {
+			desc = sot_p2_scheme_target_learning
+			value = scope:target.learning
+			multiplier = -1
+		}
+		opinion_modifier = {
+			desc = sot_p2_scheme_target_opinion
+			who = scope:target
+			opinion_target = scope:owner
+			max = 30
+			min = -30
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_p2_scheme_target_in_school
+			add = -20
+			scope:target = { sot_in_school_trigger = yes }
+		}
+		modifier = {
+			desc = sot_p2_scheme_code_open
+			add = 15
+			scope:owner = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:open
+				}
+			}
+		}
+		personal_scheme_base_success_chance_modifiers = yes
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = scheme_successful
+				value = yes
+			}
+		}
+		scope:owner = {
+			if = {
+				limit = { exists = scope:scheme_successful }
+				trigger_event = sot_p2.0300
+			}
+			else = {
+				trigger_event = sot_p2.0301
+			}
+		}
+	}
+
+	on_invalidated = {
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = {
+			save_scope_as = owner
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_persuade_scheme_invalidated_title
+				left_icon = scope:target
+				custom_tooltip = sot_p2_scheme_invalidated_tt
+			}
+		}
+	}
+}
+
+# 斥异端：对别派掌门；成功则对方三年收徒受挫并走一名门人，声望在一档时闭门
+sot_denounce_scheme = {
+	skill = learning
+	desc = sot_denounce_scheme_desc_general
+	success_desc = "SOT_DENOUNCE_SCHEME_SUCCESS_DESC"
+	icon = icon_scheme_slander
+	illustration = "gfx/interface/illustrations/event_scenes/tgp_temple_asia.dds"
+	category = political
+	target_type = character
+	is_secret = no
+	is_basic = yes
+	cooldown = { years = 5 }
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 240
+	base_maximum_success = 90
+	minimum_success = 5
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		custom_tooltip = {
+			text = sot_p2_scheme_tier_3_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 3 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_denounce_target_tt
+			scope:target = {
+				any_held_title = { has_title_law = sot_school_elective_succession_law }
+			}
+		}
+	}
+
+	valid = {
+		is_imprisoned = no
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		scope:target = {
+			is_alive = yes
+			any_held_title = { has_title_law = sot_school_elective_succession_law }
+		}
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_learning_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 15
+		compare_modifier = {
+			desc = SCHEME_YOUR_LEARNING
+			value = scope:owner.learning
+			multiplier = 2
+		}
+		compare_modifier = {
+			desc = sot_p2_scheme_target_learning
+			value = scope:target.learning
+			multiplier = -1.5
+		}
+		modifier = {
+			desc = sot_p2_scheme_code_debate
+			add = 15
+			scope:owner = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					var:sot_code ?= flag:debate
+				}
+			}
+		}
+		modifier = {
+			desc = sot_p2_scheme_target_heretical
+			add = 20
+			scope:target = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_rival_school
+				}
+			}
+			scope:owner = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_rival_school } }
+		}
+		political_scheme_base_chance_modifier = yes
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = scheme_successful
+				value = yes
+			}
+		}
+		scope:owner = {
+			if = {
+				limit = { exists = scope:scheme_successful }
+				trigger_event = sot_p2.0310
+			}
+			else = {
+				trigger_event = sot_p2.0312
+			}
+		}
+	}
+
+	on_invalidated = {
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = {
+			save_scope_as = owner
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_denounce_scheme_invalidated_title
+				left_icon = scope:target
+				custom_tooltip = sot_p2_scheme_invalidated_tt
+			}
+		}
+	}
+}
+
+# 进讲：对统治者，要求显学；成功则对方采纳本派信条，并在一段时间内看重本派
+sot_lecture_scheme = {
+	skill = learning
+	desc = sot_lecture_scheme_desc_general
+	success_desc = "SOT_LECTURE_SCHEME_SUCCESS_DESC"
+	icon = icon_scheme_study_scriptures
+	illustration = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
+	category = personal
+	target_type = character
+	is_secret = no
+	is_basic = yes
+	cooldown = { years = 10 }
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 365
+	base_maximum_success = 90
+	minimum_success = 5
+
+	allow = {
+		is_adult = yes
+		is_imprisoned = no
+		custom_tooltip = {
+			text = sot_p2_scheme_tier_4_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				sot_school_tier_trigger = { TIER = 4 }
+			}
+		}
+		custom_tooltip = {
+			text = sot_lecture_no_tenet_tt
+			any_held_title = {
+				has_title_law = sot_school_elective_succession_law
+				has_variable = sot_tenet
+			}
+		}
+		scope:target = {
+			is_landed = yes
+			is_adult = yes
+		}
+	}
+
+	valid = {
+		is_imprisoned = no
+		any_held_title = { has_title_law = sot_school_elective_succession_law }
+		scope:target = {
+			is_alive = yes
+			is_landed = yes
+		}
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_learning_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 20
+		compare_modifier = {
+			desc = SCHEME_YOUR_LEARNING
+			value = scope:owner.learning
+			multiplier = 2
+		}
+		opinion_modifier = {
+			desc = sot_p2_scheme_target_opinion
+			who = scope:target
+			opinion_target = scope:owner
+			max = 30
+			min = -30
+			multiplier = 0.5
+		}
+		modifier = {
+			desc = sot_p2_scheme_target_same_faith
+			add = 10
+			scope:target.faith = scope:owner.faith
+		}
+		modifier = {
+			desc = sot_p2_scheme_target_tenet_prohibited
+			add = -30
+			scope:owner = {
+				any_held_title = {
+					has_title_law = sot_school_elective_succession_law
+					save_temporary_scope_as = sot_school
+				}
+			}
+			scope:target = { sot_p2_tenet_prohibited_for_trigger = { SCHOOL = scope:sot_school } }
+		}
+		personal_scheme_base_success_chance_modifiers = yes
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = scheme_successful
+				value = yes
+			}
+		}
+		scope:owner = {
+			if = {
+				limit = { exists = scope:scheme_successful }
+				trigger_event = sot_p2.0320
+			}
+			else = {
+				trigger_event = sot_p2.0322
+			}
+		}
+	}
+
+	on_invalidated = {
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = {
+			save_scope_as = owner
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = sot_lecture_scheme_invalidated_title
+				left_icon = scope:target
+				custom_tooltip = sot_p2_scheme_invalidated_tt
+			}
+		}
+	}
+}

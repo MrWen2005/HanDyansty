@@ -1,0 +1,90 @@
+﻿# 承学修正：门人熏陶得到本派理论时获得，与十二个理论革新一一对应（人物作用域）
+
+# 儒
+
+sot_innovation_zhangju_bearer_modifier = {
+	icon = learning_positive
+	learning = 1
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+sot_innovation_guwen_bearer_modifier = {
+	icon = prestige_positive
+	learning = 1
+	monthly_prestige_gain_mult = 0.1
+}
+
+sot_innovation_tianren_bearer_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	clergy_opinion = 5
+}
+
+sot_innovation_mingjiao_bearer_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+	vassal_opinion = 5
+}
+
+# 道
+
+sot_innovation_guiwu_bearer_modifier = {
+	icon = learning_positive
+	learning = 1
+	stress_loss_mult = 0.1
+}
+
+sot_innovation_ziran_bearer_modifier = {
+	icon = stress_positive
+	stress_gain_mult = -0.1
+	diplomacy = 1
+}
+
+sot_innovation_jindan_bearer_modifier = {
+	icon = health_positive
+	health = 0.15
+	life_expectancy = 2
+}
+
+sot_innovation_fushui_bearer_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	negate_health_penalty_add = 0.1
+}
+
+# 佛
+
+sot_innovation_geyi_bearer_modifier = {
+	icon = social_positive
+	different_faith_opinion = 10
+	faith_conversion_piety_cost_mult = -0.15
+}
+
+sot_innovation_bore_bearer_modifier = {
+	icon = stress_positive
+	stress_gain_mult = -0.1
+	learning = 1
+}
+
+sot_innovation_chanshu_bearer_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	stress_loss_mult = 0.1
+}
+
+sot_innovation_nianfo_bearer_modifier = {
+	icon = social_positive
+	monthly_piety_gain_mult = 0.05
+	diplomacy = 1
+}
+
+sot_headmaster_modifier = {
+	icon = learning_positive
+	learning = 1
+	monthly_prestige = 0.2
+}
+
+sot_disciple_modifier = {
+	icon = learning_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.05
+}
