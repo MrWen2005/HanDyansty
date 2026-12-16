@@ -1,0 +1,125 @@
+﻿# 齐鲁风味：一项开发决议、两项教化决议（2026-12-15）
+# 点下后先进一则事件（events/zz_hd_qilu_fengsu_events.txt），得失由选项决定
+
+# 兴鱼盐织作之利：临淄、东莱、东海三处，每处限一次
+hd_qilu_yuyan_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/gdp_republic_trade_ships.dds" }
+	decision_group_type = realm
+	desc = hd_qilu_yuyan_decision_desc
+	selection_tooltip = hd_qilu_yuyan_decision_tooltip
+	confirm_text = hd_qilu_yuyan_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_qilu_yuyan_linzi_trigger = yes
+			hd_qilu_yuyan_any_hai_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 5 }
+
+	effect = {
+		custom_tooltip = hd_qilu_yuyan_decision_effect_tt
+		if = {
+			limit = { hd_qilu_yuyan_linzi_trigger = yes }
+			trigger_event = hd_qilu.2001
+		}
+		else = { trigger_event = hd_qilu.2002 }
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 祠八神：首府在临淄齐地或东莱海滨
+hd_qilu_bashen_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = religious
+	desc = hd_qilu_bashen_decision_desc
+	selection_tooltip = hd_qilu_bashen_decision_tooltip
+	confirm_text = hd_qilu_bashen_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_qilu_fw_linzi_trigger = yes
+			hd_qilu_fw_donglai_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = { gold = minor_gold_value }
+	cooldown = { years = 20 }
+
+	effect = {
+		custom_tooltip = hd_qilu_bashen_decision_effect_tt
+		trigger_event = hd_qilu.2011
+	}
+
+	ai_check_interval = 120
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 20
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 修夫子庙：190 年起，据鲁郡。只修庙置吏，不办祭祀大会，以别于阙里活动
+hd_qilu_fuzimiao_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	decision_group_type = religious
+	desc = hd_qilu_fuzimiao_decision_desc
+	selection_tooltip = hd_qilu_fuzimiao_decision_tooltip
+	confirm_text = hd_qilu_fuzimiao_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		current_year >= 190
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_lujun }
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 20 }
+
+	effect = {
+		custom_tooltip = hd_qilu_fuzimiao_decision_effect_tt
+		trigger_event = hd_qilu.2021
+	}
+
+	ai_check_interval = 120
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}

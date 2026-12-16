@@ -89,7 +89,10 @@ hd_lc_can_start_trigger = {
 hd_lc_blocked_by_history_trigger = {
 	hd_history_events_enabled_trigger = yes
 	OR = {
-		character:yuan_shao ?= this
+		AND = {
+			game_start_date = 190.1.1	# 2026-12-15：袁绍线（hdn_ys、hd4）只在 190 开局，160 局的袁绍照常走立储纷争
+			character:yuan_shao ?= this
+		}
 		AND = {
 			hdn_sw_eg_active_trigger = yes
 			global_var:hdn_sw_eg_lord ?= this

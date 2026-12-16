@@ -1,0 +1,107 @@
+﻿# 西北风味（河西与关陇）：三项决议、七则事件的条件（西北一，2026-12-15）
+# “据某郡”沿用 hd_dongbei_ju_jun_trigger（该郡过半法理县在我或我的封臣手里）；汉人与否沿用 hd_lz_is_han_culture_trigger
+
+############################################################
+# 筑候坞
+############################################################
+
+# Scope：郡头衔。已筑过候坞或已招羌守塞（一地一次：直接看县上的长期修正，不另设标记）
+hd_xibei_houwu_built_trigger = {
+	any_de_jure_county = {
+		OR = {
+			has_county_modifier = hd_xibei_houwu_modifier
+			has_county_modifier = hd_xibei_shousai_modifier
+		}
+	}
+}
+
+# Scope：角色。据 $DUCHY$ 郡，且该郡还没有筑过
+hd_xibei_houwu_place_trigger = {
+	hd_dongbei_ju_jun_trigger = { DUCHY = $DUCHY$ }
+	title:$DUCHY$ = { hd_xibei_houwu_built_trigger = no }
+}
+
+# Scope：角色。$DUCHY$ 郡近年遭过劫掠（原版劫掠修正，存 5 年）、正被攻占，或凉州局势处于边衅、相攻、胡人占优
+hd_xibei_houwu_trouble_trigger = {
+	OR = {
+		hd_lz_p3_phase_trigger = { PHASE = hd_lz_bianxin }
+		hd_lz_p3_phase_trigger = { PHASE = hd_lz_xianggong }
+		hd_lz_p3_phase_trigger = { PHASE = hd_lz_hu_advantage }
+		title:$DUCHY$ = {
+			any_de_jure_county = {
+				any_county_province = {
+					OR = {
+						has_province_modifier = recently_looted_modifier
+						is_occupied = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+# Scope：角色。此刻就能在 $DUCHY$ 郡动工
+hd_xibei_houwu_ready_trigger = {
+	hd_xibei_houwu_place_trigger = { DUCHY = $DUCHY$ }
+	hd_xibei_houwu_trouble_trigger = { DUCHY = $DUCHY$ }
+}
+
+############################################################
+# 教作耧犁
+############################################################
+
+# Scope：角色。据 $DUCHY$ 郡，且该郡还没有教过
+hd_xibei_louli_place_trigger = {
+	hd_dongbei_ju_jun_trigger = { DUCHY = $DUCHY$ }
+	title:$DUCHY$ = {
+		NOT = {
+			any_de_jure_county = { has_county_modifier = hd_xibei_louli_modifier }
+		}
+	}
+}
+
+############################################################
+# 河西
+############################################################
+
+# Scope：县。法理属河西诸郡（与 hd_xibei_fw_hexi_trigger 同一范围）
+hd_xibei_hexi_county_trigger = {
+	OR = {
+		duchy ?= title:d_wuwei
+		duchy ?= title:d_wuwei_liangzhou
+		duchy ?= title:d_zhangye
+		duchy ?= title:d_xihai
+		duchy ?= title:d_jiuquan
+		duchy ?= title:d_yumen
+		duchy ?= title:d_dunhuang
+		duchy ?= title:d_dunhuang_hexi
+	}
+}
+
+# Scope：角色。首府在武威、张掖、酒泉、敦煌四郡（冥泽汉时属敦煌）
+hd_xibei_hexi_sijun_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuwei }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhangye }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiuquan }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunhuang_hexi }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunhuang }
+	}
+}
+
+# 不读作用域。中原正有战乱：司隶、豫州、兖州、冀州合计至少 10 县的持有人在交战
+hd_xibei_zhongyuan_at_war_trigger = {
+	hd_xibei_zhongyuan_war_counties_value >= 10
+}
+
+# Scope：县。可分置侨郡：法理在河西、不是 $OWNER$ 的首府、还不是河西文化
+hd_xibei_qiaojun_county_trigger = {
+	hd_xibei_hexi_county_trigger = yes
+	NOT = { culture = culture:liangzhou }
+	NOT = { this = $OWNER$.capital_county }
+}
+
+# Scope：县；须先存 scope:hd_xibei_lord。县民与该领主不同文化
+hd_xibei_county_foreign_trigger = {
+	NOT = { culture = scope:hd_xibei_lord.culture }
+}

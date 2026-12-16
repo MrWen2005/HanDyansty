@@ -1,0 +1,137 @@
+﻿# 两淮风味：地区与年代之外的共用条件（2026-12-15）
+# 三小区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；与南方、中原、齐鲁各小区不重叠
+# 策划书没有分配的两郡：蕲春 d_qichun 归淮南小区（boki 2026-12-15 定），章陵 d_anlu 归中原篇南阳小区
+
+# Scope：角色。首府在彭沛谯（28 县）
+hd_lianghuai_fw_pengpei_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_pencheng } # 彭城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_peiguo } # 沛
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_qiaojun } # 谯
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_linhuan } # 临涣
+	}
+}
+
+# Scope：角色。首府在淮泗广陵（37 县）
+hd_lianghuai_fw_huaisi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiapei } # 下邳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_huaiyin } # 淮阴
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guangling } # 广陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_huainan_yuzhou } # 淮北
+	}
+}
+
+# Scope：角色。首府在淮南（47 县）
+hd_lianghuai_fw_huainan_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_anfeng } # 寿春
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_huainan } # 淮南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_luan } # 六安
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lujiang } # 庐江
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guangling_yangzhou } # 九江（键名广陵，实为九江）
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhongli } # 钟离
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_liyang } # 历阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yiyang } # 弋阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_qichun } # 蕲春
+	}
+}
+
+# Scope：角色。首府在两淮（三小区之并）
+hd_lianghuai_fw_all_trigger = {
+	OR = {
+		hd_lianghuai_fw_pengpei_trigger = yes
+		hd_lianghuai_fw_huaisi_trigger = yes
+		hd_lianghuai_fw_huainan_trigger = yes
+	}
+}
+
+# Scope：角色。正与邻国（疆土相接或隔水相望）交战。我是封臣时，看我最高领主的战争
+hd_lianghuai_fw_linguo_war_trigger = {
+	save_temporary_scope_as = hd_lianghuai_wo
+	any_neighboring_and_across_water_top_liege_realm_owner = {
+		OR = {
+			is_at_war_with = scope:hd_lianghuai_wo
+			is_at_war_with = scope:hd_lianghuai_wo.top_liege
+		}
+	}
+}
+
+# Scope：角色。刚打了败仗：一年内亲自领兵战败，或一年内主持的战争失败（都读原版人物记忆）
+hd_lianghuai_fw_zhanbai_trigger = {
+	OR = {
+		hd_lianghuai_fw_qinzhan_bai_trigger = yes
+		any_memory = {
+			has_memory_type = war_lost
+			memory_age_years < 1
+		}
+	}
+}
+hd_lianghuai_fw_qinzhan_bai_trigger = {
+	any_memory = {
+		has_memory_type = battle_lost_memory
+		memory_age_years < 1
+	}
+}
+
+# ===== 决议 =====
+# “在我治下”用 hd_dongbei_county_in_realm_trigger / hd_dongbei_ju_jun_trigger（zz_hd_dongbei_fengsu_triggers.txt，通用写法）
+# 陂塘修没修过、合肥造没造过都直接看县修正，不另记标记
+
+# Scope：角色。可修芍陂：据有寿春县，芍陂未修
+hd_lianghuai_shaobei_ok_trigger = {
+	hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_1961 }
+	title:c_uuii_p_1961 = {
+		NOR = {
+			has_county_modifier = hd_lianghuai_shaobei_keshi_modifier
+			has_county_modifier = hd_lianghuai_shaobei_modifier
+		}
+	}
+}
+
+# Scope：角色。190 年起据有沛郡，郑陂县也在治下
+hd_lianghuai_peijun_trigger = {
+	current_year >= 190
+	hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_2396 }
+	hd_dongbei_ju_jun_trigger = { DUCHY = d_peiguo }
+}
+
+# Scope：角色。可开郑陂
+hd_lianghuai_zhengbei_ok_trigger = {
+	hd_lianghuai_peijun_trigger = yes
+	title:c_uuii_p_2396 = { NOT = { has_county_modifier = hd_lianghuai_zhengbei_modifier } }
+}
+
+# Scope：角色。可分兵且田且守：两地都有，寿春目前没有屯守
+hd_lianghuai_tianshou_ok_trigger = {
+	hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_1961 }
+	hd_lianghuai_peijun_trigger = yes
+	title:c_uuii_p_1961 = {
+		NOR = {
+			has_county_modifier = hd_lianghuai_tianshou_modifier
+			has_county_modifier = hd_dc_exp_tuntian_modifier
+		}
+	}
+}
+
+# Scope：角色。大河南北有战事（兖、冀、青、司隶、并）
+hd_lianghuai_beifang_war_trigger = {
+	OR = {
+		hd_lianghuai_region_war_trigger = { REGION = uuii_han_yanzhou_region }
+		hd_lianghuai_region_war_trigger = { REGION = uuii_han_sili_region }
+		hd_lianghuai_region_war_trigger = { REGION = uuii_han_jizhou_region }
+		hd_lianghuai_region_war_trigger = { REGION = uuii_han_qingzhou_region }
+		hd_lianghuai_region_war_trigger = { REGION = uuii_han_bingzhou_region }
+	}
+}
+hd_lianghuai_region_war_trigger = {
+	any_county_in_region = {
+		region = $REGION$
+		holder ?= {
+			OR = {
+				is_at_war = yes
+				top_liege = { is_at_war = yes }
+			}
+		}
+	}
+}

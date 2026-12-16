@@ -1,0 +1,615 @@
+﻿# 2026-12-15 南方风味第三期：五月竞渡（activity_hd_nanfeng_jingdu）事件。
+# 3001–3008 随机事件（各阶段事件池抽一则）；3101–3104 四阶段核心检定（隐藏，玩家收到提示）；3190 结算。
+#
+# 阶段 → 事件 → 420 年前能否触发
+#   备舟 hd_nanfeng_jingdu_prepare : 3001 争舟位（全年代；420 前写迎神船的先后）、3002 采药人（420 起）
+#   迎神 hd_nanfeng_jingdu_welcome : 3003 巫者索祭（全年代）、3004 彩丝辟兵（420 起）
+#   竞渡 hd_nanfeng_jingdu_race    : 3005 舟覆救人（全年代；420 前写迎神船被潮打翻）、3007 州将观渡（全年代，需要在场的州将；420 前写观水嬉）
+#   散会 hd_nanfeng_jingdu_disperse: 3006 两乡斗殴（全年代）、3008 胜者请赏（420 起）
+# 420 年前每个阶段至少有一则无额外条件的事件（3001、3003、3005、3006）。
+# 不写端午吃粽子（《荆楚岁时记》记食粽在夏至）。
+
+namespace = hd_nanfeng
+
+############################################################
+# 3001 争舟位（备舟）
+############################################################
+hd_nanfeng.3001 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3001.t
+			}
+			desc = hd_nanfeng.3001.t_early
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3001.desc
+			}
+			desc = hd_nanfeng.3001.desc_early
+		}
+	}
+	theme = festival_activity
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = thinking }
+
+	trigger = {
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_prepare }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3001.a
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_nanfeng.3001.b
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = generous }
+			modifier = { add = -5 has_trait = greedy }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3001.c
+		trigger = { has_trait = just }
+		trait = just
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 has_trait = just }
+		}
+	}
+}
+
+############################################################
+# 3002 采药人（备舟，420 起）
+############################################################
+hd_nanfeng.3002 = {
+	type = activity_event
+	title = hd_nanfeng.3002.t
+	desc = hd_nanfeng.3002.desc
+	theme = festival_activity
+	override_background = { reference = tgp_rice_fields }
+	left_portrait = { character = root animation = thinking }
+
+	trigger = {
+		hd_nanfeng_jingdu_late_trigger = yes
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_prepare }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3002.a
+		custom_tooltip = hd_nanfeng.3002.src
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		add_stress = minor_stress_loss
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_nanfeng.3002.b
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+}
+
+############################################################
+# 3003 巫者索祭（迎神）
+############################################################
+hd_nanfeng.3003 = {
+	type = activity_event
+	title = hd_nanfeng.3003.t
+	desc = hd_nanfeng.3003.desc
+	theme = festival_activity
+	override_background = { reference = tgp_temple_asia }
+	left_portrait = { character = root animation = thinking }
+
+	trigger = {
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_welcome }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3003.a
+		custom_tooltip = hd_nanfeng.3003.src
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = zealous }
+			modifier = { add = -5 has_trait = greedy }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3003.b
+		hd_nanfeng_jingdu_score_down_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = cynical }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3003.c
+		trigger = { has_trait = zealous }
+		trait = zealous
+		add_piety = minor_piety_gain
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 has_trait = zealous }
+		}
+	}
+}
+
+############################################################
+# 3004 彩丝辟兵（迎神，420 起）
+############################################################
+hd_nanfeng.3004 = {
+	type = activity_event
+	title = hd_nanfeng.3004.t
+	desc = hd_nanfeng.3004.desc
+	theme = festival_activity
+	override_background = { reference = tgp_chinese_city }
+	left_portrait = { character = root animation = happiness }
+
+	trigger = {
+		hd_nanfeng_jingdu_late_trigger = yes
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_welcome }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3004.a
+		custom_tooltip = hd_nanfeng.3004.src
+		add_stress = minor_stress_loss
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_nanfeng.3004.b
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = generous }
+		}
+	}
+}
+
+############################################################
+# 3005 舟覆救人（竞渡；420 年前写迎神船被潮打翻）
+############################################################
+hd_nanfeng.3005 = {
+	type = activity_event
+	title = hd_nanfeng.3005.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3005.desc
+			}
+			desc = hd_nanfeng.3005.desc_early
+		}
+	}
+	theme = festival_activity
+	override_background = { reference = tgp_overflowing_river }
+	left_portrait = { character = root animation = shock }
+
+	trigger = {
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_race }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3005.a
+		if = {
+			limit = { hd_nanfeng_jingdu_late_trigger = yes }
+			custom_tooltip = hd_nanfeng.3005.src
+		}
+		else = {
+			custom_tooltip = hd_nanfeng.3005.src_early
+		}
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = compassionate }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3005.b
+		hd_nanfeng_jingdu_score_down_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 5
+			modifier = { add = 10 has_trait = callous }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3005.c
+		trigger = { has_trait = brave }
+		trait = brave
+		add_prestige = medium_prestige_gain
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 has_trait = brave }
+		}
+	}
+}
+
+############################################################
+# 3006 两乡斗殴（散会）
+############################################################
+hd_nanfeng.3006 = {
+	type = activity_event
+	title = hd_nanfeng.3006.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3006.desc
+			}
+			desc = hd_nanfeng.3006.desc_early
+		}
+	}
+	theme = festival_activity
+	override_background = { reference = tgp_village_sea }
+	left_portrait = { character = root animation = anger }
+
+	trigger = {
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_disperse }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3006.a
+		capital_county = { change_county_control = 5 }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = wrathful }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3006.b
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = calm }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3006.c
+		capital_county = { change_county_control = -5 }
+		ai_chance = {
+			base = 5
+			modifier = { add = 10 has_trait = lazy }
+		}
+	}
+}
+
+############################################################
+# 3007 州将观渡（竞渡；需要在场的领主或位高于主办者的统治者；420 年前写观水嬉）
+############################################################
+hd_nanfeng.3007 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3007.t
+			}
+			desc = hd_nanfeng.3007.t_early
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3007.desc
+			}
+			desc = hd_nanfeng.3007.desc_early
+		}
+	}
+	theme = festival_activity
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = personality_honorable }
+	right_portrait = { character = scope:hd_nanfeng_jingdu_zhoujiang animation = admiration }
+
+	trigger = {
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_race }
+		involved_activity = {
+			any_attending_character = { hd_nanfeng_jingdu_ev_zhoujiang_trigger = yes }
+		}
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+		scope:activity = {
+			random_attending_character = {
+				limit = { hd_nanfeng_jingdu_ev_zhoujiang_trigger = yes }
+				weight = {
+					base = 1
+					modifier = {
+						add = 10
+						root.liege ?= this
+					}
+				}
+				save_scope_as = hd_nanfeng_jingdu_zhoujiang
+			}
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.3007.a
+		if = {
+			limit = { hd_nanfeng_jingdu_late_trigger = yes }
+			custom_tooltip = hd_nanfeng.3007.src
+		}
+		scope:hd_nanfeng_jingdu_zhoujiang = {
+			add_opinion = { target = root modifier = hd_nanfeng_jingdu_opinion opinion = 10 }
+		}
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_nanfeng.3007.b
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = arrogant }
+		}
+	}
+}
+
+############################################################
+# 3008 胜者请赏（散会，420 起）
+############################################################
+hd_nanfeng.3008 = {
+	type = activity_event
+	title = hd_nanfeng.3008.t
+	desc = hd_nanfeng.3008.desc
+	theme = festival_activity
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = happiness }
+
+	trigger = {
+		hd_nanfeng_jingdu_late_trigger = yes
+		hd_nanfeng_jingdu_event_trigger = { PHASE = hd_nanfeng_jingdu_disperse }
+	}
+
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3008.a
+		remove_treasury_or_gold = minor_treasury_or_gold_value
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 10 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_trait = generous }
+		}
+	}
+	option = {
+		name = hd_nanfeng.3008.b
+		hd_nanfeng_jingdu_score_up_effect = { VALUE = 5 }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_nanfeng.3008.c
+		hd_nanfeng_jingdu_score_down_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 5
+			modifier = { add = 10 has_trait = greedy }
+		}
+	}
+}
+
+############################################################
+# 3101–3104 核心检定（隐藏）
+############################################################
+# 3101 备舟：主办者管理
+hd_nanfeng.3101 = {
+	hidden = yes
+	trigger = { hd_nanfeng_jingdu_core_valid_trigger = { CORE = prepare } }
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+		hd_nanfeng_jingdu_core_effect = { SKILL = stewardship CORE = prepare }
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_nanfeng.3101.t
+				desc = hd_nanfeng.3101.desc
+				left_icon = root
+			}
+		}
+	}
+}
+
+# 3102 迎神：主办者学识；提示按所祭之神分写
+hd_nanfeng.3102 = {
+	hidden = yes
+	trigger = { hd_nanfeng_jingdu_core_valid_trigger = { CORE = welcome } }
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+		hd_nanfeng_jingdu_core_effect = { SKILL = learning CORE = welcome }
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_nanfeng.3102.t
+				desc = {
+					first_valid = {
+						triggered_desc = {
+							trigger = { scope:activity = { hd_nanfeng_jingdu_activity_god_trigger = { GOD = quyuan } } }
+							desc = hd_nanfeng.3102.desc_quyuan
+						}
+						triggered_desc = {
+							trigger = { scope:activity = { hd_nanfeng_jingdu_activity_god_trigger = { GOD = wuzixu } } }
+							desc = hd_nanfeng.3102.desc_wuzixu
+						}
+						desc = hd_nanfeng.3102.desc_goujian
+					}
+				}
+				left_icon = root
+			}
+		}
+	}
+}
+
+# 3103 竞渡／水嬉：主办者外交
+hd_nanfeng.3103 = {
+	hidden = yes
+	trigger = { hd_nanfeng_jingdu_core_valid_trigger = { CORE = race } }
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+		hd_nanfeng_jingdu_core_effect = { SKILL = diplomacy CORE = race }
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = {
+					first_valid = {
+						triggered_desc = {
+							trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+							desc = hd_nanfeng.3103.t
+						}
+						desc = hd_nanfeng.3103.t_early
+					}
+				}
+				desc = {
+					first_valid = {
+						triggered_desc = {
+							trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+							desc = hd_nanfeng.3103.desc
+						}
+						desc = hd_nanfeng.3103.desc_early
+					}
+				}
+				left_icon = root
+			}
+		}
+	}
+}
+
+# 3104 散会：固定 +5
+hd_nanfeng.3104 = {
+	hidden = yes
+	trigger = { hd_nanfeng_jingdu_core_valid_trigger = { CORE = disperse } }
+	immediate = {
+		hd_nanfeng_jingdu_event_setup_effect = yes
+		save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 5 }
+		hd_nanfeng_jingdu_score_change_effect = { VALUE = 5 }
+		scope:activity = { set_variable = { name = hd_nanfeng_jingdu_core_disperse_done value = 1 } }
+		save_scope_value_as = { name = hd_nanfeng_jingdu_total value = scope:activity.var:hd_nanfeng_jingdu_success }
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_nanfeng.3104.t
+				desc = hd_nanfeng.3104.desc
+				left_icon = root
+			}
+		}
+	}
+}
+
+############################################################
+# 3190 结算（on_complete 触发，只执行一次）并清理
+############################################################
+hd_nanfeng.3190 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_jingdu_late_trigger = yes }
+				desc = hd_nanfeng.3190.t
+			}
+			desc = hd_nanfeng.3190.t_early
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_nanfeng_jingdu_tier ?= 3 }
+				desc = hd_nanfeng.3190.desc_great
+			}
+			triggered_desc = {
+				trigger = { scope:hd_nanfeng_jingdu_tier ?= 2 }
+				desc = hd_nanfeng.3190.desc_success
+			}
+			desc = hd_nanfeng.3190.desc_ordinary
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_nanfeng_jingdu_local ?= flag:foreign }
+				desc = hd_nanfeng.3190.desc_foreign
+			}
+			desc = hd_nanfeng.3190.desc_local
+		}
+	}
+	theme = festival_activity
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = personality_honorable }
+
+	trigger = {
+		exists = scope:activity
+		scope:activity = { NOT = { has_variable = hd_nanfeng_jingdu_settled } }
+	}
+
+	immediate = {
+		scope:activity = { activity_host = { save_scope_as = host } }
+		hd_nanfeng_jingdu_settle_effect = yes
+		hd_nanfeng_jingdu_cleanup_effect = yes
+	}
+
+	option = {
+		name = hd_nanfeng.3190.a
+		if = {
+			limit = { scope:hd_nanfeng_jingdu_tier ?= 3 }
+			custom_tooltip = hd_nanfeng.3190.tt_3
+		}
+		else_if = {
+			limit = { scope:hd_nanfeng_jingdu_tier ?= 2 }
+			custom_tooltip = hd_nanfeng.3190.tt_2
+		}
+		else = {
+			custom_tooltip = hd_nanfeng.3190.tt_1
+		}
+		if = {
+			limit = { scope:hd_nanfeng_jingdu_local ?= flag:foreign }
+			custom_tooltip = hd_nanfeng.3190.tt_half
+		}
+	}
+}

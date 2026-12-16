@@ -1,0 +1,131 @@
+﻿# 东北风味第二期：风物事件县修正（加在首府县，5 年）（2026-12-15）
+
+hd_dongbei_minxin_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_dongbei_yuanyan_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+}
+
+hd_dongbei_fajin_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.5
+	popular_opinion_add = -5
+}
+
+hd_dongbei_yueshu_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.5
+}
+
+hd_dongbei_zangxia_modifier = {
+	icon = martial_positive
+	levy_size = 0.05
+	popular_opinion_add = 5
+}
+
+hd_dongbei_zhengding_modifier = {
+	icon = martial_negative
+	levy_size = 0.1
+	popular_opinion_add = -10
+}
+
+hd_dongbei_congjun_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+}
+
+hd_dongbei_zaoli_guan_modifier = {
+	icon = stewardship_mixed
+	woodland_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+hd_dongbei_zaoli_min_modifier = {
+	icon = county_modifier_prosperity_positive
+	popular_opinion_add = 5
+	prosperity_growth_factor = 0.1
+}
+
+hd_dongbei_haoqiang_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+hd_dongbei_congsu_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	agricultural_tax_mult = 0.05
+}
+
+hd_dongbei_congli_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+hd_dongbei_longxiang_modifier = {
+	icon = county_modifier_prosperity_positive
+	popular_opinion_add = 5
+	prosperity_growth_factor = 0.1
+}
+
+hd_dongbei_zhushang_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.5
+	commerce_tax_mult = -0.1
+}
+
+hd_dongbei_shichang_modifier = {
+	icon = economy_positive
+	commerce_tax_mult = 0.1
+}
+
+hd_dongbei_kaicang_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+hd_dongbei_guancang_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.05
+	levy_size = 0.05
+	popular_opinion_add = -5
+}
+
+hd_dongbei_fujing_modifier = {
+	icon = county_modifier_prosperity_positive
+	popular_opinion_add = 5
+	prosperity_growth_factor = 0.1
+}
+
+hd_dongbei_shanjie_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.3
+	woodland_tax_mult = 0.1
+}
+
+hd_dongbei_fanghai_modifier = {
+	icon = county_modifier_prosperity_positive
+	maritime_tax_mult = 0.1
+}
+
+hd_dongbei_tanlu_modifier = {
+	icon = compass_positive
+	commerce_tax_mult = 0.05
+	prosperity_growth_factor = 0.05
+}
+
+hd_dongbei_xiyu_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = -5
+}
+
+hd_dongbei_yuli_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+}

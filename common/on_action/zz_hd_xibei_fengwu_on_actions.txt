@@ -1,0 +1,33 @@
+﻿# 西北风味：风物事件池（西北一，2026-12-15）
+# 共用低频入口下的无空项池，见 common/on_action/zz_hd_fengwu_shared_on_actions.txt：
+#   hd_fengwu_yearly_player（冷却与 5%）→ 南方池 → 西南池 → hd_dongbei_fengwu_pool → 本池 → hd_zhongyuan_fengwu_pool → 两淮池 → 齐鲁池 → hd_fengwu_repeat
+# 都是分区事件，权重一律 200；三条线轮流由各事件的 weight_multiplier 处理。1001–1007 在 events/zz_hd_xibei_hexi_events.txt，1008–1018 由“西北二”写
+
+hd_xibei_fengwu_pool = {
+	random_events = {
+		200 = hd_xibei.1001 # 河西·市上欺胡（冲突）
+		200 = hd_xibei.1002 # 关中·两种话（交流）
+		200 = hd_xibei.1003 # 河西·画砖（交流）
+		200 = hd_xibei.1004 # 陇右·还金归马（友谊）
+		200 = hd_xibei.1005 # 河西·粟特家书（友谊）
+		200 = hd_xibei.1006 # 河西·给过所（友谊）
+		200 = hd_xibei.1007 # 河西·置侨郡（友谊）
+		200 = hd_xibei.1008 # 陇右·役羌（冲突）
+		200 = hd_xibei.1009 # 青海·夜半抢亲（冲突）
+		200 = hd_xibei.1010 # 西域北道·千斛酒（交流）
+		200 = hd_xibei.1011 # 河湟·缚刀医病（友谊）
+		200 = hd_xibei.1012 # 青海·阿干之歌（友谊）
+		200 = hd_xibei.1013 # 青海·折箭为约（友谊）
+		200 = hd_xibei.1014 # 西域南道·胡医之疑（冲突）
+		200 = hd_xibei.1015 # 西域北道·隐谷藏马（冲突）
+		200 = hd_xibei.1016 # 西域南道·天何可期（交流）
+		200 = hd_xibei.1017 # 天山以北·悦般幻人（交流）
+		200 = hd_xibei.1018 # 天山以北·王后的粮（友谊）
+		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
+		200 = hd_hanfl.2004 # 关中·郑白渠争水
+		200 = hd_hanfl.2005 # 河西·烽燧一夜
+		200 = hd_hanfl.2006 # 河西·悬泉置
+		200 = hd_hanfl.2008 # 凉州·凉州三明
+	}
+	fallback = hd_zhongyuan_fengwu_pool
+}

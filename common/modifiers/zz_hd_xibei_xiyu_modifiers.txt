@@ -1,0 +1,132 @@
+﻿# 西北风味（河湟、青海、西域、天山）：修正（西北二，2026-12-15）。yizhang、zhejian、lianhao 为角色修正，其余为县修正
+
+# 屯到两河之间（长期）。役羌权重、“一地一次”都读它
+hd_xibei_xiyu_lianghe_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.2
+	agricultural_tax_mult = 0.1
+}
+
+# 屯田移还湟中（长期）
+hd_xibei_xiyu_huangzhong_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+	agricultural_tax_mult = 0.05
+}
+
+# 水舂（长期）
+hd_xibei_xiyu_shuichong_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+	supply_limit_mult = 0.1
+}
+
+# 给值雇羌户，10 年
+hd_xibei_xiyu_guyi_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = 5
+}
+
+# 征发浚渠，3 年
+hd_xibei_xiyu_zhengfa_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+# 义从归附，20 年。缚刀医病权重读它
+hd_xibei_xiyu_guifu_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	levy_size = 0.05
+}
+
+# 只给盐粮，5 年
+hd_xibei_xiyu_yanliang_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+# 钟鼓之仪，5 年：旧俗不喜
+hd_xibei_xiyu_zhonggu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+}
+
+# 汉地医历，10 年
+hd_xibei_xiyu_yili_modifier = {
+	icon = health_positive
+	epidemic_resistance = 5
+	agricultural_tax_mult = 0.05
+}
+
+# 行像之盛，10 年
+hd_xibei_xiyu_xingxiang_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+}
+
+# 四方僧房，10 年
+hd_xibei_xiyu_sengfang_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	commerce_tax_mult = 0.05
+}
+
+# 角色修正：译长在廷，10 年
+hd_xibei_xiyu_yizhang_modifier = {
+	icon = diplomacy_positive
+	diplomacy = 1
+	different_culture_opinion = 5
+}
+
+# 以下为事件修正，5 年
+# 角色修正：折箭之训
+hd_xibei_xiyu_zhejian_modifier = {
+	icon = family_positive
+	dynasty_house_opinion = 5
+	enemy_hostile_scheme_success_chance_add = -5
+}
+
+# 角色修正：诸部连好
+hd_xibei_xiyu_lianhao_modifier = {
+	icon = diplomacy_positive
+	vassal_opinion = 3
+}
+
+hd_xibei_xiyu_anmin_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_xibei_xiyu_yuanyan_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+}
+
+hd_xibei_xiyu_jiufa_modifier = {
+	icon = economy_positive
+	commerce_tax_mult = 0.1
+}
+
+hd_xibei_xiyu_yiyao_modifier = {
+	icon = health_positive
+	epidemic_resistance = 5
+}
+
+hd_xibei_xiyu_xueshui_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+}
+
+hd_xibei_xiyu_zhengbei_modifier = {
+	icon = martial_positive
+	levy_size = 0.05
+	garrison_size = 0.05
+}
+
+hd_xibei_xiyu_chengliang_modifier = {
+	icon = food_positive
+	garrison_size = 0.15
+	supply_limit_mult = 0.1
+}

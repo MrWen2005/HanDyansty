@@ -60,6 +60,7 @@ dynastic_cycle = {
 			}
 		}
 		# 天朝循环大修·朋党：年度归组与各朝廷结算（分散到 60 天内）
+		hd_shizu_refresh_effect = yes	# 2026-12-15：先刷新世族标记，再重判归组
 		hd_party_yearly_effect = yes
 		
 		title:h_china.holder ?= {
@@ -135,7 +136,7 @@ dynastic_cycle = {
 	##################################################
 	# 天朝循环大修·朋党：参与者组改为"身份"。排列顺序即归属优先级（引擎取第一个满足的组）：
 	# 天子 > 四夷 > 诸侯 > 宦官 > 外戚 > 世族 > 武勋 > 寒门（兜底）
-	# 2026-12-04 朋党拆分（家族四机制深化 C 期）：世族排到武勋之前；世族/武勋/寒门全族随族长（hd_party_class_*_trigger），
+	# 2026-12-04 朋党拆分（家族四机制深化 C 期）：世族排到武勋之前；世族/武勋/寒门全族随族长（hd_party_is_shizu_trigger、hd_party_class_wuxun_trigger），
 	# 宦官按个人、外戚按后族；旗标 movement_member 每年由 hd_party_regroup_court_effect 重判，不再粘住。
 	# on_join 改调 hd_party_set_leader_and_power_effect（去掉原版「门生跟随举主入组」）
 	# 保留原版组 key 与 movement_member 旗标以兼容既有代码：
@@ -318,7 +319,7 @@ dynastic_cycle = {
 							top_participant_group:dynastic_cycle.var:movement_leader ?= root
 						}
 					}
-					hd_party_class_shizu_trigger = yes	# 2026-12-04：门第随族长
+					hd_party_is_shizu_trigger = yes	# 2026-12-15：一律按族长判
 				}
 				trigger_else = {
 					var:movement_member ?= flag:conservative

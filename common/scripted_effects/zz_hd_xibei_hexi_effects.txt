@@ -1,0 +1,190 @@
+﻿# 西北风味（河西与关陇）：三项决议、七则事件的效果（西北一，2026-12-15）
+
+# Scope：角色。我的文化与 $CULTURE$ 的接受度增减 $VALUE$；同一文化则什么也不做
+hd_xibei_acceptance_effect = {
+	if = {
+		limit = {
+			exists = $CULTURE$
+			NOT = { culture = $CULTURE$ }
+		}
+		culture = {
+			change_cultural_acceptance = {
+				target = $CULTURE$
+				value = $VALUE$
+				desc = hd_xibei_acceptance_desc
+			}
+		}
+	}
+}
+
+############################################################
+# 筑候坞
+############################################################
+
+# Scope：角色。定下动工的郡 scope:hd_xibei_houwu_duchy（冯翊在先），以及归我或我封臣所有的三个临边县（名单 hd_xibei_houwu_counties）
+hd_xibei_houwu_pick_effect = {
+	save_scope_as = hd_xibei_lord
+	if = {
+		limit = { hd_xibei_houwu_ready_trigger = { DUCHY = d_fengyi } }
+		title:d_fengyi = { save_scope_as = hd_xibei_houwu_duchy }
+	}
+	else = {
+		title:d_beidi = { save_scope_as = hd_xibei_houwu_duchy }
+	}
+	scope:hd_xibei_houwu_duchy = {
+		ordered_de_jure_county = {
+			limit = {
+				holder ?= {
+					OR = {
+						this = scope:hd_xibei_lord
+						is_vassal_or_below_of = scope:hd_xibei_lord
+					}
+				}
+			}
+			order_by = hd_xibei_houwu_county_value
+			max = 3
+			check_range_bounds = no
+			add_to_list = hd_xibei_houwu_counties
+		}
+	}
+	# 羌豪：本郡非汉人的县之主；没有则取凉州局势现任胡人领袖。只用来给局势诱因指明胡方
+	scope:hd_xibei_houwu_duchy = {
+		random_de_jure_county = {
+			limit = {
+				holder ?= {
+					NOT = { this = scope:hd_xibei_lord }
+					hd_lz_is_han_culture_trigger = no
+				}
+			}
+			holder = { save_scope_as = hd_xibei_houwu_hu }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_xibei_houwu_hu } }
+		situation:hd_lz_liangzhou ?= {
+			var:hd_lz_hu_leader_char ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						NOT = { this = scope:hd_xibei_lord }
+					}
+					save_scope_as = hd_xibei_houwu_hu
+				}
+			}
+		}
+	}
+}
+
+# Scope：角色。把 $KEY$ 回传凉州局势：诱因与接受度都只由局势接口结算一次；局势已结束时接口静默跳过。我不是汉人时不算胡汉之事，不回传
+hd_xibei_houwu_catalyst_effect = {
+	if = {
+		limit = { hd_lz_is_han_culture_trigger = yes }
+		hd_lz_fire_catalyst_effect = { KEY = $KEY$ HAN = root HU = scope:hd_xibei_houwu_hu }
+	}
+}
+
+############################################################
+# 教作耧犁
+############################################################
+
+# Scope：角色。定下郡 scope:hd_xibei_louli_duchy（敦煌在先）、两县（名单 hd_xibei_louli_counties）、郡中与我异俗的一种文化 scope:hd_xibei_louli_culture
+hd_xibei_louli_pick_effect = {
+	save_scope_as = hd_xibei_lord
+	if = {
+		limit = { hd_xibei_louli_place_trigger = { DUCHY = d_dunhuang_hexi } }
+		title:d_dunhuang_hexi = { save_scope_as = hd_xibei_louli_duchy }
+	}
+	else = {
+		title:d_jiuquan = { save_scope_as = hd_xibei_louli_duchy }
+	}
+	scope:hd_xibei_louli_duchy = {
+		ordered_de_jure_county = {
+			limit = {
+				holder ?= {
+					OR = {
+						this = scope:hd_xibei_lord
+						is_vassal_or_below_of = scope:hd_xibei_lord
+					}
+				}
+			}
+			order_by = hd_xibei_louli_county_value
+			max = 2
+			check_range_bounds = no
+			add_to_list = hd_xibei_louli_counties
+		}
+		random_de_jure_county = {
+			limit = { hd_xibei_county_foreign_trigger = yes }
+			culture = { save_scope_as = hd_xibei_louli_culture }
+		}
+	}
+}
+
+############################################################
+# 复行五铢
+############################################################
+
+# Scope：角色。境内河西各县加 $MOD$，10 年
+hd_xibei_wuzhu_counties_effect = {
+	every_sub_realm_county = {
+		custom = hd_xibei_every_hexi_county_tt
+		limit = { hd_xibei_hexi_county_trigger = yes }
+		add_county_modifier = { modifier = $MOD$ years = 10 }
+	}
+}
+
+############################################################
+# 事件
+############################################################
+
+# Scope：角色。找一位与市上胡商为难的豪右（强大封臣，没有则不存）
+hd_xibei_find_haoyou_effect = {
+	random_powerful_vassal = {
+		limit = { is_ai = yes }
+		save_scope_as = hd_xibei_haoyou
+	}
+}
+
+# Scope：角色。首府所在郡与我异俗的一种文化存为 scope:hd_xibei_lin_culture
+hd_xibei_find_neighbor_culture_effect = {
+	save_scope_as = hd_xibei_lord
+	capital_county.duchy ?= {
+		random_de_jure_county = {
+			limit = { hd_xibei_county_foreign_trigger = yes }
+			culture = { save_scope_as = hd_xibei_lin_culture }
+		}
+	}
+}
+
+# Scope：角色。选一县分置侨郡，存为 scope:hd_xibei_qiaojun_county：先取我直辖的
+hd_xibei_find_qiaojun_county_effect = {
+	save_scope_as = hd_xibei_lord
+	random_sub_realm_county = {
+		limit = { hd_xibei_qiaojun_county_trigger = { OWNER = scope:hd_xibei_lord } }
+		weight = {
+			base = 1
+			modifier = {
+				add = 100
+				holder = scope:hd_xibei_lord
+			}
+		}
+		save_scope_as = hd_xibei_qiaojun_county
+	}
+}
+
+# Scope：角色。找一位西域诸国之主（南北道诸县的非汉人领主，不在我治下，也不是我的君上），存为 scope:hd_xibei_xiyu_ruler；找不到则不存
+hd_xibei_find_xiyu_ruler_effect = {
+	save_scope_as = hd_xibei_lord
+	title:k_uuii_tarim_nandao = {
+		random_de_jure_county = {
+			limit = {
+				holder ?= {
+					hd_lz_is_han_culture_trigger = no
+					NOT = { this = scope:hd_xibei_lord }
+					NOT = { is_vassal_or_below_of = scope:hd_xibei_lord }
+					NOT = { scope:hd_xibei_lord = { is_vassal_or_below_of = prev } }
+				}
+			}
+			holder = { save_scope_as = hd_xibei_xiyu_ruler }
+		}
+	}
+}

@@ -1,0 +1,31 @@
+﻿# 南方风味第四期：铸铜鼓（2026-12-15）
+# 入口：决议 hd_nanfeng_tonggu_decision（只给玩家补一则叙事）
+namespace = hd_nanfeng
+
+# 铜鼓初成
+hd_nanfeng.4101 = {
+	type = character_event
+	title = hd_nanfeng.4101.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_tonggu_dian_style_trigger = yes }
+				desc = hd_nanfeng.4101.desc_dian
+			}
+			desc = hd_nanfeng.4101.desc
+		}
+	}
+	theme = realm
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = happiness }
+
+	option = {
+		name = hd_nanfeng.4101.a
+		add_prestige = minor_prestige_gain
+		custom_tooltip = hd_nanfeng.4101.src
+	}
+	option = {
+		name = hd_nanfeng.4101.b
+		add_stress = minor_stress_loss
+	}
+}

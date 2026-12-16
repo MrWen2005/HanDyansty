@@ -14,13 +14,37 @@ hd_regional_decisions.10 = {
 
 hd_regional_decisions.100 = {
 	type = character_event
-	title = hd_regional_decisions.100.t
-	desc = hd_regional_decisions.100.desc
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { hd_xinan_dao_shu_roads_trigger = yes } }
+				desc = hd_regional_decisions.100.t_xinan_only
+			}
+			desc = hd_regional_decisions.100.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { hd_xinan_dao_shu_roads_trigger = yes } }
+				desc = hd_regional_decisions.100.desc_xinan_only
+			}
+			desc = hd_regional_decisions.100.desc
+		}
+		triggered_desc = {
+			trigger = {
+				hd_xinan_dao_shu_roads_trigger = yes
+				hd_xinan_dao_any_repairable_trigger = yes
+			}
+			desc = hd_regional_decisions.100.desc_xinan
+		}
+	}
 	theme = realm
 
 	option = {
 		name = hd_regional_decisions.100.a
 		trigger = {
+			current_year > 210 # 原由决议挡住；决议并入西南三道后不再限年代，故写在这里
 			gold >= 1000
 			hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3125 }
 		}
@@ -29,11 +53,13 @@ hd_regional_decisions.100 = {
 		ai_chance = {
 			base = 100
 			modifier = { factor = 0 title:c_uuii_p_3125 = { has_county_modifier = hd_repaired_shu_road_modifier } }
+			modifier = { factor = 0 gold < 2000 } # 保持原蜀道 AI 门槛（原由决议 ai_will_do 挡住）
 		}
 	}
 	option = {
 		name = hd_regional_decisions.100.b
 		trigger = {
+			current_year > 210 # 原由决议挡住；决议并入西南三道后不再限年代，故写在这里
 			gold >= 1000
 			hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3132 }
 		}
@@ -42,11 +68,13 @@ hd_regional_decisions.100 = {
 		ai_chance = {
 			base = 100
 			modifier = { factor = 0 title:c_uuii_p_3132 = { has_county_modifier = hd_repaired_shu_road_modifier } }
+			modifier = { factor = 0 gold < 2000 } # 保持原蜀道 AI 门槛（原由决议 ai_will_do 挡住）
 		}
 	}
 	option = {
 		name = hd_regional_decisions.100.c
 		trigger = {
+			current_year > 210 # 原由决议挡住；决议并入西南三道后不再限年代，故写在这里
 			gold >= 1000
 			hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_2162 }
 		}
@@ -55,11 +83,13 @@ hd_regional_decisions.100 = {
 		ai_chance = {
 			base = 100
 			modifier = { factor = 0 title:c_uuii_p_2162 = { has_county_modifier = hd_repaired_shu_road_modifier } }
+			modifier = { factor = 0 gold < 2000 } # 保持原蜀道 AI 门槛（原由决议 ai_will_do 挡住）
 		}
 	}
 	option = {
 		name = hd_regional_decisions.100.d
 		trigger = {
+			current_year > 210 # 原由决议挡住；决议并入西南三道后不再限年代，故写在这里
 			gold >= 1000
 			hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3134 }
 		}
@@ -68,11 +98,13 @@ hd_regional_decisions.100 = {
 		ai_chance = {
 			base = 100
 			modifier = { factor = 0 title:c_uuii_p_3134 = { has_county_modifier = hd_repaired_shu_road_modifier } }
+			modifier = { factor = 0 gold < 2000 } # 保持原蜀道 AI 门槛（原由决议 ai_will_do 挡住）
 		}
 	}
 	option = {
 		name = hd_regional_decisions.100.e
 		trigger = {
+			current_year > 210 # 原由决议挡住；决议并入西南三道后不再限年代，故写在这里
 			gold >= 1000
 			hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3117 }
 		}
@@ -81,11 +113,13 @@ hd_regional_decisions.100 = {
 		ai_chance = {
 			base = 100
 			modifier = { factor = 0 title:c_uuii_p_3117 = { has_county_modifier = hd_repaired_shu_road_modifier } }
+			modifier = { factor = 0 gold < 2000 } # 保持原蜀道 AI 门槛（原由决议 ai_will_do 挡住）
 		}
 	}
 	option = {
 		name = hd_regional_decisions.100.f
 		trigger = {
+			current_year > 210 # 原由决议挡住；决议并入西南三道后不再限年代，故写在这里
 			gold >= 1000
 			hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3130 }
 		}
@@ -94,11 +128,46 @@ hd_regional_decisions.100 = {
 		ai_chance = {
 			base = 100
 			modifier = { factor = 0 title:c_uuii_p_3130 = { has_county_modifier = hd_repaired_shu_road_modifier } }
+			modifier = { factor = 0 gold < 2000 } # 保持原蜀道 AI 门槛（原由决议 ai_will_do 挡住）
+		}
+	}
+	# 西南风味第三期：西南三道，选定后进入 hd_xinan.2001 三选一
+	option = {
+		name = hd_regional_decisions.100.lingguan
+		trigger = { hd_xinan_dao_can_repair_trigger = { DAO = lingguan } }
+		save_scope_value_as = { name = hd_xinan_dao value = flag:lingguan }
+		trigger_event = hd_xinan.2001
+		ai_chance = {
+			base = 100
+			modifier = { factor = 0 NOT = { hd_xinan_dao_ai_wants_trigger = yes } }
+			modifier = { factor = 0 NOT = { hd_xinan_dao_lingguan_ai_era_trigger = yes } } # 第四期：240 年以前 AI 不复通灵关道
+		}
+	}
+	# 西南风味第三期：西南三道，选定后进入 hd_xinan.2001 三选一
+	option = {
+		name = hd_regional_decisions.100.wuchi
+		trigger = { hd_xinan_dao_can_repair_trigger = { DAO = wuchi } }
+		save_scope_value_as = { name = hd_xinan_dao value = flag:wuchi }
+		trigger_event = hd_xinan.2001
+		ai_chance = {
+			base = 100
+			modifier = { factor = 0 NOT = { hd_xinan_dao_ai_wants_trigger = yes } }
+		}
+	}
+	# 西南风味第三期：西南三道，选定后进入 hd_xinan.2001 三选一
+	option = {
+		name = hd_regional_decisions.100.bonan
+		trigger = { hd_xinan_dao_can_repair_trigger = { DAO = bonan } }
+		save_scope_value_as = { name = hd_xinan_dao value = flag:bonan }
+		trigger_event = hd_xinan.2001
+		ai_chance = {
+			base = 100
+			modifier = { factor = 0 NOT = { hd_xinan_dao_ai_wants_trigger = yes } }
 		}
 	}
 	option = {
 		name = hd_regional_decisions.100.cancel
-		ai_chance = { base = 0 }
+		ai_chance = { base = 1 } # 原为 0；其余选项全为 0 时让 AI 作罢
 	}
 }
 
@@ -582,6 +651,7 @@ hd_regional_decisions.501 = {
 		random_list = {
 			20 = {
 				modifier = { add = root.stewardship }
+				modifier = { add = 5 has_global_variable = hd_nanfeng_yizhou_known } # 南方风味·遭风归客记其所言：成功率略升
 				trigger_event = { id = hd_regional_decisions.502 months = 6 }
 			}
 			20 = {
@@ -613,6 +683,7 @@ hd_regional_decisions.502 = {
 		random_list = {
 			20 = {
 				modifier = { add = root.learning }
+				modifier = { add = 5 has_global_variable = hd_nanfeng_yizhou_known } # 南方风味·遭风归客记其所言：成功率略升
 				trigger_event = { id = hd_regional_decisions.503 months = 6 }
 			}
 			20 = {
@@ -644,6 +715,7 @@ hd_regional_decisions.503 = {
 		random_list = {
 			20 = {
 				modifier = { add = root.martial }
+				modifier = { add = 5 has_global_variable = hd_nanfeng_yizhou_known } # 南方风味·遭风归客记其所言：成功率略升
 				trigger_event = { id = hd_regional_decisions.504 months = 6 }
 			}
 			20 = {

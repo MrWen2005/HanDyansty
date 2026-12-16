@@ -1,0 +1,26 @@
+﻿# 南方风味第五期：十项决议（2026-12-15）。只追加子 on_action，不动别人的 trigger / effect。
+
+# 通海道沉船：每年看一次港口县（全局一次，不逐月、不逐人扫描）
+yearly_global_pulse = {
+	on_actions = { hd_nanfeng_juece_haidao_yearly }
+}
+
+hd_nanfeng_juece_haidao_yearly = {
+	trigger = { has_global_variable = hd_nanfeng_haidao_port }
+	effect = { hd_nanfeng_juece_haidao_wreck_effect = yes }
+}
+
+# 开建安·进兵立都尉府：带标记的县经战争归于宣战者时，收山民为兵。root＝新持有者，scope:title＝易主的头衔
+on_title_gain = {
+	on_actions = { hd_nanfeng_juece_on_title_gain }
+}
+
+hd_nanfeng_juece_on_title_gain = {
+	trigger = {
+		scope:title = {
+			tier = tier_county
+			has_variable = hd_nanfeng_jianan_dw
+		}
+	}
+	effect = { hd_nanfeng_juece_jianan_title_gain_effect = yes }
+}

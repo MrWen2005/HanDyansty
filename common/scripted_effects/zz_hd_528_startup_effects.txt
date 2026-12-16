@@ -1,14 +1,13 @@
 ﻿# 528 年剧本「河阴之变」开局效果（528.5.18，魏建义元年四月辛丑、梁大通二年四月，河阴之变次日）。
 # 只由 common/on_action/zz_hd_528_startup.txt 调用，调用处已带 528.5.18 闸门。计划见 docs/528河阴剧本_计划.md 第 5、13、15 节。
 # 复用的 nbc 效果都是不分开局日期的通用效果
-# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_primary_effect、hd_nbc_culture_effect、
+# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_primary_effect、
 #   hd_nbc_start_war_effect、hd_nbc_spawn_army_effect、hd_nbc_minister_effect），带日期分支的 nbc 效果一律不调。
 
 ############################################################
 # on_game_start
 ############################################################
 hd_528_game_start_effect = {
-	hd_528_cleanup_effect = yes
 	# 终结乱世锁：解除条件在 zz_hd_528_history_effects.txt 的 hd_528_lock_check_effect（tgp_dynastic_cycle_decisions.txt 读它）
 	set_global_variable = hd_528_mandate_lock
 	# 衣冠南渡是 4 世纪的事：北方胡人政权并立，不设的话开局第一个月就会触发。只设标记，不调 hd_yiguan_start_effect
@@ -38,31 +37,8 @@ hd_528_game_start_effect = {
 		}
 	}
 	hd_528_dynastic_cycle_effect = yes
-	hd_nbc_culture_effect = yes
-	hd_528_rouran_culture_effect = yes
 	hd_528_realm_display_effect = yes
 	debug_log = "HD_528 STAGE GAME_START"
-}
-
-# 开局清理：库里没写卒年、528 年已年近九十的陇西李氏 7 人（李暠一系，5 世纪初人）。
-# 404 的虚构郡守、首领和冉闵已由南北朝线程补了卒年，不再清理；长生人物（李意其、庄周、蚩尤残魂、吉诃德、簸箕天为）有意保留
-hd_528_vanish_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = { is_alive = yes }
-			death = { death_reason = death_vanished }
-		}
-	}
-}
-hd_528_cleanup_effect = {
-	hd_528_vanish_effect = { WHO = longxi_li_009 }
-	hd_528_vanish_effect = { WHO = longxi_li_011 }
-	hd_528_vanish_effect = { WHO = longxi_li_012 }
-	hd_528_vanish_effect = { WHO = longxi_li_013 }
-	hd_528_vanish_effect = { WHO = longxi_li_014 }
-	hd_528_vanish_effect = { WHO = longxi_li_015 }
-	hd_528_vanish_effect = { WHO = longxi_li_016 }
-	debug_log = "HD_528 CLEANUP DONE"
 }
 
 # 天朝循环：群雄逐鹿（斗争）开局，五德取北魏的水德；进度清零（写法同 hd_304_dynastic_cycle_effect）
@@ -108,33 +84,11 @@ hd_528_dynastic_cycle_effect = {
 	}
 }
 
-# 柔然：hd_nbc_culture_effect 的漠北一段只对 404 生效，528 自己写。阿那瓌本人一并改
-hd_528_rouran_culture_effect = {
-	title:k_otuken = {
-		every_de_jure_county = {
-			limit = {
-				OR = {
-					culture = culture:xianbei
-					culture = culture:xiongnu
-				}
-			}
-			set_county_culture = culture:hd_rouran
-		}
-	}
-	character:a_na_gui ?= {
-		if = {
-			limit = { is_alive = yes }
-			set_culture = culture:hd_rouran
-		}
-	}
-}
-
 ############################################################
 # on_game_start_after_lobby
 ############################################################
 hd_528_after_lobby_effect = {
 	hd_528_capitals_effect = yes
-	hd_528_courtiers_effect = yes
 	hd_528_heir_effect = yes
 	hd_528_era_effect = yes
 	hd_528_realm_display_effect = yes
@@ -168,52 +122,6 @@ hd_528_capitals_effect = {
 	hd_528_capital_effect = { WHO = hd_528_xiao_yi COUNTY = c_uuii_p_1813 }      # 萧绎：江陵
 	hd_528_capital_effect = { WHO = luoyang_zhangsun_051 COUNTY = c_uuii_p_867 } # 长孙稚：长安
 	hd_528_capital_effect = { WHO = dunqiu_li_shen COUNTY = c_uuii_p_1172 }      # 李神：邺
-}
-
-# 无地人物进宫廷。持庄园头衔的（高欢、贺拔岳、侯景、宇文泰、陈庆之、段荣、斛律氏族长）不动
-hd_528_courtier_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				character:$COURT$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$COURT$ }
-			}
-			character:$COURT$ = { add_courtier = character:$WHO$ }
-		}
-	}
-}
-hd_528_courtiers_effect = {
-	# 尔朱荣帐下：无地的尔朱诸人与诸将（世隆、天穆由 hd_528_ministers_effect 收入天子宫廷）
-	hd_528_courtier_effect = { WHO = erzhu_008 COURT = erzhu_013 }                # 尔朱仲远
-	hd_528_courtier_effect = { WHO = erzhu_020 COURT = erzhu_013 }                # 尔朱度律
-	hd_528_courtier_effect = { WHO = erzhu_007 COURT = erzhu_013 }                # 尔朱彦伯
-	hd_528_courtier_effect = { WHO = erzhu_012 COURT = erzhu_013 }                # 尔朱弼
-	hd_528_courtier_effect = { WHO = heba_005 COURT = erzhu_013 }                 # 贺拔胜
-	hd_528_courtier_effect = { WHO = heba_003 COURT = erzhu_013 }                 # 贺拔允
-	hd_528_courtier_effect = { WHO = changli_murong_153 COURT = erzhu_013 }       # 慕容绍宗
-	hd_528_courtier_effect = { WHO = hou_yuan COURT = erzhu_013 }                 # 侯渊
-	hd_528_courtier_effect = { WHO = houmochen_001 COURT = erzhu_013 }            # 侯莫陈悦
-	hd_528_courtier_effect = { WHO = husi_002 COURT = erzhu_013 }                 # 斛斯椿
-	hd_528_courtier_effect = { WHO = hd_528_sun_teng COURT = erzhu_013 }          # 孙腾
-	hd_528_courtier_effect = { WHO = henei_sima_406 COURT = erzhu_013 }           # 司马子如
-	hd_528_courtier_effect = { WHO = hd_528_dou_tai COURT = erzhu_013 }           # 窦泰
-	hd_528_courtier_effect = { WHO = hd_528_hulv_jin COURT = erzhu_013 }          # 斛律金
-	# 高乾诸弟随兄（高乾持广川郡，葛荣封臣）
-	hd_528_courtier_effect = { WHO = hd_528_gao_shen COURT = hd_528_gao_qian }
-	hd_528_courtier_effect = { WHO = hd_528_gao_ang COURT = hd_528_gao_qian }
-	hd_528_courtier_effect = { WHO = hd_528_gao_jishi COURT = hd_528_gao_qian }
-	# 元氏宗室在洛阳
-	hd_528_courtier_effect = { WHO = hd_528_yuan_xiu COURT = 1415581 }
-	hd_528_courtier_effect = { WHO = hd_528_yuan_shanjian COURT = 1415581 }
-	hd_528_courtier_effect = { WHO = hd_528_yuan_baoju COURT = 1415581 }
-	hd_528_courtier_effect = { WHO = hd_528_yuan_gong COURT = 1415581 }
-	hd_528_courtier_effect = { WHO = hd_528_yuan_lang COURT = 1415581 }
-	# 北海王元颢河阴之变后奔梁
-	hd_528_courtier_effect = { WHO = 1415649 COURT = hd_528_xiao_yan }
-	# 萧宝夤正月兵败长安后投万俟丑奴
-	hd_528_courtier_effect = { WHO = 1402442 COURT = hd_528_moqi_chounu }
 }
 
 # 储君：梁太子萧统（昭明太子，531 年四月卒）

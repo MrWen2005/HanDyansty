@@ -203,9 +203,16 @@ hd_yiguan_is_wuxing_trigger = {
 	}
 }
 
-# Scope：角色。士族（包装朋党身份判定）
+# Scope：角色。士族：朋党身份的世族，或本人、族长持有世族头衔
+# 2026-12-15 世族认定收紧后另加后两条：沦陷区汉人多半够不上新标准，只靠前者则举族南迁无人可用
 hd_yiguan_is_shizu_trigger = {
-	hd_party_is_shizu_trigger = yes
+	OR = {
+		hd_party_is_shizu_trigger = yes
+		any_held_title = { is_noble_family_title = yes }
+		house.house_head ?= {
+			any_held_title = { is_noble_family_title = yes }
+		}
+	}
 }
 
 ############################

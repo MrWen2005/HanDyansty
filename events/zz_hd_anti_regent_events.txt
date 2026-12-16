@@ -1,13 +1,4 @@
 ﻿namespace = hd_anti_regent
-hd_anti_regent.0091 = {
-    type = character_event hidden = yes
-    trigger = { NOT = { exists = global_var:hd_anti_regent_chain_resolved } NOT = { exists = global_var:hd_anti_regent_stage } }
-    immediate = {
-        set_global_variable = { name = hd_anti_regent_stage value = 0 }
-        hd_anti_regent_maintain_effect = yes
-        trigger_event = { id = hd_anti_regent.0092 months = 3 }
-    }
-}
 hd_anti_regent.0092 = {
     type = character_event hidden = yes
     trigger = { NOT = { exists = global_var:hd_anti_regent_chain_resolved } global_var:hd_anti_regent_stage = 0 }
@@ -30,12 +21,6 @@ hd_anti_regent.0094 = {
             else = { hd_anti_regent_invitation_resolved_effect = yes }
         }
     }
-}
-# Personal arrival is not cancelled merely because the league has ended.
-hd_anti_regent.0005 = {
-    type = character_event hidden = yes
-    trigger = { this = character:yuan_shao is_alive = yes }
-    immediate = { hd4_yuan_arrive_effect = yes if = { limit = { has_character_flag = hd_yuan_bohai_migration_completed } hd4_yuan_bohai_reward_effect = yes } }
 }
 # Compatibility for an old saved reward popup. The persistent receipt guards
 # the OPTION too, so an old already-open window cannot pay a second time.

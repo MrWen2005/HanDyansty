@@ -97,6 +97,17 @@ offer_courtier_interaction = {
 			}
 		}
 
+		# 1.21.2：答复前已离开宫廷或成为统治者则作废
+		trigger_if = {
+			limit = {
+				exists = scope:secondary_actor
+			}
+			scope:secondary_actor = {
+				is_courtier_of = scope:actor
+				is_ruler = no
+			}
+		}
+
 		trigger_if = { #For adventurers we check range
 			limit = {
 				scope:actor = {
@@ -427,9 +438,11 @@ offer_courtier_interaction = {
 					every_child = {
 						limit = {
 							is_adult = no
-							is_courtier_of = scope:recipient
+							is_courtier_of = scope:actor
+							is_hostage = no
+							NOT = { is_heir_of = scope:actor }
 						}
-						scope:actor = {
+						scope:recipient = {
 							add_courtier = prev
 						}
 					}
@@ -477,9 +490,11 @@ offer_courtier_interaction = {
 					every_child = {
 						limit = {
 							is_adult = no
-							is_courtier_of = scope:recipient
+							is_courtier_of = scope:actor
+							is_hostage = no
+							NOT = { is_heir_of = scope:actor }
 						}
-						scope:actor = {
+						scope:recipient = {
 							add_courtier = prev
 						}
 					}

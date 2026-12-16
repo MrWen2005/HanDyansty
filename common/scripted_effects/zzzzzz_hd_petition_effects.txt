@@ -25,6 +25,8 @@ hd_petition_try_effect = {
                         }
                         # 超出外交距离时互动发不出去（会报「太远，无法交互」）；写法同原版 scope:recipient = { in_diplomatic_range = scope:actor }
                         in_diplomatic_range = scope:hd_petition_actor
+                        # 人际关系大修·包 B（12-15）：引擎外交距离上限已升到 1500，互动本身另受关系/名望/头衔/贤望分档限制；两条都留——引擎那条仍受 diplomatic_range_mult 与「限制外交距离」规则影响，这条免得 AI 选中互动发不出去的远方主君
+                        hd_gx_in_range_trigger = { ACTOR = scope:hd_petition_actor RECIPIENT = scope:hd_petition_cand }
                     }
                     add_to_list = hd_petition_candidates
                 }

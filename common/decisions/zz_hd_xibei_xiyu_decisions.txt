@@ -1,0 +1,232 @@
+﻿# 西北风味（河湟、青海、西域、天山）：两河屯田、激河浚渠、养义从、习汉仪、学乌孙言、行像（西北二，2026-12-15）
+# 点下后进一则写风土的事件（events/zz_hd_xibei_xiyu_juece_events.txt 2101–2151），得失由选项决定
+# 两河屯田、激河浚渠属开发类：一地一次，电脑也做；其余四项 10 年一次，只给玩家
+
+# 两河屯田：持有湟中至少两县，邻近有羌人领主
+hd_xibei_xiyu_lianghe_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_xiyu_lianghe_decision_desc
+	selection_tooltip = hd_xibei_xiyu_lianghe_decision_tooltip
+	confirm_text = hd_xibei_xiyu_lianghe_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_nomadic }
+		NOT = { culture = { has_cultural_pillar = heritage_qiang } }
+		hd_xibei_xiyu_huangzhong_trigger = yes
+		hd_xibei_xiyu_lianghe_undone_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_xibei_xiyu_lianghe_neighbor_tt
+			OR = {
+				hd_xibei_xiyu_qiang_neighbor_trigger = { DUCHY = d_xiping }
+				hd_xibei_xiyu_qiang_neighbor_trigger = { DUCHY = d_longyou }
+			}
+		}
+	}
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = hd_xibei_xiyu_lianghe_decision_effect_tt
+		trigger_event = hd_xibei.2101
+	}
+
+	# 史实在永建末至阳嘉元年（约 131–132）
+	ai_check_interval = 60
+	ai_potential = { current_year >= 107 }
+	ai_will_do = {
+		base = 50
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 激河浚渠：持有金城、陇西或北地两县以上
+hd_xibei_xiyu_junqu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_xiyu_junqu_decision_desc
+	selection_tooltip = hd_xibei_xiyu_junqu_decision_tooltip
+	confirm_text = hd_xibei_xiyu_junqu_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_nomadic }
+		OR = {
+			hd_xibei_xiyu_qu_place_trigger = { DUCHY = d_jincheng }
+			hd_xibei_xiyu_qu_place_trigger = { DUCHY = d_longxi }
+			hd_xibei_xiyu_qu_place_trigger = { DUCHY = d_beidi }
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = hd_xibei_xiyu_junqu_decision_effect_tt
+		trigger_event = hd_xibei.2111
+	}
+
+	# 史实在永建四年（129）
+	ai_check_interval = 60
+	ai_potential = { current_year >= 107 }
+	ai_will_do = {
+		base = 50
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 养义从：湟中或金城之主，境内有湟中胡或羌人
+hd_xibei_xiyu_yicong_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_xiyu_yicong_decision_desc
+	selection_tooltip = hd_xibei_xiyu_yicong_decision_tooltip
+	confirm_text = hd_xibei_xiyu_yicong_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		hd_xibei_fw_hehuang_trigger = yes
+		NOT = {
+			culture = { hd_xibei_xiyu_qianghu_culture_trigger = yes }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_xibei_xiyu_yicong_county_tt
+			any_sub_realm_county = {
+				culture = { hd_xibei_xiyu_qianghu_culture_trigger = yes }
+			}
+		}
+	}
+
+	cost = { gold = minor_gold_value }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_xibei_xiyu_yicong_decision_effect_tt
+		trigger_event = hd_xibei.2121
+	}
+
+	ai_check_interval = 0
+}
+
+# 学乌孙言：与行国或西域之主为邻，廷中有可遣的少年
+hd_xibei_xiyu_xueyu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_xiyu_xueyu_decision_desc
+	selection_tooltip = hd_xibei_xiyu_xueyu_decision_tooltip
+	confirm_text = hd_xibei_xiyu_xueyu_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		OR = {
+			hd_xibei_fw_longyou_trigger = yes
+			hd_xibei_fw_hexi_trigger = yes
+			hd_xibei_fw_hehuang_trigger = yes
+			hd_xibei_fw_qinghai_trigger = yes
+			hd_xibei_xiyu_capital_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		save_temporary_scope_as = hd_xibei_lord
+		custom_tooltip = {
+			text = hd_xibei_xiyu_xueyu_host_tt
+			top_liege = {
+				any_neighboring_top_liege_realm_owner = { hd_xibei_xiyu_xueyu_host_trigger = yes }
+			}
+		}
+		custom_tooltip = {
+			text = hd_xibei_xiyu_xueyu_shaonian_tt
+			any_courtier = { hd_xibei_xiyu_xueyu_shaonian_trigger = yes }
+		}
+	}
+
+	cost = { gold = minor_gold_value }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_xibei_xiyu_xueyu_decision_effect_tt
+		trigger_event = hd_xibei.2131
+	}
+
+	ai_check_interval = 0
+}
+
+# 习汉仪：西域诸王，与汉人之主有盟、婚、朝贡或君臣之分
+hd_xibei_xiyu_hanyi_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_culture.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_xiyu_hanyi_decision_desc
+	selection_tooltip = hd_xibei_xiyu_hanyi_decision_tooltip
+	confirm_text = hd_xibei_xiyu_hanyi_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		hd_xibei_xiyu_capital_trigger = yes
+		hd_lz_is_han_culture_trigger = no
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_xibei_xiyu_hanyi_tie_tt
+			hd_xibei_xiyu_han_tie_trigger = yes
+		}
+	}
+
+	cost = { gold = minor_gold_value }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_xibei_xiyu_hanyi_decision_effect_tt
+		trigger_event = hd_xibei.2141
+	}
+
+	ai_check_interval = 0
+}
+
+# 行像：于阗、疏勒或龟兹之主，信奉佛教
+hd_xibei_xiyu_xingxiang_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	decision_group_type = religious
+	desc = hd_xibei_xiyu_xingxiang_decision_desc
+	selection_tooltip = hd_xibei_xiyu_xingxiang_decision_tooltip
+	confirm_text = hd_xibei_xiyu_xingxiang_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		hd_xibei_xiyu_xingxiang_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = { gold = minor_gold_value }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_xibei_xiyu_xingxiang_decision_effect_tt
+		trigger_event = hd_xibei.2151
+	}
+
+	ai_check_interval = 0
+}

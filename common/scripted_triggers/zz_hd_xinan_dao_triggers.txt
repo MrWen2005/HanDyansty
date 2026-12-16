@@ -1,0 +1,221 @@
+﻿# 西南风味第三期：西南三道（灵关道、五尺道、博南道）（2026-12-15）
+# 道的状态不另存变量，只看关键县的县修正（见 zz_hd_xinan_dao_modifiers.txt）。
+# 参数 DAO 取 lingguan（灵关道，即旄牛道）、wuchi（五尺道）、bonan（博南道）。
+#
+# 关键县（都在现行路网 common/roads/road_types/00_base_roads.txt 上）：
+#   灵关道：严道 c_uuii_p_3259、汉源 c_uuii_p_3260（汉旄牛县故地，mod 无旄牛县）、邛都 c_uuii_p_5377
+#   五尺道：僰道 c_uuii_p_3226、南昌 c_uuii_p_5354（朱提郡；朱提县本身被重切裁出路网）、味 c_uuii_p_6486
+#   博南道：楪榆 c_uuii_p_5333、邪龙 c_uuii_p_5336、比苏 c_uuii_p_6162（都在永昌郡）
+# 名单写在两处，改时须同步：下面的 hd_xinan_dao_<道>_any_county_trigger 与
+# zz_hd_xinan_dao_effects.txt 的 hd_xinan_dao_<道>_every_county_effect。
+#
+# 沿线部族首领：沿线各郡（灵关道 汉嘉、越嶲；五尺道 犍为、朱提、建宁；博南道 永昌、云南）
+# 县的持有者中，西南土著（hd_xinan_is_native_trigger）且不是我本人者。
+
+################ 关键县名单（县作用域的条件名 TRIGGER 逐县判断，任一成立即成立）################
+
+hd_xinan_dao_lingguan_any_county_trigger = {
+	OR = {
+		title:c_uuii_p_3259 = { $TRIGGER$ = yes } # 严道
+		title:c_uuii_p_3260 = { $TRIGGER$ = yes } # 汉源（旄牛）
+		title:c_uuii_p_5377 = { $TRIGGER$ = yes } # 邛都
+	}
+}
+
+hd_xinan_dao_wuchi_any_county_trigger = {
+	OR = {
+		title:c_uuii_p_3226 = { $TRIGGER$ = yes } # 僰道
+		title:c_uuii_p_5354 = { $TRIGGER$ = yes } # 南昌（朱提郡）
+		title:c_uuii_p_6486 = { $TRIGGER$ = yes } # 味
+	}
+}
+
+hd_xinan_dao_bonan_any_county_trigger = {
+	OR = {
+		title:c_uuii_p_5333 = { $TRIGGER$ = yes } # 楪榆
+		title:c_uuii_p_5336 = { $TRIGGER$ = yes } # 邪龙
+		title:c_uuii_p_6162 = { $TRIGGER$ = yes } # 比苏
+	}
+}
+
+################ 沿线部族首领（角色作用域的条件名 TRIGGER，任一首领成立即成立）################
+
+hd_xinan_dao_lingguan_any_chief_trigger = {
+	OR = {
+		title:d_hanjia = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+		title:d_yuexi = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+	}
+}
+
+hd_xinan_dao_wuchi_any_chief_trigger = {
+	OR = {
+		title:d_qianwei = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+		title:d_zhuti = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+		title:d_jianning = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+	}
+}
+
+hd_xinan_dao_bonan_any_chief_trigger = {
+	OR = {
+		title:d_yongchang = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+		title:d_yunnan = { any_de_jure_county = { holder ?= { hd_xinan_dao_chief_trigger = yes $TRIGGER$ = yes } } }
+	}
+}
+
+################ 年代：博南道 69 年（汉明帝置永昌郡）以前不存在 ################
+
+hd_xinan_dao_lingguan_era_trigger = { always = yes }
+hd_xinan_dao_wuchi_era_trigger = { always = yes }
+hd_xinan_dao_bonan_era_trigger = { current_year >= 69 }
+
+################ 县作用域的小条件（供上面的 TRIGGER 参数用）################
+
+hd_xinan_dao_county_blocked_trigger = {
+	has_county_modifier = hd_xinan_daogeng_modifier
+}
+
+# root 本人直辖，或 root 的直属封臣持有（同 hd_title_held_by_root_or_direct_vassal_trigger，写成县作用域）
+hd_xinan_dao_county_held_by_root_trigger = {
+	holder ?= {
+		OR = {
+			this = root
+			liege ?= root
+		}
+	}
+}
+
+# 须先 save_scope_as = hd_xinan_dao_county
+hd_xinan_dao_county_is_saved_trigger = {
+	this = scope:hd_xinan_dao_county
+}
+
+# 须先 save_scope_as = hd_xinan_dao_breaker：在毁盟者的领内
+hd_xinan_dao_county_in_breaker_realm_trigger = {
+	holder ?= {
+		OR = {
+			this = scope:hd_xinan_dao_breaker
+			is_vassal_or_below_of = scope:hd_xinan_dao_breaker
+		}
+	}
+}
+
+# 不因当地起义而断：盟誓所通（复通修正还在），或受南方篇夷汉盟约保护
+#（县上有盟约好处修正，或持有者、其最高领主正处盟约期）
+hd_xinan_dao_county_revolt_protected_trigger = {
+	OR = {
+		has_county_modifier = hd_xinan_daofu_meng_modifier
+		has_county_modifier = hd_nanfeng_meng_county_strong_modifier
+		has_county_modifier = hd_nanfeng_meng_county_weak_modifier
+		holder ?= {
+			OR = {
+				has_character_modifier = hd_nanfeng_meng_modifier
+				top_liege ?= { has_character_modifier = hd_nanfeng_meng_modifier }
+			}
+		}
+	}
+}
+
+################ 角色作用域：部族首领 ################
+
+hd_xinan_dao_chief_trigger = {
+	is_landed = yes
+	NOT = { this = root }
+	hd_xinan_is_native_trigger = yes
+}
+
+# 与我交战，或敌视我
+hd_xinan_dao_chief_hostile_trigger = {
+	OR = {
+		is_at_war_with = root
+		has_relation_rival = root
+		opinion = {
+			target = root
+			value < -25
+		}
+	}
+}
+
+################ 按道判断（参数 DAO）################
+
+# 道梗：任一关键县有道梗修正
+hd_xinan_dao_blocked_trigger = {
+	hd_xinan_dao_$DAO$_any_county_trigger = { TRIGGER = hd_xinan_dao_county_blocked_trigger }
+}
+
+# 关键县之一由我或我的直属封臣持有
+hd_xinan_dao_held_trigger = {
+	hd_xinan_dao_$DAO$_any_county_trigger = { TRIGGER = hd_xinan_dao_county_held_by_root_trigger }
+}
+
+# 可以复通：该道已出现、处于道梗、我或封臣持有关键县
+hd_xinan_dao_can_repair_trigger = {
+	hd_xinan_dao_$DAO$_era_trigger = yes
+	hd_xinan_dao_blocked_trigger = { DAO = $DAO$ }
+	hd_xinan_dao_held_trigger = { DAO = $DAO$ }
+}
+
+# 沿线部族首领没有与我交战、也不敌视我
+hd_xinan_dao_chiefs_friendly_trigger = {
+	NOT = { hd_xinan_dao_$DAO$_any_chief_trigger = { TRIGGER = hd_xinan_dao_chief_hostile_trigger } }
+}
+
+hd_xinan_dao_any_repairable_trigger = {
+	OR = {
+		hd_xinan_dao_can_repair_trigger = { DAO = lingguan }
+		hd_xinan_dao_can_repair_trigger = { DAO = wuchi }
+		hd_xinan_dao_can_repair_trigger = { DAO = bonan }
+	}
+}
+
+# 第二个事件里按选中的道（scope:hd_xinan_dao = flag:lingguan / wuchi / bonan）判断
+hd_xinan_dao_selected_chiefs_friendly_trigger = {
+	trigger_if = {
+		limit = { scope:hd_xinan_dao = flag:lingguan }
+		hd_xinan_dao_chiefs_friendly_trigger = { DAO = lingguan }
+	}
+	trigger_else_if = {
+		limit = { scope:hd_xinan_dao = flag:wuchi }
+		hd_xinan_dao_chiefs_friendly_trigger = { DAO = wuchi }
+	}
+	trigger_else = {
+		hd_xinan_dao_chiefs_friendly_trigger = { DAO = bonan }
+	}
+}
+
+################ 修治蜀道原有的六条（条件原样从决议 is_shown 移来）################
+
+hd_xinan_dao_shu_roads_trigger = {
+	current_year > 210
+	OR = {
+		hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3125 }
+		hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3132 }
+		hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_2162 }
+		hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3134 }
+		hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3117 }
+		hd_title_held_by_root_or_direct_vassal_trigger = { TITLE = title:c_uuii_p_3130 }
+	}
+}
+
+################ AI ################
+
+# AI 的年代：灵关道 240 年以前 AI 不去复通（张嶷与旄牛夷盟誓重开在此后）；玩家不受此限
+hd_xinan_dao_lingguan_ai_era_trigger = { current_year >= 240 }
+hd_xinan_dao_wuchi_ai_era_trigger = { always = yes }
+hd_xinan_dao_bonan_ai_era_trigger = { always = yes }
+
+# AI 可以复通该道（在玩家条件之外再加 AI 的年代）
+hd_xinan_dao_ai_can_repair_trigger = {
+	hd_xinan_dao_$DAO$_ai_era_trigger = yes
+	hd_xinan_dao_can_repair_trigger = { DAO = $DAO$ }
+}
+
+# AI 才去复通三道：不在战争中，钱够厚赂，且有一条道 AI 可修
+hd_xinan_dao_ai_wants_trigger = {
+	is_at_war = no
+	gold >= major_gold_value
+	OR = {
+		hd_xinan_dao_ai_can_repair_trigger = { DAO = lingguan }
+		hd_xinan_dao_ai_can_repair_trigger = { DAO = wuchi }
+		hd_xinan_dao_ai_can_repair_trigger = { DAO = bonan }
+	}
+}

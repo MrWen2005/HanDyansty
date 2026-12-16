@@ -1,0 +1,194 @@
+﻿# HD 2026-12-15：日常宫廷事件池。
+# 上朝按钮已停用（hold_court_decision 不再显示），引擎的宫廷气泡池 on_trigger_court_events 已在 court_events.txt 里清空；
+# 原「上朝」连抽池（hold_court_event_selection）与宫廷气泡池的全部事件改为普通事件窗口，统一从这里随机发生。
+# 挂法：追加到原版 random_yearly_playable_pulse（不改 yearly_on_actions.txt；追加块不写 trigger）。
+# 每年先掷 chance_to_happen = 30，约三到四年一件；AI 再按原版宫廷气泡池的写法加 80 的不出事件机会。
+# 权重沿用原版两池；trigger 写死 always = no 的事件（ep3_emperor_yearly.2060/2070/2090/2120）不列。
+# hold_court.6051 是隐藏事件，条件满足时直接触发 hold_court.6050（6050 本身无条件）。
+
+random_yearly_playable_pulse = {
+	on_actions = {
+		hd_court_daily_events
+	}
+}
+
+hd_court_daily_events = {
+	trigger = {
+		has_dlc_feature = royal_court
+		has_royal_court = yes
+		is_landed = yes
+		is_available_adult = yes
+	}
+	random_events = {
+		chance_to_happen = 30
+		chance_of_no_event = {
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add = 80 # 沿用原版宫廷气泡池：AI 不需要那么多
+			}
+		}
+
+		# 原上朝池（hold_court_event_selection）
+		100 = hold_court.1001
+		100 = hold_court.1011
+		100 = hold_court.1021
+		100 = hold_court.3000
+		100 = hold_court.3010
+		100 = hold_court.3020
+		100 = hold_court.3030
+		100 = hold_court.3040
+		100 = hold_court.3060
+		100 = hold_court.3080
+		100 = hold_court.3090
+		100 = hold_court.3091
+		25 = hold_court.4001
+		50 = hold_court.4500
+		50 = hold_court.4600
+		100 = hold_court.4900
+		100 = hold_court.5010
+		100 = hold_court.5030
+		100 = hold_court.6000
+		100 = hold_court.6030
+		100 = hold_court.6040
+		100 = hold_court.6051
+		100 = hold_court.6060
+		100 = hold_court.6070
+		100 = hold_court.6080
+		100 = hold_court.6090
+		100 = hold_court.6100
+		100 = hold_court.6110
+		100 = hold_court.6120
+		100 = hold_court.6130
+		100 = hold_court.6140
+		100 = hold_court.6160
+		100 = hold_court.6170
+		5 = hold_court.6190
+		100 = hold_court.6210
+		100 = hold_court.6230
+		100 = hold_court.8001
+		100 = hold_court.8010
+		100 = hold_court.8020
+		100 = hold_court.8040
+		100 = hold_court.8050
+		100 = hold_court.8060
+		100 = hold_court.8070
+		100 = hold_court.8080
+		100 = hold_court.8090
+		100 = hold_court.8100
+		100 = hold_court.8110
+		100 = hold_court.8120
+		100 = hold_court.8130
+		100 = hold_court.8140
+		100 = hold_court.8150
+		100 = hold_court.8160
+		100 = hold_court.8161
+		100 = hold_court.8180
+		100 = hold_court.8190
+		100 = hold_court.8200
+		100 = hold_court.8210
+		100 = hold_court.8260
+		100 = hold_court.8270
+		100 = hold_court.8280
+		300 = legend_events.0020
+		300 = ep3_emperor_yearly.2080
+		300 = ep3_emperor_yearly.2100
+		300 = ep3_emperor_yearly.2110
+		300 = ep3_emperor_yearly.2130
+		100 = hold_court.8290
+		100 = hold_court.8300
+		100 = hold_court.8310
+		100 = hold_court.8320
+		100 = hold_court.8330
+		100 = hold_court.8340
+		100 = hold_court.7000
+		100 = hold_court.7010
+		9999 = hold_court.7020
+
+		# 原宫廷气泡池（on_trigger_court_events）
+		100 = court.4750
+		100 = court.5055
+		100 = court.5060
+		100 = court.5070
+		100 = court.7300
+		100 = court.9000
+		100 = court.9001
+		100 = court.9400
+		100 = court.0111
+		100 = court.0107
+		100 = court.8040
+		100 = court.7700
+		100 = court.2201
+		100 = court.5075
+		100 = court.6000
+		100 = court.6070
+		100 = court.6080
+		100 = court.6090
+		100 = court.8001
+		100 = court.8010
+		100 = court.8030
+		100 = court.8090
+		100 = court.8150
+		100 = court.0112
+		100 = court.0108
+		100 = court.2401
+		100 = court.6010
+		100 = court.8020
+		100 = court.3031
+		100 = court.3040
+		100 = court.5030
+		100 = court.8050
+		100 = court.8160
+		100 = court.8170
+		100 = court.8180
+		100 = court.7600
+		100 = court.3060
+		100 = court.6020
+		100 = court.6050
+		100 = court.6060
+		100 = court.8140
+		100 = court.9100
+		100 = court.9300
+		100 = court.9500
+		100 = court.0109
+		200 = fp3_yearly.2010
+		100 = court.3011
+		100 = court_events.1000
+		100 = court_events.1010
+		100 = court_new.0001
+		100 = court_events.3000
+		100 = court_events.3010
+		100 = court_events.3020
+		100 = court_events.3040
+		100 = court_events.3050
+		100 = court_events.3060
+		50 = court_events.3080
+		100 = court_events.3090
+		100 = court_events.3100
+		100 = court_events.3110
+		100 = court_events.3115
+		100 = court_events.3120
+		200 = court.8190
+		200 = court.8191
+		200 = court.8192
+		200 = court.8193
+		200 = court.8194
+		200 = court.8195
+		200 = court.8196
+		100 = court.8197
+		200 = court.8198
+		200 = court.8199
+		200 = court.8200
+		200 = court.8201
+		200 = court.8203
+		200 = court.8204
+		100 = court.8301
+		100 = court.8311
+		100 = court.8321
+		200 = court_ceremonial.1000
+		200 = court_ceremonial.1100
+		200 = court_ceremonial.1200
+		200 = court_ceremonial.1300
+	}
+}

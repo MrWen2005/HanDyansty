@@ -10,10 +10,11 @@ diren = { #113003	diren	 氐 	heritage_qiang|diren	氐羌| 氐
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
 	traditions = {
-		tradition_caravaneers
+		# HD 2026-12-15 西北风味：俗能织布，善田种
+		tradition_agrarian
+		tradition_artisans
 		tradition_religion_blending
 		tradition_religious_patronage
-		tradition_court_eunuchs
 		tradition_himalayan_settlers
 	}
 
@@ -42,22 +43,56 @@ fuyu = { #12304	fuyu	扶余	buyeo_fuyu	heritage_goguryeo|fuyu	扶余|扶余
 	color = { 0.355 0.1 0.85 }
 
 	name_order_convention = dynasty_always_first
-	ethos = ethos_bellicose
+	ethos = ethos_courtly
 	heritage = heritage_goguryeo
 	language = language_korean
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_martial_admiration
+		# HD 2026-12-15：《三国志》有宫室、仓库、牢狱，土地宜五谷，腊月迎鼓
 		tradition_castle_keepers
-		tradition_warriors_by_merit
-		tradition_cultural_primacy
+		tradition_agrarian
+		tradition_festivities
+	}
+
+	dlc_tradition = {
+		trait = tradition_stratified_society
+		requires_dlc_flag = all_under_heaven
 	}
 	
 	dlc_tradition = {
 		trait = tradition_sinophilic
 		requires_dlc_flag = all_under_heaven
+	}
+
+	name_list = name_list_korean
+
+	coa_gfx = { chinese_group_coa_gfx }
+	building_gfx = { chinese_building_gfx }
+	clothing_gfx = { korean_clothing_gfx chinese_clothing_gfx }
+	unit_gfx = { chinese_unit_gfx }
+	house_coa_frame = house_frame_09
+
+	ethnicities = {
+		100 = asian_manchu_korean
+	}
+}
+
+hd_woju = { # 沃沮（HD 2026-12-15 新增）：言语与高句丽大同，食饮居处衣服礼节似之；近海，输鱼盐海中食物
+	color = { 0.42 0.35 0.70 }
+
+	name_order_convention = dynasty_always_first
+	ethos = ethos_communal
+	heritage = heritage_goguryeo
+	language = language_korean
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+
+	traditions = {
+		tradition_agrarian
+		tradition_fishermen
+		tradition_strong_kinship
 	}
 
 	name_list = name_list_korean
@@ -208,7 +243,6 @@ sushen = { #134003	sushen	肃慎	heritage_tungusic|sushen	通古斯|肃慎
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_pastoralists
 		tradition_hunters
 		tradition_forest_folk
 		tradition_sacred_hunts
@@ -247,7 +281,7 @@ wuhuan = { #131009	wuhuan	乌桓	heritage_donghu|wuhuan	东胡|乌桓
 		#tradition_horse_lords
 		tradition_horse_breeder
 		tradition_pastoralists
-		tradition_dryland_dwellers
+		tradition_strong_kinship # HD 2026-12-15：怒则杀父兄，而终不害其母，以母有族类
 	}
 
 	dlc_tradition = {

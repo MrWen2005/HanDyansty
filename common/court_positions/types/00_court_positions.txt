@@ -6477,9 +6477,7 @@ master_of_hunt_court_position = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_merchant
 		}
-		NOT = {
-			culture = { has_cultural_parameter = cannot_hunt }
-		}
+		allowed_to_hunt_trigger = yes
 	}
 
 	is_shown_character = {
@@ -6491,9 +6489,7 @@ master_of_hunt_court_position = {
 	valid_character = {
 		scope:employee = {
 			master_of_hunt_validity_trigger = { EMPLOYER = scope:liege }
-			NOT = {
-				culture = { has_cultural_parameter = cannot_hunt }
-			}
+			allowed_to_hunt_trigger = yes
 		}
 	}
 

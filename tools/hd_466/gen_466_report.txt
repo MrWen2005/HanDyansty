@@ -126,12 +126,12 @@ SET k_uuii_yizhou（益州）: hd_528_xiao_yan -> lanling_xiao_555  主君 0
 郡 d_zhuti（朱提）: hd_528_gov_zhuti -> hd_466_gov_zhuti  主君 k_uuii_yizhou；随郡换人的县 5
 郡 d_zitong（梓潼）: hd_528_gov_zitong -> hd_466_gov_zitong  主君 k_uuii_yizhou；随郡换人的县 9
 郡 d_fuling（涪陵）: hd_528_gov_fuling -> hd_466_gov_fuling  主君 k_uuii_yizhou；随郡换人的县 4
-郡 d_jianning（建宁）: hd_528_cuan_zan -> hd_466_gov_jianning  主君 k_uuii_yizhou；随郡换人的县 12
 郡 d_yelang（夜郎）: hd_528_gov_yelang -> hd_466_gov_yelang  主君 k_uuii_yizhou；随郡换人的县 6
 郡 d_yongchang（）: hd_528_gov_yongchang -> hd_466_gov_yongchang  主君 k_uuii_yizhou；随郡换人的县 4
 郡 d_yuexi_ningzhou（越嶲）: hd_528_gov_yuexi_ningzhou -> hd_466_gov_yuexi_ningzhou  主君 k_uuii_yizhou；随郡换人的县 6
 郡 d_yunnan（云南）: hd_528_gov_yunnan -> hd_466_gov_yunnan  主君 k_uuii_yizhou；随郡换人的县 4
 郡 d_zangke（）: hd_528_gov_zangke -> hd_466_gov_zangke  主君 k_uuii_yizhou；随郡换人的县 11
+郡 d_jianning（建宁）: hd_528_cuan_zan -> 1417037  主君 k_uuii_yizhou；随郡换人的县 12
 SET k_uuii_jiaozhou（交州）: hd_528_xiao_yan -> hd_466_yuan_tanyuan  主君 0
 郡 d_nanhai（南海）: hd_528_gov_nanhai -> hd_466_yuan_tanyuan  主君 k_uuii_jiaozhou；随郡换人的县 10
 郡 d_cangwu（苍梧）: hd_528_gov_cangwu -> hd_466_gov_cangwu  主君 k_uuii_jiaozhou；随郡换人的县 11
@@ -245,7 +245,7 @@ SET k_uuii_youzhou（幽州）: hd_528_ge_rong -> 1415014  主君 e_youyan
 郡 d_dongjun（东）: hd_528_gov_dongjun -> hd_466_gov_dongjun  主君 k_uuii_yanzhou；随郡换人的县 10
 郡 d_dunqiu（鄄城）: hd_528_gov_dunqiu -> hd_466_gov_dunqiu  主君 k_uuii_yanzhou；随郡换人的县 6
 郡 d_jiyin（济阴）: hd_528_gov_jiyin -> hd_466_gov_jiyin  主君 k_uuii_yanzhou；随郡换人的县 5
-郡 d_rongyang（荣阳）: zheng_xian_hu -> hd_466_gov_rongyang  主君 k_uuii_yanzhou；随郡换人的县 9
+郡 d_rongyang（荥阳）: zheng_xian_hu -> hd_466_gov_rongyang  主君 k_uuii_yanzhou；随郡换人的县 9
 郡 d_dunhuang（冥泽）: hd_528_yuan_rong -> hd_466_gov_dunhuang  主君 k_uuii_liangzhou；随郡换人的县 4
 郡 d_dunhuang_hexi（敦煌）: hd_528_gov_dunhuang_hexi -> hd_466_gov_dunhuang_hexi  主君 k_uuii_liangzhou；随郡换人的县 6
 郡 d_guangwei（汉阳）: hd_528_du_can -> hd_466_gov_guangwei  主君 k_uuii_liangzhou；随郡换人的县 3
@@ -283,7 +283,7 @@ c_nf_chenjun_yin（陈郡殷氏）: 528 chenjun_yin_026 / 466.1.8 chenjun_yin_01
 c_nf_chenjun_yuan（陈郡袁氏）: 528 chenjun_yuan_053 / 466.1.8 chenjun_yuan_030 -> chenjun_yuan_048  主君 e_jiangdong  [南朝士族，仕建康]  （换人）
 c_nf_chenliu_ruan（陈留阮氏）: 528 chenliu_ruan_041 / 466.1.8 chenliu_ruan_024 -> chenliu_ruan_027  主君 e_jiangdong  [南朝士族，仕建康]  （换人）
 c_nf_danyang_tao（丹阳陶氏）: 528 danyang_tao_018 / 466.1.8 danyang_tao_015 -> danyang_tao_017  主君 e_jiangdong  [南朝士族，仕建康]  （换人）
-c_nf_donghai_wang（东海王氏）: 528 0 / 466.1.8 donghai_wang_015 -> donghai_wang_023  主君 k_uuii_xuzhou  [首府 c_uuii_p_270（郯）所在势力]  （换人）
+c_nf_donghai_wang（东海王氏）: 528 0 / 466.1.8 donghai_wang_015 -> donghai_wang_023  主君 k_uuii_xuzhou  [首府 c_uuii_p_270（郯城）所在势力]  （换人）
 c_nf_dongzu_cui（清河崔氏东祖）: 528 0 / 466.1.8 dongzu_cui_020 -> dongzu_cui_026  主君 e_bingzhou  [首府 c_uuii_p_1265（平城）所在势力]  （换人）
 c_nf_dongzu_li（赵郡李氏东祖）: 528 zhaojun_li_401 / 466.1.8 dongzu_li_004 -> dongzu_li_009  主君 e_bingzhou  [首府 c_uuii_p_1265（平城）所在势力]  （换人）
 c_nf_dunhuang_song（敦煌宋氏）: 528 0 / 466.1.8 dunhuang_song_007 -> 0  主君 None  [本族（dunhuang_song）466 年无在世成年男子]

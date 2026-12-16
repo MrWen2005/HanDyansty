@@ -10,7 +10,7 @@ da_he_zhi_zu_yan={
 	dynasty_house="house_121010001001013"
 	father="da_he_da_zu_yan_ren_dai_bie"
 	culture="japanese"
-	rite="shinto"
+	rite=fusang_pagan
 	diplomacy="5"
 	martial="8"
 	stewardship="7"
@@ -23,6 +23,7 @@ da_he_zhi_zu_yan={
 	84.7.1={
 		birth=yes
 	}
+	160.1.26 = { rite = shinto }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	190.7.1={
 		death=yes
 	}

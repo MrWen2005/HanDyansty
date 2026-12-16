@@ -1,0 +1,8 @@
+﻿l_simp_chinese:
+ # HD 2026-12-15：上朝按钮已停用，宫廷事务改为平时随机发生；宫廷显赫等级每月提供正统性。只覆盖原版里仍让玩家去主持朝会的说明文字。
+ game_concept_hold_court_desc:0 "[realm|E]的[vassals|E]和[courtiers|E]来到[royal_court|E]，向[liege|E]请愿并表达不满的场合。不必专门召集，这类宫廷事务平时就会随机发生。\n\n需要领主裁断的情形有很多，小到琐碎的纠纷和误会，大到整个领地的灾难。大部分事务都会有一项有益的解决方案——倘若不对相关方有利，那至少是对领主有利。"
+ ra_rc_hold_court:0 "宫廷事务"
+ ra_rc_hold_court_desc:0 "[realm|E]各地的请愿者会不时来到你的朝廷，将各自的问题带来接受你明智的裁断。这些宫廷事务平时随机发生，不必专门召集朝会。"
+ ra_rc_conclusion_desc:0 "这是[royal_court|E]教程的结束。\n\n现在，你可以自由探索任何你喜欢的事物。提升[court_grandeur_level|E]吧，等级越高，每月获得的[legitimacy|E]越多！"
+ game_concept_royal_court_desc:0 "显贵的[rulers|E]有足够的声望去维持一个朝廷，能借以获得多种增益和机会。\n\n若一位[GetGovernment( 'feudal_government' ).GetName]、[GetGovernment( 'clan_government' ).GetName]、或[GetGovernment( 'tribal_government' ).GetName][ruler|E]成为[king|E]或[emperor|E]，即可开启自己的朝廷。\n\n每个朝廷都有[court_grandeur_level|E]，根据该朝廷的声望和[court_type|E]给予增益；等级越高，每月获得的[legitimacy|E]越多。\n\n请愿者、[vassals|E]和[courtiers|E]可能会出现在你的朝廷，[realm|E]里的各种宫廷事务也会不时找上门来，等你裁断。\n\n朝廷也允许统治者展示[court_artifacts|E]，而有[inspired|E]的[guests|E]可能会在朝廷出现，提出创造新的[artifacts|E]。\n\n你死后，你的[player_heir|E]会继承你的朝廷。"
+ game_concept_legitimacy_level_desc:0 "$game_concept_legitimacy_levels$可以通过各种方式获得：赢得[wars|E]，释放[valuable_prisoners|E]，创造[legends|E]，提升[court_grandeur_level|E]，或者参加[activities|E]。\n\n不过，正统性等级也会降低：[epidemics|E]肆虐[capital|E]，输掉战争（尤其是[faction|E]战争），失去[titles|E]，或者[hostile_scheme|E]曝光是降低$game_concept_legitimacy$的几种主要方法。[AddLocalizationIf( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_nomadic' ), 'game_concept_legitimacy_level_desc_nomadic' )]"

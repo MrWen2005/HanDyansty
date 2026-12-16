@@ -1,0 +1,33 @@
+﻿# 218、253、263 剧本法理（2026-12-15 由开局脚本 hd218_wei_dejure_effect、hd253_dejure_effect 搬入 history）。
+# 218.1.1 魏国挂天朝、九州挂魏国、魏实控的荆扬益诸郡就近挂魏的州；253.3.1 起汉中、武都、阴平改挂梁州（k_liaozhou，蜀）；
+# 263.9.21 起恢复原法理（之后的开局与 280.1.1 南北朝法理照旧）。只改郡→州、州→帝国、帝国→霸权，县一律不动。
+
+d_anfeng = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_anlu = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_fangling = { 218.1.1 = { de_jure_liege = k_uuii_sili } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_guangling_yangzhou = { 218.1.1 = { de_jure_liege = k_uuii_xuzhou } 263.9.21 = { de_jure_liege = k_uuii_yangzhou } }
+d_hanzhong = { 218.1.1 = { de_jure_liege = k_uuii_sili } 253.3.1 = { de_jure_liege = k_liaozhou } 263.9.21 = { de_jure_liege = k_uuii_yizhou } }
+d_huainan = { 218.1.1 = { de_jure_liege = k_uuii_xuzhou } 263.9.21 = { de_jure_liege = k_uuii_yangzhou } }
+d_jingling = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_liyang = { 218.1.1 = { de_jure_liege = k_uuii_xuzhou } 263.9.21 = { de_jure_liege = k_uuii_yangzhou } }
+d_luan = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_yangzhou } }
+d_nanxiang = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_nanyang = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_shangyong = { 218.1.1 = { de_jure_liege = k_uuii_sili } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_weixing = { 218.1.1 = { de_jure_liege = k_uuii_sili } 263.9.21 = { de_jure_liege = k_uuii_yizhou } }
+d_wudou = { 218.1.1 = { de_jure_liege = k_uuii_sili } 253.3.1 = { de_jure_liege = k_liaozhou } 263.9.21 = { de_jure_liege = k_uuii_yizhou } }
+d_xiangyang = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_xinye = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_yinping1 = { 218.1.1 = { de_jure_liege = k_uuii_liangzhou } 253.3.1 = { de_jure_liege = k_liaozhou } 263.9.21 = { de_jure_liege = k_uuii_yizhou } }
+d_yiyang = { 218.1.1 = { de_jure_liege = k_uuii_yuzhou } 263.9.21 = { de_jure_liege = k_uuii_jingzhou } }
+d_zhongli = { 218.1.1 = { de_jure_liege = k_uuii_xuzhou } 263.9.21 = { de_jure_liege = k_uuii_yangzhou } }
+e_hd218_wei = { 218.1.1 = { de_jure_liege = h_china } 263.9.21 = { de_jure_liege = 0 } }
+k_uuii_bingzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_bingzhou } }
+k_uuii_jizhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_youyan } }
+k_uuii_liangzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_bingliang } }
+k_uuii_qingzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_zhongyuan } }
+k_uuii_sili = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_han } }
+k_uuii_xuzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_zhongyuan } }
+k_uuii_yanzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_zhongyuan } }
+k_uuii_youzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_youyan } }
+k_uuii_yuzhou = { 218.1.1 = { de_jure_liege = e_hd218_wei } 263.9.21 = { de_jure_liege = e_zhongyuan } }

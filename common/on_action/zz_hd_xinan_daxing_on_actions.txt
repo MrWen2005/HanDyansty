@@ -1,0 +1,35 @@
+﻿# 西南风味第四期：南中大姓线（2026-12-15）。只追加子 on_action。
+# 大姓相争：每年一次，只从宁州（k_uuii_ningzhou）持有者出发；宁州无人持有时什么也不做。25% 抽中才去判断两家大姓（条件在事件 trigger 里，root = 宁州持有者）。
+yearly_global_pulse = {
+	on_actions = { hd_xinan_daxing_yearly }
+}
+
+hd_xinan_daxing_yearly = {
+	trigger = {
+		current_year >= 304
+		exists = title:k_uuii_ningzhou.holder
+	}
+	effect = {
+		title:k_uuii_ningzhou.holder = {
+			random = {
+				chance = 25
+				trigger_event = hd_xinan.3201
+			}
+		}
+	}
+}
+
+# 贮贝器：只在 22、89 两个剧本开局（出大厅后，原版历史宝物也在此时生成）
+on_game_start_after_lobby = {
+	on_actions = { hd_xinan_zhubeiqi_game_start }
+}
+
+hd_xinan_zhubeiqi_game_start = {
+	trigger = {
+		OR = {
+			game_start_date = 22.11.13
+			game_start_date = 89.1.30
+		}
+	}
+	effect = { hd_xinan_zhubeiqi_game_start_effect = yes }
+}

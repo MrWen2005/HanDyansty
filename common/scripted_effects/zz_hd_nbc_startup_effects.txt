@@ -33,7 +33,6 @@ hd_nbc_game_start_effect = {
 	}
 	hd_nbc_dynastic_cycle_effect = yes
 	hd_nbc_hi_done_effect = yes
-	hd_nbc_culture_effect = yes
 	hd_nbc_realm_display_effect = yes
 	# 10-27 两晋统一线 4-D：大厅地图也显示改正后的国号（成汉→汉、仇池）；两效果各带日期闸门，可重复调用
 	hd_j16_346d_realm_names_346_effect = yes
@@ -103,7 +102,6 @@ hd_nbc_after_lobby_effect = {
 		# 桓温伐蜀已改为统一心跳节点 E2-J90（D9，zz_hd_j16_e2_346_effects.txt），受史实事件开关控制，开局第 1 天的首跳开打
 	}
 	else = {
-		hd_nbc404_court_effect = yes
 		hd_nbc404_capitals_effect = yes
 		# 气吞万里已改为统一心跳节点 E5-J50（D9，zz_hd_j16_e5_395_effects.txt），受史实事件开关控制，开局第 1 天的首跳开打
 		hd_nbc404_era_effect = yes
@@ -155,36 +153,6 @@ hd_nbc404_era_effect = {
 	hd_nbc_set_era_effect = { WHO = tuoba_011 KEY = tianxing YEAR = 7 }           # 北魏 天兴七年
 	hd_nbc_set_era_effect = { WHO = changli_murong_028 KEY = jianping YEAR = 5 }  # 南燕 建平五年
 	hd_nbc_set_era_effect = { WHO = changli_murong_048 KEY = guangshi YEAR = 4 }  # 后燕 光始四年
-}
-
-# 404：晋安帝、司马德文在桓玄宫中；气吞万里诸人归刘裕帐下
-hd_nbc404_court_effect = {
-	# 晋安帝持河内司马氏世族头衔，头衔历史里已写作桓玄的封臣，不再 add_courtier（对统治者无效）
-	# 司马德文同理由历史雇主决定
-	character:suiyuli_liu_013 ?= {
-		if = {
-			limit = { is_alive = yes }
-			hd_nbc404_join_liu_yu_effect = { WHO = peixian_liu_005 }        # 刘毅
-			hd_nbc404_join_liu_yu_effect = { WHO = donghai_he_wu_ji }       # 何无忌
-			hd_nbc404_join_liu_yu_effect = { WHO = suiyuli_liu_015 }        # 刘道规
-			hd_nbc404_join_liu_yu_effect = { WHO = pingchang_meng_chang }      # 孟昶
-			hd_nbc404_join_liu_yu_effect = { WHO = hd_nbc_zhuge_changmin }  # 诸葛长民
-			hd_nbc404_join_liu_yu_effect = { WHO = suiyuli_liu_014 }        # 刘道怜
-			hd_nbc404_join_liu_yu_effect = { WHO = gaoping_tan_ping_zhi }   # 檀凭之
-		}
-	}
-	# 谯纵五城水口兵变已改由历史入侵「谯纵据蜀」发起（zz_hd_hi_on_actions.txt，404–412），hd_nbc.0001 不再排期
-}
-hd_nbc404_join_liu_yu_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-			}
-			character:suiyuli_liu_013 = { add_courtier = character:$WHO$ }
-		}
-	}
 }
 
 # 北魏都平城（代郡大同县）
@@ -425,10 +393,10 @@ hd_nbc_qiaojun_effect = {
 }
 
 ############################################################
-# 新文化（docs/南北朝剧本_改进计划.md 3.9、8.2）：只在南北朝开局改人物与县的文化，history 不改，184、218 不受影响
+# 新文化（docs/南北朝剧本_改进计划.md 3.9、8.2）：开局在世人物与各县的新文化已写进 history（2026-12-15 由原 hd_nbc_culture_effect 搬入），这里只留运行时用的一段
 ############################################################
 
-# Character：原文化是 xianbei / xiongnu 的鲜卑各部、柔然、高车王族改用新文化。开局时对全部在世者执行，hbirth 出场时也执行
+# Character：原文化是 xianbei / xiongnu 的鲜卑各部、柔然、高车王族改用新文化。只由 hbirth 按年出场时调用（开局在世者已在 history 里改好）
 hd_nbc_assign_culture_effect = {
 	if = {
 		limit = {
@@ -496,76 +464,6 @@ hd_nbc_assign_culture_effect = {
 		else_if = {
 			limit = { culture = culture:xiongnu dynasty ?= dynasty:hulv_dyn }
 			set_culture = culture:hd_gaoche
-		}
-	}
-}
-
-hd_nbc_county_culture_effect = {
-	title:$COUNTY$ ?= {
-		if = {
-			limit = {
-				OR = {
-					culture = culture:xianbei
-					culture = culture:xiongnu
-				}
-			}
-			set_county_culture = culture:$CULTURE$
-		}
-	}
-}
-
-hd_nbc_culture_effect = {
-	every_living_character = {
-		limit = {
-			OR = {
-				culture = culture:xianbei
-				culture = culture:xiongnu
-			}
-		}
-		hd_nbc_assign_culture_effect = yes
-	}
-	# 代北（定襄、雁门、代、云中、拓跋）→ 拓跋鲜卑
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1265 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1269 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1317 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1319 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1323 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1325 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1333 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1338 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1410 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2660 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2664 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2670 CULTURE = hd_tuoba }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2674 CULTURE = hd_tuoba }
-	# 昌黎 → 慕容鲜卑；宇文故地 → 宇文鲜卑
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3479 CULTURE = hd_murong }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3482 CULTURE = hd_murong }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3492 CULTURE = hd_murong }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3775 CULTURE = hd_murong }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3778 CULTURE = hd_yuwen }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3827 CULTURE = hd_yuwen }
-	# 河西鲜卑故地、乌海 → 河西鲜卑
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_1572 CULTURE = hd_hexi_xianbei }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2743 CULTURE = hd_hexi_xianbei }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2748 CULTURE = hd_hexi_xianbei }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_2749 CULTURE = hd_hexi_xianbei }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3089 CULTURE = hd_hexi_xianbei }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_3579 CULTURE = hd_hexi_xianbei }
-	hd_nbc_county_culture_effect = { COUNTY = c_uuii_p_4722 CULTURE = hd_hexi_xianbei }
-	# 漠北（k_otuken）→ 柔然：404 年社仑已称汗；346 年漠北仍是匈奴余部和高车诸部，不改
-	if = {
-		limit = { game_start_date = 404.3.24 }
-		title:k_otuken = {
-			every_de_jure_county = {
-				limit = {
-					OR = {
-						culture = culture:xianbei
-						culture = culture:xiongnu
-					}
-				}
-				set_county_culture = culture:hd_rouran
-			}
 		}
 	}
 }

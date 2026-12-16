@@ -1,4 +1,4 @@
-﻿# 汉晋春秋路网，由 tools/hd_markets/recut_roads.py 从 tools/hd_markets/roads_src/ 的快照（tools/hd_roads/gen_roads.py 的产出）重切，端点为 tools/hd_markets/markets.txt 的 87 个市场首府；勿手改。
+﻿# 汉晋春秋路网，由 tools/hd_markets/recut_roads.py 从 tools/hd_markets/roads_src/ 的快照（tools/hd_roads/gen_roads.py 的产出）重切，端点为 tools/hd_markets/markets.txt 的 88 个市场首府；勿手改。
 # 只用快照里已有的相邻省对，gfx/map/spline_network/spline_network.splnet 无需重新生成。
 # 与原版同名，用来盖掉原版那套按原版省份 ID 写的路线。
 
@@ -49,7 +49,7 @@ hd_mk_jingzhao_to_henan_01_road = {
 }
 
 hd_mk_jingzhao_to_tianshui_01_road = {
-	# 关中（长安） → 陇右（冀），沿陇关道·河西道、回中道、褒斜道
+	# 关中（长安） → 陇右（冀城），沿陇关道·河西道、回中道、褒斜道
 	tier = 1
 	provinces = {
 		867 # 长安
@@ -81,7 +81,7 @@ hd_mk_jingzhao_to_tianshui_01_road = {
 }
 
 hd_mk_jingzhao_to_tianshui_02_road = {
-	# 关中（长安） → 陇右（冀），沿陇关道·河西道、褒斜道、回中道
+	# 关中（长安） → 陇右（冀城），沿陇关道·河西道、褒斜道、回中道
 	tier = 1
 	provinces = {
 		867 # 长安
@@ -339,7 +339,7 @@ hd_mk_henan_to_hedong_01_road = {
 }
 
 hd_mk_henan_to_henei_01_road = {
-	# 河洛（河南） → 河内（怀），沿驰道·燕赵道、太行道、驰道·东方大道
+	# 河洛（河南） → 河内（怀城），沿驰道·燕赵道、太行道、驰道·东方大道
 	tier = 1
 	provinces = {
 		793 # 河南
@@ -361,7 +361,7 @@ hd_mk_henan_to_henei_01_road = {
 }
 
 hd_mk_henan_to_henei_02_road = {
-	# 河洛（河南） → 河内（怀），沿驰道·燕赵道、驰道·东方大道
+	# 河洛（河南） → 河内（怀城），沿驰道·燕赵道、驰道·东方大道
 	tier = 1
 	provinces = {
 		793 # 河南
@@ -463,7 +463,7 @@ hd_mk_hedong_to_taiyuan_01_road = {
 }
 
 hd_mk_henei_to_chenliu_yuzhou_01_road = {
-	# 河内（怀） → 陈留（陈留），沿徐淮道、驰道·东方大道
+	# 河内（怀城） → 陈留（陈留），沿徐淮道、驰道·东方大道
 	tier = 1
 	provinces = {
 		2475 # 怀
@@ -485,7 +485,7 @@ hd_mk_henei_to_chenliu_yuzhou_01_road = {
 }
 
 hd_mk_henei_to_weijun_01_road = {
-	# 河内（怀） → 邺（邺城），沿驰道·燕赵道
+	# 河内（怀城） → 邺（邺城），沿驰道·燕赵道
 	tier = 1
 	provinces = {
 		2475 # 怀
@@ -504,7 +504,7 @@ hd_mk_henei_to_weijun_01_road = {
 }
 
 hd_mk_henei_to_taiyuan_01_road = {
-	# 河内（怀） → 太原（晋阳），沿汾晋道、驰道·燕赵道、太行道
+	# 河内（怀城） → 太原（晋阳），沿汾晋道、驰道·燕赵道、太行道
 	tier = 1
 	provinces = {
 		2475 # 怀
@@ -545,7 +545,7 @@ hd_mk_henei_to_taiyuan_01_road = {
 }
 
 hd_mk_henei_to_shangdang_01_road = {
-	# 河内（怀） → 上党（长子），沿太行道、驰道·燕赵道
+	# 河内（怀城） → 上党（长子），沿太行道、驰道·燕赵道
 	tier = 1
 	provinces = {
 		2475 # 怀
@@ -767,7 +767,7 @@ hd_mk_changshan_to_taiyuan_01_road = {
 }
 
 hd_mk_zhongshan_to_guangyang_01_road = {
-	# 中山（卢奴） → 蓟（蓟），沿驰道·燕赵道
+	# 中山（卢奴） → 蓟（蓟城），沿驰道·燕赵道
 	tier = 1
 	provinces = {
 		407 # 卢奴
@@ -792,7 +792,7 @@ hd_mk_zhongshan_to_guangyang_01_road = {
 }
 
 hd_mk_guangyang_to_liaoxi_01_road = {
-	# 蓟（蓟） → 辽西（海阳），沿傍海道
+	# 蓟（蓟城） → 辽西（海阳），沿傍海道
 	tier = 1
 	provinces = {
 		2547 # 蓟
@@ -816,7 +816,7 @@ hd_mk_guangyang_to_liaoxi_01_road = {
 }
 
 hd_mk_guangyang_to_liaodong_01_road = {
-	# 蓟（蓟） → 辽东（辽队），沿傍海道
+	# 蓟（蓟城） → 辽东（辽队），沿傍海道
 	tier = 1
 	provinces = {
 		2547 # 蓟
@@ -1012,7 +1012,7 @@ hd_mk_shangjun_to_anding_01_road = {
 }
 
 hd_mk_anding_to_tianshui_01_road = {
-	# 安定（临泾） → 陇右（冀），沿回中道、陇关道·河西道
+	# 安定（临泾） → 陇右（冀城），沿回中道、陇关道·河西道
 	tier = 1
 	provinces = {
 		3000 # 临泾
@@ -1075,7 +1075,7 @@ hd_mk_dunhuang_hexi_to_wuwei_01_road = {
 }
 
 hd_mk_wuwei_to_tianshui_01_road = {
-	# 武威（姑臧） → 陇右（冀），沿陇关道·河西道
+	# 武威（姑臧） → 陇右（冀城），沿陇关道·河西道
 	tier = 1
 	provinces = {
 		1564 # 姑臧
@@ -1100,7 +1100,7 @@ hd_mk_wuwei_to_tianshui_01_road = {
 }
 
 hd_mk_tianshui_to_hanzhong_01_road = {
-	# 陇右（冀） → 汉中（南郑），沿陈仓道、金牛道、褒斜道、陇关道·河西道
+	# 陇右（冀城） → 汉中（南郑），沿陈仓道、金牛道、褒斜道、陇关道·河西道
 	tier = 1
 	provinces = {
 		1520 # 冀
@@ -1126,7 +1126,7 @@ hd_mk_tianshui_to_hanzhong_01_road = {
 }
 
 hd_mk_tianshui_to_hanzhong_02_road = {
-	# 陇右（冀） → 汉中（南郑），沿褒斜道、陈仓道、金牛道、陇关道·河西道
+	# 陇右（冀城） → 汉中（南郑），沿褒斜道、陈仓道、金牛道、陇关道·河西道
 	tier = 1
 	provinces = {
 		1520 # 冀
@@ -1150,7 +1150,7 @@ hd_mk_tianshui_to_hanzhong_02_road = {
 }
 
 hd_mk_anfeng_to_lujiang_01_road = {
-	# 寿春（寿春） → 庐江（舒），沿江淮道
+	# 寿春（寿春） → 庐江（舒城），沿江淮道
 	tier = 1
 	provinces = {
 		1961 # 寿春
@@ -1212,7 +1212,7 @@ hd_mk_anfeng_to_danyang_01_road = {
 }
 
 hd_mk_danyang_to_wujun_01_road = {
-	# 建业（建业） → 吴（吴），沿江南驰道
+	# 建业（建业） → 吴（吴城），沿江南驰道
 	tier = 1
 	provinces = {
 		4389 # 建业
@@ -1234,7 +1234,7 @@ hd_mk_danyang_to_wujun_01_road = {
 }
 
 hd_mk_wujun_to_kuaiji_01_road = {
-	# 吴（吴） → 会稽（山阴），沿江南驰道
+	# 吴（吴城） → 会稽（山阴），沿江南驰道
 	tier = 1
 	provinces = {
 		2108 # 吴
@@ -1712,8 +1712,8 @@ hd_mk_zitong_to_jianning_01_road = {
 	}
 }
 
-hd_mk_yuexi_to_jianning_01_road = {
-	# 越嶲（邛都） → 滇池（滇池），沿灵关道
+hd_mk_yuexi_to_yongchang_01_road = {
+	# 越嶲（邛都） → 永昌（比苏），沿灵关道
 	tier = 1
 	provinces = {
 		5984 # 邛都
@@ -1729,9 +1729,18 @@ hd_mk_yuexi_to_jianning_01_road = {
 		5360 # 秦臧·路赕
 		5699 # 秦臧
 		5327 # 秦臧·曲驿
-		5325 # 连然·螺山
-		5330 # 连然
-		5329 # 滇池
+		5324 # 秦臧·鹿川
+		6278 # 云南·南涧
+		5648 # 弄栋·姚安
+		5550 # 云南·洛诺
+		4751 # 云南
+		5326 # 云南·祥云
+		5337 # 邪龙·弥渡
+		5336 # 邪龙
+		5334 # 楪榆·石桥
+		5333 # 楪榆
+		5338 # 比苏·云龙
+		6162 # 比苏
 	}
 }
 
@@ -1976,7 +1985,7 @@ hd_mk_fengyi_to_anding_04_road = {
 }
 
 hd_mk_henan_to_henei_03_road = {
-	# 河洛（河南） → 河内（怀），沿驰道·东方大道、驰道·燕赵道
+	# 河洛（河南） → 河内（怀城），沿驰道·东方大道、驰道·燕赵道
 	tier = 0
 	provinces = {
 		793 # 河南
@@ -2071,7 +2080,7 @@ hd_mk_henan_to_shanyang_01_road = {
 }
 
 hd_mk_hedong_to_henei_01_road = {
-	# 河东（安邑） → 河内（怀），沿驰道·燕赵道、太行道、汾晋道
+	# 河东（安邑） → 河内（怀城），沿驰道·燕赵道、太行道、汾晋道
 	tier = 0
 	provinces = {
 		1010 # 安邑
@@ -2100,7 +2109,7 @@ hd_mk_hedong_to_henei_01_road = {
 }
 
 hd_mk_hedong_to_henei_02_road = {
-	# 河东（安邑） → 河内（怀），沿驰道·燕赵道、太行道、汾晋道
+	# 河东（安邑） → 河内（怀城），沿驰道·燕赵道、太行道、汾晋道
 	tier = 0
 	provinces = {
 		1010 # 安邑
@@ -2224,7 +2233,7 @@ hd_mk_hedong_to_shangjun_02_road = {
 }
 
 hd_mk_henei_to_yinchuan_01_road = {
-	# 河内（怀） → 颍川（阳翟），沿驰道·东方大道
+	# 河内（怀城） → 颍川（阳翟），沿驰道·东方大道
 	tier = 0
 	provinces = {
 		2475 # 怀
@@ -2247,7 +2256,7 @@ hd_mk_henei_to_yinchuan_01_road = {
 }
 
 hd_mk_henei_to_yinchuan_02_road = {
-	# 河内（怀） → 颍川（阳翟），沿驰道·燕赵道
+	# 河内（怀城） → 颍川（阳翟），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		2475 # 怀
@@ -2267,7 +2276,7 @@ hd_mk_henei_to_yinchuan_02_road = {
 }
 
 hd_mk_henei_to_chenliu_yuzhou_02_road = {
-	# 河内（怀） → 陈留（陈留），沿驰道·东方大道
+	# 河内（怀城） → 陈留（陈留），沿驰道·东方大道
 	tier = 0
 	provinces = {
 		2475 # 怀
@@ -2287,7 +2296,7 @@ hd_mk_henei_to_chenliu_yuzhou_02_road = {
 }
 
 hd_mk_henei_to_dongjun_01_road = {
-	# 河内（怀） → 濮阳（濮阳），沿驰道·燕赵道
+	# 河内（怀城） → 濮阳（濮阳），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		2475 # 怀
@@ -2305,7 +2314,7 @@ hd_mk_henei_to_dongjun_01_road = {
 }
 
 hd_mk_henei_to_dongjun_02_road = {
-	# 河内（怀） → 濮阳（濮阳），沿驰道·燕赵道
+	# 河内（怀城） → 濮阳（濮阳），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		2475 # 怀
@@ -2322,7 +2331,7 @@ hd_mk_henei_to_dongjun_02_road = {
 }
 
 hd_mk_henei_to_shangdang_02_road = {
-	# 河内（怀） → 上党（长子），沿太行道
+	# 河内（怀城） → 上党（长子），沿太行道
 	tier = 0
 	provinces = {
 		2475 # 怀
@@ -2338,7 +2347,7 @@ hd_mk_henei_to_shangdang_02_road = {
 }
 
 hd_mk_yinchuan_to_chenguo_01_road = {
-	# 颍川（阳翟） → 陈汝（陈）
+	# 颍川（阳翟） → 陈汝（陈城）
 	tier = 0
 	provinces = {
 		1611 # 阳翟
@@ -2354,7 +2363,7 @@ hd_mk_yinchuan_to_chenguo_01_road = {
 }
 
 hd_mk_yinchuan_to_chenguo_02_road = {
-	# 颍川（阳翟） → 陈汝（陈）
+	# 颍川（阳翟） → 陈汝（陈城）
 	tier = 0
 	provinces = {
 		1611 # 阳翟
@@ -2371,7 +2380,7 @@ hd_mk_yinchuan_to_chenguo_02_road = {
 }
 
 hd_mk_yinchuan_to_chenguo_03_road = {
-	# 颍川（阳翟） → 陈汝（陈）
+	# 颍川（阳翟） → 陈汝（陈城）
 	tier = 0
 	provinces = {
 		1611 # 阳翟
@@ -2495,7 +2504,7 @@ hd_mk_yinchuan_to_nanyang_02_road = {
 }
 
 hd_mk_chenguo_to_chenliu_yuzhou_01_road = {
-	# 陈汝（陈） → 陈留（陈留），沿徐淮道
+	# 陈汝（陈城） → 陈留（陈留），沿徐淮道
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2524,7 +2533,7 @@ hd_mk_chenguo_to_chenliu_yuzhou_01_road = {
 }
 
 hd_mk_chenguo_to_chenliu_yuzhou_02_road = {
-	# 陈汝（陈） → 陈留（陈留）
+	# 陈汝（陈城） → 陈留（陈留）
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2536,7 +2545,7 @@ hd_mk_chenguo_to_chenliu_yuzhou_02_road = {
 }
 
 hd_mk_chenguo_to_chenliu_yuzhou_03_road = {
-	# 陈汝（陈） → 陈留（陈留），沿徐淮道
+	# 陈汝（陈城） → 陈留（陈留），沿徐淮道
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2566,7 +2575,7 @@ hd_mk_chenguo_to_chenliu_yuzhou_03_road = {
 }
 
 hd_mk_chenguo_to_chenliu_yuzhou_04_road = {
-	# 陈汝（陈） → 陈留（陈留），沿徐淮道
+	# 陈汝（陈城） → 陈留（陈留），沿徐淮道
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2595,7 +2604,7 @@ hd_mk_chenguo_to_chenliu_yuzhou_04_road = {
 }
 
 hd_mk_chenguo_to_pencheng_01_road = {
-	# 陈汝（陈） → 彭城（彭城），沿徐淮道
+	# 陈汝（陈城） → 彭城（彭城），沿徐淮道
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2633,7 +2642,7 @@ hd_mk_chenguo_to_pencheng_01_road = {
 }
 
 hd_mk_chenguo_to_pencheng_02_road = {
-	# 陈汝（陈） → 彭城（彭城）
+	# 陈汝（陈城） → 彭城（彭城）
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2660,7 +2669,7 @@ hd_mk_chenguo_to_pencheng_02_road = {
 }
 
 hd_mk_chenguo_to_pencheng_03_road = {
-	# 陈汝（陈） → 彭城（彭城）
+	# 陈汝（陈城） → 彭城（彭城）
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2689,7 +2698,7 @@ hd_mk_chenguo_to_pencheng_03_road = {
 }
 
 hd_mk_chenguo_to_pencheng_04_road = {
-	# 陈汝（陈） → 彭城（彭城）
+	# 陈汝（陈城） → 彭城（彭城）
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2721,7 +2730,7 @@ hd_mk_chenguo_to_pencheng_04_road = {
 }
 
 hd_mk_chenguo_to_anfeng_01_road = {
-	# 陈汝（陈） → 寿春（寿春）
+	# 陈汝（陈城） → 寿春（寿春）
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -2764,7 +2773,7 @@ hd_mk_chenguo_to_anfeng_01_road = {
 }
 
 hd_mk_chenguo_to_nanyang_01_road = {
-	# 陈汝（陈） → 南阳（宛城）
+	# 陈汝（陈城） → 南阳（宛城）
 	tier = 0
 	provinces = {
 		7092 # 陈
@@ -3810,7 +3819,7 @@ hd_mk_guangling_to_anfeng_01_road = {
 }
 
 hd_mk_guangling_to_lujiang_01_road = {
-	# 广陵（广陵） → 庐江（舒），沿江淮道
+	# 广陵（广陵） → 庐江（舒城），沿江淮道
 	tier = 0
 	provinces = {
 		7062 # 广陵
@@ -3831,7 +3840,7 @@ hd_mk_guangling_to_lujiang_01_road = {
 }
 
 hd_mk_guangling_to_lujiang_02_road = {
-	# 广陵（广陵） → 庐江（舒），沿江淮道
+	# 广陵（广陵） → 庐江（舒城），沿江淮道
 	tier = 0
 	provinces = {
 		7062 # 广陵
@@ -4150,7 +4159,7 @@ hd_mk_anping_to_zhongshan_03_road = {
 }
 
 hd_mk_anping_to_guangyang_01_road = {
-	# 信都（信都） → 蓟（蓟），沿傍海道
+	# 信都（信都） → 蓟（蓟城），沿傍海道
 	tier = 0
 	provinces = {
 		4226 # 信都
@@ -4209,7 +4218,7 @@ hd_mk_changshan_to_zhongshan_02_road = {
 }
 
 hd_mk_changshan_to_guangyang_01_road = {
-	# 常山（元氏） → 蓟（蓟），沿驰道·燕赵道
+	# 常山（元氏） → 蓟（蓟城），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		295 # 元氏
@@ -4295,7 +4304,7 @@ hd_mk_changshan_to_shangdang_01_road = {
 }
 
 hd_mk_zhongshan_to_guangyang_02_road = {
-	# 中山（卢奴） → 蓟（蓟），沿驰道·燕赵道
+	# 中山（卢奴） → 蓟（蓟城），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		407 # 卢奴
@@ -4321,7 +4330,7 @@ hd_mk_zhongshan_to_guangyang_02_road = {
 }
 
 hd_mk_zhongshan_to_guangyang_03_road = {
-	# 中山（卢奴） → 蓟（蓟），沿驰道·燕赵道
+	# 中山（卢奴） → 蓟（蓟城），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		407 # 卢奴
@@ -4354,7 +4363,7 @@ hd_mk_zhongshan_to_guangyang_03_road = {
 }
 
 hd_mk_guangyang_to_liaoxi_02_road = {
-	# 蓟（蓟） → 辽西（海阳），沿傍海道
+	# 蓟（蓟城） → 辽西（海阳），沿傍海道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4382,7 +4391,7 @@ hd_mk_guangyang_to_liaoxi_02_road = {
 }
 
 hd_mk_guangyang_to_liaodong_02_road = {
-	# 蓟（蓟） → 辽东（辽队），沿傍海道
+	# 蓟（蓟城） → 辽东（辽队），沿傍海道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4421,7 +4430,7 @@ hd_mk_guangyang_to_liaodong_02_road = {
 }
 
 hd_mk_guangyang_to_yanmen_youzhou_01_road = {
-	# 蓟（蓟） → 雁门（阴馆），沿驰道·燕赵道
+	# 蓟（蓟城） → 雁门（阴馆），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4451,7 +4460,7 @@ hd_mk_guangyang_to_yanmen_youzhou_01_road = {
 }
 
 hd_mk_guangyang_to_yanmen_youzhou_02_road = {
-	# 蓟（蓟） → 雁门（阴馆），沿雁门道
+	# 蓟（蓟城） → 雁门（阴馆），沿雁门道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4478,7 +4487,7 @@ hd_mk_guangyang_to_yanmen_youzhou_02_road = {
 }
 
 hd_mk_guangyang_to_gaojuli_01_road = {
-	# 蓟（蓟） → 高句丽（国内城），沿傍海道
+	# 蓟（蓟城） → 高句丽（国内城），沿傍海道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4523,7 +4532,7 @@ hd_mk_guangyang_to_gaojuli_01_road = {
 }
 
 hd_mk_guangyang_to_xixianbei_01_road = {
-	# 蓟（蓟） → 鲜卑（弹汗山），沿傍海道
+	# 蓟（蓟城） → 鲜卑（弹汗山），沿傍海道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4547,7 +4556,7 @@ hd_mk_guangyang_to_xixianbei_01_road = {
 }
 
 hd_mk_guangyang_to_xixianbei_02_road = {
-	# 蓟（蓟） → 鲜卑（弹汗山）
+	# 蓟（蓟城） → 鲜卑（弹汗山）
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4568,7 +4577,7 @@ hd_mk_guangyang_to_xixianbei_02_road = {
 }
 
 hd_mk_guangyang_to_xixianbei_03_road = {
-	# 蓟（蓟） → 鲜卑（弹汗山），沿驰道·燕赵道
+	# 蓟（蓟城） → 鲜卑（弹汗山），沿驰道·燕赵道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -4594,7 +4603,7 @@ hd_mk_guangyang_to_xixianbei_03_road = {
 }
 
 hd_mk_guangyang_to_sagu_01_road = {
-	# 蓟（蓟） → 松漠（萨孤），沿傍海道
+	# 蓟（蓟城） → 松漠（萨孤），沿傍海道
 	tier = 0
 	provinces = {
 		2547 # 蓟
@@ -5503,7 +5512,7 @@ hd_mk_anding_to_wuwei_01_road = {
 }
 
 hd_mk_anding_to_tianshui_02_road = {
-	# 安定（临泾） → 陇右（冀），沿陇关道·河西道
+	# 安定（临泾） → 陇右（冀城），沿陇关道·河西道
 	tier = 0
 	provinces = {
 		3000 # 临泾
@@ -5521,7 +5530,7 @@ hd_mk_anding_to_tianshui_02_road = {
 }
 
 hd_mk_anding_to_tianshui_03_road = {
-	# 安定（临泾） → 陇右（冀），沿回中道、陇关道·河西道
+	# 安定（临泾） → 陇右（冀城），沿回中道、陇关道·河西道
 	tier = 0
 	provinces = {
 		3000 # 临泾
@@ -5549,7 +5558,7 @@ hd_mk_anding_to_tianshui_03_road = {
 }
 
 hd_mk_anding_to_tianshui_04_road = {
-	# 安定（临泾） → 陇右（冀），沿回中道、陇关道·河西道
+	# 安定（临泾） → 陇右（冀城），沿回中道、陇关道·河西道
 	tier = 0
 	provinces = {
 		3000 # 临泾
@@ -5654,7 +5663,7 @@ hd_mk_dunhuang_hexi_to_gobi_altai_01_road = {
 }
 
 hd_mk_wuwei_to_tianshui_02_road = {
-	# 武威（姑臧） → 陇右（冀），沿陇关道·河西道
+	# 武威（姑臧） → 陇右（冀城），沿陇关道·河西道
 	tier = 0
 	provinces = {
 		1564 # 姑臧
@@ -5686,7 +5695,7 @@ hd_mk_wuwei_to_tianshui_02_road = {
 }
 
 hd_mk_wuwei_to_tianshui_03_road = {
-	# 武威（姑臧） → 陇右（冀），沿陇关道·河西道
+	# 武威（姑臧） → 陇右（冀城），沿陇关道·河西道
 	tier = 0
 	provinces = {
 		1564 # 姑臧
@@ -5955,7 +5964,7 @@ hd_mk_wuwei_to_gobi_altai_02_road = {
 }
 
 hd_mk_tianshui_to_fusi_01_road = {
-	# 陇右（冀） → 青海（伏俟），沿陇关道·河西道
+	# 陇右（冀城） → 青海（伏俟），沿陇关道·河西道
 	tier = 0
 	provinces = {
 		1520 # 冀
@@ -5982,7 +5991,7 @@ hd_mk_tianshui_to_fusi_01_road = {
 }
 
 hd_mk_tianshui_to_zitong_01_road = {
-	# 陇右（冀） → 梓潼（梓潼），沿金牛道、陈仓道、陇关道·河西道
+	# 陇右（冀城） → 梓潼（梓潼），沿金牛道、陈仓道、陇关道·河西道
 	tier = 0
 	provinces = {
 		1520 # 冀
@@ -6020,7 +6029,7 @@ hd_mk_tianshui_to_zitong_01_road = {
 }
 
 hd_mk_tianshui_to_hanzhong_03_road = {
-	# 陇右（冀） → 汉中（南郑），沿米仓道、陈仓道
+	# 陇右（冀城） → 汉中（南郑），沿米仓道、陈仓道
 	tier = 0
 	provinces = {
 		1520 # 冀
@@ -6046,7 +6055,7 @@ hd_mk_tianshui_to_hanzhong_03_road = {
 }
 
 hd_mk_tianshui_to_hanzhong_04_road = {
-	# 陇右（冀） → 汉中（南郑），沿陈仓道、米仓道、陇关道·河西道
+	# 陇右（冀城） → 汉中（南郑），沿陈仓道、米仓道、陇关道·河西道
 	tier = 0
 	provinces = {
 		1520 # 冀
@@ -6072,7 +6081,7 @@ hd_mk_tianshui_to_hanzhong_04_road = {
 }
 
 hd_mk_anfeng_to_lujiang_02_road = {
-	# 寿春（寿春） → 庐江（舒），沿江淮道
+	# 寿春（寿春） → 庐江（舒城），沿江淮道
 	tier = 0
 	provinces = {
 		1961 # 寿春
@@ -6094,7 +6103,7 @@ hd_mk_anfeng_to_lujiang_02_road = {
 }
 
 hd_mk_anfeng_to_lujiang_03_road = {
-	# 寿春（寿春） → 庐江（舒），沿江淮道
+	# 寿春（寿春） → 庐江（舒城），沿江淮道
 	tier = 0
 	provinces = {
 		1961 # 寿春
@@ -6122,7 +6131,7 @@ hd_mk_anfeng_to_lujiang_03_road = {
 }
 
 hd_mk_anfeng_to_lujiang_04_road = {
-	# 寿春（寿春） → 庐江（舒），沿江淮道
+	# 寿春（寿春） → 庐江（舒城），沿江淮道
 	tier = 0
 	provinces = {
 		1961 # 寿春
@@ -6226,7 +6235,7 @@ hd_mk_anfeng_to_nanjun_01_road = {
 }
 
 hd_mk_lujiang_to_danyang_01_road = {
-	# 庐江（舒） → 建业（建业），沿江淮道
+	# 庐江（舒城） → 建业（建业），沿江淮道
 	tier = 0
 	provinces = {
 		2056 # 舒
@@ -6245,7 +6254,7 @@ hd_mk_lujiang_to_danyang_01_road = {
 }
 
 hd_mk_lujiang_to_danyang_02_road = {
-	# 庐江（舒） → 建业（建业），沿江淮道
+	# 庐江（舒城） → 建业（建业），沿江淮道
 	tier = 0
 	provinces = {
 		2056 # 舒
@@ -6267,7 +6276,7 @@ hd_mk_lujiang_to_danyang_02_road = {
 }
 
 hd_mk_lujiang_to_wujun_01_road = {
-	# 庐江（舒） → 吴（吴），沿江南驰道
+	# 庐江（舒城） → 吴（吴城），沿江南驰道
 	tier = 0
 	provinces = {
 		2056 # 舒
@@ -6300,7 +6309,7 @@ hd_mk_lujiang_to_wujun_01_road = {
 }
 
 hd_mk_lujiang_to_yuzhang_01_road = {
-	# 庐江（舒） → 豫章（南昌）
+	# 庐江（舒城） → 豫章（南昌）
 	tier = 0
 	provinces = {
 		2056 # 舒
@@ -6323,7 +6332,7 @@ hd_mk_lujiang_to_yuzhang_01_road = {
 }
 
 hd_mk_lujiang_to_yuzhang_02_road = {
-	# 庐江（舒） → 豫章（南昌）
+	# 庐江（舒城） → 豫章（南昌）
 	tier = 0
 	provinces = {
 		2056 # 舒
@@ -6350,7 +6359,7 @@ hd_mk_lujiang_to_yuzhang_02_road = {
 }
 
 hd_mk_lujiang_to_yuzhang_03_road = {
-	# 庐江（舒） → 豫章（南昌）
+	# 庐江（舒城） → 豫章（南昌）
 	tier = 0
 	provinces = {
 		2056 # 舒
@@ -6410,7 +6419,7 @@ hd_mk_danyang_to_yuzhang_01_road = {
 }
 
 hd_mk_wujun_to_dongyang_01_road = {
-	# 吴（吴） → 东阳（乌伤），沿江南驰道
+	# 吴（吴城） → 东阳（乌伤），沿江南驰道
 	tier = 0
 	provinces = {
 		2108 # 吴
@@ -7757,6 +7766,32 @@ hd_mk_bajun_to_zitong_01_road = {
 		3176 # 阆中
 		3184 # 阆中·掌天
 		3177 # 梓潼
+	}
+}
+
+hd_mk_jianning_to_yongchang_01_road = {
+	# 滇池（滇池） → 永昌（比苏），沿灵关道
+	tier = 0
+	provinces = {
+		5329 # 滇池
+		5330 # 连然
+		5325 # 连然·螺山
+		5327 # 秦臧·曲驿
+		5324 # 秦臧·鹿川
+		6278 # 云南·南涧
+		5648 # 弄栋·姚安
+		6002 # 弄栋
+		5719 # 弄栋·大姚
+		6108 # 弄栋·沙郤
+		5735 # 弄栋·七部
+		5499 # 大莋·盐边
+		5718 # 大莋·诺赕
+		5515 # 定莋·盐源
+		5537 # 姑复
+		5942 # 遂久
+		6003 # 遂久·桑川
+		5339 # 遂久·铁桥
+		6162 # 比苏
 	}
 }
 

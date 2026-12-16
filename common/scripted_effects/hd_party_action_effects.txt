@@ -103,7 +103,7 @@ hd_party_regroup_member_effect = {
 				}
 			}
 			if = {
-				limit = { hd_party_class_shizu_trigger = yes }
+				limit = { hd_party_is_shizu_trigger = yes }
 				hd_party_regroup_set_flag_effect = { FLAG = conservative }
 			}
 			else_if = {
@@ -129,6 +129,7 @@ hd_party_regroup_set_flag_effect = {
 # Scope：开局。按新规则重判五个身份组里属于有朋党朝廷的参与者（开局第 6 天、年度结算前调用一次；
 # 开局时各朝廷还没有成员名册，只能走参与者组；此后每年走名册）
 hd_party_regroup_game_start_effect = {
+	hd_shizu_refresh_effect = yes	# 2026-12-15：先算好世族标记，再重判归组
 	situation:dynastic_cycle ?= {
 		situation_participant_group:undecided_movement ?= {
 			every_situation_group_participant = { add_to_list = hd_party_rg_start }

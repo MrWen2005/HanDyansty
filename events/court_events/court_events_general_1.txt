@@ -14,27 +14,22 @@
 
 # You reach #1 in global court grandeur
 court_events.1000 = {
-	type = court_event
+	type = character_event
 	title = court_events.1000.t
 	desc = court_events.1000.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:guest
-		roles = {
-			scope:guest = {
-				group = event_group
-				animation = throne_room_bow_1
-			}
-			scope:guest_2 = {
-				group = event_group
-				animation = throne_room_curtsey_1
-			}
-			root = {
-				group = event_group
-				animation = war_over_win
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:guest
+		animation = throne_room_bow_1
+	}
+	lower_left_portrait = {
+		character = scope:guest_2
+		animation = throne_room_curtsey_1
 	}
 
 	cooldown = { years = 10 }
@@ -528,27 +523,22 @@ scripted_trigger court_events_1010_ais_courtier_trigger = {
 
 # You meet with some disgruntled functionaries who work for a great ruler
 court_events.1010 = {
-	type = court_event
+	type = character_event
 	title = court_events.1010.t
 	desc = court_events.1010.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:defector
-		roles = {
-			scope:defector = {
-				group = event_group
-				animation = obsequious_bow
-			}
-			root = {
-				group = event_group
-				triggered_animation = {
-					trigger = { religion = religion:christianity_religion }
-					animation = acknowledging # anim uses crucifix scepter
-				}
-				animation = war_over_tie
-			}
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { religion = religion:christianity_religion }
+			animation = acknowledging # anim uses crucifix scepter
 		}
+		animation = war_over_tie
+	}
+	right_portrait = {
+		character = scope:defector
+		animation = obsequious_bow
 	}
 	lower_right_portrait = scope:grander_ruler
 	lower_left_portrait = scope:court_chaplain

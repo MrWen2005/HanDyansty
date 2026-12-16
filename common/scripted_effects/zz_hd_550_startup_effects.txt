@@ -1,7 +1,7 @@
 ﻿# 550 年剧本「始兴起兵」开局效果（550.2.2，梁大宝元年正月辛亥朔；东魏武定八年、西魏大统十六年）。
 # 只由 common/on_action/zz_hd_550_startup.txt 调用，调用处已带 550.2.2 闸门。计划见 docs/550侯景之乱剧本_计划.md 第 5、12、13、14 节。
 # 复用的 nbc 效果都是不分开局日期的通用效果
-# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_primary_effect、hd_nbc_culture_effect、
+# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_primary_effect、
 #   hd_nbc_start_war_effect、hd_nbc_spawn_army_effect），带日期分支的 nbc 效果一律不调。
 # 权臣三对：侯景挟萧纲用本 mod 的挟天子机制（照 hd_528_regency_effect）；高洋挟元善见、宇文泰挟元宝炬用原版二元统治（照 hd_466_regent_effect）。
 # 留给第三步的状态：global_var:hd_550_houjing_regent、hd_550_gaoyang_regent、hd_550_yuwentai_regent（见 hd_550_regent_vars_effect）；
@@ -42,8 +42,6 @@ hd_550_game_start_effect = {
 		}
 	}
 	hd_550_dynastic_cycle_effect = yes
-	hd_nbc_culture_effect = yes
-	hd_550_rouran_culture_effect = yes
 	hd_550_realm_display_effect = yes
 	debug_log = "HD_550 STAGE GAME_START"
 }
@@ -92,36 +90,11 @@ hd_550_dynastic_cycle_effect = {
 	}
 }
 
-# 柔然：hd_nbc_culture_effect 的漠北一段只对 404 生效，550 自己写（照 hd_528_rouran_culture_effect）。可汗阿那瓌本人一并改
-hd_550_rouran_culture_effect = {
-	title:k_otuken = {
-		every_de_jure_county = {
-			limit = {
-				OR = {
-					culture = culture:xianbei
-					culture = culture:xiongnu
-				}
-			}
-			set_county_culture = culture:hd_rouran
-		}
-	}
-	character:a_na_gui ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				NOT = { culture = culture:hd_rouran }
-			}
-			set_culture = culture:hd_rouran
-		}
-	}
-}
-
 ############################################################
 # on_game_start_after_lobby
 ############################################################
 hd_550_after_lobby_effect = {
 	hd_550_capitals_effect = yes
-	hd_550_courtiers_effect = yes
 	hd_550_heir_effect = yes
 	hd_550_era_effect = yes
 	hd_550_realm_display_effect = yes
@@ -171,44 +144,6 @@ hd_550_capitals_effect = {
 	hd_550_capital_effect = { WHO = hd_528_gao_yang COUNTY = c_uuii_p_351 }        # 高洋：晋阳（霸府）
 	hd_550_capital_effect = { WHO = hd_528_yuan_baoju COUNTY = c_uuii_p_867 }      # 元宝炬：长安
 	hd_550_capital_effect = { WHO = han_135 COUNTY = c_uuii_p_957 }                # 宇文泰：临晋（冯翊郡治，代同州霸府）
-}
-
-# 无地人物进宫廷。有地的不动；王伟、任约、侯安都、周文育、杜僧明、徐文盛、斛律光、李迁仕已由人物文件 550.2.2 的 employer 安排，不重复
-hd_550_courtier_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				is_ruler = no
-				character:$COURT$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$COURT$ }
-			}
-			character:$COURT$ = { add_courtier = character:$WHO$ }
-		}
-	}
-}
-hd_550_courtiers_effect = {
-	# 建康：太子萧大器随简文帝困于台城
-	hd_550_courtier_effect = { WHO = lanling_xiao_519 COURT = hd_528_xiao_gang }   # 萧大器
-	# 江陵：湘东王诸子与诸将
-	hd_550_courtier_effect = { WHO = 1403512 COURT = hd_528_xiao_yi }              # 世子萧方诸
-	hd_550_courtier_effect = { WHO = 1403514 COURT = hd_528_xiao_yi }              # 萧方智
-	hd_550_courtier_effect = { WHO = kuaiji_wang_005 COURT = hd_528_xiao_yi }      # 王琳
-	hd_550_courtier_effect = { WHO = xiangyang_du_021 COURT = hd_528_xiao_yi }     # 杜龛
-	# 番禺：萧勃部将
-	hd_550_courtier_effect = { WHO = bohai_ouyang_013 COURT = 1402759 }            # 欧阳頠
-	# 邺：寒山之败被俘的贞阳侯萧渊明
-	hd_550_courtier_effect = { WHO = 1402557 COURT = hd_528_yuan_shanjian }        # 萧渊明
-	# 晋阳霸府：高洋诸弟与僚佐
-	hd_550_courtier_effect = { WHO = bohai_gao_103 COURT = hd_528_gao_yang }       # 高演
-	hd_550_courtier_effect = { WHO = bohai_gao_114 COURT = hd_528_gao_yang }       # 高湛
-	hd_550_courtier_effect = { WHO = 1405444 COURT = hd_528_gao_yang }             # 杨愔
-	hd_550_courtier_effect = { WHO = 1409049 COURT = hd_528_gao_yang }             # 辛术
-	# 同州霸府：宇文泰的子侄与诸将
-	hd_550_courtier_effect = { WHO = henan_yuwen_034 COURT = han_135 }             # 宇文护
-	hd_550_courtier_effect = { WHO = xifang_yuchi_031 COURT = han_135 }            # 尉迟迥
-	hd_550_courtier_effect = { WHO = daxi_wu COURT = han_135 }                     # 达奚武
 }
 
 # 储君：梁太子萧大器；湘东王世子萧方诸（萧方等 549 年战死后立，《梁书》称贞惠世子）。高洋、宇文泰是封臣，不设

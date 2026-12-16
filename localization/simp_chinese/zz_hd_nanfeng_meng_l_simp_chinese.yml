@@ -1,0 +1,27 @@
+﻿l_simp_chinese:
+ # 南方风味第四期：夷汉盟誓（2026-12-15）
+ hd_nanfeng.4001.t:0 "刻石为盟"
+ hd_nanfeng.4001.desc:0 "山中诸部的首领都来了，有的披着斑布，有的耳下垂着铜环。他们在溪边站成一排，看我的眼神说不上恭顺，也说不上敌意。老吏凑到我耳边低声说：“这些蛮子认一个‘信’字。盟立下了，他们守得比谁都牢；可若是我们先失了信，整座山都会翻过来。”\n\n盟要怎么立，礼要多重，全在我一句话。"
+ hd_nanfeng.4001.a:0 "投石结草，与之同誓。"
+ hd_nanfeng.4001.b:0 "赐以锦缎，颁以铁券。"
+ hd_nanfeng.4001.c:0 "只立文书，各守其约。"
+ hd_nanfeng.4001.d:0 "此事容后再议。"
+ hd_nanfeng.4001.src:0 "事见《后汉书·南蛮西南夷列传》：秦昭襄王与板楯蛮“刻石盟要”，盟辞曰“秦犯夷，输黄龙一双；夷犯秦，输清酒一钟”。"
+
+ hd_nanfeng_meng_make_strong_tt:0 "境内诸部聚居的每个[county|E]获得[GetModifier('hd_nanfeng_meng_county_strong_modifier').GetNameWithTooltip]，为期#V 10年#!"
+ hd_nanfeng_meng_make_weak_tt:0 "境内诸部聚居的每个[county|E]获得[GetModifier('hd_nanfeng_meng_county_weak_modifier').GetNameWithTooltip]，为期#V 10年#!"
+ hd_nanfeng_meng_break_counties_tt:0 "受盟的每个[county|E]失去盟约带来的修正，并获得[GetModifier('hd_nanfeng_meng_broken_county_modifier').GetNameWithTooltip]，为期#V 10年#!"
+ hd_nanfeng_meng_broken_msg:0 "诸部盟约毁弃"
+ hd_nanfeng_meng_active_tt:0 "你与诸部的盟约仍在期内"
+ hd_nanfeng_meng_broken_tt:0 "你毁弃盟约尚不满#V 10#!年"
+
+ hd_nanfeng_meng_modifier:0 "诸部盟约"
+ hd_nanfeng_meng_modifier_desc:0 "该角色与境内诸部首领立有盟誓。"
+ hd_nanfeng_meng_broken_modifier:0 "背盟之名"
+ hd_nanfeng_meng_broken_modifier_desc:0 "该角色毁弃了与诸部的盟誓，山中再无人信其言语。"
+ hd_nanfeng_meng_county_strong_modifier:0 "刻石之盟"
+ hd_nanfeng_meng_county_strong_modifier_desc:0 "该县的部众与领主刻石立誓，愿听号令。"
+ hd_nanfeng_meng_county_weak_modifier:0 "文书之约"
+ hd_nanfeng_meng_county_weak_modifier_desc:0 "该县的部众与领主立有文书，彼此暂且相安。"
+ hd_nanfeng_meng_broken_county_modifier:0 "盟毁怨生"
+ hd_nanfeng_meng_broken_county_modifier_desc:0 "领主背弃了盟誓，该县部众怨恨难平。"

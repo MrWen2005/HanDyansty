@@ -64,6 +64,7 @@ hd_ff_dou_wu = {
 	trait = honest
 	trait = brave
 	120.1.1 = { birth = yes }
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	168.9.7 = { death = { death_reason = death_suicide } }
 }
 # 王甫 —— 表第40行：东汉朝廷阵营 / 十常侍 / 灵帝宦官·杀郑飒
@@ -107,6 +108,7 @@ hd_ff_qiao_xuan = {
 	trait = education_learning_5
 	trait = intellect_good_1
 	110.1.1 = { birth = yes }
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	184.6.1 = { death = yes }
 }
 # 种辑 —— 表第74行：东汉朝廷阵营 / 密谋集团 / 衣带诏
@@ -189,6 +191,7 @@ hd_ff_du_shang = {
 	trait = brave
 	trait = diligent
 	117.1.1 = { birth = yes }
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	166.7.1 = { death = yes }
 }
 # 卜己 —— 表第105行：黄巾起义阵营 / 黄巾将领 / 黄巾将领
@@ -196,7 +199,7 @@ hd_ff_bu_ji = {
 	name = "hd_ff_name_bu_ji"
 	dynasty_house = "hd_ff_house_bu_ji"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -215,7 +218,7 @@ hd_ff_bu_ji = {
 hd_ff_ping_han = {
 	name = "hd_ff_name_ping_han"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -228,6 +231,7 @@ hd_ff_ping_han = {
 	trait = ambitious
 	trait = brave
 	155.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	205.1.1 = { death = yes }
 }
 # 张恭 —— 表第112行：黄巾起义阵营 / 首领 / 黄巾首领
@@ -235,7 +239,7 @@ hd_ff_zhang_gong_hj = {
 	name = "hd_ff_name_zhang_gong_hj"
 	dynasty_house = "hd_ff_house_zhang_gong_hj"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -248,13 +252,14 @@ hd_ff_zhang_gong_hj = {
 	trait = ambitious
 	trait = brave
 	150.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	192.1.1 = { death = yes }
 }
 # 浮云 —— 表第118行：黄巾起义阵营 / 首领 / 黑山军首领
 hd_ff_fu_yun = {
 	name = "hd_ff_name_fu_yun"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -267,6 +272,7 @@ hd_ff_fu_yun = {
 	trait = fickle
 	trait = greedy
 	155.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	205.1.1 = { death = yes }
 }
 # 王度 —— 表第119行：黄巾起义阵营 / 黄巾将领 / 黄巾余部
@@ -274,7 +280,7 @@ hd_ff_wang_du_hj = {
 	name = "hd_ff_name_wang_du_hj"
 	dynasty_house = "hd_ff_house_wang_du_hj"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -287,13 +293,14 @@ hd_ff_wang_du_hj = {
 	trait = zealous
 	trait = fickle
 	155.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	194.7.1 = { death = { death_reason = death_execution } }
 }
 # 罗市 —— 表第124行：黄巾起义阵营 / 首领 / 黑山军首领
 hd_ff_luo_shi = {
 	name = "hd_ff_name_luo_shi"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -306,13 +313,14 @@ hd_ff_luo_shi = {
 	trait = fickle
 	trait = greedy
 	155.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	205.1.1 = { death = yes }
 }
 # 青牛角 —— 表第130行：黄巾起义阵营 / 首领 / 黄巾首领
 hd_ff_qing_niu_jiao = {
 	name = "hd_ff_name_qing_niu_jiao"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -325,13 +333,14 @@ hd_ff_qing_niu_jiao = {
 	trait = ambitious
 	trait = brave
 	150.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	200.1.1 = { death = yes }
 }
 # 五鹿 —— 表第139行：黄巾起义阵营 / 首领 / 黑山军首领
 hd_ff_wu_lu = {
 	name = "hd_ff_name_wu_lu"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 10
 	stewardship = 5
@@ -344,6 +353,7 @@ hd_ff_wu_lu = {
 	trait = fickle
 	trait = greedy
 	155.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	205.1.1 = { death = yes }
 }
 # 严氏 —— 表第194行：中原群雄阵营 / 家眷 / 吕布正妻
@@ -1385,7 +1395,7 @@ hd_ff_bo_he = {
 hd_ff_nanhua_laoxian = {
 	name = "hd_ff_name_nanhua_laoxian"
 	culture = "han"
-	rite = "taipingdao"
+	rite = jingxue
 	diplomacy = 6
 	martial = 2
 	stewardship = 5
@@ -1398,6 +1408,7 @@ hd_ff_nanhua_laoxian = {
 	trait = deceitful
 	trait = arrogant
 	100.1.1 = { birth = yes }
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	200.1.1 = { death = yes }
 }
 # 普净 —— 表第1008行：隐士与特殊人物阵营 / 僧人 / 关羽遇难相救

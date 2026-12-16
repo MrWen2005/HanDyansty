@@ -1,0 +1,31 @@
+﻿# 四篇风物（南方、西南、东北、西北）共用低频入口：条件（南方风味第五期，2026-12-15）
+# 冷却与“见过”都记在家族（house）上：旧主去世、新主继位、迁都都不重置
+#   house 变量 hd_fengwu_last_year：上次出事的年份（不用定时变量）
+#   house 变量列表 hd_fengwu_seen：见过的事件，元素为 flag:<事件键，点换下划线>
+#   house 变量 hd_fengwu_repeat：本年“当地都见过一遍、放行已见过的再抽一次”的标记，入口每次掷骰前清除，事件出现时清除
+
+# Scope：角色。年度入口：有地、有家族的玩家，家族距上次出事已满 3 年
+hd_fengwu_yearly_ready_trigger = {
+	is_ai = no
+	is_landed = yes
+	exists = house
+	trigger_if = {
+		limit = { house = { has_variable = hd_fengwu_last_year } }
+		hd_fengwu_years_since_value >= 3
+	}
+}
+
+# Scope：角色。每则年度风物事件的 trigger 里写：hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1101 }
+# 家族没见过此事件才放行；当地可用的都见过一遍后（入口的 hd_fengwu_repeat 回合）全部放行；无家族者不拦
+hd_fengwu_unseen_trigger = {
+	OR = {
+		NOT = { exists = house }
+		house ?= {
+			OR = {
+				has_variable = hd_fengwu_repeat
+				NOT = { has_variable_list = hd_fengwu_seen }
+				NOT = { is_target_in_variable_list = { name = hd_fengwu_seen target = flag:$ID$ } }
+			}
+		}
+	}
+}

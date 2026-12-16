@@ -133,14 +133,7 @@ hd4_tick_effect = {
 			hd4_cao_tick_effect = yes
 		}
 	}
-	character:yuan_shao ?= {
-		if = {
-			limit = {
-				is_alive = yes
-			}
-			hd4_yuan_recovery_effect = yes
-		}
-	}
+	# 2026-12-15 袁绍早期线 hd4_yuan_recovery_effect 删除：入场旗标只由已删的宫变链设置
 	hd4_jizhou_watchdog_effect = yes
 	hd4_guandu_tick_effect = yes
 	if = {

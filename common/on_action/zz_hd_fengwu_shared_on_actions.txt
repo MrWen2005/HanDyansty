@@ -1,0 +1,138 @@
+﻿# 四篇风物（南方、西南、东北、西北）共用低频入口（南方风味第五期，2026-12-15）
+# 只追加子 on_action，不动已有 on_action 的 trigger/effect
+#
+# 规则（策划书“第一层：风物事件怎么触发”）：
+#   1. 每年 5% 出事；出过一则，家族歇满 3 年（平均约 22 年一则，boki 2026-12-15 定）（house 变量 hd_fengwu_last_year 记年份，不用定时变量）
+#   2. 先定今年出不出，再定出哪一则：各池都不放空项，事件再多间隔也不变
+#   3. 家族没见过的优先；当地可用的都见过一遍才重复（hd_fengwu_repeat 回合）
+#   4. 小区事件权重 200，全境事件 100；只给有地、有家族的玩家，地区只看首府所在郡
+#
+# 链路：yearly_playable_pulse → hd_fengwu_yearly_player（冷却与 5%）
+#   → hd_fengwu_draw_effect 定从哪一池抽起：首府在江淮三郡的从 hd_lianghuai_fengwu_pool，其余从 hd_nanfeng_fengwu_pool（南方三处）
+#   → fallback hd_xinan_fengwu_pool（西南，定义在 zz_hd_xinan_fengwu_on_actions.txt）
+#   → fallback hd_fengwu_repeat：放行已见过的，从头再抽一次；仍无可用则本年不出事、不写冷却
+# 依据（原版 1.21.1.1）：
+#   - common/on_action/_on_actions.info：“If no events/on_actions are run by the on_action, the fallback gets called instead”
+#   - 原版生活方式池 diplomacy_lifestyle_rare_events → _uncommon_events → _common_events 是无空项的三级 fallback 链
+#   - 原版 fp2_lyonese_monk_events_cycle_no_valid_events_fallback：random_events 全不合格时走 fallback
+# 重复回合改用 house 变量 hd_fengwu_repeat 而不用 saved scope：作用域能否跨过 fallback 一跳传到下一池，原版没有可核对的先例；
+#   变量在 hd_fengwu_repeat 的 effect 里先写上、再抽，确定在下一轮求值前已生效，也兼作防死循环的闸门
+
+yearly_playable_pulse = { on_actions = { hd_fengwu_yearly_player } }
+
+hd_fengwu_yearly_player = {
+	trigger = { hd_fengwu_yearly_ready_trigger = yes }
+	effect = {
+		house = {
+			if = {
+				limit = { has_variable = hd_fengwu_repeat }
+				remove_variable = hd_fengwu_repeat
+			}
+		}
+		random = {
+			chance = 5
+			hd_fengwu_draw_effect = yes
+		}
+	}
+}
+
+# 南方三处：南越交广、荆襄与长江、闽地。吴声 1009、巴渝舞 1021 走宴会池 hd_nanfeng_feast_flavor，不在此列、不占冷却
+hd_nanfeng_fengwu_pool = {
+	random_events = {
+		# 荆襄与长江（第二期已有）
+		200 = hd_nanfeng.1001 # 夜祠
+		200 = hd_nanfeng.1002 # 牵钩
+		200 = hd_nanfeng.1003 # 云梦之饶
+		200 = hd_nanfeng.1004 # 增赋之议
+		200 = hd_nanfeng.1005 # 辰阳立学
+		200 = hd_nanfeng.1006 # 五溪水深
+		200 = hd_nanfeng.1007 # 胥涛
+		200 = hd_nanfeng.1008 # 轻死好剑
+		200 = hd_nanfeng.1010 # 山神娶妇
+		200 = hd_nanfeng.1011 # 鸡鸣布
+		200 = hd_nanfeng.1012 # 豫章淘金
+		# 闽地（第二期已有）
+		100 = hd_nanfeng.1013 # 夷洲人来市（全境）
+		200 = hd_nanfeng.1014 # 崖上悬棺
+		200 = hd_nanfeng.1015 # 猴头羹
+		# 南越交广（第二期已有）
+		200 = hd_nanfeng.1016 # 珠禁
+		200 = hd_nanfeng.1017 # 教民牛耕
+		100 = hd_nanfeng.1018 # 槟榔待客（全境）
+		200 = hd_nanfeng.1019 # 铜鼓初成
+		# 南越交广（第五、六期）
+		100 = hd_nanfeng.1101 # 薏苡之谤（全境）
+		100 = hd_nanfeng.1102 # 女酒（全境）
+		200 = hd_nanfeng.1103 # 贪泉
+		200 = hd_nanfeng.1104 # 半价就市
+		200 = hd_nanfeng.1105 # 八月集会
+		200 = hd_nanfeng.1106 # 象群过田
+		100 = hd_nanfeng.1107 # 飞鸢堕水（全境）
+		200 = hd_nanfeng.1108 # 传役
+		200 = hd_nanfeng.1109 # 水上浮畦
+		200 = hd_nanfeng.1110 # 罗浮丹客
+		200 = hd_nanfeng.1111 # 荔枝之贡
+		200 = hd_nanfeng.1112 # 刻木为契
+		200 = hd_nanfeng.1113 # 生口之船
+		200 = hd_nanfeng.1114 # 广幅布
+		200 = hd_nanfeng.1115 # 海岛薯粮
+		200 = hd_nanfeng.1116 # 夹道焚香
+		200 = hd_nanfeng.1117 # 北户之问
+		# 荆襄与长江（第五、六期）
+		200 = hd_nanfeng.1201 # 习池之饮
+		200 = hd_nanfeng.1202 # 岘山之碑
+		200 = hd_nanfeng.1203 # 槎头鳊
+		200 = hd_nanfeng.1204 # 洲不满百
+		200 = hd_nanfeng.1205 # 木奴千头
+		200 = hd_nanfeng.1206 # 鹿门石鹿
+		200 = hd_nanfeng.1207 # 葬我渚下
+		200 = hd_nanfeng.1208 # 沔水斩蛟
+		200 = hd_nanfeng.1209 # 牵羊绕坛
+		200 = hd_nanfeng.1210 # 汨罗投吊
+		200 = hd_nanfeng.1211 # 耒阳私冶
+		200 = hd_nanfeng.1212 # 迎紫姑
+		200 = hd_nanfeng.1213 # 溪尽见村
+		200 = hd_nanfeng.1214 # 悬榻待士
+		200 = hd_nanfeng.1215 # 宫亭分风
+		200 = hd_nanfeng.1216 # 庐山杏林
+		200 = hd_nanfeng.1217 # 镜湖之怨
+		200 = hd_nanfeng.1218 # 乡里三害
+		200 = hd_nanfeng.1219 # 雪夜访友
+		# 闽地（第五、六期）
+		100 = hd_nanfeng.1301 # 鸡卜（全境）
+		200 = hd_nanfeng.1302 # 干鱼祀君
+		200 = hd_nanfeng.1303 # 少女斩蛇
+		200 = hd_nanfeng.1304 # 典船谪徒
+		200 = hd_nanfeng.1305 # 白水素女
+		200 = hd_nanfeng.1306 # 米船过海（邻郡饥荒或战乱时加倍，写在事件 weight_multiplier）
+		200 = hd_nanfeng.1307 # 山中旧越
+		200 = hd_nanfeng.1308 # 山帅下山
+		200 = hd_nanfeng.1309 # 越王冶剑
+		200 = hd_nanfeng.1310 # 遭风归客
+		200 = hd_nanfeng.1311 # 海道向导
+		200 = hd_nanfeng.1312 # 四姓争郡
+		200 = hd_nanfeng.1313 # 敬鬼之寿
+		200 = hd_nanfeng.1314 # 空木召众
+		200 = hd_nanfeng.1315 # 大器卤鱼
+		200 = hd_nanfeng.1316 # 伐木开径
+		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
+		200 = hd_hanfl.2012 # 山越出山（会稽、丹阳）
+	}
+	fallback = hd_xinan_fengwu_pool
+	# 东北篇、西北篇做好后，按“西南 → 东北 → 西北 → 重复”串成一条链：
+	#   把 zz_hd_xinan_fengwu_on_actions.txt 里 hd_xinan_fengwu_pool 的 fallback 改为 hd_dongbei_fengwu_pool，
+	#   hd_dongbei_fengwu_pool 的 fallback 写 hd_xibei_fengwu_pool（西北池名待定），末池的 fallback 写 hd_fengwu_repeat
+}
+
+# 重复回合：当地可用的都见过了。写上 house 变量 hd_fengwu_repeat 放行已见过的事件，从头再抽一次
+# 已写过该变量（第二轮仍无事件）就到此为止：无事件地区不会死循环
+hd_fengwu_repeat = {
+	trigger = {
+		exists = house
+		house = { NOT = { has_variable = hd_fengwu_repeat } }
+	}
+	effect = {
+		house = { set_variable = hd_fengwu_repeat }
+		hd_fengwu_draw_effect = yes
+	}
+}

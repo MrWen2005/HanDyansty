@@ -1469,27 +1469,30 @@ ep3_adventurer_ai_war_travel_effect = {
 			}
 		}
 	}
-	save_scope_value_as = { # Approx provisions for journey
-		name = lammp_travel_provisions
-		value = {
-			value = "scope:current_location.squared_distance(scope:war_stage.title_province)"
-			divide = 300
-		}
-	}
-	$ADVENTURER$ = {
-		domicile = { # the AI doesn't have to know how to use provisions efficiently, so just add a couple so that they don't suicide
-			if = {
-				limit = { provisions < scope:lammp_travel_provisions }
-				change_provisions = scope:lammp_travel_provisions
+	if = {
+		limit = { exists = scope:war_stage } # No county of the neighbour may border the war target
+		save_scope_value_as = { # Approx provisions for journey
+			name = lammp_travel_provisions
+			value = {
+				value = "scope:current_location.squared_distance(scope:war_stage.title_province)"
+				divide = 300
 			}
 		}
-		start_travel_plan = {
-			destination = scope:war_stage.title_province
-			travel_with_domicile = yes
-			players_use_planner = no
-			return_trip = no
-			on_arrival_destinations = all
-			on_arrival_on_action = on_adventurer_ai_war_target_arrival
+		$ADVENTURER$ = {
+			domicile = { # the AI doesn't have to know how to use provisions efficiently, so just add a couple so that they don't suicide
+				if = {
+					limit = { provisions < scope:lammp_travel_provisions }
+					change_provisions = scope:lammp_travel_provisions
+				}
+			}
+			start_travel_plan = {
+				destination = scope:war_stage.title_province
+				travel_with_domicile = yes
+				players_use_planner = no
+				return_trip = no
+				on_arrival_destinations = all
+				on_arrival_on_action = on_adventurer_ai_war_target_arrival
+			}
 		}
 	}
 }
@@ -1638,7 +1641,7 @@ ep3_adventurer_ai_war_find_target_effect = {
 			story_owner = {
 				has_realm_law = camp_purpose_legitimists
 				any_claim = {
-					holder = {
+					holder ?= {
 						ep3_adventurer_ai_valid_legitimist_target_trigger = { ADVENTURER = scope:story.story_owner }
 					}
 				}
@@ -1647,7 +1650,7 @@ ep3_adventurer_ai_war_find_target_effect = {
 		story_owner = {
 			ordered_claim = {
 				limit = {
-					holder = {
+					holder ?= {
 						ep3_adventurer_ai_valid_legitimist_target_trigger = { ADVENTURER = scope:story.story_owner }
 					}
 				}

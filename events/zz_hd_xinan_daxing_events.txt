@@ -1,0 +1,248 @@
+﻿# 西南风味第四期：南中大姓线（2026-12-15）
+# hd_xinan.3101 收其俊杰：218 历史线七擒孟获（hd_sg218_check_qiqin_effect）之后 30 天发给蜀主。
+#   人物：孟获 meng_huo；爨习库里有两条（1417026 卒于 244、cuan_xi 卒于 223，218 开局两人都在世，史书里的卒年在开局后不执行），
+#   优先 1417026（建伶令、爨氏 OE 主系），不在世再用 cuan_xi；孟琰库里没有（meng_yan 是孟彦），不新建，正文也不提他授官。
+#   三人只给在世者出现；都不在世则不出事件。
+# hd_xinan.3201 大姓相争：304 年起，每年从宁州持有者出发判断一次（yearly_global_pulse，见 zz_hd_xinan_daxing_on_actions.txt），
+#   宁州范围两家以上大姓在世、有地、在我治下时，25% 发生；同一人 5 年内不再出。
+namespace = hd_xinan
+
+############################################################
+# 3101 收其俊杰
+############################################################
+hd_xinan.3101 = {
+	type = character_event
+	title = hd_xinan.3101.t
+	desc = {
+		desc = hd_xinan.3101.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:hd_xinan_shouqi_meng
+					exists = scope:hd_xinan_shouqi_cuan
+				}
+				desc = hd_xinan.3101.desc_both
+			}
+			triggered_desc = {
+				trigger = { exists = scope:hd_xinan_shouqi_meng }
+				desc = hd_xinan.3101.desc_meng
+			}
+			desc = hd_xinan.3101.desc_cuan
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = {
+		character = scope:hd_xinan_shouqi_meng
+		animation = personality_bold
+		trigger = { exists = scope:hd_xinan_shouqi_meng }
+	}
+	lower_right_portrait = {
+		character = scope:hd_xinan_shouqi_cuan
+		trigger = { exists = scope:hd_xinan_shouqi_cuan }
+	}
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		OR = {
+			character:meng_huo ?= { is_alive = yes }
+			character:1417026 ?= { is_alive = yes }
+			character:cuan_xi ?= { is_alive = yes }
+		}
+	}
+
+	immediate = {
+		character:meng_huo ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = hd_xinan_shouqi_meng
+			}
+		}
+		if = {
+			limit = { character:1417026 ?= { is_alive = yes } }
+			character:1417026 = { save_scope_as = hd_xinan_shouqi_cuan }
+		}
+		else_if = {
+			limit = { character:cuan_xi ?= { is_alive = yes } }
+			character:cuan_xi = { save_scope_as = hd_xinan_shouqi_cuan }
+		}
+	}
+
+	# 授以官职
+	option = {
+		name = hd_xinan.3101.a
+		custom_tooltip = hd_xinan.3101.src
+		if = {
+			limit = { exists = scope:hd_xinan_shouqi_meng }
+			scope:hd_xinan_shouqi_meng = {
+				add_character_modifier = { modifier = hd_xinan_shouqi_yushi_modifier }
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 20
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:hd_xinan_shouqi_cuan }
+			scope:hd_xinan_shouqi_cuan = {
+				add_character_modifier = { modifier = hd_xinan_shouqi_lingjun_modifier }
+				add_opinion = {
+					target = root
+					modifier = grateful_opinion
+					opinion = 20
+				}
+			}
+		}
+		hd_xinan_shouqi_counties_effect = { MODIFIER = hd_xinan_shouqi_county_modifier }
+		ai_chance = {
+			base = 90
+			modifier = { add = -40 has_game_rule = hd_history_events_random }
+		}
+	}
+
+	# 不授
+	option = {
+		name = hd_xinan.3101.b
+		add_prestige = minor_prestige_gain
+		hd_xinan_shouqi_counties_effect = { MODIFIER = hd_xinan_shouqi_refused_county_modifier }
+		ai_chance = {
+			base = 10
+			modifier = { add = 40 has_game_rule = hd_history_events_random }
+		}
+	}
+}
+
+############################################################
+# 3201 大姓相争
+############################################################
+hd_xinan.3201 = {
+	type = character_event
+	title = hd_xinan.3201.t
+	desc = hd_xinan.3201.desc
+	theme = diplomacy
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = { character = scope:hd_xinan_daxing_a animation = anger }
+	right_portrait = { character = scope:hd_xinan_daxing_b animation = anger }
+	cooldown = { years = 5 }
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		current_year >= 304
+		hd_xinan_daxing_two_clans_trigger = yes
+	}
+
+	immediate = {
+		hd_xinan_daxing_pick_parties_effect = yes
+	}
+
+	# 调停：花钱；两家都感激我，彼此也和缓
+	option = {
+		name = hd_xinan.3201.a
+		trigger = {
+			exists = scope:hd_xinan_daxing_a
+			exists = scope:hd_xinan_daxing_b
+		}
+		custom_tooltip = hd_xinan.3201.src
+		remove_short_term_gold = medium_gold_value
+		scope:hd_xinan_daxing_a = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_mediated_opinion opinion = 15 }
+			add_opinion = { target = scope:hd_xinan_daxing_b modifier = hd_xinan_daxing_reconciled_opinion opinion = 10 }
+		}
+		scope:hd_xinan_daxing_b = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_mediated_opinion opinion = 15 }
+			add_opinion = { target = scope:hd_xinan_daxing_a modifier = hd_xinan_daxing_reconciled_opinion opinion = 10 }
+		}
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = just }
+			modifier = { add = 20 has_trait = diplomat }
+			modifier = { factor = 0.5 has_trait = greedy }
+		}
+	}
+
+	# 偏袒甲家：得威望；甲家感激，乙家怨我、恨甲，乙家县中失控
+	option = {
+		name = hd_xinan.3201.b
+		trigger = {
+			exists = scope:hd_xinan_daxing_a
+			exists = scope:hd_xinan_daxing_b
+		}
+		add_prestige = minor_prestige_gain
+		scope:hd_xinan_daxing_a = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_favored_opinion opinion = 25 }
+		}
+		scope:hd_xinan_daxing_b = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_slighted_opinion opinion = -25 }
+			add_opinion = { target = scope:hd_xinan_daxing_a modifier = hd_xinan_daxing_feud_opinion opinion = -20 }
+			hd_xinan_daxing_party_control_effect = { VALUE = -10 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { add = 10 has_trait = arbitrary }
+		}
+	}
+
+	# 偏袒乙家
+	option = {
+		name = hd_xinan.3201.c
+		trigger = {
+			exists = scope:hd_xinan_daxing_a
+			exists = scope:hd_xinan_daxing_b
+		}
+		add_prestige = minor_prestige_gain
+		scope:hd_xinan_daxing_b = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_favored_opinion opinion = 25 }
+		}
+		scope:hd_xinan_daxing_a = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_slighted_opinion opinion = -25 }
+			add_opinion = { target = scope:hd_xinan_daxing_b modifier = hd_xinan_daxing_feud_opinion opinion = -20 }
+			hd_xinan_daxing_party_control_effect = { VALUE = -10 }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { add = 10 has_trait = arbitrary }
+		}
+	}
+
+	# 坐收其弊：得钱；两家结仇，各自县中失控，也都看轻我
+	option = {
+		name = hd_xinan.3201.d
+		trigger = {
+			exists = scope:hd_xinan_daxing_a
+			exists = scope:hd_xinan_daxing_b
+		}
+		add_gold = minor_gold_value
+		scope:hd_xinan_daxing_a = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_slighted_opinion opinion = -10 }
+			add_opinion = { target = scope:hd_xinan_daxing_b modifier = hd_xinan_daxing_feud_opinion opinion = -30 }
+			hd_xinan_daxing_party_control_effect = { VALUE = -10 }
+		}
+		scope:hd_xinan_daxing_b = {
+			add_opinion = { target = root modifier = hd_xinan_daxing_slighted_opinion opinion = -10 }
+			add_opinion = { target = scope:hd_xinan_daxing_a modifier = hd_xinan_daxing_feud_opinion opinion = -30 }
+			hd_xinan_daxing_party_control_effect = { VALUE = -10 }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 20
+			modifier = { add = 20 has_trait = deceitful }
+			modifier = { add = 10 has_trait = greedy }
+		}
+	}
+
+	# 保底：两家没选出来时（不应发生）
+	option = {
+		name = hd_xinan.3201.e
+		trigger = {
+			OR = {
+				NOT = { exists = scope:hd_xinan_daxing_a }
+				NOT = { exists = scope:hd_xinan_daxing_b }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}

@@ -11,7 +11,7 @@ hd_j16_startup_370_effect = {
 		set_global_variable = { name = hd_hi_done_luxun value = yes }
 	}
 	# ===== 5-D（04 §5.4 燕凤，以及 04 节点表点名的当事人宫廷安置）：以下各段排在上面的历史入侵预设之后，那一块不改 =====
-	# 执行顺序：本入口由旧开局 hd_370_after_lobby_effect 末尾调用，排在 hd_370_courtiers_effect（旧宫廷安置）与桓温权臣装配之后，所以这里可以覆盖旧安置。
+	# 执行顺序：本入口由旧开局 hd_370_after_lobby_effect 末尾调用，排在桓温权臣装配之后；旧宫廷安置已改为人物历史 370.2.13 的 employer（原 hd_370_courtiers_effect，2026-12-15 搬入 history），开局即生效，所以这里可以覆盖旧安置。
 	# 只在史实事件开启时做：安置是为节点条件（「在晋天子领内」「是秦臣」等）服务的，规则关闭时心跳与节点都不跑。
 	if = {
 		limit = { hd_history_events_enabled_trigger = yes }

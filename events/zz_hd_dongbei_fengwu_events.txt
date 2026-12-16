@@ -1,0 +1,1223 @@
+﻿# 东北风味第二期：风物事件 26 则（只给玩家）（2026-12-15）
+# 走四篇共用低频入口 hd_fengwu_yearly_player → …… → hd_dongbei_fengwu_pool（zz_hd_dongbei_fengwu_on_actions.txt）；掷骰、冷却、见过与否都归共用入口
+# 地区按首府所在法理郡分八区；县修正加在首府县，5 年；出处写在首个选项的提示里
+namespace = hd_dongbei
+
+# 急人之难（幽燕）
+hd_dongbei.1001 = {
+	type = character_event
+	title = hd_dongbei.1001.t
+	desc = hd_dongbei.1001.desc
+	theme = realm
+	override_background = { reference = tgp_alley_night_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1001 }
+		hd_dongbei_fw_youyan_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1001 } }
+
+	option = {
+		name = hd_dongbei.1001.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1001.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_zangxia_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1001.src
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1001.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1001.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1001.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1001.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_fajin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+# 枣栗之饶（幽燕）
+hd_dongbei.1002 = {
+	type = character_event
+	title = hd_dongbei.1002.t
+	desc = hd_dongbei.1002.desc
+	theme = stewardship
+	override_background = { reference = tgp_farm_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1002 }
+		hd_dongbei_fw_youyan_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1002 } }
+
+	option = {
+		name = hd_dongbei.1002.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1002.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_zaoli_guan_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1002.src
+	}
+
+	option = {
+		name = hd_dongbei.1002.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1002.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_zaoli_min_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1002.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1002.t
+			left_icon = root
+			add_gold = medium_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_haoqiang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+	}
+}
+
+# 徐无山中（幽燕）
+hd_dongbei.1003 = {
+	type = character_event
+	title = hd_dongbei.1003.t
+	desc = hd_dongbei.1003.desc
+	theme = realm
+	override_background = { reference = wilderness_mountains }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1003 }
+		hd_dongbei_fw_youyan_trigger = yes
+		current_year >= 190
+		current_year <= 220
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1003 } }
+
+	option = {
+		name = hd_dongbei.1003.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1003.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yueshu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1003.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1003.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1003.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_zhengding_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1003.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1003.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { ambitious = minor_stress_impact_gain }
+	}
+}
+
+# 布谷催耕（辽西）
+hd_dongbei.1011 = {
+	type = character_event
+	title = hd_dongbei.1011.t
+	desc = hd_dongbei.1011.desc
+	theme = stewardship
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1011 }
+		hd_dongbei_fw_liaoxi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1011 } }
+
+	option = {
+		name = hd_dongbei.1011.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1011.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congsu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1011.src
+	}
+
+	option = {
+		name = hd_dongbei.1011.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1011.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congli_modifier years = 5 } }
+		}
+	}
+}
+
+# 赤山送魂（辽西）
+hd_dongbei.1012 = {
+	type = character_event
+	title = hd_dongbei.1012.t
+	desc = hd_dongbei.1012.desc
+	theme = death
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = { character = root animation = sadness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1012 }
+		hd_dongbei_fw_liaoxi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1012 } }
+
+	option = {
+		name = hd_dongbei.1012.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1012.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1012.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1012.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1012.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1012.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1012.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yuanyan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_loss }
+	}
+}
+
+# 妻家二年（辽西）
+hd_dongbei.1013 = {
+	type = character_event
+	title = hd_dongbei.1013.t
+	desc = hd_dongbei.1013.desc
+	theme = family
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = { character = root animation = personality_rational }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1013 }
+		hd_dongbei_fw_liaoxi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1013 } }
+
+	option = {
+		name = hd_dongbei.1013.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1013.t
+			left_icon = root
+			add_prestige = miniscule_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1013.src
+	}
+
+	option = {
+		name = hd_dongbei.1013.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1013.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congjun_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1013.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1013.t
+			left_icon = root
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yuanyan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+# 步摇冠（辽西）
+hd_dongbei.1014 = {
+	type = character_event
+	title = hd_dongbei.1014.t
+	desc = hd_dongbei.1014.desc
+	theme = culture_change
+	override_background = { reference = mpo_travel_steppe }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1014 }
+		hd_dongbei_fw_liaoxi_trigger = yes
+		current_year >= 220
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1014 } }
+
+	option = {
+		name = hd_dongbei.1014.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1014.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.1014.src
+		stress_and_fulfillment_impact = { stubborn = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1014.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1014.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congsu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { fickle = minor_stress_impact_gain }
+	}
+}
+
+# 龙山双龙（辽西）
+hd_dongbei.1015 = {
+	type = character_event
+	title = hd_dongbei.1015.t
+	desc = hd_dongbei.1015.desc
+	theme = faith
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = shock }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1015 }
+		hd_dongbei_fw_liaoxi_trigger = yes
+		current_year >= 342
+		hd_dongbei_longcheng_built_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1015 } }
+
+	option = {
+		name = hd_dongbei.1015.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1015.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = medium_piety_gain
+		}
+		custom_tooltip = hd_dongbei.1015.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1015.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1015.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_longxiang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1015.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1015.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+}
+
+# 系钱之树（辽东）
+hd_dongbei.1021 = {
+	type = character_event
+	title = hd_dongbei.1021.t
+	desc = hd_dongbei.1021.desc
+	theme = faith
+	override_background = { reference = tgp_crossroad_inn_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1021 }
+		hd_dongbei_fw_liaodong_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1021 } }
+
+	option = {
+		name = hd_dongbei.1021.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1021.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1021.src
+	}
+
+	option = {
+		name = hd_dongbei.1021.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1021.t
+			left_icon = root
+			add_piety = minor_piety_gain
+		}
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+}
+
+# 井旁之器（辽东）
+hd_dongbei.1022 = {
+	type = character_event
+	title = hd_dongbei.1022.t
+	desc = hd_dongbei.1022.desc
+	theme = learning
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = admiration }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1022 }
+		hd_dongbei_fw_liaodong_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1022 } }
+
+	option = {
+		name = hd_dongbei.1022.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1022.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yueshu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1022.src
+	}
+
+	option = {
+		name = hd_dongbei.1022.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1022.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 石室丹青（辽东）
+hd_dongbei.1023 = {
+	type = character_event
+	title = hd_dongbei.1023.t
+	desc = hd_dongbei.1023.desc
+	theme = learning
+	override_background = { reference = tgp_study_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1023 }
+		hd_dongbei_fw_liaodong_trigger = yes
+		current_year >= 160
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1023 } }
+
+	option = {
+		name = hd_dongbei.1023.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1023.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = minor_piety_gain
+		}
+		custom_tooltip = hd_dongbei.1023.src
+	}
+
+	option = {
+		name = hd_dongbei.1023.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1023.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { humble = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1023.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1023.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_piety = miniscule_piety_gain
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 辽东白豕（辽东）
+hd_dongbei.1024 = {
+	type = character_event
+	title = hd_dongbei.1024.t
+	desc = hd_dongbei.1024.desc
+	theme = stewardship
+	override_background = { reference = tgp_farm_asia }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1024 }
+		hd_dongbei_fw_liaodong_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1024 } }
+
+	option = {
+		name = hd_dongbei.1024.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1024.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+		}
+		custom_tooltip = hd_dongbei.1024.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1024.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1024.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1024.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1024.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yuanyan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { humble = minor_stress_impact_gain }
+	}
+}
+
+# 夜不闭户（乐浪）
+hd_dongbei.1031 = {
+	type = character_event
+	title = hd_dongbei.1031.t
+	desc = hd_dongbei.1031.desc
+	theme = realm
+	override_background = { reference = tgp_alley_night_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1031 }
+		hd_dongbei_fw_lelang_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1031 } }
+
+	option = {
+		name = hd_dongbei.1031.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1031.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1031.src
+	}
+
+	option = {
+		name = hd_dongbei.1031.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1031.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_fajin_modifier years = 5 } }
+		}
+	}
+
+	option = {
+		name = hd_dongbei.1031.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1031.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_zhushang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 笾豆与杯（乐浪）
+hd_dongbei.1032 = {
+	type = character_event
+	title = hd_dongbei.1032.t
+	desc = hd_dongbei.1032.desc
+	theme = culture_change
+	override_background = { reference = tgp_feast_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1032 }
+		hd_dongbei_fw_lelang_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1032 } }
+
+	option = {
+		name = hd_dongbei.1032.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1032.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congsu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1032.src
+	}
+
+	option = {
+		name = hd_dongbei.1032.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1032.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_shichang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { stubborn = minor_stress_impact_gain }
+	}
+}
+
+# 行道夜歌（松辽平原）
+hd_dongbei.1041 = {
+	type = character_event
+	title = hd_dongbei.1041.t
+	desc = hd_dongbei.1041.desc
+	theme = culture_change
+	override_background = { reference = bp3_plains_winter }
+	left_portrait = { character = root animation = happiness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1041 }
+		hd_dongbei_fw_songliao_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1041 } }
+
+	option = {
+		name = hd_dongbei.1041.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1041.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1041.src
+		stress_and_fulfillment_impact = { shy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1041.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1041.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_fajin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { gregarious = minor_stress_impact_gain }
+	}
+}
+
+# 岁凶归咎（松辽平原）
+hd_dongbei.1042 = {
+	type = character_event
+	title = hd_dongbei.1042.t
+	desc = hd_dongbei.1042.desc
+	theme = realm
+	override_background = { reference = bp3_plains_winter }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1042 }
+		hd_dongbei_fw_songliao_trigger = yes
+		culture = culture:fuyu
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1042 } }
+
+	option = {
+		name = hd_dongbei.1042.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1042.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_kaicang_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1042.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1042.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1042.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = medium_piety_gain
+		}
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1042.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1042.t
+			left_icon = root
+			add_dread = medium_dread_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yuanyan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+}
+
+# 玉匣（松辽平原）
+hd_dongbei.1043 = {
+	type = character_event
+	title = hd_dongbei.1043.t
+	desc = hd_dongbei.1043.desc
+	theme = diplomacy
+	override_background = { reference = bp3_hills_winter }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1043 }
+		hd_dongbei_fw_songliao_trigger = yes
+		culture = culture:fuyu
+		current_year < 238
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1043 } }
+
+	option = {
+		name = hd_dongbei.1043.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1043.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.1043.src
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1043.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1043.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1043.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1043.t
+			left_icon = root
+			add_piety = minor_piety_gain
+		}
+	}
+}
+
+# 婿屋（长白山）
+hd_dongbei.1051 = {
+	type = character_event
+	title = hd_dongbei.1051.t
+	desc = hd_dongbei.1051.desc
+	theme = family
+	override_background = { reference = bp3_mountain_winter }
+	left_portrait = { character = root animation = happiness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1051 }
+		hd_dongbei_fw_changbai_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1051 } }
+
+	option = {
+		name = hd_dongbei.1051.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1051.t
+			left_icon = root
+			add_prestige = miniscule_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1051.src
+	}
+
+	option = {
+		name = hd_dongbei.1051.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1051.t
+			left_icon = root
+			add_piety = miniscule_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congsu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+}
+
+# 桴京（长白山）
+hd_dongbei.1052 = {
+	type = character_event
+	title = hd_dongbei.1052.t
+	desc = hd_dongbei.1052.desc
+	theme = stewardship
+	override_background = { reference = mpo_rural_village_asian }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1052 }
+		hd_dongbei_fw_changbai_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1052 } }
+
+	option = {
+		name = hd_dongbei.1052.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1052.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_guancang_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1052.src
+	}
+
+	option = {
+		name = hd_dongbei.1052.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1052.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_fujing_modifier years = 5 } }
+		}
+	}
+}
+
+# 帻沟溇（长白山）
+hd_dongbei.1053 = {
+	type = character_event
+	title = hd_dongbei.1053.t
+	desc = hd_dongbei.1053.desc
+	theme = diplomacy
+	override_background = { reference = bp3_hills_winter }
+	left_portrait = { character = root animation = personality_rational }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1053 }
+		hd_dongbei_fw_changbai_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1053 } }
+
+	option = {
+		name = hd_dongbei.1053.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1053.t
+			left_icon = root
+			add_gold = minor_gold_value
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		}
+		custom_tooltip = hd_dongbei.1053.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1053.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1053.t
+			left_icon = root
+			add_gold = miniscule_gold_value
+			add_prestige = miniscule_prestige_gain
+		}
+	}
+
+	option = {
+		name = hd_dongbei.1053.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1053.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+}
+
+# 责祸（长白山）
+hd_dongbei.1054 = {
+	type = character_event
+	title = hd_dongbei.1054.t
+	desc = hd_dongbei.1054.desc
+	theme = hunting
+	override_background = { reference = ep2_hunt_snowy_forest }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1054 }
+		hd_dongbei_fw_changbai_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1054 } }
+
+	option = {
+		name = hd_dongbei.1054.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1054.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yueshu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1054.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1054.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1054.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1054.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1054.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_shanjie_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+	}
+}
+
+# 海上之衣（长白山）
+hd_dongbei.1055 = {
+	type = character_event
+	title = hd_dongbei.1055.t
+	desc = hd_dongbei.1055.desc
+	theme = learning
+	override_background = { reference = bp3_riverside }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1055 }
+		hd_dongbei_fw_changbai_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1055 } }
+
+	option = {
+		name = hd_dongbei.1055.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1055.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_fanghai_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1055.src
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1055.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1055.t
+			left_icon = root
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+		}
+	}
+}
+
+# 楛矢石砮（东北北部）
+hd_dongbei.1061 = {
+	type = character_event
+	title = hd_dongbei.1061.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { culture = culture:sushen }
+				desc = hd_dongbei.1061.desc_native
+			}
+			desc = hd_dongbei.1061.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = wilderness_forest_pine }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1061 }
+		hd_dongbei_fw_dongbeibu_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1061 } }
+
+	option = {
+		name = hd_dongbei.1061.a
+		trigger = { NOT = { culture = culture:sushen } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1061.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.1061.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1061.b
+		trigger = { culture = culture:sushen }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1061.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.1061.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1061.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1061.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_tanlu_modifier years = 5 } }
+		}
+	}
+}
+
+# 徒太之山（东北北部）
+hd_dongbei.1062 = {
+	type = character_event
+	title = hd_dongbei.1062.t
+	desc = hd_dongbei.1062.desc
+	theme = faith
+	override_background = { reference = wilderness_mountains }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1062 }
+		hd_dongbei_fw_dongbeibu_trigger = yes
+		current_year >= 420
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1062 } }
+
+	option = {
+		name = hd_dongbei.1062.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1062.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			add_gold = miniscule_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_zhushang_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1062.src
+	}
+
+	option = {
+		name = hd_dongbei.1062.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1062.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_shichang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1062.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1062.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 乌侯秦水（西辽河）
+hd_dongbei.1071 = {
+	type = character_event
+	title = hd_dongbei.1071.t
+	desc = hd_dongbei.1071.desc
+	theme = stewardship
+	override_background = { reference = bp3_riverside }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1071 }
+		hd_dongbei_fw_xiliaohe_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1071 } }
+
+	option = {
+		name = hd_dongbei.1071.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1071.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_xiyu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1071.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1071.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1071.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_yuli_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1071.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1071.t
+			left_icon = root
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+		}
+	}
+}
+
+# 青毡（西辽河）
+hd_dongbei.1072 = {
+	type = character_event
+	title = hd_dongbei.1072.t
+	desc = hd_dongbei.1072.desc
+	theme = culture_change
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = { character = root animation = personality_rational }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_dongbei_1072 }
+		hd_dongbei_fw_xiliaohe_trigger = yes
+		current_year >= 420
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_dongbei_1072 } }
+
+	option = {
+		name = hd_dongbei.1072.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1072.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_dongbei.1072.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.1072.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.1072.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_congjun_modifier years = 5 } }
+		}
+	}
+}

@@ -1,0 +1,37 @@
+﻿# 西南风味第四期：南中大姓线的好感修正（2026-12-15）。数值由 add_opinion 的 opinion = N 给出，逐月回落
+
+# 聘夷为曲：主君对私聘部曲的封臣起了戒心
+hd_xinan_buqu_liege_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}
+
+# 大姓相争：刺史出面调停
+hd_xinan_daxing_mediated_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}
+
+# 大姓相争：两家和解
+hd_xinan_daxing_reconciled_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}
+
+# 大姓相争：刺史偏袒我家
+hd_xinan_daxing_favored_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}
+
+# 大姓相争：刺史偏袒对方，或坐视不管
+hd_xinan_daxing_slighted_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}
+
+# 大姓相争：两家结仇
+hd_xinan_daxing_feud_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}

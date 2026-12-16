@@ -1,0 +1,69 @@
+﻿# 两淮风味：效果（2026-12-15）
+
+# Scope：角色（root）。收一位本地人为廷臣，存为 scope:hd_lianghuai_xinren。年龄 $MIN$ 至 $MAX$，教育特质 $EDU$，性格 $TRAIT$
+hd_lianghuai_create_xiangren_effect = {
+	create_character = {
+		employer = root
+		age = { $MIN$ $MAX$ }
+		gender_female_chance = 0
+		culture = root.capital_county.culture
+		faith = root.capital_county.faith
+		rite = root.capital_county.rite
+		dynasty = generate
+		random_traits = yes
+		trait = $EDU$
+		trait = $TRAIT$
+		save_scope_as = hd_lianghuai_xinren
+	}
+}
+
+# Scope：角色（root）。郑陂、萧、相三县中在我治下的，各加永久的陂田修正，另加施工修正 $MOD$ $YEARS$ 年
+hd_lianghuai_zhengbei_build_effect = {
+	custom_tooltip = hd_lianghuai_zhengbei_area_tt
+	title:c_uuii_p_2396 = {
+		add_county_modifier = hd_lianghuai_zhengbei_modifier
+		add_county_modifier = { modifier = $MOD$ years = $YEARS$ }
+	}
+	hidden_effect = {
+		hd_lianghuai_zhengbei_side_effect = { COUNTY = c_uuii_p_481 MOD = $MOD$ YEARS = $YEARS$ } # 萧城
+		hd_lianghuai_zhengbei_side_effect = { COUNTY = c_uuii_p_7098 MOD = $MOD$ YEARS = $YEARS$ } # 相城
+	}
+}
+hd_lianghuai_zhengbei_side_effect = {
+	if = {
+		limit = { hd_dongbei_county_in_realm_trigger = { COUNTY = $COUNTY$ } }
+		title:$COUNTY$ = {
+			if = {
+				limit = { NOT = { has_county_modifier = hd_lianghuai_zhengbei_modifier } }
+				add_county_modifier = hd_lianghuai_zhengbei_modifier
+				add_county_modifier = { modifier = $MOD$ years = $YEARS$ }
+			}
+		}
+	}
+}
+
+# Scope：角色（root）。$DUCHY$ 郡在我治下、没有通用屯田修正的县，且田且守 15 年
+hd_lianghuai_tianshou_duchy_effect = {
+	title:$DUCHY$ = {
+		every_de_jure_county = {
+			custom = hd_lianghuai_tianshou_counties_tt
+			limit = {
+				holder ?= { target_is_same_character_or_above = root }
+				NOT = { has_county_modifier = hd_dc_exp_tuntian_modifier }
+			}
+			add_county_modifier = { modifier = hd_lianghuai_tianshou_modifier years = 15 }
+		}
+	}
+}
+
+# Scope：角色（root）。江南之主（据有建业者的最高领主）不与我同主时，起警惕之心
+hd_lianghuai_jiangnan_jingti_effect = {
+	if = {
+		limit = {
+			title:c_uuii_p_4389.holder.top_liege ?= { NOT = { this = root.top_liege } }
+		}
+		title:c_uuii_p_4389.holder.top_liege = {
+			add_opinion = { target = root modifier = hd_lianghuai_hefei_jingti_opinion opinion = -20 }
+		}
+	}
+}

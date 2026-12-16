@@ -1,0 +1,19 @@
+﻿# 2026-12-15 南方风味第三期：蒋侯加封线。只追加子 on_action。
+# 开局按年份直接写好蒋侯爵位；此后每年检查一次史实节点（229 / 421 / 454 / 466），由历史事件开关控制。
+
+on_game_start = {
+	on_actions = { hd_nanfeng_jianghou_game_start }
+}
+
+hd_nanfeng_jianghou_game_start = {
+	effect = { hd_nanfeng_jianghou_game_start_effect = yes }
+}
+
+yearly_global_pulse = {
+	on_actions = { hd_nanfeng_jianghou_yearly }
+}
+
+hd_nanfeng_jianghou_yearly = {
+	trigger = { hd_history_events_enabled_trigger = yes }
+	effect = { hd_nanfeng_jianghou_yearly_effect = yes }
+}

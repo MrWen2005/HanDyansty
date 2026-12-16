@@ -1,0 +1,98 @@
+﻿# 齐鲁风味：风物事件条件（2026-12-15）
+# 五区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；25 郡各归一区，与中原、两淮、东北不重叠
+
+# Scope：角色。首府在临淄齐地
+hd_qilu_fw_linzi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_qiguo } # 齐
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_beihai } # 北海
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jinan } # 济南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lean } # 乐安
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_leling_qingzhou } # 乐陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_pingyuan } # 平原
+	}
+}
+
+# Scope：角色。首府在东莱海滨
+hd_qilu_fw_donglai_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_uuii_p_4337 } # 东莱
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_changguang } # 长广
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chemou } # 车牟
+	}
+}
+
+# Scope：角色。首府在琅琊东海
+hd_qilu_fw_langya_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_langya } # 琅琊
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_donghai } # 东海
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lanling } # 兰陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongguan } # 东莞
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chengyang } # 城阳：海曲、琅琊台在此
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_pingchang } # 平昌
+	}
+}
+
+# Scope：角色。首府在洙泗鲁地
+hd_qilu_fw_zhusi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lujun } # 鲁
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_rencheng } # 任城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shanyang } # 山阳：昌邑在此
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_puyang } # 钜野（键名是濮阳）
+	}
+}
+
+# Scope：角色。首府在泰山济北
+hd_qilu_fw_taishan_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_taishan } # 泰山
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_taishan_qingzhou } # 莱芜：奉高、山茌在此
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongguan_yanzhou } # 蒙阴
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongping } # 东平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jibei_yanzhou } # 济北：谷城、祝阿在此
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jibei } # 高鱼（键名是济北）
+	}
+}
+
+# Scope：角色。鲜卑（含慕容等东胡传承）或羯人
+hd_qilu_hu_ruler_trigger = {
+	OR = {
+		culture = { has_cultural_pillar = heritage_donghu }
+		culture = culture:jieren
+	}
+}
+
+# Scope：角色。汉人领主附近有鲜卑或羯人之主（上级，或相邻的独立君长）
+hd_qilu_has_hu_guest_trigger = {
+	hd_lz_is_han_culture_trigger = yes
+	OR = {
+		liege ?= {
+			NOT = { this = root }
+			hd_qilu_hu_ruler_trigger = yes
+		}
+		any_neighboring_top_liege_realm_owner = {
+			NOT = { this = root }
+			hd_qilu_hu_ruler_trigger = yes
+		}
+	}
+}
+
+# Scope：角色。沭水沿岸（琅琊、东莞、东海、兰陵、下邳）有县不在我这一方手里
+hd_qilu_shu_river_divided_trigger = {
+	OR = {
+		hd_qilu_duchy_divided_trigger = { DUCHY = d_langya }
+		hd_qilu_duchy_divided_trigger = { DUCHY = d_dongguan }
+		hd_qilu_duchy_divided_trigger = { DUCHY = d_donghai }
+		hd_qilu_duchy_divided_trigger = { DUCHY = d_lanling }
+		hd_qilu_duchy_divided_trigger = { DUCHY = d_xiapei }
+	}
+}
+hd_qilu_duchy_divided_trigger = {
+	title:$DUCHY$ = {
+		any_de_jure_county = {
+			holder ?= { NOT = { top_liege = root.top_liege } }
+		}
+	}
+}

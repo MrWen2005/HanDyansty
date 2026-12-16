@@ -1,0 +1,32 @@
+﻿# 南方风味第四期：铸铜鼓（2026-12-15）。写法照 zz_hd_nuo_effects.txt 的 hd_nuo_create_gift_peach_effect
+# Scope：铸鼓的统治者
+hd_nanfeng_tonggu_create_effect = {
+	save_scope_as = hd_nanfeng_tonggu_owner
+	# 鼓式（外观与描述）在铸造时定下，日后易手不变
+	if = {
+		limit = { hd_nanfeng_tonggu_dian_style_trigger = yes }
+		hd_nanfeng_tonggu_create_artifact_effect = { VISUALS = hd_dian_drum_artifact DESC = hd_nanfeng_tonggu_desc_dian }
+	}
+	else = {
+		hd_nanfeng_tonggu_create_artifact_effect = { VISUALS = hd_lingnan_drum_artifact DESC = hd_nanfeng_tonggu_desc }
+	}
+	scope:hd_nanfeng_tonggu_artifact = {
+		set_variable = { name = hd_nanfeng_tonggu value = 1 }
+	}
+}
+
+# Scope：铸鼓的统治者，须已存 scope:hd_nanfeng_tonggu_owner。VISUALS = 鼓的外观，DESC = 描述键
+hd_nanfeng_tonggu_create_artifact_effect = {
+	create_artifact = {
+		name = hd_nanfeng_tonggu_name
+		description = $DESC$
+		type = miscellaneous
+		template = hd_nanfeng_tonggu_template
+		visuals = $VISUALS$
+		modifier = hd_nanfeng_tonggu_modifier
+		creator = scope:hd_nanfeng_tonggu_owner
+		wealth = 30
+		quality = 30
+		save_scope_as = hd_nanfeng_tonggu_artifact
+	}
+}

@@ -1,6 +1,85 @@
-# 人际关系大修 实施记录·包 B（互动距离按关系分五档）2026-12-14
+# 人际关系大修 实施记录·包 B（互动距离分档）2026-12-14，12-15 按 boki 重定改写
 
 设计稿：`docs/人际关系大修_设计_2026-12-14.md` §3。只做了静态检查，**没有进游戏测试，也没有提交**。
+
+## 00. 12-15 重定（以本节为准；下面第 0~10 节是 12-14 的记录，距离数值已被本节取代）
+
+boki 原话：「独立统治者之间的外交距离为700。同级统治者外交距离为350. 头衔等级影响外交距离，贤望影响外交距离。外交距离最大值为1500. 近亲、朋友、宿敌、师生、世交、客将、盟友；或任一方名望 3 级以上都是1500.」追问后定：头衔加成只看发起者；贤望每级 +25，取双方较高者；最亲密档仍不限距离。
+
+### 00.1 新规则
+
+| 档 | 条件 | 距离 |
+|---|---|---|
+| 0 | 不变（君臣、宗藩、交战、同宫廷、客居、囚犯、对自己） | 不限 |
+| 4 | 不变（挚友、结义、亲信/恩主、配偶、爱人/灵魂伴侣、死敌） | 不限，引擎也不查 |
+| 3 | 原 3 档关系名单，或任一方 `prestige_level >= 3` | 1500（脚本里按 1500² = 2250000 判，因为 `diplomatic_range_mult` 会让引擎距离超过 1500） |
+| 其余 | 基础距离（命中多条取最大）+ 发起者头衔加成 + 双方较高贤望等级 × 25，封顶 1500 | 算出来 |
+
+基础距离：双方 `is_independent_ruler = yes`、同一最高领主（同朝）、同一王朝（同族）→ 700（同朝、同族由 350 升到 700 是 boki 12-15 追加定案「同朝、同族也七百」）；双方 `is_landed = yes` 且 `highest_held_title_tier` 相同 → 350；相识、陆上接壤、任一方威望等级 >= 2 → 350；都不中 → 120。700 的三条抽成辅助触发器 `hd_gx_range_base700_trigger`，距离计算和 `hd_gx_range_base_wide_trigger` 共用。
+头衔加成（只看 ACTOR）：`tier_duchy` +50、`tier_kingdom` +100、`tier_empire` +200、`tier_hegemony` +300，县及以下 0。
+贤望：`merit_level >= 1` 时才读该人的 `merit_level`（与原版 `07_appointment_values` 的写法相同，不加政体门槛），取双方较大者 × 25。
+
+### 00.2 实现
+
+- `common/defines/00_defines.txt`：`MAXIMUM_DIPLOMATIC_RANGE` 700 → 1500，`MAXIMUM_DIPLOMATIC_RANGE_RESTRICTED` 500 → 1070（500/700 × 1500 ≈ 1071）。只动这两行（该文件同时有 1.21.2 会话未提交的改动，没碰）。
+- `hd_gx_range_triggers.txt` 重写下半部分。固定键 `hd_gx_in_range_trigger = { ACTOR RECIPIENT }` 和两个包装（`hd_gx_range_use_engine_trigger`、`hd_gx_range_valid_trigger`）名字、参数不变，互动文件不用改。
+  - 判定顺序：0/4 档 → 取锚点（取不到判真）→ 距离 <= 120 早退 → 距离 > 1500 判假 → 3 档判真 → 最后才算距离上限。
+  - 距离上限 L 写成 `squared_distance = { target = … value <= { 内联脚本值 } }`：内联值里 `value = 120`，按条件 `value = 350` / `value = 700`，`add` 头衔与贤望，`max = 1500`，再 `save_temporary_value_as = hd_gx_rl` 后 `multiply = scope:hd_gx_rl` 得 L²。
+  - 先例：`squared_distance` 的 value 原版只有数值或具名值；同结构的「target + value 比较」触发器 `place_in_line_of_succession = { target = root value <= { value = 2 if = { … add = 1 } } }`（原版 `00_scheme_triggers.txt` 约 137 行）用了内联脚本值；脚本值里 `save_temporary_value_as` 后再读 `scope:x` 见原版 `07_appointment_values.txt` 约 351 行、`07_ep3_values.txt` 约 3162 行。`$ACTOR$.merit_level` 这种链接取值见原版 `value = house_head.merit_level`。三者组合在 `squared_distance` 里没有直接先例。
+  - 新增辅助触发器：`hd_gx_range_base700_trigger`（基础距离 700 的三条）、`hd_gx_range_base_wide_trigger`（基础距离高于 120 的各条）、`hd_gx_range_anchor_trigger`（存锚点）。
+- 失败提示（仍各一行，不点名关系种类）：
+  - 基础 120 且无 3 档关系：「你与[recipient.GetShortUIName]素无往来、声名不显，相距太远」
+  - 其余：「[recipient.GetShortUIName|U]相距太远，双方的交情、[prestige_level|E]、头衔与[merit|E]都不足以通达」
+  - 英文同步。
+
+### 00.3 自定事项（12-15）
+
+1. **头衔层级对应**：协调方转述是「县 0、郡 +50、州 +100、王 +200、帝与霸权 +300」，五组对不上引擎的四级（duchy/kingdom/empire/hegemony）。我按层级写：郡 = duchy +50，州 = kingdom +100，empire +200，hegemony +300。本 mod 的 empire 级既有 `e_han`（汉帝）也有 `e_haidai`、`e_youyan` 等大区，脚本按层级区分不了「王」和「帝」。如果本意是 empire 也 +300，改一个数即可。
+2. **独立统治者不要求有地**：照原话只判 `is_independent_ruler`，独立的冒险者（营地）也算。
+3. **同级统治者要求双方都有地**：无地者的 `highest_held_title_tier` 为 0，两个白身会被误判为「同级」。
+4. **贤望不加政体门槛**：照原版写法只用 `merit_level >= 1` 判；廷臣在郡国制下也有贤望，所以不按政体排除。
+5. 3 档威望门槛仍是 12-14 下调后的 3 级。原话是「名望 3 级以上」，二者一致。
+
+### 00.4 生成器 --check 报不一致的三份文件（12-15 查明并已补）
+
+- `00_prison_interactions.txt`、`zzzz_WJ_district_acceptance_00_prison_interactions.txt`：廷尉狱会话（提交 6da0c56f「接入国事逐案表决、廷议 AI 与廷尉狱」）在 `is_valid_showing_failures_only` 块首插了自己的条件，把本包那行挤到了第二行。生成器重跑只是把本包那行挪回块首，对方的行一字不动。
+- `gdp_republic_interactions.txt`：1.21.2 适配会话把它换成了新版原版（含新互动 `break_trade_monopoly_interaction`，其 `use_diplomatic_range` 是触发器形式），新互动没有距离补丁。
+- 写入前确认过重跑只增加或移动带 `# hd_gx_range` 的行，不会冲掉别人的改动，于是跑了生成器；现在 `--check` 为 0 个文件变化，补丁 631 个，其中最终生效 567 个。
+- 「新增原版覆盖」从 32 份变为 30 份：`00_prison_interactions.txt`、`gdp_republic_interactions.txt` 现已被别的会话改过，撤掉本包补丁后不再与原版逐字相同，生成器不再把它们算作「纯复制」。它们仍是原版覆盖，同步原版时要按普通的 mod 覆盖文件合并，不能直接删了重新复制。
+
+### 00.5 上限升到 1500 后，没走分档、会随之放宽的地方（只报告，没改）
+
+引擎外交距离上限从 700 升到 1500，凡直接用引擎外交距离的地方都会放宽，最远约 2.1 倍。原版的 `is_within_diplo_range` 写死了 `< 200000`（约 447 像素），不受 define 影响，不在此列。
+
+**会让陌生人之间明显变远的**（建议后续改成调用 `hd_gx_in_range_trigger`）：
+- **AI 请求归附选目标**：`zzzzzz_hd_petition_effects.txt` 用 `in_diplomatic_range = scope:hd_petition_actor` 挑候选，再 `run_interaction` 发 `hd_petition_vassalage_interaction`。候选范围放到 1500，而互动本身受本包分档限制，所以 AI 可能挑中一个发不出去的远方候选，这一年就白过了。
+- **游牧南下**：`zz_hd_nomad_south_triggers.txt` 选南方目标用 `in_diplomatic_range = $NOMAD$`，目标范围约翻倍。
+- **汉晋自有系统挑人**：`hd_dc_royal_offer_triggers`、`hd_dc_royal_protection_triggers`、`hd_dc_enemy_child_triggers`、`hd_dc_ordinary_triggers`（保护人、担保人、支持者都在外交距离内找）、`hd_dc_kit_cha_interactions` 约 248 行、`hd_adv_interactions` 约 55 行（远方独立王国以上）、`hd_adv_kejiang_effects` 约 269 行、`zz_hd_found_cadet_house_effects` 约 185 行（找持有本族旗帜的人）、`WJ_qingyi_triggers` 与 `WJ_qingyi_yuedan_effects`（月旦评名士与邀请的玩家）。
+- **活动邀请**：宴会、狩猎、加冕、葬礼、辩论、比武、科举、封禅、阙里、元会、竞渡、傩仪、清议、党争辩论等活动类型都用 `in_diplomatic_range` 限定可邀请的宾客，宾客圈会明显变大，远方陌生人也会被邀来。
+- **原版 CB 与计谋**：`07_ep3_wars`、`03_fp2_wars`、`01_fp1_wars`、`06_ce1_wars`、`hd_adv_contract_wars` 的目标范围；伪造把柄、篡位、教导官员等计谋在进行中的有效性（发起互动已受分档限制）。
+- **内阁任务**：间谍总管（找秘密等）、宫廷牧师的 `in_diplomatic_range` 部分。
+- **冒险者契约**：`hd_adv_contracts.txt` 有一份 `use_diplomatic_range = yes` 的契约，雇主范围随之放宽。
+- **随机事件挑人**：情人、宫廷、年度、旅行、宗教传播等事件从外交距离内挑配角，范围放大，只影响风味。
+- **引擎内部**：AI 联姻找对象、地图上的外交距离显示等也用这个上限（没法从脚本确认具体用处）。
+
+**跳过的 29 个隐藏互动**（`hidden = yes`，没套分档，现在只受引擎 1500 限制）：
+- 可能让陌生人之间变远的：`ask_for_conversion_interaction`（AI 劝人改宗）、`request_culture_conversion_interaction`、`petition_head_of_faith_repentance/excommunication_setup_interaction`（向教首请愿）、`pam_ai_evangelize_personal_tenet_interaction`、`convert_on_reform_interaction`、`force_vote_in_succession_election_interaction`。
+- 基本都在自己国内（0 档），放宽没有实际影响的：国库转钱三项、`invite_to_council_position_interaction`、`revoke_leased_title_interaction`、封建化/部落化三项、游牧补兵、`hd_refill_title_maa_gold_interaction`、`WJ_rec_*` 两项、`wj_dd_*` 五项、`WJ_waiqi_*` 两项、城市特权两项。
+
+### 00.5a 已修的回归：AI 请求归附选目标（12-15，协调方指示）
+
+`common/scripted_effects/zzzzzz_hd_petition_effects.txt` 的候选筛选 limit 里，保留原来的 `in_diplomatic_range = scope:hd_petition_actor`，紧接着加了一行 `hd_gx_in_range_trigger = { ACTOR = scope:hd_petition_actor RECIPIENT = scope:hd_petition_cand }`，并加了注释说明原因（共新增 2 行）。
+- 方向与后面的 `run_interaction` 一致：actor 是投靠者，recipient 是候选主君。
+- `scope:hd_petition_cand` 在同一循环里、这个 `if` 之前已经用 `save_temporary_scope_as` 存好。
+- 两条都留：引擎那条仍受 `diplomatic_range_mult` 和「限制外交距离」规则影响；新加的这条保证 AI 不会挑中一个互动发不出去的远方主君。
+- 文件括号配平（126/126）。00.5 列的其余地方没动，等 boki 定。
+
+### 00.6 未验证（12-15 新增）
+
+1. `squared_distance` 的 `value <=` 能否接受内联脚本值，以及内联值里 `save_temporary_value_as` + `multiply = scope:x` 是否生效：只有同结构的先例，没有直接先例。若不生效，可能整条判定恒假（远处的人全挡）或报错。进游戏后先看 error.log 有没有 `hd_gx_range` 相关报错，再拿一对相距 300~700 的独立统治者试一下。
+2. 对没有贤望的人（非郡国制统治者、普通廷臣）读 `merit_level >= 1` 是否报错：原版 `07_appointment_values` 也这样写，应当安全。
+3. `is_independent_ruler`、`highest_held_title_tier = $RECIPIENT$.highest_held_title_tier` 在无地者身上的取值。
+4. 上限 1500 对引擎其他用途的影响（AI 联姻、活动邀请等）见 00.5，没有实测。
 
 ## 0. boki 12-14 定案（第一版提出的三件事）
 

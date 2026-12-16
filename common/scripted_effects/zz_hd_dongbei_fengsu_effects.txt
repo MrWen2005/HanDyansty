@@ -1,0 +1,272 @@
+﻿# 东北风味第二期：风俗与开发决议效果（2026-12-15）
+# 长期计时都记年份（全局或县头衔变量），由 yearly_global_pulse 推进，不挂在人物身上，也不用带 days 的变量
+
+# Scope：角色。把 $SCOPE$ 定为我首府所在县；首府不在 $A$ $B$ $C$ 三郡时，改用我所据那一郡的治所县
+hd_dongbei_pick_county_effect = {
+	if = {
+		limit = {
+			OR = {
+				hd_hanfl_capital_in_duchy_trigger = { DUCHY = $A$ }
+				hd_hanfl_capital_in_duchy_trigger = { DUCHY = $B$ }
+				hd_hanfl_capital_in_duchy_trigger = { DUCHY = $C$ }
+			}
+		}
+		capital_county = { save_scope_as = $SCOPE$ }
+	}
+	else_if = {
+		limit = { hd_dongbei_ju_jun_trigger = { DUCHY = $A$ } }
+		title:$A$.title_capital_county = { save_scope_as = $SCOPE$ }
+	}
+	else_if = {
+		limit = { hd_dongbei_ju_jun_trigger = { DUCHY = $B$ } }
+		title:$B$.title_capital_county = { save_scope_as = $SCOPE$ }
+	}
+	else = {
+		title:$C$.title_capital_county = { save_scope_as = $SCOPE$ }
+	}
+}
+
+# Scope：角色。给 $DUCHY$ 郡里归我或我封臣所有的县加 $MOD$，$YEARS$ 年
+hd_dongbei_duchy_modifier_effect = {
+	save_scope_as = hd_dongbei_ju
+	title:$DUCHY$ = {
+		every_de_jure_county = {
+			limit = {
+				holder ?= {
+					OR = {
+						this = scope:hd_dongbei_ju
+						is_vassal_or_below_of = scope:hd_dongbei_ju
+					}
+				}
+			}
+			add_county_modifier = { modifier = $MOD$ years = $YEARS$ }
+		}
+	}
+}
+
+# Scope：角色。乐浪、带方两郡，10 年
+hd_dongbei_lelang_daifang_modifier_effect = {
+	hd_dongbei_duchy_modifier_effect = { DUCHY = d_lelang MOD = $MOD$ YEARS = 10 }
+	hd_dongbei_duchy_modifier_effect = { DUCHY = d_daifang MOD = $MOD$ YEARS = 10 }
+}
+
+# Scope：角色。找一位避地士人：管宁、邴原、国渊依次（160 开局国渊走按年出场指针）；都不可得则来一位普通学者
+hd_dongbei_find_shi_effect = {
+	if = {
+		limit = { character:guan_ning ?= { hd_dongbei_shi_available_trigger = yes } }
+		character:guan_ning = { save_scope_as = hd_dongbei_shi }
+	}
+	else_if = {
+		limit = { character:bing_yuan ?= { hd_dongbei_shi_available_trigger = yes } }
+		character:bing_yuan = { save_scope_as = hd_dongbei_shi }
+	}
+	else_if = {
+		limit = { character:guo_yuan ?= { hd_dongbei_shi_available_trigger = yes } }
+		character:guo_yuan = { save_scope_as = hd_dongbei_shi }
+	}
+	else_if = {
+		limit = { global_var:hd_160_hb_p_guo_yuan ?= { hd_dongbei_shi_available_trigger = yes } }
+		global_var:hd_160_hb_p_guo_yuan = { save_scope_as = hd_dongbei_shi }
+	}
+	else = {
+		hd_dongbei_create_shi_effect = { CULTURE = qingzhou SCOPE = hd_dongbei_shi }
+	}
+}
+
+# Scope：角色（root）。造一位 $CULTURE$ 出身的读书人，先在我首府所在地
+hd_dongbei_create_shi_effect = {
+	create_character = {
+		location = root.capital_province
+		age = { 28 48 }
+		gender_female_chance = 0
+		culture = culture:$CULTURE$
+		faith = faith:confucian_faith
+		rite = rite:jingxue
+		dynasty = generate
+		random_traits = yes
+		trait = education_learning_3
+		learning = { 10 15 }
+		stewardship = { 6 11 }
+		save_scope_as = $SCOPE$
+	}
+}
+
+# ===== 戾陵堰 =====
+hd_dongbei_liling_add_effect = {
+	title:d_guangyang = {
+		every_de_jure_county = { add_county_modifier = hd_dongbei_liling_modifier }
+	}
+	title:d_yuyang = {
+		every_de_jure_county = { add_county_modifier = hd_dongbei_liling_modifier }
+	}
+}
+hd_dongbei_liling_remove_effect = {
+	title:d_guangyang = {
+		every_de_jure_county = {
+			limit = { has_county_modifier = hd_dongbei_liling_modifier }
+			remove_county_modifier = hd_dongbei_liling_modifier
+		}
+	}
+	title:d_yuyang = {
+		every_de_jure_county = {
+			limit = { has_county_modifier = hd_dongbei_liling_modifier }
+			remove_county_modifier = hd_dongbei_liling_modifier
+		}
+	}
+}
+# 把 $EVENT$ 发给管堰的人：广阳郡之主；郡无主时给郡治县之主
+hd_dongbei_liling_notify_effect = {
+	if = {
+		limit = { exists = title:d_guangyang.holder }
+		title:d_guangyang.holder = { trigger_event = $EVENT$ }
+	}
+	else = {
+		title:d_guangyang.title_capital_county.holder ?= { trigger_event = $EVENT$ }
+	}
+}
+
+# 每年一次，由 yearly_global_pulse 调用，无作用域要求
+hd_dongbei_fengsu_yearly_effect = {
+	if = {
+		limit = {
+			global_var:hd_dongbei_liling_stage ?= flag:building
+			has_global_variable = hd_dongbei_liling_year
+			hd_dongbei_liling_years_value >= 5
+		}
+		set_global_variable = { name = hd_dongbei_liling_stage value = flag:done }
+		set_global_variable = { name = hd_dongbei_liling_year value = current_year }
+		hd_dongbei_liling_add_effect = yes
+		hd_dongbei_liling_notify_effect = { EVENT = hd_dongbei.2042 }
+	}
+	else_if = {
+		# 史实：嘉平二年（250）立遏，元康五年（295）洪水毁堰，相隔 45 年；只出一次，重修后阶段为 repaired
+		limit = {
+			global_var:hd_dongbei_liling_stage ?= flag:done
+			has_global_variable = hd_dongbei_liling_year
+			hd_dongbei_liling_years_value >= 45
+		}
+		set_global_variable = { name = hd_dongbei_liling_stage value = flag:broken }
+		hd_dongbei_liling_remove_effect = yes
+		hd_dongbei_liling_notify_effect = { EVENT = hd_dongbei.2043 }
+	}
+	if = {
+		limit = { has_global_variable_list = hd_dongbei_qiaojun_list }
+		every_in_global_list = {
+			variable = hd_dongbei_qiaojun_list
+			limit = {
+				has_variable = hd_dongbei_qiaojun_year
+				hd_dongbei_qiaojun_years_value = 5
+				exists = holder
+			}
+			save_scope_as = hd_dongbei_qiao_county
+			holder = { trigger_event = hd_dongbei.2052 }
+		}
+	}
+	if = {
+		limit = { has_global_variable_list = hd_dongbei_sangzhe_list }
+		every_in_global_list = {
+			variable = hd_dongbei_sangzhe_list
+			limit = {
+				has_variable = hd_dongbei_sangzhe_year
+				hd_dongbei_sangzhe_years_value = 3
+				exists = holder
+			}
+			save_scope_as = hd_dongbei_sang_county
+			holder = { trigger_event = hd_dongbei.2062 }
+		}
+	}
+}
+
+# Scope：县头衔。记下立侨郡的年份
+hd_dongbei_qiaojun_mark_effect = {
+	set_variable = { name = hd_dongbei_qiaojun_year value = current_year }
+	if = {
+		limit = {
+			NOT = { is_target_in_global_variable_list = { name = hd_dongbei_qiaojun_list target = this } }
+		}
+		add_to_global_variable_list = { name = hd_dongbei_qiaojun_list target = this }
+	}
+}
+
+# Scope：县头衔。记下种桑柘的年份与办法（$KIND$ = quan 徐劝 / cui 立限）
+hd_dongbei_sangzhe_mark_effect = {
+	set_variable = { name = hd_dongbei_sangzhe_year value = current_year }
+	set_variable = { name = hd_dongbei_sangzhe_kind value = flag:$KIND$ }
+	if = {
+		limit = {
+			NOT = { is_target_in_global_variable_list = { name = hd_dongbei_sangzhe_list target = this } }
+		}
+		add_to_global_variable_list = { name = hd_dongbei_sangzhe_list target = this }
+	}
+}
+
+# Scope：角色（root）；需 scope:hd_dongbei_sang_county。桑柘成林：同郡、与我同一天下之主的县税收增加
+hd_dongbei_sangzhe_done_effect = {
+	root = { save_scope_as = hd_dongbei_ju }
+	scope:hd_dongbei_sang_county.duchy = {
+		every_de_jure_county = {
+			limit = { holder.top_liege ?= scope:hd_dongbei_ju.top_liege }
+			add_county_modifier = { modifier = $MOD$ years = 10 }
+		}
+	}
+}
+
+# Scope：角色（root）；需 scope:hd_dongbei_qiao_county。立 $CULTURE$ 人的侨郡：该县得修正，来一位同乡士人
+hd_dongbei_qiaojun_settle_effect = {
+	scope:hd_dongbei_qiao_county = { add_county_modifier = { modifier = hd_dongbei_qiaojun_modifier years = 15 } }
+	custom_tooltip = hd_dongbei.2051.shi_tt
+	hidden_effect = {
+		scope:hd_dongbei_qiao_county = { hd_dongbei_qiaojun_mark_effect = yes }
+		hd_dongbei_create_shi_effect = { CULTURE = $CULTURE$ SCOPE = hd_dongbei_xiangshi }
+		add_courtier = scope:hd_dongbei_xiangshi
+	}
+}
+
+# ===== 水上大会：为 scope:hd_dongbei_zuren 择配 =====
+hd_dongbei_zepei_effect = {
+	if = {
+		limit = { scope:hd_dongbei_zuren = { is_female = yes } }
+		hd_dongbei_create_peiou_effect = { FEMALE = 0 }
+	}
+	else = {
+		hd_dongbei_create_peiou_effect = { FEMALE = 100 }
+	}
+	scope:hd_dongbei_zuren = { marry = scope:hd_dongbei_peiou }
+}
+hd_dongbei_create_peiou_effect = {
+	create_character = {
+		employer = root
+		age = { 18 26 }
+		gender_female_chance = $FEMALE$
+		culture = root.culture
+		faith = root.faith
+		dynasty = generate
+		random_traits = yes
+		save_scope_as = hd_dongbei_peiou
+	}
+}
+
+# ===== 龙城 =====
+# 白庚县原是游牧或部落地产的先改为城市，再授现成的龙城特殊建筑一级（省份上的特殊地区槽位已有，没有则补）
+hd_dongbei_build_longcheng_effect = {
+	title:c_uuii_p_3484.title_province = {
+		if = {
+			limit = {
+				NOR = {
+					has_holding_type = castle_holding
+					has_holding_type = city_holding
+					has_holding_type = church_holding
+				}
+			}
+			set_holding_type = city_holding
+		}
+		if = {
+			limit = { NOT = { has_building_or_higher = hd_longcheng_city_01_lv1 } }
+			if = {
+				limit = { has_special_district_slot = no }
+				add_special_district_slot = WJ_121_hd_longcheng_city_01_lv1_district
+			}
+			add_special_district = WJ_121_hd_longcheng_city_01_lv1_district
+		}
+	}
+}

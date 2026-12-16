@@ -1,0 +1,41 @@
+﻿# 南方风味第五、六期：闽地风物事件新加县修正（均加在首府县，5 年）（2026-12-15）
+# 现成的 zz_hd_nanfeng_fengwu_modifiers.txt 里没有合用的才在这里加；前缀 hd_nanfeng_min_
+
+# 典船谪徒：留谪徒在屯中教人造船
+hd_nanfeng_min_zaochuan_modifier = {
+	icon = stewardship_mixed
+	maritime_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+# 山中旧越：免首年之租，入籍为民
+hd_nanfeng_min_ruji_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	levy_size = 0.05
+}
+
+# 越王冶剑：重开旧冶
+hd_nanfeng_min_yezhu_modifier = {
+	icon = economy_positive
+	mining_tax_mult = 0.1
+}
+
+# 海道向导：留向导等风，海道风候渐熟
+hd_nanfeng_min_fenghou_modifier = {
+	icon = economy_positive
+	maritime_tax_mult = 0.1
+}
+
+# 四姓争郡（无封臣时）：扶持一家
+hd_nanfeng_min_haozu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+	levy_size = -0.05
+}
+
+# 四姓争郡（无封臣时）：两家并责
+hd_nanfeng_min_xianyuan_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}

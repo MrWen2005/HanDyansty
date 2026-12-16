@@ -562,7 +562,7 @@ hdn_sj3_fw_round_effect = {
 hdn_sj3_fw_pick_pro_effect = {
 	hdn_sj3_save_person_effect = { ID = taishan_yang_032 NAME = hdn_sj3_p_yanghu }
 	hdn_sj3_save_person_effect = { ID = du_yu NAME = hdn_sj3_p_duyu }
-	hdn_sj3_save_person_effect = { ID = zhang_hua NAME = hdn_sj3_p_zhanghua }
+	hdn_sj3_save_person_effect = { ID = fanyang_zhang_005 NAME = hdn_sj3_p_zhanghua }
 	if = {
 		limit = { scope:hdn_sj3_p_yanghu ?= { hdn_sj3_fw_speaker_ok_trigger = yes } }
 		scope:hdn_sj3_p_yanghu = { save_scope_as = hdn_sj3_fw_pro }

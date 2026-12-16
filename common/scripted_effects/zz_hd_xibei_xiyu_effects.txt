@@ -1,0 +1,220 @@
+﻿# 西北风味（河湟、青海、西域、天山）：六项决议、十一则事件的效果（西北二，2026-12-15）
+# 文化接受度沿用 hd_xibei_acceptance_effect = { CULTURE = … VALUE = … }（zz_hd_xibei_hexi_effects.txt）
+
+# Scope：角色。$DUCHY$ 郡里归我或我封臣所有的县加 $MOD$（长期）
+hd_xibei_xiyu_jun_modifier_effect = {
+	save_scope_as = hd_xibei_lord
+	$DUCHY$ = {
+		every_de_jure_county = {
+			limit = { hd_xibei_xiyu_held_trigger = yes }
+			add_county_modifier = { modifier = $MOD$ }
+		}
+	}
+}
+
+# Scope：角色。把 $KEY$ 回传凉州局势：诱因与接受度都只由局势接口结算一次；局势不在时接口静默跳过。我不是汉人时不算胡汉之事，不回传
+hd_xibei_xiyu_catalyst_effect = {
+	if = {
+		limit = { hd_lz_is_han_culture_trigger = yes }
+		hd_lz_fire_catalyst_effect = { KEY = $KEY$ HAN = root HU = scope:hd_xibei_hu }
+	}
+}
+
+############################################################
+# 两河屯田
+############################################################
+
+# Scope：角色。$DUCHY$ 郡我县周边的羌豪收入名单 hd_xibei_qianghao
+hd_xibei_xiyu_list_qianghao_effect = {
+	title:$DUCHY$ = {
+		every_de_jure_county = {
+			limit = { hd_xibei_xiyu_held_trigger = yes }
+			every_neighboring_county = {
+				limit = {
+					holder ?= {
+						hd_xibei_xiyu_qianghao_trigger = yes
+						NOT = { is_in_list = hd_xibei_qianghao } # 一人多县只记一次
+					}
+				}
+				holder = { add_to_list = hd_xibei_qianghao }
+			}
+		}
+	}
+}
+
+# Scope：角色。名单里的羌豪彼此解仇
+hd_xibei_xiyu_jiechou_effect = {
+	every_in_list = {
+		list = hd_xibei_qianghao
+		save_scope_as = hd_xibei_hao
+		every_in_list = {
+			list = hd_xibei_qianghao
+			limit = { NOT = { this = scope:hd_xibei_hao } }
+			add_opinion = { target = scope:hd_xibei_hao modifier = pleased_opinion opinion = 15 }
+		}
+	}
+}
+
+############################################################
+# 激河浚渠
+############################################################
+
+# Scope：角色。定下动工的郡 scope:hd_xibei_qu_jun，及郡中羌豪 scope:hd_xibei_hu（没有则取凉州局势现任胡人领袖，只用来给诱因指明胡方）
+hd_xibei_xiyu_pick_qu_effect = {
+	save_scope_as = hd_xibei_lord
+	if = {
+		limit = { hd_xibei_xiyu_qu_place_trigger = { DUCHY = d_jincheng } }
+		title:d_jincheng = { save_scope_as = hd_xibei_qu_jun }
+	}
+	else_if = {
+		limit = { hd_xibei_xiyu_qu_place_trigger = { DUCHY = d_longxi } }
+		title:d_longxi = { save_scope_as = hd_xibei_qu_jun }
+	}
+	else = {
+		title:d_beidi = { save_scope_as = hd_xibei_qu_jun }
+	}
+	scope:hd_xibei_qu_jun = {
+		random_de_jure_county = {
+			limit = { holder ?= { hd_xibei_xiyu_qianghao_trigger = yes } }
+			holder = { save_scope_as = hd_xibei_hu }
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:hd_xibei_hu } }
+		situation:hd_lz_liangzhou ?= {
+			var:hd_lz_hu_leader_char ?= {
+				if = {
+					limit = {
+						is_alive = yes
+						NOT = { this = scope:hd_xibei_lord }
+					}
+					save_scope_as = hd_xibei_hu
+				}
+			}
+		}
+	}
+}
+
+############################################################
+# 习汉仪
+############################################################
+
+# Scope：角色。与我有盟、婚、朝贡或君臣之分的汉人，存为 scope:hd_xibei_hanzhu
+hd_xibei_xiyu_pick_hanzhu_effect = {
+	random_spouse = {
+		limit = { hd_lz_is_han_culture_trigger = yes }
+		save_scope_as = hd_xibei_hanzhu
+	}
+	random_ally = {
+		limit = { hd_lz_is_han_culture_trigger = yes }
+		save_scope_as = hd_xibei_hanzhu
+	}
+	liege ?= {
+		if = {
+			limit = { hd_lz_is_han_culture_trigger = yes }
+			save_scope_as = hd_xibei_hanzhu
+		}
+	}
+	suzerain ?= {
+		if = {
+			limit = { hd_lz_is_han_culture_trigger = yes }
+			save_scope_as = hd_xibei_hanzhu
+		}
+	}
+}
+
+############################################################
+# 学乌孙言
+############################################################
+# 少年身上只有变量 hd_xibei_xueyu_home（我的首要头衔）：归来与客死都向该头衔现任持有人交代，我死后自然落到继承者
+
+# Scope：角色。定下少年 scope:hd_xibei_shaonian 与东道主 scope:hd_xibei_dongdao（近者优先）
+hd_xibei_xiyu_pick_xueyu_effect = {
+	save_scope_as = hd_xibei_lord
+	random_courtier = {
+		limit = { hd_xibei_xiyu_xueyu_shaonian_trigger = yes }
+		weight = {
+			base = 1
+			modifier = {
+				add = 5
+				learning >= 10
+			}
+			modifier = {
+				add = 5
+				diplomacy >= 10
+			}
+		}
+		save_scope_as = hd_xibei_shaonian
+	}
+	top_liege = {
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				hd_xibei_xiyu_xueyu_host_trigger = yes
+				capital_province = {
+					squared_distance = { target = scope:hd_xibei_lord.capital_province value < squared_distance_medium }
+				}
+			}
+			alternative_limit = { hd_xibei_xiyu_xueyu_host_trigger = yes }
+			save_scope_as = hd_xibei_dongdao
+		}
+	}
+}
+
+# Scope：角色。遣少年前往，三年后见分晓
+hd_xibei_xiyu_xueyu_send_effect = {
+	scope:hd_xibei_dongdao.culture = { save_scope_as = hd_xibei_xueyu_culture }
+	scope:hd_xibei_shaonian = {
+		set_variable = { name = hd_xibei_xueyu_home value = root.primary_title }
+		set_employer = scope:hd_xibei_dongdao
+		trigger_event = { id = hd_xibei.2133 days = 1095 }
+	}
+}
+
+# Scope：角色。把少年召回我廷中，其妻随行
+hd_xibei_xiyu_xueyu_return_effect = {
+	scope:hd_xibei_shaonian = {
+		every_spouse = {
+			limit = {
+				is_ruler = no
+				is_imprisoned = no
+			}
+			set_employer = root
+		}
+		set_employer = root
+	}
+}
+
+############################################################
+# 行像
+############################################################
+
+# Scope：角色（root）。一位罽宾僧人入宫
+hd_xibei_xiyu_create_seng_effect = {
+	create_character = {
+		employer = root
+		age = { 28 50 }
+		gender = male
+		culture = culture:kashmiri # 罽宾
+		faith = root.faith
+		random_traits = yes
+		trait = devoted
+		trait = education_learning_3
+		learning = { 12 16 }
+	}
+}
+
+############################################################
+# 羌胡文化
+############################################################
+
+# Scope：角色。境内羌人或卢水胡的一种文化（与我不同），存为 scope:hd_xibei_hu_culture；没有则不存
+hd_xibei_xiyu_find_qiang_culture_effect = {
+	save_scope_as = hd_xibei_lord
+	random_sub_realm_county = {
+		limit = {
+			NOT = { culture = scope:hd_xibei_lord.culture }
+			culture = { hd_xibei_xiyu_qianghu_culture_trigger = yes }
+		}
+		culture = { save_scope_as = hd_xibei_hu_culture }
+	}
+}

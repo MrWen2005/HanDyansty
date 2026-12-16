@@ -70,7 +70,8 @@ DUCHY d_xincai hd_466_chang_zhenqi 0
 # ================= 益、广、梁 =================
 SET k_uuii_yizhou lanling_xiao_555 0 celestial_government  # 益州刺史萧惠开（独立）
 DUCHY d_shujun lanling_xiao_555 k_uuii_yizhou          # 成都，直辖
-GOV k_uuii_yizhou d_bajun d_baxi d_dangqu d_dongguanghan d_guanghan d_hanjia d_jiangyang d_qianwei d_wenshan d_yuexi d_zhuti d_zitong d_fuling d_jianning d_yelang d_yongchang d_yuexi_ningzhou d_yunnan d_zangke   # 益州并宁州诸郡（宁州头衔清空）
+GOV k_uuii_yizhou d_bajun d_baxi d_dangqu d_dongguanghan d_guanghan d_hanjia d_jiangyang d_qianwei d_wenshan d_yuexi d_zhuti d_zitong d_fuling d_yelang d_yongchang d_yuexi_ningzhou d_yunnan d_zangke   # 益州并宁州诸郡（宁州头衔清空）
+DUCHY d_jianning 1417037 k_uuii_yizhou                 # 建宁归爨氏：爨硕子（人物库 1417037，466 年在世），县跟郡（西南风味第一期 2026-12-15 手改，回写生成器）
 SET k_uuii_jiaozhou hd_466_yuan_tanyuan 0 celestial_government  # 广州刺史袁昙远（独立），交州头衔代广州
 DUCHY d_nanhai hd_466_yuan_tanyuan k_uuii_jiaozhou     # 番禺，直辖
 GOV k_uuii_jiaozhou d_cangwu d_cangwu_xiangzhou d_dianbian d_dongguanjun d_gaoliang d_guilin d_hepu d_hepu_jiaozhou d_jiaozhi d_jiuzhen d_wuping d_xinggu_guangzhou d_yulin d_nanhai_jiangzhou

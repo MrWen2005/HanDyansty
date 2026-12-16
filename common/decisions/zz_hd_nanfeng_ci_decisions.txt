@@ -1,0 +1,39 @@
+﻿# 2026-12-15 南方风味第三期：祠神三策。一个决议打开三选一事件 hd_nanfeng.3201（封神立庙／听其自祀／禁断毁祠）。
+# 首府郡有祠神时，本决议取代 D9“禁断淫祀”（后者 is_shown 已排除这种情况），“毁”沿用 D9 的效果与民怨。
+
+hd_nanfeng_ci_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = religious
+	desc = hd_nanfeng_ci_decision_desc
+	selection_tooltip = hd_nanfeng_ci_decision_tooltip
+	confirm_text = hd_nanfeng_ci_decision_confirm
+	ai_check_interval = 120
+	cooldown = { years = 5 }
+
+	is_shown = {
+		is_landed = yes
+		hd_nanfeng_ci_god_here_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_available_adult = yes
+	}
+
+	effect = {
+		custom_tooltip = hd_nanfeng_ci_decision_effect_tooltip
+		trigger_event = hd_nanfeng.3201
+	}
+
+	ai_potential = {
+		OR = {
+			has_trait = zealous
+			has_trait = cynical
+			has_trait = just
+		}
+	}
+
+	ai_will_do = {
+		base = 5
+	}
+}

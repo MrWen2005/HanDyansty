@@ -1,0 +1,187 @@
+﻿# 2026-12-15 南方风味第三期：五月竞渡（activity_hd_nanfeng_jingdu）共用效果。
+# 约定：本场变量全部挂在活动上（scope:activity），主办者身上不存任何东西；所祭之神直接读活动选项。
+
+############################################################
+# 事件公共准备（root = 主办者）
+############################################################
+hd_nanfeng_jingdu_event_setup_effect = {
+	involved_activity = { save_scope_as = activity }
+	scope:activity = { activity_host = { save_scope_as = host } }
+}
+
+############################################################
+# 盛况（需要 scope:activity），夹在 0~100，并同步到活动窗口进度条读取的原版变量
+############################################################
+hd_nanfeng_jingdu_score_change_effect = {
+	scope:activity = {
+		change_variable = { name = hd_nanfeng_jingdu_success add = $VALUE$ }
+		if = {
+			limit = { var:hd_nanfeng_jingdu_success < 0 }
+			set_variable = { name = hd_nanfeng_jingdu_success value = 0 }
+		}
+		if = {
+			limit = { var:hd_nanfeng_jingdu_success > 100 }
+			set_variable = { name = hd_nanfeng_jingdu_success value = 100 }
+		}
+		set_variable = { name = activity_special_type_progression value = var:hd_nanfeng_jingdu_success }
+	}
+}
+
+# 事件选项用：$VALUE$ 只能是 5 / 10
+hd_nanfeng_jingdu_score_up_effect = {
+	custom_tooltip = hd_nanfeng_jingdu_score_up_$VALUE$_tt
+	hidden_effect = { hd_nanfeng_jingdu_score_change_effect = { VALUE = $VALUE$ } }
+}
+
+hd_nanfeng_jingdu_score_down_effect = {
+	custom_tooltip = hd_nanfeng_jingdu_score_down_$VALUE$_tt
+	hidden_effect = { hd_nanfeng_jingdu_score_change_effect = { VALUE = -$VALUE$ } }
+}
+
+############################################################
+# 核心检定（root = 主办者，scope:activity / scope:host）
+# $SKILL$ = 主办者用来检定的能力；$CORE$ = prepare / welcome / race / disperse
+# 得分写入 scope:hd_nanfeng_jingdu_gain 供提示显示
+############################################################
+hd_nanfeng_jingdu_core_effect = {
+	if = {
+		limit = { $SKILL$ >= 14 }
+		random_list = {
+			15 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 5 } }
+			45 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 10 } }
+			40 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 15 } }
+		}
+	}
+	else_if = {
+		limit = { $SKILL$ >= 8 }
+		random_list = {
+			30 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 5 } }
+			50 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 10 } }
+			20 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 15 } }
+		}
+	}
+	else = {
+		random_list = {
+			60 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 5 } }
+			30 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 10 } }
+			10 = { save_scope_value_as = { name = hd_nanfeng_jingdu_gain value = 15 } }
+		}
+	}
+	hd_nanfeng_jingdu_score_change_effect = { VALUE = scope:hd_nanfeng_jingdu_gain }
+	scope:activity = { set_variable = { name = hd_nanfeng_jingdu_core_$CORE$_done value = 1 } }
+	save_scope_value_as = { name = hd_nanfeng_jingdu_total value = scope:activity.var:hd_nanfeng_jingdu_success }
+}
+
+############################################################
+# 结算（root = 主办者，scope:activity / scope:host）；只执行一次
+# 三档：大成 >= 75，成 >= 50，其余为平；所祭非本地之神，县民好感减半
+############################################################
+hd_nanfeng_jingdu_settle_effect = {
+	scope:activity = { set_variable = { name = hd_nanfeng_jingdu_settled value = 1 } }
+	save_scope_value_as = { name = hd_nanfeng_jingdu_final value = scope:activity.var:hd_nanfeng_jingdu_success }
+	if = {
+		limit = { scope:hd_nanfeng_jingdu_final >= 75 }
+		save_scope_value_as = { name = hd_nanfeng_jingdu_tier value = 3 }
+	}
+	else_if = {
+		limit = { scope:hd_nanfeng_jingdu_final >= 50 }
+		save_scope_value_as = { name = hd_nanfeng_jingdu_tier value = 2 }
+	}
+	else = {
+		save_scope_value_as = { name = hd_nanfeng_jingdu_tier value = 1 }
+	}
+	if = {
+		limit = { hd_nanfeng_jingdu_god_is_local_trigger = yes }
+		save_scope_value_as = { name = hd_nanfeng_jingdu_local value = flag:local }
+	}
+	else = {
+		save_scope_value_as = { name = hd_nanfeng_jingdu_local value = flag:foreign }
+	}
+
+	# 威望
+	if = {
+		limit = { scope:hd_nanfeng_jingdu_tier = 3 }
+		add_prestige = 250
+	}
+	else_if = {
+		limit = { scope:hd_nanfeng_jingdu_tier = 2 }
+		add_prestige = 150
+	}
+	else = {
+		add_prestige = 75
+	}
+
+	# 首府县：县民好感 3 年（非本地之神用减半档）；大成另加 5 年征召兵
+	if = {
+		limit = { exists = capital_county }
+		capital_county = {
+			if = {
+				limit = { scope:hd_nanfeng_jingdu_local = flag:local }
+				if = {
+					limit = { scope:hd_nanfeng_jingdu_tier = 3 }
+					add_county_modifier = { modifier = hd_nanfeng_jingdu_county_3 years = 3 }
+				}
+				else_if = {
+					limit = { scope:hd_nanfeng_jingdu_tier = 2 }
+					add_county_modifier = { modifier = hd_nanfeng_jingdu_county_2 years = 3 }
+				}
+				else = {
+					add_county_modifier = { modifier = hd_nanfeng_jingdu_county_1 years = 3 }
+				}
+			}
+			else = {
+				if = {
+					limit = { scope:hd_nanfeng_jingdu_tier = 3 }
+					add_county_modifier = { modifier = hd_nanfeng_jingdu_county_3_half years = 3 }
+				}
+				else_if = {
+					limit = { scope:hd_nanfeng_jingdu_tier = 2 }
+					add_county_modifier = { modifier = hd_nanfeng_jingdu_county_2_half years = 3 }
+				}
+				else = {
+					add_county_modifier = { modifier = hd_nanfeng_jingdu_county_1_half years = 3 }
+				}
+			}
+			if = {
+				limit = { scope:hd_nanfeng_jingdu_tier = 3 }
+				add_county_modifier = { modifier = hd_nanfeng_jingdu_levy_modifier years = 5 }
+			}
+		}
+	}
+
+	# 到场宾客对主办者的好感
+	scope:activity = {
+		every_attending_character = {
+			limit = {
+				is_alive = yes
+				NOT = { this = scope:host }
+				location = scope:activity.activity_location
+			}
+			if = {
+				limit = { scope:hd_nanfeng_jingdu_tier = 3 }
+				add_opinion = { target = scope:host modifier = hd_nanfeng_jingdu_opinion opinion = 15 }
+			}
+			else_if = {
+				limit = { scope:hd_nanfeng_jingdu_tier = 2 }
+				add_opinion = { target = scope:host modifier = hd_nanfeng_jingdu_opinion opinion = 10 }
+			}
+			else = {
+				add_opinion = { target = scope:host modifier = hd_nanfeng_jingdu_opinion opinion = 5 }
+			}
+		}
+	}
+}
+
+############################################################
+# 收尾清理（root = 活动或主办者，scope:activity 已存在）
+# 本场变量全挂在活动上；作废、主办者身故、正常结算后都调用一次，逐个删掉
+############################################################
+hd_nanfeng_jingdu_cleanup_effect = {
+	scope:activity ?= {
+		remove_variable = hd_nanfeng_jingdu_core_prepare_done
+		remove_variable = hd_nanfeng_jingdu_core_welcome_done
+		remove_variable = hd_nanfeng_jingdu_core_race_done
+		remove_variable = hd_nanfeng_jingdu_core_disperse_done
+		remove_variable = hd_nanfeng_jingdu_success
+	}
+}

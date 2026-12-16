@@ -1,0 +1,16 @@
+﻿# HD 2026-12-15：同路径遮蔽原版 1.21.1.1 court_events.txt。
+# 引擎每 48–64 个月触发的宫廷气泡池停用：原池事件已改为普通事件窗口，改由 zz_hd_court_daily_on_actions.txt 的 hd_court_daily_events 随机发生。
+# on_absent_from_royal_court 与原版一致。
+
+# Root = Character getting royal court events
+on_trigger_court_events = {
+}
+
+# Root = Character who is now considered absent from visiting their royal court
+# scope:value = Months since last visited their royal court
+# One is absent if not visiting for NRoyalCourt::MONTHS_FOR_ABSENT_FROM_COURT months
+on_absent_from_royal_court = {
+	events = {
+		court_maintenance.0010
+	}
+}

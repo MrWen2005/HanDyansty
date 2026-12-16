@@ -1,0 +1,39 @@
+﻿# 东北风味第二期：风物事件池（2026-12-15）
+# 四篇共用低频入口下的无空项池，见 common/on_action/zz_hd_fengwu_shared_on_actions.txt：
+#   hd_fengwu_yearly_player（冷却与 5%）→ hd_nanfeng_fengwu_pool → hd_xinan_fengwu_pool → 本池 → hd_xibei_fengwu_pool → …… → hd_fengwu_repeat
+# 都是分区事件，权重一律 200；本池不另设 trigger、不另掷骰
+
+hd_dongbei_fengwu_pool = {
+	random_events = {
+		200 = hd_dongbei.1001 # 幽燕·急人之难
+		200 = hd_dongbei.1002 # 幽燕·枣栗之饶
+		200 = hd_dongbei.1003 # 幽燕·徐无山中
+		200 = hd_dongbei.1011 # 辽西·布谷催耕
+		200 = hd_dongbei.1012 # 辽西·赤山送魂
+		200 = hd_dongbei.1013 # 辽西·妻家二年
+		200 = hd_dongbei.1014 # 辽西·步摇冠
+		200 = hd_dongbei.1015 # 辽西·龙山双龙
+		200 = hd_dongbei.1021 # 辽东·系钱之树
+		200 = hd_dongbei.1022 # 辽东·井旁之器
+		200 = hd_dongbei.1023 # 辽东·石室丹青
+		200 = hd_dongbei.1024 # 辽东·辽东白豕
+		200 = hd_dongbei.1031 # 乐浪·夜不闭户
+		200 = hd_dongbei.1032 # 乐浪·笾豆与杯
+		200 = hd_dongbei.1041 # 松辽平原·行道夜歌
+		200 = hd_dongbei.1042 # 松辽平原·岁凶归咎
+		200 = hd_dongbei.1043 # 松辽平原·玉匣
+		200 = hd_dongbei.1051 # 长白山·婿屋
+		200 = hd_dongbei.1052 # 长白山·桴京
+		200 = hd_dongbei.1053 # 长白山·帻沟溇
+		200 = hd_dongbei.1054 # 长白山·责祸
+		200 = hd_dongbei.1055 # 长白山·海上之衣
+		200 = hd_dongbei.1061 # 东北北部·楛矢石砮
+		200 = hd_dongbei.1062 # 东北北部·徒太之山
+		200 = hd_dongbei.1071 # 西辽河·乌侯秦水
+		200 = hd_dongbei.1072 # 西辽河·青毡
+		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
+		200 = hd_hanfl.2007 # 上谷·宁城胡市
+	}
+	fallback = hd_xibei_fengwu_pool
+	# 西北池再经中原、两淮、齐鲁三池接到 hd_fengwu_repeat
+}

@@ -2335,9 +2335,11 @@ on_title_gain = {
 						has_title_law = confederation_elective_succession_law
 					}
 				}
-				exists = scope:bloc # HD：原版此处 scope:bloc 在头衔获得时未设，加守卫
 			}
-			scope:bloc = { add_confederation_member = scope:bloc_joiner }
+			# 1.21.2：原版改为直接补邦联选举继承法
+			scope:title = {
+				add_title_law = confederation_elective_succession_law
+			}
 		}
 		#Coronation modifier is lost
 		if = {
@@ -4043,6 +4045,25 @@ on_rank_up = { # Will not fire during history execution or for dying characters
 					liege = scope:liege.top_liege
 					change = scope:change
 				}
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+
+		### If a patrician is unlanded, let's make sure they become a vassal to the top republic ruler
+		if = {
+			limit = {
+				government_has_flag = government_is_republic
+				is_landed = no
+				any_held_title = { is_noble_family_title = yes }
+				NOT = { liege ?= highest_liege_matching_rule:uses_assembly }
+			}
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = change
+			}
+			change_liege = {
+				liege = highest_liege_matching_rule:uses_assembly
+				change = scope:change
 			}
 			resolve_title_and_vassal_change = scope:change
 		}

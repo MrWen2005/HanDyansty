@@ -83,7 +83,7 @@ zhang_zhi={
 	trait = historical_character
 	dynasty_house="house_111010024001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="8"
 	martial="5"
 	stewardship="5"
@@ -108,7 +108,7 @@ zhang_gui={
 	dynasty_house="house_111010024001013"
 	father="zhang_zhi"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="7"
 	stewardship="5"
@@ -133,7 +133,7 @@ zhang_mo={
 	dynasty_house="house_111010024001013"
 	father="zhang_zhi"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="7"
 	stewardship="7"
@@ -158,7 +158,7 @@ zhang_le={
 	dynasty_house="house_111010024001013"
 	father="zhang_gui"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="9"
 	martial="6"
 	stewardship="5"
@@ -183,7 +183,7 @@ zhang_huan={
 	dynasty_house="house_111010024001013"
 	father="zhang_mo"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="8"
 	stewardship="6"
@@ -467,6 +467,7 @@ wang_lang_2={
 	-20.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = hd_22_gov_zhaoguo }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	24.6.1={
 		death=yes
 	}
@@ -502,7 +503,7 @@ cai_zhi={
 	trait = historical_character
 	dynasty_house="uuii_book_house_ccdbb302117c"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -526,7 +527,7 @@ liu_xin_2={
 	trait = historical_character
 	dynasty_house="uuii_book_house_07e85a04f9bf"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -539,6 +540,7 @@ liu_xin_2={
 	-50.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.8.1={
 		death=yes
 	}
@@ -563,6 +565,7 @@ ma_wu={
 	-15.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = hd_22_wang_kuang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	61.1.1={
 		death=yes
 	}
@@ -684,6 +687,7 @@ zhu_wei={
 	-15.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = hd_22_wang_kuang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	50.1.1={
 		death=yes
 	}
@@ -708,6 +712,7 @@ peng_chong={
 	-20.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	29.3.1={
 		death=yes
 	}
@@ -732,6 +737,7 @@ wang_yi_4={
 	-40.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.10.6={
 		death=yes
 	}
@@ -756,6 +762,7 @@ lu_fang={
 	-10.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = hd_22_gov_anding }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	45.1.1={
 		death=yes
 	}
@@ -926,6 +933,7 @@ zhu_you={
 	-10.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = liu_yan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	48.1.1={
 		death=yes
 	}
@@ -1046,6 +1054,7 @@ geng_bing={
 	35.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	91.7.1={
 		death=yes
 	}
@@ -1094,6 +1103,7 @@ wang_xun_2={
 	-35.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.7.7={
 		death=yes
 	}
@@ -1201,7 +1211,7 @@ zang_gong={
 	trait = historical_character
 	dynasty_house="uuii_book_house_fcd79dad96ca"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -1335,6 +1345,7 @@ yan_you={
 	-40.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = zhen_fu }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.12.1={
 		death=yes
 	}
@@ -1455,6 +1466,7 @@ li_yi_3={
 	-15.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = liu_yan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	25.3.1={
 		death=yes
 	}
@@ -1627,6 +1639,7 @@ zheng_zhong={
 	50.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	114.1.1={
 		death=yes
 	}
@@ -1700,6 +1713,7 @@ xu_huang_2={
 	128.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	164.7.1={
 		death=yes
 	}
@@ -1751,6 +1765,7 @@ du_mi={
 	139.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	169.7.1={
 		death=yes
 	}
@@ -1805,6 +1820,7 @@ fan_jian={
 	205.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	270.7.1={
 		death=yes
 	}
@@ -1883,6 +1899,7 @@ ding_hong={
 	50.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	94.7.1={
 		death=yes
 	}
@@ -1956,6 +1973,7 @@ zuo_guan={
 	129.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	165.7.1={
 		death=yes
 	}
@@ -1980,6 +1998,7 @@ zhang_ang={
 	-20.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_chang_3 }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	26.1.1={
 		death=yes
 	}
@@ -2342,6 +2361,7 @@ chen_mao={
 	-35.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = zhen_fu }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.12.1={
 		death=yes
 	}
@@ -2353,7 +2373,7 @@ lu_gong={
 	trait = historical_character
 	dynasty_house="uuii_book_house_bf9ce22773cc"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="8"
 	martial="5"
 	stewardship="7"
@@ -2366,6 +2386,7 @@ lu_gong={
 	32.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	112.1.1={
 		death=yes
 	}
@@ -2630,6 +2651,7 @@ liu_ju_3={
 	110.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	175.7.1={
 		death=yes
 	}
@@ -3218,7 +3240,7 @@ ren_kui={
 	trait = historical_character
 	dynasty_house="uuii_book_house_3504bee52d09"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="7"
@@ -3231,6 +3253,7 @@ ren_kui={
 	50.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	92.7.1={
 		death=yes
 	}
@@ -3543,6 +3566,7 @@ cheng_dan={
 	-20.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_chang_3 }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	25.7.1={
 		death=yes
 	}
@@ -3717,6 +3741,7 @@ deng_die={
 	55.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.8.14={
 		death=yes
 	}
@@ -3789,6 +3814,7 @@ he_chang={
 	45.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	105.1.1={
 		death=yes
 	}
@@ -3958,6 +3984,7 @@ song_you={
 	30.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	92.8.20={
 		death=yes
 	}
@@ -3970,7 +3997,7 @@ song_gui_ren={
 	dynasty_house="uuii_book_house_739685da37d6"
 	female=yes
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -4103,6 +4130,7 @@ liang_qiu_ci={
 	-30.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = zhen_fu }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.1.11={
 		death=yes
 	}
@@ -4247,6 +4275,7 @@ xie_lu={
 	-25.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = fan_chong }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	26.1.1={
 		death=yes
 	}
@@ -4295,6 +4324,7 @@ pang_an={
 	-25.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = fan_chong }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	27.7.1={
 		death=yes
 	}
@@ -4728,6 +4758,7 @@ yang_yin={
 	-25.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = fan_chong }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	40.1.1={
 		death=yes
 	}
@@ -4946,6 +4977,7 @@ han_leng={
 	45.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	98.1.1={
 		death=yes
 	}
@@ -5091,6 +5123,7 @@ liu_ci_2={
 	-20.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = liu_yan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	50.1.1={
 		death=yes
 	}
@@ -5584,7 +5617,7 @@ bai_ba={
 	trait = historical_character
 	dynasty_house="hd_89_qiuci_bai"
 	culture="kucha"
-	rite="mahayana"
+	rite=mazdayasna
 	diplomacy="4"
 	martial="9"
 	stewardship="7"
@@ -5597,6 +5630,7 @@ bai_ba={
 	60.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	120.1.1={
 		death=yes
 	}
@@ -5670,6 +5704,7 @@ cai_lun={
 	48.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	121.7.1={
 		death=yes
 	}
@@ -5958,6 +5993,7 @@ fu_yi={
 	50.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	90.7.1={
 		death=yes
 	}
@@ -6295,6 +6331,7 @@ liao_zhan={
 	-20.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = hd_22_chen_mu }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	26.1.1={
 		death=yes
 	}
@@ -7116,6 +7153,7 @@ guo_huang={
 	29.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.8.14={
 		death=yes
 	}
@@ -7490,7 +7528,7 @@ liu_shang_4={
 	trait = historical_character
 	dynasty_house="uuii_book_house_202c672f3457"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="7"
 	martial="8"
 	stewardship="7"
@@ -8831,6 +8869,7 @@ sheng_yun={
 	110.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	175.7.1={
 		death=yes
 	}
@@ -10154,6 +10193,7 @@ liu_yang_3={
 	-30.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = hd_22_gov_changshan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	26.1.1={
 		death=yes
 	}
@@ -10525,7 +10565,7 @@ he_zhong={
 	trait = historical_character
 	dynasty_house="uuii_book_house_97010b8429d2"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="8"
 	martial="7"
 	stewardship="6"
@@ -10742,7 +10782,7 @@ sun_xia={
 	trait = historical_character
 	dynasty_house="uuii_book_house_ee9047c899a0"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -11248,7 +11288,7 @@ zhang_man_cheng={
 	trait = historical_character
 	dynasty_house="uuii_book_house_bed19398c5c0"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="11"
 	martial="15"
 	stewardship="7"
@@ -12933,6 +12973,7 @@ dong_zhong={
 	-30.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.8.1={
 		death=yes
 	}
@@ -13188,7 +13229,7 @@ jia_gui_ren={
 	dynasty_house="uuii_book_house_5ecb83c36ce5"
 	female=yes
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="7"
 	martial="4"
 	stewardship="5"
@@ -13778,6 +13819,7 @@ guo_ju={
 	60.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.8.14={
 		death=yes
 	}
@@ -14624,6 +14666,7 @@ le_hui={
 	40.1.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	91.1.1={
 		death=yes
 	}
@@ -17477,7 +17520,7 @@ you_li_duo={
 	trait = historical_character
 	dynasty_house="hd_89_qiuci_bai"
 	culture="kucha"
-	rite="mahayana"
+	rite=mazdayasna
 	diplomacy="6"
 	martial="7"
 	stewardship="8"
@@ -19565,6 +19608,7 @@ liang_feng={
 	40.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.7.1={
 		death=yes
 	}
@@ -32356,6 +32400,7 @@ kong_ren={
 	-30.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.10.6={
 		death=yes
 	}
@@ -36605,7 +36650,7 @@ peng_tuo={
 	trait = fickle
 	dynasty_house="uuii_book_house_140dbe0b757e"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="6"
 	martial="8"
 	stewardship="6"
@@ -37275,7 +37320,7 @@ cheng_da={
 	trait = historical_character
 	dynasty_house="hd_89_shule"
 	culture="shule"
-	rite="mahayana"
+	rite=mazdayasna
 	diplomacy="4"
 	martial="7"
 	stewardship="9"
@@ -44604,6 +44649,7 @@ wang_she_2={
 	-30.1.1={
 		birth=yes
 	}
+	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	23.8.1={
 		death=yes
 	}
@@ -50785,7 +50831,7 @@ xu_sheng_4={
 	trait = historical_character
 	dynasty_house="uuii_book_house_d3cdd9d51fca"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="8"
 	martial="7"
 	stewardship="7"
@@ -54656,6 +54702,7 @@ yan_pan={
 	59.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	124.7.1={
 		death=yes
 	}
@@ -56223,7 +56270,7 @@ lei_qian={
 	trait = historical_character
 	dynasty_house="uuii_book_house_92d5785c0378"
 	culture="han"
-	rite="shamanism"
+	rite=jingxue
 	diplomacy="8"
 	martial="9"
 	stewardship="8"

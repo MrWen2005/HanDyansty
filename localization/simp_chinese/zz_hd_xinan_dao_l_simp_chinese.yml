@@ -1,0 +1,57 @@
+﻿l_simp_chinese:
+ # 西南风味第三期：西南三道（灵关道、五尺道、博南道）（2026-12-15）
+
+ # 修治险道决议的事件 hd_regional_decisions.100：三道选项与正文变体
+ hd_regional_decisions.100.t_xinan_only:0 "西南旧道"
+ hd_regional_decisions.100.desc_xinan_only:0 "南中的道路图摊在案上。几处朱笔圈出的地方，都是近来被沿途部落截断的路段，旁边注着各县报来的话：商旅不至，盐铁难通。\n\n这些路不比栈阁，单靠木石修不通。先通哪一条，要我来定。"
+ hd_regional_decisions.100.desc_xinan:0 "\n\n案角另压着几封南中来的文书，说的是西南几条旧道被沿途部族阻断的事。"
+ hd_regional_decisions.100.lingguan:0 "重开灵关旧道。"
+ hd_regional_decisions.100.wuchi:0 "重开五尺道。"
+ hd_regional_decisions.100.bonan:0 "重开博南道。"
+
+ # 重开旧道
+ hd_xinan.2001.t:0 "重开旧道"
+ hd_xinan.2001.desc_lingguan:0 "旄牛道断了许多年。往邛都去的商旅只好改走安上，路又险又远。沿途的旄牛夷占着旧道，汉人的车马到了便被拦下。\n\n严道的老吏说，旧时亭驿的基址还在，只是没人敢去修。要这条路重新通行，或与夷帅盟誓，或拿财物买路，或派兵守住要隘，总要选一样。"
+ hd_xinan.2001.desc_wuchi:0 "从僰道往南，五尺道一路贴着崖壁走，宽处也不过五尺。这阵子沿途部落闭了路，朱提来的商队已经一个多月不见了。\n\n属吏们各有主张：有人说与诸部重申旧约，有人说多给些财物便能过去，也有人说路要靠兵守着才通。"
+ hd_xinan.2001.desc_bonan:0 "自楪榆往西，要翻博南山，渡兰仓水。如今山中的部落把路堵了，往来的行人只能滞留在楪榆。\n\n当年开这条路时，行人作歌诉苦，说“度博南，越兰津。度兰仓，为它人”。如今要它再通，总得有人出力。"
+ hd_xinan.2001.a:0 "与诸部盟誓，共守此道。"
+ hd_xinan.2001.b:0 "厚赂诸部，借道而行。"
+ hd_xinan.2001.c:0 "遣兵屯守，以护行旅。"
+ hd_xinan.2001.d:0 "事犹未可，暂且作罢。"
+ hd_xinan.2001.src_lingguan:0 "事见《三国志·张嶷传》：旄牛夷据道，“自旄牛绝道，已百余年”；张嶷与其帅盟誓，开通旧道，复古亭驿"
+ hd_xinan.2001.src_wuchi:0 "事见《华阳国志·南中志》：僰道至朱提，山道险阻，有“庲降贾子，左儋七里”之谣"
+ hd_xinan.2001.src_bonan:0 "事见《后汉书·南蛮西南夷列传》：永平中置永昌郡，始通博南山，度兰仓水，行者苦之，歌曰“汉德广，开不宾。度博南，越兰津。度兰仓，为它人”"
+
+ # 条件与效果提示
+ hd_xinan_dao_chiefs_friendly_tt:0 "沿途的部族首领没有与你交战，也不敌视你"
+ hd_xinan_dao_meng_note_tt:0 "盟约存续期间，当地的民变不会使这条道路断绝"
+ hd_xinan_dao_bing_chiefs_tt:0 "沿途的部族首领对你的[opinion|E]#N -20#!#weak （生气）#!"
+ hd_xinan_dao_bing_fragile_tt:0 "@warning_icon!#X 以兵护道的道路，日后遇到战事或民变更容易再次断绝#!"
+
+ # 再断的消息
+ hd_xinan_dao_broken_lingguan_msg:0 "灵关道断绝"
+ hd_xinan_dao_broken_lingguan_msg_desc:0 "沿途部族重又阻断了灵关道，严道、汉源、邛都一线商旅不通。"
+ hd_xinan_dao_broken_wuchi_msg:0 "五尺道断绝"
+ hd_xinan_dao_broken_wuchi_msg_desc:0 "沿途部族重又阻断了五尺道，僰道、南昌、味县一线商旅不通。"
+ hd_xinan_dao_broken_bonan_msg:0 "博南道断绝"
+ hd_xinan_dao_broken_bonan_msg_desc:0 "沿途部族重又阻断了博南道，楪榆、邪龙、比苏一线商旅不通。"
+
+ # 修正
+ hd_xinan_daogeng_modifier:0 "道梗"
+ hd_xinan_daogeng_modifier_desc:0 "沿途部族阻断了这条旧道，商旅稀少，行人常遭劫掠。"
+ hd_xinan_daofu_meng_modifier:0 "道路复通：盟誓"
+ hd_xinan_daofu_meng_modifier_desc:0 "官府与沿途诸部盟誓，共守此道，亭驿重又有人值守。"
+ hd_xinan_daofu_lu_modifier:0 "道路复通：厚赂"
+ hd_xinan_daofu_lu_modifier_desc:0 "沿途诸部收了财物，暂时放商旅过路。"
+ hd_xinan_daofu_bing_modifier:0 "道路复通：兵护"
+ hd_xinan_daofu_bing_modifier_desc:0 "要隘驻有官兵，行旅得以通过，沿途诸部却心怀不满。"
+ hd_xinan_shendu_shang_modifier:0 "身毒远商"
+ hd_xinan_shendu_shang_modifier_desc:0 "身毒的商人经博南山往来此地，带来光珠、琥珀等奇货。"
+
+ # 身毒商人
+ hd_xinan.2101.t:0 "身毒远商"
+ hd_xinan.2101.desc:0 "比苏的市上来了一队远客，言语谁也听不懂，靠一个永昌的译人传话。他们说自己从身毒来，翻过博南山、渡过兰仓水，走了几个月才到这里。\n\n他们摊开货物，有光珠，有琥珀，还有几匹细布。译人说，他们在身毒的市上见过蜀地的布和邛山的竹杖，这回是顺着那些货物的来路找过来的。"
+ hd_xinan.2101.a:0 "购其光珠，献于朝廷。"
+ hd_xinan.2101.b:0 "厚待远人，许其往来。"
+ hd_xinan.2101.c:0 "问其道里，录于图籍。"
+ hd_xinan.2101.src:0 "事见《史记·大宛列传》：张骞在大夏见邛竹杖、蜀布，大夏人言“吾贾人往市之身毒”；《后汉书·南蛮西南夷列传》：永昌出光珠、琥珀；《华阳国志·南中志》：永昌郡有身毒之民"

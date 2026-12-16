@@ -1,0 +1,43 @@
+﻿# 中原风味：风物事件池（2026-12-15）
+# 共用低频入口下的无空项池，见 common/on_action/zz_hd_fengwu_shared_on_actions.txt：
+#   …… → hd_xibei_fengwu_pool → 本池 → hd_lianghuai_fengwu_pool → hd_qilu_fengwu_pool → hd_fengwu_repeat
+# 小区事件权重 200，全境事件 100；本池不另设 trigger、不另掷骰
+
+hd_zhongyuan_fengwu_pool = {
+	random_events = {
+		100 = hd_zhongyuan.1001 # 全境·桃人苇茭
+		100 = hd_zhongyuan.1002 # 全境·学鲜卑语
+		100 = hd_zhongyuan.1003 # 全境·歧路欢笑
+		200 = hd_zhongyuan.1011 # 河洛·转毂百数
+		200 = hd_zhongyuan.1012 # 河洛·洛水祓禊
+		200 = hd_zhongyuan.1013 # 河洛·柳下锻铁
+		200 = hd_zhongyuan.1014 # 河洛·四月行像
+		200 = hd_zhongyuan.1015 # 河洛·鱼鳖之市
+		200 = hd_zhongyuan.1016 # 河洛·白堕春醪
+		200 = hd_zhongyuan.1017 # 河洛·雁臣秋来
+		200 = hd_zhongyuan.1018 # 河洛·白马甜榴
+		200 = hd_zhongyuan.1021 # 颍汝·梁上君子
+		200 = hd_zhongyuan.1022 # 颍汝·鲍鱼成神
+		200 = hd_zhongyuan.1023 # 颍汝·壶中天地
+		200 = hd_zhongyuan.1024 # 颍汝·利锥钝锤
+		200 = hd_zhongyuan.1031 # 陈留东郡·负薪塞河
+		200 = hd_zhongyuan.1032 # 陈留东郡·枳棘鸾凤
+		200 = hd_zhongyuan.1033 # 陈留东郡·杯中弩影
+		200 = hd_zhongyuan.1034 # 陈留东郡·七月晒衣
+		200 = hd_zhongyuan.1035 # 陈留东郡·河堡两属
+		200 = hd_zhongyuan.1036 # 陈留东郡·修墓之使
+		200 = hd_zhongyuan.1037 # 陈留东郡·遗黎之歌
+		200 = hd_zhongyuan.1041 # 梁宋与陈·宛丘击鼓
+		200 = hd_zhongyuan.1042 # 梁宋与陈·兔园旧客
+		200 = hd_zhongyuan.1043 # 梁宋与陈·钓翁之祀
+		200 = hd_zhongyuan.1044 # 梁宋与陈·桥公墓前
+		200 = hd_zhongyuan.1051 # 南阳·悬鱼拒馈
+		200 = hd_zhongyuan.1052 # 南阳·宛市游侠
+		200 = hd_zhongyuan.1053 # 南阳·三方之间
+		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
+		200 = hd_hanfl.2003 # 南阳·杜母水排
+		200 = hd_hanfl.2009 # 颍川·荀氏八龙
+		200 = hd_hanfl.2010 # 河南·太学三万
+	}
+	fallback = hd_lianghuai_fengwu_pool
+}

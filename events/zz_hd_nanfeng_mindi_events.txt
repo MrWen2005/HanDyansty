@@ -1,0 +1,1055 @@
+﻿# 南方风味第五、六期：闽地风物事件 16 则（hd_nanfeng.1301–1316，只给玩家）（2026-12-15）
+# 入口由 A 的共用低频入口 zz_hd_fengwu_shared_* 登记（random_events），本文件不碰 on_action
+# 主线：山里的人不出来，海上的人进不去
+# 小区（A 写的触发器，按首府法理郡）：建溪山中 hd_nanfeng_fw_jianxi_trigger（建安）；闽江海口 hd_nanfeng_fw_minjiang_trigger（只有晋安，揭阳已归交广）；
+#   瓯越与夷州 hd_nanfeng_fw_ouyue_trigger（临海、永嘉、夷州）；闽地全境 hd_nanfeng_fw_mindi_trigger（1301 鸡卜用）
+# 每则：trigger 里 hd_fengwu_unseen_trigger，immediate 里 hd_fengwu_mark_effect（记见过＋写冷却年份）
+# 年代：汉＝不限；魏晋＝current_year >= 220；白水素女 >= 265；南朝＝>= 420；不设上限
+# 县修正加在首府县，5 年；优先用 zz_hd_nanfeng_fengwu_modifiers.txt 现成的，新加的在 zz_hd_nanfeng_mindi_modifiers.txt（前缀 hd_nanfeng_min_）
+namespace = hd_nanfeng
+
+# Scope：县（头衔）。米船过海加倍用：该县正闹饥荒或田亩绝收（饥荒局势的县修正），或县治被敌军占领
+scripted_trigger hd_nanfeng_min_county_crisis_trigger = {
+	OR = {
+		hd_wubao_county_famine_trigger = yes
+		title_province = { is_occupied = yes }
+	}
+}
+
+# Scope：角色。米船过海加倍用：晋安以北的海北诸郡（会稽、临海、永嘉、东阳）与山后的建安，任一县有饥荒或战乱
+# 只看这五个法理郡约 44 个县，不做全图扫描
+scripted_trigger hd_nanfeng_min_haibei_crisis_trigger = {
+	OR = {
+		title:d_kuaiji = { any_de_jure_county = { hd_nanfeng_min_county_crisis_trigger = yes } }
+		title:d_linhai = { any_de_jure_county = { hd_nanfeng_min_county_crisis_trigger = yes } }
+		title:d_linhai_jiangzhou = { any_de_jure_county = { hd_nanfeng_min_county_crisis_trigger = yes } }
+		title:d_dongyang = { any_de_jure_county = { hd_nanfeng_min_county_crisis_trigger = yes } }
+		title:d_jianan = { any_de_jure_county = { hd_nanfeng_min_county_crisis_trigger = yes } }
+	}
+}
+
+# 鸡卜（闽地全境，汉）
+hd_nanfeng.1301 = {
+	type = character_event
+	title = hd_nanfeng.1301.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.1301.desc_native
+			}
+			desc = hd_nanfeng.1301.desc
+		}
+	}
+	theme = faith
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1301 }
+		hd_nanfeng_fw_mindi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1301 } }
+
+	option = {
+		name = hd_nanfeng.1301.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1301.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			add_prestige = miniscule_prestige_loss
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1301.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain diligent = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1301.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1301.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			add_piety = minor_piety_loss
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain paranoid = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1301.c
+		remove_short_term_gold = miniscule_gold_value
+		random_list = {
+			50 = {
+				desc = hd_nanfeng.1301.c.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hd_nanfeng.1301.c.success
+					left_icon = root
+					add_piety = miniscule_piety_gain
+					add_stress = minor_stress_loss
+				}
+			}
+			50 = {
+				desc = hd_nanfeng.1301.c.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = hd_nanfeng.1301.c.failure
+					left_icon = root
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+}
+
+# 干鱼祀君（建溪山中，汉）
+hd_nanfeng.1302 = {
+	type = character_event
+	title = hd_nanfeng.1302.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_south_native_trigger = yes }
+				desc = hd_nanfeng.1302.desc_native
+			}
+			desc = hd_nanfeng.1302.desc
+		}
+	}
+	theme = faith
+	override_background = { reference = wilderness_mountains }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1302 }
+		hd_nanfeng_fw_jianxi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1302 } }
+
+	option = {
+		name = hd_nanfeng.1302.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1302.t
+			left_icon = root
+			add_prestige = miniscule_prestige_loss
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1302.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1302.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1302.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = minor_piety_gain
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1302.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1302.t
+			left_icon = root
+			add_piety = miniscule_piety_loss
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain cynical = minor_stress_impact_loss }
+	}
+}
+
+# 少女斩蛇（建溪山中，魏晋 220 起，乙级：乡人转述，不坐实神怪）
+hd_nanfeng.1303 = {
+	type = character_event
+	title = hd_nanfeng.1303.t
+	desc = hd_nanfeng.1303.desc
+	theme = martial
+	override_background = { reference = wilderness_mountains }
+	left_portrait = { character = root animation = shock }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1303 }
+		hd_nanfeng_fw_jianxi_trigger = yes
+		current_year >= 220
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1303 } }
+
+	option = {
+		name = hd_nanfeng.1303.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1303.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1303.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain craven = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1303.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1303.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_martial_lifestyle_xp = medium_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_xiangdao_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1303.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1303.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_fajin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+}
+
+# 典船谪徒（闽江海口，魏晋 220 起；另可由 E 的“立船屯”决议数年后直接触发，带作用域 scope:hd_nanfeng_chuantun_county（船屯所在县））
+hd_nanfeng.1304 = {
+	type = character_event
+	title = hd_nanfeng.1304.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_nanfeng_chuantun_county }
+				desc = hd_nanfeng.1304.desc_chuantun
+			}
+			desc = hd_nanfeng.1304.desc
+		}
+	}
+	theme = stewardship
+	override_background = { reference = gdp_carpentry_workshop }
+	left_portrait = { character = root animation = shock }
+	trigger = {
+		OR = {
+			AND = {
+				hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1304 }
+				hd_nanfeng_fw_minjiang_trigger = yes
+				current_year >= 220
+			}
+			exists = scope:hd_nanfeng_chuantun_county # 乙支：E 的立船屯决议先 save_scope_as 再 trigger_event years=N 带进来；年度池里没有这个作用域
+		}
+	}
+	immediate = {
+		# 乙支（E 直接触发）不记见过、不占风物冷却；甲支照旧
+		if = {
+			limit = { NOT = { exists = scope:hd_nanfeng_chuantun_county } }
+			hd_fengwu_mark_effect = { ID = hd_nanfeng_1304 }
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.1304.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1304.t
+			left_icon = root
+			add_prestige = minor_prestige_loss
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1304.src
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain compassionate = minor_stress_impact_loss }
+	}
+
+	option = {
+		name = hd_nanfeng.1304.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1304.t
+			left_icon = root
+			add_stewardship_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_min_zaochuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1304.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1304.t
+			left_icon = root
+			add_intrigue_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_gain compassionate = minor_stress_impact_gain }
+	}
+}
+
+# 白水素女（闽江海口，晋 265 起，乙级：乡人转述，不用原书人名，不坐实神怪）
+hd_nanfeng.1305 = {
+	type = character_event
+	title = hd_nanfeng.1305.t
+	desc = hd_nanfeng.1305.desc
+	theme = learning
+	override_background = { reference = tgp_village_sea }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1305 }
+		hd_nanfeng_fw_minjiang_trigger = yes
+		current_year >= 265
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1305 } }
+
+	option = {
+		name = hd_nanfeng.1305.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1305.t
+			left_icon = root
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+			add_prestige = miniscule_prestige_loss
+		}
+		custom_tooltip = hd_nanfeng.1305.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1305.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1305.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1305.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1305.t
+			left_icon = root
+			add_piety = miniscule_piety_loss
+			add_stress = minor_stress_loss
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+}
+
+# 米船过海（闽江海口，南朝 420 起；海北诸郡有饥荒或战乱时权重加倍）
+hd_nanfeng.1306 = {
+	type = character_event
+	title = hd_nanfeng.1306.t
+	desc = hd_nanfeng.1306.desc
+	theme = stewardship
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1306 }
+		hd_nanfeng_fw_minjiang_trigger = yes
+		current_year >= 420
+	}
+	# 只在入口用 random_events 抽取时起作用
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 2
+			hd_nanfeng_min_haibei_crisis_trigger = yes
+		}
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1306 } }
+
+	option = {
+		name = hd_nanfeng.1306.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1306.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1306.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1306.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1306.t
+			left_icon = root
+			add_gold = medium_gold_value
+			add_piety = minor_piety_loss
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain generous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1306.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1306.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_haifang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain paranoid = minor_stress_impact_loss }
+	}
+}
+
+# 山中旧越（建溪山中，汉）
+hd_nanfeng.1307 = {
+	type = character_event
+	title = hd_nanfeng.1307.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_south_native_trigger = yes }
+				desc = hd_nanfeng.1307.desc_native
+			}
+			desc = hd_nanfeng.1307.desc
+		}
+	}
+	theme = stewardship
+	override_background = { reference = mpo_rural_village_asian }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1307 }
+		hd_nanfeng_fw_jianxi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1307 } }
+
+	option = {
+		name = hd_nanfeng.1307.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1307.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1307.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain diligent = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1307.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1307.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_stewardship_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_min_ruji_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1307.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1307.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_jiazheng_modifier years = 5 } }
+		}
+		hd_nanfeng_meng_break_effect = yes
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+# 山帅下山（建溪山中，汉）
+hd_nanfeng.1308 = {
+	type = character_event
+	title = hd_nanfeng.1308.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_south_native_trigger = yes }
+				desc = hd_nanfeng.1308.desc_native
+			}
+			desc = hd_nanfeng.1308.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = wilderness_mountains }
+	left_portrait = { character = root animation = personality_bold }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1308 }
+		hd_nanfeng_fw_jianxi_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1308 } }
+
+	option = {
+		name = hd_nanfeng.1308.a
+		custom_tooltip = hd_nanfeng.1308.src
+		random_list = {
+			70 = {
+				desc = hd_nanfeng.1308.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hd_nanfeng.1308.a.success
+					left_icon = root
+					add_prestige = medium_prestige_gain
+					capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+				}
+			}
+			30 = {
+				desc = hd_nanfeng.1308.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = hd_nanfeng.1308.a.failure
+					left_icon = root
+					add_prestige = minor_prestige_loss
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = { craven = medium_stress_impact_gain brave = minor_stress_impact_loss }
+	}
+
+	option = {
+		name = hd_nanfeng.1308.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1308.t
+			left_icon = root
+			add_prestige = minor_prestige_loss
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_congjun_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1308.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1308.t
+			left_icon = root
+			add_intrigue_lifestyle_xp = medium_lifestyle_xp
+			add_dread = minor_dread_gain
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_gain just = minor_stress_impact_gain }
+	}
+}
+
+# 越王冶剑（闽江海口，汉）
+hd_nanfeng.1309 = {
+	type = character_event
+	title = hd_nanfeng.1309.t
+	desc = hd_nanfeng.1309.desc
+	theme = stewardship
+	override_background = { reference = gdp_smithy_workshop }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1309 }
+		hd_nanfeng_fw_minjiang_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1309 } }
+
+	option = {
+		name = hd_nanfeng.1309.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1309.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_min_yezhu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1309.src
+		stress_and_fulfillment_impact = { content = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1309.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1309.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_martial_lifestyle_xp = medium_lifestyle_xp
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1309.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1309.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain ambitious = minor_stress_impact_gain }
+	}
+}
+
+# 遭风归客（闽江海口，汉；夷州已探明则不出）
+hd_nanfeng.1310 = {
+	type = character_event
+	title = hd_nanfeng.1310.t
+	desc = hd_nanfeng.1310.desc
+	theme = travel_sea
+	override_background = { reference = bp3_coast }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1310 }
+		hd_nanfeng_fw_minjiang_trigger = yes
+		NOT = { has_global_variable = hd_yizhou_exploration_complete }
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1310 } }
+
+	option = {
+		name = hd_nanfeng.1310.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1310.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			# E 在“探索夷州”成功率处读取此变量
+			custom_tooltip = {
+				text = hd_nanfeng.1310.a.tt
+				set_global_variable = { name = hd_nanfeng_yizhou_known value = yes }
+			}
+		}
+		custom_tooltip = hd_nanfeng.1310.src
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1310.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1310.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1310.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1310.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_haifang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { trusting = minor_stress_impact_gain paranoid = minor_stress_impact_loss }
+	}
+}
+
+# 海道向导（闽江海口，魏晋 220 起）
+hd_nanfeng.1311 = {
+	type = character_event
+	title = hd_nanfeng.1311.t
+	desc = hd_nanfeng.1311.desc
+	theme = travel_sea
+	override_background = { reference = ocean }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1311 }
+		hd_nanfeng_fw_minjiang_trigger = yes
+		current_year >= 220
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1311 } }
+
+	option = {
+		name = hd_nanfeng.1311.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1311.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_min_fenghou_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1311.src
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain wrathful = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1311.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1311.t
+			left_icon = root
+			add_martial_lifestyle_xp = medium_lifestyle_xp
+			add_prestige = miniscule_prestige_loss
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.1311.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1311.t
+			left_icon = root
+			add_dread = minor_dread_gain
+			add_prestige = miniscule_prestige_gain
+		}
+		stress_and_fulfillment_impact = { compassionate = medium_stress_impact_gain just = minor_stress_impact_gain }
+	}
+}
+
+# 四姓争郡（闽江海口，南朝 420 起）
+# 有两家不同家族的封臣时由他们出场（优先首府在闽地的，排除本家）；不足两家时写成无名大姓，效果改落在首府县
+hd_nanfeng.1312 = {
+	type = character_event
+	title = hd_nanfeng.1312.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_nanfeng_1312_b }
+				desc = hd_nanfeng.1312.desc_vassal
+			}
+			desc = hd_nanfeng.1312.desc
+		}
+	}
+	theme = realm
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = {
+		character = scope:hd_nanfeng_1312_a
+		trigger = { exists = scope:hd_nanfeng_1312_b }
+		animation = anger
+	}
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1312 }
+		hd_nanfeng_fw_minjiang_trigger = yes
+		current_year >= 420
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_nanfeng_1312 }
+		random_vassal = {
+			limit = {
+				exists = house
+				NOT = { house = root.house }
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 4
+					hd_nanfeng_fw_mindi_trigger = yes
+				}
+			}
+			save_scope_as = hd_nanfeng_1312_a
+		}
+		if = {
+			limit = { exists = scope:hd_nanfeng_1312_a }
+			random_vassal = {
+				limit = {
+					exists = house
+					NOT = { house = root.house }
+					NOT = { house = scope:hd_nanfeng_1312_a.house }
+				}
+				weight = {
+					base = 1
+					modifier = {
+						add = 4
+						hd_nanfeng_fw_mindi_trigger = yes
+					}
+				}
+				save_scope_as = hd_nanfeng_1312_b
+			}
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.1312.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1312.t
+			left_icon = root
+			add_dread = minor_dread_gain
+			if = {
+				limit = { exists = scope:hd_nanfeng_1312_b }
+				scope:hd_nanfeng_1312_a = { add_opinion = { target = root modifier = angry_opinion opinion = -15 } }
+				scope:hd_nanfeng_1312_b = { add_opinion = { target = root modifier = angry_opinion opinion = -15 } }
+			}
+			else = {
+				capital_county = { add_county_modifier = { modifier = hd_nanfeng_fajin_modifier years = 5 } }
+			}
+		}
+		custom_tooltip = hd_nanfeng.1312.src
+		stress_and_fulfillment_impact = { trusting = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1312.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1312.t
+			left_icon = root
+			add_gold = minor_gold_value
+			if = {
+				limit = { exists = scope:hd_nanfeng_1312_b }
+				scope:hd_nanfeng_1312_a = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+				scope:hd_nanfeng_1312_b = { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+			}
+			else = {
+				capital_county = { add_county_modifier = { modifier = hd_nanfeng_min_haozu_modifier years = 5 } }
+			}
+		}
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1312.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1312.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			if = {
+				limit = { exists = scope:hd_nanfeng_1312_b }
+				scope:hd_nanfeng_1312_a = { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+				scope:hd_nanfeng_1312_b = { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+			}
+			else = {
+				capital_county = { add_county_modifier = { modifier = hd_nanfeng_min_xianyuan_modifier years = 5 } }
+			}
+		}
+		stress_and_fulfillment_impact = { forgiving = minor_stress_impact_gain }
+	}
+}
+
+# 敬鬼之寿（瓯越与夷州，汉）
+hd_nanfeng.1313 = {
+	type = character_event
+	title = hd_nanfeng.1313.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.1313.desc_native
+			}
+			desc = hd_nanfeng.1313.desc
+		}
+	}
+	theme = faith
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1313 }
+		hd_nanfeng_fw_ouyue_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1313 } }
+
+	option = {
+		name = hd_nanfeng.1313.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1313.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = medium_piety_gain
+		}
+		custom_tooltip = hd_nanfeng.1313.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1313.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1313.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			add_piety = miniscule_piety_gain
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.1313.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1313.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			add_piety = minor_piety_loss
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain cynical = minor_stress_impact_loss }
+	}
+}
+
+# 空木召众（瓯越与夷州，魏晋 220 起；原文的猎首之俗不写）
+hd_nanfeng.1314 = {
+	type = character_event
+	title = hd_nanfeng.1314.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.1314.desc_native
+			}
+			desc = hd_nanfeng.1314.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = wilderness_jungle }
+	left_portrait = { character = root animation = shock }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1314 }
+		hd_nanfeng_fw_ouyue_trigger = yes
+		current_year >= 220
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1314 } }
+
+	option = {
+		name = hd_nanfeng.1314.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1314.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_congjun_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1314.src
+		stress_and_fulfillment_impact = { shy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1314.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1314.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = medium_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1314.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1314.t
+			left_icon = root
+			add_prestige = miniscule_prestige_loss
+			add_intrigue_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { brave = minor_stress_impact_gain craven = minor_stress_impact_loss paranoid = minor_stress_impact_loss }
+	}
+}
+
+# 大器卤鱼（瓯越与夷州，魏晋 220 起）
+hd_nanfeng.1315 = {
+	type = character_event
+	title = hd_nanfeng.1315.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.1315.desc_native
+			}
+			desc = hd_nanfeng.1315.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = tgp_kitchen_asia }
+	left_portrait = { character = root animation = disgust }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1315 }
+		hd_nanfeng_fw_ouyue_trigger = yes
+		current_year >= 220
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1315 } }
+
+	option = {
+		name = hd_nanfeng.1315.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1315.t
+			left_icon = root
+			add_stress = minor_stress_gain
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_nanfeng.1315.src
+		stress_and_fulfillment_impact = { temperate = minor_stress_impact_gain gluttonous = minor_stress_impact_loss }
+	}
+
+	option = {
+		name = hd_nanfeng.1315.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1315.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { gluttonous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1315.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1315.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 伐木开径（瓯越与夷州，南朝 420 起；不点名原事主）
+hd_nanfeng.1316 = {
+	type = character_event
+	title = hd_nanfeng.1316.t
+	desc = hd_nanfeng.1316.desc
+	theme = learning
+	override_background = { reference = wilderness_forest }
+	left_portrait = { character = root animation = disbelief }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_nanfeng_1316 }
+		hd_nanfeng_fw_ouyue_trigger = yes
+		current_year >= 420
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_nanfeng_1316 } }
+
+	option = {
+		name = hd_nanfeng.1316.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1316.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+		}
+		custom_tooltip = hd_nanfeng.1316.src
+		stress_and_fulfillment_impact = { diligent = minor_stress_impact_gain shy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1316.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1316.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_nanfeng.1316.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_nanfeng.1316.t
+			left_icon = root
+			add_prestige = minor_prestige_loss
+			capital_county = { add_county_modifier = { modifier = hd_nanfeng_minxin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { gregarious = minor_stress_impact_gain }
+	}
+}

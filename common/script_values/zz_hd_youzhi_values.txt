@@ -1,0 +1,60 @@
+﻿# 有志冒险者（hd_youzhi）数值。
+
+# 同时名额：群雄割据 10 人，其余时代（含局势不存在）5 人。无作用域。
+hd_youzhi_cap_value = {
+	value = 5
+	if = {
+		limit = { hd_cycle_phase_is_struggle_trigger = yes }
+		value = 10
+	}
+}
+
+# 选人评分：武略为主，野心、好战、史实人物、威望等级加分。THIS = 候选人。
+hd_youzhi_pick_score_value = {
+	value = martial
+	multiply = 3
+	if = {
+		limit = { has_trait = ambitious }
+		add = 15
+	}
+	if = {
+		limit = { ai_has_warlike_personality = yes }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = historical_character }
+		add = 10
+	}
+	add = {
+		value = prestige_level
+		multiply = 5
+	}
+}
+
+# 选中时送兵人数（轻步兵）：威望 0–1 级 1200、2 级 1800、3 级 2400、4 级 3200、5 级及以上 4000。THIS = 冒险者。
+hd_youzhi_army_men_value = {
+	value = 1200
+	if = {
+		limit = { prestige_level >= 5 }
+		value = 4000
+	}
+	else_if = {
+		limit = { prestige_level >= 4 }
+		value = 3200
+	}
+	else_if = {
+		limit = { prestige_level >= 3 }
+		value = 2400
+	}
+	else_if = {
+		limit = { prestige_level >= 2 }
+		value = 1800
+	}
+}
+
+# 含盟友当前兵力的 1.25 倍（仿原版 current_strength_with_allies_seventy_five_percent_value）。THIS = 冒险者。
+hd_youzhi_strength_with_allies_125_value = {
+	value = current_military_strength
+	every_ally = { add = current_military_strength }
+	multiply = 1.25
+}

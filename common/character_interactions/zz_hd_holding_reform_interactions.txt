@@ -1,5 +1,5 @@
-﻿# HD 2026-12-13 地产大修：按键覆盖原版 common/character_interactions/00_tribal_interactions.txt 的两个封建化互动（1.21.1.1 原文照抄，只改 HD 标注处）
-# 主 mod 没有遮蔽 00_tribal_interactions.txt（2026-12-13 查）；按键覆盖先例见 zz_hd_wubao_vanilla_tp_interactions.txt
+﻿# HD 2026-12-13 地产大修：按键覆盖原版 common/character_interactions/00_tribal_interactions.txt 的两个封建化互动（原文取自 1.21.1.1，1.21.2 的地产类型选项已补，只改 HD 标注处）
+# 主 mod 另有同路径的 00_tribal_interactions.txt，但本文件后加载，以这里为准；按键覆盖先例见 zz_hd_wubao_vanilla_tp_interactions.txt
 # 原版更新这两个互动时须对照同步！
 # 改动：
 #  1. 封建化部落/游牧/牧民地产：持有人是天朝等行政制时改为城市（hd_hr_feudalize_holding_effect），其余照原版改城堡
@@ -77,6 +77,43 @@ feudalize_holding_interaction = {
 		}
 	}
 
+	# 1.21.2：改成哪种地产由玩家选（原版选项），HD：城市排第一并默认选中；AI 按 hd_hr_feudalize_holding_effect 优先城市
+	send_option = {
+		is_shown = {
+			scope:target ?= { NOT = { hd_hr_city_capital_convertible_trigger = yes } } # 城市改建城堡时没有别的去向
+		}
+		is_valid = { scope:actor = { can_hold_holding_type = city_holding } }
+		flag = city_holding
+		starts_enabled = { scope:actor = { can_hold_holding_type = city_holding } }
+	}
+
+	send_option = {
+		is_shown = {
+			scope:target ?= { NOT = { hd_hr_city_capital_convertible_trigger = yes } } # 城市改建城堡时没有别的去向
+		}
+		is_valid = { scope:actor = { can_hold_holding_type = castle_holding } }
+		flag = castle_holding
+		starts_enabled = { scope:actor = { can_hold_holding_type = castle_holding NOT = { can_hold_holding_type = city_holding } } }
+	}
+
+	send_option = {
+		is_shown = {
+			scope:target ?= { NOT = { hd_hr_city_capital_convertible_trigger = yes } } # 城市改建城堡时没有别的去向
+		}
+		is_valid = { scope:actor = { can_hold_holding_type = church_holding } }
+		flag = church_holding
+	}
+
+	send_option = {
+		is_shown = {
+			scope:target ?= { NOT = { hd_hr_city_capital_convertible_trigger = yes } } # 城市改建城堡时没有别的去向
+		}
+		is_valid = { scope:actor = { has_government = mandala_government } }
+		flag = temple_citadel_holding
+	}
+
+	send_options_exclusive = yes
+
 	on_accept = {
 		scope:actor = {
 			# HD 2026-12-13：城市改建城堡
@@ -101,7 +138,7 @@ feudalize_holding_interaction = {
 					right_icon = scope:actor
 
 					scope:target.title_province ?= {
-						hd_hr_feudalize_holding_effect = yes # HD 2026-12-13：原 holding_pre_feudalize_effect + set_holding_type = castle_holding
+						hd_hr_feudalize_by_option_effect = yes # 1.21.2：按所选地产类型
 					}
 				}
 			}

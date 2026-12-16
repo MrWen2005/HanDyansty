@@ -1,0 +1,370 @@
+﻿# 东北风味第三期：5 项经略决议（2026-12-15）
+# 决议只负责备战和宣战，战争用 hd_dongbei_jinglue_cb，胜后在“称藩”与“取地”之间选；玩家不受历史事件规则限制
+# 电脑只让史实一方点：曹操征柳城（北定河北后）、魏讨高句丽（244–252）、公孙康置带方（204–217）、高句丽取乐浪（313–330）；夫余求援电脑不点
+
+# 开卢龙道征柳城
+hd_dongbei_jl_liucheng_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_wall.dds" }
+	title = hd_dongbei_jl_liucheng_decision
+	desc = hd_dongbei_jl_liucheng_decision_desc
+	selection_tooltip = hd_dongbei_jl_liucheng_decision_tooltip
+	confirm_text = hd_dongbei_jl_liucheng_decision_confirm
+	decision_group_type = major
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 190
+		highest_held_title_tier >= tier_duchy
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_youbeiping }
+		hd_dongbei_jl_liucheng_hu_trigger = yes
+		NOT = { title:c_uuii_p_3484.holder.top_liege ?= top_liege }
+	}
+
+	is_valid = {
+		custom_description = {
+			text = hd_dongbei_jl_liucheng_decision_cond_1
+			hd_court_independent_or_regent_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_liucheng_decision_cond_2
+			title:c_uuii_p_3484.holder.top_liege ?= { hd_dongbei_jl_foe_ok_trigger = yes }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		custom_description = {
+			text = hd_dongbei_jl_no_other_tt
+			hd_dongbei_jl_no_other_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_no_clash_tt
+			hd_dongbei_jl_no_clash_trigger = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = hd_dongbei_jl_liucheng_decision_effect_tt
+		hidden_effect = {
+			trigger_event = hd_dongbei.3010
+		}
+	}
+
+	ai_check_interval = 6
+	ai_potential = {
+		hd_history_events_enabled_trigger = yes
+		character:cao_cao ?= this
+		hdn_enabled_trigger = yes
+		has_global_variable = hdn_cc_hebei_done
+		NOT = { has_global_variable = hd_dongbei_jl_liucheng_fought }
+	}
+	ai_will_do = {
+		base = 100
+		modifier = {
+			# 规则为“电脑随机选择”时未必照史实
+			factor = 0.3
+			hdn_ai_random_trigger = yes
+		}
+	}
+}
+
+# 讨高句丽
+hd_dongbei_jl_gouli_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	title = hd_dongbei_jl_gouli_decision
+	desc = hd_dongbei_jl_gouli_decision_desc
+	selection_tooltip = hd_dongbei_jl_gouli_decision_tooltip
+	confirm_text = hd_dongbei_jl_gouli_decision_confirm
+	decision_group_type = major
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 105
+		highest_held_title_tier >= tier_duchy
+		NOT = { culture = culture:goguryeo }
+		OR = {
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_xuantu }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_liaodong }
+		}
+		trigger_if = {
+			limit = { exists = title:k_uuii_goguryeo_region.holder }
+			title:k_uuii_goguryeo_region.holder = {
+				hd_dongbei_jl_is_gouli_king_trigger = yes
+				NOT = { top_liege = root.top_liege }
+			}
+		}
+		trigger_else = {
+			title:d_gaojuli.holder ?= {
+				hd_dongbei_jl_is_gouli_king_trigger = yes
+				NOT = { top_liege = root.top_liege }
+			}
+		}
+	}
+
+	is_valid = {
+		custom_description = {
+			text = hd_dongbei_jl_gouli_decision_cond_1
+			hd_court_independent_or_regent_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_gouli_decision_cond_2
+			trigger_if = {
+				limit = { exists = title:k_uuii_goguryeo_region.holder }
+				title:k_uuii_goguryeo_region.holder = { hd_dongbei_jl_foe_ok_trigger = yes }
+			}
+			trigger_else = {
+				title:d_gaojuli.holder ?= { hd_dongbei_jl_foe_ok_trigger = yes }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		custom_description = {
+			text = hd_dongbei_jl_no_other_tt
+			hd_dongbei_jl_no_other_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_no_clash_tt
+			hd_dongbei_jl_no_clash_trigger = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = hd_dongbei_jl_gouli_decision_effect_tt
+		hidden_effect = {
+			trigger_event = hd_dongbei.3020
+		}
+	}
+
+	ai_check_interval = 6
+	ai_potential = {
+		hd_history_events_enabled_trigger = yes
+		house ?= house:qiaojun_cao
+		is_independent_ruler = yes
+		current_year >= 244
+		current_year <= 252
+		NOT = { has_global_variable = hd_dongbei_jl_gouli_fought }
+	}
+	ai_will_do = {
+		base = 100
+		modifier = {
+			# 规则为“电脑随机选择”时未必照史实
+			factor = 0.3
+			hdn_ai_random_trigger = yes
+		}
+	}
+}
+
+# 整置带方
+hd_dongbei_jl_daifang_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	title = hd_dongbei_jl_daifang_decision
+	desc = hd_dongbei_jl_daifang_decision_desc
+	selection_tooltip = hd_dongbei_jl_daifang_decision_tooltip
+	confirm_text = hd_dongbei_jl_daifang_decision_confirm
+	decision_group_type = major
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 196
+		current_year <= 313
+		highest_held_title_tier >= tier_duchy
+		NOT = { culture = culture:goguryeo }
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_lelang }
+	}
+
+	is_valid = {
+		custom_description = {
+			text = hd_dongbei_jl_daifang_decision_cond_1
+			hd_court_independent_or_regent_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_daifang_decision_cond_2
+			top_liege = {
+				any_neighboring_top_liege_realm_owner = {
+					OR = {
+						hd_dongbei_jl_hanhui_trigger = yes
+						hd_dongbei_jl_daifang_jiudi_trigger = yes
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		custom_description = {
+			text = hd_dongbei_jl_no_other_tt
+			hd_dongbei_jl_no_other_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_no_clash_tt
+			hd_dongbei_jl_no_clash_trigger = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = hd_dongbei_jl_daifang_decision_effect_tt
+		hidden_effect = {
+			trigger_event = hd_dongbei.3030
+		}
+	}
+
+	ai_check_interval = 6
+	ai_potential = {
+		hd_history_events_enabled_trigger = yes
+		character:gong_sun_kang ?= this
+		current_year >= 204
+		current_year <= 217
+		NOT = { has_global_variable = hd_dongbei_jl_daifang_fought }
+	}
+	ai_will_do = {
+		base = 100
+		modifier = {
+			# 规则为“电脑随机选择”时未必照史实
+			factor = 0.3
+			hdn_ai_random_trigger = yes
+		}
+	}
+}
+
+# 取乐浪带方。一战取一郡：先乐浪，乐浪已在手再争带方
+hd_dongbei_jl_lelang_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_dominance.dds" }
+	title = hd_dongbei_jl_lelang_decision
+	desc = hd_dongbei_jl_lelang_decision_desc
+	selection_tooltip = hd_dongbei_jl_lelang_decision_tooltip
+	confirm_text = hd_dongbei_jl_lelang_decision_confirm
+	decision_group_type = major
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 300
+		hd_dongbei_jl_is_gouli_king_trigger = yes
+		OR = {
+			NOT = { hd_dongbei_ju_jun_trigger = { DUCHY = d_lelang } }
+			NOT = { hd_dongbei_ju_jun_trigger = { DUCHY = d_daifang } }
+		}
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { NOT = { hd_dongbei_ju_jun_trigger = { DUCHY = d_lelang } } }
+			custom_description = {
+				text = hd_dongbei_jl_lelang_decision_cond_1
+				hd_dongbei_jl_jun_foe_trigger = { DUCHY = d_lelang }
+			}
+		}
+		trigger_else = {
+			custom_description = {
+				text = hd_dongbei_jl_lelang_decision_cond_2
+				hd_dongbei_jl_jun_foe_trigger = { DUCHY = d_daifang }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		custom_description = {
+			text = hd_dongbei_jl_no_other_tt
+			hd_dongbei_jl_no_other_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_no_clash_tt
+			hd_dongbei_jl_no_clash_trigger = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { NOT = { hd_dongbei_ju_jun_trigger = { DUCHY = d_lelang } } }
+			custom_tooltip = hd_dongbei_jl_lelang_decision_effect_tt
+		}
+		else = { custom_tooltip = hd_dongbei_jl_lelang_decision_effect_daifang_tt }
+		hidden_effect = {
+			trigger_event = hd_dongbei.3040
+		}
+	}
+
+	ai_check_interval = 6
+	ai_potential = {
+		hd_history_events_enabled_trigger = yes
+		current_year >= 313
+		current_year <= 330
+	}
+	ai_will_do = {
+		base = 100
+		modifier = {
+			# 规则为“电脑随机选择”时未必照史实
+			factor = 0.3
+			hdn_ai_random_trigger = yes
+		}
+	}
+}
+
+# 遣使辽东求援
+hd_dongbei_jl_fuyu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_kowtow.dds" }
+	title = hd_dongbei_jl_fuyu_decision
+	desc = hd_dongbei_jl_fuyu_decision_desc
+	selection_tooltip = hd_dongbei_jl_fuyu_decision_tooltip
+	confirm_text = hd_dongbei_jl_fuyu_decision_confirm
+	decision_group_type = major
+
+	is_shown = {
+		current_year >= 190
+		culture = culture:fuyu
+		OR = {
+			AND = {
+				is_independent_ruler = yes
+				is_landed = yes
+				is_tributary = no
+				OR = {
+					title:d_BAL_buyeo.holder ?= this
+					title:d_fuyu.holder ?= this
+				}
+			}
+			is_landless_adventurer = yes
+		}
+	}
+
+	is_valid = {
+		custom_description = {
+			text = hd_dongbei_jl_fuyu_decision_cond_1
+			hd_dongbei_jl_host_ok_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_fuyu_decision_cond_2
+			trigger_if = {
+				limit = { is_landless_adventurer = yes }
+				hd_dongbei_jl_gudi_trigger = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		custom_description = {
+			text = hd_dongbei_jl_no_other_tt
+			hd_dongbei_jl_no_other_trigger = yes
+		}
+		custom_description = {
+			text = hd_dongbei_jl_no_clash_tt
+			hd_dongbei_jl_no_clash_trigger = yes
+		}
+	}
+
+	cooldown = { years = 5 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_jl_fuyu_decision_effect_tt
+		hidden_effect = {
+			hd_dongbei_jl_qiuyuan_effect = yes
+		}
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

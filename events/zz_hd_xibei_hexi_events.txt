@@ -1,0 +1,686 @@
+﻿# 西北风味（河西与关陇）：风物事件 1001–1007（只给玩家）、决议事件 2001–2021（西北一，2026-12-15）
+# 风物走共用低频入口 hd_fengwu_yearly_player → …… → hd_xibei_fengwu_pool；掷骰、冷却、见过与否都归共用入口
+# 三条线轮流：上一则同线时权重降到四分之一（家族变量 hd_xibei_fw_last_line）。县修正加在首府县，5 年；出处写在首个选项的提示里
+# 1001、1002、1004 备两版正文：领主是汉人一版（.desc），是胡人或羌氐一版（.desc_alt）。1008–1018 在 zz_hd_xibei_xiyu_events.txt
+namespace = hd_xibei
+
+# 市上欺胡（河西，冲突）
+hd_xibei.1001 = {
+	type = character_event
+	title = hd_xibei.1001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lz_is_han_culture_trigger = yes }
+				desc = hd_xibei.1001.desc
+			}
+			desc = hd_xibei.1001.desc_alt
+		}
+	}
+	theme = realm
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:hd_xibei_haoyou animation = dismissal trigger = { exists = scope:hd_xibei_haoyou } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1001 }
+		hd_xibei_fw_hexi_trigger = yes
+		current_year <= 867
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = chongtu }
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1001 }
+		hd_xibei_fw_mark_line_effect = { LINE = chongtu }
+		hd_xibei_find_haoyou_effect = yes
+	}
+
+	option = {
+		name = hd_xibei.1001.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1001.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_xibei_jiaocheng_modifier years = 5 } }
+			if = {
+				limit = { exists = scope:hd_xibei_haoyou }
+				scope:hd_xibei_haoyou = { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+			}
+		}
+		custom_tooltip = hd_xibei.1001.src
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1001.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1001.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			hd_xibei_acceptance_effect = { CULTURE = culture:sogdian VALUE = 1 }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1001.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1001.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_xibei_huyuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+	}
+}
+
+# 两种话（关中，交流）
+hd_xibei.1002 = {
+	type = character_event
+	title = hd_xibei.1002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lz_is_han_culture_trigger = yes }
+				desc = hd_xibei.1002.desc
+			}
+			desc = hd_xibei.1002.desc_alt
+		}
+	}
+	theme = culture_change
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_xibei_tongzi animation = personality_content trigger = { exists = scope:hd_xibei_tongzi } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1002 }
+		hd_xibei_fw_guanzhong_trigger = yes
+		current_year <= 867
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = jiaoliu }
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1002 }
+		hd_xibei_fw_mark_line_effect = { LINE = jiaoliu }
+		# 会两种话的孩子：汉人领主见到的是氐人之子，胡人、羌氐领主见到的是本族之子；没有留下的随后离场
+		if = {
+			limit = { hd_lz_is_han_culture_trigger = yes }
+			culture:diren = { save_scope_as = hd_xibei_tongzi_culture }
+		}
+		else = { culture = { save_scope_as = hd_xibei_tongzi_culture } }
+		create_character = {
+			template = peasant_child_character
+			location = root.capital_province
+			age = { 8 11 }
+			culture = scope:hd_xibei_tongzi_culture
+			faith = root.capital_province.faith
+			rite = root.capital_province.rite
+			diplomacy = { 8 12 }
+			save_scope_as = hd_xibei_tongzi
+		}
+	}
+
+	option = {
+		name = hd_xibei.1002.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1002.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_courtier = scope:hd_xibei_tongzi
+		}
+		custom_tooltip = hd_xibei.1002.src
+		scope:hd_xibei_tongzi = { add_character_flag = hd_xibei_tongyi }
+	}
+
+	option = {
+		name = hd_xibei.1002.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1002.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			if = {
+				limit = { hd_lz_is_han_culture_trigger = yes }
+				hd_xibei_acceptance_effect = { CULTURE = culture:diren VALUE = 2 }
+			}
+			else = { hd_xibei_acceptance_effect = { CULTURE = culture:han VALUE = 2 } }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1002.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1002.t
+			left_icon = root
+			add_gold = minor_gold_value
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			scope:hd_xibei_tongzi ?= {
+				if = {
+					limit = { NOT = { has_character_flag = hd_xibei_tongyi } }
+					silent_disappearance_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 画砖（河西，交流）
+hd_xibei.1003 = {
+	type = character_event
+	title = hd_xibei.1003.t
+	desc = hd_xibei.1003.desc
+	theme = learning
+	override_background = { reference = tgp_study_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1003 }
+		hd_xibei_fw_hexi_trigger = yes
+		current_year >= 220
+		current_year <= 439
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = jiaoliu }
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1003 }
+		hd_xibei_fw_mark_line_effect = { LINE = jiaoliu }
+		hd_xibei_find_neighbor_culture_effect = yes
+	}
+
+	option = {
+		name = hd_xibei.1003.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1003.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		custom_tooltip = hd_xibei.1003.src
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = { gregarious = minor_stress_impact_loss }
+	}
+
+	option = {
+		name = hd_xibei.1003.b
+		trigger = { exists = scope:hd_xibei_lin_culture }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1003.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			hd_xibei_acceptance_effect = { CULTURE = scope:hd_xibei_lin_culture VALUE = 2 }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1003.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1003.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_xibei_anmin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 还金归马（陇右，友谊）
+hd_xibei.1004 = {
+	type = character_event
+	title = hd_xibei.1004.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_lz_is_han_culture_trigger = yes }
+				desc = hd_xibei.1004.desc
+			}
+			desc = hd_xibei.1004.desc_alt
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = { character = root animation = personality_honorable }
+	right_portrait = { character = scope:hd_xibei_qianghao animation = admiration trigger = { exists = scope:hd_xibei_qianghao } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1004 }
+		hd_xibei_fw_longyou_trigger = yes
+		current_year <= 867
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = youyi }
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1004 }
+		hd_xibei_fw_mark_line_effect = { LINE = youyi }
+		# 汉人领主：送礼的是本郡羌豪，没有合适的人就只算钟羌诸部；胡人、羌氐领主：送礼的是郡里的汉家父老
+		save_scope_as = hd_xibei_lord
+		if = {
+			limit = { hd_lz_is_han_culture_trigger = yes }
+			capital_county.duchy ?= {
+				random_de_jure_county = {
+					limit = {
+						holder ?= {
+							is_adult = yes
+							culture = { has_cultural_pillar = heritage_qiang }
+							NOT = { this = scope:hd_xibei_lord }
+						}
+					}
+					holder = { save_scope_as = hd_xibei_qianghao }
+				}
+			}
+			if = {
+				limit = { exists = scope:hd_xibei_qianghao }
+				scope:hd_xibei_qianghao.culture = { save_scope_as = hd_xibei_zengma_culture }
+			}
+			else = { culture:zhongqiang = { save_scope_as = hd_xibei_zengma_culture } }
+		}
+		else = { culture:hd_xibei = { save_scope_as = hd_xibei_zengma_culture } }
+	}
+
+	option = {
+		name = hd_xibei.1004.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1004.t
+			left_icon = root
+			add_prestige = medium_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_xibei_anmin_modifier years = 5 } }
+		}
+		custom_tooltip = hd_xibei.1004.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1004.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1004.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_xibei_zengma_modifier years = 5 } }
+		}
+	}
+
+	option = {
+		name = hd_xibei.1004.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1004.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			hd_xibei_acceptance_effect = { CULTURE = scope:hd_xibei_zengma_culture VALUE = 2 }
+			if = {
+				limit = { exists = scope:hd_xibei_qianghao }
+				scope:hd_xibei_qianghao = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+			}
+		}
+	}
+}
+
+# 粟特家书（河西，友谊）
+hd_xibei.1005 = {
+	type = character_event
+	title = hd_xibei.1005.t
+	desc = hd_xibei.1005.desc
+	theme = friendly
+	override_background = { reference = tgp_crossroad_inn_asia }
+	left_portrait = { character = root animation = sadness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1005 }
+		hd_xibei_fw_hexi_trigger = yes
+		current_year >= 304
+		current_year <= 439
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = youyi }
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1005 }
+		hd_xibei_fw_mark_line_effect = { LINE = youyi }
+	}
+
+	option = {
+		name = hd_xibei.1005.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1005.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		custom_tooltip = hd_xibei.1005.src
+	}
+
+	option = {
+		name = hd_xibei.1005.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1005.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_xibei_anmin_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain compassionate = minor_stress_impact_loss }
+	}
+
+	option = {
+		name = hd_xibei.1005.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1005.t
+			left_icon = root
+			hd_xibei_acceptance_effect = { CULTURE = culture:sogdian VALUE = 1 }
+		}
+	}
+}
+
+# 给过所（河西四郡，友谊）
+hd_xibei.1006 = {
+	type = character_event
+	title = hd_xibei.1006.t
+	desc = hd_xibei.1006.desc
+	theme = diplomacy
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_xibei_haoyou animation = dismissal trigger = { exists = scope:hd_xibei_haoyou } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1006 }
+		hd_xibei_hexi_sijun_trigger = yes
+		highest_held_title_tier >= tier_duchy
+		current_year <= 867
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = youyi }
+		}
+		# 市上欺胡之后，更容易走到立过所这一步
+		modifier = {
+			factor = 2
+			exists = house
+			house = {
+				has_variable_list = hd_fengwu_seen
+				is_target_in_variable_list = { name = hd_fengwu_seen target = flag:hd_xibei_1001 }
+			}
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1006 }
+		hd_xibei_fw_mark_line_effect = { LINE = youyi }
+		hd_xibei_find_haoyou_effect = yes
+		hd_xibei_find_xiyu_ruler_effect = yes
+	}
+
+	option = {
+		name = hd_xibei.1006.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1006.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_xibei_guosuo_modifier years = 5 } }
+			if = {
+				limit = { exists = scope:hd_xibei_xiyu_ruler }
+				scope:hd_xibei_xiyu_ruler = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+			}
+			if = {
+				limit = { exists = scope:hd_xibei_haoyou }
+				scope:hd_xibei_haoyou = { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+			}
+		}
+		custom_tooltip = hd_xibei.1006.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1006.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1006.t
+			left_icon = root
+			add_gold = medium_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_xibei_rugu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1006.c
+		custom_tooltip = hd_xibei.1006.c_tt
+	}
+}
+
+# 置侨郡（河西，友谊）：只改一县文化、加修正，不建头衔
+hd_xibei.1007 = {
+	type = character_event
+	title = hd_xibei.1007.t
+	desc = hd_xibei.1007.desc
+	theme = realm
+	override_background = { reference = tgp_crossroad_inn_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xibei_1007 }
+		hd_xibei_fw_hexi_trigger = yes
+		highest_held_title_tier >= tier_duchy
+		current_year >= 304
+		current_year <= 439
+		hd_xibei_zhongyuan_at_war_trigger = yes
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 0.25
+			hd_xibei_fw_last_line_is_trigger = { LINE = youyi }
+		}
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_xibei_1007 }
+		hd_xibei_fw_mark_line_effect = { LINE = youyi }
+		hd_xibei_find_qiaojun_county_effect = yes
+	}
+
+	option = {
+		name = hd_xibei.1007.a
+		trigger = { exists = scope:hd_xibei_qiaojun_county }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1007.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			scope:hd_xibei_qiaojun_county = {
+				set_county_culture = culture:liangzhou
+				add_county_modifier = { modifier = hd_xibei_qiaojun_modifier years = 5 }
+			}
+		}
+		custom_tooltip = hd_xibei.1007.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xibei.1007.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.1007.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_xibei_sanru_modifier years = 5 } }
+		}
+	}
+
+	option = {
+		name = hd_xibei.1007.c
+		custom_tooltip = hd_xibei.1007.c_tt
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+############################################################
+# 决议事件（花费的起步数已在决议里付过）
+############################################################
+
+# 筑候坞
+hd_xibei.2001 = {
+	type = character_event
+	title = hd_xibei.2001.t
+	desc = hd_xibei.2001.desc
+	theme = martial
+	override_background = { reference = bp3_hills_winter }
+	left_portrait = { character = root animation = personality_rational }
+	immediate = {
+		hd_xibei_houwu_pick_effect = yes
+	}
+
+	option = {
+		name = hd_xibei.2001.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.2001.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			every_in_list = {
+				list = hd_xibei_houwu_counties
+				custom = hd_xibei_every_houwu_county_tt
+				add_county_modifier = hd_xibei_houwu_modifier
+				add_county_modifier = { modifier = hd_xibei_fayi_modifier years = 10 }
+			}
+		}
+		custom_tooltip = hd_xibei.2001.src
+		hd_xibei_houwu_catalyst_effect = { KEY = levy_burden }
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_xibei.2001.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.2001.t
+			left_icon = root
+			every_in_list = {
+				list = hd_xibei_houwu_counties
+				custom = hd_xibei_every_houwu_county_tt
+				add_county_modifier = hd_xibei_shousai_modifier
+			}
+		}
+		custom_tooltip = hd_xibei.2001.b_src
+		hd_xibei_houwu_catalyst_effect = { KEY = appoint_hu }
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 教作耧犁
+hd_xibei.2011 = {
+	type = character_event
+	title = hd_xibei.2011.t
+	desc = hd_xibei.2011.desc
+	theme = stewardship
+	override_background = { reference = tgp_farm_asia }
+	left_portrait = { character = root animation = personality_rational }
+	immediate = {
+		hd_xibei_louli_pick_effect = yes
+	}
+
+	option = {
+		name = hd_xibei.2011.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.2011.t
+			left_icon = root
+			every_in_list = {
+				list = hd_xibei_louli_counties
+				custom = hd_xibei_every_louli_county_tt
+				add_county_modifier = hd_xibei_louli_modifier
+			}
+		}
+		custom_tooltip = hd_xibei.2011.src
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_xibei.2011.b
+		trigger = { exists = scope:hd_xibei_louli_culture }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.2011.t
+			left_icon = root
+			every_in_list = {
+				list = hd_xibei_louli_counties
+				custom = hd_xibei_every_louli_county_tt
+				add_county_modifier = hd_xibei_louli_modifier
+				add_county_modifier = { modifier = hd_xibei_chuxue_modifier years = 3 }
+			}
+			hd_xibei_acceptance_effect = { CULTURE = scope:hd_xibei_louli_culture VALUE = 5 }
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 复行五铢
+hd_xibei.2021 = {
+	type = character_event
+	title = hd_xibei.2021.t
+	desc = hd_xibei.2021.desc
+	theme = stewardship
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = hd_xibei.2021.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.2021.t
+			left_icon = root
+			hd_xibei_wuzhu_counties_effect = { MOD = hd_xibei_wuzhu_modifier }
+			add_character_modifier = { modifier = hd_xibei_zhuqian_modifier years = 2 }
+			every_powerful_vassal = {
+				custom = hd_xibei_every_haoyou_tt
+				add_opinion = { target = root modifier = disappointed_opinion opinion = -10 }
+			}
+		}
+		custom_tooltip = hd_xibei.2021.src
+	}
+
+	option = {
+		name = hd_xibei.2021.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xibei.2021.t
+			left_icon = root
+			hd_xibei_wuzhu_counties_effect = { MOD = hd_xibei_qianbu_modifier }
+		}
+	}
+}

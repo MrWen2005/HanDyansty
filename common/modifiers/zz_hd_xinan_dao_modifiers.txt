@@ -1,0 +1,42 @@
+﻿# 西南风味第三期：西南三道（灵关道、五尺道、博南道）县修正（2026-12-15）
+# 道的状态只看关键县上的修正：任一关键县有道梗即为道梗；没有道梗即为通。
+# 道梗永久；三种复通修正带期限，到期只是失去加成，道仍是通的。效果见 zz_hd_xinan_dao_effects.txt。
+# 复通修正照 hd_repaired_shu_road_modifier（补给上限、旅行危险）写，另加少量商业税
+
+# 道梗：商业税减少，旅行更危险
+hd_xinan_daogeng_modifier = {
+	icon = travel_safety_negative
+	commerce_tax_mult = -0.2
+	travel_danger = 10
+}
+
+# 道路复通·盟誓通好（20 年）
+hd_xinan_daofu_meng_modifier = {
+	icon = travel_safety_positive
+	supply_limit_mult = 1.00
+	travel_danger = -10
+	commerce_tax_mult = 0.1
+}
+
+# 道路复通·厚赂过路（5 年）
+hd_xinan_daofu_lu_modifier = {
+	icon = travel_safety_positive
+	supply_limit_mult = 1.00
+	travel_danger = -10
+	commerce_tax_mult = 0.1
+}
+
+# 道路复通·以兵护道（10 年）
+hd_xinan_daofu_bing_modifier = {
+	icon = travel_safety_positive
+	supply_limit_mult = 1.00
+	travel_danger = -10
+	commerce_tax_mult = 0.05
+}
+
+# 身毒商人（hd_xinan.2101）：许远商往来，加在比苏，10 年
+hd_xinan_shendu_shang_modifier = {
+	icon = trade_goods_positive
+	commerce_tax_mult = 0.1
+	prosperity_growth_factor = 0.05
+}

@@ -13,6 +13,7 @@ hd_hanfl_destroy_yinsi_decision = {
 	is_shown = {
 		is_landed = yes
 		hd_yiguan_is_huaxia_trigger = yes
+		NOT = { hd_nanfeng_ci_god_here_trigger = yes }	# 2026-12-15 首府郡有祠神时改走“祠神三策”决议
 		any_held_title = {
 			tier = tier_county
 			has_county_modifier = hd_hanfl_yinsi_modifier
@@ -30,19 +31,7 @@ hd_hanfl_destroy_yinsi_decision = {
 	}
 
 	effect = {
-		every_held_title = {
-			limit = {
-				tier = tier_county
-				has_county_modifier = hd_hanfl_yinsi_modifier
-				hd_hanfl_county_not_chuwu_trigger = yes
-			}
-			remove_county_modifier = hd_hanfl_yinsi_modifier
-			change_county_control = 10
-			set_variable = { name = hd_hanfl_yinsi_just_destroyed value = yes days = 30 }
-		}
-		custom_tooltip = hd_hanfl_destroy_yinsi_decision_effect_tooltip
-		trigger_event = hd_hanfl.1201
-		debug_log = "HD_HANFL YINSI DESTROYED"
+		hd_hanfl_yinsi_destroy_effect = yes	# 2026-12-15 抽成脚本效果，祠神三策的“毁”共用
 	}
 
 	ai_potential = {

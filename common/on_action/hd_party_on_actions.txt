@@ -152,6 +152,19 @@ on_game_start_after_lobby = {
 }
 hd_party_on_game_start = {
 	effect = {
+		# 2026-12-15：160、190、218 三剧本，汝南袁氏与弘农杨氏（按宗族）开局即有「四世三公」
+		if = {
+			limit = {
+				OR = {
+					game_start_date = 160.1.26
+					game_start_date = 190.1.1
+					game_start_date = 218.1.1
+				}
+			}
+			dynasty:yuan ?= { hd_shizu_grant_sishi_sangong_effect = yes }
+			dynasty:yang ?= { hd_shizu_grant_sishi_sangong_effect = yes }
+		}
+		hd_shizu_refresh_effect = yes	# 赶在局势参与者组填人之前，首次分组即按新标准
 		# 局势参与者组要等引擎下一次更新才会填人，所以延后几天再初始化
 		random_player = {
 			trigger_event = { id = hd_party.0002 days = 3 }
@@ -162,6 +175,21 @@ hd_party_on_game_start = {
 hd_party_game_start_stage2 = {
 	effect = {
 		hd_party_game_start_stage2_effect = yes
+	}
+}
+
+# 族长换人：先人官位按新族长重算（代数从族长起数）；名次照旧等年度刷新
+on_became_house_head = {
+	on_actions = { hd_shizu_on_became_house_head }
+}
+hd_shizu_on_became_house_head = {
+	trigger = {
+		exists = scope:house
+		top_liege ?= { hd_party_capital_in_china_trigger = yes }	# 无地族长没有治所，看最高领主
+	}
+	effect = {
+		hd_shizu_gather_officials_effect = yes
+		scope:house = { hd_shizu_judge_house_effect = yes }
 	}
 }
 

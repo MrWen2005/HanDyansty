@@ -1,0 +1,116 @@
+﻿# 西北风味：风物事件的地区条件与轮线判断（西北一，2026-12-15）
+# 八区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；八区互不重叠，也不与南方、西南、东北、中原各小区重叠
+# 会话“西北二”直接引用本文件，键名不可改
+
+# Scope：角色。首府在关中
+hd_xibei_fw_guanzhong_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jingzhao } # 京兆
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fufeng } # 扶风
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xianyang } # 咸阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shiping } # 始平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fengyi } # 冯翊
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_changcheng } # 衙：冯翊北境
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiabeidi } # 下北地：泥阳、云阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shangjun_sili } # 漆垣：枸邑、泥阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xinping } # 新平
+	}
+}
+
+# Scope：角色。首府在陇右（含安定、北地：《汉书·地理志》与天水、陇西并称“迫近戎狄”）
+hd_xibei_fw_longyou_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_tianshui } # 天水
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guangwei } # 汉阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_long1 } # 陇山
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanan } # 南安
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiangwu1 } # 襄武
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_longxi } # 陇西
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_taoxi1 } # 洮西
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_longdong } # 陇东
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_anding } # 安定
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_pingliang } # 平凉
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_beidi } # 北地
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuhai } # 廉：北地属县
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhaoxing } # 赵兴：方渠、除道等，汉北地故县
+	}
+}
+
+# Scope：角色。首府在河西走廊
+hd_xibei_fw_hexi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuwei } # 武威
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuwei_liangzhou } # 鹯阴：武威东境
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhangye } # 张掖
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xihai } # 西海：居延
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiuquan } # 酒泉
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yumen } # 玉门
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunhuang } # 冥泽
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunhuang_hexi } # 敦煌
+	}
+}
+
+# Scope：角色。首府在河湟
+hd_xibei_fw_hehuang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jincheng } # 金城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiping } # 西平：白土、河关等
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_longyou } # 湟中：西宁、湟中、龙耆一带
+	}
+}
+
+# Scope：角色。首府在青海高原
+hd_xibei_fw_qinghai_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_tuyuhun } # 吐谷浑
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fusi } # 伏俟
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_golong } # 果洛
+	}
+}
+
+# Scope：角色。首府在西域北道（疏勒为南北两道会合处，《汉书·西域传》以北道“至疏勒”，归此）
+hd_xibei_fw_beidao_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_kara_khoja } # 车师前部、高昌一带
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yanqi } # 焉耆
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_qiuci_tianshanbeilu } # 龟兹
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shule } # 疏勒
+	}
+}
+
+# Scope：角色。首府在西域南道（楼兰郡含交河城一县，随郡归此）
+hd_xibei_fw_nandao_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_loulan } # 楼兰
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shanshan } # 鄯善
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shanshan_jingzhou } # 鄯善西境：且末、精绝、戎卢
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yutian } # 于阗
+	}
+}
+
+# Scope：角色。首府在天山以北及中亚
+hd_xibei_fw_tianshan_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_cheshihouguo } # 车师后国
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_beshbalik } # 北庭
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_naiman_gobi } # 准噶尔盆地东缘
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_puchang } # 蒲类
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_heishui } # 且弥
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shuanghe } # 双河
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_suiye } # 伊列
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dawan } # 大宛
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dawan_dawan } # 大宛西境
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baishui } # 白水：康居故地
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuni } # 窳匿：康居故地
+	}
+}
+
+# Scope：角色。家族上一则西北风物事件走的是 $LINE$ 线（chongtu / jiaoliu / youyi）。事件 weight_multiplier 用它降权：
+#   modifier = { factor = 0.25 hd_xibei_fw_last_line_is_trigger = { LINE = chongtu } }
+hd_xibei_fw_last_line_is_trigger = {
+	exists = house
+	house = {
+		has_variable = hd_xibei_fw_last_line
+		var:hd_xibei_fw_last_line = flag:$LINE$
+	}
+}

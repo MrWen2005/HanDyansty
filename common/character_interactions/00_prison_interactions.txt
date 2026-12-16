@@ -1748,8 +1748,8 @@ move_to_dungeon_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:recipient = {
 			custom_description = {
 				text = "currently_being_tortured"
@@ -1878,8 +1878,8 @@ move_to_house_arrest_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:recipient = {
 			custom_description = {
 				text = "currently_being_tortured"
@@ -7405,8 +7405,8 @@ execute_prisoner_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		trigger_if = { limit = { WJ_prison_needs_vote = { ORDER = 4 } } scope:recipient = { WJ_prison_unreserved = yes } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		trigger_if = { limit = { WJ_prison_needs_vote = { ORDER = 4 } } scope:recipient = { WJ_prison_unreserved = yes } }
 		scope:puppet_or_actor = {
 			trigger_if = {
 				limit = {
@@ -8586,8 +8586,8 @@ blind_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:recipient = {
 			custom_description = {
 				text = "currently_being_tortured"
@@ -8873,8 +8873,8 @@ systematically_maim_character_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		NOT = { AND = { exists = scope:recipient scope:recipient = { WJ_court_prison_in_custody = yes } } }
 		scope:puppet_or_actor ?= {
 			is_adult = yes
 		}

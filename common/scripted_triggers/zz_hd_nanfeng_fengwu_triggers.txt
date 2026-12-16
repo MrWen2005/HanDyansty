@@ -1,0 +1,279 @@
+﻿# 南方风味：风物事件共用条件（第二期 2026-12-15 建，第五期 2026-12-15 改为三处十二小区）
+# 地区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；不建地理区域
+# 三处：南越交广（番禺海港、苍郁俚峒、合浦珠崖、交趾九真）、荆襄与长江（襄阳沔水、江陵湘中、武陵五溪、江右、江左）、闽地（建溪山中、闽江海口、瓯越与夷州）
+# 十二小区两两不重叠；揭阳 d_nanhai_jiangzhou 按 boki 拍板归番禺海港，不归闽地
+# 旧的荆楚、吴越、闽海、岭南、珠禁、牛耕、夷洲触发器已于第五期删除，引用全部改到下列小区
+
+# ===== 南越交广 =====
+
+# Scope：角色。首府在番禺海港
+hd_nanfeng_fw_panyu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanhai } # 南海
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongguanjun } # 东官
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guiyang_guangzhou } # 桂阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanhai_jiangzhou } # 揭阳
+	}
+}
+
+# Scope：角色。首府在苍郁俚峒
+hd_nanfeng_fw_cangyu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_cangwu } # 苍梧
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_cangwu_xiangzhou } # 广信
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yulin } # 郁林
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guilin } # 桂林
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shian } # 始安
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_gaoliang } # 高凉
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xinggu_guangzhou } # 兴古
+	}
+}
+
+# Scope：角色。首府在合浦珠崖
+hd_nanfeng_fw_hepu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hepu } # 合浦
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hepu_jiaozhou } # 宁海
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhuya } # 珠崖
+	}
+}
+
+# Scope：角色。首府在交趾九真
+hd_nanfeng_fw_jiaozhi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiaozhi } # 交趾
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuping } # 武平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiuzhen } # 九真
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_rinan } # 日南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dianbian } # 奠边
+	}
+}
+
+# Scope：角色。首府在南越交广（四小区之并）
+hd_nanfeng_fw_jiaoguang_trigger = {
+	OR = {
+		hd_nanfeng_fw_panyu_trigger = yes
+		hd_nanfeng_fw_cangyu_trigger = yes
+		hd_nanfeng_fw_hepu_trigger = yes
+		hd_nanfeng_fw_jiaozhi_trigger = yes
+	}
+}
+
+# Scope：角色。首府在九真、日南（教民牛耕只限这两郡，属交趾九真小区）
+hd_nanfeng_fw_niugeng_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiuzhen } # 九真
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_rinan } # 日南
+	}
+}
+
+# ===== 荆襄与长江 =====
+
+# Scope：角色。首府在襄阳沔水
+hd_nanfeng_fw_xiangyang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiangyang } # 襄阳
+	}
+}
+
+# Scope：角色。首府在江陵湘中
+hd_nanfeng_fw_jiangling_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanjun } # 南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yidou } # 宜都
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanping } # 南平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_changsha } # 长沙
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hengyang_jingzhou } # 沅江
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiangxia } # 江夏
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jingling } # 竟陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hengyang } # 衡阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiangdong } # 湘东
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shaoling } # 邵陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yingyang } # 营阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guiyang } # 汉宁
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lingling } # 零陵
+	}
+}
+
+# Scope：角色。首府在武陵五溪
+hd_nanfeng_fw_wuling_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuling } # 武陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_tianmen } # 天门
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianping } # 建平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shangyong } # 上庸
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fangling } # 房陵
+	}
+}
+
+# Scope：角色。首府在江右
+hd_nanfeng_fw_jiangyou_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuzhang } # 豫章
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_poyang } # 鄱阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_poyang_yangzhou } # 彭泽
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_luling } # 庐陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_linchuan } # 临川
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_ancheng } # 安城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nankang } # 南康
+	}
+}
+
+# Scope：角色。首府在江左
+hd_nanfeng_fw_jiangzuo_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wujun } # 吴
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuxing } # 吴兴
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_piling } # 毗陵
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_danyang } # 丹阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_kuaiji } # 会稽
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongyang } # 东阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yicheng } # 宜城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xindou } # 新都
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xindou_jiangzhou } # 婺源
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianan_yangzhou } # 大末
+	}
+}
+
+# Scope：角色。首府在荆襄与长江（五小区之并）
+hd_nanfeng_fw_jingjiang_trigger = {
+	OR = {
+		hd_nanfeng_fw_xiangyang_trigger = yes
+		hd_nanfeng_fw_jiangling_trigger = yes
+		hd_nanfeng_fw_wuling_trigger = yes
+		hd_nanfeng_fw_jiangyou_trigger = yes
+		hd_nanfeng_fw_jiangzuo_trigger = yes
+	}
+}
+
+# Scope：角色。首府在襄阳沔水或江陵湘中（夜祠、云梦之饶、牵钩用）
+hd_nanfeng_fw_xiang_jiangling_trigger = {
+	OR = {
+		hd_nanfeng_fw_xiangyang_trigger = yes
+		hd_nanfeng_fw_jiangling_trigger = yes
+	}
+}
+
+# ===== 闽地 =====
+
+# Scope：角色。首府在建溪山中
+hd_nanfeng_fw_jianxi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianan } # 建安
+	}
+}
+
+# Scope：角色。首府在闽江海口
+hd_nanfeng_fw_minjiang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jinanjun } # 晋安
+	}
+}
+
+# Scope：角色。首府在瓯越与夷州
+hd_nanfeng_fw_ouyue_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_linhai } # 临海
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_linhai_jiangzhou } # 永嘉
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_taibei } # 夷州
+	}
+}
+
+# Scope：角色。首府在闽地（三小区之并）
+hd_nanfeng_fw_mindi_trigger = {
+	OR = {
+		hd_nanfeng_fw_jianxi_trigger = yes
+		hd_nanfeng_fw_minjiang_trigger = yes
+		hd_nanfeng_fw_ouyue_trigger = yes
+	}
+}
+
+# ===== 其他（荆襄外延、西南篇沿用） =====
+
+# Scope：角色。首府在山神娶妇另加的江淮三郡（史事在九江浚遒）
+hd_nanfeng_fw_jianghuai_shanshen_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_huainan }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lujiang }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_luan }
+	}
+}
+
+# Scope：角色。山神娶妇：江右各郡，另加淮南、庐江、六安
+hd_nanfeng_fw_shanshen_trigger = {
+	OR = {
+		hd_nanfeng_fw_jiangyou_trigger = yes
+		hd_nanfeng_fw_jianghuai_shanshen_trigger = yes
+	}
+}
+
+# Scope：角色。首府在巴蜀
+hd_nanfeng_fw_bashu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shujun }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongguanghan }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guanghan }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_bajun }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baxi }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dangqu }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_badong }
+	}
+}
+
+# Scope：角色。首府在白虎旧盟只限巴、巴西、宕渠、巴东
+hd_nanfeng_fw_bashu_baihu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_bajun }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baxi }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dangqu }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_badong }
+	}
+}
+
+# Scope：角色。首府在南中
+hd_nanfeng_fw_nanzhong_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianning }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zangke }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yelang }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuexi_ningzhou }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yongchang }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yunnan }
+	}
+}
+
+# Scope：角色。南方土著传承（百越、百濮、南蛮、西南夷），正文换本地人口吻用
+hd_nanfeng_fw_is_south_native_trigger = {
+	exists = culture
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_baiyue
+			has_cultural_pillar = heritage_baipu
+			has_cultural_pillar = heritage_uuii_nanman
+			has_cultural_pillar = heritage_uuii_xinanman
+		}
+	}
+}
+
+# Scope：角色。越系传承（百越含僚人、乌浒；百濮含骆越、九真越），铜鼓初成换“邻寨来邀”口吻用
+hd_nanfeng_fw_is_yue_trigger = {
+	exists = culture
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_baiyue
+			has_cultural_pillar = heritage_baipu
+		}
+	}
+}
+
+# Scope：角色。夜郎文化（竹王为其祖神），竹王三郎换本族口吻用
+hd_nanfeng_fw_is_yelang_trigger = {
+	exists = culture
+	culture = culture:yelang
+}
+
+# Scope：角色。南蛮传承（板楯、武陵、江夏蛮），白虎旧盟换本族口吻用
+hd_nanfeng_fw_is_nanman_trigger = {
+	exists = culture
+	culture = { has_cultural_pillar = heritage_uuii_nanman }
+}

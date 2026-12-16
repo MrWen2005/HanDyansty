@@ -1,0 +1,53 @@
+﻿# 南方风味第五、六期：荆襄与长江风物事件新加修正（县修正加在首府县，5 年；杏林为人物修正）（2026-12-15）
+
+# 1201 习池之饮：问养鱼之法
+hd_nanfeng_yuchi_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+}
+
+# 1203 槎头鳊：禁渔充贡
+hd_nanfeng_jinyu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+}
+
+# 1205 木奴千头：劝民种橘
+hd_nanfeng_julin_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+	agricultural_tax_mult = 0.05
+}
+
+# 1205 木奴千头：课以橘税
+hd_nanfeng_jushui_modifier = {
+	icon = stewardship_mixed
+	agricultural_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+# 1211 耒阳私冶：设铁官
+hd_nanfeng_tieguan_modifier = {
+	icon = stewardship_mixed
+	mining_tax_mult = 0.15
+	popular_opinion_add = -5
+}
+
+# 1211 耒阳私冶：许铸纳税
+hd_nanfeng_sizhu_modifier = {
+	icon = county_modifier_control_mixed
+	mining_tax_mult = 0.05
+	monthly_control_change_when_below_baseline_add = -0.3
+}
+
+# 1217 镜湖之怨：推给属吏
+hd_nanfeng_jinghu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+# 1216 庐山杏林：请医入府（人物修正）
+hd_nanfeng_xinglin_modifier = {
+	icon = health_positive
+	health = 0.25
+}

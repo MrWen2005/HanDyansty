@@ -1,0 +1,62 @@
+﻿# 西南风味第三期：西南三道（2026-12-15）。只追加子 on_action，不动别人的 trigger / effect。
+# 开局设断；再断只挂在两个事件上（战争易主、民变起事），毁盟一项由 hd_nanfeng_meng_break_effect 直接调用。
+# 效果与概率见 common/scripted_effects/zz_hd_xinan_dao_effects.txt。
+
+# 开局：160、190、218 三个剧本灵关道为道梗（按 game_start_date 判断，其余开局什么也不做）
+on_game_start = {
+	on_actions = { hd_xinan_dao_game_start }
+}
+
+hd_xinan_dao_game_start = {
+	effect = { hd_xinan_dao_game_start_effect = yes }
+}
+
+# (1) 关键县因战争易主。root = 新持有者，scope:title = 易主的头衔
+on_title_gain = {
+	on_actions = { hd_xinan_dao_on_title_gain }
+}
+
+hd_xinan_dao_on_title_gain = {
+	trigger = {
+		scope:title = { tier = tier_county }
+		OR = {
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_holy_war
+			scope:transfer_type = flag:conquest_claim
+			scope:transfer_type = flag:conquest_populist
+		}
+	}
+	effect = {
+		scope:title = {
+			hd_xinan_dao_conquest_check_effect = { DAO = lingguan }
+			hd_xinan_dao_conquest_check_effect = { DAO = wuchi }
+			hd_xinan_dao_conquest_check_effect = { DAO = bonan }
+		}
+	}
+}
+
+# (2) 当地起义：民变（peasant_war、populist_war，mod 已覆盖这两个战争理由）开战时，看派系成员县里有没有关键县
+on_war_started = {
+	on_actions = { hd_xinan_dao_on_war_started }
+}
+
+hd_xinan_dao_on_war_started = {
+	trigger = {
+		exists = scope:war
+		scope:war = {
+			OR = {
+				using_cb = peasant_war
+				using_cb = populist_war
+			}
+		}
+	}
+	effect = {
+		scope:attacker.joined_faction ?= {
+			every_faction_county_member = {
+				hd_xinan_dao_revolt_check_effect = { DAO = lingguan }
+				hd_xinan_dao_revolt_check_effect = { DAO = wuchi }
+				hd_xinan_dao_revolt_check_effect = { DAO = bonan }
+			}
+		}
+	}
+}

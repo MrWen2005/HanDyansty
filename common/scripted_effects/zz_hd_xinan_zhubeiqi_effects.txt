@@ -1,0 +1,49 @@
+﻿# 西南风味第四期：滇国贮贝器（2026-12-15）。只在 22、89 两个剧本出大厅后生成一件（on_action 见 zz_hd_xinan_daxing_on_actions.txt）。
+# 受者：建宁郡守若是滇文化就给他，否则给建宁郡内持县的滇文化统治者（取其一）；没有就给滇池县 c_uuii_p_5329 的持有者。两剧本开局的建宁郡守都是益州文化，实际会落到滇池县持有者手里。
+# 外观见 zz_hd_fengwu_artifact_visuals.txt：图标自制，立体模型仍借原版香炉，不做新模型。
+hd_xinan_zhubeiqi_game_start_effect = {
+	if = {
+		limit = { title:d_jianning.holder ?= { is_alive = yes culture ?= culture:dian } }
+		title:d_jianning.holder = { save_scope_as = hd_xinan_zhubeiqi_owner }
+	}
+	else = {
+		title:d_jianning = {
+			random_de_jure_county = {
+				limit = {
+					holder ?= {
+						is_alive = yes
+						culture ?= culture:dian
+					}
+				}
+				holder = { save_scope_as = hd_xinan_zhubeiqi_owner }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_xinan_zhubeiqi_owner }
+			title:c_uuii_p_5329.holder ?= { is_alive = yes }
+		}
+		title:c_uuii_p_5329.holder = { save_scope_as = hd_xinan_zhubeiqi_owner }
+	}
+	if = {
+		limit = { exists = scope:hd_xinan_zhubeiqi_owner }
+		scope:hd_xinan_zhubeiqi_owner = {
+			create_artifact = {
+				name = hd_xinan_zhubeiqi_name
+				description = hd_xinan_zhubeiqi_desc
+				type = miscellaneous
+				template = hd_xinan_zhubeiqi_template
+				visuals = hd_dian_cowrie_artifact
+				modifier = hd_xinan_zhubeiqi_modifier
+				wealth = 40
+				quality = 40
+				save_scope_as = hd_xinan_zhubeiqi_artifact
+			}
+		}
+		debug_log = "HD_XINAN ZHUBEIQI GIVEN"
+	}
+	else = {
+		debug_log = "HD_XINAN ZHUBEIQI NO_OWNER"
+	}
+}

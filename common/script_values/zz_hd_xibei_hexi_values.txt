@@ -1,0 +1,58 @@
+﻿# 西北风味（河西与关陇）：数值（西北一，2026-12-15）
+
+# 不读作用域。司隶、豫州、兖州、冀州有多少县的持有人正在交战
+hd_xibei_zhongyuan_war_counties_value = {
+	value = 0
+	every_county_in_region = {
+		region = uuii_han_sili_region
+		limit = { holder ?= { is_at_war = yes } }
+		add = 1
+	}
+	every_county_in_region = {
+		region = uuii_han_yuzhou_region
+		limit = { holder ?= { is_at_war = yes } }
+		add = 1
+	}
+	every_county_in_region = {
+		region = uuii_han_yanzhou_region
+		limit = { holder ?= { is_at_war = yes } }
+		add = 1
+	}
+	every_county_in_region = {
+		region = uuii_han_jizhou_region
+		limit = { holder ?= { is_at_war = yes } }
+		add = 1
+	}
+}
+
+# Scope：县。筑候坞先取北面临边的县：冯翊为夏阳、韩城、徵城，北地为灵州、三水、朐衍
+hd_xibei_houwu_county_value = {
+	value = 1
+	if = {
+		limit = {
+			OR = {
+				this = title:c_uuii_p_967
+				this = title:c_uuii_p_969
+				this = title:c_uuii_p_981
+				this = title:c_uuii_p_2752
+				this = title:c_uuii_p_1429
+				this = title:c_uuii_p_1474
+			}
+		}
+		add = 10
+	}
+}
+
+# Scope：县。教作耧犁先取郡治，再取繁荣度高的县
+hd_xibei_louli_county_value = {
+	value = prosperity_level
+	if = {
+		limit = {
+			OR = {
+				this = title:c_uuii_p_5007
+				this = title:c_uuii_p_6855
+			}
+		}
+		add = 100
+	}
+}

@@ -7,12 +7,7 @@
 # on_game_start
 ############################################################
 hd_22_game_start_effect = {
-	# OE 整合带进来的 6 个重复人物：本 mod 那份才挂着 h_china 历史与 184 汉室家谱，OE 副本在 22 开局除去（计划 §3.5、复核必改 4）
-	hd_22_oe_dup_effect = yes
-	# 东汉早期宗教校正：县份（太平道、西域佛教等）与在世人物仪轨（/mnt/project-files/东汉早期宗教调研/）
-	hd_eh_religion_effect = yes
-	# 22 年乌桓未内附、南匈奴未入塞：塞内这 31 县由新朝太守持有，改经学
-	hd_eh_22_frontier_effect = yes
+	# OE 重复人物（计划 §3.5、复核必改 4）已在 history 合并或写卒日，开局不再除名（2026-12-15 删 hd_22_oe_dup_effect：仅剩的朱浮一行 OE=KEEP，会杀掉正本）
 	# 历史里没有可安全写政体的 3 个外围首领，在这里补设（计划 5.5）
 	hd_22_gov_fix_effect = yes
 	# 天意青睐"每月主动开战"要求讨董链已结束（184 专用变量），同 304、370、531。
@@ -42,32 +37,6 @@ hd_22_game_start_effect = {
 	# 国号放在大厅前（「各剧本国号修复计划」的通用写法），after_lobby 再调一次保底
 	hd_22_realm_display_effect = yes
 	debug_log = "HD_22 STAGE GAME_START"
-}
-
-# OE 副本：在世子女先改挂到本 mod 那份（只有王莽之女王捷 22 年在世），再静默除去。都只在 22 开局生效
-hd_22_oe_dup_one_effect = {
-	character:$OE$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				character:$KEEP$ ?= { is_alive = yes }
-			}
-			every_child = {
-				limit = { is_alive = yes }
-				if = {
-					limit = { NOT = { father ?= character:$KEEP$ } }
-					set_father = character:$KEEP$
-				}
-			}
-			death = { death_reason = death_vanished }
-			debug_log = "HD_22 OE_DUP_REMOVED $OE$"
-		}
-	}
-}
-hd_22_oe_dup_effect = {
-	hd_22_oe_dup_one_effect = { OE = nanyang_lai_005 KEEP = lai_she }           # 来歙
-	hd_22_oe_dup_one_effect = { OE = zhu_fu_2 KEEP = zhu_fu_2 }           # 朱浮
 }
 
 hd_22_gov_fix_one_effect = {
@@ -251,7 +220,6 @@ hd_22_realm_display_effect = {
 ############################################################
 hd_22_after_lobby_effect = {
 	hd_22_capitals_effect = yes
-	hd_22_courtiers_effect = yes
 	hd_22_heir_effect = yes
 	hd_22_era_effect = yes
 	hd_22_realm_display_effect = yes
@@ -286,78 +254,6 @@ hd_22_capitals_effect = {
 	hd_22_capital_effect = { WHO = wang_chang_3 COUNTY = c_uuii_p_1805 }      # 编
 	hd_22_capital_effect = { WHO = fan_chong COUNTY = c_uuii_p_352 }          # 无盐
 	hd_22_capital_effect = { WHO = gong_sun_shu COUNTY = c_uuii_p_3269 }      # 临邛
-}
-
-# 无地的史实人物进宫廷（计划 6.2；严尤、陈茂按复核建议 3 入甄阜宫廷）
-hd_22_courtier_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				character:$COURT$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$COURT$ }
-			}
-			character:$COURT$ = { add_courtier = character:$WHO$ }
-		}
-	}
-}
-hd_22_courtiers_effect = {
-	# 常安：新朝将相、王莽诸子
-	hd_22_courtier_effect = { WHO = wang_yi_4 COURT = wang_mang }             # 王邑 大司空
-	hd_22_courtier_effect = { WHO = wang_xun_2 COURT = wang_mang }            # 王寻 司徒
-	hd_22_courtier_effect = { WHO = liu_xin_2 COURT = wang_mang }             # 刘歆 国师
-	hd_22_courtier_effect = { WHO = wang_she_2 COURT = wang_mang }            # 王涉 卫将军
-	hd_22_courtier_effect = { WHO = dong_zhong COURT = wang_mang }            # 董忠 大司马
-	hd_22_courtier_effect = { WHO = kong_ren COURT = wang_mang }              # 孔仁
-	hd_22_courtier_effect = { WHO = hd_22_wang_kuang_xin COURT = wang_mang }  # 王匡（新）
-	hd_22_courtier_effect = { WHO = hd_22_wang_xing_xin COURT = wang_mang }   # 王兴（新）
-	# 宛：前队大夫甄阜
-	hd_22_courtier_effect = { WHO = liang_qiu_ci COURT = zhen_fu }            # 梁丘赐 属正
-	hd_22_courtier_effect = { WHO = yan_you COURT = zhen_fu }                 # 严尤 纳言大将军
-	hd_22_courtier_effect = { WHO = chen_mao COURT = zhen_fu }                # 陈茂 秩宗大将军
-	# 舂陵兵
-	hd_22_courtier_effect = { WHO = hd_22_li_tong COURT = liu_yan }           # 李通
-	hd_22_courtier_effect = { WHO = li_yi_3 COURT = liu_yan }                 # 李轶
-	hd_22_courtier_effect = { WHO = peifengyi_liu_014 COURT = liu_yan }      # 刘嘉
-	hd_22_courtier_effect = { WHO = peifengyi_liu_013 COURT = liu_yan }      # 刘祉
-	hd_22_courtier_effect = { WHO = liu_ci_2 COURT = liu_yan }                # 刘赐
-	hd_22_courtier_effect = { WHO = zhu_you COURT = liu_yan }                 # 朱祐
-	# 新市兵
-	hd_22_courtier_effect = { WHO = hd_22_wang_feng COURT = hd_22_wang_kuang } # 王凤
-	hd_22_courtier_effect = { WHO = zhu_wei COURT = hd_22_wang_kuang }        # 朱鲔
-	hd_22_courtier_effect = { WHO = ma_wu COURT = hd_22_wang_kuang }          # 马武
-	# 平林兵
-	hd_22_courtier_effect = { WHO = liao_zhan COURT = hd_22_chen_mu }         # 廖湛
-	hd_22_courtier_effect = { WHO = WJ_history_gengshi COURT = hd_22_chen_mu } # 刘玄 安集掾
-	# 下江兵
-	hd_22_courtier_effect = { WHO = cheng_dan COURT = wang_chang_3 }          # 成丹
-	hd_22_courtier_effect = { WHO = zhang_ang COURT = wang_chang_3 }          # 张卬
-	# 赤眉
-	hd_22_courtier_effect = { WHO = pang_an COURT = fan_chong }               # 逄安
-	hd_22_courtier_effect = { WHO = xie_lu COURT = fan_chong }                # 谢禄
-	hd_22_courtier_effect = { WHO = yang_yin COURT = fan_chong }              # 杨音
-	hd_22_courtier_effect = { WHO = liu_pen_zi COURT = fan_chong }            # 刘盆子
-	# 日后群雄：留在原籍，作所在郡守的廷臣（计划 6.2）
-	hd_22_courtier_effect = { WHO = hd_22_wei_xiao COURT = hd_22_gov_tianshui }   # 隗嚣（天水成纪）
-	hd_22_courtier_effect = { WHO = hd_22_wei_cui COURT = hd_22_gov_tianshui }    # 隗崔
-	hd_22_courtier_effect = { WHO = hd_22_wei_yi COURT = hd_22_gov_tianshui }     # 隗义
-	hd_22_courtier_effect = { WHO = wang_lang_2 COURT = hd_22_gov_zhaoguo }       # 王郎（邯郸）
-	hd_22_courtier_effect = { WHO = liu_yang_3 COURT = hd_22_gov_changshan }      # 刘扬（真定）
-	hd_22_courtier_effect = { WHO = lu_fang COURT = hd_22_gov_anding }            # 卢芳（安定三水）
-	hd_22_courtier_effect = { WHO = hd_22_liu_yong COURT = hd_22_gov_liangguo }   # 刘永（睢阳）
-	hd_22_courtier_effect = { WHO = hd_22_dou_rong COURT = wang_mang }           # 窦融（强弩将军司马）
-	hd_22_courtier_effect = { WHO = peng_chong COURT = wang_mang }               # 彭宠（大司空士）
-	# 云台诸将中新建的 9 人：放在史实所在之处（刘秀成长事件链计划复核建议 7）
-	hd_22_courtier_effect = { WHO = hd_22_kou_xun COURT = geng_kuang }          # 寇恂（上谷功曹）
-	hd_22_courtier_effect = { WHO = hd_22_jing_dan COURT = geng_kuang }         # 景丹（上谷长史）
-	hd_22_courtier_effect = { WHO = hd_22_cen_peng COURT = zhen_fu }            # 岑彭（棘阳长）
-	hd_22_courtier_effect = { WHO = hd_22_ji_zun COURT = hd_22_gov_yinchuan }   # 祭遵（颍阳）
-	hd_22_courtier_effect = { WHO = hd_22_wang_ba COURT = hd_22_gov_yinchuan }  # 王霸（颍阳）
-	hd_22_courtier_effect = { WHO = hd_22_yao_qi COURT = hd_22_gov_yinchuan }   # 铫期（郏）
-	hd_22_courtier_effect = { WHO = hd_22_jian_tan COURT = hd_22_gov_yinchuan } # 坚镡（襄城）
-	hd_22_courtier_effect = { WHO = hd_22_pi_tong COURT = hd_22_gov_julu }      # 邳彤（和成，下曲阳）
-	hd_22_courtier_effect = { WHO = hd_22_liu_long COURT = liu_yan }            # 刘隆（南阳宗室）
 }
 
 # 储君：王莽立王匡（新）。太子王临已于地皇二年死

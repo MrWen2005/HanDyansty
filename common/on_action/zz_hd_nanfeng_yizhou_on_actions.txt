@@ -1,0 +1,10 @@
+﻿# 南方风味第四期：夷洲引子（2026-12-15）。只追加子 on_action
+yearly_playable_pulse = { on_actions = { hd_nanfeng_yizhou_yearly } }
+
+hd_nanfeng_yizhou_yearly = {
+	trigger = { hd_nanfeng_yizhou_hint_trigger = yes }
+	random_events = {
+		chance_to_happen = 15
+		100 = hd_nanfeng.4201
+	}
+}

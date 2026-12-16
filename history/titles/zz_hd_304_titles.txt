@@ -37,8 +37,8 @@ k_uuii_yanzhou = { 304.11.20 = { holder = si_ma_zhong liege = h_china government
 k_uuii_yuzhou = { 304.11.20 = { holder = si_ma_xiao liege = h_china government = celestial_government } } # 豫州
 
 ######## 郡 ########
-d_BAL_buyeo = { 304.11.20 = { holder = hd_304_chief_BAL_buyeo liege = 0 government = herder_government } }
-d_fuyu = { 304.11.20 = { holder = hd_304_chief_fuyu liege = 0 government = celestial_government } } # 西扶余
+d_BAL_buyeo = { 304.11.20 = { holder = hd_304_jie_yi_luo liege = k_balhae government = feudal_government } } # 扶余
+d_fuyu = { 304.11.20 = { holder = hd_304_chief_fuyu liege = k_balhae government = feudal_government } } # 西扶余
 d_cheshihouguo = { 304.11.20 = { holder = hd_304_chief_cheshihouguo liege = 0 government = nomad_government } } # 车师后国
 d_heishui = { 304.11.20 = { holder = hd_304_chief_heishui liege = 0 government = nomad_government } } # 黑水
 d_kara_khoja = { 304.11.20 = { holder = hd_304_gov_kara_khoja liege = k_uuii_liangzhou government = celestial_government } }
@@ -199,7 +199,7 @@ d_mahan_mahan = { 304.11.20 = { holder = hd_304_chief_mahan_mahan liege = 0 gove
 d_fuling = { 304.11.20 = { holder = hd_304_gov_fuling liege = k_uuii_ningzhou government = celestial_government } } # 涪陵
 d_jianning = { 304.11.20 = { holder = li_yi_16 liege = k_uuii_ningzhou government = celestial_government } } # 建宁
 d_yelang = { 304.11.20 = { holder = hd_304_gov_yelang liege = k_uuii_ningzhou government = celestial_government } } # 夜郎
-d_yongchang = { 304.11.20 = { holder = hd_304_gov_yongchang liege = k_uuii_ningzhou government = celestial_government } }
+d_yongchang = { 304.11.20 = { holder = lv_shao_yongchang liege = k_uuii_ningzhou government = celestial_government } }
 d_yuexi_ningzhou = { 304.11.20 = { holder = hd_304_gov_yuexi_ningzhou liege = k_uuii_ningzhou government = celestial_government } } # 越嶲
 d_yunnan = { 304.11.20 = { holder = hd_304_gov_yunnan liege = k_uuii_ningzhou government = celestial_government } } # 云南
 d_zangke = { 304.11.20 = { holder = hd_304_gov_zangke liege = k_uuii_ningzhou government = celestial_government } }
@@ -339,10 +339,10 @@ d_xiabeidi = { 304.11.20 = { holder = hd_304_gov_xiabeidi liege = k_yongzhou gov
 d_xinping = { 304.11.20 = { holder = hd_304_gov_xinping liege = k_yongzhou government = celestial_government } } # 新平
 
 ######## 县 ########
-c_BAL_changchun = { 304.11.20 = { holder = hd_304_chief_BAL_buyeo liege = d_BAL_buyeo } }
-c_BAL_xinzhou = { 304.11.20 = { holder = hd_304_chief_BAL_buyeo liege = d_BAL_buyeo } }
-c_uuii_p_3844 = { 304.11.20 = { holder = hd_304_chief_BAL_buyeo liege = d_BAL_buyeo } } # 尔绵
-c_uuii_p_4429 = { 304.11.20 = { holder = hd_304_chief_BAL_buyeo liege = d_BAL_buyeo } } # 辽泽
+c_BAL_changchun = { 304.11.20 = { holder = hd_304_jie_yi_luo liege = d_BAL_buyeo government = feudal_government } }
+c_BAL_xinzhou = { 304.11.20 = { holder = hd_304_jie_yi_luo liege = d_BAL_buyeo government = feudal_government } }
+c_uuii_p_3844 = { 304.11.20 = { holder = hd_304_jie_yi_luo liege = d_BAL_buyeo government = feudal_government } } # 尔绵
+c_uuii_p_4429 = { 304.11.20 = { holder = hd_304_jie_yi_luo liege = d_BAL_buyeo government = feudal_government } } # 辽泽
 c_BAL_delizhen = { 304.11.20 = { holder = hd_304_chief_BAL_cheolli liege = d_BAL_cheolli } }
 c_BAL_dongju = { 304.11.20 = { holder = hd_304_chief_BAL_cheolli liege = d_BAL_cheolli } }
 c_BAL_yeongju = { 304.11.20 = { holder = hd_304_chief_BAL_cheolli liege = d_BAL_cheolli } }
@@ -789,10 +789,10 @@ c_dafei = { 304.11.20 = { holder = hd_304_chief_fusi liege = d_fusi } } # 大非
 c_fuqi = { 304.11.20 = { holder = hd_304_chief_fusi liege = d_fusi } }
 c_fusi = { 304.11.20 = { holder = hd_304_chief_fusi liege = d_fusi } } # 伏俟
 c_tianjun = { 304.11.20 = { holder = hd_304_chief_fusi liege = d_fusi } } # 天峻
-c_BAL_yizhou = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu } }
-c_LIAO_changchun = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu } }
-c_LIAO_horqinan = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu } }
-c_uuii_p_3837 = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu } } # 幺伏
+c_BAL_yizhou = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu government = feudal_government } }
+c_LIAO_changchun = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu government = feudal_government } }
+c_LIAO_horqinan = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu government = feudal_government } }
+c_uuii_p_3837 = { 304.11.20 = { holder = hd_304_chief_fuyu liege = d_fuyu government = feudal_government } } # 幺伏
 c_BAL_east_amnok = { 304.11.20 = { holder = korean_go_goguryeo_18 liege = d_gaojuli } }
 c_BAL_east_hyeondeok = { 304.11.20 = { holder = korean_go_goguryeo_18 liege = d_gaojuli } }
 c_BAL_east_jangryeong = { 304.11.20 = { holder = korean_go_goguryeo_18 liege = d_gaojuli } }
@@ -2111,10 +2111,10 @@ c_uuii_p_1932 = { 304.11.20 = { holder = hd_304_gov_yiyang liege = d_yiyang } } 
 c_uuii_p_1934 = { 304.11.20 = { holder = hd_304_gov_yiyang liege = d_yiyang } } # 戈阳
 c_uuii_p_1943 = { 304.11.20 = { holder = hd_304_gov_yiyang liege = d_yiyang } } # 期思
 c_uuii_p_1944 = { 304.11.20 = { holder = hd_304_gov_yiyang liege = d_yiyang } } # 西阳
-c_uuii_p_5333 = { 304.11.20 = { holder = hd_304_gov_yongchang liege = d_yongchang } } # 楪榆
-c_uuii_p_5336 = { 304.11.20 = { holder = hd_304_gov_yongchang liege = d_yongchang } } # 邪龙
-c_uuii_p_5942 = { 304.11.20 = { holder = hd_304_gov_yongchang liege = d_yongchang } } # 遂久
-c_uuii_p_6162 = { 304.11.20 = { holder = hd_304_gov_yongchang liege = d_yongchang } } # 比苏
+c_uuii_p_5333 = { 304.11.20 = { holder = lv_shao_yongchang liege = d_yongchang } } # 楪榆
+c_uuii_p_5336 = { 304.11.20 = { holder = lv_shao_yongchang liege = d_yongchang } } # 邪龙
+c_uuii_p_5942 = { 304.11.20 = { holder = lv_shao_yongchang liege = d_yongchang } } # 遂久
+c_uuii_p_6162 = { 304.11.20 = { holder = lv_shao_yongchang liege = d_yongchang } } # 比苏
 c_uuii_p_2553 = { 304.11.20 = { holder = hd_304_gov_youbeiping liege = d_youbeiping } } # 无终
 c_uuii_p_2567 = { 304.11.20 = { holder = hd_304_gov_youbeiping liege = d_youbeiping } } # 土垠
 c_uuii_p_2569 = { 304.11.20 = { holder = hd_304_gov_youbeiping liege = d_youbeiping } } # 纍
@@ -2453,4 +2453,4 @@ c_nf_jiyang_cai = { 304.11.20 = { holder = chenliu_cai_009 liege = h_china gover
 c_nf_longkang_huan = { 304.11.20 = { holder = longkang_huan_016 liege = h_china government = celestial_government succession_laws = { noble_family_succession_law } } } # 龙亢桓氏 桓彝
 d_hd_chai_jin_camp = { 304.11.20 = { holder = 0 } }
 d_luoyang = { 304.11.20 = { holder = 0 } }
-k_balhae = { 304.11.20 = { holder = 0 } }
+k_balhae = { 304.11.20 = { holder = hd_304_jie_yi_luo liege = 0 government = feudal_government } } # 夫余：依罗（太康七年复国）

@@ -131,6 +131,10 @@ for p in people:
         H.append('\t%s = { death = yes }' % p['death'])
     H.append('}')
 write(P('history', 'characters', 'zz_hd_ff_characters.txt'), LF.join(H) + LF)
+# 2026-12-15：套回手工改动覆盖表（开局脚本搬入 history 的文化、礼制、雇主、卒日等），见 tools/hd_history_overlay
+sys.path.insert(0, P('tools', 'hd_history_overlay'))
+import history_overlay
+history_overlay.apply_file(P('history', 'characters', 'zz_hd_ff_characters.txt'), 'history/characters/zz_hd_ff_characters.txt')
 
 # ---------- 王朝 / 家族 ----------
 D = ['# 阵营表新增人物所需新姓王朝（2026-12-06 hd_ff）']

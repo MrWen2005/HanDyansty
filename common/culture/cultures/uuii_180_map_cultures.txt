@@ -38,7 +38,7 @@ banshun = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_forest_wardens
+		tradition_music_theory
 		tradition_hill_dwellers
 		tradition_warrior_culture
 	}
@@ -94,9 +94,10 @@ cheshi = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：庐帐而居，逐水草，颇知田作
 		tradition_caravaneers
 		tradition_dryland_dwellers
-		tradition_city_keepers
+		tradition_pastoralists
 	}
 
 	name_list = name_list_tocharian
@@ -122,7 +123,7 @@ daner = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_seafaring
+		tradition_hereditary_hierarchy
 		tradition_fishermen
 		tradition_jungle_dwellers
 	}
@@ -152,7 +153,7 @@ dian = {
 	traditions = {
 		tradition_hill_dwellers
 		tradition_agrarian
-		tradition_religion_blending
+		tradition_metal_craftsmanship
 	}
 
 	name_list = name_list_wj_preserved_regional
@@ -206,7 +207,7 @@ jiangxia_man = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_forest_wardens
+		tradition_wetlanders
 		tradition_hill_dwellers
 		tradition_warrior_culture
 	}
@@ -234,7 +235,7 @@ luoyue = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_seafaring
+		tradition_agrarian
 		tradition_fishermen
 		tradition_jungle_dwellers
 	}
@@ -290,7 +291,7 @@ jiuzhenyue = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_seafaring
+		tradition_hunters
 		tradition_fishermen
 		tradition_jungle_dwellers
 	}
@@ -346,9 +347,10 @@ kangju = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：半牧半商，控弦者众
 		tradition_caravaneers
-		tradition_dryland_dwellers
-		tradition_city_keepers
+		tradition_pastoralists
+		tradition_hit_and_run
 	}
 
 	name_list = name_list_sogdian
@@ -374,9 +376,10 @@ khotan = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：佛教城镇，岁岁行像
 		tradition_caravaneers
 		tradition_dryland_dwellers
-		tradition_city_keepers
+		tradition_hd_xibei_xingxiang
 	}
 
 	name_list = name_list_sogdian
@@ -402,9 +405,11 @@ kucha = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：能铸冶，善管弦
 		tradition_caravaneers
-		tradition_dryland_dwellers
 		tradition_city_keepers
+		tradition_metal_craftsmanship
+		tradition_music_theory
 	}
 
 	name_list = name_list_tocharian
@@ -431,8 +436,8 @@ kunming = {
 
 	traditions = {
 		tradition_hill_dwellers
-		tradition_agrarian
-		tradition_religion_blending
+		tradition_pastoralists
+		tradition_hit_and_run
 	}
 
 	name_list = name_list_wj_preserved_regional
@@ -486,9 +491,10 @@ lushuihu = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_horse_breeder
+		# HD 2026-12-15 西北风味：诸胡杂处山谷
 		tradition_pastoralists
-		tradition_steppe_tolerance
+		tradition_mountain_homes
+		tradition_culture_blending
 	}
 
 	name_list = name_list_xiongnu
@@ -543,7 +549,7 @@ nanyue = {
 
 	traditions = {
 		tradition_seafaring
-		tradition_fishermen
+		tradition_maritime_mercantilism
 		tradition_jungle_dwellers
 	}
 
@@ -656,7 +662,7 @@ qiongdu = {
 	traditions = {
 		tradition_hill_dwellers
 		tradition_agrarian
-		tradition_religion_blending
+		tradition_music_theory
 	}
 
 	name_list = name_list_wj_preserved_regional
@@ -739,8 +745,8 @@ ranpang = {
 
 	traditions = {
 		tradition_hill_dwellers
-		tradition_agrarian
-		tradition_religion_blending
+		tradition_pastoralists
+		tradition_castle_keepers
 	}
 
 	name_list = name_list_wj_preserved_regional
@@ -766,9 +772,11 @@ ruoqiang = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：山有铁，自作兵，当南道
 		tradition_mountaineers
 		tradition_pastoralists
 		tradition_caravaneers
+		tradition_metal_craftsmanship
 	}
 
 	name_list = name_list_qiang
@@ -878,8 +886,8 @@ shanyue = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_seafaring
-		tradition_fishermen
+		tradition_forest_fighters
+		tradition_metal_craftsmanship
 		tradition_jungle_dwellers
 	}
 
@@ -906,9 +914,10 @@ shaodang = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：居河曲大小榆谷，诸种解仇交质
 		tradition_mountaineers
 		tradition_pastoralists
-		tradition_caravaneers
+		tradition_hd_xibei_jiechou
 	}
 
 	name_list = name_list_qiang
@@ -990,9 +999,10 @@ weixu = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：与焉耆共一海子，有鱼盐蒲苇之利
 		tradition_caravaneers
-		tradition_dryland_dwellers
 		tradition_city_keepers
+		tradition_fishermen
 	}
 
 	name_list = name_list_tocharian
@@ -1018,8 +1028,8 @@ wuhu = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_seafaring
-		tradition_fishermen
+		tradition_metal_craftsmanship
+		tradition_eye_for_an_eye
 		tradition_jungle_dwellers
 	}
 
@@ -1048,7 +1058,7 @@ wuling = {
 	traditions = {
 		tradition_forest_wardens
 		tradition_hill_dwellers
-		tradition_warrior_culture
+		tradition_artisans
 	}
 
 	name_list = name_list_wj_preserved_regional
@@ -1074,9 +1084,10 @@ wusun = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：随畜逐水草，多马，不田作
 		tradition_caravaneers
-		tradition_dryland_dwellers
-		tradition_city_keepers
+		tradition_horse_breeder
+		tradition_pastoralists
 	}
 
 	name_list = name_list_sogdian
@@ -1102,9 +1113,10 @@ xianling = {
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_mountaineers
+		# HD 2026-12-15 西北风味：逐水草于青海湖滨，来去无常，诸种解仇交质
 		tradition_pastoralists
-		tradition_caravaneers
+		tradition_hit_and_run
+		tradition_hd_xibei_jiechou
 	}
 
 	name_list = name_list_qiang
@@ -1235,16 +1247,17 @@ ye = {
 	color = { 64 127 70 }
 
 	name_order_convention = dynasty_always_first
-	ethos = ethos_bellicose
+	ethos = ethos_communal
 	heritage = heritage_goguryeo
 	language = language_korean
 	martial_custom = martial_custom_male_only
 	head_determination = head_determination_domain
 
 	traditions = {
-		tradition_castle_keepers
+		# HD 2026-12-15：其俗重山川，同姓不婚、多忌讳，出果下马
+		tradition_sacred_mountains
 		tradition_horse_breeder
-		tradition_warriors_by_merit
+		tradition_legalistic
 	}
 
 	name_list = name_list_korean
@@ -1272,7 +1285,7 @@ yelang = {
 	traditions = {
 		tradition_hill_dwellers
 		tradition_agrarian
-		tradition_religion_blending
+		tradition_mystical_ancestors
 	}
 
 	name_list = name_list_wj_preserved_regional
@@ -1298,9 +1311,10 @@ zhongqiang = {
 	head_determination = head_determination_domain
 
 	traditions = {
+		# HD 2026-12-15 西北风味：陇西强种，胜兵最多
 		tradition_mountaineers
 		tradition_pastoralists
-		tradition_caravaneers
+		tradition_warrior_culture
 	}
 
 	name_list = name_list_qiang
@@ -1355,7 +1369,7 @@ zhuyai = {
 
 	traditions = {
 		tradition_seafaring
-		tradition_fishermen
+		tradition_artisans
 		tradition_jungle_dwellers
 	}
 
@@ -1383,8 +1397,8 @@ zuodu = {
 
 	traditions = {
 		tradition_hill_dwellers
-		tradition_agrarian
-		tradition_religion_blending
+		tradition_pastoralists
+		tradition_caravaneers
 	}
 
 	name_list = name_list_wj_preserved_regional

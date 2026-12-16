@@ -16,7 +16,7 @@ k_uuii_yizhou = { 253.3.1 = { holder = liu_chan liege = 0 government = celestial
 k_uuii_liangzhou = { 253.3.1 = { holder = taiyuan_guo_003 liege = h_china government = celestial_government } 253.3.2 = { holder = 0 liege = h_china government = celestial_government } } # 凉州
 k_uuii_bingzhou = { 253.3.1 = { holder = cao_fang liege = h_china government = celestial_government } 253.3.2 = { holder = 0 liege = h_china government = celestial_government } } # 并州
 k_balhae = { 253.3.1 = { holder = 0 } 253.3.2 = { holder = 0 } }
-k_uuii_goguryeo_region = { 253.3.1 = { holder = 0 } 253.3.2 = { holder = 0 } } # 高句丽
+k_uuii_goguryeo_region = { 253.3.1 = { holder = korean_go_goguryeo_25 liege = 0 government = feudal_government } } # 高句丽：中川王然弗（248—270 在位），263 剧本沿用，263.9.21 撤销
 k_uuii_sili = { 253.3.1 = { holder = cao_fang liege = h_china government = celestial_government } 253.3.2 = { holder = 0 liege = h_china government = celestial_government } } # 司隶
 k_uuii_jingzhou = { 253.3.1 = { holder = sun_liang liege = 0 government = celestial_government } 253.3.2 = { holder = 0 liege = 0 government = celestial_government } } # 荆州
 k_uuii_yangzhou = { 253.3.1 = { holder = sun_liang liege = 0 government = celestial_government } 253.3.2 = { holder = 0 liege = 0 government = celestial_government } } # 扬州
@@ -65,7 +65,7 @@ d_xuegan = { 253.3.1 = { holder = cao_fang liege = h_china government = celestia
 d_yanmen_youzhou = { 253.3.1 = { holder = cao_fang liege = k_uuii_bingzhou government = celestial_government } 253.3.2 = { holder = 0 liege = k_uuii_bingzhou government = celestial_government } } # 雁门
 d_yunzhong = { 253.3.1 = { holder = cao_fang liege = h_china government = celestial_government } 253.3.2 = { holder = 0 liege = 0 government = tribal_government } } # 云中
 d_zhaoxing = { 253.3.1 = { holder = cao_fang liege = h_china government = celestial_government } 253.3.2 = { holder = 0 liege = k_uuii_bingzhou } } # 赵兴
-d_gaojuli = { 253.3.1 = { holder = cao_fang liege = h_china government = celestial_government } 253.3.2 = { holder = 0 liege = 0 government = feudal_government } } # 高句丽
+d_gaojuli = { 253.3.1 = { holder = korean_go_goguryeo_25 liege = k_uuii_goguryeo_region government = feudal_government } } # 高句丽
 d_cangwu = { 253.3.1 = { holder = sun_liang liege = k_uuii_jiaozhou government = celestial_government } 253.3.2 = { holder = 0 liege = k_uuii_jiaozhou } } # 苍梧
 d_cangwu_xiangzhou = { 253.3.1 = { holder = sun_liang liege = k_uuii_jiaozhou government = celestial_government } 253.3.2 = { holder = 0 liege = k_uuii_jiaozhou } } # 临贺
 d_dianbian = { 253.3.1 = { holder = sun_liang liege = k_uuii_jiaozhou government = celestial_government } 253.3.2 = { holder = 0 liege = k_uuii_jiaozhou } } # 奠边
@@ -719,7 +719,16 @@ c_dafei = { 253.3.1 = { holder = cao_fang liege = d_fusi } 253.3.2 = { holder = 
 c_fuqi = { 253.3.1 = { holder = cao_fang liege = d_fusi } 253.3.2 = { holder = hd184_independent_d_fusi liege = d_fusi } }
 c_fusi = { 253.3.1 = { holder = cao_fang liege = d_fusi } 253.3.2 = { holder = hd184_independent_d_fusi liege = d_fusi } } # 伏俟
 c_tianjun = { 253.3.1 = { holder = cao_fang liege = d_fusi } 253.3.2 = { holder = hd184_independent_d_fusi liege = d_fusi } } # 天峻
-c_uuii_p_3483 = { 253.3.1 = { holder = cao_fang liege = d_gaojuli } 253.3.2 = { liege = d_xuantu } } # 高句骊
+c_uuii_p_3483 = { 253.3.1 = { holder = korean_go_goguryeo_25 liege = d_gaojuli government = feudal_government } } # 高句骊
+c_uuii_p_3883 = { 253.3.1 = { holder = korean_go_goguryeo_25 liege = d_gaojuli government = feudal_government } } # 国内城
+c_uuii_p_3870 = { 253.3.1 = { liege = d_gaojuli } }
+c_uuii_p_3877 = { 253.3.1 = { liege = d_gaojuli } }
+c_uuii_p_3448 = { 253.3.1 = { liege = d_gaojuli } }
+c_BAL_east_amnok = { 253.3.1 = { liege = d_gaojuli } }
+c_BAL_fengzhou = { 253.3.1 = { liege = d_gaojuli } }
+c_BAL_east_jangryeong = { 253.3.1 = { liege = d_gaojuli } }
+c_BAL_west_hyeondeok = { 253.3.1 = { liege = d_gaojuli } }
+c_BAL_east_hyeondeok = { 253.3.1 = { liege = d_gaojuli } }
 c_uuii_p_5163 = { 253.3.1 = { holder = sun_liang liege = d_gaoliang } 253.3.2 = { liege = d_gaoliang } } # 罗水
 c_uuii_p_5167 = { 253.3.1 = { holder = sun_liang liege = d_gaoliang } 253.3.2 = { liege = d_gaoliang } } # 高凉
 c_uuii_p_5186 = { 253.3.1 = { holder = sun_liang liege = d_gaoliang } 253.3.2 = { liege = d_gaoliang } } # 吴川

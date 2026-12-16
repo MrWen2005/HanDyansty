@@ -84,13 +84,16 @@ hd_304_zhang_fu = {
 
 
 
-# d_BAL_buyeo首领（虚构）
-hd_304_chief_BAL_buyeo = {
-	name = "hdvm_81EA_52D7"
-	culture = xianbei
-	rite = xianbei_polytheism
-	276.9.3 = { birth = yes }
-	345.7.19 = { death = yes }
+# 夫余王依罗，依虑之子。太康六年（285）慕容廆破夫余，依虑自杀，子弟走保沃沮；次年何龛遣贾沈送依罗复国（《晋书·四夷传》）。
+# 生卒史无明文，自拟；卒年取 346 慕容皝再破夫余之前。解氏家族同 160 剧本夫台。
+hd_304_jie_yi_luo = {
+	name = "Yiluo_4F9D_7F57" # 依罗
+	dynasty_house = buyeo_hae
+	culture = fuyu
+	rite = yemaek_shamanism
+	trait = historical_character
+	260.1.1 = { birth = yes }
+	325.1.1 = { death = yes }
 }
 
 # 肃慎首领（虚构）
@@ -293,8 +296,8 @@ hd_304_chief_fusi = {
 # 西扶余首领（虚构）
 hd_304_chief_fuyu = {
 	name = "hdvm_6DF9"
-	culture = wuhuan
-	rite = xianbei_polytheism
+	culture = fuyu
+	rite = yemaek_shamanism
 	270.5.5 = { birth = yes }
 	335.11.25 = { death = yes }
 }
@@ -330,7 +333,7 @@ hd_304_chief_gobi_shatuoguo = {
 hd_304_chief_golong = {
 	name = "heji"
 	dynasty = hd184_independent_dynasty_d_golong
-	culture = tangut
+	culture = shaodang
 	rite = xirongfangling
 	262.12.6 = { birth = yes }
 	332.12.24 = { death = yes }
@@ -950,7 +953,7 @@ hd_304_gov_dongyang = {
 # 冥泽郡守（虚构）
 hd_304_gov_dunhuang = {
 	name = "weng1"
-	culture = jieren
+	culture = liangzhou
 	rite = jingxue
 	270.11.8 = { birth = yes }
 	326.10.7 = { death = yes }
@@ -959,7 +962,7 @@ hd_304_gov_dunhuang = {
 # 敦煌郡守（虚构）
 hd_304_gov_dunhuang_hexi = {
 	name = "kuang1"
-	culture = jieren
+	culture = liangzhou
 	rite = jingxue
 	261.1.8 = { birth = yes }
 	327.2.6 = { death = yes }
@@ -1364,8 +1367,8 @@ hd_304_gov_jingling = {
 # 酒泉郡守（虚构）
 hd_304_gov_jiuquan = {
 	name = "hdvm_832B"
-	culture = xianbei
-	rite = xianbei_polytheism
+	culture = liangzhou
+	rite = jingxue
 	255.2.2 = { birth = yes }
 	313.6.4 = { death = yes }
 }
@@ -1400,7 +1403,7 @@ hd_304_gov_julu = {
 # 郡守（虚构）
 hd_304_gov_kara_khoja = {
 	name = "hdvm_7EE5"
-	culture = pulei
+	culture = cheshi
 	rite = mahayana
 	257.9.27 = { birth = yes }
 	315.7.5 = { death = yes }
@@ -2387,15 +2390,6 @@ hd_304_gov_yiyang = {
 	336.6.8 = { death = yes }
 }
 
-# 郡守（虚构）
-hd_304_gov_yongchang = {
-	name = "qian3"
-	culture = kunming
-	rite = wugui
-	260.5.2 = { birth = yes }
-	335.5.8 = { death = yes }
-}
-
 # 右北平郡守（虚构）
 hd_304_gov_youbeiping = {
 	name = "nanming35"
@@ -2480,8 +2474,8 @@ hd_304_gov_zangke = {
 # 张掖郡守（虚构）
 hd_304_gov_zhangye = {
 	name = "han2"
-	culture = xianbei
-	rite = xianbei_polytheism
+	culture = liangzhou
+	rite = jingxue
 	274.9.14 = { birth = yes }
 	342.10.25 = { death = yes }
 }

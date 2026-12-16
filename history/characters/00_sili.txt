@@ -14,6 +14,7 @@ henan_zhong_001 = {#种暠 汉司徒（161）
 	103.1.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	163.4.2={
 		death=yes
 	}
@@ -258,6 +259,7 @@ yang_bing={#杨秉，字叔节
 	92.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	165.6.18={
 		death=yes #八年薨，时年七十四
 	}
@@ -6506,7 +6508,7 @@ jingzhao_wang_001 = { #王遵字子春 后汉向义侯、河南尹
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "Zun_9075"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = "hd_han_state"
 	#birth and death dates unknown
 	1.1.1 = { birth = yes }
@@ -6516,7 +6518,7 @@ jingzhao_wang_002 = { #王鲂
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "Fang_9B74"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = "hd_han_state"
 	father = jingzhao_wang_001
 	#birth and death dates unknown
@@ -6527,7 +6529,7 @@ jingzhao_wang_002 = { #王鲂
 jingzhao_wang_003 = { #王某
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "qi6" # 原名「某」，2026-11-29 按词库补名
-	rite = shangqing
+	rite = jingxue
 	culture = hd_han_state
 	father = jingzhao_wang_002
 	70.1.1 = { birth = yes }
@@ -6537,7 +6539,7 @@ jingzhao_wang_004 = { #王康
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "Kang_5EB7"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = "hd_han_state"
 	father = jingzhao_wang_003
 	#birth and death dates unknown
@@ -6548,11 +6550,12 @@ jingzhao_wang_005 = { #王谌
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "Chen_8C0C"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = "hd_han_state"
 	father = jingzhao_wang_004
 	#birth and death dates unknown
 	140.1.1 = { birth = yes }
+	190.1.1 = { rite = shangqing }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	196.1.1 = { death = yes }
 }
 jingzhao_wang_006 = { #王鹄
@@ -6579,7 +6582,7 @@ jingzhao_wang_008 = { #王景
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "Jing_666F"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = "hd_han_state"
 	father = jingzhao_wang_007
 	#birth and death dates unknown
@@ -6590,11 +6593,12 @@ jingzhao_wang_009 = { #王均
 	dynasty_house = jingzhao_wang #京兆王氏
 	name = "Jun_5747"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = "hd_han_state"
 	father = jingzhao_wang_008
 	#birth and death dates unknown
 	160.1.1 = { birth = yes }
+	190.1.1 = { rite = shangqing }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	225.1.1 = { death = yes }
 }
 jingzhao_wang_010 = { #王忠
@@ -14375,6 +14379,7 @@ wei_guan={#卫瓘字伯玉
 	220.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = yingchuan_zhong_024 }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	291.7.1 = {
 		death = { death_reason = death_execution killer = hongnong_yang_027 }#遂与子恒、岳、裔及孙等九人同被害
 	}

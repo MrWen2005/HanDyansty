@@ -1,0 +1,149 @@
+﻿# 中原风味：效果（2026-12-15）
+
+# Scope：角色。存 scope:hd_zhongyuan_duian：对岸之主中兵力最强的一位（可能不存在）
+hd_zhongyuan_save_duian_effect = {
+	save_temporary_scope_as = hd_zhongyuan_self
+	top_liege = {
+		ordered_neighboring_top_liege_realm_owner = {
+			limit = { hd_zhongyuan_duian_lord_trigger = yes }
+			order_by = current_military_strength
+			save_scope_as = hd_zhongyuan_duian
+		}
+	}
+}
+
+############################################################
+# 修复中原陂渠
+############################################################
+# 三处各以一县记事：洛阳（千金堨）、荥阳 761（汴口石门）、穰城 1763（六门陂）
+# 县头衔变量 hd_zhongyuan_beiqu：没有＝没修过；0＝事已了结（大修，或坏后不再修）；年份＝小修之年，待坏
+
+# 需 scope:hd_zhongyuan_bei_county。$DO$ = add / remove，$SIZE$ = da / xiao
+hd_zhongyuan_beiqu_modifier_effect = {
+	if = {
+		limit = { scope:hd_zhongyuan_bei_county = title:c_luoyang }
+		hd_zhongyuan_beiqu_$DO$_effect = { DUCHY = d_henan MOD = hd_zhongyuan_qianjin_$SIZE$_modifier }
+	}
+	else_if = {
+		limit = { scope:hd_zhongyuan_bei_county = title:c_uuii_p_761 }
+		hd_zhongyuan_beiqu_$DO$_effect = { DUCHY = d_rongyang MOD = hd_zhongyuan_shimen_$SIZE$_modifier }
+		hd_zhongyuan_beiqu_$DO$_effect = { DUCHY = d_liangguo MOD = hd_zhongyuan_shimen_$SIZE$_modifier }
+	}
+	else = {
+		hd_zhongyuan_beiqu_$DO$_effect = { DUCHY = d_nanyang MOD = hd_zhongyuan_liumen_$SIZE$_modifier }
+		hd_zhongyuan_beiqu_$DO$_effect = { DUCHY = d_xinye MOD = hd_zhongyuan_liumen_$SIZE$_modifier }
+	}
+}
+hd_zhongyuan_beiqu_add_effect = {
+	title:$DUCHY$ = {
+		every_de_jure_county = {
+			custom = hd_zhongyuan_$DUCHY$_counties
+			add_county_modifier = $MOD$
+		}
+	}
+}
+hd_zhongyuan_beiqu_remove_effect = {
+	title:$DUCHY$ = {
+		every_de_jure_county = {
+			limit = { has_county_modifier = $MOD$ }
+			custom = hd_zhongyuan_$DUCHY$_counties
+			remove_county_modifier = $MOD$
+		}
+	}
+}
+
+# 小修满五年后每年两成机会坏掉，报给当地之主。由 yearly_global_pulse 调用，无作用域要求
+hd_zhongyuan_beiqu_decay_effect = {
+	title:$COUNTY$ = {
+		if = {
+			limit = {
+				has_variable = hd_zhongyuan_beiqu
+				var:hd_zhongyuan_beiqu > 0
+				hd_zhongyuan_beiqu_years_value >= 5
+				exists = holder
+			}
+			random = {
+				chance = 20
+				save_scope_as = hd_zhongyuan_bei_county
+				set_variable = { name = hd_zhongyuan_beiqu value = 0 }
+				hd_zhongyuan_beiqu_modifier_effect = { DO = remove SIZE = xiao }
+				holder = { trigger_event = hd_zhongyuan.2003 }
+			}
+		}
+	}
+}
+
+############################################################
+# 会盟河上诸坞
+############################################################
+# Scope：角色。坞堡所在省收进列表 hd_zhongyuan_wu_list，坞主（去重）收进 hd_zhongyuan_wuzhu_list；另存一位坞主 scope:hd_zhongyuan_wuzhu 与其坞所在县 scope:hd_zhongyuan_wu_county
+hd_zhongyuan_collect_wuzhu_effect = {
+	save_temporary_scope_as = hd_zhongyuan_self
+	if = {
+		limit = { has_global_variable_list = hd_wubao_provinces }
+		every_in_global_list = {
+			variable = hd_wubao_provinces
+			limit = { hd_zhongyuan_wuzhu_province_trigger = yes }
+			add_to_list = hd_zhongyuan_wu_list
+			trade_post_owner = {
+				if = {
+					limit = { NOT = { is_in_list = hd_zhongyuan_wuzhu_list } }
+					add_to_list = hd_zhongyuan_wuzhu_list
+				}
+			}
+		}
+		random_in_global_list = {
+			variable = hd_wubao_provinces
+			limit = { hd_zhongyuan_wuzhu_province_trigger = yes }
+			county = { save_scope_as = hd_zhongyuan_wu_county }
+			trade_post_owner = { save_scope_as = hd_zhongyuan_wuzhu }
+		}
+	}
+}
+
+# Scope：角色。诸坞主对我好感 $OPINION$
+hd_zhongyuan_wuzhu_opinion_effect = {
+	every_in_list = {
+		list = hd_zhongyuan_wuzhu_list
+		limit = { is_alive = yes }
+		custom = hd_zhongyuan_every_wuzhu
+		add_opinion = { target = root modifier = $MODIFIER$ opinion = $OPINION$ }
+	}
+}
+
+# Scope：角色。坞堡所在各县加修正 $MOD$，10 年
+hd_zhongyuan_wu_counties_effect = {
+	every_in_list = {
+		list = hd_zhongyuan_wu_list
+		custom = hd_zhongyuan_every_wu_county
+		county = { add_county_modifier = { modifier = $MOD$ years = 10 } }
+	}
+}
+
+############################################################
+# 互市
+############################################################
+# Scope：角色。与 scope:hd_zhongyuan_duian 的文化接受度 +$VALUE$
+hd_zhongyuan_acceptance_effect = {
+	culture = {
+		change_cultural_acceptance = {
+			target = scope:hd_zhongyuan_duian.culture
+			value = $VALUE$
+			desc = cultural_acceptance_gain_event
+		}
+	}
+}
+
+# Scope：角色。与敌境通好，惹人议论：有上级则上级不悦，自主则有力的封臣不悦
+hd_zhongyuan_yilun_effect = {
+	if = {
+		limit = { is_independent_ruler = no }
+		liege = { add_opinion = { target = root modifier = suspicion_opinion opinion = -10 } }
+	}
+	else = {
+		every_powerful_vassal = {
+			custom = hd_zhongyuan_every_powerful_vassal
+			add_opinion = { target = root modifier = suspicion_opinion opinion = -10 }
+		}
+	}
+}

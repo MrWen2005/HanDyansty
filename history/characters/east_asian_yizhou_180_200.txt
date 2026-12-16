@@ -160,6 +160,40 @@ lv_kai={
 	}
 }
 
+##### 【吕祥】吕凯之子。《华阳国志·南中志》：太康中献光珠，迁南夷校尉。生卒年无载，按吕凯年岁推定，避开各剧本开局时为幼童（2026-12-15 西南风味第一期）
+lv_xiang_yongchang={
+	name="uuii_book_lv_xiang_3_name" #祥
+	trait = historical_character
+	dynasty_house="house_111010022008013"
+	father="lv_kai"
+	culture="yizhou"
+	rite="jingxue"
+	trait=education_stewardship_2
+	218.6.1={
+		birth=yes
+	}
+	290.1.1={
+		death=yes
+	}
+}
+
+##### 【吕绍】吕祥之子，元康末为永昌太守（《华阳国志·南中志》），史书不载其名，「绍」为虚构名。生卒年推定（生于 263 开局之后，避开幼童开局）；304 开局持有永昌郡
+lv_shao_yongchang={
+	name="hd_xinan_lv_shao_name" #绍（虚构名）
+	trait = historical_character
+	dynasty_house="house_111010022008013"
+	father="lv_xiang_yongchang"
+	culture="yizhou"
+	rite="jingxue"
+	trait=education_martial_2
+	264.1.1={
+		birth=yes
+	}
+	335.1.1={
+		death=yes
+	}
+}
+
 ##### 【董扶】
 dong_fu={
 	name="uuii_book_dong_fu_name" #扶
@@ -288,9 +322,7 @@ yang_hong_2={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	228.1.1 = { death = yes }	# 杨洪，228 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【董钧】

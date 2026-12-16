@@ -1,0 +1,142 @@
+﻿# 西南风味第三期：西南三道（2026-12-15）
+# hd_xinan.2001：复通旧道三选一。由修治险道决议的事件 hd_regional_decisions.100 选定某道后触发，
+#   带 scope:hd_xinan_dao = flag:lingguan / wuchi / bonan。断、通与修正见 common/scripted_effects/zz_hd_xinan_dao_effects.txt。
+# hd_xinan.2101：身毒商人（博南道在通、持有永昌关键县的玩家，89 年起，家族见过一遍才重复），走共用风物入口的西南池 hd_xinan_fengwu_pool。
+namespace = hd_xinan
+
+# 重开旧道
+hd_xinan.2001 = {
+	type = character_event
+	title = hd_xinan.2001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_xinan_dao = flag:lingguan }
+				desc = hd_xinan.2001.desc_lingguan
+			}
+			triggered_desc = {
+				trigger = { scope:hd_xinan_dao = flag:wuchi }
+				desc = hd_xinan.2001.desc_wuchi
+			}
+			desc = hd_xinan.2001.desc_bonan
+		}
+	}
+	theme = realm
+	left_portrait = { character = root animation = thinking }
+
+	# 盟誓通好：花威望，沿途部族首领不与我交战、不敌视我；复通 20 年，当地民变不使其断绝
+	option = {
+		name = hd_xinan.2001.a
+		trigger = {
+			prestige >= major_prestige_value
+			custom_tooltip = {
+				text = hd_xinan_dao_chiefs_friendly_tt
+				hd_xinan_dao_selected_chiefs_friendly_trigger = yes
+			}
+		}
+		show_as_unavailable = { always = yes }
+		add_prestige = major_prestige_loss
+		hd_xinan_dao_open_selected_effect = { WAY = meng }
+		custom_tooltip = hd_xinan_dao_meng_note_tt
+		if = {
+			limit = { scope:hd_xinan_dao = flag:lingguan }
+			custom_tooltip = hd_xinan.2001.src_lingguan
+		}
+		else_if = {
+			limit = { scope:hd_xinan_dao = flag:wuchi }
+			custom_tooltip = hd_xinan.2001.src_wuchi
+		}
+		else = {
+			custom_tooltip = hd_xinan.2001.src_bonan
+		}
+		ai_chance = { base = 50 }
+	}
+
+	# 厚赂过路：花钱，立即见效；复通 5 年
+	option = {
+		name = hd_xinan.2001.b
+		trigger = { gold >= major_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = major_gold_value
+		hd_xinan_dao_open_selected_effect = { WAY = lu }
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 30 }
+	}
+
+	# 以兵护道：关键县控制力上升，沿途部族首领好感下降；复通 10 年，日后更易再断
+	option = {
+		name = hd_xinan.2001.c
+		hd_xinan_dao_open_selected_effect = { WAY = bing }
+		custom_tooltip = hd_xinan_dao_bing_chiefs_tt
+		hidden_effect = { hd_xinan_dao_bing_chiefs_opinion_effect = yes }
+		custom_tooltip = hd_xinan_dao_bing_fragile_tt
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = hd_xinan.2001.d
+		ai_chance = { base = 0 }
+	}
+}
+
+# 身毒商人
+hd_xinan.2101 = {
+	type = character_event
+	title = hd_xinan.2101.t
+	desc = hd_xinan.2101.desc
+	theme = stewardship
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_xinan_2101 }
+		current_year >= 89
+		hd_xinan_dao_held_trigger = { DAO = bonan }
+		NOT = { hd_xinan_dao_blocked_trigger = { DAO = bonan } }
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_xinan_2101 } }
+
+	option = {
+		name = hd_xinan.2101.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xinan.2101.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = medium_prestige_value
+		}
+		custom_tooltip = hd_xinan.2101.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_xinan.2101.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xinan.2101.t
+			left_icon = root
+			# 加在我或直属封臣持有的第一个博南道关键县：比苏、楪榆、邪龙
+			if = {
+				limit = { title:c_uuii_p_6162 = { hd_xinan_dao_county_held_by_root_trigger = yes } }
+				title:c_uuii_p_6162 = { add_county_modifier = { modifier = hd_xinan_shendu_shang_modifier years = 10 } }
+			}
+			else_if = {
+				limit = { title:c_uuii_p_5333 = { hd_xinan_dao_county_held_by_root_trigger = yes } }
+				title:c_uuii_p_5333 = { add_county_modifier = { modifier = hd_xinan_shendu_shang_modifier years = 10 } }
+			}
+			else = {
+				title:c_uuii_p_5336 = { add_county_modifier = { modifier = hd_xinan_shendu_shang_modifier years = 10 } }
+			}
+		}
+	}
+
+	option = {
+		name = hd_xinan.2101.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_xinan.2101.t
+			left_icon = root
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+		}
+	}
+}

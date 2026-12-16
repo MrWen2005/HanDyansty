@@ -1,7 +1,7 @@
 ﻿# 580 年剧本「杨坚辅政」开局效果（580.6.23，周大象二年五月己酉之次日；陈太建十二年；后梁天保十九年）。
 # 只由 common/on_action/zz_hd_580_startup.txt 调用，调用处已带 580.6.23 闸门。计划见 docs/580三方之乱剧本_计划.md 第 5、12、13、14 节。
 # 复用的 nbc 效果都是不分开局日期的通用效果
-# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_primary_effect、hd_nbc_culture_effect），带日期分支的 nbc 效果一律不调。
+# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_primary_effect），带日期分支的 nbc 效果一律不调。
 # 权臣：杨坚挟静帝用本 mod 的挟天子机制（照 hd_550_houjing_regency_effect）；静帝七岁，引擎给幼主起的二元统治由 hd_580_child_regent_effect 改成杨坚、天平拨满。
 # 留给第三步的状态：global_var:hd_580_yangjian_regent、hd_580_houliang_tributary、hd_580_mandate_lock（解锁效果 hd_580_lock_check_effect 定义在本文件末尾）。
 
@@ -44,9 +44,6 @@ hd_580_game_start_effect = {
 		}
 	}
 	hd_580_dynastic_cycle_effect = yes
-	# 新胡族文化。550 另有柔然一段（漠北各县改柔然文化、阿那瓌本人改柔然），580 时柔然已亡（555），漠北归突厥，
-	# 突厥诸人本来就是 hd_tujue 文化，617 也没有改漠北县文化，所以不写等价的一段
-	hd_nbc_culture_effect = yes
 	hd_580_houliang_tributary_effect = yes
 	hd_580_realm_display_effect = yes
 	debug_log = "HD_580 STAGE GAME_START"
@@ -146,7 +143,6 @@ hd_580_houliang_tributary_effect = {
 ############################################################
 hd_580_after_lobby_effect = {
 	hd_580_capitals_effect = yes
-	hd_580_courtiers_effect = yes
 	hd_580_heir_effect = yes
 	hd_580_era_effect = yes
 	hd_580_realm_display_effect = yes
@@ -186,62 +182,6 @@ hd_580_capitals_effect = {
 	hd_580_capital_effect = { WHO = 1402608 COUNTY = c_uuii_p_1813 }           # 萧岿：江陵
 	hd_580_capital_effect = { WHO = gao_bao_ning COUNTY = c_uuii_p_3479 }      # 高宝宁：昌黎郡治（营州）
 	# 佗钵（突厥牙帐）不设：他是游牧政体，各剧本都没有给游牧君主设治所的先例，牙帐沿用开局默认
-}
-
-# 无地人物进宫廷。有地的不动；高颎、刘昉（杨坚），梁睿、达奚长儒、史万岁（天子），萧摩诃、鲁广达、周罗睺（陈顼）
-# 已由人物文件 580.6.23 的 employer 安排，不重复
-hd_580_courtier_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				is_ruler = no
-				character:$COURT$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$COURT$ }
-			}
-			character:$COURT$ = { add_courtier = character:$WHO$ }
-		}
-	}
-}
-hd_580_courtiers_effect = {
-	# 长安：宗室五王（史实六月以千金公主出嫁为名征入京）与勋旧
-	hd_580_courtier_effect = { WHO = henan_yuwen_073 COURT = henan_yuwen_118 }    # 赵王招
-	hd_580_courtier_effect = { WHO = henan_yuwen_075 COURT = henan_yuwen_118 }    # 陈王纯
-	hd_580_courtier_effect = { WHO = henan_yuwen_076 COURT = henan_yuwen_118 }    # 越王盛
-	hd_580_courtier_effect = { WHO = henan_yuwen_077 COURT = henan_yuwen_118 }    # 代王达
-	hd_580_courtier_effect = { WHO = henan_yuwen_079 COURT = henan_yuwen_118 }    # 滕王逌
-	hd_580_courtier_effect = { WHO = henan_dou_004 COURT = henan_yuwen_118 }      # 窦炽
-	hd_580_courtier_effect = { WHO = han_181 COURT = henan_yuwen_118 }            # 长孙览
-	# 丞相府：杨坚妻子诸子与僚佐
-	hd_580_courtier_effect = { WHO = 247742 COURT = hd_hi_yangjian }              # 独孤伽罗
-	hd_580_courtier_effect = { WHO = 247745 COURT = hd_hi_yangjian }              # 杨勇
-	hd_580_courtier_effect = { WHO = imperial_sui_2 COURT = hd_hi_yangjian }      # 杨广
-	hd_580_courtier_effect = { WHO = 247749 COURT = hd_hi_yangjian }              # 杨俊
-	hd_580_courtier_effect = { WHO = 247751 COURT = hd_hi_yangjian }              # 杨秀
-	hd_580_courtier_effect = { WHO = 247753 COURT = hd_hi_yangjian }              # 杨谅
-	hd_580_courtier_effect = { WHO = zheng_yi_4 COURT = hd_hi_yangjian }          # 郑译（相府长史）
-	hd_580_courtier_effect = { WHO = boling_li_015 COURT = hd_hi_yangjian }       # 李德林（相府属）
-	hd_580_courtier_effect = { WHO = wugong_su_102 COURT = hd_hi_yangjian }       # 苏威
-	hd_580_courtier_effect = { WHO = 1405031 COURT = hd_hi_yangjian }             # 杨素
-	# 相州：尉迟迥子侄与部将
-	hd_580_courtier_effect = { WHO = xifang_yuchi_036 COURT = xifang_yuchi_031 }  # 尉迟惇
-	hd_580_courtier_effect = { WHO = xifang_yuchi_035 COURT = xifang_yuchi_031 }  # 尉迟顺
-	hd_580_courtier_effect = { WHO = xi_pi_luo COURT = xifang_yuchi_031 }         # 席毗罗
-	# 益州：王谦部将
-	hd_580_courtier_effect = { WHO = daxi_029 COURT = wang_qian_4 }               # 达奚惎
-	# 建康：太子与陈朝文武
-	hd_580_courtier_effect = { WHO = 1406894 COURT = 1406860 }                    # 陈叔宝
-	hd_580_courtier_effect = { WHO = ren_zhong_2 COURT = 1406860 }                # 任忠
-	hd_580_courtier_effect = { WHO = jiyang_jiang_054 COURT = 1406860 }           # 江总
-	hd_580_courtier_effect = { WHO = xu_ling COURT = 1406860 }                    # 徐陵
-	# 高凉：冼夫人随子冯仆
-	hd_580_courtier_effect = { WHO = gaoliang_xian_0001 COURT = gaoliang_feng_0005 } # 冼夫人
-	# 江陵：萧岿之子与弟
-	hd_580_courtier_effect = { WHO = 1402613 COURT = 1402608 }                    # 萧琮
-	hd_580_courtier_effect = { WHO = 1402609 COURT = 1402608 }                    # 萧岩
-	# 突厥牙帐：北齐宗室范阳王高绍义
-	hd_580_courtier_effect = { WHO = bohai_gao_091 COURT = ashina_007 }           # 高绍义
 }
 
 # 储君：陈顼立太子陈叔宝。杨坚是天子的封臣（郡国制，头衔按任命转手），不设；静帝七岁无子，不设

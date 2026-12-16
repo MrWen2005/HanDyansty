@@ -1,54 +1,7 @@
-﻿# Shared palace-crisis entry point.  It is deliberately idempotent because it
-# can be called by Yellow Turban resolution and by Liu Hong's death on-action.
-hd_force_start_palace_crisis_effect = {
-	hd_try_start_palace_crisis_effect = yes
-}
-
-hd_try_start_palace_crisis_effect = {
-	if = {
-		limit = { hd_palace_crisis_conditions_met = yes hd_history_events_enabled_trigger = yes }
-		set_global_variable = hd_palace_crisis_queued
-		character:dong_zhuo_2 = {
-			add_character_flag = hd_palace_crisis_controller
-			trigger_event = { id = hd_palace_crisis.0001 days = 35 }
-		}
-	}
-}
-
-hd_cao_abort_chenliu_migration_effect = {
-    if = {
-        limit = { this = character:cao_cao is_alive = yes NOT = { has_character_flag = hd_cao_early_story_completed } }
-        # An interrupted migration is a retry, not destruction of the story.
-        add_character_flag = hd_cao_early_story_started
-        if = { limit = { NOT = { has_variable = hd4_cao_stage } } set_variable = { name = hd4_cao_stage value = 5 } }
-        remove_character_flag = hd4_cao_stage_wait
-    }
-}
-
-hd_yuan_cancel_bohai_migration_effect = {
-	if = {
-		limit = {
-			is_alive = yes
-			has_character_flag = hd_yuan_bohai_migration_pending
-			NOT = { has_character_flag = hd_yuan_bohai_migration_completed }
-		}
-		trigger_event = { id = hd_anti_regent.0005 months = 1 }
-	}
-}
-
-hd_yuan_retry_bohai_migration_effect = {
-	hd_yuan_cancel_bohai_migration_effect = yes
-}
-
-hd_yuan_abort_bohai_migration_effect = {
-	remove_character_flag = hd_yuan_bohai_migration_pending
-	remove_character_flag = hd_yuan_bohai_migration_started
+﻿hd_yuan_abort_bohai_migration_effect = {
 	remove_character_flag = hd_yuan_bohai_arrived
-	remove_character_flag = hd_yuan_early_story_pending
-	remove_character_flag = hd_yuan_early_story_started
 	remove_character_flag = hd_anti_regent_creation_pending
 	remove_character_flag = hd_anti_regent_creation_delay_scheduled
-	remove_variable = hd_yuan_early_story_phase
 	if = {
 		limit = {
 			exists = global_var:hd_anti_regent_pending_leader
@@ -89,29 +42,6 @@ hd_force_celestial_effect = {
 			NEW_GOVERNMENT_TYPE = celestial_government
 		}
 		change_government = celestial_government
-	}
-}
-
-hd_force_dong_celestial_effect = {
-	if = {
-		limit = { this = character:dong_zhuo_2 is_alive = yes }
-		hd_force_celestial_effect = yes
-	}
-}
-
-# Full puppet-emperor package used whenever Dong Zhuo becomes the regent.
-hd_force_dong_regency_effect = {
-	if = {
-		limit = { this = character:dong_zhuo_2 is_alive = yes }
-		hd_force_dong_celestial_effect = yes
-		add_character_flag = hd_current_han_regent
-		title:h_china.holder = {
-			# Same lock the later regents use, so the repair hooks also protect Dong.
-			set_variable = { name = hd_dong_fixed_regent value = character:dong_zhuo_2 }
-			character:dong_zhuo_2 = { hd218_grant_chengxiang_effect = yes WJ_install_historical_secretariat_effect = { OFFICE = e_WJ_minister_cheng_xiang POSITION = WJ_minister_cheng_xiang LAW = WJ_grand_chengxiang_law } }
-		}
-		# 2026-10-10 乱世霸权（D9/D31）：斗争、对峙期立即转为通用权臣
-		hd_court_adopt_scripted_regent_effect = yes
 	}
 }
 
@@ -264,22 +194,6 @@ hd_handle_dong_regent_death_effect = {
 	}
 }
 
-hd_ding_lu_branch_abort_effect = {
-	character:dong_zhuo_2 ?= {
-		if = {
-			limit = { is_alive = yes }
-			remove_character_flag = hd_palace_ding_lu_branch_open
-			remove_character_flag = hd_palace_deposition_aftermath
-		}
-	}
-	character:lv_bu ?= {
-		if = {
-			limit = { is_alive = yes }
-			remove_character_flag = hd_ding_yuan_adoptive_son
-		}
-	}
-}
-
 hd_destroy_luoyang_buildings_effect = {
 	title:c_luoyang = {
 		change_county_control = -100
@@ -407,94 +321,6 @@ hd_move_dong_core_to_changan_effect = {
 	hd_luoyang_noble_purge_effect = yes
 }
 
-hd_palace_purge_effect = {
-	save_scope_as = hd_palace_purge_actor
-	if = {
-		limit = { NOT = { exists = global_var:hd_palace_purge_completed } }
-		character:zhang_rang ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:zhao_zhong ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:duan_gui ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:guo_sheng ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:xia_yun ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:gao_wang ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:sun_zhang ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:li_song_4 ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:han_kui ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		character:zhang_gong ?= {
-			if = { limit = { is_alive = yes } hd_dc_begin_protection_reason_effect = { TARGET = this ACTOR = scope:hd_palace_purge_actor ACTION = execute REASON = has_execute_reason } death = { death_reason = death_execution killer = scope:hd_palace_purge_actor } }
-		}
-		set_global_variable = hd_palace_purge_completed
-	}
-}
-
-hd_palace_crisis_cleanup_effect = {
-	remove_global_variable = hd_palace_crisis_queued
-	remove_global_variable = hd_palace_crisis_started
-	remove_global_variable = hd_palace_crisis_controller
-	remove_global_variable = hd_palace_crisis_queue_retry_used
-	remove_global_variable = hd_palace_he_jin_killed
-	remove_global_variable = hd_palace_purge_completed
-	set_global_variable = hd_palace_crisis_completed
-	title:k_uuii_liangzhou = {
-		if = {
-			limit = { has_variable = hd_palace_liangzhou_marcher }
-			var:hd_palace_liangzhou_marcher = {
-				if = {
-					limit = { is_alive = yes }
-					remove_character_flag = hd_palace_liangzhou_marching
-					remove_character_flag = hd_palace_liangzhou_arrived
-					remove_character_flag = hd_palace_liangzhou_settled
-				}
-			}
-		}
-		remove_variable = hd_palace_liangzhou_invited
-		remove_variable = hd_palace_liangzhou_marcher
-	}
-	character:he_jin ?= {
-		if = { limit = { is_alive = yes } remove_character_flag = hd_palace_crisis_controller }
-	}
-	character:yuan_shao ?= {
-		if = { limit = { is_alive = yes } remove_character_flag = hd_palace_crisis_controller }
-	}
-	character:cao_cao ?= {
-		if = { limit = { is_alive = yes } remove_character_flag = hd_palace_crisis_controller }
-	}
-	character:liu_hong_3 ?= {
-		if = { limit = { is_alive = yes } remove_character_flag = hd_palace_crisis_liu_hong_death_signal }
-	}
-	character:dong_zhuo_2 ?= {
-		if = {
-			limit = { is_alive = yes }
-			remove_character_flag = hd_palace_deposition_aftermath
-			remove_character_flag = hd_palace_ding_lu_branch_open
-			remove_character_flag = hd_anti_regent_invitations_complete
-			remove_character_flag = hd_anti_regent_war_ready
-		}
-	}
-	character:lv_bu ?= {
-		if = { limit = { is_alive = yes } remove_character_flag = hd_ding_yuan_adoptive_son }
-	}
-	remove_global_variable = hd_anti_regent_league_leader
-}
-
 hd_anti_regent_failure_effect = {
 	set_global_variable = { name = hd_anti_regent_chain_resolved value = yes }
 	hd_anti_regent_cleanup_effect = yes
@@ -610,15 +436,3 @@ hd_anti_regent_clear_actor_effect = {
 	}
 }
 
-# 董卓得到司隶/并州后改为召位继承法（acclamation），避免官制下天朝任命把头衔分散。角色作用域，可重复调用。
-hd_dong_lock_succession_effect = {
-	if = {
-		limit = {
-			this = character:dong_zhuo_2
-			is_alive = yes
-			is_landed = yes
-			NOT = { has_realm_law = acclamation_succession_law }
-		}
-		add_realm_law_skip_effects = acclamation_succession_law
-	}
-}

@@ -80,6 +80,8 @@ hd_528_gao_shen = {
 	rite = jingxue
 	trait = historical_character
 	499.1.1 = { birth = yes }
+	528.5.18 = { employer = hd_528_gao_qian }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
+	528.5.19 = { employer = 0 }	# 528 开局入廷只到该开局，次日撤销，后续开局照旧
 	564.1.1 = { death = yes }
 	# 2026-11-26 并入同人 bohai_gao_297
 	father = bohai_gao_293
@@ -103,6 +105,7 @@ hd_528_gao_ang = {
 	trait = wrathful
 	trait = arrogant
 	501.1.1 = { birth = yes }
+	528.5.18 = { employer = hd_528_gao_qian }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	538.9.1 = { death = yes }
 	father = bohai_gao_293
 }
@@ -115,6 +118,8 @@ hd_528_gao_jishi = {
 	rite = jingxue
 	trait = historical_character
 	513.1.1 = { birth = yes }
+	528.5.18 = { employer = hd_528_gao_qian }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
+	528.5.19 = { employer = 0 }	# 528 开局入廷只到该开局，次日撤销，后续开局照旧
 	553.1.1 = { death = yes }
 	father = bohai_gao_293
 }
@@ -177,6 +182,7 @@ hd_528_sun_teng = {
 	trait = greedy
 	trait = diligent
 	481.1.1 = { birth = yes }
+	528.5.18 = { employer = erzhu_013 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	548.1.1 = { death = yes }
 }
 
@@ -199,6 +205,7 @@ hd_528_dou_tai = {
 	trait = brave
 	trait = impatient
 	495.1.1 = { birth = yes }
+	528.5.18 = { employer = erzhu_013 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	537.2.10 = { death = yes }
 }
 
@@ -220,6 +227,8 @@ hd_528_hulv_jin = {
 	trait = brave
 	trait = content
 	488.1.1 = { birth = yes }
+	528.5.18 = { employer = erzhu_013 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
+	528.5.19 = { employer = 0 }	# 528 开局入廷只到该开局，次日撤销，后续开局照旧
 	567.5.1 = { death = yes }
 }
 
@@ -241,6 +250,7 @@ hd_528_yuan_gong = {
 	trait = patient
 	trait = honest
 	490.1.1 = { birth = yes }
+	528.5.18 = { employer = 1415581 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	532.6.21 = { death = { death_reason = death_poison } }
 	father = 1415568 # 广陵王元羽（2026-12-09 订正：原误作城阳王元鸾 1415497）
 	532.6.21 = { give_nickname = shihao_jiemin }
@@ -254,6 +264,7 @@ hd_528_yuan_lang = {
 	rite = jingxue
 	trait = historical_character
 	513.1.1 = { birth = yes }
+	528.5.18 = { employer = 1415581 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	532.12.20 = { death = { death_reason = death_execution } }
 	father = 1415477
 }
@@ -275,6 +286,7 @@ hd_528_yuan_xiu = {
 	trait = lustful
 	trait = stubborn
 	510.1.1 = { birth = yes }
+	528.5.18 = { employer = 1415581 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	535.2.3 = { death = { death_reason = death_poison } }
 	father = 1415680
 	535.2.3 = { give_nickname = shihao_xiaowu }
@@ -288,6 +300,8 @@ hd_528_yuan_shanjian = {
 	rite = jingxue
 	trait = historical_character
 	524.1.1 = { birth = yes }
+	528.5.18 = { employer = 1415581 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
+	528.5.19 = { employer = 0 }	# 528 开局入廷只到该开局，次日撤销，后续开局照旧
 	552.1.21 = { death = { death_reason = death_murder } }
 	father = 1415666
 	552.1.21 = { give_nickname = shihao_xiaojing }
@@ -301,6 +315,8 @@ hd_528_yuan_baoju = {
 	rite = jingxue
 	trait = historical_character
 	507.1.1 = { birth = yes }
+	528.5.18 = { employer = 1415581 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
+	528.5.19 = { employer = 0 }	# 528 开局入廷只到该开局，次日撤销，后续开局照旧
 	551.3.28 = { death = yes }
 	father = 1415658
 	551.3.28 = { give_nickname = shihao_wen }
@@ -1480,14 +1496,6 @@ hd_528_gov_dongyang = {
 }
 
 # 敦煌郡守（虚构）
-hd_528_gov_dunhuang_hexi = {
-	name = "kuang1"
-	culture = jieren
-	rite = jingxue
-	502.6.13 = { birth = yes }
-	567.1.18 = { death = yes }
-}
-
 # 顿丘郡守（虚构）
 hd_528_gov_dunqiu = {
 	name = "nanming663"

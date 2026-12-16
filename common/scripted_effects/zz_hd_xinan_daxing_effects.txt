@@ -1,0 +1,138 @@
+﻿# 西南风味第四期：南中大姓线（2026-12-15）。条件见 zz_hd_xinan_daxing_triggers.txt。
+
+################ 聘夷为曲 ################
+# Scope：决议者。出金帛（决议 cost）聘夷帅部众为部曲：得一支可继承的部曲（无当飞军三队，屯于南中的直辖县），
+# 南中直辖县里南蛮、西南夷传承的县民意上升 10 年，主君对我好感下降（独立者没有主君，这一项不出现），家系记下“已聘”。
+hd_xinan_pinyi_buqu_effect = {
+	hidden_effect = {
+		if = {
+			limit = { capital_county ?= { hd_xinan_nanzhong_county_trigger = yes } }
+			capital_county = { save_scope_as = hd_xinan_buqu_county }
+		}
+		else = {
+			random_held_title = {
+				limit = { hd_xinan_nanzhong_county_trigger = yes }
+				save_scope_as = hd_xinan_buqu_county
+			}
+		}
+	}
+	# 提示预览时 hidden_effect 不真执行，读不到 scope:hd_xinan_buqu_county，故另备一支屯首府的写法（照 190 开局部曲）
+	if = {
+		limit = { exists = scope:hd_xinan_buqu_county }
+		spawn_army = {
+			name = hd_xinan_buqu_army
+			men_at_arms = {
+				type = hd_wudang_feijun
+				stacks = 3
+			}
+			location = scope:hd_xinan_buqu_county.title_province
+			origin = scope:hd_xinan_buqu_county.title_province
+			uses_supply = yes
+			inheritable = yes
+		}
+	}
+	else = {
+		spawn_army = {
+			name = hd_xinan_buqu_army
+			men_at_arms = {
+				type = hd_wudang_feijun
+				stacks = 3
+			}
+			location = capital_province
+			uses_supply = yes
+			inheritable = yes
+		}
+	}
+	every_held_title = {
+		limit = {
+			hd_xinan_nanzhong_county_trigger = yes
+			hd_xinan_county_native_trigger = yes
+		}
+		custom = hd_xinan_buqu_native_counties
+		add_county_modifier = {
+			modifier = hd_xinan_buqu_county_modifier
+			years = 10
+		}
+	}
+	if = {
+		limit = { is_independent_ruler = no }
+		liege ?= {
+			add_opinion = {
+				target = root
+				modifier = hd_xinan_buqu_liege_opinion
+				opinion = -15
+			}
+		}
+	}
+	custom_tooltip = hd_xinan_pinyi_buqu_once_tt
+	hidden_effect = {
+		house ?= { set_variable = hd_xinan_pinyi_buqu }
+	}
+	debug_log = "HD_XINAN PINYI_BUQU"
+}
+
+################ 收其俊杰（218 历史线） ################
+# Scope：蜀主。南中七郡里本国的县（含封臣的）各挂一个修正，为期 10 年
+hd_xinan_shouqi_counties_effect = {
+	every_realm_county = {
+		limit = { hd_xinan_nanzhong_county_trigger = yes }
+		custom = hd_xinan_shouqi_nanzhong_counties
+		add_county_modifier = {
+			modifier = $MODIFIER$
+			years = 10
+		}
+	}
+}
+
+################ 大姓相争 ################
+# 宁州范围各县逐县执行 EFFECT（与 triggers 的 hd_xinan_daxing_any_area_county_trigger 同步）
+hd_xinan_daxing_every_area_county_effect = {
+	title:d_zhuti = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_jianning = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_zangke = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_yelang = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_yunnan = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_yongchang = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_yuexi_ningzhou = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_yuexi = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_fuling = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_bajun_ningzhou = { every_de_jure_county = { $EFFECT$ = yes } }
+	title:d_wuling_ningzhou = { every_de_jure_county = { $EFFECT$ = yes } }
+}
+
+# Scope：县。持有者可作相争一方时收进临时列表 hd_xinan_daxing_parties（root = 宁州持有者）
+hd_xinan_daxing_county_party_to_list_effect = {
+	if = {
+		limit = {
+			hd_xinan_daxing_county_party_trigger = yes
+			NOT = { holder = { is_in_list = hd_xinan_daxing_parties } }
+		}
+		holder = { add_to_temporary_list = hd_xinan_daxing_parties }
+	}
+}
+
+# Scope：宁州持有者。选出相争的两家：scope:hd_xinan_daxing_a、scope:hd_xinan_daxing_b（不同姓）
+hd_xinan_daxing_pick_parties_effect = {
+	hd_xinan_daxing_every_area_county_effect = { EFFECT = hd_xinan_daxing_county_party_to_list_effect }
+	random_in_list = {
+		list = hd_xinan_daxing_parties
+		save_scope_as = hd_xinan_daxing_a
+	}
+	if = {
+		limit = { exists = scope:hd_xinan_daxing_a }
+		random_in_list = {
+			list = hd_xinan_daxing_parties
+			limit = { NOT = { hd_xinan_daxing_same_clan_trigger = { TARGET = scope:hd_xinan_daxing_a } } }
+			save_scope_as = hd_xinan_daxing_b
+		}
+	}
+}
+
+# Scope：大姓一方。在宁州范围直辖的县改变控制度 $VALUE$
+hd_xinan_daxing_party_control_effect = {
+	every_held_title = {
+		limit = { hd_xinan_daxing_area_county_trigger = yes }
+		custom = hd_xinan_daxing_party_counties
+		change_county_control = $VALUE$
+	}
+}

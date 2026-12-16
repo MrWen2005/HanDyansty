@@ -1,0 +1,100 @@
+﻿# 西南风味第四期：祠祀两处（2026-12-15）。流程全部复用南方篇祠神三策（决议 hd_nanfeng_ci_decision → 事件 hd_nanfeng.3201），
+# 这里只放两神各自的修正，由 zz_hd_nanfeng_ci_effects.txt 的封、听、毁三个效果在末尾调用；其余神调用时什么也不做。
+#   杜主（望帝）d_shujun：封祀后郡内农耕县（县首府地形为农田、平原、泛滥平原）发展略快；毁祠后郡内各县挂春耕民怨（10 年，改封、改听时撤去）
+#   滇池黑水神 d_jianning：封祀后郡内滇文化县民意上升
+# 作用范围同三策：scope:hd_nanfeng_ci_duchy 里决策者本人直辖的县（hd_nanfeng_ci_county_in_duchy_trigger）。
+# Scope：决策者（root），scope:hd_nanfeng_ci_duchy / scope:hd_nanfeng_ci_god 已存在。
+
+# 县作用域：撤去两神的全部修正
+hd_xinan_ci_county_clear_effect = {
+	if = { limit = { has_county_modifier = hd_xinan_ci_duzhu_modifier } remove_county_modifier = hd_xinan_ci_duzhu_modifier }
+	if = { limit = { has_county_modifier = hd_xinan_ci_duzhu_hui_modifier } remove_county_modifier = hd_xinan_ci_duzhu_hui_modifier }
+	if = { limit = { has_county_modifier = hd_xinan_ci_heishui_modifier } remove_county_modifier = hd_xinan_ci_heishui_modifier }
+}
+
+# 封神立庙
+hd_xinan_ci_feng_effect = {
+	if = {
+		limit = { scope:hd_nanfeng_ci_god = flag:duzhu }
+		every_held_title = {
+			limit = { hd_nanfeng_ci_county_in_duchy_trigger = yes }
+			custom = hd_nanfeng_ci_counties_in_duchy
+			if = {
+				limit = { has_county_modifier = hd_xinan_ci_duzhu_hui_modifier }
+				remove_county_modifier = hd_xinan_ci_duzhu_hui_modifier
+			}
+		}
+		every_held_title = {
+			limit = {
+				hd_nanfeng_ci_county_in_duchy_trigger = yes
+				hd_xinan_ci_farm_county_trigger = yes
+				NOT = { has_county_modifier = hd_xinan_ci_duzhu_modifier }
+			}
+			custom = hd_xinan_ci_farm_counties_in_duchy
+			add_county_modifier = { modifier = hd_xinan_ci_duzhu_modifier }
+		}
+	}
+	else_if = {
+		limit = { scope:hd_nanfeng_ci_god = flag:heishui }
+		every_held_title = {
+			limit = {
+				hd_nanfeng_ci_county_in_duchy_trigger = yes
+				culture ?= culture:dian
+				NOT = { has_county_modifier = hd_xinan_ci_heishui_modifier }
+			}
+			custom = hd_xinan_ci_dian_counties_in_duchy
+			add_county_modifier = { modifier = hd_xinan_ci_heishui_modifier }
+		}
+	}
+}
+
+# 听其自祀：撤去封祀修正（杜主的春耕民怨也随之撤去）
+hd_xinan_ci_ting_effect = {
+	if = {
+		limit = {
+			OR = {
+				scope:hd_nanfeng_ci_god = flag:duzhu
+				scope:hd_nanfeng_ci_god = flag:heishui
+			}
+		}
+		every_held_title = {
+			limit = {
+				hd_nanfeng_ci_county_in_duchy_trigger = yes
+				OR = {
+					has_county_modifier = hd_xinan_ci_duzhu_modifier
+					has_county_modifier = hd_xinan_ci_duzhu_hui_modifier
+					has_county_modifier = hd_xinan_ci_heishui_modifier
+				}
+			}
+			custom = hd_nanfeng_ci_counties_in_duchy
+			hd_xinan_ci_county_clear_effect = yes
+		}
+	}
+}
+
+# 禁断毁祠：撤去封祀修正；毁杜主祠另给郡内各县挂春耕民怨
+hd_xinan_ci_hui_effect = {
+	if = {
+		limit = { scope:hd_nanfeng_ci_god = flag:duzhu }
+		every_held_title = {
+			limit = { hd_nanfeng_ci_county_in_duchy_trigger = yes }
+			custom = hd_nanfeng_ci_counties_in_duchy
+			hd_xinan_ci_county_clear_effect = yes
+			add_county_modifier = {
+				modifier = hd_xinan_ci_duzhu_hui_modifier
+				years = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { scope:hd_nanfeng_ci_god = flag:heishui }
+		every_held_title = {
+			limit = {
+				hd_nanfeng_ci_county_in_duchy_trigger = yes
+				has_county_modifier = hd_xinan_ci_heishui_modifier
+			}
+			custom = hd_nanfeng_ci_counties_in_duchy
+			remove_county_modifier = hd_xinan_ci_heishui_modifier
+		}
+	}
+}

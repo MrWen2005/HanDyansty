@@ -1,0 +1,1003 @@
+﻿# 东北风味第三期：经略决议的事件（2026-12-15）
+# 301x 征柳城；302x 讨高句丽；303x 整置带方；304x 取乐浪带方、侨置乐浪；305x 夫余求援复国；3081 罢兵；3082 败归
+namespace = hd_dongbei
+
+# 兵出何道
+hd_dongbei.3010 = {
+	type = character_event
+	title = hd_dongbei.3010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:hd_dongbei_tian }
+				desc = hd_dongbei.3010.desc_alt
+			}
+			desc = hd_dongbei.3010.desc
+		}
+	}
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_dongbei_tian animation = personality_rational trigger = { exists = scope:hd_dongbei_tian } }
+	immediate = {
+		title:c_uuii_p_3484.holder.top_liege ?= { save_scope_as = hd_dongbei_diren }
+		hd_dongbei_jl_find_tian_chou_effect = yes
+	}
+
+	option = {
+		name = hd_dongbei.3010.a
+		trigger = { exists = scope:hd_dongbei_tian gold >= medium_gold_value scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3010.t
+			left_icon = root
+			scope:hd_dongbei_tian = { add_prestige = medium_prestige_gain }
+			custom_tooltip = hd_dongbei_jl_lulongdao_tt
+			add_character_modifier = { modifier = hd_dongbei_jl_qibing_modifier years = 3 }
+			remove_short_term_gold = medium_gold_value
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_liucheng_effect = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { exists = scope:hd_dongbei_jl_war } }
+					add_gold = medium_gold_value
+				}
+				else = { hd_dongbei_jl_lulongdao_effect = yes }
+			}
+		}
+		ai_chance = { base = 200 }
+	}
+
+	option = {
+		name = hd_dongbei.3010.b
+		trigger = { NOT = { exists = scope:hd_dongbei_tian } gold >= major_gold_value scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3010.t
+			left_icon = root
+			custom_tooltip = hd_dongbei_jl_lulongdao_tt
+			add_character_modifier = { modifier = hd_dongbei_jl_qibing_modifier years = 3 }
+			remove_short_term_gold = major_gold_value
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_liucheng_effect = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { exists = scope:hd_dongbei_jl_war } }
+					add_gold = major_gold_value
+				}
+				else = { hd_dongbei_jl_lulongdao_effect = yes }
+			}
+		}
+		ai_chance = { base = 150 }
+	}
+
+	option = {
+		name = hd_dongbei.3010.c
+		trigger = { scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3010.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_binhai_modifier years = 3 }
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_liucheng_effect = yes }
+		}
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_dongbei.3010.d
+		custom_tooltip = hd_dongbei.3010.src
+		ai_chance = { base = 0 }
+	}
+}
+
+# 柳城既克
+hd_dongbei.3011 = {
+	type = character_event
+	title = hd_dongbei.3011.t
+	desc = hd_dongbei.3011.desc
+	theme = war
+	override_background = { reference = mpo_raid_burning_asian }
+	left_portrait = { character = root animation = personality_bold }
+	right_portrait = { character = scope:hd_dongbei_diren animation = personality_rational trigger = { exists = scope:hd_dongbei_diren } }
+
+	option = {
+		name = hd_dongbei.3011.a
+		trigger = { exists = scope:hd_dongbei_c1 }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3011.t
+			left_icon = root
+			hd_dongbei_jl_zhan_effect = { MOD = hd_dongbei_jl_zhishu_modifier }
+			create_maa_regiment = { type = hd_wuhuan_qicong check_can_recruit = no size = 2 }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3011.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3011.t
+			left_icon = root
+			hd_dongbei_jl_chengfan_effect = yes
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.3011.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 25 }
+	}
+}
+
+# 师出玄菟
+hd_dongbei.3020 = {
+	type = character_event
+	title = hd_dongbei.3020.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { current_year >= 427 }
+				desc = hd_dongbei.3020.desc_alt
+			}
+			triggered_desc = {
+				trigger = { current_year >= 209 }
+				desc = hd_dongbei.3020.desc_alt2
+			}
+			desc = hd_dongbei.3020.desc
+		}
+	}
+	theme = war
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = { character = root animation = war_attacker }
+	right_portrait = { character = scope:hd_dongbei_ren animation = personality_rational trigger = { exists = scope:hd_dongbei_ren } }
+	immediate = {
+		if = {
+			limit = { exists = title:k_uuii_goguryeo_region.holder }
+			title:k_uuii_goguryeo_region.holder = { save_scope_as = hd_dongbei_diren }
+		}
+		else = {
+			title:d_gaojuli.holder ?= { save_scope_as = hd_dongbei_diren }
+		}
+		hd_dongbei_jl_find_ren_gouli_effect = yes
+		# 夫余君主：交好（好感 20 以上）或已向我称藩，才肯供粮
+		hd_dongbei_jl_find_fuyu_effect = { DUCHY = d_BAL_buyeo }
+		hd_dongbei_jl_find_fuyu_effect = { DUCHY = d_fuyu }
+	}
+
+	option = {
+		name = hd_dongbei.3020.a
+		trigger = { gold >= major_gold_value scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3020.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_xuanche_modifier years = 3 }
+			remove_short_term_gold = major_gold_value
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_gouli_effect = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { exists = scope:hd_dongbei_jl_war } }
+					add_gold = major_gold_value
+				}
+			}
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3020.b
+		trigger = { exists = scope:hd_dongbei_fuyuwang scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3020.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_fuyuliang_modifier years = 3 }
+			scope:hd_dongbei_fuyuwang = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_gouli_effect = yes }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3020.c
+		trigger = { scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3020.t
+			left_icon = root
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_gouli_effect = yes }
+		}
+		stress_and_fulfillment_impact = { patient = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_dongbei.3020.d
+		custom_tooltip = hd_dongbei.3020.src
+		ai_chance = { base = 0 }
+	}
+}
+
+# 刻石纪功
+hd_dongbei.3021 = {
+	type = character_event
+	title = hd_dongbei.3021.t
+	desc = hd_dongbei.3021.desc
+	theme = war
+	override_background = { reference = bp3_mountain_winter }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_dongbei_ren animation = personality_rational trigger = { exists = scope:hd_dongbei_ren } }
+	immediate = {
+		hd_dongbei_jl_find_ren_gouli_effect = yes
+	}
+
+	option = {
+		name = hd_dongbei.3021.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3021.t
+			left_icon = root
+			hd_dongbei_jl_chengfan_effect = yes
+			add_prestige = major_prestige_gain
+			add_character_modifier = { modifier = hd_dongbei_jl_keshi_modifier years = 10 }
+			if = {
+				limit = { scope:hd_dongbei_ren ?= { is_alive = yes } }
+				scope:hd_dongbei_ren = { add_prestige = medium_prestige_gain }
+			}
+		}
+		custom_tooltip = hd_dongbei.3021.src
+		stress_and_fulfillment_impact = { vengeful = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3021.b
+		trigger = { exists = scope:hd_dongbei_c1 }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3021.t
+			left_icon = root
+			hd_dongbei_jl_zhan_effect = { MOD = hd_dongbei_jl_zhishu_modifier }
+			if = {
+				limit = { scope:hd_dongbei_ren ?= { is_alive = yes } }
+				scope:hd_dongbei_ren = { add_prestige = medium_prestige_gain }
+			}
+		}
+		stress_and_fulfillment_impact = { content = minor_stress_impact_gain }
+		ai_chance = { base = 25 }
+	}
+}
+
+# 荒地遗民
+hd_dongbei.3030 = {
+	type = character_event
+	title = hd_dongbei.3030.t
+	desc = hd_dongbei.3030.desc
+	theme = realm
+	override_background = { reference = terrain }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_dongbei_ren animation = personality_rational trigger = { exists = scope:hd_dongbei_ren } }
+	immediate = {
+		hd_dongbei_jl_find_hanhui_effect = yes
+		hd_dongbei_jl_find_ren_daifang_effect = yes
+	}
+
+	option = {
+		name = hd_dongbei.3030.a
+		trigger = { gold >= medium_gold_value scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3030.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			custom_tooltip = hd_dongbei_jl_yimin_tt
+			hidden_effect = { hd_dongbei_jl_yimin_effect = yes }
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_daifang_effect = yes }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3030.b
+		trigger = { scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3030.t
+			left_icon = root
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_daifang_effect = yes }
+		}
+		stress_and_fulfillment_impact = { calm = minor_stress_impact_gain }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = hd_dongbei.3030.c
+		trigger = { gold >= medium_gold_value }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3030.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			custom_tooltip = hd_dongbei_jl_yimin_tt
+			hidden_effect = { hd_dongbei_jl_yimin_effect = yes }
+		}
+		stress_and_fulfillment_impact = { wrathful = minor_stress_impact_gain }
+		ai_chance = { base = 0 }
+	}
+
+	option = {
+		name = hd_dongbei.3030.d
+		custom_tooltip = hd_dongbei.3030.src
+		ai_chance = { base = 0 }
+	}
+}
+
+# 印绶衣帻
+hd_dongbei.3031 = {
+	type = character_event
+	title = hd_dongbei.3031.t
+	desc = hd_dongbei.3031.desc
+	theme = diplomacy
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_dongbei_diren animation = personality_rational trigger = { exists = scope:hd_dongbei_diren } }
+	immediate = {
+		hd_dongbei_jl_find_ren_daifang_effect = yes
+	}
+
+	option = {
+		name = hd_dongbei.3031.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3031.t
+			left_icon = root
+			hd_dongbei_jl_chengfan_effect = yes
+			add_prestige = medium_prestige_gain
+			if = {
+				limit = { scope:hd_dongbei_ren ?= { is_alive = yes } }
+				scope:hd_dongbei_ren = { add_prestige = medium_prestige_gain }
+			}
+		}
+		custom_tooltip = hd_dongbei.3031.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3031.b
+		trigger = { exists = scope:hd_dongbei_c1 }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3031.t
+			left_icon = root
+			hd_dongbei_jl_zhan_effect = { MOD = hd_dongbei_jl_zhishu_modifier }
+			if = {
+				limit = { scope:hd_dongbei_ren ?= { is_alive = yes } }
+				scope:hd_dongbei_ren = { add_prestige = medium_prestige_gain }
+			}
+		}
+		stress_and_fulfillment_impact = { content = minor_stress_impact_gain }
+		ai_chance = { base = 40 }
+	}
+}
+
+# 南望乐浪
+hd_dongbei.3040 = {
+	type = character_event
+	title = hd_dongbei.3040.t
+	desc = hd_dongbei.3040.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = { character = root animation = personality_bold }
+	right_portrait = { character = scope:hd_dongbei_diren animation = personality_rational trigger = { exists = scope:hd_dongbei_diren } }
+	immediate = {
+		hd_dongbei_jl_find_lelang_effect = yes
+	}
+
+	option = {
+		name = hd_dongbei.3040.a
+		trigger = { gold >= major_gold_value scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3040.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_xuanche_modifier years = 3 }
+			remove_short_term_gold = major_gold_value
+			custom_tooltip = hd_dongbei_jl_xuanzhan_jun_tt
+			hidden_effect = { hd_dongbei_jl_war_lelang_effect = yes }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { exists = scope:hd_dongbei_jl_war } }
+					add_gold = major_gold_value
+				}
+			}
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3040.b
+		trigger = { scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3040.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_suiqin_modifier years = 3 }
+			add_prestige = minor_prestige_gain
+			custom_tooltip = hd_dongbei_jl_xuanzhan_jun_tt
+			hidden_effect = { hd_dongbei_jl_war_lelang_effect = yes }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3040.c
+		custom_tooltip = hd_dongbei.3040.src
+		ai_chance = { base = 0 }
+	}
+}
+
+# 郡城易主
+hd_dongbei.3041 = {
+	type = character_event
+	title = hd_dongbei.3041.t
+	desc = hd_dongbei.3041.desc
+	theme = realm
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = hd_dongbei.3041.a
+		trigger = { hd_dongbei_jl_jun_ke_qu_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3041.t
+			left_icon = root
+			hd_dongbei_jl_qu_jun_effect = { MOD = hd_dongbei_jl_limin_modifier }
+		}
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3041.b
+		trigger = { hd_dongbei_jl_jun_ke_qu_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3041.t
+			left_icon = root
+			hd_dongbei_jl_qu_jun_effect = { MOD = hd_dongbei_jl_ximin_modifier }
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_jl_shiguo_modifier years = 10 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = hd_dongbei.3041.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3041.t
+			left_icon = root
+			hd_dongbei_jl_chengfan_effect = yes
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.3041.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 5 }
+	}
+}
+
+# 侨置乐浪
+hd_dongbei.3043 = {
+	type = character_event
+	title = hd_dongbei.3043.t
+	desc = hd_dongbei.3043.desc
+	theme = realm
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_dongbei_laitou animation = personality_rational trigger = { exists = scope:hd_dongbei_laitou } }
+	trigger = { is_alive = yes is_landed = yes }
+	immediate = {
+		hd_dongbei_jl_find_laitou_effect = yes
+	}
+
+	option = {
+		name = hd_dongbei.3043.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3043.t
+			left_icon = root
+			hd_dongbei_jl_shou_laitou_effect = yes
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_jl_qiaozhi_modifier years = 15 } }
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.3043.src
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3043.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3043.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_jl_sanhu_modifier years = 10 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = hd_dongbei.3043.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3043.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = minor_piety_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 5 }
+	}
+}
+
+# 夫余来使
+hd_dongbei.3050 = {
+	type = character_event
+	title = hd_dongbei.3050.t
+	desc = hd_dongbei.3050.desc
+	theme = diplomacy
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_dongbei_fuyuwang animation = personality_rational trigger = { exists = scope:hd_dongbei_fuyuwang } }
+	immediate = {
+		random_close_or_extended_family_member = {
+			limit = { hd_dongbei_jl_zongnv_trigger = yes scope:hd_dongbei_fuyuwang = { is_male = yes is_adult = yes is_married = no is_betrothed = no can_marry_trigger = yes } }
+			save_scope_as = hd_dongbei_zongnv
+		}
+	}
+
+	option = {
+		name = hd_dongbei.3050.a
+		trigger = { exists = scope:hd_dongbei_zongnv scope:hd_dongbei_fuyuwang = { is_alive = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3050.t
+			left_icon = root
+			hd_dongbei_jl_shoufan_effect = yes
+			scope:hd_dongbei_fuyuwang = { marry = scope:hd_dongbei_zongnv }
+			hidden_effect = { hd_dongbei_jl_huibao_effect = yes }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3050.b
+		trigger = { scope:hd_dongbei_fuyuwang = { is_alive = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3050.t
+			left_icon = root
+			hd_dongbei_jl_shoufan_effect = yes
+			hidden_effect = { hd_dongbei_jl_huibao_effect = yes }
+		}
+		ai_chance = { base = 60
+opinion_modifier = { opinion_target = scope:hd_dongbei_fuyuwang multiplier = 0.5 } }
+	}
+
+	option = {
+		name = hd_dongbei.3050.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3050.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			hidden_effect = { scope:hd_dongbei_fuyuwang = { trigger_event = hd_dongbei.3057 } }
+		}
+		custom_tooltip = hd_dongbei.3050.src
+		ai_chance = { base = 30 }
+	}
+}
+
+# 夫余复国
+hd_dongbei.3051 = {
+	type = character_event
+	title = hd_dongbei.3051.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { scope:hd_dongbei_guiren ?= { is_alive = yes is_landed = yes } } }
+				desc = hd_dongbei.3051.desc_alt
+			}
+			desc = hd_dongbei.3051.desc
+		}
+	}
+	theme = war
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_dongbei_guiren animation = personality_rational trigger = { exists = scope:hd_dongbei_guiren } }
+
+	option = {
+		name = hd_dongbei.3051.a
+		trigger = { scope:hd_dongbei_guiren ?= { is_alive = yes is_landed = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3051.t
+			left_icon = root
+			custom_tooltip = hd_dongbei_jl_fuyu_chengfan_tt
+			hidden_effect = {
+				root.top_liege = { save_scope_as = hd_dongbei_zongzhu }
+				hd_dongbei_jl_make_tributary_effect = { WHO = scope:hd_dongbei_guiren }
+			}
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.3051.src
+		stress_and_fulfillment_impact = { humble = minor_stress_impact_gain }
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3051.b
+		trigger = { scope:hd_dongbei_guiren ?= { is_alive = yes is_landed = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3051.t
+			left_icon = root
+			add_prestige = major_prestige_gain
+			scope:hd_dongbei_guiren = { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = hd_dongbei.3051.c
+		trigger = { NOT = { scope:hd_dongbei_guiren ?= { is_alive = yes is_landed = yes } } exists = scope:hd_dongbei_c1 }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3051.t
+			left_icon = root
+			hd_dongbei_jl_zhan_effect = { MOD = hd_dongbei_jl_zhishu_modifier }
+		}
+		ai_chance = { base = 100 }
+	}
+
+	option = {
+		name = hd_dongbei.3051.d
+		trigger = { NOT = { scope:hd_dongbei_guiren ?= { is_alive = yes is_landed = yes } } NOT = { exists = scope:hd_dongbei_c1 } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3051.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+		}
+		ai_chance = { base = 100 }
+	}
+}
+
+# 还我故国
+hd_dongbei.3052 = {
+	type = character_event
+	title = hd_dongbei.3052.t
+	desc = hd_dongbei.3052.desc
+	theme = realm
+	override_background = { reference = bp3_plains_winter }
+	left_portrait = { character = root animation = happiness }
+
+	option = {
+		name = hd_dongbei.3052.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3052.t
+			left_icon = root
+			add_piety = medium_piety_gain
+			add_prestige = medium_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.3052.src
+	}
+
+	option = {
+		name = hd_dongbei.3052.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3052.t
+			left_icon = root
+			capital_county ?= { add_county_modifier = { modifier = hd_dongbei_jl_guiren_modifier years = 10 } }
+		}
+	}
+}
+
+# 亡国之请
+hd_dongbei.3055 = {
+	type = character_event
+	title = hd_dongbei.3055.t
+	desc = hd_dongbei.3055.desc
+	theme = war
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_dongbei_guiren animation = personality_rational trigger = { exists = scope:hd_dongbei_guiren } }
+
+	option = {
+		name = hd_dongbei.3055.a
+		trigger = { scope:hd_dongbei_guiren = { is_alive = yes } scope:hd_dongbei_diren ?= { hd_dongbei_jl_foe_ok_trigger = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3055.t
+			left_icon = root
+			custom_tooltip = hd_dongbei_jl_xuanzhan_tt
+			hidden_effect = { hd_dongbei_jl_war_fuguo_effect = yes }
+		}
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+		ai_chance = { base = 50
+opinion_modifier = { opinion_target = scope:hd_dongbei_guiren multiplier = 0.5 }
+modifier = { factor = 0 is_at_war = yes }
+modifier = { factor = 0 max_military_strength < scope:hd_dongbei_diren.max_military_strength } }
+	}
+
+	option = {
+		name = hd_dongbei.3055.b
+		trigger = { gold >= medium_gold_value scope:hd_dongbei_guiren = { is_alive = yes } }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3055.t
+			left_icon = root
+			pay_short_term_gold = { target = scope:hd_dongbei_guiren gold = medium_gold_value }
+			hidden_effect = { scope:hd_dongbei_guiren = { trigger_event = hd_dongbei.3059 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 30 }
+	}
+
+	option = {
+		name = hd_dongbei.3055.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3055.t
+			left_icon = root
+			hidden_effect = { scope:hd_dongbei_guiren = { trigger_event = hd_dongbei.3059 } }
+		}
+		custom_tooltip = hd_dongbei.3055.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = { base = 40 }
+	}
+}
+
+# 受其庇护
+hd_dongbei.3056 = {
+	type = character_event
+	title = hd_dongbei.3056.t
+	desc = hd_dongbei.3056.desc
+	theme = diplomacy
+	override_background = { reference = bp3_plains_winter }
+	left_portrait = { character = root animation = happiness }
+
+	option = {
+		name = hd_dongbei.3056.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3056.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_bihu_modifier years = 10 }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.3056.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3056.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_jl_zhengbei_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+	}
+}
+
+# 空手而归
+hd_dongbei.3057 = {
+	type = character_event
+	title = hd_dongbei.3057.t
+	desc = hd_dongbei.3057.desc
+	theme = diplomacy
+	override_background = { reference = bp3_plains_winter }
+	left_portrait = { character = root animation = sadness }
+
+	option = {
+		name = hd_dongbei.3057.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3057.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_dongbei_jl_zhengbei_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.3057.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3057.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+}
+
+# 兵送归国
+hd_dongbei.3058 = {
+	type = character_event
+	title = hd_dongbei.3058.t
+	desc = hd_dongbei.3058.desc
+	theme = war
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = hd_dongbei.3058.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3058.t
+			left_icon = root
+			custom_tooltip = hd_dongbei_jl_congjun_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						exists = scope:hd_dongbei_jl_war
+						is_at_war = no
+					}
+					scope:hd_dongbei_jl_war = { add_attacker = root }
+				}
+			}
+			add_prestige = minor_prestige_gain
+		}
+		custom_tooltip = hd_dongbei.3058.src
+		stress_and_fulfillment_impact = { craven = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.3058.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3058.t
+			left_icon = root
+			add_piety = minor_piety_gain
+		}
+		stress_and_fulfillment_impact = { brave = minor_stress_impact_gain }
+	}
+}
+
+# 留居沃沮
+hd_dongbei.3059 = {
+	type = character_event
+	title = hd_dongbei.3059.t
+	desc = hd_dongbei.3059.desc
+	theme = realm
+	override_background = { reference = bp3_mountain_winter }
+	left_portrait = { character = root animation = sadness }
+
+	option = {
+		name = hd_dongbei.3059.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3059.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_daishi_modifier years = 10 }
+		}
+		custom_tooltip = hd_dongbei.3059.src
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.3059.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3059.t
+			left_icon = root
+			add_gold = minor_gold_value
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 罢兵而还
+hd_dongbei.3081 = {
+	type = character_event
+	title = hd_dongbei.3081.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_dongbei_jl_changci ?= flag:liucheng }
+				desc = hd_dongbei.3081.desc_alt
+			}
+			triggered_desc = {
+				trigger = { scope:hd_dongbei_jl_changci ?= flag:gouli }
+				desc = hd_dongbei.3081.desc_alt2
+			}
+			desc = hd_dongbei.3081.desc
+		}
+	}
+	theme = war
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = hd_dongbei.3081.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3081.t
+			left_icon = root
+			capital_county ?= { add_county_modifier = { modifier = hd_dongbei_jl_xiubing_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.3081.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3081.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 败军而归
+hd_dongbei.3082 = {
+	type = character_event
+	title = hd_dongbei.3082.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_dongbei_jl_changci ?= flag:liucheng }
+				desc = hd_dongbei.3082.desc_alt
+			}
+			desc = hd_dongbei.3082.desc
+		}
+	}
+	theme = war
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = { character = root animation = sadness }
+
+	option = {
+		name = hd_dongbei.3082.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3082.t
+			left_icon = root
+			add_prestige = minor_prestige_loss
+			capital_county ?= { add_county_modifier = { modifier = hd_dongbei_jl_xiubing_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_dongbei.3082.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_dongbei.3082.t
+			left_icon = root
+			add_character_modifier = { modifier = hd_dongbei_jl_shousai_modifier years = 3 }
+		}
+		stress_and_fulfillment_impact = { brave = minor_stress_impact_gain }
+	}
+}
+

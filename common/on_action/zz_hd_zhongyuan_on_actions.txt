@@ -1,0 +1,10 @@
+﻿# 中原风味：陂渠小修后的损坏（2026-12-15）。只追加子 on_action
+yearly_global_pulse = { on_actions = { hd_zhongyuan_yearly } }
+
+hd_zhongyuan_yearly = {
+	effect = {
+		hd_zhongyuan_beiqu_decay_effect = { COUNTY = c_luoyang }
+		hd_zhongyuan_beiqu_decay_effect = { COUNTY = c_uuii_p_761 }
+		hd_zhongyuan_beiqu_decay_effect = { COUNTY = c_uuii_p_1763 }
+	}
+}

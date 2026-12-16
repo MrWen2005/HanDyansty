@@ -1,0 +1,213 @@
+﻿# 中原风味：条件（2026-12-15）
+# 五小区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；每县只归一区，与两淮、齐鲁、南方、西北不重叠
+
+# Scope：角色。首府在河洛
+hd_zhongyuan_fw_heluo_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_henan } # 河南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_henan_yuzhou } # 嵩山
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_rongyang } # 荥阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_henei } # 河内
+	}
+}
+
+# Scope：角色。首府在颍汝
+hd_zhongyuan_fw_yingru_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yinchuan } # 颍川
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xiangcheng } # 襄城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yingchuan_jingzhou } # 舞阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_runan } # 汝南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_ruyang } # 汝阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xincai } # 新蔡
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_ruyin } # 汝阴
+	}
+}
+
+# Scope：角色。首府在陈留东郡
+hd_zhongyuan_fw_chenliu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chenliu } # 济阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chenliu_yuzhou } # 陈留
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongjun } # 东郡
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunqiu } # 鄄城
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_ji } # 汲
+	}
+}
+
+# Scope：角色。首府在梁宋与陈
+hd_zhongyuan_fw_liangchen_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_liangguo } # 梁
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiyin } # 济阴
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_longkang } # 酂
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chenguo } # 陈
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nandun } # 南顿
+	}
+}
+
+# Scope：角色。首府在南阳
+hd_zhongyuan_fw_nanyang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanyang } # 南阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xinye } # 新野
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_anlu } # 章陵
+	}
+}
+
+# Scope：角色。首府在中原（五小区之一）
+hd_zhongyuan_fw_any_trigger = {
+	OR = {
+		hd_zhongyuan_fw_heluo_trigger = yes
+		hd_zhongyuan_fw_yingru_trigger = yes
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		hd_zhongyuan_fw_liangchen_trigger = yes
+		hd_zhongyuan_fw_nanyang_trigger = yes
+	}
+}
+
+# Scope：县头衔。此县在中原（五小区之一）
+hd_zhongyuan_county_trigger = {
+	OR = {
+		duchy ?= title:d_henan
+		duchy ?= title:d_henan_yuzhou
+		duchy ?= title:d_rongyang
+		duchy ?= title:d_henei
+		duchy ?= title:d_yinchuan
+		duchy ?= title:d_xiangcheng
+		duchy ?= title:d_yingchuan_jingzhou
+		duchy ?= title:d_runan
+		duchy ?= title:d_ruyang
+		duchy ?= title:d_xincai
+		duchy ?= title:d_ruyin
+		duchy ?= title:d_chenliu
+		duchy ?= title:d_chenliu_yuzhou
+		duchy ?= title:d_dongjun
+		duchy ?= title:d_dunqiu
+		duchy ?= title:d_ji
+		duchy ?= title:d_liangguo
+		duchy ?= title:d_jiyin
+		duchy ?= title:d_longkang
+		duchy ?= title:d_chenguo
+		duchy ?= title:d_nandun
+		duchy ?= title:d_nanyang
+		duchy ?= title:d_xinye
+		duchy ?= title:d_anlu
+	}
+}
+
+# Scope：角色。汉人领主；其余（鲜卑、羯、匈奴、氐、羌等）一律按异族领主
+hd_zhongyuan_han_lord_trigger = {
+	culture = { has_cultural_pillar = heritage_chinese }
+}
+
+# Scope：角色。与 $SELF$ 一汉一胡
+hd_zhongyuan_opposite_trigger = {
+	OR = {
+		AND = {
+			hd_zhongyuan_han_lord_trigger = yes
+			$SELF$ = { hd_zhongyuan_han_lord_trigger = no }
+		}
+		AND = {
+			hd_zhongyuan_han_lord_trigger = no
+			$SELF$ = { hd_zhongyuan_han_lord_trigger = yes }
+		}
+	}
+}
+
+# Scope：角色。可作“对岸之主”：与我方最高领主接壤的最高领主，与我一汉一胡，且未与我方交战。须先存 scope:hd_zhongyuan_self
+hd_zhongyuan_duian_lord_trigger = {
+	is_alive = yes
+	highest_held_title_tier >= tier_duchy
+	hd_zhongyuan_opposite_trigger = { SELF = scope:hd_zhongyuan_self }
+	NOT = { is_at_war_with = scope:hd_zhongyuan_self }
+	NOT = { is_at_war_with = scope:hd_zhongyuan_self.top_liege }
+}
+
+# Scope：角色。有“对岸之主”
+hd_zhongyuan_has_duian_trigger = {
+	save_temporary_scope_as = hd_zhongyuan_self
+	top_liege = {
+		any_neighboring_top_liege_realm_owner = { hd_zhongyuan_duian_lord_trigger = yes }
+	}
+}
+
+# Scope：角色。身边有胡人之政：本人的最高领主或其接壤的最高领主不是汉人
+hd_zhongyuan_jin_hu_trigger = {
+	top_liege = {
+		OR = {
+			hd_zhongyuan_han_lord_trigger = no
+			any_neighboring_top_liege_realm_owner = { hd_zhongyuan_han_lord_trigger = no }
+		}
+	}
+}
+
+# Scope：省份。中原的实体坞堡，县主是 scope:hd_zhongyuan_self 或其封臣，坞主另有其人。坞主、坞堡全用现成坞堡系统
+hd_zhongyuan_wuzhu_province_trigger = {
+	hd_wubao_province_active_trigger = yes
+	trade_post_owner ?= {
+		is_alive = yes
+		NOT = { this = scope:hd_zhongyuan_self }
+	}
+	county ?= {
+		hd_zhongyuan_county_trigger = yes
+		holder ?= {
+			OR = {
+				this = scope:hd_zhongyuan_self
+				is_vassal_or_below_of = scope:hd_zhongyuan_self
+			}
+		}
+	}
+}
+
+# Scope：角色。境内（中原）有坞主
+hd_zhongyuan_has_wuzhu_trigger = {
+	save_temporary_scope_as = hd_zhongyuan_self
+	has_global_variable_list = hd_wubao_provinces
+	any_in_global_list = {
+		variable = hd_wubao_provinces
+		hd_zhongyuan_wuzhu_province_trigger = yes
+	}
+}
+
+# Scope：角色。$DUCHY$ 郡过半法理县在我或我的封臣手里（“据某郡”）
+hd_zhongyuan_ju_jun_trigger = {
+	save_temporary_scope_as = hd_zhongyuan_ju
+	title:$DUCHY$ = {
+		any_de_jure_county = {
+			percent >= 0.5
+			holder ?= {
+				OR = {
+					this = scope:hd_zhongyuan_ju
+					is_vassal_or_below_of = scope:hd_zhongyuan_ju
+				}
+			}
+		}
+	}
+}
+
+# Scope：角色。洛阳在我或我的封臣手里
+hd_zhongyuan_ju_luoyang_trigger = {
+	save_temporary_scope_as = hd_zhongyuan_ju
+	title:c_luoyang.holder ?= {
+		OR = {
+			this = scope:hd_zhongyuan_ju
+			is_vassal_or_below_of = scope:hd_zhongyuan_ju
+		}
+	}
+}
+
+# Scope：角色。三处陂渠可修：据其郡，且该处没有修过（县头衔变量 hd_zhongyuan_beiqu，见效果文件）
+hd_zhongyuan_qianjin_ready_trigger = {
+	current_year >= 190
+	NOT = { title:c_luoyang = { has_variable = hd_zhongyuan_beiqu } }
+	hd_zhongyuan_ju_jun_trigger = { DUCHY = d_henan }
+}
+hd_zhongyuan_shimen_ready_trigger = {
+	NOT = { title:c_uuii_p_761 = { has_variable = hd_zhongyuan_beiqu } }
+	hd_zhongyuan_ju_jun_trigger = { DUCHY = d_rongyang }
+}
+hd_zhongyuan_liumen_ready_trigger = {
+	NOT = { title:c_uuii_p_1763 = { has_variable = hd_zhongyuan_beiqu } }
+	hd_zhongyuan_ju_jun_trigger = { DUCHY = d_nanyang }
+}

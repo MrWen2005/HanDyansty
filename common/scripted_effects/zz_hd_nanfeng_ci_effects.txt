@@ -1,0 +1,222 @@
+﻿# 2026-12-15 南方风味第三期：祠神三策与蒋侯加封线。
+# 三策作用于 scope:hd_nanfeng_ci_duchy（首府所在的祠神之郡）里本人直辖的县；楚巫县照 D9 惯例不毁、不挂淫祀之风。
+# 蒋侯爵位只存一个全局变量 hd_nanfeng_jianghou_rank（不带 days）：0 未封 / 1 中都侯 / 2 祠毁 / 3 钟山王（相国、大都督）
+# 史实节点另记 hd_nanfeng_jianghou_node（已处理到哪一年的节点：0 / 229 / 421 / 454 / 466），只防重复，不显示。
+
+############################################################
+# 三策（root = 决策者，scope:hd_nanfeng_ci_duchy / scope:hd_nanfeng_ci_god 已存在）
+############################################################
+# 封神立庙：花钱，得虔诚；郡内各县去淫祀之风、挂封神修正；经学封臣不满
+hd_nanfeng_ci_feng_effect = {
+	remove_treasury_or_gold = medium_treasury_or_gold_value
+	add_piety = medium_piety_gain
+	every_held_title = {
+		limit = { hd_nanfeng_ci_county_in_duchy_trigger = yes }
+		custom = hd_nanfeng_ci_counties_in_duchy
+		if = {
+			limit = { has_county_modifier = hd_hanfl_yinsi_modifier }
+			remove_county_modifier = hd_hanfl_yinsi_modifier
+		}
+		if = {
+			limit = { NOT = { has_county_modifier = hd_nanfeng_ci_feng_modifier } }
+			add_county_modifier = { modifier = hd_nanfeng_ci_feng_modifier }
+		}		hidden_effect = { remove_variable = hd_nanfeng_ci_hui }
+	}
+	every_vassal = {
+		limit = { rite ?= rite:jingxue }
+		custom = hd_nanfeng_ci_jingxue_vassals
+		add_opinion = { target = root modifier = hd_nanfeng_ci_feng_opinion opinion = -10 }
+	}
+	if = {
+		limit = { scope:hd_nanfeng_ci_god = flag:jianghou }
+		hd_nanfeng_jianghou_feng_effect = yes
+	}
+	hd_xinan_ci_feng_effect = yes	# 西南风味第四期：杜主、滇池黑水神各自的修正（其余神什么也不做）
+}
+
+# 听其自祀：去掉封神修正，留（或挂回）淫祀之风；无代价
+hd_nanfeng_ci_ting_effect = {
+	every_held_title = {
+		limit = { hd_nanfeng_ci_county_in_duchy_trigger = yes }
+		custom = hd_nanfeng_ci_counties_in_duchy
+		if = {
+			limit = { has_county_modifier = hd_nanfeng_ci_feng_modifier }
+			remove_county_modifier = hd_nanfeng_ci_feng_modifier
+		}
+		hd_hanfl_yinsi_add_effect = yes
+		hidden_effect = { remove_variable = hd_nanfeng_ci_hui }
+	}
+	hd_xinan_ci_ting_effect = yes	# 西南风味第四期：撤去杜主、黑水神的封祀修正
+}
+
+# 禁断毁祠：沿用 D9 禁断淫祀（hd_hanfl.1201 的民怨），另把郡内已封的祠一并拆去，并毁盟（第四期接口）
+hd_nanfeng_ci_hui_effect = {
+	add_prestige = minor_prestige_loss
+	every_held_title = {
+		limit = {
+			hd_nanfeng_ci_county_in_duchy_trigger = yes
+			has_county_modifier = hd_nanfeng_ci_feng_modifier
+			hd_hanfl_county_not_chuwu_trigger = yes
+		}
+		custom = hd_nanfeng_ci_counties_in_duchy
+		remove_county_modifier = hd_nanfeng_ci_feng_modifier
+		set_variable = { name = hd_hanfl_yinsi_just_destroyed value = yes days = 30 }
+	}
+	hd_hanfl_yinsi_destroy_effect = yes
+	hd_nanfeng_meng_break_effect = yes
+	# 记下“已毁”（不带 days），三策据此互斥；改选封、听时删去
+	hidden_effect = {
+		every_held_title = {
+			limit = { hd_nanfeng_ci_county_in_duchy_trigger = yes }
+			set_variable = { name = hd_nanfeng_ci_hui value = yes }
+		}
+	}
+	if = {
+		limit = { scope:hd_nanfeng_ci_god = flag:jianghou }
+		hd_nanfeng_jianghou_set_rank_effect = { RANK = 2 }
+	}
+	hd_xinan_ci_hui_effect = yes	# 西南风味第四期：撤去杜主、黑水神的封祀修正；毁杜主祠另挂春耕民怨
+}
+
+############################################################
+# 蒋侯爵位
+############################################################
+# 只改全局变量，提示一行写出新封号
+hd_nanfeng_jianghou_set_rank_effect = {
+	custom_tooltip = hd_nanfeng_jianghou_rank_set_$RANK$_tt
+	hidden_effect = {
+		set_global_variable = { name = hd_nanfeng_jianghou_rank value = $RANK$ }
+	}
+}
+
+# 封蒋侯：未封或祠毁时复为中都侯；已是钟山王则不降
+hd_nanfeng_jianghou_feng_effect = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = global_var:hd_nanfeng_jianghou_rank }
+				global_var:hd_nanfeng_jianghou_rank = 0
+				global_var:hd_nanfeng_jianghou_rank = 2
+			}
+		}
+		hd_nanfeng_jianghou_set_rank_effect = { RANK = 1 }
+		# 229 节点还没来时由玩家先封了，节点不再重问
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { exists = global_var:hd_nanfeng_jianghou_node }
+						global_var:hd_nanfeng_jianghou_node < 229
+					}
+				}
+				set_global_variable = { name = hd_nanfeng_jianghou_node value = 229 }
+			}
+		}
+	}
+}
+
+# 开局：按开局年份直接给出当时的爵位与已过的节点
+hd_nanfeng_jianghou_game_start_effect = {
+	if = {
+		limit = { current_year >= 466 }
+		set_global_variable = { name = hd_nanfeng_jianghou_rank value = 3 }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = 466 }
+	}
+	else_if = {
+		limit = { current_year >= 454 }
+		set_global_variable = { name = hd_nanfeng_jianghou_rank value = 1 }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = 454 }
+	}
+	else_if = {
+		limit = { current_year >= 421 }
+		set_global_variable = { name = hd_nanfeng_jianghou_rank value = 2 }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = 421 }
+	}
+	else_if = {
+		limit = { current_year >= 229 }
+		set_global_variable = { name = hd_nanfeng_jianghou_rank value = 1 }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = 229 }
+	}
+	else = {
+		set_global_variable = { name = hd_nanfeng_jianghou_rank value = 0 }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = 0 }
+	}
+	debug_log = "HD_NANFENG JIANGHOU START"
+}
+
+# 每年一次：到了节点年份，向当时持有建业（c_uuii_p_4389）者的最高领主发抉择事件；不强制，AI 按史实倾向选
+# 当年建业无人持有就等到下一年；节点窗口过了仍无人可问，静默跳过，爵位不变
+hd_nanfeng_jianghou_yearly_effect = {
+	if = {
+		limit = { NOT = { exists = global_var:hd_nanfeng_jianghou_node } }
+		hd_nanfeng_jianghou_game_start_effect = yes
+	}
+	if = {
+		limit = { exists = title:c_uuii_p_4389.holder }
+		title:c_uuii_p_4389.holder.top_liege = { save_scope_as = hd_nanfeng_jianghou_lord }
+	}
+	# 229：孙权封中都侯，改钟山为蒋山
+	if = {
+		limit = {
+			current_year >= 229
+			global_var:hd_nanfeng_jianghou_node < 229
+		}
+		hd_nanfeng_jianghou_node_effect = { NODE = 229 LAST = 260 EVENT = hd_nanfeng.3211 }
+	}
+	# 421：永初二年普禁淫祀，蒋祠被毁（祠已毁则跳过）
+	else_if = {
+		limit = {
+			current_year >= 421
+			global_var:hd_nanfeng_jianghou_node < 421
+		}
+		if = {
+			limit = { global_var:hd_nanfeng_jianghou_rank = 2 }
+			set_global_variable = { name = hd_nanfeng_jianghou_node value = 421 }
+		}
+		else = {
+			hd_nanfeng_jianghou_node_effect = { NODE = 421 LAST = 440 EVENT = hd_nanfeng.3212 }
+		}
+	}
+	# 454：孝建初重修蒋山祠（祠未毁则跳过）
+	else_if = {
+		limit = {
+			current_year >= 454
+			global_var:hd_nanfeng_jianghou_node < 454
+		}
+		if = {
+			limit = { NOT = { global_var:hd_nanfeng_jianghou_rank = 2 } }
+			set_global_variable = { name = hd_nanfeng_jianghou_node value = 454 }
+		}
+		else = {
+			hd_nanfeng_jianghou_node_effect = { NODE = 454 LAST = 470 EVENT = hd_nanfeng.3213 }
+		}
+	}
+	# 466：明帝前后加号相国、大都督、钟山王（须是中都侯）
+	else_if = {
+		limit = {
+			current_year >= 466
+			global_var:hd_nanfeng_jianghou_node < 466
+		}
+		if = {
+			limit = { NOT = { global_var:hd_nanfeng_jianghou_rank = 1 } }
+			set_global_variable = { name = hd_nanfeng_jianghou_node value = 466 }
+		}
+		else = {
+			hd_nanfeng_jianghou_node_effect = { NODE = 466 LAST = 490 EVENT = hd_nanfeng.3214 }
+		}
+	}
+}
+
+# 节点公共处理：窗口已过就记为已处理；否则有人可问就发事件并记为已处理
+hd_nanfeng_jianghou_node_effect = {
+	if = {
+		limit = { current_year > $LAST$ }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = $NODE$ }
+	}
+	else_if = {
+		limit = { exists = scope:hd_nanfeng_jianghou_lord }
+		scope:hd_nanfeng_jianghou_lord = { trigger_event = $EVENT$ }
+		set_global_variable = { name = hd_nanfeng_jianghou_node value = $NODE$ }
+		debug_log = "HD_NANFENG JIANGHOU NODE $NODE$"
+	}
+}

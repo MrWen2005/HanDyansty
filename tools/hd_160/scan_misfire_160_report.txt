@@ -1,0 +1,1215 @@
+# 160 开局（160.1.26）误触发候选扫描 —— scan_misfire_160.py 生成，勿手改
+# 入口 5520 个，可达定义 52830 个；命中定义：自动入口 274、玩家/AI 选择入口 46
+# 已按「160 下无可达设置方的旗标/变量读取为假」剪枝（静态推断，2594 个名字），剪掉的分支不列
+
+====================================================================================================
+一、自动入口（on_action / 故事 / 局势）
+====================================================================================================
+
+【直接点名】
+- on_action:hd_cao_expansion_on_death  [common/on_action/zz_hd_cao_expansion_on_actions.txt:3]
+    人物: cao_cao(155)
+- on_action:hd_dong_aftermath_actor_death  [common/on_action/zz_hd_dong_aftermath_on_actions.txt:46]
+    人物: cao_cao(155) dong_zhuo_2(139) li_jue(148) wang_yun(137)
+- on_action:hd_yuan_expansion_on_death  [common/on_action/zz_hd_yuan_expansion_on_actions.txt:3]
+    人物: yuan_shao(154)
+- on_action:hdn_lz_on_death  [common/on_action/zz_hdn_lz_on_actions.txt:15]
+    人物: liu_yan_5(135)
+    守卫: exists=character:liu_yan_5
+- story_cycles:hd_story_sun_jian_life  [common/story_cycles/zz_hd_historical_ai_story_cycles.txt:36]
+    人物: sun_jian(156)
+    守卫: NOT{has_variable=hd_benji_late}
+- on_action:hd_dong_preserve_historical_regent  [common/on_action/zz_hd_dong_aftermath_on_actions.txt:24]
+    人物: wang_yun(137)
+- on_action:hd_start_silk_road_184  [common/on_action/zz_hd_silk_road_startup.txt:8]
+    日期窗: current_date = 190.1.1 | current_date = 218.1.1
+    守卫: NOT{exists=global_var:hd_silk_road_184_initialized} ; OR{AND{game_start_date=190.1.1 current_date=190.1.1} AND{game_start_date=218.1.1 current_date=218.1.1} AND{game_start_date=346.12.10 current_date=346.12.10} AND{game_start_date=404.3.24 current_date=404.3.24} AND{game_start_date=304.11.20 current_date=304.11.20} AND{game_start_date=253.3.1 current_date=253.3.1} AND{game_start_date=263.9.20 curr …
+- on_action:WJ_miaoshi_historical_start  [common/on_action/WJ_tianjia_history_on_actions.txt:3]
+    人物: imperial_han_12(138) liu_bing_2(143) liu_hong_3(156) liu_zhi(132)
+- on_action:hd_celestial_authority_startup  [common/on_action/zz_hd_celestial_authority_startup.txt:10]
+    日期窗: current_date = 190.1.1
+- on_action:hd_sot_e_jingzhou_title_gain  [common/on_action/zz_hd_sot_events_on_actions.txt:18]
+    日期窗: current_year <= 215 | current_year >= 200
+    守卫: NOT{has_global_variable=hd_sot_e_done_jingzhou}
+- on_action:hd_hi_yearly_kebineng  [common/on_action/zz_hd_hi_on_actions.txt:39]
+    人物: ke_bi_neng(155)
+    日期窗: current_year >= 210 | current_year >= 216 | current_year >= 218
+    守卫: NOT{has_global_variable=hd_hi_done_kebineng} ; OR{AND{character:ke_bi_neng{is_alive=no}}} ; has_game_rule=hd_hi_kebineng_on
+
+【间接到达】
+- effect:hd_resolve_invalid_historical_world_chains_effect  [common/scripted_effects/zz_hd_historical_war_effects.txt:70]
+    路径: on_action:dynastic_cycle_monthly_pulse -> on_action:hd_historical_world_monthly_check -> effect:hd_resolve_invalid_historical_world_chains_effect
+    人物: cao_cao(155)
+    日期窗: current_date >= 220.1.1
+    守卫: NOT{exists=global_var:hd_chibi_world_active} ; NOT{exists=global_var:hd_chibi_world_open} ; NOT{exists=global_var:hd_chibi_world_resolved} ; character:cao_cao{is_alive=no} ; current_date>=220.1.1 ; exists=global_var:hd_guandu_world_resolved
+- trigger:hd_guandu_cao_won_trigger  [common/scripted_triggers/zz_hd_historical_war_triggers.txt:137]
+    路径: on_action:dynastic_cycle_monthly_pulse -> on_action:hd_historical_world_monthly_check -> effect:hd_resolve_invalid_historical_world_chains_effect -> trigger:hd_guandu_cao_won_trigger
+    人物: cao_cao(155) yuan_shao(154)
+- trigger:hdn_cb_in_cao_realm_trigger  [common/scripted_triggers/zz_hdn_cb_triggers.txt:11]
+    路径: on_action:dynastic_cycle_monthly_pulse -> on_action:hd_historical_world_monthly_check -> effect:hd_resolve_invalid_historical_world_chains_effect -> trigger:hdn_cb_in_cao_realm_trigger
+    人物: cao_cao(155)
+- effect:hd_hh_game_start_effect  [common/scripted_effects/hd_hh_effects.txt:36]
+    路径: on_action:on_game_start -> on_action:hd_hh_on_game_start -> effect:hd_hh_game_start_effect
+    日期窗: current_date < 184.1.1
+    守卫: NOT{exists=situation:hd_huanghe} ; current_date<184.1.1
+- effect:hd_lz_game_start_effect  [common/scripted_effects/zz_hd_lz_effects.txt:11]
+    路径: on_action:on_game_start -> on_action:hd_lz_on_game_start -> effect:hd_lz_game_start_effect
+    日期窗: current_date < 184.1.1 | current_date < 218.1.1 | current_date >= 190.1.1
+    守卫: NOT{exists=global_var:hd_lz_started} ; NOT{exists=situation:hd_lz_liangzhou} ; OR{current_date<184.1.1 current_date>=190.1.1} ; current_date<184.1.1 ; current_date<218.1.1
+- effect:hd_asp_record_history_effect  [common/scripted_effects/zz_hd_asp_effects.txt:1820]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_asp_after_lobby -> event:hd_asp.0010 -> effect:hd_asp_record_history_effect
+    人物: liu_chong_4(153) yuan_shu(155)
+    守卫: character:yuan_shu{is_alive=yes} ; is_alive=yes
+- effect:hd_asp_start_all_effect  [common/scripted_effects/zz_hd_asp_effects.txt:134]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_asp_after_lobby -> event:hd_asp.0010 -> effect:hd_asp_start_all_effect
+    日期窗: current_date <= 218.3.1 | current_date >= 218.1.1
+    守卫: OR{AND{current_date>=218.1.1 current_date<=218.3.1} AND{current_date>=253.3.1 current_date<=253.5.1} AND{current_date>=263.9.20 current_date<=263.11.20}} ; OR{AND{current_date>=218.1.1 current_date<=218.3.1}}
+- effect:hd_bk_arrive_sanli_zhu_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:584]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_sanli_zhu_effect -> effect:hd_bk_arrive_sanli_zhu_effect
+    人物: zheng_xuan(127)
+    守卫: NOR{exists=character:zheng_xuan has_global_variable=hd_hb_p_zheng_xuan has_global_variable=hd_bk_p_sanli_zhu}
+- effect:hd_bk_arrive_shanghan_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:756]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_shanghan_effect -> effect:hd_bk_arrive_shanghan_effect
+    人物: zhang_ji_2(154)
+    守卫: NOR{exists=character:zhang_ji_2 has_global_variable=hd_hanfl_zhang_ji has_global_variable=hd_hb_p_zhang_ji_2 has_global_variable=hd_bk_p_shanghan}
+- effect:hd_bk_arrive_simin_yueling_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:355]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_simin_yueling_effect -> effect:hd_bk_arrive_simin_yueling_effect
+    人物: cui_shi(127)
+    守卫: NOR{exists=character:cui_shi has_global_variable=hd_hb_p_cui_shi has_global_variable=hd_bk_p_simin_yueling}
+- effect:hd_bk_arrive_taiping_jing_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:508]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_taiping_jing_effect -> effect:hd_bk_arrive_taiping_jing_effect
+    人物: yu_ji(130)
+    守卫: NOR{exists=character:yu_ji has_global_variable=hd_hb_p_yu_ji has_global_variable=hd_bk_p_taiping_jing}
+- effect:hd_bk_arrive_wuqinxi_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:675]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_wuqinxi_effect -> effect:hd_bk_arrive_wuqinxi_effect
+    人物: hua_tuo(145)
+    守卫: NOR{exists=character:hua_tuo has_global_variable=hd_sg218_hua_tuo has_global_variable=hd_hb_p_hua_tuo has_global_variable=hd_bk_p_wuqinxi}
+- effect:hd_bk_author_sanli_zhu_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:570]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_sanli_zhu_effect -> effect:hd_bk_author_sanli_zhu_effect
+    人物: zheng_xuan(127)
+    守卫: character:zheng_xuan{is_alive=yes}
+- effect:hd_bk_author_shanghan_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:738]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_shanghan_effect -> effect:hd_bk_author_shanghan_effect
+    人物: zhang_ji_2(154)
+    守卫: character:zhang_ji_2{is_alive=yes}
+- effect:hd_bk_author_simin_yueling_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:341]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_simin_yueling_effect -> effect:hd_bk_author_simin_yueling_effect
+    人物: cui_shi(127)
+    守卫: character:cui_shi{is_alive=yes}
+- effect:hd_bk_author_taiping_jing_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:494]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_taiping_jing_effect -> effect:hd_bk_author_taiping_jing_effect
+    人物: yu_ji(130)
+    守卫: character:yu_ji{is_alive=yes}
+- effect:hd_bk_author_wuqinxi_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:657]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_wuqinxi_effect -> effect:hd_bk_author_wuqinxi_effect
+    人物: hua_tuo(145)
+    守卫: character:hua_tuo{is_alive=yes}
+- effect:hd_bk_check_shanghan_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:795]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_shanghan_effect
+    日期窗: current_date < 205.1.1 | current_date < 215.1.1 | current_date >= 202.1.1 | current_date >= 205.1.1
+    守卫: NOT{exists=global_var:hd_bk_done_shanghan} ; current_date<205.1.1 ; current_date>=202.1.1 ; current_date>=205.1.1
+- effect:hd_bk_check_wuqinxi_effect  [common/scripted_effects/zz_hd_bk_artifacts_effects.txt:713]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_bk_artifacts_startup -> effect:hd_bk_check_all_effect -> effect:hd_bk_check_wuqinxi_effect
+    日期窗: current_date < 190.1.1 | current_date >= 187.1.1 | current_date >= 190.1.1
+    守卫: NOT{exists=global_var:hd_bk_done_wuqinxi} ; current_date<190.1.1 ; current_date>=187.1.1 ; current_date>=190.1.1
+- effect:hd_hb_s_1404459_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42891]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c213_effect -> effect:hd_hb_s_1404459_effect
+    人物: han_80003(128)
+    守卫: NOR{has_global_variable=hd_hb_p_1404459 has_global_variable=hd_hb_d_1404459}
+- effect:hd_hb_s_1404496_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1022]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_1404496_effect
+    人物: 1404495(154)
+    守卫: NOR{has_global_variable=hd_hb_p_1404496 has_global_variable=hd_hb_d_1404496}
+- effect:hd_hb_s_1405237_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43625]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c216_effect -> effect:hd_hb_s_1405237_effect
+    人物: 1405236(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1405237 has_global_variable=hd_hb_d_1405237}
+- effect:hd_hb_s_1405477_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9885]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_1405477_effect
+    人物: 1405475(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1405477 has_global_variable=hd_hb_d_1405477}
+- effect:hd_hb_s_1405478_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:45186]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c220_effect -> effect:hd_hb_s_1405478_effect
+    人物: 1405475(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1405478 has_global_variable=hd_hb_d_1405478}
+- effect:hd_hb_s_1406126_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1441]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_1406126_effect
+    人物: 1406122(150)
+    守卫: NOR{has_global_variable=hd_hb_p_1406126 has_global_variable=hd_hb_d_1406126}
+- effect:hd_hb_s_1408828_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2613]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_1408828_effect
+    人物: 1408826(141)
+    守卫: NOR{has_global_variable=hd_hb_p_1408828 has_global_variable=hd_hb_d_1408828}
+- effect:hd_hb_s_1409092_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43703]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c216_effect -> effect:hd_hb_s_1409092_effect
+    人物: 1409091(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1409092 has_global_variable=hd_hb_d_1409092}
+- effect:hd_hb_s_1415104_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:48695]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c231_effect -> effect:hd_hb_s_1415104_effect
+    人物: 1415054(154)
+    守卫: NOR{has_global_variable=hd_hb_p_1415104 has_global_variable=hd_hb_d_1415104}
+- effect:hd_hb_s_1802120_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:47221]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c226_effect -> effect:hd_hb_s_1802120_effect
+    人物: 1802119(150)
+    守卫: NOR{has_global_variable=hd_hb_p_1802120 has_global_variable=hd_hb_d_1802120}
+- effect:hd_hb_s_1802336_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1454]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_1802336_effect
+    人物: 1802335(158)
+    守卫: NOR{has_global_variable=hd_hb_p_1802336 has_global_variable=hd_hb_d_1802336}
+- effect:hd_hb_s_1802461_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2626]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_1802461_effect
+    人物: 1802459(150)
+    守卫: NOR{has_global_variable=hd_hb_p_1802461 has_global_variable=hd_hb_d_1802461}
+- effect:hd_hb_s_1803342_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9166]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c209_effect -> effect:hd_hb_s_1803342_effect
+    人物: 1803341(151)
+    守卫: NOR{has_global_variable=hd_hb_p_1803342 has_global_variable=hd_hb_d_1803342}
+- effect:hd_hb_s_1900205_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44422]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c217_effect -> effect:hd_hb_s_1900205_effect
+    人物: 1900203(150) 1900208(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1900205 has_global_variable=hd_hb_d_1900205}
+- effect:hd_hb_s_1900209_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:53272]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c246_effect -> effect:hd_hb_s_1900209_effect
+    人物: 1900203(150) 1900208(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1900209 has_global_variable=hd_hb_d_1900209}
+- effect:hd_hb_s_1900211_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:72246]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c300_effect -> effect:hd_hb_s_1900211_effect
+    人物: 1900203(150)
+    守卫: NOR{has_global_variable=hd_hb_p_1900211 has_global_variable=hd_hb_d_1900211}
+- effect:hd_hb_s_1900212_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:51993]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c242_effect -> effect:hd_hb_s_1900212_effect
+    人物: 1900203(150) 1900208(160)
+    守卫: NOR{has_global_variable=hd_hb_p_1900212 has_global_variable=hd_hb_d_1900212}
+- effect:hd_hb_s_1900218_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:99511]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c376_effect -> effect:hd_hb_s_1900218_effect
+    人物: 1900203(150)
+    守卫: NOR{has_global_variable=hd_hb_p_1900218 has_global_variable=hd_hb_d_1900218}
+- effect:hd_hb_s_anshangli_liu_mou7_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:322389]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_anshangli_liu_mou7_effect
+    人物: anshangli_liu_mou6(160)
+    守卫: NOR{has_global_variable=hd_hb_p_anshangli_liu_mou7 has_global_variable=hd_hb_d_anshangli_liu_mou7}
+- effect:hd_hb_s_anzhong_liu_017_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:322376]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_anzhong_liu_017_effect
+    人物: anzhong_liu_015(157)
+    守卫: NOR{has_global_variable=hd_hb_p_anzhong_liu_017 has_global_variable=hd_hb_d_anzhong_liu_017}
+- effect:hd_hb_s_bei_yan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42631]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c212_effect -> effect:hd_hb_s_bei_yan_effect
+    人物: bei_huai(160)
+    守卫: NOR{has_global_variable=hd_hb_p_bei_yan has_global_variable=hd_hb_d_bei_yan}
+- effect:hd_hb_s_bing_ling_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:648]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_bing_ling_effect
+    人物: bing_yuan(158)
+    守卫: NOR{has_global_variable=hd_hb_p_bing_ling has_global_variable=hd_hb_d_bing_ling}
+- effect:hd_hb_s_cao_biao_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:10851]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_cao_biao_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_biao has_global_variable=hd_hb_d_cao_biao}
+- effect:hd_hb_s_cao_chong_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:82]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c196_effect -> effect:hd_hb_s_cao_chong_2_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_chong_2 has_global_variable=hd_hb_d_cao_chong_2}
+- effect:hd_hb_s_cao_ju_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:10972]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_cao_ju_2_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_ju_2 has_global_variable=hd_hb_d_cao_ju_2}
+- effect:hd_hb_s_cao_li_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2319]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c205_effect -> effect:hd_hb_s_cao_li_2_effect
+    人物: cao_shao(160)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_li_2 has_global_variable=hd_hb_d_cao_li_2}
+- effect:hd_hb_s_cao_pi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1126]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_cao_pi_effect
+    人物: bian_ru(159) cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_pi has_global_variable=hd_hb_d_cao_pi}
+- effect:hd_hb_s_cao_xiong_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9662]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_cao_xiong_effect
+    人物: bian_ru(159) cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_xiong has_global_variable=hd_hb_d_cao_xiong}
+- effect:hd_hb_s_cao_zhang_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:3265]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_cao_zhang_effect
+    人物: bian_ru(159) cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_zhang has_global_variable=hd_hb_d_cao_zhang}
+- effect:hd_hb_s_cao_zhi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:8928]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c208_effect -> effect:hd_hb_s_cao_zhi_effect
+    人物: bian_ru(159) cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_cao_zhi has_global_variable=hd_hb_d_cao_zhi}
+- effect:hd_hb_s_chen_wen_yuan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:19]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c185_effect -> effect:hd_hb_s_chen_wen_yuan_effect
+    人物: chen_gong(154)
+    守卫: NOR{has_global_variable=hd_hb_p_chen_wen_yuan has_global_variable=hd_hb_d_chen_wen_yuan}
+- effect:hd_hb_s_cheng_wu_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44658]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c217_effect -> effect:hd_hb_s_cheng_wu_effect
+    人物: cheng_yu(141)
+    守卫: NOR{has_global_variable=hd_hb_p_cheng_wu has_global_variable=hd_hb_d_cheng_wu}
+- effect:hd_hb_s_chenjun_yuan_012_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44475]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c217_effect -> effect:hd_hb_s_chenjun_yuan_012_effect
+    人物: chenjun_yuan_008(156)
+    守卫: NOR{has_global_variable=hd_hb_p_chenjun_yuan_012 has_global_variable=hd_hb_d_chenjun_yuan_012}
+- effect:hd_hb_s_chenjun_yuan_017_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9179]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c209_effect -> effect:hd_hb_s_chenjun_yuan_017_effect
+    人物: chenjun_yuan_014(157)
+    守卫: NOR{has_global_variable=hd_hb_p_chenjun_yuan_017 has_global_variable=hd_hb_d_chenjun_yuan_017}
+- effect:hd_hb_s_chenliu_cai_005_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1048]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_chenliu_cai_005_effect
+    人物: chenliu_cai_004(157)
+    守卫: NOR{has_global_variable=hd_hb_p_chenliu_cai_005 has_global_variable=hd_hb_d_chenliu_cai_005}
+- effect:hd_hb_s_chenliu_cai_006_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2665]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_chenliu_cai_006_effect
+    人物: chenliu_cai_004(157)
+    守卫: NOR{has_global_variable=hd_hb_p_chenliu_cai_006 has_global_variable=hd_hb_d_chenliu_cai_006}
+- effect:hd_hb_s_chenliu_ruan_058_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46863]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c225_effect -> effect:hd_hb_s_chenliu_ruan_058_effect
+    人物: chenliu_ruan_057(160)
+    守卫: NOR{has_global_variable=hd_hb_p_chenliu_ruan_058 has_global_variable=hd_hb_d_chenliu_ruan_058}
+- effect:hd_hb_s_chenliu_ruan_059_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9925]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_chenliu_ruan_059_effect
+    人物: chenliu_ruan_057(160)
+    守卫: NOR{has_global_variable=hd_hb_p_chenliu_ruan_059 has_global_variable=hd_hb_d_chenliu_ruan_059}
+- effect:hd_hb_s_da_he_yu_tian_bie_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44050]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c216_effect -> effect:hd_hb_s_da_he_yu_tian_bie_effect
+    人物: da_he_zu_zhong_yan(148)
+    守卫: NOR{has_global_variable=hd_hb_p_da_he_yu_tian_bie has_global_variable=hd_hb_d_da_he_yu_tian_bie}
+- effect:hd_hb_s_danyang_zhang_003_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:45619]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c221_effect -> effect:hd_hb_s_danyang_zhang_003_effect
+    人物: zhang_zhao(156)
+    守卫: NOR{has_global_variable=hd_hb_p_danyang_zhang_003 has_global_variable=hd_hb_d_danyang_zhang_003}
+- effect:hd_hb_s_danyang_zhang_005_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2691]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_danyang_zhang_005_effect
+    人物: danyang_zhang_004(160)
+    守卫: NOR{has_global_variable=hd_hb_p_danyang_zhang_005 has_global_variable=hd_hb_d_danyang_zhang_005}
+- effect:hd_hb_s_danyang_zhang_006_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49690]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c235_effect -> effect:hd_hb_s_danyang_zhang_006_effect
+    人物: zhang_zhao(156)
+    守卫: NOR{has_global_variable=hd_hb_p_danyang_zhang_006 has_global_variable=hd_hb_d_danyang_zhang_006}
+- effect:hd_hb_s_danyang_zhang_007_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49703]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c235_effect -> effect:hd_hb_s_danyang_zhang_007_effect
+    人物: zhang_zhao(156)
+    守卫: NOR{has_global_variable=hd_hb_p_danyang_zhang_007 has_global_variable=hd_hb_d_danyang_zhang_007}
+- effect:hd_hb_s_danyang_zhang_zhang_shi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49716]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c235_effect -> effect:hd_hb_s_danyang_zhang_zhang_shi_effect
+    人物: zhang_zhao(156)
+    守卫: NOR{has_global_variable=hd_hb_p_danyang_zhang_zhang_shi has_global_variable=hd_hb_d_danyang_zhang_zhang_shi}
+- effect:hd_hb_s_donglai_liu_ba_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:52875]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c244_effect -> effect:hd_hb_s_donglai_liu_ba_effect
+    人物: liu_yao_2(156)
+    守卫: NOR{has_global_variable=hd_hb_p_donglai_liu_ba has_global_variable=hd_hb_d_donglai_liu_ba}
+- effect:hd_hb_s_e_he_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1557]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_e_he_effect
+    人物: e_ze(158)
+    守卫: NOR{has_global_variable=hd_hb_p_e_he has_global_variable=hd_hb_d_e_he}
+- effect:hd_hb_s_fei_guan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1854]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_fei_guan_effect
+    人物: fei_gu(130)
+    守卫: NOR{has_global_variable=hd_hb_p_fei_guan has_global_variable=hd_hb_d_fei_guan}
+- effect:hd_hb_s_fei_yi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46889]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c225_effect -> effect:hd_hb_s_fei_yi_effect
+    人物: fei_huan(160)
+    守卫: NOR{has_global_variable=hd_hb_p_fei_yi has_global_variable=hd_hb_d_fei_yi}
+- effect:hd_hb_s_fufeng_ma_062_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9532]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_fufeng_ma_062_effect
+    人物: fufeng_ma_061(153)
+    守卫: NOR{has_global_variable=hd_hb_p_fufeng_ma_062 has_global_variable=hd_hb_d_fufeng_ma_062}
+- effect:hd_hb_s_fufeng_ma_108_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1467]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_fufeng_ma_108_effect
+    人物: fufeng_ma_107(153)
+    守卫: NOR{has_global_variable=hd_hb_p_fufeng_ma_108 has_global_variable=hd_hb_d_fufeng_ma_108}
+- effect:hd_hb_s_gao_tang_long_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:4058]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_gao_tang_long_effect
+    人物: gao_tang_liang(125)
+    守卫: NOR{has_global_variable=hd_hb_p_gao_tang_long has_global_variable=hd_hb_d_gao_tang_long}
+- effect:hd_hb_s_gao_wei_gong_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46994]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c225_effect -> effect:hd_hb_s_gao_wei_gong_effect
+    人物: gao_yan_you(153)
+    守卫: NOR{has_global_variable=hd_hb_p_gao_wei_gong has_global_variable=hd_hb_d_gao_wei_gong}
+- effect:hd_hb_s_gong_sun_zhi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:673]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_gong_sun_zhi_effect
+    人物: gong_sun_zan(152)
+    守卫: NOR{has_global_variable=hd_hb_p_gong_sun_zhi has_global_variable=hd_hb_d_gong_sun_zhi}
+- effect:hd_hb_s_guan_miao_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:209]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_guan_miao_effect
+    人物: guan_ning(158)
+    守卫: NOR{has_global_variable=hd_hb_p_guan_miao has_global_variable=hd_hb_d_guan_miao}
+- effect:hd_hb_s_guan_ru_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1191]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_guan_ru_effect
+    人物: guan_ning(158)
+    守卫: NOR{has_global_variable=hd_hb_p_guan_ru has_global_variable=hd_hb_d_guan_ru}
+- effect:hd_hb_s_han_mou_5_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43114]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c214_effect -> effect:hd_hb_s_han_mou_5_effect
+    人物: han_mou_4(143)
+    守卫: NOR{has_global_variable=hd_hb_p_han_mou_5 has_global_variable=hd_hb_d_han_mou_5}
+- effect:hd_hb_s_han_yao_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:235]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_han_yao_effect
+    人物: han_ji(159)
+    守卫: NOR{has_global_variable=hd_hb_p_han_yao has_global_variable=hd_hb_d_han_yao}
+- effect:hd_hb_s_han_zong_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1880]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_han_zong_effect
+    人物: han_dang(156)
+    守卫: NOR{has_global_variable=hd_hb_p_han_zong has_global_variable=hd_hb_d_han_zong}
+- effect:hd_hb_s_hd218_cao_jie_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42589]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c212_effect -> effect:hd_hb_s_hd218_cao_jie_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hd218_cao_jie has_global_variable=hd_hb_d_hd218_cao_jie}
+- effect:hd_hb_s_hd_ff_cao_ji_effect  [common/scripted_effects/zz_hd_ff_hbirth_effects.txt:36]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c196_effect -> effect:hd_hb_s_hd_ff_cao_ji_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hd_ff_cao_ji has_global_variable=hd_hb_d_hd_ff_cao_ji}
+- effect:hd_hb_s_hd_ff_cao_mao_effect  [common/scripted_effects/zz_hd_ff_hbirth_effects.txt:52]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_hd_ff_cao_mao_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hd_ff_cao_mao has_global_variable=hd_hb_d_hd_ff_cao_mao}
+- effect:hd_hb_s_hd_ff_ji_miao_effect  [common/scripted_effects/zz_hd_ff_hbirth_effects.txt:4]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_hd_ff_ji_miao_effect
+    人物: hd218_ji_ben(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hd_ff_ji_miao has_global_variable=hd_hb_d_hd_ff_ji_miao}
+- effect:hd_hb_s_hd_ff_ji_mu_effect  [common/scripted_effects/zz_hd_ff_hbirth_effects.txt:20]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_hd_ff_ji_mu_effect
+    人物: hd218_ji_ben(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hd_ff_ji_mu has_global_variable=hd_hb_d_hd_ff_ji_mu}
+- effect:hd_hb_s_hd_ff_jinxiang_gongzhu_effect  [common/scripted_effects/zz_hd_ff_hbirth_effects.txt:147]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c213_effect -> effect:hd_hb_s_hd_ff_jinxiang_gongzhu_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hd_ff_jinxiang_gongzhu has_global_variable=hd_hb_d_hd_ff_jinxiang_gongzhu}
+- effect:hd_hb_s_hd_ff_shi_xi_effect  [common/scripted_effects/zz_hd_ff_hbirth_effects.txt:461]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_hd_ff_shi_xi_effect
+    人物: shi_xie(137)
+    守卫: NOR{has_global_variable=hd_hb_p_hd_ff_shi_xi has_global_variable=hd_hb_d_hd_ff_shi_xi}
+- effect:hd_hb_s_he_jing_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:698]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_he_jing_effect
+    人物: he_lin(160)
+    守卫: NOR{has_global_variable=hd_hb_p_he_jing has_global_variable=hd_hb_d_he_jing}
+- effect:hd_hb_s_he_shi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:711]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_he_shi_effect
+    人物: he_qia(147)
+    守卫: NOR{has_global_variable=hd_hb_p_he_shi has_global_variable=hd_hb_d_he_shi}
+- effect:hd_hb_s_he_you_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:45632]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c221_effect -> effect:hd_hb_s_he_you_effect
+    人物: he_qia(147)
+    守卫: NOR{has_global_variable=hd_hb_p_he_you has_global_variable=hd_hb_d_he_you}
+- effect:hd_hb_s_hedong_liu_jiakui_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:565]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_hedong_liu_jiakui_effect
+    人物: hedong_liu_000(160)
+    守卫: NOR{has_global_variable=hd_hb_p_hedong_liu_jiakui has_global_variable=hd_hb_d_hedong_liu_jiakui}
+- effect:hd_hb_s_hedong_wei_003_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:321434]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c240_effect -> effect:hd_hb_s_hedong_wei_003_effect
+    人物: wei_kai(155)
+    守卫: NOR{has_global_variable=hd_hb_p_hedong_wei_003 has_global_variable=hd_hb_d_hedong_wei_003}
+- effect:hd_hb_s_henei_chang_002_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9724]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_henei_chang_002_effect
+    人物: chang_lin(160)
+    守卫: NOR{has_global_variable=hd_hb_p_henei_chang_002 has_global_variable=hd_hb_d_henei_chang_002}
+- effect:hd_hb_s_henei_chang_003_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:48222]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c228_effect -> effect:hd_hb_s_henei_chang_003_effect
+    人物: chang_lin(160)
+    守卫: NOR{has_global_variable=hd_hb_p_henei_chang_003 has_global_variable=hd_hb_d_henei_chang_003}
+- effect:hd_hb_s_henei_chang_004_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:60345]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c266_effect -> effect:hd_hb_s_henei_chang_004_effect
+    人物: chang_lin(160)
+    守卫: NOR{has_global_variable=hd_hb_p_henei_chang_004 has_global_variable=hd_hb_d_henei_chang_004}
+- effect:hd_hb_s_henei_chang_wei_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:73518]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c304_effect -> effect:hd_hb_s_henei_chang_wei_effect
+    人物: chang_lin(160)
+    守卫: NOR{has_global_variable=hd_hb_p_henei_chang_wei has_global_variable=hd_hb_d_henei_chang_wei}
+- effect:hd_hb_s_henei_zhang_006_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2730]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_henei_zhang_006_effect
+    人物: henei_zhang_003(160)
+    守卫: NOR{has_global_variable=hd_hb_p_henei_zhang_006 has_global_variable=hd_hb_d_henei_zhang_006}
+- effect:hd_hb_s_hongnong_yang_023_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:248]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_hongnong_yang_023_effect
+    人物: yang_zhong(147)
+    守卫: NOR{has_global_variable=hd_hb_p_hongnong_yang_023 has_global_variable=hd_hb_d_hongnong_yang_023}
+- effect:hd_hb_s_hongnong_yang_kuailiang_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1893]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_hongnong_yang_kuailiang_effect
+    人物: kuai_liang(158) yang_zhong(147)
+    守卫: NOR{has_global_variable=hd_hb_p_hongnong_yang_kuailiang has_global_variable=hd_hb_d_hongnong_yang_kuailiang}
+- effect:hd_hb_s_hu_zhi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:8979]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c208_effect -> effect:hd_hb_s_hu_zhi_effect
+    人物: hu_min(153)
+    守卫: NOR{has_global_variable=hd_hb_p_hu_zhi has_global_variable=hd_hb_d_hu_zhi}
+- effect:hd_hb_s_huang_yue_ying_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1204]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_huang_yue_ying_effect
+    人物: cai_jiang(151) huang_cheng_yan(150)
+    守卫: NOR{has_global_variable=hd_hb_p_huang_yue_ying has_global_variable=hd_hb_d_huang_yue_ying}
+- effect:hd_hb_s_imperial_jin_29_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9572]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_imperial_jin_29_effect
+    人物: si_ma_fang(149)
+    守卫: NOR{has_global_variable=hd_hb_p_imperial_jin_29 has_global_variable=hd_hb_d_imperial_jin_29}
+- effect:hd_hb_s_imperial_jin_30_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42604]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c212_effect -> effect:hd_hb_s_imperial_jin_30_effect
+    人物: si_ma_fang(149)
+    守卫: NOR{has_global_variable=hd_hb_p_imperial_jin_30 has_global_variable=hd_hb_d_imperial_jin_30}
+- effect:hd_hb_s_jingzhao_wang_011_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43818]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c216_effect -> effect:hd_hb_s_jingzhao_wang_011_effect
+    人物: jingzhao_wang_009(160)
+    守卫: NOR{has_global_variable=hd_hb_p_jingzhao_wang_011 has_global_variable=hd_hb_d_jingzhao_wang_011}
+- effect:hd_hb_s_jiyang_cai_mou_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:63393]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c276_effect -> effect:hd_hb_s_jiyang_cai_mou_2_effect
+    人物: chenliu_cai_016(145)
+    守卫: NOR{has_global_variable=hd_hb_p_jiyang_cai_mou_2 has_global_variable=hd_hb_d_jiyang_cai_mou_2}
+- effect:hd_hb_s_ju_gu_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:261]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_ju_gu_effect
+    人物: ju_shou(156)
+    守卫: NOR{has_global_variable=hd_hb_p_ju_gu has_global_variable=hd_hb_d_ju_gu}
+- effect:hd_hb_s_ke_qiu_er_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:750]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_ke_qiu_er_effect
+    人物: ke_bi_neng(155)
+    守卫: NOR{has_global_variable=hd_hb_p_ke_qiu_er has_global_variable=hd_hb_d_ke_qiu_er}
+- effect:hd_hb_s_kong_wen_tai_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1220]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_kong_wen_tai_effect
+    人物: kong_xian_2(136)
+    守卫: NOR{has_global_variable=hd_hb_p_kong_wen_tai has_global_variable=hd_hb_d_kong_wen_tai}
+- effect:hd_hb_s_korean_go_goguryeo_28_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:47143]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c225_effect -> effect:hd_hb_s_korean_go_goguryeo_28_effect
+    人物: gao_yan_you(153)
+    守卫: NOR{has_global_variable=hd_hb_p_korean_go_goguryeo_28 has_global_variable=hd_hb_d_korean_go_goguryeo_28}
+- effect:hd_hb_s_kuaiji_kong_0056_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:45671]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c221_effect -> effect:hd_hb_s_kuaiji_kong_0056_effect
+    人物: kuaiji_kong_0055(160)
+    守卫: NOR{has_global_variable=hd_hb_p_kuaiji_kong_0056 has_global_variable=hd_hb_d_kuaiji_kong_0056}
+- effect:hd_hb_s_kuaiji_xie_002_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2796]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_kuaiji_xie_002_effect
+    人物: kuaiji_xie_001a(160)
+    守卫: NOR{has_global_variable=hd_hb_p_kuaiji_xie_002 has_global_variable=hd_hb_d_kuaiji_xie_002}
+- effect:hd_hb_s_kuaiji_xie_007_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:581]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_kuaiji_xie_007_effect
+    人物: kuaiji_xie_001b(147)
+    守卫: NOR{has_global_variable=hd_hb_p_kuaiji_xie_007 has_global_variable=hd_hb_d_kuaiji_xie_007}
+- effect:hd_hb_s_kuaiji_xie_009_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1480]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_kuaiji_xie_009_effect
+    人物: kuaiji_xie_001c(156)
+    守卫: NOR{has_global_variable=hd_hb_p_kuaiji_xie_009 has_global_variable=hd_hb_d_kuaiji_xie_009}
+- effect:hd_hb_s_langya_wang_013_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:45985]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c222_effect -> effect:hd_hb_s_langya_wang_013_effect
+    人物: wang_rong(150)
+    守卫: NOR{has_global_variable=hd_hb_p_langya_wang_013 has_global_variable=hd_hb_d_langya_wang_013}
+- effect:hd_hb_s_lean_sun_006_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1699]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_lean_sun_006_effect
+    人物: lean_sun_005(155)
+    守卫: NOR{has_global_variable=hd_hb_p_lean_sun_006 has_global_variable=hd_hb_d_lean_sun_006}
+- effect:hd_hb_s_lean_sun_007_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46567]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c224_effect -> effect:hd_hb_s_lean_sun_007_effect
+    人物: lean_sun_005(155)
+    守卫: NOR{has_global_variable=hd_hb_p_lean_sun_007 has_global_variable=hd_hb_d_lean_sun_007}
+- effect:hd_hb_s_li_qing_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:5]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c184_effect -> effect:hd_hb_s_li_qing_effect
+    人物: li_jue(148)
+    守卫: NOR{has_global_variable=hd_hb_p_li_qing has_global_variable=hd_hb_d_li_qing}
+- effect:hd_hb_s_li_sheng_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44683]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c217_effect -> effect:hd_hb_s_li_sheng_effect
+    人物: li_xiu(160)
+    守卫: NOR{has_global_variable=hd_hb_p_li_sheng has_global_variable=hd_hb_d_li_sheng}
+- effect:hd_hb_s_liu_ba_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1246]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_liu_ba_effect
+    人物: liu_xiang_3(153)
+    守卫: NOR{has_global_variable=hd_hb_p_liu_ba has_global_variable=hd_hb_d_liu_ba}
+- effect:hd_hb_s_liu_ji_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:287]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_liu_ji_2_effect
+    人物: liu_yao_2(156)
+    守卫: NOR{has_global_variable=hd_hb_p_liu_ji_2 has_global_variable=hd_hb_d_liu_ji_2}
+- effect:hd_hb_s_liu_shang_3_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:5740]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_liu_shang_3_effect
+    人物: liu_yao_2(156)
+    守卫: NOR{has_global_variable=hd_hb_p_liu_shang_3 has_global_variable=hd_hb_d_liu_shang_3}
+- effect:hd_hb_s_liu_shuo_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1259]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_liu_shuo_2_effect
+    人物: liu_yao_2(156)
+    守卫: NOR{has_global_variable=hd_hb_p_liu_shuo_2 has_global_variable=hd_hb_d_liu_shuo_2}
+- effect:hd_hb_s_lu_jing_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:776]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_lu_jing_effect
+    人物: lu_zhi(130)
+    守卫: NOR{has_global_variable=hd_hb_p_lu_jing has_global_variable=hd_hb_d_lu_jing}
+- effect:hd_hb_s_lujiang_zhou_zuan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:8690]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c207_effect -> effect:hd_hb_s_lujiang_zhou_zuan_effect
+    人物: zhou_shang(145)
+    守卫: NOR{has_global_variable=hd_hb_p_lujiang_zhou_zuan has_global_variable=hd_hb_d_lujiang_zhou_zuan}
+- effect:hd_hb_s_luo_tong_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9357]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c209_effect -> effect:hd_hb_s_luo_tong_effect
+    人物: luo_jun(156)
+    守卫: NOR{has_global_variable=hd_hb_p_luo_tong has_global_variable=hd_hb_d_luo_tong}
+- effect:hd_hb_s_lv_chang_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1985]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_lv_chang_effect
+    人物: lv_bu(156) yan_hui_xiang(160)
+    守卫: NOR{has_global_variable=hd_hb_p_lv_chang has_global_variable=hd_hb_d_lv_chang}
+- effect:hd_hb_s_ma_lian_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:789]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_ma_lian_effect
+    人物: ma_cang(160)
+    守卫: NOR{has_global_variable=hd_hb_p_ma_lian has_global_variable=hd_hb_d_ma_lian}
+- effect:hd_hb_s_ma_liang_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1608]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_ma_liang_effect
+    人物: ma_cang(160)
+    守卫: NOR{has_global_variable=hd_hb_p_ma_liang has_global_variable=hd_hb_d_ma_liang}
+- effect:hd_hb_s_ma_su_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:6209]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_ma_su_effect
+    人物: ma_cang(160)
+    守卫: NOR{has_global_variable=hd_hb_p_ma_su has_global_variable=hd_hb_d_ma_su}
+- effect:hd_hb_s_man_qing_qing_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:54972]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c250_effect -> effect:hd_hb_s_man_qing_qing_effect
+    人物: man_chong(160)
+    守卫: NOR{has_global_variable=hd_hb_p_man_qing_qing has_global_variable=hd_hb_d_man_qing_qing}
+- effect:hd_hb_s_meng_huo_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1310]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_meng_huo_effect
+    人物: meng_fei_lian(145)
+    守卫: NOR{has_global_variable=hd_hb_p_meng_huo has_global_variable=hd_hb_d_meng_huo}
+- effect:hd_hb_s_meng_you_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:6306]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_meng_you_effect
+    人物: meng_fei_lian(145)
+    守卫: NOR{has_global_variable=hd_hb_p_meng_you has_global_variable=hd_hb_d_meng_you}
+- effect:hd_hb_s_nanyang_han_023_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44552]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c217_effect -> effect:hd_hb_s_nanyang_han_023_effect
+    人物: nanyang_han_012(156)
+    守卫: NOR{has_global_variable=hd_hb_p_nanyang_han_023 has_global_variable=hd_hb_d_nanyang_han_023}
+- effect:hd_hb_s_oe_kuaiji_kong_0009_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2821]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_oe_kuaiji_kong_0009_effect
+    人物: oe_kuaiji_kong_0001(160)
+    守卫: NOR{has_global_variable=hd_hb_p_oe_kuaiji_kong_0009 has_global_variable=hd_hb_d_oe_kuaiji_kong_0009}
+- effect:hd_hb_s_oe_sishui_cao_0047_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:47458]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c226_effect -> effect:hd_hb_s_oe_sishui_cao_0047_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_oe_sishui_cao_0047 has_global_variable=hd_hb_d_oe_sishui_cao_0047}
+- effect:hd_hb_s_pan_jin_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:321382]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_pan_jin_effect
+    人物: xingyang_pan_001(146)
+    守卫: NOR{has_global_variable=hd_hb_p_pan_jin has_global_variable=hd_hb_d_pan_jin}
+- effect:hd_hb_s_peng_dan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2012]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_peng_dan_effect
+    人物: peng_hu(152)
+    守卫: NOR{has_global_variable=hd_hb_p_peng_dan has_global_variable=hd_hb_d_peng_dan}
+- effect:hd_hb_s_peng_qi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1375]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_peng_qi_effect
+    人物: peng_hu(152)
+    守卫: NOR{has_global_variable=hd_hb_p_peng_qi has_global_variable=hd_hb_d_peng_qi}
+- effect:hd_hb_s_pengcheng_liu_484_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1493]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_pengcheng_liu_484_effect
+    人物: pengcheng_liu_483(159)
+    守卫: NOR{has_global_variable=hd_hb_p_pengcheng_liu_484 has_global_variable=hd_hb_d_pengcheng_liu_484}
+- effect:hd_hb_s_qixian_wang_015_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2873]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_qixian_wang_015_effect
+    人物: qixian_wang_005(160)
+    守卫: NOR{has_global_variable=hd_hb_p_qixian_wang_015 has_global_variable=hd_hb_d_qixian_wang_015}
+- effect:hd_hb_s_qu_gui_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:815]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_qu_gui_effect
+    人物: qu_si(155)
+    守卫: NOR{has_global_variable=hd_hb_p_qu_gui has_global_variable=hd_hb_d_qu_gui}
+- effect:hd_hb_s_rui_xuan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2038]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_rui_xuan_effect
+    人物: rui_zhi(152)
+    守卫: NOR{has_global_variable=hd_hb_p_rui_xuan has_global_variable=hd_hb_d_rui_xuan}
+- effect:hd_hb_s_runan_ying_002_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1074]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_runan_ying_002_effect
+    人物: runan_ying_001(156)
+    守卫: NOR{has_global_variable=hd_hb_p_runan_ying_002 has_global_variable=hd_hb_d_runan_ying_002}
+- effect:hd_hb_s_runan_ying_003_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9598]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_runan_ying_003_effect
+    人物: runan_ying_001(156)
+    守卫: NOR{has_global_variable=hd_hb_p_runan_ying_003 has_global_variable=hd_hb_d_runan_ying_003}
+- effect:hd_hb_s_runan_zhou_mou_4_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1712]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_runan_zhou_mou_4_effect
+    人物: runan_zhou_mou_3(149)
+    守卫: NOR{has_global_variable=hd_hb_p_runan_zhou_mou_4 has_global_variable=hd_hb_d_runan_zhou_mou_4}
+- effect:hd_hb_s_shao_ge_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1388]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_shao_ge_effect
+    人物: shao_zhi(157)
+    守卫: NOR{has_global_variable=hd_hb_p_shao_ge has_global_variable=hd_hb_d_shao_ge}
+- effect:hd_hb_s_shen_dan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2051]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_shen_dan_effect
+    人物: shen_zang(145)
+    守卫: NOR{has_global_variable=hd_hb_p_shen_dan has_global_variable=hd_hb_d_shen_dan}
+- effect:hd_hb_s_shen_yi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:6752]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_shen_yi_effect
+    人物: shen_zang(145)
+    守卫: NOR{has_global_variable=hd_hb_p_shen_yi has_global_variable=hd_hb_d_shen_yi}
+- effect:hd_hb_s_si_ma_min_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:8788]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c207_effect -> effect:hd_hb_s_si_ma_min_effect
+    人物: si_ma_fang(149)
+    守卫: NOR{has_global_variable=hd_hb_p_si_ma_min has_global_variable=hd_hb_d_si_ma_min}
+- effect:hd_hb_s_si_ma_xun_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:841]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_si_ma_xun_effect
+    人物: si_ma_fang(149)
+    守卫: NOR{has_global_variable=hd_hb_p_si_ma_xun has_global_variable=hd_hb_d_si_ma_xun}
+- effect:hd_hb_s_sishui_cao_0026_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2899]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_sishui_cao_0026_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0026 has_global_variable=hd_hb_d_sishui_cao_0026}
+- effect:hd_hb_s_sishui_cao_0029_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9978]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_sishui_cao_0029_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0029 has_global_variable=hd_hb_d_sishui_cao_0029}
+- effect:hd_hb_s_sishui_cao_0032_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:69]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c196_effect -> effect:hd_hb_s_sishui_cao_0032_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0032 has_global_variable=hd_hb_d_sishui_cao_0032}
+- effect:hd_hb_s_sishui_cao_0033_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42958]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c213_effect -> effect:hd_hb_s_sishui_cao_0033_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0033 has_global_variable=hd_hb_d_sishui_cao_0033}
+- effect:hd_hb_s_sishui_cao_0034_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:121]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c198_effect -> effect:hd_hb_s_sishui_cao_0034_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0034 has_global_variable=hd_hb_d_sishui_cao_0034}
+- effect:hd_hb_s_sishui_cao_0035_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9991]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_sishui_cao_0035_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0035 has_global_variable=hd_hb_d_sishui_cao_0035}
+- effect:hd_hb_s_sishui_cao_0038_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:10004]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_sishui_cao_0038_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0038 has_global_variable=hd_hb_d_sishui_cao_0038}
+- effect:hd_hb_s_sishui_cao_0041_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:95]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c197_effect -> effect:hd_hb_s_sishui_cao_0041_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0041 has_global_variable=hd_hb_d_sishui_cao_0041}
+- effect:hd_hb_s_sishui_cao_0042_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:108]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c197_effect -> effect:hd_hb_s_sishui_cao_0042_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0042 has_global_variable=hd_hb_d_sishui_cao_0042}
+- effect:hd_hb_s_sishui_cao_0043_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43140]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c214_effect -> effect:hd_hb_s_sishui_cao_0043_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0043 has_global_variable=hd_hb_d_sishui_cao_0043}
+- effect:hd_hb_s_sishui_cao_0046_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:45554]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c220_effect -> effect:hd_hb_s_sishui_cao_0046_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0046 has_global_variable=hd_hb_d_sishui_cao_0046}
+- effect:hd_hb_s_sishui_cao_0046b_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43894]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c216_effect -> effect:hd_hb_s_sishui_cao_0046b_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0046b has_global_variable=hd_hb_d_sishui_cao_0046b}
+- effect:hd_hb_s_sishui_cao_0048_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43444]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c215_effect -> effect:hd_hb_s_sishui_cao_0048_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0048 has_global_variable=hd_hb_d_sishui_cao_0048}
+- effect:hd_hb_s_sishui_cao_0050_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:10017]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_sishui_cao_0050_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0050 has_global_variable=hd_hb_d_sishui_cao_0050}
+- effect:hd_hb_s_sishui_cao_0051_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42550]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_sishui_cao_0051_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0051 has_global_variable=hd_hb_d_sishui_cao_0051}
+- effect:hd_hb_s_sishui_cao_0052_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:47522]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c226_effect -> effect:hd_hb_s_sishui_cao_0052_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0052 has_global_variable=hd_hb_d_sishui_cao_0052}
+- effect:hd_hb_s_sishui_cao_0053_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49099]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c232_effect -> effect:hd_hb_s_sishui_cao_0053_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0053 has_global_variable=hd_hb_d_sishui_cao_0053}
+- effect:hd_hb_s_sishui_cao_0054_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46024]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c222_effect -> effect:hd_hb_s_sishui_cao_0054_effect
+    人物: cao_cao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_sishui_cao_0054 has_global_variable=hd_hb_d_sishui_cao_0054}
+- effect:hd_hb_s_sun_an_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2446]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c205_effect -> effect:hd_hb_s_sun_an_effect
+    人物: sun_jian(156) wu_yan(157)
+    守卫: NOR{has_global_variable=hd_hb_p_sun_an has_global_variable=hd_hb_d_sun_an}
+- effect:hd_hb_s_sun_huan_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:28574]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_sun_huan_2_effect
+    人物: sun_jing(158)
+    守卫: NOR{has_global_variable=hd_hb_p_sun_huan_2 has_global_variable=hd_hb_d_sun_huan_2}
+- effect:hd_hb_s_sun_kuang_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1401]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_sun_kuang_effect
+    人物: sun_jian(156) wu_yan(157)
+    守卫: NOR{has_global_variable=hd_hb_p_sun_kuang has_global_variable=hd_hb_d_sun_kuang}
+- effect:hd_hb_s_sun_lang_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1634]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_sun_lang_effect
+    人物: sun_jian(156)
+    守卫: NOR{has_global_variable=hd_hb_p_sun_lang has_global_variable=hd_hb_d_sun_lang}
+- effect:hd_hb_s_sun_qian_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44591]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c217_effect -> effect:hd_hb_s_sun_qian_effect
+    人物: sun_jing(158)
+    守卫: NOR{has_global_variable=hd_hb_p_sun_qian has_global_variable=hd_hb_d_sun_qian}
+- effect:hd_hb_s_sun_yi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:324]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_sun_yi_effect
+    人物: sun_jian(156) wu_yan(157)
+    守卫: NOR{has_global_variable=hd_hb_p_sun_yi has_global_variable=hd_hb_d_sun_yi}
+- effect:hd_hb_s_taishan_yang_006_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1506]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_taishan_yang_006_effect
+    人物: yang_xu(142)
+    守卫: NOR{has_global_variable=hd_hb_p_taishan_yang_006 has_global_variable=hd_hb_d_taishan_yang_006}
+- effect:hd_hb_s_taishan_yang_126_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43946]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c216_effect -> effect:hd_hb_s_taishan_yang_126_effect
+    人物: yang_xu(142)
+    守卫: NOR{has_global_variable=hd_hb_p_taishan_yang_126 has_global_variable=hd_hb_d_taishan_yang_126}
+- effect:hd_hb_s_taiyuan_guo_004_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1087]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_taiyuan_guo_004_effect
+    人物: taiyuan_guo_002(150)
+    守卫: NOR{has_global_variable=hd_hb_p_taiyuan_guo_004 has_global_variable=hd_hb_d_taiyuan_guo_004}
+- effect:hd_hb_s_taiyuan_guo_005_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2923]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_taiyuan_guo_005_effect
+    人物: taiyuan_guo_002(150)
+    守卫: NOR{has_global_variable=hd_hb_p_taiyuan_guo_005 has_global_variable=hd_hb_d_taiyuan_guo_005}
+- effect:hd_hb_s_taiyuan_guo_006_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:10032]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_taiyuan_guo_006_effect
+    人物: taiyuan_guo_002(150)
+    守卫: NOR{has_global_variable=hd_hb_p_taiyuan_guo_006 has_global_variable=hd_hb_d_taiyuan_guo_006}
+- effect:hd_hb_s_taiyuan_wang_346_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:54088]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c247_effect -> effect:hd_hb_s_taiyuan_wang_346_effect
+    人物: qixian_wang_008(160)
+    守卫: NOR{has_global_variable=hd_hb_p_taiyuan_wang_346 has_global_variable=hd_hb_d_taiyuan_wang_346}
+- effect:hd_hb_s_tian_mei_li_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:866]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_tian_mei_li_effect
+    人物: tian_xuan(160)
+    守卫: NOR{has_global_variable=hd_hb_p_tian_mei_li has_global_variable=hd_hb_d_tian_mei_li}
+- effect:hd_hb_s_wang_juan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:338]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_wang_juan_effect
+    人物: wang_song(157)
+    守卫: NOR{has_global_variable=hd_hb_p_wang_juan has_global_variable=hd_hb_d_wang_juan}
+- effect:hd_hb_s_wei_guan_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:50483]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c236_effect -> effect:hd_hb_s_wei_guan_effect
+    人物: wei_kai(155)
+    守卫: NOR{has_global_variable=hd_hb_p_wei_guan has_global_variable=hd_hb_d_wei_guan}
+- effect:hd_hb_s_wei_zhen_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:363]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_wei_zhen_effect
+    人物: wei_zi(158)
+    守卫: NOR{has_global_variable=hd_hb_p_wei_zhen has_global_variable=hd_hb_d_wei_zhen}
+- effect:hd_hb_s_wen_xin_yun_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:389]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_wen_xin_yun_effect
+    人物: taiyuan_wen_001(147)
+    守卫: NOR{has_global_variable=hd_hb_p_wen_xin_yun has_global_variable=hd_hb_d_wen_xin_yun}
+- effect:hd_hb_s_wu_lin_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:879]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_wu_lin_effect
+    人物: wu_hao(160)
+    守卫: NOR{has_global_variable=hd_hb_p_wu_lin has_global_variable=hd_hb_d_wu_lin}
+- effect:hd_hb_s_wujun_lu_010_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1519]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_wujun_lu_010_effect
+    人物: lu_jun(150)
+    守卫: NOR{has_global_variable=hd_hb_p_wujun_lu_010 has_global_variable=hd_hb_d_wujun_lu_010}
+- effect:hd_hb_s_wujun_lu_011_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:594]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_wujun_lu_011_effect
+    人物: lu_jun(150)
+    守卫: NOR{has_global_variable=hd_hb_p_wujun_lu_011 has_global_variable=hd_hb_d_wujun_lu_011}
+- effect:hd_hb_s_wujun_lu_037_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1725]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_wujun_lu_037_effect
+    人物: lu_kang(126)
+    守卫: NOR{has_global_variable=hd_hb_p_wujun_lu_037 has_global_variable=hd_hb_d_wujun_lu_037}
+- effect:hd_hb_s_xi_mou_3_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:43485]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c215_effect -> effect:hd_hb_s_xi_mou_3_effect
+    人物: xi_lv(160)
+    守卫: NOR{has_global_variable=hd_hb_p_xi_mou_3 has_global_variable=hd_hb_d_xi_mou_3}
+- effect:hd_hb_s_xia_hou_cheng_2_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2139]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_xia_hou_cheng_2_effect
+    人物: xia_hou_dun(156)
+    守卫: NOR{has_global_variable=hd_hb_p_xia_hou_cheng_2 has_global_variable=hd_hb_d_xia_hou_cheng_2}
+- effect:hd_hb_s_xia_hou_jin_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:415]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_xia_hou_jin_effect
+    人物: xia_hou_dun(156)
+    守卫: NOR{has_global_variable=hd_hb_p_xia_hou_jin has_global_variable=hd_hb_d_xia_hou_jin}
+- effect:hd_hb_s_xia_hou_xian_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46786]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c224_effect -> effect:hd_hb_s_xia_hou_xian_effect
+    人物: xia_hou_lian(160)
+    守卫: NOR{has_global_variable=hd_hb_p_xia_hou_xian has_global_variable=hd_hb_d_xia_hou_xian}
+- effect:hd_hb_s_xiangyang_kuai_jun_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49626]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c234_effect -> effect:hd_hb_s_xiangyang_kuai_jun_effect
+    人物: kuai_liang(158)
+    守卫: NOR{has_global_variable=hd_hb_p_xiangyang_kuai_jun has_global_variable=hd_hb_d_xiangyang_kuai_jun}
+- effect:hd_hb_s_xiangyang_kuai_qin_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:52618]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c243_effect -> effect:hd_hb_s_xiangyang_kuai_qin_effect
+    人物: kuai_liang(158)
+    守卫: NOR{has_global_variable=hd_hb_p_xiangyang_kuai_qin has_global_variable=hd_hb_d_xiangyang_kuai_qin}
+- effect:hd_hb_s_xie_ma_tai_zuo_zhi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:918]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_xie_ma_tai_zuo_zhi_effect
+    人物: xie_ma_tai_xiao_gu(150)
+    守卫: NOR{has_global_variable=hd_hb_p_xie_ma_tai_zuo_zhi has_global_variable=hd_hb_d_xie_ma_tai_zuo_zhi}
+- effect:hd_hb_s_xiongnu_liu_007_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:609]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_xiongnu_liu_007_effect
+    人物: xiongnu_liu_003(152)
+    守卫: NOR{has_global_variable=hd_hb_p_xiongnu_liu_007 has_global_variable=hd_hb_d_xiongnu_liu_007}
+- effect:hd_hb_s_xiping_guo_004_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2949]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_xiping_guo_004_effect
+    人物: xiping_guo_001(160)
+    守卫: NOR{has_global_variable=hd_hb_p_xiping_guo_004 has_global_variable=hd_hb_d_xiping_guo_004}
+- effect:hd_hb_s_xu_yun_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2962]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c206_effect -> effect:hd_hb_s_xu_yun_effect
+    人物: xu_ju(132)
+    守卫: NOR{has_global_variable=hd_hb_p_xu_yun has_global_variable=hd_hb_d_xu_yun}
+- effect:hd_hb_s_yang_tai_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1647]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c203_effect -> effect:hd_hb_s_yang_tai_effect
+    人物: yang_ao(156)
+    守卫: NOR{has_global_variable=hd_hb_p_yang_tai has_global_variable=hd_hb_d_yang_tai}
+- effect:hd_hb_s_yang_zuo_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:44993]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c218_effect -> effect:hd_hb_s_yang_zuo_effect
+    人物: yang_zhang(158)
+    守卫: NOR{has_global_variable=hd_hb_p_yang_zuo has_global_variable=hd_hb_d_yang_zuo}
+- effect:hd_hb_s_yingchuan_xun_027_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:10058]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_yingchuan_xun_027_effect
+    人物: yingchuan_xun_026(142)
+    守卫: NOR{has_global_variable=hd_hb_p_yingchuan_xun_027 has_global_variable=hd_hb_d_yingchuan_xun_027}
+- effect:hd_hb_s_yingchuan_xun_042_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:622]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_yingchuan_xun_042_effect
+    人物: yingchuan_xun_041(155)
+    守卫: NOR{has_global_variable=hd_hb_p_yingchuan_xun_042 has_global_variable=hd_hb_d_yingchuan_xun_042}
+- effect:hd_hb_s_yingchuan_zhong_022_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9624]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c210_effect -> effect:hd_hb_s_yingchuan_zhong_022_effect
+    人物: zhong_yao(151)
+    守卫: NOR{has_global_variable=hd_hb_p_yingchuan_zhong_022 has_global_variable=hd_hb_d_yingchuan_zhong_022}
+- effect:hd_hb_s_yingchuan_zhong_024_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:51854]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c241_effect -> effect:hd_hb_s_yingchuan_zhong_024_effect
+    人物: zhong_yao(151)
+    守卫: NOR{has_global_variable=hd_hb_p_yingchuan_zhong_024 has_global_variable=hd_hb_d_yingchuan_zhong_024}
+- effect:hd_hb_s_yu_gui_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:452]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c200_effect -> effect:hd_hb_s_yu_gui_effect
+    人物: yu_jin(159)
+    守卫: NOR{has_global_variable=hd_hb_p_yu_gui has_global_variable=hd_hb_d_yu_gui}
+- effect:hd_hb_s_yue_chen_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42829]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c212_effect -> effect:hd_hb_s_yue_chen_effect
+    人物: yue_jin(159)
+    守卫: NOR{has_global_variable=hd_hb_p_yue_chen has_global_variable=hd_hb_d_yue_chen}
+- effect:hd_hb_s_yuwen_jueji_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:9115]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c208_effect -> effect:hd_hb_s_yuwen_jueji_effect
+    人物: yuwen_huaitou(157)
+    守卫: NOR{has_global_variable=hd_hb_p_yuwen_jueji has_global_variable=hd_hb_d_yuwen_jueji}
+- effect:hd_hb_s_yuwen_weikegu_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:52279]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c242_effect -> effect:hd_hb_s_yuwen_weikegu_effect
+    人物: yuwen_huaitou(157)
+    守卫: NOR{has_global_variable=hd_hb_p_yuwen_weikegu has_global_variable=hd_hb_d_yuwen_weikegu}
+- effect:hd_hb_s_zhang_hua_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:48247]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c228_effect -> effect:hd_hb_s_zhang_hua_effect
+    人物: zhang_kang(130)
+    守卫: NOR{has_global_variable=hd_hb_p_zhang_hua has_global_variable=hd_hb_d_zhang_hua}
+- effect:hd_hb_s_zhang_mian_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2215]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_zhang_mian_effect
+    人物: zhang_xiu_3(154)
+    守卫: NOR{has_global_variable=hd_hb_p_zhang_mian has_global_variable=hd_hb_d_zhang_mian}
+- effect:hd_hb_s_zhang_pi_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:39007]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c211_effect -> effect:hd_hb_s_zhang_pi_effect
+    人物: zhang_miao(155)
+    守卫: NOR{has_global_variable=hd_hb_p_zhang_pi has_global_variable=hd_hb_d_zhang_pi}
+- effect:hd_hb_s_zhao_yu_lian_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:957]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_zhao_yu_lian_effect
+    人物: zhang_li_xiu(153) zhao_song(152)
+    守卫: NOR{has_global_variable=hd_hb_p_zhao_yu_lian has_global_variable=hd_hb_d_zhao_yu_lian}
+- effect:hd_hb_s_zhaojun_li_044_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:635]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_zhaojun_li_044_effect
+    人物: zhaojun_li_042(138)
+    守卫: NOR{has_global_variable=hd_hb_p_zhaojun_li_044 has_global_variable=hd_hb_d_zhaojun_li_044}
+- effect:hd_hb_s_zhaojun_li_045_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1738]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_zhaojun_li_045_effect
+    人物: zhaojun_li_042(138)
+    守卫: NOR{has_global_variable=hd_hb_p_zhaojun_li_045 has_global_variable=hd_hb_d_zhaojun_li_045}
+- effect:hd_hb_s_zhaojun_li_046_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:46968]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c225_effect -> effect:hd_hb_s_zhaojun_li_046_effect
+    人物: zhaojun_li_042(138)
+    守卫: NOR{has_global_variable=hd_hb_p_zhaojun_li_046 has_global_variable=hd_hb_d_zhaojun_li_046}
+- effect:hd_hb_s_zhaojun_li_047_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:48172]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c228_effect -> effect:hd_hb_s_zhaojun_li_047_effect
+    人物: zhaojun_li_042(138)
+    守卫: NOR{has_global_variable=hd_hb_p_zhaojun_li_047 has_global_variable=hd_hb_d_zhaojun_li_047}
+- effect:hd_hb_s_zhaojun_li_048_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49138]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c232_effect -> effect:hd_hb_s_zhaojun_li_048_effect
+    人物: zhaojun_li_042(138)
+    守卫: NOR{has_global_variable=hd_hb_p_zhaojun_li_048 has_global_variable=hd_hb_d_zhaojun_li_048}
+- effect:hd_hb_s_zhaojun_li_049_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:49808]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c235_effect -> effect:hd_hb_s_zhaojun_li_049_effect
+    人物: zhaojun_li_042(138)
+    守卫: NOR{has_global_variable=hd_hb_p_zhaojun_li_049 has_global_variable=hd_hb_d_zhaojun_li_049}
+- effect:hd_hb_s_zhi_wu_dai_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:1415]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c202_effect -> effect:hd_hb_s_zhi_wu_dai_effect
+    人物: zhi_wu_gui(156)
+    守卫: NOR{has_global_variable=hd_hb_p_zhi_wu_dai has_global_variable=hd_hb_d_zhi_wu_dai}
+- effect:hd_hb_s_zhou_qun_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:2267]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c204_effect -> effect:hd_hb_s_zhou_qun_effect
+    人物: zhou_shu_2(160)
+    守卫: NOR{has_global_variable=hd_hb_p_zhou_qun has_global_variable=hd_hb_d_zhou_qun}
+- effect:hd_hb_s_zhu_bao_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:8874]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c207_effect -> effect:hd_hb_s_zhu_bao_effect
+    人物: zhu_bin(145)
+    守卫: NOR{has_global_variable=hd_hb_p_zhu_bao has_global_variable=hd_hb_d_zhu_bao}
+- effect:hd_hb_s_zhu_cai_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:42878]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c212_effect -> effect:hd_hb_s_zhu_cai_effect
+    人物: zhu_zhi(156)
+    守卫: NOR{has_global_variable=hd_hb_p_zhu_cai has_global_variable=hd_hb_d_zhu_cai}
+- effect:hd_hb_s_zhu_ge_jun_effect  [common/scripted_effects/zz_hd_hbirth_generated_effects.txt:984]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_hb_pulse -> effect:hd_hb_yearly_effect -> effect:hd_hb_dispatch_now_wrap_effect -> effect:hd_hb_dispatch_now_effect -> effect:hd_hb_c201_effect -> effect:hd_hb_s_zhu_ge_jun_effect
+    人物: zhu_ge_gui(150)
+    守卫: NOR{has_global_variable=hd_hb_p_zhu_ge_jun has_global_variable=hd_hb_d_zhu_ge_jun}
+- effect:hd_lz_p5_hist_bj_scan_effect  [common/scripted_effects/zz_hd_lz_p5_effects.txt:226]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_lz_p5_start_hist_bj -> effect:hd_lz_p5_hist_bj_scan_effect
+    人物: dong_zhuo_2(139) duan_wei(146) fan_chou(149) gai_xun(140) guo_si(146) han_sui(142) hu_zhen(146) huang_fu_song(127) jia_xu(147) li_jue(148) ma_teng(149) yan_xing(159) zhang_ji_4(144) zhang_xiu_3(154)
+    守卫: exists=situation:hd_lz_liangzhou
+- effect:hd_party_184_setup_court_effect  [common/scripted_effects/hd_party_action_effects.txt:299]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_party_on_game_start -> event:hd_party.0002 -> effect:hd_party_game_start_effect -> on_action:hd_party_game_start_stage2 -> effect:hd_party_game_start_stage2_effect -> effect:hd_party_184_setup_court_effect
+    人物: he_jin(135) huang_fu_song(127) lu_zhi(130) zhang_rang(152)
+- effect:hd_party_184_setup_identities_effect  [common/scripted_effects/hd_party_action_effects.txt:245]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_party_on_game_start -> event:hd_party.0002 -> effect:hd_party_game_start_effect -> effect:hd_party_184_setup_identities_effect
+    人物: bi_lan(140) duan_gui(150) feng_xu(154) guo_sheng(159) han_kui(150) hd_jian_shuo(150) he_jin(135) huang_fu_song(127) li_song_4(150) lu_zhi(130) song_dian(140) sun_zhang(159) xia_yun(140) zhang_rang(152) zhao_zhong(135)
+- effect:hd_recommended_starting_resources_effect  [common/scripted_effects/zz_hd_recommended_starting_resources_effects.txt:3]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_160_after_lobby -> effect:hd_160_after_lobby_effect -> effect:hd_recommended_starting_resources_effect
+    日期窗: current_date = 190.1.1 | current_date = 218.1.1
+    守卫: NOT{exists=global_var:hd_recommended_starting_resources_done} ; OR{AND{game_start_date=22.11.13 current_date=22.11.13} AND{game_start_date=89.1.30 current_date=89.1.30} AND{game_start_date=160.1.26 current_date=160.1.26} AND{game_start_date=190.1.1 current_date=190.1.1} AND{game_start_date=218.1.1 current_date=218.1.1} AND{game_start_date=253.3.1 current_date=253.3.1} AND{game_start_date=263.9.20  …
+- effect:hd_rise_setup_all_effect  [common/scripted_effects/zz_hd_rise_effects.txt:13]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_rise_after_lobby -> effect:hd_rise_setup_all_effect
+    人物: cao_cao(155) han_sui(142) liu_biao(142) lv_bu(156) ma_teng(149) sun_jian(156) tao_qian(132) yuan_shao(154) yuan_shu(155)
+- effect:hd_sot_s_run_cai_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:312]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_cai_effect
+    日期窗: current_year <= 192
+- effect:hd_sot_s_run_danding_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:403]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_danding_effect
+    日期窗: current_year >= 190
+- effect:hd_sot_s_run_hua_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:374]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_hua_effect
+    日期窗: current_year <= 208
+- effect:hd_sot_s_run_jingzhou_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:340]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_jingzhou_effect
+    日期窗: current_year <= 208 | current_year >= 190
+- effect:hd_sot_s_run_lu_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:295]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_lu_effect
+    日期窗: current_year <= 192
+- effect:hd_sot_s_run_taiping_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:467]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_taiping_effect
+    日期窗: current_year <= 200
+- effect:hd_sot_s_run_wudoumi_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:441]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_wudoumi_effect
+    日期窗: current_year <= 215 | current_year >= 191
+- effect:hd_sot_s_run_zheng_effect  [common/scripted_effects/zz_hd_sot_schools_effects.txt:263]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_sot_s_pulse -> effect:hd_sot_s_check_all_effect -> effect:hd_sot_s_run_zheng_effect
+    日期窗: current_year <= 200
+- event:hd_asp.0010  [events/zz_hd_asp_events.txt:1260]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_asp_after_lobby -> event:hd_asp.0010
+    人物: dong_zhuo_2(139)
+    守卫: NOT{has_global_variable=hd_asp_setup_done}
+- trigger:hd_party_is_184_start_trigger  [common/scripted_triggers/hd_party_identity_triggers.txt:283]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_party_on_game_start -> event:hd_party.0002 -> effect:hd_party_game_start_effect -> trigger:hd_party_is_184_start_trigger
+    人物: liu_hong_3(156)
+    日期窗: current_date < 184.2.1 | current_date >= 184.1.1
+- trigger:hd_rise_roster_main_trigger  [common/scripted_triggers/zz_hd_rise_triggers.txt:24]
+    路径: on_action:on_game_start_after_lobby -> on_action:hd_rise_after_lobby -> effect:hd_rise_setup_all_effect -> effect:hd_rise_ensure_story_effect -> trigger:hd_rise_roster_trigger -> trigger:hd_rise_roster_main_trigger
+    人物: cao_cao(155) han_sui(142) liu_biao(142) lv_bu(156) ma_teng(149) sun_jian(156) tao_qian(132) yuan_shao(154) yuan_shu(155)
+- effect:WJ_cx_finish_appointment  [common/scripted_effects/WJ_chancellor_lifecycle_effects.txt:13]
+    路径: on_action:on_title_gain -> effect:got_minister_position_effect -> effect:WJ_cx_finish_appointment
+    人物: dong_zhuo_2(139)
+    日期窗: current_date = 190.1.1
+    守卫: NOT{AND{exists=scope:wj_ty_depose_regent}} ; NOT{AND{game_start_date=190.1.1 current_date=190.1.1}} ; NOT{has_variable=wj_cx_court} ; NOT{has_variable=wj_fief_restoring_office} ; OR{NOT{has_variable=wj_cx_court} has_variable=wj_fief_restoring_office} ; has_title=title:e_WJ_minister_cheng_xiang
+- trigger:hd_dong_historical_regent_active_trigger  [common/scripted_triggers/zz_hd_dong_aftermath_triggers.txt:44]
+    路径: on_action:on_title_gain -> trigger:hd_dong_historical_regent_active_trigger
+    人物: cao_cao(155) dong_zhuo_2(139) li_jue(148) wang_yun(137)
+- effect:hdn_ys_clear_yijing_buffs_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:564]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_clear_yijing_buffs_effect
+    人物: gong_sun_zan(152) yuan_shao(154)
+- effect:hdn_ys_clear_youzhou_buffs_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:457]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_youzhou_open_effect -> effect:hdn_ys_clear_youzhou_buffs_effect
+    人物: gong_sun_zan(152) liu_yu_3(145)
+- effect:hdn_ys_war_resolve_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:624]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect
+    人物: gong_sun_zan(152) yuan_shao(154)
+    守卫: exists=global_var:hdn_ys_res_yijing
+- effect:hdn_ys_yc_apply_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:1000]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_youzhou_liuyu_wins_effect -> effect:hdn_ys_north_two_effect -> effect:hdn_yc_stage_advance_effect -> effect:hdn_ys_yc_apply_effect
+    人物: cao_cao(155) yuan_shao(154)
+    守卫: character:cao_cao{is_alive=yes} ; character:yuan_shao{is_alive=yes} ; exists=global_var:hdn_yc_stage
+- effect:hdn_ys_yc_clear_opinion_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:1067]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_youzhou_liuyu_wins_effect -> effect:hdn_ys_north_two_effect -> effect:hdn_yc_stage_advance_effect -> effect:hdn_ys_yc_apply_effect -> effect:hdn_ys_yc_clear_opinion_effect
+    人物: cao_cao(155) yuan_shao(154)
+- effect:hdn_ys_yijing_won_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:574]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_yijing_won_effect
+    人物: gong_sun_zan(152) yuan_shao(154)
+- effect:hdn_ys_youzhou_gsz_wins_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:358]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_youzhou_gsz_wins_effect
+    人物: gong_sun_zan(152) liu_yu_3(145) yuan_shao(154)
+    守卫: exists=scope:hdn_ys_gsz ; exists=scope:hdn_ys_liuyu
+- effect:hdn_ys_youzhou_liuyu_wins_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:424]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_youzhou_liuyu_wins_effect
+    人物: gong_sun_zan(152) liu_yu_3(145)
+- effect:hdn_ys_yuan_claim_youzhou_effect  [common/scripted_effects/zz_hdn_ys_effects.txt:437]
+    路径: on_action:on_war_won_attacker -> on_action:hdn_ys_war_won_attacker -> effect:hdn_ys_war_end_effect -> on_action:hdn_ys_war_resolve -> effect:hdn_ys_war_resolve_effect -> effect:hdn_ys_youzhou_gsz_wins_effect -> effect:hdn_ys_yuan_claim_youzhou_effect
+    人物: yuan_shao(154)
+- event:hd_c2_shiyi.0071  [events/zz_hd_c2_shiyi_events.txt:850]
+    路径: on_action:random_yearly_playable_pulse -> on_action:hd_c2_yearly_pulse -> on_action:hd_c2_shiyi_player_yearly -> event:hd_c2_shiyi.0071
+    日期窗: current_year < 185
+    守卫: exists=capital_province
+- effect:hd_fo_dispatch_events_effect  [common/scripted_effects/zz_hd_fo_story_effects.txt:177]
+    路径: on_action:yearly_global_pulse -> on_action:hd_fo_yearly_pulse -> effect:hd_fo_dispatch_events_effect
+    日期窗: current_year >= 190 | current_year >= 191
+    守卫: NOT{has_global_variable=hd_fo_done_e08} ; OR{AND{game_start_date<190.1.1} AND{game_start_date=190.1.1}}
+- effect:hd_fo_dispatch_spawns_effect  [common/scripted_effects/zz_hd_fo_monks_generated_effects.txt:1768]
+    路径: on_action:yearly_global_pulse -> on_action:hd_fo_yearly_pulse -> effect:hd_fo_dispatch_spawns_effect
+    人物: shi_xie(137)
+    日期窗: current_year >= 185 | current_year >= 187 | current_year >= 194 | current_year >= 195
+    守卫: NOT{has_global_variable=hd_fo_s_kang_ju} ; NOT{has_global_variable=hd_fo_s_kang_meng_xiang} ; NOT{has_global_variable=hd_fo_s_mou_zi} ; NOT{has_global_variable=hd_fo_s_zhi_yao} ; game_start_date<185.1.1 ; game_start_date<187.1.1 ; game_start_date<194.1.1 ; game_start_date<195.1.1
+- effect:hd_fo_e12_effect  [common/scripted_effects/zz_hd_fo_story_effects.txt:396]
+    路径: on_action:yearly_global_pulse -> on_action:hd_fo_yearly_pulse -> effect:hd_fo_dispatch_events_effect -> effect:hd_fo_e12_effect
+    人物: shi_xie(137)
+- effect:hd_sot_e_dispatch_effect  [common/scripted_effects/zz_hd_sot_events_effects.txt:64]
+    路径: on_action:yearly_global_pulse -> on_action:hd_sot_e_yearly -> effect:hd_sot_e_dispatch_effect
+    日期窗: current_year <= 192 | current_year <= 193 | current_year <= 204 | current_year <= 212 | current_year >= 184 | current_year >= 189 | current_year >= 196 | current_year >= 204
+    守卫: NOT{has_global_variable=hd_sot_e_done_danggu} ; NOT{has_global_variable=hd_sot_e_done_huatuo} ; NOT{has_global_variable=hd_sot_e_done_shijing} ; NOT{has_global_variable=hd_sot_e_done_yuji}
+- effect:hd_wuhu_hist_petition_xiongnu_effect  [common/scripted_effects/zz_hd_wuhu_effects.txt:331]
+    路径: on_action:yearly_global_pulse -> on_action:hd_wuhu_yearly_petition_xiongnu -> effect:hd_wuhu_hist_petition_xiongnu_effect
+    人物: luan_ti_yu_fu_luo(150)
+    日期窗: current_date > 190.12.31 | current_year >= 216
+    守卫: NOT{exists=global_var:hd_wuhu_hist_xiongnu_done} ; OR{exists=global_var:hd_wuhu_xiutu_resolved AND{current_date>190.12.31 NOT{exists=global_var:hd_revolt_bingzhou_hu_fired}} has_game_rule=hd_wuhu_rule_random} ; exists=scope:hd_wuhu_petition_target
+- effect:hds_nr_recover_sun_cache_effect  [common/scripted_effects/zzzzzzzzzz_hds_20260919_lifecycle.txt:104]
+    路径: on_action:yearly_global_pulse -> on_action:hd_rise_yearly -> effect:hds_sun_force_inherit_effect -> effect:hds_sun_succession_effect -> effect:hds_nr_recover_sun_cache_effect
+    人物: sun_jian(156)
+    守卫: NOT{exists=global_var:hds_sun_camp_line} ; OR{NOT{exists=title:h_china.var:hds_sun_family_title} NOT{exists=title:h_china.var:hds_sun_original_estate}} ; character:sun_jian{is_alive=no} ; exists=character:sun_jian ; has_global_variable=wj_hchar_sun_ce
+- effect:hds_sun_force_inherit_effect  [common/scripted_effects/zz_hd_sun_force_inherit_effects.txt:2]
+    路径: on_action:yearly_global_pulse -> on_action:hd_rise_yearly -> effect:hds_sun_force_inherit_effect
+    人物: sun_jian(156)
+    守卫: character:sun_jian{is_alive=no} ; exists=character:sun_jian
+- effect:hds_sun_succession_effect  [common/scripted_effects/zzzzzz_hds_estate_effects.txt:72]
+    路径: on_action:yearly_global_pulse -> on_action:hd_rise_yearly -> effect:hds_sun_force_inherit_effect -> effect:hds_sun_succession_effect
+    人物: sun_jian(156)
+    守卫: character:sun_jian{is_alive=no} ; exists=title:h_china.var:hds_sun_family_title ; exists=title:h_china.var:hds_sun_original_estate
+- effect:hds_sun_succession_effect  [common/scripted_effects/zzzzzzzzzz_hds_20260919_lifecycle.txt:150]
+    路径: on_action:yearly_global_pulse -> on_action:hd_rise_yearly -> effect:hds_sun_force_inherit_effect -> effect:hds_sun_succession_effect
+    人物: sun_jian(156)
+    守卫: character:sun_jian{is_alive=no} ; exists=character:sun_jian ; exists=title:h_china.var:hds_sun_family_title ; exists=title:h_china.var:hds_sun_original_estate ; has_global_variable=wj_hchar_sun_ce
+- trigger:hd_asp_dong_dead_trigger  [common/scripted_triggers/zz_hd_asp_triggers.txt:90]
+    路径: on_action:yearly_global_pulse -> on_action:hd_asp_yearly -> effect:hd_asp_yearly_effect -> event:hd_asp.0050 -> trigger:hd_asp_main_trigger -> trigger:hd_asp_sun_qinwang_main_trigger -> trigger:hd_asp_dong_dead_trigger
+    人物: dong_zhuo_2(139)
+- trigger:hd_asp_lc_baojing_b2_trigger  [common/scripted_triggers/zz_hd_asp_triggers.txt:978]
+    路径: on_action:yearly_global_pulse -> on_action:hd_asp_yearly -> effect:hd_asp_yearly_effect -> event:hd_asp.0050 -> effect:hd_asp_record_bonus_effect -> trigger:hd_asp_bonus2_trigger -> trigger:hd_asp_lc_baojing_b2_trigger
+    日期窗: current_year >= 198
+- trigger:hd_lc_blocked_by_history_trigger  [common/scripted_triggers/zz_hd_lc_triggers.txt:89]
+    路径: on_action:yearly_global_pulse -> on_action:hd_lc_yearly_global -> effect:hd_lc_yearly_effect -> trigger:hd_lc_can_start_trigger -> trigger:hd_lc_blocked_by_history_trigger
+    人物: yuan_shao(154)
+- trigger:hd_lbxz_block_adventurer_ai_trigger  [common/scripted_triggers/zz_hd_lbxz_triggers.txt:200]
+    路径: on_action:yearly_playable_pulse -> trigger:ep3_adventurer_ai_logic_valid_trigger -> trigger:hd_lbxz_block_adventurer_ai_trigger
+    人物: lv_bu(156)
+    守卫: exists=character:lv_bu
+- trigger:hd_petition_actor_trigger  [common/scripted_triggers/zzzzzz_hd_petition_triggers.txt:5]
+    路径: on_action:yearly_playable_pulse -> on_action:hd_petition_yearly -> effect:hd_petition_try_effect -> trigger:hd_petition_actor_trigger
+    人物: tao_qian(132)
+====================================================================================================
+二、玩家或 AI 选择的入口（决议 / 互动 / 计谋 / scripted_gui 等）
+====================================================================================================
+
+【直接点名】
+- casus_belli_types:hd_dc_tunbing_cb  [common/casus_belli_types/hd_dc_kit_cha_tunbing_cb.txt:37]
+    人物: cao_cao(155) gong_sun_zan(152) han_fu(146) sun_jian(156) tao_qian(132) yuan_shao(154)
+- combat_phase_events:hds_nr_sun_jian_commander_mortality  [common/combat_phase_events/zzzzzzzzzz_hds_20260919_combat_risk.txt:7]
+    人物: sun_jian(156)
+- combat_phase_events:hds_nr_sun_jian_knight_mortality  [common/combat_phase_events/zzzzzzzzzz_hds_20260919_combat_risk.txt:60]
+    人物: sun_jian(156)
+- decisions:hd_bk_sunzi_luejie_decision  [common/decisions/zz_hd_bk_artifacts_decisions.txt:3]
+    人物: cao_cao(155)
+- decisions:hd_repair_shu_roads_decision  [common/decisions/zz_hd_regional_decisions.txt:1]
+    日期窗: current_year > 210
+- decisions:hd_tuntian_tazhong_decision  [common/decisions/zz_hd_regional_decisions.txt:34]
+    日期窗: current_year > 210
+- puppets:external_ruler_puppet  [common/puppets/types/pam_puppet_types.txt:245]
+    人物: liu_chong_4(153)
+
+【间接到达】
+- trigger:hd_strat_historical_managed_trigger  [common/scripted_triggers/hd_strategic_ai_triggers.txt:13]
+    路径: casus_belli_types:chinese_consolidation_cb -> effect:hd_unification_ai_ensure_story_effect -> trigger:hd_strat_eligible_trigger -> trigger:hd_strat_historical_managed_trigger
+    人物: cao_cao(155) tao_qian(132)
+- trigger:hd_strat_pulse_ready_trigger  [common/scripted_triggers/hd_strategic_ai_triggers.txt:368]
+    路径: casus_belli_types:chinese_consolidation_cb -> effect:hd_unification_ai_ensure_story_effect -> story_cycles:hd_strategic_ai_story -> effect:hd_strat_pulse_effect -> trigger:hd_strat_pulse_ready_trigger
+    人物: cao_cao(155)
+- trigger:hds_managed_war_actor_trigger  [common/scripted_triggers/zzzzzz_hds_triggers.txt:7]
+    路径: casus_belli_types:chinese_consolidation_cb -> effect:hd_unification_ai_ensure_story_effect -> trigger:hd_strat_eligible_trigger -> trigger:hd_strat_historical_managed_trigger -> trigger:hds_managed_war_actor_trigger
+    人物: liu_biao(142) yuan_shu(155)
+- trigger:hds_managed_war_actor_trigger  [common/scripted_triggers/zzzzzzzzzzz_hds_sj_triggers.txt:72]
+    路径: casus_belli_types:chinese_consolidation_cb -> effect:hd_unification_ai_ensure_story_effect -> trigger:hd_strat_eligible_trigger -> trigger:hd_strat_historical_managed_trigger -> trigger:hds_managed_war_actor_trigger
+    人物: liu_biao(142) sun_jian(156) yuan_shu(155)
+- effect:hd4_gsz_defeat_effect  [common/scripted_effects/zzzzzz_hd4_gongsun_effects.txt:540]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_gsz_defeat_effect
+    人物: gong_sun_zan(152)
+- effect:hd4_gsz_release_tick_effect  [common/scripted_effects/zzzzzz_hd4_gongsun_effects.txt:620]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_gsz_defeat_effect -> effect:hd4_gsz_snapshot_effect -> on_action:hd4_gongsun_release_tick -> effect:hd4_gsz_release_tick_effect
+    人物: gong_sun_zan(152) yuan_shao(154)
+    守卫: AND{exists=holder} ; NOT{has_variable=hd4_gsz_end_notified} ; NOT{has_variable=hd4_gsz_ran_today} ; OR{AND{exists=liege}} ; has_variable=hd4_gsz_release_active
+- effect:hd4_guandu_defeat_effect  [common/scripted_effects/zzzzzz_hd4_guandu_effects.txt:329]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_guandu_defeat_effect
+    人物: yuan_shao(154)
+- effect:hd4_guandu_finish_effect  [common/scripted_effects/zzzzzz_hd4_guandu_effects.txt:373]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_guandu_finish_effect
+    人物: cao_cao(155) yuan_shao(154)
+- effect:hd4_guandu_invalidation_effect  [common/scripted_effects/zzzzzz_hd4_guandu_effects.txt:390]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_guandu_invalidation_effect
+    人物: cao_cao(155) yuan_shao(154)
+    守卫: OR{AND{exists=character:cao_cao character:cao_cao{is_alive=no}} AND{exists=character:yuan_shao character:yuan_shao{is_alive=no}}}
+- effect:hd4_guandu_reconcile_land_effect  [common/scripted_effects/zzzzzz_hd4_guandu_effects.txt:556]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_guandu_victory_effect -> effect:hd4_guandu_reconcile_land_effect
+    人物: cao_cao(155)
+    守卫: AND{exists=character:cao_cao character:cao_cao{is_alive=no}} ; AND{exists=character:cao_cao character:cao_cao{is_alive=yes}} ; AND{exists=holder} ; OR{NOT{exists=holder} AND{exists=holder.top_liege}} ; has_variable=hd4_guandu_land_pending
+- effect:hd4_guandu_victory_effect  [common/scripted_effects/zzzzzz_hd4_guandu_effects.txt:247]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_guandu_victory_effect
+    人物: cao_cao(155) yuan_shao(154)
+- effect:hd4_tao_protect_new_vassals_effect  [common/scripted_effects/zzzzzz_hd4_tao_effects.txt:435]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_tao_protect_new_vassals_effect
+    人物: tao_qian(132)
+- effect:hd_clear_chibi_risks_effect  [common/scripted_effects/zz_hd_historical_war_effects.txt:498]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_invalidated_effect -> effect:hd_clear_chibi_risks_effect
+    人物: cao_cao(155)
+- effect:hd_clear_guandu_wuchao_effect  [common/scripted_effects/zz_hd_historical_war_effects.txt:491]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_invalidated_effect -> effect:hd_clear_guandu_wuchao_effect
+    人物: yuan_shao(154)
+- effect:hd_historical_world_war_defeat_effect  [common/scripted_effects/zz_hd_historical_war_effects.txt:402]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_defeat_effect
+    人物: cao_cao(155)
+- effect:hd_historical_world_war_victory_effect  [common/scripted_effects/zz_hd_historical_war_effects.txt:365]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_victory_effect
+    人物: cao_cao(155)
+- effect:hdn_cb_end_effect  [common/scripted_effects/zz_hdn_cb_effects.txt:803]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_invalidated_effect -> effect:hdn_cb_jing_war_end_effect -> effect:hdn_cb_end_effect
+    人物: cao_cao(155)
+- effect:hdn_cb_jing_war_end_effect  [common/scripted_effects/zz_hdn_cb_effects.txt:373]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_invalidated_effect -> effect:hdn_cb_jing_war_end_effect
+    人物: cao_cao(155)
+- effect:hdn_cb_submit_effect  [common/scripted_effects/zz_hdn_cb_effects.txt:284]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_invalidated_effect -> effect:hdn_cb_jing_war_end_effect -> effect:hdn_cb_submit_effect
+    人物: cao_cao(155)
+- event:hd4_yuan.0002  [events/zzzzzz_hd4_yuan_events.txt:26]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd4_guandu_victory_effect -> event:hd4_yuan.0002
+    人物: yuan_shao(154)
+    守卫: is_alive=yes
+- event:hdn_cb.0510  [events/zz_hdn_cb_events.txt:534]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> effect:hd_historical_world_war_invalidated_effect -> effect:hdn_cb_jing_war_end_effect -> effect:hdn_cb_end_effect -> event:hdn_cb.0510
+    人物: cao_cao(155)
+- trigger:hd4_tao_can_campaign_trigger  [common/scripted_triggers/zzzzzz_hd4_tao_triggers.txt:25]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd4_tao_can_campaign_trigger
+    人物: tao_qian(132)
+- trigger:hd4_tao_target_duchy_trigger  [common/scripted_triggers/zzzzzz_hd4_tao_triggers.txt:45]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd4_tao_target_duchy_trigger
+    人物: tao_qian(132)
+- trigger:hd_cao_expansion_actor_ready_trigger  [common/scripted_triggers/zz_hd_cao_expansion_triggers.txt:12]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd_cao_expansion_actor_ready_trigger
+    人物: cao_cao(155)
+- trigger:hd_cao_expansion_strategic_target_trigger  [common/scripted_triggers/zz_hd_cao_expansion_triggers.txt:34]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd_cao_expansion_strategic_target_trigger
+    人物: cao_cao(155)
+- trigger:hd_yuan_expansion_actor_ready_trigger  [common/scripted_triggers/zz_hd_yuan_expansion_triggers.txt:6]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd_yuan_expansion_actor_ready_trigger
+    人物: yuan_shao(154)
+- trigger:hd_yuan_expansion_history_war_running_trigger  [common/scripted_triggers/zz_hd_yuan_expansion_triggers.txt:119]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd_yuan_expansion_actor_ready_trigger -> trigger:hd_yuan_expansion_history_blocked_trigger -> trigger:hd_yuan_expansion_history_war_running_trigger
+    人物: gong_sun_zan(152) yuan_shao(154)
+- trigger:hd_yuan_expansion_strategic_target_trigger  [common/scripted_triggers/zz_hd_yuan_expansion_triggers.txt:66]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hd_yuan_expansion_strategic_target_trigger
+    人物: cao_cao(155) yuan_shao(154)
+- trigger:hds_cb_target_region_trigger  [common/scripted_triggers/zzzzzz_hds_triggers.txt:129]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hds_cb_target_region_trigger
+    人物: liu_biao(142) yuan_shu(155)
+- trigger:hds_regional_actor_trigger  [common/scripted_triggers/zzzzzz_hds_triggers.txt:121]
+    路径: casus_belli_types:hd_dc_tunbing_cb -> trigger:hds_regional_actor_trigger
+    人物: liu_biao(142) yuan_shu(155)
+- trigger:hd_council_start_open_trigger  [common/scripted_triggers/zz_hd_council_start_triggers.txt:5]
+    路径: character_interactions:WJ_rec_council_request -> trigger:WJ_rec_valid_councillor_chancellor -> trigger:hd_council_start_open_trigger
+    日期窗: current_date = 184.1.1 | current_date = 190.1.1
+- effect:hd_submission_try_offer_effect  [common/scripted_effects/zzzzzz_hd_submission_effects.txt:171]
+    路径: character_interactions:hd_warlord_offer_vassalization_interaction -> effect:hd_submission_request_declined_effect -> effect:hd_submission_queue_followup_effect -> event:hd_submission.0001 -> effect:hd_submission_dispatch_effect -> effect:hd_submission_try_offer_effect
+    人物: cao_cao(155) tao_qian(132) yuan_shao(154)
+- effect:hd_unification_ai_attempt_effect  [common/scripted_effects/zzzz_hd_unification_effects.txt:30]
+    路径: character_interactions:hd_warlord_offer_vassalization_interaction -> effect:hd_submission_request_declined_effect -> effect:hd_submission_queue_followup_effect -> event:hd_submission.0001 -> effect:hd_submission_dispatch_effect -> effect:hd_unification_ai_attempt_effect
+    人物: tao_qian(132)
+    守卫: NOT{AND{has_character_flag=hd4_tao_activated}}
+- effect:hd_unification_ai_try_regional_effect  [common/scripted_effects/zzzz_hd_unification_effects.txt:50]
+    路径: character_interactions:hd_warlord_offer_vassalization_interaction -> effect:hd_submission_request_declined_effect -> effect:hd_submission_queue_followup_effect -> event:hd_submission.0001 -> effect:hd_submission_dispatch_effect -> effect:hd_unification_ai_attempt_effect -> effect:hd_unification_ai_try_regional_effect
+    人物: tao_qian(132)
+    守卫: NOT{AND{has_character_flag=hd4_tao_activated}}
+- trigger:hdn_lb_no_landing_trigger  [common/scripted_triggers/zz_hdn_lb_triggers.txt:197]
+    路径: character_interactions:purchase_land_interaction -> trigger:hdn_lb_no_landing_trigger
+    人物: lv_bu(156)
+- effect:hds_nr_battle_death_effect  [common/scripted_effects/zzzzzzzzzz_hds_20260919_battle_risk_effects.txt:5]
+    路径: combat_phase_events:hds_nr_sun_jian_commander_mortality -> effect:hds_nr_battle_death_effect
+    人物: sun_jian(156)
+    守卫: exists=scope:combat_side ; is_alive=yes
+- effect:hd_popclean_protect_history_effect  [common/scripted_effects/zz_hd_popclean_protect_generated.txt:3]
+    路径: decisions:hd_popclean_decision -> effect:hd_popclean_run_effect -> effect:hd_popclean_protect_history_effect
+    人物: 300000100001(156) 300000100003(154) dong_tai_hou(130) hd_160_chief_BAL_yeojintang(137) hd_160_chief_SW_heicheziguo(126) hd_160_chief_baiji_lelang(136) hd_160_chief_baiji_mahan(131) hd_160_chief_bianhan(130) hd_160_chief_cheshihouguo(130) hd_160_chief_dadao(126) hd_160_chief_duima(126) hd_160_chief_fusi(136) hd_160_chief_huimo(132) hd_160_chief_kara_khoja(129) hd_160_chief_mahan(134) hd_160_chief_mahan_mahan(130) hd_160_chief_orkhon(132) hd_160_chief_ovorkhangai(135) hd_160_chief_puchang(129) hd_160_chief_sagu(133) hd_160_chief_shanshan(128) hd_160_chief_suiye(127) hd_160_chief_taibei(136) hd_160_chief_yanqi(125) hd_160_chief_yutian(129)
+ …共2158- trigger:hd_hw_chen_start_layout_trigger  [common/scripted_triggers/zz_hd_hist_warlords_triggers.txt:5]
+    路径: puppets:external_ruler_puppet -> trigger:hd_hw_chen_start_layout_trigger
+    人物: liu_chong_4(153) luo_jun(156)
+- effect:WJ_era_chronicle_history_storage_index  [common/scripted_effects/WJ_tianjia_era_effects.txt:3577]
+    路径: scripted_guis:WJ_era_chronicle_open -> effect:WJ_era_chronicle_history_index -> effect:WJ_era_chronicle_history_storage_index
+    人物: imperial_han_12(138) liu_bing_2(143) liu_hong_3(156) liu_zhi(132)
+    守卫: NOT{has_global_variable=wj_era_history_storage_ready} ; exists=scope:hd_dc_keeper

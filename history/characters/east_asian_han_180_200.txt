@@ -555,7 +555,7 @@ sun_qing={
 	trait = historical_character
 	dynasty_house="house_111010003003013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="8"
 	stewardship="5"
@@ -568,6 +568,7 @@ sun_qing={
 	150.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	206.7.1={
 		death=yes
 	}
@@ -1339,7 +1340,7 @@ li_yi_qi={
 	trait = fickle
 	dynasty_house="house_111010004027013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="8"
 	stewardship="8"
@@ -1352,6 +1353,7 @@ li_yi_qi={
 	130.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	9999.7.1={
 		death=yes
 	}
@@ -2028,7 +2030,7 @@ wang_zheng={
 	trait = historical_character
 	dynasty_house="house_111010008002013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -2041,6 +2043,7 @@ wang_zheng={
 	158.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	192.7.1={
 		death=yes
 	}
@@ -2203,7 +2206,7 @@ wang_ying={
 	trait = historical_character
 	dynasty_house="house_111010008011013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="5"
 	stewardship="7"
@@ -2216,6 +2219,7 @@ wang_ying={
 	159.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	191.7.1={
 		death=yes
 	}
@@ -2665,7 +2669,7 @@ chen_bai={
 	trait = historical_character
 	dynasty_house="house_111010010003013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="8"
 	stewardship="8"
@@ -2678,6 +2682,7 @@ chen_bai={
 	155.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -3094,7 +3099,7 @@ chu_yan={
 	trait = historical_character
 	dynasty_house="house_111010011001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="11"
 	stewardship="5"
@@ -3107,6 +3112,7 @@ chu_yan={
 	157.2.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	215.7.1={
 		death=yes
 	}
@@ -4054,7 +4060,7 @@ yang_huang={
 	trait = historical_character
 	dynasty_house="house_111010016012013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="7"
@@ -4079,7 +4085,7 @@ yang_he={
 	dynasty_house="house_111010016012013"
 	father="yang_huang"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="7"
@@ -4092,6 +4098,7 @@ yang_he={
 	125.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	210.7.1={
 		death=yes
 	}
@@ -4104,7 +4111,7 @@ yang_xing={
 	dynasty_house="house_111010016012013"
 	father="yang_huang"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="8"
 	stewardship="7"
@@ -4117,6 +4124,7 @@ yang_xing={
 	145.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	214.7.1={
 		death=yes
 	}
@@ -4318,7 +4326,6 @@ zhu_han={
 zhu_juan={
 	name="uuii_book_zhu_juan_name" #隽
 	trait = historical_character
-	trait = WJ_mr_zhonglang_you # 中平元年三月拜
 	dynasty_house="house_111010017006013"
 	culture="han"
 	rite="jingxue"
@@ -4334,19 +4341,13 @@ zhu_juan={
 	145.7.1={
 		birth=yes
 	}
+	184.1.1 = { trait = WJ_mr_zhonglang_you }	# 中平元年（184）拜；原为无日期特质、160 开局由 hd_160_strip_rank_effect 去掉，改按日期写
 	195.7.1={
 		death=yes
 	}
 	# 190剧本的任职快照，非首次授职确日；其余开局不执行此修订。
 	# 《后汉书》卷七十一：董卓擅政时已任河南尹；190不再沿用184年右中郎将。
-	190.1.1 = {
-		effect = {
-			if = {
-				limit = { game_start_date = 190.1.1 }
-				remove_trait = WJ_mr_zhonglang_you
-			}
-		}
-	}
+	190.1.1 = { remove_trait = WJ_mr_zhonglang_you }
 }
 
 ##### 【朱符】
@@ -4738,7 +4739,7 @@ he_xiao={
 	trait = historical_character
 	dynasty_house="house_111010021005013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="8"
 	martial="7"
 	stewardship="5"
@@ -5079,7 +5080,7 @@ zhang_chun={
 	dynasty_house="house_111010024001013"
 	father="zhang_le"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="11"
 	stewardship="4"
@@ -5104,7 +5105,7 @@ zhang_ju={
 	dynasty_house="house_111010024001013"
 	father="zhang_huan"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="10"
 	martial="11"
 	stewardship="7"
@@ -5117,6 +5118,7 @@ zhang_ju={
 	147.6.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	192.7.1={
 		death=yes
 	}
@@ -5156,7 +5158,7 @@ zhang_yan={
 	trait = historical_character
 	dynasty_house="house_111010024003013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -5183,7 +5185,7 @@ zhang_lei_gong={
 	trait = greedy
 	dynasty_house="house_111010024006013"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="7"
 	martial="8"
 	stewardship="7"
@@ -5196,6 +5198,7 @@ zhang_lei_gong={
 	156.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -5406,7 +5409,7 @@ zhang_duo={
 	trait = historical_character
 	dynasty_house="house_111010024013013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="6"
@@ -5419,6 +5422,7 @@ zhang_duo={
 	155.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	198.7.1={
 		death=yes
 	}
@@ -5587,7 +5591,7 @@ zhang_kai={
 	trait = historical_character
 	dynasty_house="house_111010024020013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="2"
 	martial="7"
 	stewardship="1"
@@ -5604,6 +5608,7 @@ zhang_kai={
 	155.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	202.7.1={
 		death=yes
 	}
@@ -6038,7 +6043,7 @@ zhang_xiu_2={
 	trait = historical_character
 	dynasty_house="house_111010024039013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -6051,6 +6056,7 @@ zhang_xiu_2={
 	158.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	200.7.1={
 		death=yes
 	}
@@ -6840,7 +6846,7 @@ tao_sheng={
 	trait = greedy
 	dynasty_house="house_111010031001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="8"
 	stewardship="8"
@@ -6853,6 +6859,7 @@ tao_sheng={
 	153.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	212.7.1={
 		death=yes
 	}
@@ -7540,7 +7547,7 @@ ma_xiang={
 	trait = historical_character
 	dynasty_house="house_111010052003013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="11"
 	stewardship="5"
@@ -7809,7 +7816,7 @@ yuan_yue={
 	trait = historical_character
 	dynasty_house="house_111010059005013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="8"
 	stewardship="8"
@@ -7822,6 +7829,7 @@ yuan_yue={
 	158.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	225.7.1={
 		death=yes
 	}
@@ -8368,7 +8376,7 @@ yu_di_gen={
 	dynasty_house="house_111010080001013"
 	father="yu_nian"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="4"
 	martial="8"
 	stewardship="5"
@@ -8381,6 +8389,7 @@ yu_di_gen={
 	158.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -8396,7 +8405,7 @@ yu_du={
 	dynasty_house="house_111010080001013"
 	father="yu_gu"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="8"
 	martial="6"
 	stewardship="7"
@@ -8409,6 +8418,7 @@ yu_du={
 	159.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -8606,7 +8616,7 @@ huang_long={
 	trait = brave
 	dynasty_house="house_111010094001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="0"
 	martial="11"
 	stewardship="4"
@@ -8619,6 +8629,7 @@ huang_long={
 	151.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -10123,7 +10134,7 @@ guo_da_xian={
 	trait = brave
 	dynasty_house="house_111010142001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="7"
 	stewardship="7"
@@ -10136,6 +10147,7 @@ guo_da_xian={
 	151.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -10197,7 +10209,7 @@ guo_tai={
 	trait = historical_character
 	dynasty_house="house_111010142003013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="7"
@@ -10210,6 +10222,7 @@ guo_tai={
 	149.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	198.7.1={
 		death=yes
 	}
@@ -10467,7 +10480,7 @@ xu_ta={
 	trait = historical_character
 	dynasty_house="house_111010148005013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="4"
@@ -10480,6 +10493,7 @@ xu_ta={
 	154.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	206.7.1={
 		death=yes
 	}
@@ -10980,7 +10994,7 @@ hu_cai={
 	trait = greedy
 	dynasty_house="house_111010156001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -10993,6 +11007,7 @@ hu_cai={
 	150.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	197.7.1={
 		death=yes
 	}
@@ -11289,7 +11304,7 @@ wan_bing={
 	trait = historical_character
 	dynasty_house="house_111010160001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="9"
 	stewardship="8"
@@ -11302,6 +11317,7 @@ wan_bing={
 	155.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -12759,7 +12775,7 @@ gong_zun={
 	200.7.1={
 		birth=yes
 	}
-	266.7.1={
+	246.7.1={
 		death=yes
 	}
 }
@@ -13060,7 +13076,7 @@ liu_shi={
 	trait = brave
 	dynasty_house="house_111010250004013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="7"
@@ -13073,6 +13089,7 @@ liu_shi={
 	157.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -13156,7 +13173,7 @@ liu_pi={
 	trait = historical_character
 	dynasty_house="house_111010250016013"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="11"
 	martial="14"
 	stewardship="7"
@@ -13173,6 +13190,7 @@ liu_pi={
 	145.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = taipingdao }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	201.7.1={
 		death=yes
 	}
@@ -13486,7 +13504,7 @@ bai_rao={
 	trait = greedy
 	dynasty_house="house_111010265001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="5"
 	stewardship="8"
@@ -13499,6 +13517,7 @@ bai_rao={
 	159.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -13772,7 +13791,7 @@ bian_zhang={
 	trait = historical_character
 	dynasty_house="house_111010311002013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -13917,7 +13936,7 @@ qu_gong={
 	trait = historical_character
 	dynasty_house="house_111010324001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="5"
 	stewardship="8"
@@ -13930,6 +13949,7 @@ qu_gong={
 	159.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	200.7.1={
 		death=yes
 	}
@@ -14259,6 +14279,7 @@ bu_xie={
 	216.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = sun_xiu }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.7.1={
 		death=yes
 	}
@@ -14288,6 +14309,7 @@ bu_chan={
 	222.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = wujun_lu_013 }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	272.7.1={
 		death=yes
 	}
@@ -14375,7 +14397,7 @@ que_xuan={
 	trait = historical_character
 	dynasty_house="house_111010357001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="8"
 	martial="7"
 	stewardship="7"
@@ -14388,6 +14410,7 @@ que_xuan={
 	154.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -15695,7 +15718,7 @@ si_ma_ju={
 	trait = fickle
 	dynasty_house="house_111010756001013"
 	culture="han"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="6"
@@ -15708,6 +15731,7 @@ si_ma_ju={
 	158.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	208.7.1={
 		death=yes
 	}
@@ -16174,6 +16198,7 @@ cao_jie={
 	110.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	181.7.1={
 		death=yes
 	}
@@ -16882,6 +16907,7 @@ zhu_yi={
 	201.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = zhu_ge_ke }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	257.7.1={
 		death=yes
 	}
@@ -17073,6 +17099,7 @@ hou_lan={
 	110.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	172.7.1={
 		death=yes
 	}
@@ -17354,6 +17381,7 @@ feng_gun={
 	118.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	183.7.1={
 		death=yes
 	}
@@ -17403,6 +17431,7 @@ shan_chao={
 	100.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	160.7.1={
 		death=yes
 	}
@@ -17668,9 +17697,7 @@ du_qiong={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	250.1.1 = { death = yes }	# 杜琼，250 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【牛金】
@@ -17798,6 +17825,8 @@ yin_xun={
 	137.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
+	160.1.27 = { employer = 0 }	# 160 开局入廷只到该开局，次日撤销，后续开局照旧
 	202.7.1={
 		death=yes
 	}
@@ -18455,6 +18484,8 @@ zhu_mu={
 	100.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
+	160.1.27 = { employer = 0 }	# 160 开局入廷只到该开局，次日撤销，后续开局照旧
 	196.7.1={
 		death=yes
 	}
@@ -18534,6 +18565,7 @@ wang_qi={
 	217.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = deng_ai }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	281.7.1={
 		death=yes
 	}
@@ -19263,9 +19295,7 @@ ding_mi={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	249.1.1 = { death = yes }	# 丁谧，249 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【何颙】
@@ -20021,10 +20051,10 @@ zhang_chang_2={
 	health=5.5
 	
 	 
-	195.7.1={
+	155.7.1={
 		birth=yes
 	}
-	260.7.1={
+	220.7.1={
 		death=yes
 	}
 }
@@ -20175,6 +20205,7 @@ yang_xin={
 	220.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = deng_ai }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	278.7.1={
 		death=yes
 	}
@@ -20323,6 +20354,7 @@ yan_yu_2={
 	195.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.7.1={
 		death=yes
 	}
@@ -21463,7 +21495,7 @@ han_zhong={
 	trait = historical_character
 	dynasty_house="uuii_book_house_a9ad2f3ad680"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="5"
 	martial="13"
 	stewardship="2"
@@ -22439,6 +22471,7 @@ qiu_jian={
 	239.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = yingchuan_zhong_024 }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	272.7.1={
 		death=yes
 	}
@@ -23954,9 +23987,7 @@ wu_yi_2={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	237.1.1 = { death = yes }	# 吴懿，237 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【吴子兰】
@@ -24479,9 +24510,7 @@ xu_miao={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	249.1.1 = { death = yes }	# 徐邈，249 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【成何】
@@ -25555,6 +25584,7 @@ ma_miao={
 	221.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	265.7.1={
 		death=yes
 	}
@@ -26501,6 +26531,7 @@ zhang_zun_2={
 	224.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	263.12.1={
 		death=yes
 	}
@@ -27357,6 +27388,7 @@ zhu_tian={
 	121.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	186.7.1={
 		death=yes
 	}
@@ -27636,7 +27668,7 @@ zhao_hong_2={
 	trait = historical_character
 	dynasty_house="uuii_book_house_1e227ca99a37"
 	culture="han"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="4"
 	martial="13"
 	stewardship="4"
@@ -28021,29 +28053,6 @@ huang_shao_2={
 }
 
 
-##### 【乌丸蹋顿】
-wu_wan_ta_dun={
-	name="uuii_book_wu_wan_ta_dun_name" #丸蹋顿
-	trait = historical_character
-	dynasty_house="uuii_book_house_10f38142da1b"
-	culture="han"
-	rite="jingxue"
-	diplomacy="5"
-	martial="7"
-	stewardship="7"
-	intrigue="7"
-	learning="7"
-	prowess="7"
-	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
-}
 
 ##### 【乐就】
 yue_jiu={
@@ -28838,6 +28847,7 @@ sun_yi_6={
 	223.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = sun_xiu }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	272.7.1={
 		death=yes
 	}
@@ -29977,6 +29987,7 @@ liu_yin_2={
 	195.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = jiang_wei }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	270.7.1={
 		death=yes
 	}
@@ -30372,9 +30383,7 @@ wang_lian={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	223.1.1 = { death = yes }	# 王连，223 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 
@@ -31867,6 +31876,7 @@ ding_feng_3={
 	198.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = sun_xiu }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	266.7.1={
 		death=yes
 	}
@@ -32597,6 +32607,7 @@ liu_chen={
 	238.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	263.12.20={
 		death=yes
 	}
@@ -32769,9 +32780,7 @@ wei_zhen={
 	184.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	253.3.1 = { death = { death_reason = death_vanished } }	# 卫臻副本，原 253 开局脚本除去；原卒日 260.7.1
 }
 
 ##### 【司马芝】
@@ -38288,6 +38297,7 @@ huang_chong={
 	208.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	263.12.1={
 		death=yes
 	}
@@ -42433,9 +42443,7 @@ meng_guang_2={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	253.3.1 = { death = { death_reason = death_vanished } }	# 孟光副本，原 253 开局脚本除去；原卒日 260.7.1
 }
 
 ##### 【孟干】
@@ -49336,9 +49344,7 @@ xue_zong_2={
 	195.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	243.1.1 = { death = yes }	# 薛综，243 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【薛郁】
@@ -74656,9 +74662,7 @@ wen_li_2={
 	195.7.1={
 		birth=yes
 	}
-	279.7.1={
-		death=yes
-	}
+	263.9.20 = { death = { death_reason = death_vanished } }	# 文立副本（正本 wen_li），原 263 开局脚本除去；原卒日 279.7.1
 }
 
 ##### 【文聘子】
@@ -104819,9 +104823,7 @@ zhu_ge_zhi={
 	185.7.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
-	}
+	231.1.1 = { death = yes }	# 诸葛直，231 卒（原 253 开局脚本除去）；原卒日 260.7.1
 }
 
 ##### 【龚缴】

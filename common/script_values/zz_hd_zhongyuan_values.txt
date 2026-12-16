@@ -1,0 +1,13 @@
+﻿# 中原风味：数值（2026-12-15）
+
+# Scope：角色。电脑花钱办决议前，手头要有花费的两倍
+hd_zhongyuan_ai_medium_gold_value = {
+	value = medium_gold_value
+	multiply = 2
+}
+
+# Scope：县头衔。陂渠小修已过几年；读前须先判 var:hd_zhongyuan_beiqu > 0
+hd_zhongyuan_beiqu_years_value = {
+	value = current_year
+	subtract = var:hd_zhongyuan_beiqu
+}

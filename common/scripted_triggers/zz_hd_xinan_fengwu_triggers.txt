@@ -1,0 +1,81 @@
+﻿# 西南风味：七区风土分区（2026-12-15，第二期起用，后两期复用）
+# 地区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；七区互不重叠
+# 策划七区之外的梓潼 d_zitong 归蜀中、涪陵 d_fuling 归巴賨（12-15 第三期补）；扬州下的 d_xindou 也叫新都，与蜀中无关
+
+# Scope：角色。首府在蜀中（蜀、新都、广汉，另含梓潼）
+hd_xinan_shuzhong_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shujun } # 蜀
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guanghan } # 新都：什邡、雒城等
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongguanghan } # 广汉：德阳、广汉、垫江等
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zitong } # 梓潼
+	}
+}
+
+# Scope：角色。首府在犍为江阳
+hd_xinan_qianwei_jiangyang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_qianwei } # 犍为
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiangyang } # 江阳
+	}
+}
+
+# Scope：角色。首府在巴賨（巴、巴西、宕渠、巴东，另含涪陵）
+hd_xinan_bacong_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_bajun } # 巴
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baxi } # 巴西
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dangqu } # 宕渠
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_badong } # 巴东
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fuling } # 涪陵
+	}
+}
+
+# Scope：角色。首府在汉中武都（汉中、武都、阴平、魏兴）
+hd_xinan_hanzhong_wudu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hanzhong } # 汉中
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wudou } # 武都
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yinping1 } # 阴平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_weixing } # 魏兴
+	}
+}
+
+# Scope：角色。首府在川西高原（汶山、汉嘉、邛都）
+hd_xinan_chuanxi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wenshan } # 汶山
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hanjia } # 汉嘉
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuexi } # 益州下的越嶲，本地化名邛都：邛都、台登、苏祁等
+	}
+}
+
+# Scope：角色。首府在南中东部（朱提、建宁、牂牁、夜郎）
+hd_xinan_nanzhong_east_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhuti } # 朱提
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianning } # 建宁
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zangke } # 牂牁
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yelang } # 夜郎
+	}
+}
+
+# Scope：角色。首府在南中西部（云南、永昌、越嶲）
+hd_xinan_nanzhong_west_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yunnan } # 云南
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yongchang } # 永昌
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuexi_ningzhou } # 宁州下的越嶲：会无、定莋、大莋等
+	}
+}
+
+# Scope：角色。西南土著（南方篇的百越、百濮、南蛮、西南夷四种传承，另加羌系：青衣、叟夷、白马），本族口吻正文用
+hd_xinan_is_native_trigger = {
+	OR = {
+		hd_nanfeng_fw_is_south_native_trigger = yes
+		AND = {
+			exists = culture
+			culture = { has_cultural_pillar = heritage_qiang }
+		}
+	}
+}

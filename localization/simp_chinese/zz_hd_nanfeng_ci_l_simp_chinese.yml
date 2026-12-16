@@ -1,0 +1,73 @@
+﻿l_simp_chinese:
+ # 2026-12-15 南方风味第三期：祠神三策与蒋侯加封线
+
+ # 决议
+ hd_nanfeng_ci_decision:0 "议处祠神"
+ hd_nanfeng_ci_decision_desc:0 "治所郡中有一处香火极盛的神祠，百姓年年致祭，巫祝借神敛财。是封其神、立其庙，是听其自祀，还是一毁了之，该有个定论了。"
+ hd_nanfeng_ci_decision_tooltip:0 "决定如何对待治所郡中的祠神：封神立庙、听其自祀或禁断毁祠"
+ hd_nanfeng_ci_decision_confirm:0 "议之！"
+ hd_nanfeng_ci_decision_effect_tooltip:0 "你将决定如何对待治所郡中的祠神"
+
+ # 3201 祠神三策
+ hd_nanfeng.3201.t:0 "祠神三策"
+ hd_nanfeng_ci_jianghou_base:0 "钟山脚下的蒋侯祠，香火比城里的官寺还旺。相传蒋子文是汉末的秣陵尉，追贼到钟山下，伤了额头死去，死后说自己当做这一方的土地神。"
+ hd_nanfeng.3201.desc_jianghou_0:0 "$hd_nanfeng_ci_jianghou_base$朝廷至今没有给他封号，乡人只管叫他蒋子文。"
+ hd_nanfeng.3201.desc_jianghou_1:0 "$hd_nanfeng_ci_jianghou_base$吴主封他为中都侯，钟山也从此改叫蒋山。"
+ hd_nanfeng.3201.desc_jianghou_2:0 "$hd_nanfeng_ci_jianghou_base$前些年朝廷普禁淫祀，蒋侯祠被拆了，乡人仍偷偷到废墟上烧香。"
+ hd_nanfeng.3201.desc_jianghou_3:0 "$hd_nanfeng_ci_jianghou_base$朝廷先后给他加了相国、大都督的名号，又封为钟山王，祠中的神像也换了王者的冠服。"
+ hd_nanfeng.3201.desc_wuzixu:0 "江边的伍君祠不知立了多少年。乡人说，子胥被吴王赐死，尸身投进江里，怒气化成了潮水，所以每年潮来，都要先祭他。"
+ hd_nanfeng.3201.desc_zhuwang:0 "夜郎的竹王祠，是夷人最看重的地方。相传竹王生于江中漂来的大竹，长大后自立为夜郎侯，以竹为姓。夷人说他不是血肉所生，祭他比祭祖宗还要恭敬。"
+ hd_nanfeng.3201.desc_wuyi:0 "建溪上游的武夷山中有一座武夷君祠。山民祭他不用三牲，只捧一束干鱼上山，说是自古传下来的规矩。郡吏嫌祭品寒酸，屡次要改，山民却说，神只认这个。"
+ hd_nanfeng.3201.desc_chengyang:0 "济南境内的城阳景王祠，据说多到六百余所。景王便是汉初诛灭诸吕的刘章，乡人敬他，商贾也借他的名号扮神出巡，花销都摊到百姓头上。"
+ hd_nanfeng.3201.desc_state_feng:0 "\n\n前些年我已为这位神请了封号，立了庙，经学之士至今颇有微词。"
+ hd_nanfeng.3201.desc_state_ting:0 "\n\n眼下我任由乡里自祀，不加过问，只是祭祀的花销耗去了不少赋税。"
+ hd_nanfeng.3201.desc_state_hui:0 "\n\n前些年我已下令禁断，祠庙拆了，巫祝逐了。可乡里的老人仍在废址上插香，香灰积了一层又一层。"
+ hd_nanfeng.3201.desc_state_none:0 "\n\n这件事一直没有定论。左右各执一词：有人说封之可安民心，有人说听之最省事，也有人说当学前代循吏，一毁了之。"
+ hd_nanfeng.3201.a:0 "封其神，立其庙。"
+ hd_nanfeng.3201.b:0 "听其自祀，不加过问。"
+ hd_nanfeng.3201.c:0 "淫祀不经，毁之！"
+ hd_nanfeng_ci_need_huaxia_tt:0 "你的[culture|E]属于华夏传承"
+ hd_nanfeng.3201.d:0 "此事容后再议。"
+ hd_nanfeng.3201.src_jianghou:0 "事见《搜神记》卷五：吴主“封子文为中都侯”，“转号锺山为蒋山”"
+ hd_nanfeng.3201.src_wuzixu:0 "事见《论衡·书虚篇》：“今时会稽、丹徒大江、钱塘浙江，皆立子胥之庙”"
+ hd_nanfeng.3201.src_zhuwang:0 "事见《后汉书·南蛮西南夷列传》：夜郎竹王死后，夷獠以其非血气所生，甚重之，请为立后；后汉时夜郎县仍有竹王祠"
+ hd_nanfeng.3201.src_wuyi:0 "事见《史记·封禅书》：古天子以春解祠，“武夷君用干鱼”"
+ hd_nanfeng_ci_counties_in_duchy:0 "治所郡中你直辖的所有[county|E]"
+ hd_nanfeng_ci_jingxue_vassals:0 "所有信奉经学的[vassals|E]"
+ hd_nanfeng_ci_feng_modifier:0 "敕封神祠"
+ hd_nanfeng_ci_feng_modifier_desc:0 "该县的神祠得了封号，百姓祭祀名正言顺。"
+ hd_nanfeng_ci_feng_opinion:0 "封立淫祀"
+
+ # 蒋侯封号
+ hd_nanfeng_jianghou_rank_set_0_tt:0 "蒋子文没有得到封号"
+ hd_nanfeng_jianghou_rank_set_1_tt:0 "蒋子文的封号为#V 中都侯#!"
+ hd_nanfeng_jianghou_rank_set_2_tt:0 "蒋侯祠被毁，封号废止"
+ hd_nanfeng_jianghou_rank_set_3_tt:0 "蒋侯加号#V 相国、大都督、钟山王#!"
+
+ # 3211 蒋侯显灵（229）
+ hd_nanfeng.3211.t:0 "蒋侯显灵"
+ hd_nanfeng.3211.desc:0 "近来建业城里怪事不断：先是大疫，接着有小虫钻进人耳，中者立死，后来又无故起火。巫祝都说，是蒋子文在钟山上发怒，嫌没有人为他立祠。\n\n有人进言，不如给他一个封号，立一座庙，好让他安分做这一方的土地神。也有人说，鬼神之事，何必当真。"
+ hd_nanfeng.3211.a:0 "封为中都侯，改钟山为蒋山。"
+ hd_nanfeng.3211.b:0 "鬼神之事，不足深究。"
+ hd_nanfeng.3211.src:0 "事见《搜神记》卷五：吴主“封子文为中都侯”，“转号锺山为蒋山”"
+
+ # 3212 普禁淫祀（421）
+ hd_nanfeng.3212.t:0 "普禁淫祀"
+ hd_nanfeng.3212.desc:0 "朝中有人上疏，说天下祠庙泛滥，多半不在祀典，耗财惑众，请一律禁断。疏中头一个点名的，便是钟山上的蒋侯祠。\n\n蒋侯祠香火鼎盛，建业的百姓遇事都去求他。真要拆了，城里免不了要怨上一阵。"
+ hd_nanfeng.3212.a:0 "普禁淫祀，蒋祠亦毁。"
+ hd_nanfeng.3212.b:0 "蒋侯血食已久，姑存之。"
+ hd_nanfeng.3212.src:0 "事见《宋书·礼志四》：“宋武帝永初二年，普禁淫祀。由是蒋子文祠以下，普皆毁绝”"
+
+ # 3213 重修蒋山祠（454）
+ hd_nanfeng.3213.t:0 "重修蒋山祠"
+ hd_nanfeng.3213.desc:0 "蒋侯祠拆了这些年，钟山上只剩一片瓦砾，乡人却仍偷偷去烧香。近来有人奏请重修蒋山祠，说山川之神，废祀已久，不宜再缺。\n\n修祠要花钱，也要有人出面担这个名声。左右都在等我开口。"
+ hd_nanfeng.3213.a:0 "更修蒋山祠，复其旧号。"
+ hd_nanfeng.3213.b:0 "既已毁之，不复修。"
+ hd_nanfeng.3213.src:0 "事见《宋书·礼志四》：“孝武孝建初，更修起蒋山祠，所在山川，渐皆修复”"
+
+ # 3214 蒋侯加号（466）
+ hd_nanfeng.3214.t:0 "蒋侯加号"
+ hd_nanfeng.3214.desc:0 "蒋山祠重修之后，香火一年比一年盛。礼官上言，蒋侯护佑建业多年，单是一个侯爵，已配不上他的功德，请再加名号。\n\n有人说加封神祇可以安定人心，也有人说名器不可轻授，连鬼神也不例外。"
+ hd_nanfeng.3214.a:0 "加号相国、大都督、钟山王。"
+ hd_nanfeng.3214.b:0 "侯爵足矣，不必再加。"
+ hd_nanfeng.3214.src:0 "事见《宋书·礼志四》：“蒋侯宋代稍加爵，位至相国、大都督、中外诸军事，加殊礼，锺山王”"

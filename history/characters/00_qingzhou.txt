@@ -330,7 +330,7 @@ lean_sun_shu = {#孙儵，字士彦，洛阳令
 	dynasty_house = lean_sun #乐安孙氏
 	name = "Shu_5135"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = han
 	#birth and death dates unknown
 	60.1.1 = { birth = yes }
@@ -340,7 +340,7 @@ lean_sun_guo = {#孙国，字明元，尚书郎
 	dynasty_house = lean_sun #乐安孙氏
 	name = "Guo_570B"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = han
 	father = lean_sun_shu
 	#birth and death dates unknown
@@ -351,7 +351,7 @@ lean_sun_dan = { #孙耽，字玄志，汉阳太守
 	dynasty_house = lean_sun #乐安孙氏
 	name = Dan_803D
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = han
 	father = lean_sun_guo
 	114.1.1 = { birth = yes }
@@ -361,11 +361,12 @@ lean_sun_005 = {#孙旃，字子之 太原太守
 	dynasty_house = lean_sun #乐安孙氏
 	name = "Zhan_65C3"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = han
 	father = lean_sun_dan
 	#birth and death dates unknown
 	155.1.1 = { birth = yes }
+	190.1.1 = { rite = shangqing }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	221.1.1 = { death = yes }
 }
 lean_sun_006 = {#孙炎,字叔然 魏秘书监 

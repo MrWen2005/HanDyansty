@@ -1,0 +1,239 @@
+﻿# 西北风味（河湟、青海、西域、天山）：六项决议、十一则事件的条件（西北二，2026-12-15）
+# 汉人与否沿用 hd_lz_is_han_culture_trigger；八区沿用 hd_xibei_fw_*_trigger
+
+# Scope：文化。诸羌与卢水胡（湟中月氏胡之后）
+hd_xibei_xiyu_qianghu_culture_trigger = {
+	OR = {
+		has_cultural_pillar = heritage_qiang
+		this = culture:lushuihu
+	}
+}
+
+# Scope：角色。羌氐出身
+hd_xibei_xiyu_qiangdi_trigger = {
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_qiang
+			has_cultural_pillar = heritage_uuii_di
+		}
+	}
+}
+
+# Scope：县；须先存 scope:hd_xibei_lord。在该领主或其封臣手里
+hd_xibei_xiyu_held_trigger = {
+	holder ?= {
+		OR = {
+			this = scope:hd_xibei_lord
+			is_vassal_or_below_of = scope:hd_xibei_lord
+		}
+	}
+}
+
+# Scope：角色。$DUCHY$ 郡有至少 $COUNT$ 县在我或我的封臣手里
+hd_xibei_xiyu_jun_counties_trigger = {
+	save_temporary_scope_as = hd_xibei_lord
+	title:$DUCHY$ = {
+		any_de_jure_county = {
+			count >= $COUNT$
+			hd_xibei_xiyu_held_trigger = yes
+		}
+	}
+}
+
+############################################################
+# 两河屯田
+############################################################
+
+# Scope：角色。持有湟中（西平、龙耆两郡）至少两县
+hd_xibei_xiyu_huangzhong_trigger = {
+	OR = {
+		hd_xibei_xiyu_jun_counties_trigger = { DUCHY = d_xiping COUNT = 2 }
+		hd_xibei_xiyu_jun_counties_trigger = { DUCHY = d_longyou COUNT = 2 }
+		AND = {
+			hd_xibei_xiyu_jun_counties_trigger = { DUCHY = d_xiping COUNT = 1 }
+			hd_xibei_xiyu_jun_counties_trigger = { DUCHY = d_longyou COUNT = 1 }
+		}
+	}
+}
+
+# 不读作用域。湟中还没有置过屯田（一地一次：直接看县上的长期修正）
+hd_xibei_xiyu_lianghe_undone_trigger = {
+	title:d_xiping = {
+		NOT = { any_de_jure_county = { hd_xibei_xiyu_tun_county_trigger = yes } }
+	}
+	title:d_longyou = {
+		NOT = { any_de_jure_county = { hd_xibei_xiyu_tun_county_trigger = yes } }
+	}
+}
+
+# Scope：县。已有两河屯田或湟中屯田
+hd_xibei_xiyu_tun_county_trigger = {
+	OR = {
+		has_county_modifier = hd_xibei_xiyu_lianghe_modifier
+		has_county_modifier = hd_xibei_xiyu_huangzhong_modifier
+	}
+}
+
+# Scope：角色。须先存 scope:hd_xibei_lord。此人是羌豪，不是我
+hd_xibei_xiyu_qianghao_trigger = {
+	NOT = { this = scope:hd_xibei_lord }
+	culture = { has_cultural_pillar = heritage_qiang }
+}
+
+# Scope：角色。$DUCHY$ 郡里归我的县，本郡或邻县有羌人领主
+hd_xibei_xiyu_qiang_neighbor_trigger = {
+	save_temporary_scope_as = hd_xibei_lord
+	title:$DUCHY$ = {
+		any_de_jure_county = {
+			hd_xibei_xiyu_held_trigger = yes
+			any_neighboring_county = {
+				holder ?= { hd_xibei_xiyu_qianghao_trigger = yes }
+			}
+		}
+	}
+}
+
+############################################################
+# 激河浚渠
+############################################################
+
+# Scope：角色。$DUCHY$ 郡有两县在我手里，且该郡还没有浚过渠
+hd_xibei_xiyu_qu_place_trigger = {
+	hd_xibei_xiyu_jun_counties_trigger = { DUCHY = $DUCHY$ COUNT = 2 }
+	title:$DUCHY$ = {
+		NOT = {
+			any_de_jure_county = { has_county_modifier = hd_xibei_xiyu_shuichong_modifier }
+		}
+	}
+}
+
+############################################################
+# 习汉仪、学乌孙言、行像
+############################################################
+
+# Scope：角色。首府在西域（南北道与天山以北）
+hd_xibei_xiyu_capital_trigger = {
+	OR = {
+		hd_xibei_fw_beidao_trigger = yes
+		hd_xibei_fw_nandao_trigger = yes
+		hd_xibei_fw_tianshan_trigger = yes
+	}
+}
+
+# Scope：角色。与汉人之主有盟、婚、朝贡或君臣之分
+hd_xibei_xiyu_han_tie_trigger = {
+	OR = {
+		suzerain ?= { hd_lz_is_han_culture_trigger = yes }
+		any_ally = { hd_lz_is_han_culture_trigger = yes }
+		any_spouse = { hd_lz_is_han_culture_trigger = yes }
+		liege ?= { hd_lz_is_han_culture_trigger = yes }
+	}
+}
+
+# Scope：角色；须先存 scope:hd_xibei_lord。可送少年前往学语之主：行国君长或西域诸国之主，相距不远，其语我还不会
+hd_xibei_xiyu_xueyu_host_trigger = {
+	is_ai = yes
+	is_landed = yes
+	NOT = { this = scope:hd_xibei_lord }
+	NOT = { is_at_war_with = scope:hd_xibei_lord }
+	OR = {
+		government_has_flag = government_is_nomadic
+		hd_xibei_xiyu_capital_trigger = yes
+	}
+	capital_province ?= {
+		squared_distance = { target = scope:hd_xibei_lord.capital_province value < squared_distance_large }
+	}
+	save_temporary_scope_as = hd_xibei_xueyu_maybe
+	scope:hd_xibei_lord = {
+		NOT = { knows_language_of_culture = scope:hd_xibei_xueyu_maybe.culture }
+	}
+}
+
+# Scope：角色；须先存 scope:hd_xibei_lord。可遣去学语的少年
+hd_xibei_xiyu_xueyu_shaonian_trigger = {
+	is_ai = yes
+	is_male = yes
+	age >= 16
+	age <= 24
+	is_ruler = no
+	is_married = no
+	is_imprisoned = no
+	is_incapable = no
+	NOT = { is_primary_heir_of = scope:hd_xibei_lord }
+}
+
+# Scope：角色。行像之城（于阗、疏勒、龟兹延城及龟兹）在我或我的封臣手里
+hd_xibei_xiyu_xingxiang_trigger = {
+	religion = religion:buddhism_religion
+	OR = {
+		hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_6152 } # 于阗
+		hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_6778 } # 疏勒
+		hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_6550 } # 龟兹延城
+		hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_6216 } # 龟兹
+	}
+}
+
+############################################################
+# 事件
+############################################################
+
+# Scope：角色。家族里除我以外，有至少三名成年男子在世
+hd_xibei_xiyu_zidi_trigger = {
+	save_temporary_scope_as = hd_xibei_lord
+	exists = house
+	house = {
+		any_house_member = {
+			count >= 3
+			is_alive = yes
+			is_male = yes
+			is_adult = yes
+			NOT = { this = scope:hd_xibei_lord }
+		}
+	}
+}
+
+# Scope：角色。吐谷浑人，且阿豺（393–424）已不在人世；在世者走按年出场指针
+hd_xibei_xiyu_achai_trigger = {
+	culture = culture:tuyuhun
+	current_year >= 425
+	NOT = { character:247355 ?= { is_alive = yes } }
+	NOT = { global_var:hd_hb_p_247355 ?= { is_alive = yes } }
+}
+
+# Scope：角色；须先存 scope:hd_xibei_lord。久不往来的兄弟：成年在世，不在我廷中
+hd_xibei_xiyu_xiongdi_trigger = {
+	is_alive = yes
+	is_male = yes
+	is_adult = yes
+	NOT = { is_courtier_of = scope:hd_xibei_lord }
+}
+
+# Scope：角色。守方作战，且我或我的最高君上是汉人
+hd_xibei_xiyu_han_defender_trigger = {
+	any_character_war = { is_defender = root }
+	OR = {
+		hd_lz_is_han_culture_trigger = yes
+		top_liege = { hd_lz_is_han_culture_trigger = yes }
+	}
+}
+
+# Scope：角色；须先存 scope:hd_xibei_lord。南道邻国之主：不是我、不在我治下、也不是我的君上
+hd_xibei_xiyu_linguo_trigger = {
+	NOT = { this = scope:hd_xibei_lord }
+	NOT = { is_vassal_or_below_of = scope:hd_xibei_lord }
+	NOT = { scope:hd_xibei_lord = { is_vassal_or_below_of = prev } }
+}
+
+# Scope：角色。我不是汉人一侧，正在攻打汉人一侧的守方
+hd_xibei_xiyu_besieging_han_trigger = {
+	hd_lz_is_han_culture_trigger = no
+	any_character_war = {
+		is_attacker = root
+		primary_defender = {
+			OR = {
+				hd_lz_is_han_culture_trigger = yes
+				top_liege = { hd_lz_is_han_culture_trigger = yes }
+			}
+		}
+	}
+}

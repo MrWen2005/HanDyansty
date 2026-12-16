@@ -1,0 +1,384 @@
+﻿# 中原风味：三项决议的后续事件（2026-12-15）
+# 2001–2003 修复中原陂渠，2011 会盟河上诸坞，2021 开河上互市；决议见 common/decisions/zz_hd_zhongyuan_decisions.txt
+namespace = hd_zhongyuan
+
+# 先修何处（可修的不止一处时）
+hd_zhongyuan.2001 = {
+	type = character_event
+	title = hd_zhongyuan.2001.t
+	desc = hd_zhongyuan.2001.desc
+	theme = stewardship
+	override_background = { reference = tgp_study_asia }
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = hd_zhongyuan.2001.a
+		trigger = { hd_zhongyuan_qianjin_ready_trigger = yes }
+		title:c_luoyang = { save_scope_as = hd_zhongyuan_bei_county }
+		trigger_event = hd_zhongyuan.2002
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2001.b
+		trigger = { hd_zhongyuan_shimen_ready_trigger = yes }
+		title:c_uuii_p_761 = { save_scope_as = hd_zhongyuan_bei_county }
+		trigger_event = hd_zhongyuan.2002
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2001.c
+		trigger = { hd_zhongyuan_liumen_ready_trigger = yes }
+		title:c_uuii_p_1763 = { save_scope_as = hd_zhongyuan_bei_county }
+		trigger_event = hd_zhongyuan.2002
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# 大修或小修
+hd_zhongyuan.2002 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_zhongyuan_bei_county = title:c_luoyang }
+				desc = hd_zhongyuan.2002.t_qianjin
+			}
+			triggered_desc = {
+				trigger = { scope:hd_zhongyuan_bei_county = title:c_uuii_p_761 }
+				desc = hd_zhongyuan.2002.t_shimen
+			}
+			desc = hd_zhongyuan.2002.t_liumen
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_zhongyuan_bei_county = title:c_luoyang }
+				desc = hd_zhongyuan.2002.desc_qianjin
+			}
+			triggered_desc = {
+				trigger = { scope:hd_zhongyuan_bei_county = title:c_uuii_p_761 }
+				desc = hd_zhongyuan.2002.desc_shimen
+			}
+			desc = hd_zhongyuan.2002.desc_liumen
+		}
+	}
+	theme = stewardship
+	override_background = { reference = tgp_overflowing_river }
+	left_portrait = { character = root animation = personality_rational }
+
+	option = {
+		name = hd_zhongyuan.2002.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2002.toast
+			left_icon = root
+			remove_short_term_gold = major_gold_value
+			hd_zhongyuan_beiqu_modifier_effect = { DO = add SIZE = da }
+			add_prestige = medium_prestige_gain
+			hidden_effect = { scope:hd_zhongyuan_bei_county = { set_variable = { name = hd_zhongyuan_beiqu value = 0 } } }
+		}
+		if = {
+			limit = { scope:hd_zhongyuan_bei_county = title:c_luoyang }
+			custom_tooltip = hd_zhongyuan.2002.src_qianjin
+		}
+		else_if = {
+			limit = { scope:hd_zhongyuan_bei_county = title:c_uuii_p_761 }
+			custom_tooltip = hd_zhongyuan.2002.src_shimen
+		}
+		else = {
+			custom_tooltip = hd_zhongyuan.2002.src_liumen
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				gold < major_gold_value
+			}
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2002.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2002.toast
+			left_icon = root
+			hd_zhongyuan_beiqu_modifier_effect = { DO = add SIZE = xiao }
+			custom_tooltip = hd_zhongyuan.2002.b_tt
+			hidden_effect = { scope:hd_zhongyuan_bei_county = { set_variable = { name = hd_zhongyuan_beiqu value = current_year } } }
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# 旧堰复坏（小修满五年后，由年度推进发给当地之主）
+hd_zhongyuan.2003 = {
+	type = character_event
+	title = hd_zhongyuan.2003.t
+	desc = hd_zhongyuan.2003.desc
+	theme = stewardship
+	override_background = { reference = tgp_overflowing_river }
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = hd_zhongyuan.2003.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2003.t
+			left_icon = root
+			remove_short_term_gold = major_gold_value
+			hd_zhongyuan_beiqu_modifier_effect = { DO = add SIZE = da }
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				gold < major_gold_value
+			}
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2003.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2003.t
+			left_icon = root
+			custom_tooltip = hd_zhongyuan.2003.b_tt
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# 会盟河上诸坞
+hd_zhongyuan.2011 = {
+	type = character_event
+	title = hd_zhongyuan.2011.t
+	desc = hd_zhongyuan.2011.desc
+	theme = realm
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:hd_zhongyuan_wuzhu animation = personality_bold trigger = { exists = scope:hd_zhongyuan_wuzhu } }
+	immediate = {
+		hd_zhongyuan_collect_wuzhu_effect = yes
+		hd_zhongyuan_save_duian_effect = yes
+	}
+
+	option = {
+		name = hd_zhongyuan.2011.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2011.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			hd_zhongyuan_wuzhu_opinion_effect = { MODIFIER = grateful_opinion OPINION = 30 }
+			every_in_list = {
+				list = hd_zhongyuan_wuzhu_list
+				limit = {
+					is_alive = yes
+					root = {
+						can_add_hook = {
+							target = prev
+							type = favor_hook
+						}
+					}
+				}
+				custom = hd_zhongyuan_every_wuzhu
+				save_temporary_scope_as = hd_zhongyuan_meng
+				root = {
+					add_hook = {
+						type = favor_hook
+						target = scope:hd_zhongyuan_meng
+					}
+				}
+			}
+			hd_zhongyuan_wu_counties_effect = { MOD = hd_zhongyuan_wumeng_modifier }
+			if = {
+				limit = { exists = scope:hd_zhongyuan_duian }
+				scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = suspicion_opinion opinion = -20 } }
+			}
+		}
+		custom_tooltip = hd_zhongyuan.2011.src
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0
+				gold < medium_gold_value
+			}
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2011.b
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			60 = {
+				desc = hd_zhongyuan.2011.b.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.5
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hd_zhongyuan.2011.b.success
+					left_icon = root
+					right_icon = scope:hd_zhongyuan_wuzhu
+					add_dread = minor_dread_gain
+					hd_zhongyuan_wu_counties_effect = { MOD = hd_zhongyuan_wushou_modifier }
+					hd_zhongyuan_wuzhu_opinion_effect = { MODIFIER = disappointed_opinion OPINION = -15 }
+				}
+			}
+			40 = {
+				desc = hd_zhongyuan.2011.b.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.5
+				}
+				min = 5
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = hd_zhongyuan.2011.b.failure
+					left_icon = root
+					right_icon = scope:hd_zhongyuan_wuzhu
+					add_prestige = minor_prestige_loss
+					hd_zhongyuan_wu_counties_effect = { MOD = hd_zhongyuan_wubei_modifier }
+					hd_zhongyuan_wuzhu_opinion_effect = { MODIFIER = angry_opinion OPINION = -30 }
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:hd_zhongyuan_duian }
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = suspicion_opinion opinion = -20 } }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+# 开河上互市
+hd_zhongyuan.2021 = {
+	type = character_event
+	title = hd_zhongyuan.2021.t
+	desc = hd_zhongyuan.2021.desc
+	theme = diplomacy
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_zhongyuan_duian animation = personality_rational trigger = { exists = scope:hd_zhongyuan_duian } }
+	immediate = { hd_zhongyuan_save_duian_effect = yes }
+
+	option = {
+		name = hd_zhongyuan.2021.a
+		trigger = { exists = scope:hd_zhongyuan_duian }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2021.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_heshi_modifier years = 10 } }
+			add_character_modifier = { modifier = hd_zhongyuan_tonghao_modifier years = 10 }
+			scope:hd_zhongyuan_duian = { add_character_modifier = { modifier = hd_zhongyuan_tonghao_modifier years = 10 } }
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+			hd_zhongyuan_acceptance_effect = { VALUE = low_positive_culture_acceptance }
+			hd_zhongyuan_yilun_effect = yes
+		}
+		custom_tooltip = hd_zhongyuan.2021.src
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2021.b
+		trigger = { exists = scope:hd_zhongyuan_duian }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2021.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_heshi_modifier years = 10 } }
+			scope:hd_zhongyuan_duian = { add_character_modifier = { modifier = hd_zhongyuan_tonghao_modifier years = 5 } }
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = pleased_opinion opinion = 5 } }
+			hd_zhongyuan_acceptance_effect = { VALUE = miniscule_positive_culture_acceptance }
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.2021.c
+		trigger = {
+			exists = scope:hd_zhongyuan_duian
+			current_year >= 466
+			hd_zhongyuan_ju_luoyang_trigger = yes
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.2021.t
+			left_icon = root
+			remove_short_term_gold = medium_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_heshi_modifier years = 10 } }
+			add_character_modifier = { modifier = hd_zhongyuan_tonghao_modifier years = 10 }
+			scope:hd_zhongyuan_duian = { add_character_modifier = { modifier = hd_zhongyuan_tonghao_modifier years = 10 } }
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+			hd_zhongyuan_acceptance_effect = { VALUE = low_positive_culture_acceptance }
+			title:c_luoyang = { add_county_modifier = { modifier = hd_zhongyuan_siyili_modifier years = 20 } }
+		}
+		custom_tooltip = hd_zhongyuan.2021.src_siyili
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				gold < medium_gold_value
+			}
+		}
+	}
+
+	# 对岸之主在选定前已不在：作罢，退还决议花费
+	option = {
+		name = hd_zhongyuan.2021.d
+		trigger = { NOT = { exists = scope:hd_zhongyuan_duian } }
+		add_gold = medium_gold_value
+	}
+}

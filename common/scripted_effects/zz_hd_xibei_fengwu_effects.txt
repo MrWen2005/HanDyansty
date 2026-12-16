@@ -1,0 +1,7 @@
+﻿# 西北风味：风物事件轮线（西北一，2026-12-15）
+# 家族变量 hd_xibei_fw_last_line：上一则西北风物事件属于哪条线，值为 flag:chongtu / flag:jiaoliu / flag:youyi
+
+# Scope：角色。每则西北风物事件的 immediate 里写：hd_xibei_fw_mark_line_effect = { LINE = chongtu }；无家族者什么也不做
+hd_xibei_fw_mark_line_effect = {
+	house ?= { set_variable = { name = hd_xibei_fw_last_line value = flag:$LINE$ } }
+}

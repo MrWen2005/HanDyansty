@@ -1,0 +1,15 @@
+﻿# 南方风味第四期：铜鼓（2026-12-15）。写法照 zz_hd_nuo_templates.txt（随身杂项宝物，外观借原版）
+# 都老之尊只在南方诸越持鼓时生效；落到别族手里只剩一点名声。不设任何妨碍继承的条件。
+
+hd_nanfeng_tonggu_template = {
+	can_equip = {
+		always = yes
+	}
+	can_benefit = {
+		hd_nanfeng_tonggu_culture_trigger = yes
+	}
+	fallback = {
+		monthly_prestige = 0.05
+	}
+	unique = no
+}

@@ -226,7 +226,6 @@ clan_house_unity = {
 		succession_law_flag = house_unity_stage_harmonious
 	}
 }
-
 merchant_house_unity = {
 	default_value = 0
 	min_value = -100
@@ -389,7 +388,7 @@ merchant_house_unity = {
 			dynasty_house_opinion = 10
 			monthly_lifestyle_xp_gain_mult = 0.05
 			monthly_prestige_gain_mult = 0.1
-			monthly_dynasty_prestige = 0.05
+			monthly_dynasty_prestige = 0.1
 		}
 		
 		decisions =  {
@@ -434,7 +433,7 @@ merchant_house_unity = {
 			# GDP
 			dynasty_house_opinion = 20
 			monthly_prestige_gain_mult = 0.25
-			monthly_dynasty_prestige = 0.1
+			monthly_dynasty_prestige = 0.25
 		}
 		
 		decisions =  {
@@ -445,4 +444,3 @@ merchant_house_unity = {
 		}
 	}
 }
-

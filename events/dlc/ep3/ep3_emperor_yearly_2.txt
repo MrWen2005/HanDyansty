@@ -323,30 +323,20 @@ ep3_emperor_yearly.2070 = { type = character_event hidden = yes trigger = { alwa
 # HD 2026-11-01：恢复原版（删拜占庭描述分支与权重）
 # Someone suggests opening a (grammar) school for the poor
 ep3_emperor_yearly.2080 = {
-	type = court_event
+	type = character_event
 	title = ep3_emperor_yearly.2080.t
 	desc = {
 		desc = ep3_emperor_yearly.2080.desc
 		desc = ep3_emperor_yearly.2080.desc_gen
 	}
 	theme = court
-	court_scene = {
-		button_position_character = scope:school_proposer
-		court_event_force_open = yes
-		show_timeout_info = no
-		should_pause_time = yes
-		roles = {
-			scope:school_proposer = {
-				group = petitioners_group
-				animation = obsequious_bow
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
 	}
-
-	widget = {
-		gui = "event_window_widget_event_chain_progress"
-		container = "custom_widgets_container"
-		controller = event_chain_progress
+	right_portrait = {
+		character = scope:school_proposer
+		animation = obsequious_bow
 	}
 
 	cooldown = { years = 25 }
@@ -417,8 +407,6 @@ ep3_emperor_yearly.2080 = {
 			}
 		}
 		scope:school_proposer = { court_event_character_flag_effect = yes }
-		# Trigger next event in chain.
-		hold_court_queue_next_event_effect = yes
 	}
 
 	# Option A: Build the school
@@ -470,8 +458,6 @@ ep3_emperor_yearly.2080 = {
 	after = {
 		scope:school_proposer = { clear_court_event_participation = yes }
 		clear_court_event_participation = yes
-		# Finish up the chain if relevant.
-		hold_court_queue_post_event_effect = yes
 	}
 }
 
@@ -514,27 +500,17 @@ scripted_trigger 2100_valid_neighboring_county_trigger = {
 }
 
 ep3_emperor_yearly.2100 = {
-	type = court_event
+	type = character_event
 	title = ep3_emperor_yearly.2100.t
 	desc = ep3_emperor_yearly.2100.desc
 	theme = court
-	court_scene = {
-		button_position_character = scope:chancellor
-		court_event_force_open = yes
-		show_timeout_info = no
-		should_pause_time = yes
-		roles = {
-			scope:chancellor = {
-				group = petitioners_group
-				animation = obsequious_bow
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
 	}
-
-	widget = {
-		gui = "event_window_widget_event_chain_progress"
-		container = "custom_widgets_container"
-		controller = event_chain_progress
+	right_portrait = {
+		character = scope:chancellor
+		animation = obsequious_bow
 	}
 
 	cooldown = { years = 15 }
@@ -603,8 +579,6 @@ ep3_emperor_yearly.2100 = {
 			}
 			save_scope_as = our_county
 		}
-		# Trigger next event in chain.
-		hold_court_queue_next_event_effect = yes
 	}
 
 	# Option A: try to gain claim
@@ -722,15 +696,13 @@ ep3_emperor_yearly.2100 = {
 	after = {
 		clear_court_event_participation = yes
 		scope:chancellor = { clear_court_event_participation = yes }
-		# Finish up the chain if relevant.
-		hold_court_queue_post_event_effect = yes
 	}
 }
 
 # HD 2026-11-01：恢复原版（删拜占庭权重）
 # Merchants of a foreign culture offer their services as translators and interpreters.
 ep3_emperor_yearly.2110 = {
-	type = court_event
+	type = character_event
 	title = ep3_emperor_yearly.2110.t
 	desc = {
 		first_valid = {
@@ -745,23 +717,13 @@ ep3_emperor_yearly.2110 = {
 		desc = ep3_emperor_yearly.2110.desc
 	}
 	theme = court
-	court_scene = {
-		button_position_character = scope:merchant
-		court_event_force_open = yes
-		show_timeout_info = no
-		should_pause_time = yes
-		roles = {
-			scope:merchant = {
-				group = petitioners_group
-				animation = obsequious_bow
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
 	}
-
-	widget = {
-		gui = "event_window_widget_event_chain_progress"
-		container = "custom_widgets_container"
-		controller = event_chain_progress
+	right_portrait = {
+		character = scope:merchant
+		animation = obsequious_bow
 	}
 
 	cooldown = { years = 15 }
@@ -858,8 +820,6 @@ ep3_emperor_yearly.2110 = {
 			}
 		}
 		scope:merchant = { court_event_character_flag_effect = yes }
-		# Trigger next event in chain.
-		hold_court_queue_next_event_effect = yes
 	}
 
 	# Option A: Send to local administration
@@ -958,8 +918,6 @@ ep3_emperor_yearly.2110 = {
 			}
 		}
 		clear_court_event_participation = yes
-		# Finish up the chain if relevant.
-		hold_court_queue_post_event_effect = yes
 	}
 }
 
@@ -970,27 +928,17 @@ ep3_emperor_yearly.2120 = { type = character_event hidden = yes trigger = { alwa
 
 #A prisoner (house arrest) is allowed into the court to plead for freedom
 ep3_emperor_yearly.2130 = {
-	type = court_event
+	type = character_event
 	title = ep3_emperor_yearly.2130.t
 	desc = ep3_emperor_yearly.2130.desc
 	theme = court
-	court_scene = {
-		button_position_character = scope:prisoner
-		court_event_force_open = yes
-		show_timeout_info = no
-		should_pause_time = yes
-		roles = {
-			scope:prisoner = {
-				group = petitioners_group
-				animation = obsequious_bow
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
 	}
-
-	widget = {
-		gui = "event_window_widget_event_chain_progress"
-		container = "custom_widgets_container"
-		controller = event_chain_progress
+	right_portrait = {
+		character = scope:prisoner
+		animation = obsequious_bow
 	}
 
 	cooldown = { years = 10 }
@@ -1022,8 +970,6 @@ ep3_emperor_yearly.2130 = {
 			save_scope_as = prisoner
 		}
 		scope:prisoner = { court_event_character_flag_effect = yes }
-		# Trigger next event in chain.
-		hold_court_queue_next_event_effect = yes
 	}
 
 	# Option A: Pardon
@@ -1186,8 +1132,6 @@ ep3_emperor_yearly.2130 = {
 	after = {
 		clear_court_event_participation = yes
 		scope:prisoner = { clear_court_event_participation = yes }
-		# Finish up the chain if relevant.
-		hold_court_queue_post_event_effect = yes
 	}
 }
 

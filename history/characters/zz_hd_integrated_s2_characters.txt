@@ -60,7 +60,7 @@ duguxin_002 = {#独孤开远 庶长子 《独孤开远墓志》
 hd_s2_yilou_001_1 = { #伊某
 	dynasty = yilou_dyn #伊娄氏
 	name = "Modahuo" # 原名「某」，2026-11-29 按词库补名
-	culture = xianbei
+	culture = hd_tuoba
 	rite = tengri_pagan
 	father = yi_mou
 	sexuality = heterosexual
@@ -247,7 +247,7 @@ Rouran_Ru_yizhong_1 = {
     name = "Ru_Hui" #茹惠,隋定州深泽县丞
     trait = historical_character
     dynasty = Rouran_ru_dynasty
-    culture = xianbei
+    culture = hd_rouran
     rite = zhengyi
     615.1.1 = {
         birth = yes
@@ -2920,7 +2920,7 @@ han_456 = {
 	father = han_377
 	trait = lifestyle_poet
 	614.1.1 = { birth = yes } # hypothetical
-	689.1.1 = { death = yes } # hypothetical
+	617.6.23 = { death = { death_reason = death_vanished } }	# 李明副本（正本 longxi_li_2232），原 617 开局脚本除去；原卒日 689.1.1
 }
 
 # Source2: history\characters\han.txt:31124
@@ -4105,7 +4105,7 @@ han_1 = {
 	name = "Zhi_7A1A"
 	trait = historical_character
 	dynasty = zheng_912D_9
-	rite = daoxue
+	rite = jingxue
 	culture = "han"
 	32.1.1 = { birth = yes } # hypothetical
 	92.1.1 = { death = yes } # hypothetical
@@ -4164,7 +4164,7 @@ han_6 = {
 	name = "Lin_7D9D"
 	trait = historical_character
 	dynasty = zheng_912D_9
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_5
 	trait = education_martial_3
@@ -4670,7 +4670,7 @@ han_13 = {
 	name = "Shaomingxiong_6C99_83AB_4EC1"
 	trait = historical_character
 	dynasty = tuoba_62D3_2
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_9
 	trait = education_martial_3
@@ -4695,7 +4695,7 @@ han_17 = {
 	name = "Song_5D69"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_13
 	trait = education_martial_3
@@ -4708,7 +4708,7 @@ han_20 = {
 	name = "Tai_6CF0"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_17
 	trait = education_martial_3
@@ -4721,7 +4721,7 @@ han_24 = {
 	name = "Yannian_5EF6_5E74"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_20
 	trait = education_martial_3
@@ -4734,7 +4734,7 @@ han_30 = {
 	name = "Jian_5109"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_24
 	trait = education_martial_3
@@ -4747,7 +4747,7 @@ han_38 = {
 	name = "Ping_5E73"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_30
 	trait = education_martial_3
@@ -4760,7 +4760,7 @@ han_48 = {
 	name = "Daosheng_9053_751F"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_38
 	trait = education_martial_3
@@ -4785,7 +4785,7 @@ han_69 = {
 	name = "Guan_89C0"
 	trait = historical_character
 	dynasty = zhangsun_9577_1
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_56
 	trait = education_martial_3
@@ -4907,7 +4907,7 @@ han_381 = {
 	culture = "han"
 	father = han_240
 	598.1.1 = { birth = yes } # hypothetical
-	665.1.1 = { death = yes } # hypothetical
+	617.6.23 = { death = { death_reason = death_vanished } }	# 长孙无忌副本（正本 luoyang_zhangsun_082），原 617 开局脚本除去；原卒日 665.1.1
 }
 
 # Source2: history\characters\han.txt:71946
@@ -4932,6 +4932,7 @@ han_181 = {
 	father = han_146
 	trait = education_martial_3
 	528.1.1 = { birth = yes } # hypothetical
+	580.6.23 = { employer = henan_yuwen_118 }	# 原 hd_580_courtier_effect 开局入廷，搬入 history
 	608.1.1 = { death = yes } # hypothetical
 }
 
@@ -4952,7 +4953,7 @@ han_42 = {
 	name = "Xin_6B46"
 	trait = historical_character
 	dynasty_house = longxi_li
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = longxi_li_005
 	mother = han_35
@@ -4965,7 +4966,7 @@ han_60 = {
 	name = "Chonger_91CD_8033"
 	trait = historical_character
 	dynasty_house = longxi_li
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_42
 	trait = education_martial_3
@@ -4978,11 +4979,12 @@ han_79 = {
 	name = "Xi_7199"
 	trait = historical_character
 	dynasty_house = longxi_li
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_60
 	trait = education_martial_3
 	463.1.1 = { birth = yes } # hypothetical
+	527.1.1 = { rite = dhyana }	# 达摩开禅（约527）；恢复原值（此前开局由原佛教东传开局脚本 hd_fo 改写）
 	542.1.1 = { death = yes } # hypothetical
 }
 
@@ -5071,6 +5073,7 @@ han_406 = {
 	culture = "han"
 	father = han_268
 	603.1.1 = { birth = yes }
+	617.6.23 = { employer = han_268 }	# 原 hd_617_courtier_effect 开局入廷，搬入 history
 	626.7.2 = { death = yes }
 }
 
@@ -5207,7 +5210,7 @@ han_420 = {
 	culture = "han"
 	father = han_257
 	607.1.1 = { birth = yes } # hypothetical
-	663.1.1 = { death = yes } # hypothetical
+	617.6.23 = { death = { death_reason = death_vanished } }	# 杨缄副本（正本 1405194），原 617 开局脚本除去；原卒日 663.1.1
 }
 
 # Source2: history\characters\han.txt:72205
@@ -5387,7 +5390,7 @@ han_55 = {
 	name = "Po_5A46"
 	trait = historical_character
 	dynasty = yu_4E8E_4
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	trait = education_martial_3
 	427.1.1 = { birth = yes } # hypothetical
@@ -5399,7 +5402,7 @@ han_74 = {
 	name = "Anding_5B89_5B9A"
 	trait = historical_character
 	dynasty = yu_4E8E_4
-	rite = dhyana
+	rite = mahayana
 	culture = "han"
 	father = han_55
 	trait = education_martial_3
@@ -7235,7 +7238,7 @@ han_450 = {
 	culture = "han"
 	father = han_363
 	612.1.1 = { birth = yes } # hypothetical
-	688.1.1 = { death = yes } # hypothetical
+	617.6.23 = { death = { death_reason = death_vanished } }	# 李正基副本（正本 longxi_li_1390），原 617 开局脚本除去；原卒日 688.1.1
 }
 
 # Source2: history\characters\han.txt:74607
@@ -12544,7 +12547,7 @@ han_336 = {
 	culture = "han"
 	father = han_283
 	587.1.1 = { birth = yes } # hypothetical
-	646.1.1 = { death = yes } # hypothetical
+	617.6.23 = { death = { death_reason = death_vanished } }	# 长孙安业副本（正本 luoyang_zhangsun_081），原 617 开局脚本除去；原卒日 646.1.1
 }
 
 # Source2: history\characters\han.txt:119935
@@ -15792,7 +15795,7 @@ han_465 = {
 	culture = "han"
 	father = han_383
 	615.1.1 = { birth = yes } # hypothetical
-	676.1.1 = { death = yes } # hypothetical
+	617.6.23 = { death = { death_reason = death_vanished } }	# 路元叡副本（正本 jingzhao_lu_008），原 617 开局脚本除去；原卒日 676.1.1
 }
 
 # Source2: history\characters\han.txt:125234
@@ -16185,6 +16188,7 @@ han_338 = {
 	culture = "han"
 	mother = han_279
 	589.1.1 = { birth = yes }
+	617.6.23 = { employer = han_268 }	# 原 hd_617_courtier_effect 开局入廷，搬入 history
 	626.7.2 = { death = yes }
 }
 
@@ -18561,6 +18565,8 @@ imperial_sui_2 = {
 	culture = "han"
 	father = hd_hi_yangjian
 	569.1.1 = { birth = yes } # 2026-12-09 580 剧本改，原 566（隋书·炀帝纪：崩年五十）
+	580.6.23 = { employer = hd_hi_yangjian }	# 原 hd_580_courtier_effect 开局入廷，搬入 history
+	580.6.24 = { employer = 0 }	# 580 开局入廷只到该开局，次日撤销，后续开局照旧
 	618.4.11 = { death = yes }
 	# 2026-11-26 并入同人 247726
 	mother = 247742

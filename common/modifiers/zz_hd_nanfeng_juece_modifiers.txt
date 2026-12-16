@@ -1,0 +1,108 @@
+﻿# 南方风味第五期：十项决议的修正（2026-12-15）
+# “一地一次”都从下面的县修正读出（峤道另记全局变量 hd_nanfeng_qiaodao_built，通海道记全局变量 hd_nanfeng_haidao_port＝港口县）。
+# 县修正键照 zz_hd_xinan_dao_modifiers.txt、zz_hd_nanfeng_fengwu_modifiers.txt 的先例。
+
+################ 交广 ################
+
+# 峤道（永久，沿线六县）
+hd_nanfeng_qiaodao_modifier = {
+	icon = travel_safety_positive
+	supply_limit_mult = 0.5
+	travel_danger = -10
+	commerce_tax_mult = 0.1
+	monthly_control_change_when_below_baseline_add = 0.3
+}
+
+# 申旧约（20 年，境内骆越、九真越各县）
+hd_nanfeng_jiuyue_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+	monthly_control_change_when_below_baseline_add = 0.5
+	all_tax_mult = -0.05
+}
+
+# 一概用汉律（20 年，同上各县）
+hd_nanfeng_hanlv_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.1
+	popular_opinion_add = -15
+}
+
+# 甘泉（永久，番禺）
+hd_nanfeng_ganquan_modifier = {
+	icon = county_modifier_prosperity_positive
+	epidemic_resistance = 10
+	prosperity_growth_factor = 0.05
+}
+
+################ 荆襄 ################
+
+# 金堤（永久，江陵）。洪水不伤县的效果在 10_dlc_tgp_natural_disaster_scripted_effects.txt 的洪水分支里按本修正排除
+hd_nanfeng_jindi_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+}
+
+# 杨口水道（永久，襄阳、杨口、江陵、巴陵）
+hd_nanfeng_yangkou_modifier = {
+	icon = travel_safety_positive
+	supply_limit_mult = 0.5
+	travel_danger = -5
+	commerce_tax_mult = 0.05
+}
+
+# 减戍垦田（10 年，襄阳郡我领内各县）
+hd_nanfeng_kentian_modifier = {
+	icon = county_modifier_prosperity_positive
+	garrison_size = -0.5
+	supply_limit_mult = 0.3
+	agricultural_tax_mult = 0.15
+}
+
+# 增戍（10 年，同上各县）
+hd_nanfeng_zengshu_modifier = {
+	icon = county_modifier_control_positive
+	garrison_size = 0.5
+	fort_level = 1
+}
+
+################ 闽地 ################
+
+# 船屯（永久，连江，即温麻船屯故地）。谪徒积怨，县民好感略降。D 的“典船谪徒”读这个键
+hd_nanfeng_chuantun_modifier = {
+	icon = stewardship_mixed
+	maritime_tax_mult = 0.2
+	popular_opinion_add = -5
+}
+
+# 船屯：登船便宜（人物，20 年）
+hd_nanfeng_chuantun_char_modifier = {
+	icon = travel_safety_positive
+	embarkation_cost_mult = -0.25
+}
+
+# 海道（港口县，永久）：峤道未开
+hd_nanfeng_haidao_modifier = {
+	icon = economy_positive
+	maritime_tax_mult = 0.3
+	commerce_tax_mult = 0.2
+}
+
+# 海道（港口县，永久）：峤道已开，收入减半
+hd_nanfeng_haidao_half_modifier = {
+	icon = economy_positive
+	maritime_tax_mult = 0.15
+	commerce_tax_mult = 0.1
+}
+
+# 山民为兵（人物，10 年）：开建安进兵得胜
+hd_nanfeng_shanbing_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+}
+
+# 山民不入租赋（人物，5 年）：开建安招出大帅
+hd_nanfeng_buruzufu_modifier = {
+	icon = stewardship_negative
+	vassal_tax_contribution_mult = -0.05
+}

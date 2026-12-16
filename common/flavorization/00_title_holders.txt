@@ -3899,6 +3899,7 @@ duchy_feudal_prince_independent = {
 	name_lists = { name_list_welsh name_list_lombard name_list_georgian }
 	flavourization_rules = { 
 		only_independent = yes
+		only_primary_tier = yes
 	}
 }
 #And the non-independent princes!
@@ -3968,8 +3969,9 @@ kingdom_feudal_grand_prince_independent = {
 	priority = 47
 	governments = { tribal_government feudal_government administrative_government }
 	name_lists = { name_list_mogyer }
-	flavourization_rules = { 
+	flavourization_rules = {
 		only_independent = yes
+		only_primary_tier = yes
 	}
 }
 
@@ -4031,8 +4033,9 @@ kingdom_feudal_grand_duke_independent = {
 	priority = 47
 	governments = { feudal_government administrative_government }
 	name_lists = { name_list_lithuanian }
-	flavourization_rules = { 
+	flavourization_rules = {
 		only_independent = yes
+		only_primary_tier = yes
 	}
 }
 
@@ -4089,8 +4092,9 @@ kingdom_guanche = {
 	priority = 47
 	governments = { feudal_government clan_government tribal_government administrative_government }
 	name_lists = { name_list_guanches }
-	flavourization_rules = { 
+	flavourization_rules = {
 		only_independent = yes
+		only_primary_tier = yes
 	}
 }
 count_male_guanche = {

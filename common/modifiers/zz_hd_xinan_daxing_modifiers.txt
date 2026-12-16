@@ -1,0 +1,33 @@
+﻿# 西南风味第四期：南中大姓线的修正（2026-12-15）。量级同南方篇（县民意 ±10，人物月威望 0.x）
+
+# 聘夷为曲：南中直辖县里的南蛮、西南夷县（10 年）
+hd_xinan_buqu_county_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+# 收其俊杰：授官（南中各县 10 年）
+hd_xinan_shouqi_county_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+# 收其俊杰：不授（南中各县 10 年；民意越低，民变越易起）
+hd_xinan_shouqi_refused_county_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -15
+}
+
+# 收其俊杰：孟获拜御史中丞（终身）
+hd_xinan_shouqi_yushi_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.3
+	diplomacy = 1
+}
+
+# 收其俊杰：爨习官至领军（终身）
+hd_xinan_shouqi_lingjun_modifier = {
+	icon = martial_positive
+	monthly_prestige = 0.3
+	martial = 2
+}

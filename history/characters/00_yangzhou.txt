@@ -541,6 +541,8 @@ wujun_lu_013 = { #陆抗，字幼节 吴大司马
 	father = lu_xun
 	mother = sun_ce_nu_lu #富春孙氏 孙策之女
 	226.1.1 = { birth = yes }
+	253.3.1 = { employer = zhu_ge_ke }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	274.1.1 = { death = yes }
 }
 wujun_lu_014 = {#陆晏
@@ -1085,6 +1087,7 @@ wujun_zhang_017 = { #张永 吴郡太守（465）使持节、都督南兖徐青�
 	culture="yangzhou"
 	father = wujun_zhang_014
 	410.1.1 = { birth = yes }
+	466.1.9 = { employer = 1800951 }	# 原 hd_466_courtier_effect 开局入廷，搬入 history
 	475.1.1 = { death = yes }
 }
 wujun_zhang_018 = { #张辩 广州刺史、大司农

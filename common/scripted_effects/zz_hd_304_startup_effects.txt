@@ -1,6 +1,6 @@
 ﻿# 304 年剧本「左国称王」开局效果。只由 common/on_action/zz_hd_304_startup.txt 调用，调用处已带 304.11.20 闸门。
 # 计划见 docs/304刘渊剧本_计划.md 第 6、13、14 节。复用的 nbc 效果都是不分开局日期的通用效果
-# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_culture_effect、hd_nbc_start_war_effect、
+# （hd_nbc_set_era_effect、hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_start_war_effect、
 #   hd_nbc_spawn_army_effect、hd_nbc_jin_emperor_nicknames_effect），带日期分支的 nbc 效果一律不调。
 
 ############################################################
@@ -34,7 +34,6 @@ hd_304_game_start_effect = {
 		}
 	}
 	hd_304_dynastic_cycle_effect = yes
-	hd_nbc_culture_effect = yes
 	hd_304_tributaries_effect = yes
 	hd_304_realm_display_effect = yes
 	debug_log = "HD_304 STAGE GAME_START"
@@ -134,7 +133,6 @@ hd_304_tributaries_effect = {
 hd_304_after_lobby_effect = {
 	hd_304_era_effect = yes
 	hd_304_realm_display_effect = yes
-	hd_304_liu_family_effect = yes
 	hd_304_heir_effect = yes
 	# 大陵之战已改为统一心跳节点 E1-H10（D9，zz_hd_j16_e1_304_effects.txt），受史实事件开关控制，开局第 1 天的首跳开打
 	# 天意青睐（名单在 zz_hd_rise_triggers.txt，带 304 闸门）
@@ -190,33 +188,6 @@ hd_304_crowned_king_effect = {
 			debug_log = "HD_304 CROWNED_KING $WHO$"
 		}
 	}
-}
-
-# 刘渊"师事上党崔游，习毛诗、京氏易、马氏尚书"：刘渊及其在世子孙、刘曜改奉经学（只在 304 开局，history 不改）
-hd_304_jingxue_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = { is_alive = yes }
-			set_character_rite = rite:jingxue
-		}
-	}
-}
-hd_304_liu_family_effect = {
-	character:xiongnu_liu_020 ?= {
-		if = {
-			limit = { is_alive = yes }
-			set_character_rite = rite:jingxue
-			every_child = {
-				limit = { is_alive = yes }
-				set_character_rite = rite:jingxue
-				every_child = {
-					limit = { is_alive = yes }
-					set_character_rite = rite:jingxue
-				}
-			}
-		}
-	}
-	hd_304_jingxue_effect = { WHO = xiongnu_liu_041 }	# 刘曜，刘渊族子
 }
 
 # 储君：豫章王司马炽（史实 304 年十二月丁亥立为皇太弟，即 305.2.4，开局提前约两个半月）

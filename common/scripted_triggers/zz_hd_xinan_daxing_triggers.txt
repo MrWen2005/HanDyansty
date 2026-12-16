@@ -1,0 +1,191 @@
+﻿# 西南风味第四期：南中大姓线（2026-12-15）。聘夷为曲、大姓相争共用的条件。
+# 大姓名单依《华阳国志·南中志》焦、雍、娄、爨、孟、量、毛、李八姓，加吕、霍。只认人物库里南中籍的具体家族键，不按姓氏文字认：
+#   爨：1000049705 爨宝子、爨龙颜一系（OE）；jianning_cuan_dyn 建宁爨氏（爨肃、爨𬱟等）；dyn_112020011001002 爨习（uuii，分宗 house_112020011001013）；uuii_book_dyn_15cb86d892a6 / 4fc96682b55e / 5cb5a373e353 / 8419e8366cb5 四个 uuii 单人家族（均 260 年前卒，不影响开局）；uuii_book_dyn_62f97c3ed1f8 有定义无人物。另有 112010011000001_Cuan、112030011000001_Cuan 两个只有本地化、没有家族定义的名字键，不是家族键
+#   李：zhuti_li_dyn 朱提李氏（李猛、李播、李壮）；dyn_111010004022002 李恢（建宁俞元人）一系。广汉李氏 guanghan_li_dyn（李毅、李钊、李秀）是蜀人，不算
+#   孟：dyn_112020042001002 孟获、孟优及其父一系
+#   雍：dyn_111010302001002 雍闿
+#   吕：dyn_111010022008002 永昌吕氏：吕凯、吕祥、吕绍
+#   霍：huo 霍峻、霍弋、霍彪一系（南郡枝江人，霍弋任庲降都督后世居南中）
+#   焦、娄、量、毛：库里没有标明南中籍的家族，不收。荥阳毛氏 xingyang_mao_* 不算。
+#   库里有毛诜 mao_shen、李睿 li_rui、焦璜 jiao_huang、孟干 meng_gan 四个 uuii 单人家族，未注籍贯，生卒都写作 195–260；
+#   毛诜、李叡疑即《南中志》晋初的建宁大姓，但年代与事迹（303 年前后）不合，没把握，未收。收不收都不影响任何开局。
+# 同一姓的几个家族键算一家（如爨氏七个键）。
+
+################ 南中七郡（聘夷为曲用）################
+
+# Scope：县。在南中七郡（朱提、建宁、牂牁、夜郎、云南、永昌、宁州越嶲）
+hd_xinan_nanzhong_county_trigger = {
+	tier = tier_county
+	OR = {
+		duchy ?= title:d_zhuti # 朱提
+		duchy ?= title:d_jianning # 建宁
+		duchy ?= title:d_zangke # 牂牁
+		duchy ?= title:d_yelang # 夜郎
+		duchy ?= title:d_yunnan # 云南
+		duchy ?= title:d_yongchang # 永昌
+		duchy ?= title:d_yuexi_ningzhou # 越嶲（宁州）
+	}
+}
+
+# Scope：县。当地是南蛮、西南夷传承
+hd_xinan_county_native_trigger = {
+	culture ?= {
+		OR = {
+			has_cultural_pillar = heritage_uuii_nanman
+			has_cultural_pillar = heritage_uuii_xinanman
+		}
+	}
+}
+
+################ 大姓家族 ################
+
+# Scope：角色。爨氏
+hd_xinan_daxing_clan_cuan_trigger = {
+	OR = {
+		dynasty ?= dynasty:1000049705
+		dynasty ?= dynasty:jianning_cuan_dyn
+		dynasty ?= dynasty:dyn_112020011001002
+		dynasty ?= dynasty:uuii_book_dyn_15cb86d892a6
+		dynasty ?= dynasty:uuii_book_dyn_4fc96682b55e
+		dynasty ?= dynasty:uuii_book_dyn_5cb5a373e353
+		dynasty ?= dynasty:uuii_book_dyn_8419e8366cb5
+		dynasty ?= dynasty:uuii_book_dyn_62f97c3ed1f8
+	}
+}
+
+# Scope：角色。李氏
+hd_xinan_daxing_clan_li_trigger = {
+	OR = {
+		dynasty ?= dynasty:zhuti_li_dyn
+		dynasty ?= dynasty:dyn_111010004022002
+	}
+}
+
+# Scope：角色。孟氏
+hd_xinan_daxing_clan_meng_trigger = {
+	dynasty ?= dynasty:dyn_112020042001002
+}
+
+# Scope：角色。雍氏
+hd_xinan_daxing_clan_yong_trigger = {
+	dynasty ?= dynasty:dyn_111010302001002
+}
+
+# Scope：角色。吕氏
+hd_xinan_daxing_clan_lv_trigger = {
+	dynasty ?= dynasty:dyn_111010022008002
+}
+
+# Scope：角色。霍氏
+hd_xinan_daxing_clan_huo_trigger = {
+	dynasty ?= dynasty:huo
+}
+
+# Scope：角色。南中大姓之一
+hd_xinan_daxing_member_trigger = {
+	OR = {
+		hd_xinan_daxing_clan_cuan_trigger = yes
+		hd_xinan_daxing_clan_li_trigger = yes
+		hd_xinan_daxing_clan_meng_trigger = yes
+		hd_xinan_daxing_clan_yong_trigger = yes
+		hd_xinan_daxing_clan_lv_trigger = yes
+		hd_xinan_daxing_clan_huo_trigger = yes
+	}
+}
+
+# Scope：角色。与 $TARGET$ 同姓（同属上面一家）
+hd_xinan_daxing_same_clan_trigger = {
+	OR = {
+		AND = { hd_xinan_daxing_clan_cuan_trigger = yes $TARGET$ = { hd_xinan_daxing_clan_cuan_trigger = yes } }
+		AND = { hd_xinan_daxing_clan_li_trigger = yes $TARGET$ = { hd_xinan_daxing_clan_li_trigger = yes } }
+		AND = { hd_xinan_daxing_clan_meng_trigger = yes $TARGET$ = { hd_xinan_daxing_clan_meng_trigger = yes } }
+		AND = { hd_xinan_daxing_clan_yong_trigger = yes $TARGET$ = { hd_xinan_daxing_clan_yong_trigger = yes } }
+		AND = { hd_xinan_daxing_clan_lv_trigger = yes $TARGET$ = { hd_xinan_daxing_clan_lv_trigger = yes } }
+		AND = { hd_xinan_daxing_clan_huo_trigger = yes $TARGET$ = { hd_xinan_daxing_clan_huo_trigger = yes } }
+	}
+}
+
+################ 大姓相争：宁州范围 ################
+# 宁州法理诸郡（d_yunnan、d_jianning、d_zangke、d_yongchang、d_yelang、d_yuexi_ningzhou、d_fuling、d_bajun_ningzhou、d_wuling_ningzhou），另加朱提、邛都（益州越嶲）
+# 县作用域的条件名 TRIGGER 逐县判断，任一成立即成立（每年只从宁州持有者出发判断一次，不全图扫描）
+hd_xinan_daxing_any_area_county_trigger = {
+	OR = {
+		title:d_zhuti = { any_de_jure_county = { $TRIGGER$ = yes } } # 朱提
+		title:d_jianning = { any_de_jure_county = { $TRIGGER$ = yes } } # 建宁
+		title:d_zangke = { any_de_jure_county = { $TRIGGER$ = yes } } # 牂牁
+		title:d_yelang = { any_de_jure_county = { $TRIGGER$ = yes } } # 夜郎
+		title:d_yunnan = { any_de_jure_county = { $TRIGGER$ = yes } } # 云南
+		title:d_yongchang = { any_de_jure_county = { $TRIGGER$ = yes } } # 永昌
+		title:d_yuexi_ningzhou = { any_de_jure_county = { $TRIGGER$ = yes } } # 越嶲（宁州）
+		title:d_yuexi = { any_de_jure_county = { $TRIGGER$ = yes } } # 越嶲（益州，本地化名邛都）
+		title:d_fuling = { any_de_jure_county = { $TRIGGER$ = yes } } # 涪陵
+		title:d_bajun_ningzhou = { any_de_jure_county = { $TRIGGER$ = yes } } # 宁州法理下的巴郡
+		title:d_wuling_ningzhou = { any_de_jure_county = { $TRIGGER$ = yes } } # 宁州法理下的武陵
+	}
+}
+
+# Scope：角色。可作相争一方：不是刺史本人，在刺史治下（root = 宁州持有者）
+hd_xinan_daxing_party_ok_trigger = {
+	is_alive = yes
+	NOT = { this = root }
+	is_vassal_or_below_of = root
+}
+
+hd_xinan_daxing_county_clan_cuan_trigger = { holder ?= { hd_xinan_daxing_clan_cuan_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+hd_xinan_daxing_county_clan_li_trigger = { holder ?= { hd_xinan_daxing_clan_li_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+hd_xinan_daxing_county_clan_meng_trigger = { holder ?= { hd_xinan_daxing_clan_meng_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+hd_xinan_daxing_county_clan_yong_trigger = { holder ?= { hd_xinan_daxing_clan_yong_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+hd_xinan_daxing_county_clan_lv_trigger = { holder ?= { hd_xinan_daxing_clan_lv_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+hd_xinan_daxing_county_clan_huo_trigger = { holder ?= { hd_xinan_daxing_clan_huo_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+
+hd_xinan_daxing_county_party_trigger = { holder ?= { hd_xinan_daxing_member_trigger = yes hd_xinan_daxing_party_ok_trigger = yes } }
+
+# Scope：宁州持有者（root）。宁州范围内至少两家大姓同时在世、有地、在我治下
+hd_xinan_daxing_two_clans_trigger = {
+	calc_true_if = {
+		amount >= 2
+		hd_xinan_daxing_any_area_county_trigger = { TRIGGER = hd_xinan_daxing_county_clan_cuan_trigger }
+		hd_xinan_daxing_any_area_county_trigger = { TRIGGER = hd_xinan_daxing_county_clan_li_trigger }
+		hd_xinan_daxing_any_area_county_trigger = { TRIGGER = hd_xinan_daxing_county_clan_meng_trigger }
+		hd_xinan_daxing_any_area_county_trigger = { TRIGGER = hd_xinan_daxing_county_clan_yong_trigger }
+		hd_xinan_daxing_any_area_county_trigger = { TRIGGER = hd_xinan_daxing_county_clan_lv_trigger }
+		hd_xinan_daxing_any_area_county_trigger = { TRIGGER = hd_xinan_daxing_county_clan_huo_trigger }
+	}
+}
+
+# Scope：县。在宁州范围（供效果里 every_held_title 用）
+hd_xinan_daxing_area_county_trigger = {
+	tier = tier_county
+	OR = {
+		duchy ?= title:d_zhuti
+		duchy ?= title:d_jianning
+		duchy ?= title:d_zangke
+		duchy ?= title:d_yelang
+		duchy ?= title:d_yunnan
+		duchy ?= title:d_yongchang
+		duchy ?= title:d_yuexi_ningzhou
+		duchy ?= title:d_yuexi
+		duchy ?= title:d_fuling
+		duchy ?= title:d_bajun_ningzhou
+		duchy ?= title:d_wuling_ningzhou
+	}
+}
+
+################ 聘夷为曲 ################
+
+# Scope：角色。可聘：华夏传承或爨氏，225 年起，在南中七郡有直辖县
+hd_xinan_pinyi_buqu_eligible_trigger = {
+	current_year >= 225
+	OR = {
+		hd_yiguan_is_huaxia_trigger = yes
+		hd_xinan_daxing_clan_cuan_trigger = yes
+	}
+	any_held_title = {
+		hd_xinan_nanzhong_county_trigger = yes
+	}
+}
+
+# Scope：角色。本家（家系）已聘过：家系上的变量 hd_xinan_pinyi_buqu（引擎认不出哪支军队是聘来的部曲，只好记在家系上；继承了这支兵的子孙同属一家，也不能再领）
+hd_xinan_pinyi_buqu_done_trigger = {
+	house ?= { has_variable = hd_xinan_pinyi_buqu }
+}

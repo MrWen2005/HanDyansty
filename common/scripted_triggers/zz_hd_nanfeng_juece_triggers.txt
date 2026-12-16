@@ -1,0 +1,178 @@
+﻿# 南方风味第五期：交广、荆襄、闽地十项决议的条件（2026-12-15）
+# 持有判定一律用头衔：某郡“在我领内”＝该法理郡的首治县由我或我的下属持有（照 zz_hd_j16_370_triggers 的 title_capital_county.holder 写法）。
+# 以下凡写 root 的，root 都是办决议的人（决议、抉择事件里如此）。
+
+################ 通用 ################
+
+# Scope：任意。$DUCHY$ 的首治县在 root 领内
+hd_nanfeng_juece_seat_in_realm_trigger = {
+	title:$DUCHY$.title_capital_county.holder ?= { target_is_same_character_or_above = root }
+}
+
+# Scope：县。该县在 root 领内
+hd_nanfeng_juece_county_in_realm_trigger = {
+	holder ?= { target_is_same_character_or_above = root }
+}
+
+# Scope：县。在 root 领内的沿海县
+hd_nanfeng_juece_coastal_realm_county_trigger = {
+	is_coastal_county = yes
+	hd_nanfeng_juece_county_in_realm_trigger = yes
+}
+
+# Scope：角色。不在 root 领内、由 AI 掌握的非华夏独立领主（俚帅、山中大帅）
+hd_nanfeng_juece_yi_lord_trigger = {
+	is_landed = yes
+	is_ai = yes
+	is_independent_ruler = yes
+	this != root
+	NOT = { this = root.top_liege }
+	exists = culture
+	NOT = { culture = { has_cultural_pillar = heritage_chinese } }
+}
+
+# Scope：县。持有者的最高领主是上面那种领主
+hd_nanfeng_juece_county_of_yi_lord_trigger = {
+	holder.top_liege ?= { hd_nanfeng_juece_yi_lord_trigger = yes }
+}
+
+################ 交广 ################
+
+# Scope：角色。首府在交广（番禺、苍郁、合浦、交趾四区）
+hd_nanfeng_juece_capital_in_jiaoguang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanhai }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongguanjun }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guiyang_guangzhou }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanhai_jiangzhou }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_cangwu }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_cangwu_xiangzhou }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yulin }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guilin }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shian }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_gaoliang }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xinggu_guangzhou }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hepu }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_hepu_jiaozhou }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhuya }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiaozhi }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuping }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jiuzhen }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_rinan }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dianbian }
+	}
+}
+
+# Scope：任意。峤道沿线六县（与 zz_hd_nanfeng_juece_effects.txt 的 hd_nanfeng_juece_qiaodao_every_county_effect 同步）
+# 零陵、郴城（桂阳郡治）、桂阳、含洭、浈阳、曲江：《后汉书》郑弘开零陵、桂阳峤道，卫飒于含洭、浈阳、曲江凿山通道
+hd_nanfeng_juece_qiaodao_any_county_trigger = {
+	OR = {
+		title:c_uuii_p_5624 = { $TRIGGER$ = yes } # 零陵
+		title:c_uuii_p_5596 = { $TRIGGER$ = yes } # 郴城
+		title:c_uuii_p_5119 = { $TRIGGER$ = yes } # 桂阳
+		title:c_uuii_p_5122 = { $TRIGGER$ = yes } # 含洭
+		title:c_uuii_p_5653 = { $TRIGGER$ = yes } # 浈阳
+		title:c_uuii_p_6860 = { $TRIGGER$ = yes } # 曲江
+	}
+}
+
+# Scope：任意。峤道南北两头的郡（决议出现的范围）有县在 root 领内
+hd_nanfeng_juece_qiaodao_area_trigger = {
+	OR = {
+		title:d_lingling = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_guiyang = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_guiyang_guangzhou = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_shian = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+	}
+}
+
+# Scope：县。骆越、九真越百姓
+hd_nanfeng_juece_yue_county_trigger = {
+	OR = {
+		culture ?= culture:luoyue
+		culture ?= culture:jiuzhenyue
+	}
+}
+
+# Scope：县。已申过旧约或已一概用汉律（20 年内）
+hd_nanfeng_juece_jiuyue_done_county_trigger = {
+	OR = {
+		has_county_modifier = hd_nanfeng_jiuyue_modifier
+		has_county_modifier = hd_nanfeng_hanlv_modifier
+	}
+}
+
+# Scope：任意。苍郁、高凉七郡有县属于不服的俚帅（与 effects 的 hd_nanfeng_juece_lishuai_list_effect 同步）
+hd_nanfeng_juece_any_lishuai_trigger = {
+	OR = {
+		title:d_cangwu = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+		title:d_cangwu_xiangzhou = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+		title:d_yulin = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+		title:d_guilin = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+		title:d_shian = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+		title:d_gaoliang = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+		title:d_xinggu_guangzhou = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+	}
+}
+
+################ 荆襄 ################
+
+# Scope：任意。开杨口沿线四县：襄阳、杨口、江陵、巴陵（与 effects 同步）
+hd_nanfeng_juece_yangkou_done_trigger = {
+	title:c_uuii_p_1812 = { has_county_modifier = hd_nanfeng_yangkou_modifier }
+}
+
+# Scope：角色。减戍垦田的对象：陆地相邻、独立、未与我交战
+hd_nanfeng_juece_jianshu_target_trigger = {
+	is_landed = yes
+	is_independent_ruler = yes
+	this != root
+	NOT = { is_at_war_with = root }
+}
+
+################ 闽地 ################
+
+# Scope：任意。闽地（建溪、闽江、瓯越三区）有在 root 领内的沿海县
+hd_nanfeng_juece_min_port_trigger = {
+	OR = {
+		title:d_jianan = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_jinanjun = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_linhai = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_linhai_jiangzhou = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_taibei = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+	}
+}
+
+# Scope：任意。闽地有县在 root 领内（通海道出现的范围）
+hd_nanfeng_juece_min_area_trigger = {
+	OR = {
+		title:d_jianan = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_jinanjun = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_linhai = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_linhai_jiangzhou = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+		title:d_taibei = { any_de_jure_county = { hd_nanfeng_juece_county_in_realm_trigger = yes } }
+	}
+}
+
+# Scope：任意。海路另一头：交广沿海或会稽沿海有县在 root 领内（自定的“相通”）
+hd_nanfeng_juece_haidao_link_trigger = {
+	OR = {
+		title:d_kuaiji = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_nanhai = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_dongguanjun = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_nanhai_jiangzhou = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_gaoliang = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_hepu = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_hepu_jiaozhou = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_zhuya = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_jiaozhi = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_wuping = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_jiuzhen = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:d_rinan = { any_de_jure_county = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+	}
+}
+
+# Scope：任意。建安郡有县属于山中大帅（不服的非华夏领主）
+hd_nanfeng_juece_any_jianan_shanshuai_trigger = {
+	title:d_jianan = { any_de_jure_county = { hd_nanfeng_juece_county_of_yi_lord_trigger = yes } }
+}

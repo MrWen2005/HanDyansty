@@ -1,0 +1,172 @@
+﻿l_simp_chinese:
+ # 2026-12-15 南方风味第五期：交广、荆襄与长江、闽地十项决议
+
+ ######## 交广 ########
+
+ # 开峤道
+ hd_nanfeng_qiaodao_decision:0 "开峤道"
+ hd_nanfeng_qiaodao_decision_desc:0 "交州的贡物至今仍绕东冶泛海北上，风波一起，船沉人没。零陵、桂阳之间只隔着几重山岭，若凿山开道、列亭置驿，南北便可陆路相通。"
+ hd_nanfeng_qiaodao_decision_tooltip:0 "凿通零陵、桂阳峤道，沿线各[counties|E]从此往来便利"
+ hd_nanfeng_qiaodao_decision_confirm:0 "凿山通道！"
+ hd_nanfeng_qiaodao_county_held_tt:0 "零陵、郴城、桂阳、含洭、浈阳、曲江中至少有一个[county|E]在你的[realm|E]内"
+ hd_nanfeng_qiaodao_counties_tt:0 "零陵、郴城、桂阳、含洭、浈阳、曲江六县获得永久[county_modifier|E]$hd_nanfeng_qiaodao_modifier$"
+ hd_nanfeng_qiaodao_halves_haidao_tt:0 "闽地海道的港口收入减半"
+
+ # 申旧约
+ hd_nanfeng_jiuyue_decision:0 "申明越人旧约"
+ hd_nanfeng_jiuyue_decision_desc:0 "骆越人自有一套规矩，田土、婚嫁、争讼都照老例办，与汉律多有出入。是逐条申明旧制、与越人约定，还是一概绳之以汉律，总得有个定论。"
+ hd_nanfeng_jiuyue_decision_tooltip:0 "决定[realm|E]内骆越、九真越百姓依旧制还是依汉律"
+ hd_nanfeng_jiuyue_decision_confirm:0 "议定法度"
+ hd_nanfeng_jiuyue_decision_effect_tooltip:0 "你将决定如何治理骆越、九真越百姓"
+ hd_nanfeng_jiuyue_has_yue_tt:0 "你的[realm|E]内有骆越或九真越百姓的[county|E]"
+ hd_nanfeng_jiuyue_done_tt:0 "你治下越人各县的法度已有定论"
+ hd_nanfeng_juece_luoyue_counties_list:0 "[realm|E]内所有骆越、九真越百姓的[counties|E]"
+
+ hd_nanfeng.5001.t:0 "越律与汉律"
+ hd_nanfeng.5001.desc:0 "掾史把越人的老规矩一条条抄了来，摊满半张几案：田土归谁，聘礼几何，杀了人赔几头牛，与汉律对不上的足有十几处。几个骆越的长老坐在堂下，手里攥着木刻的契子，一言不发。\n\n守着旧约，他们便安心种田纳赋；一概改用汉律，赋税好收，怨气也要一年年积起来。"
+ hd_nanfeng.5001.desc_native:0 "从北边来的官吏又在问我们的老规矩：田土归谁，聘礼几何，杀了人赔几头牛。他们说，汉律里没有这些。寨里的长老坐在堂下，手里攥着木刻的契子，等我开口。\n\n我若替族人守住旧约，北边的人便要说我不服王化；若从此照汉律收税断案，赋税是多了，老人们的脸色我却看得见。"
+ hd_nanfeng.5001.a:0 "与越人申明旧制。"
+ hd_nanfeng.5001.b:0 "一以汉律绳之。"
+ hd_nanfeng.5001.c:0 "此事再议。"
+ hd_nanfeng.5001.src:0 "事见《后汉书·马援传》：“条奏越律与汉律驳者十余事，与越人申明旧制以约束之，自后骆越奉行马将军故事”"
+
+ # 招抚俚帅
+ hd_nanfeng_lishuai_decision:0 "招抚俚帅"
+ hd_nanfeng_lishuai_decision_desc:0 "苍梧、郁林、高凉的深山里，俚人渠帅各据峒寨，不奉号令。是遣使厚赂、许以官号，还是发兵进讨，该拿个主意了。"
+ hd_nanfeng_lishuai_decision_tooltip:0 "对苍郁、高凉一带不服的俚帅或招或讨"
+ hd_nanfeng_lishuai_decision_confirm:0 "议抚议讨"
+ hd_nanfeng_lishuai_decision_effect_tooltip:0 "你将决定如何对待当地最强的一位俚帅"
+ hd_nanfeng_lishuai_exists_tt:0 "苍梧、郁林、高凉一带有不在你[realm|E]内的非华夏统治者"
+
+ hd_nanfeng.5011.t:0 "峒中渠帅"
+ hd_nanfeng.5011.desc:0 "使者从山里回来，脚上的草鞋已经磨穿。他说[hd_nanfeng_juece_target.GetFirstName]的峒寨建在山腰，竹楼一层叠一层，寨门外挂着铜鼓，见了汉使也不下拜，只叫人端出槟榔。\n\n使者说他并非不能谈，只是要看我拿得出什么。左右却说，蛮人畏威不怀德，与其送钱，不如发兵。"
+ hd_nanfeng.5011.desc_native:0 "使者从山里回来，脚上的草鞋已经磨穿。他说[hd_nanfeng_juece_target.GetFirstName]的峒寨建在山腰，寨门外挂着铜鼓，见了我的人，只叫端出槟榔，问我凭什么要他低头。\n\n同是山里出来的人，我知道他看重什么：是厚礼和名号，还是刀兵临门。"
+ hd_nanfeng.5011.a:0 "遗以财币，许以官号。"
+ hd_nanfeng.5011.b:0 "不服则讨之。"
+ hd_nanfeng.5011.c:0 "且缓图之。"
+ hd_nanfeng.5011.src:0 "事见《三国志·吴书·陆胤传》：“胤入南界，喻以恩信，务崇招纳，高凉渠帅黄吴等支党三千余家皆出降”；又见同书《吕岱传》"
+ hd_nanfeng_jintao_chiefs_tt:0 "苍郁、高凉一带其余不服的俚帅对你的[opinion|E]#N -20#!#weak （兔死狐悲）#!"
+
+ # 招抚共用
+ hd_nanfeng_zhaofu_weigh_tt:0 "[hd_nanfeng_juece_target.GetShortUIName]将权衡你的兵力与对你的[opinion|E]，决定是否成为你的[vassal|E]"
+ hd_nanfeng_zhaofu_yes_toast:0 "[hd_nanfeng_juece_target.GetShortUIName]归附了你"
+ hd_nanfeng_zhaofu_no_toast:0 "[hd_nanfeng_juece_target.GetShortUIName]收下礼物，不肯归附"
+
+ # 蓄甘泉
+ hd_nanfeng_ganquan_decision:0 "蓄甘泉"
+ hd_nanfeng_ganquan_decision_desc:0 "番禺临海，一到秋天海潮倒灌，井水都带着咸味，百姓只好喝苦水。若在城外筑陂蓄存淡水，满城的人便能喝上甜水。"
+ hd_nanfeng_ganquan_decision_tooltip:0 "在番禺筑陂蓄水，番禺的[prosperity|E]与百姓健康略有提高"
+ hd_nanfeng_ganquan_decision_confirm:0 "筑陂蓄水"
+
+ ######## 荆襄与长江 ########
+
+ # 筑金堤
+ hd_nanfeng_jindi_decision:0 "筑金堤"
+ hd_nanfeng_jindi_decision_desc:0 "江陵城地势东南低，江水一涨便漫进城来。有人善于筑堤，能让人在夜里击鼓，远远听着鼓声，就辨得出哪里高、哪里低。"
+ hd_nanfeng_jindi_decision_tooltip:0 "沿江陵城筑起金堤，此后[flood|E]不再伤及江陵"
+ hd_nanfeng_jindi_decision_confirm:0 "击鼓度地，依势筑堤"
+ hd_nanfeng_jindi_flood_tt:0 "江陵从此不再受[flood|E]所伤"
+
+ # 开杨口
+ hd_nanfeng_yangkou_decision:0 "开杨口"
+ hd_nanfeng_yangkou_decision_desc:0 "沔汉之水到江陵要绕行千余里，北面没有近路。若开杨口，引夏水直达巴陵，内避长江之险，外通零桂之漕，荆襄南北的粮船便可一水相连。"
+ hd_nanfeng_yangkou_decision_tooltip:0 "开凿杨口水道，襄阳、杨口、江陵、巴陵沿线调粮便利"
+ hd_nanfeng_yangkou_decision_confirm:0 "开杨口，通夏水！"
+ hd_nanfeng_yangkou_south_tt:0 "江陵或长沙所在郡的郡治在你的[realm|E]内"
+ hd_nanfeng_yangkou_counties_tt:0 "襄阳、杨口、江陵、巴陵四县获得永久[county_modifier|E]$hd_nanfeng_yangkou_modifier$"
+
+ # 减戍垦田
+ hd_nanfeng_jianshu_decision:0 "减戍垦田"
+ hd_nanfeng_jianshu_decision_desc:0 "襄阳与邻境隔着一条边界相持多年，戍卒守着空营吃官粮，城外的田却荒着。与其年年对峙，或可与对面的主将开诚相约，或干脆再添戍兵。"
+ hd_nanfeng_jianshu_decision_tooltip:0 "与相邻的独立统治者议定边事：相约罢兵垦田，或增兵戍守"
+ hd_nanfeng_jianshu_decision_confirm:0 "议定边事"
+ hd_nanfeng_jianshu_decision_effect_tooltip:0 "你将决定如何对待与你陆地相邻、兵力最强的独立统治者"
+ hd_nanfeng_jianshu_neighbor_tt:0 "你与一位独立统治者陆地相邻，且未与之交战"
+ hd_nanfeng_juece_xiangyang_counties:0 "襄阳郡内你[realm|E]中的所有[counties|E]"
+ hd_nanfeng_jianshu_truce:0 "开诚相约"
+ hd_nanfeng_jianshu_truce_tt:0 "#V 10#!年之内，你与[hd_nanfeng_juece_target.GetShortUIName]谁先宣战，谁便照毁约之例失去[prestige|E]"
+
+ hd_nanfeng.5021.t:0 "边上相持"
+ hd_nanfeng.5021.desc:0 "我登上城楼远望，对面营垒的旌旗看得清清楚楚。[hd_nanfeng_juece_target.GetFirstName]的人马驻在那里已经多年，两边谁也没先动手，只是隔着一条边界看着，戍卒在营中闲得发慌。\n\n有人劝我派人过去，开诚相约，各减一半戍卒去垦田；也有人说对面不可轻信，倒该再添兵，把营垒修得更高些。"
+ hd_nanfeng.5021.a:0 "开诚布信，减戍垦田。"
+ hd_nanfeng.5021.b:0 "增兵固守，以备不虞。"
+ hd_nanfeng.5021.c:0 "姑且如旧。"
+ hd_nanfeng.5021.src:0 "事见《晋书·羊祜传》：“于是戍逻减半，分以垦田八百余顷，大获其利”"
+
+ ######## 闽地 ########
+
+ # 立船屯
+ hd_nanfeng_chuantun_decision:0 "立船屯"
+ hd_nanfeng_chuantun_decision_desc:0 "闽中山高林密，好木材顺江漂下，堆满了河口。若设典船校尉，把发配来的谪徒聚在温麻一带伐木造船，官家便有了自己的船队。"
+ hd_nanfeng_chuantun_decision_tooltip:0 "在连江设船屯，以谪徒造船，海路往来便利，港口税收增加"
+ hd_nanfeng_chuantun_decision_confirm:0 "设典船校尉"
+ hd_nanfeng_chuantun_county_tt:0 "连江在你的[realm|E]内"
+ hd_nanfeng_chuantun_zhetu_tt:0 "@warning_icon!#X 造船的谪徒日后可能积怨生事#!"
+
+ # 开建安
+ hd_nanfeng_jianan_decision:0 "开建安"
+ hd_nanfeng_jianan_decision_desc:0 "建溪上游的山谷里，山中大帅各拥部众，筑寨自守，不出租赋。官府的号令只到得了江口。要把建安诸县收进版图，或用兵，或用官爵。"
+ hd_nanfeng_jianan_decision_tooltip:0 "对据守建安诸县的山中大帅或进兵立府，或招之授官"
+ hd_nanfeng_jianan_decision_confirm:0 "议开建安"
+ hd_nanfeng_jianan_decision_effect_tooltip:0 "你将决定如何对待建安郡中最强的一位山中大帅"
+ hd_nanfeng_jianan_shanshuai_tt:0 "建安郡有[county|E]由不在你[realm|E]内的非华夏统治者持有"
+ hd_nanfeng_shanbing_tt:0 "若以[war|E]夺得[hd_nanfeng_juece_county.GetName]，你将收当地山民为兵"
+ hd_nanfeng_buruzufu_tt:0 "若[hd_nanfeng_juece_target.GetShortUIName]归附，你将得到$hd_nanfeng_buruzufu_modifier$，为期#V 5年#!"
+ hd_nanfeng_shanbing_toast:0 "你收山民为兵"
+
+ hd_nanfeng.5031.t:0 "建溪山中"
+ hd_nanfeng.5031.desc:0 "从建溪上游下来的商人说，山里的寨子一个连着一个，[hd_nanfeng_juece_target.GetFirstName]手下的人家多得数不清。他们依山架屋，男女都不穿鞋，官府的人进去，往往连路都找不着。\n\n部将拍着胸口说，给他一支兵，便能在建安立起都尉府；功曹却说，山里的大帅只认官印和绢帛，请他出来做官，远比攻寨省事。"
+ hd_nanfeng.5031.desc_native:0 "从建溪上游下来的族人说，[hd_nanfeng_juece_target.GetFirstName]在山里越发势大，寨子一个连着一个，连我的号令也不大理会了。\n\n部将拍着胸口说，给他一支兵，便能踏平那些寨子；也有老人劝我，山里的大帅最看重脸面，送去印绶绢帛，请他出山做官，不必见血。"
+ hd_nanfeng.5031.a:0 "进兵建安，立都尉府。"
+ hd_nanfeng.5031.b:0 "招其大帅，授以官职。"
+ hd_nanfeng.5031.c:0 "山深路险，徐图之。"
+ hd_nanfeng.5031.src:0 "事见《三国志·吴书·贺齐传》：“齐进兵建安，立都尉府”；平定后“复立县邑，料出兵万人”"
+
+ # 通海道
+ hd_nanfeng_haidao_decision:0 "通海道"
+ hd_nanfeng_haidao_decision_desc:0 "交州七郡的贡物向来从东冶泛海北上。若在闽中港口修整码头、招募熟悉风信的船户，这条海道上的往来船只便都要在我的港口停泊纳税。"
+ hd_nanfeng_haidao_decision_tooltip:0 "让交州贡物经闽中港口由海路北上，港口收入增加"
+ hd_nanfeng_haidao_decision_confirm:0 "扬帆北上！"
+ hd_nanfeng_haidao_port_tt:0 "建安、晋安、临海、永嘉或夷州有临海的[county|E]在你的[realm|E]内"
+ hd_nanfeng_haidao_link_tt:0 "交广沿海或会稽沿海有[county|E]在你的[realm|E]内"
+ hd_nanfeng_haidao_halved_tt:0 "零陵、桂阳峤道已开，海道的收入只有一半"
+ hd_nanfeng_haidao_qiaodao_warning_tt:0 "@warning_icon!#X 若零陵、桂阳峤道开通，海道的收入将减半#!"
+ hd_nanfeng_haidao_wreck_tt:0 "@warning_icon!#X 海上偶有沉船，港口的持有者会因此失去[gold|E]#!"
+ hd_nanfeng_haidao_wreck_msg:0 "贡船沉没"
+ hd_nanfeng_haidao_wreck_msg_desc:0 "一艘北上的贡船在外洋遇上风暴，连人带货沉入海中。"
+
+ ######## 修正 ########
+ hd_nanfeng_qiaodao_modifier:0 "峤道"
+ hd_nanfeng_qiaodao_modifier_desc:0 "该县有凿山开出的峤道，亭传相望，往来不必再征船送吏。"
+ hd_nanfeng_jiuyue_modifier:0 "越人旧约"
+ hd_nanfeng_jiuyue_modifier_desc:0 "该县越人照旧制行事，与官府相安。"
+ hd_nanfeng_hanlv_modifier:0 "一以汉律"
+ hd_nanfeng_hanlv_modifier_desc:0 "该县越人改用汉律收税断案，怨言渐多。"
+ hd_nanfeng_ganquan_modifier:0 "甘泉"
+ hd_nanfeng_ganquan_modifier_desc:0 "该县筑陂蓄存淡水，秋潮倒灌时百姓仍有甜水可喝。"
+ hd_nanfeng_jindi_modifier:0 "金堤"
+ hd_nanfeng_jindi_modifier_desc:0 "该县城外筑有金堤，江水再涨也漫不进城。"
+ hd_nanfeng_yangkou_modifier:0 "杨口水道"
+ hd_nanfeng_yangkou_modifier_desc:0 "该县在杨口水道沿线，南北粮船一水相连。"
+ hd_nanfeng_kentian_modifier:0 "减戍垦田"
+ hd_nanfeng_kentian_modifier_desc:0 "该县戍卒减半，分去开垦荒田。"
+ hd_nanfeng_zengshu_modifier:0 "增戍"
+ hd_nanfeng_zengshu_modifier_desc:0 "该县添了戍兵，营垒加高。"
+ hd_nanfeng_chuantun_modifier:0 "船屯"
+ hd_nanfeng_chuantun_modifier_desc:0 "该县设有船屯，谪徒在河口伐木造船。"
+ hd_nanfeng_chuantun_char_modifier:0 "典船校尉"
+ hd_nanfeng_chuantun_char_modifier_desc:0 "该角色设立的船屯造出了官船。"
+ hd_nanfeng_haidao_modifier:0 "海道"
+ hd_nanfeng_haidao_modifier_desc:0 "该县是交州贡物北上的海港，往来船只在此停泊纳税。"
+ hd_nanfeng_haidao_half_modifier:0 "海道（峤道已开）"
+ hd_nanfeng_haidao_half_modifier_desc:0 "该县仍是北上的海港，但峤道开通后，多数贡物改走陆路。"
+ hd_nanfeng_shanbing_modifier:0 "山民为兵"
+ hd_nanfeng_shanbing_modifier_desc:0 "该角色平定山中，收当地山民充为兵卒。"
+ hd_nanfeng_buruzufu_modifier:0 "山民不入租赋"
+ hd_nanfeng_buruzufu_modifier_desc:0 "该角色许诺新归附的山民数年之内不纳租赋。"
+
+ ######## 好感 ########
+ hd_nanfeng_zhaofu_opinion:0 "遗以财币"
+ hd_nanfeng_jintao_opinion:0 "进讨俚帅"
+ hd_nanfeng_kaicheng_opinion:0 "开诚相约"
+ hd_nanfeng_zengshu_opinion:0 "增兵边境"

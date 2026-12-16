@@ -1,0 +1,335 @@
+﻿# 2026-12-15 南方风味第三期：五月竞渡。骨架照搬地方傩仪 activity_hd_nuo_local（zz_hd_nuo_activities.txt）。
+# 门槛：只能五月发起；最高头衔公国或王国级；首府在荆襄与长江五小区或临海、永嘉（第五期收窄，交广、夷州不能办）；不限华夏。冷却五年，与傩仪分开（用活动自带 cooldown）。
+# 四阶段：备舟 → 迎神 → 竞渡（420 年前显示为“水嬉”）→ 散会。每阶段第 3 日抽一则随机事件，第 8 日核心检定。
+# 所祭之神是普通活动选项（屈原／伍子胥／越王勾践），默认取首府本地之神；选外地之神，结算时县民好感减半。
+# 活动名、阶段名随年份在本地化里用 GetCurrentDate.GetYear 切换（420 年前“五月迎神”，此后“竞渡”），只有一个活动类型。
+# 核心检定与结算：events/zz_hd_nanfeng_jingdu_events.txt；效果：common/scripted_effects/zz_hd_nanfeng_jingdu_effects.txt
+# 图标（傩仪图标的副本）在 HanJIn_Clothes：gfx/interface/icons/activities/activity_hd_nanfeng_jingdu*、activity_phases/hd_nanfeng_jingdu_*
+
+activity_hd_nanfeng_jingdu = {
+	is_shown = {
+		hd_nanfeng_jingdu_rank_trigger = yes
+		hd_nanfeng_jingdu_region_trigger = yes
+	}
+
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_hd_nanfeng_jingdu }
+		is_available_adult = yes
+		is_landed = yes
+		exists = capital_province
+		hd_nanfeng_jingdu_may_trigger = yes
+	}
+
+	can_always_plan = no
+
+	is_valid = {
+		scope:host = {
+			is_alive = yes
+			is_imprisoned = no
+			is_landed = yes
+		}
+	}
+
+	on_invalidated = {
+		hd_nanfeng_jingdu_cleanup_effect = yes
+		scope:activity = {
+			activity_type = { save_scope_as = activity_type }
+			activity_location = { save_scope_as = location }
+		}
+		if = {
+			limit = { has_attending_activity_guests = no }
+			scope:host = { trigger_event = activity_system.0100 }
+		}
+		if = {
+			limit = { scope:host = { is_incapable = yes } }
+			scope:host = { trigger_event = activity_system.0330 }
+			every_attending_character = {
+				limit = { this != scope:host }
+				trigger_event = activity_system.0331
+			}
+		}
+	}
+
+	on_host_death = {
+		hd_nanfeng_jingdu_cleanup_effect = yes
+		every_attending_character = {
+			limit = { this != scope:host }
+			trigger_event = activity_system.0320
+		}
+	}
+
+	on_start = {
+		set_variable = { name = hd_nanfeng_jingdu_success value = 0 }
+		activity_setup_special_type_progression_effect = yes
+	}
+
+	on_complete = {
+		if = {
+			limit = { this = scope:host }
+			trigger_event = hd_nanfeng.3190
+		}
+	}
+
+	###################
+	# PARAMETERS
+	###################
+
+	is_single_location = yes
+	province_filter = capital
+	ai_province_filter = capital
+
+	is_location_valid = {
+		this = scope:host.capital_province
+	}
+
+	province_description = {
+		desc = activity_hd_nanfeng_jingdu_province_desc
+	}
+
+	cooldown = { years = 5 }
+
+	cost = {
+		gold = {
+			if = {
+				limit = { has_treasury = no }
+				add = hd_nanfeng_jingdu_base_cost
+			}
+		}
+		treasury = {
+			if = {
+				limit = { has_treasury = yes }
+				add = hd_nanfeng_jingdu_base_cost
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 10
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 1
+		kingdom = 1
+		empire = 0
+		hegemony = 0
+	}
+
+	###################
+	# OPTIONS：所祭之神
+	###################
+
+	options = {
+		hd_nanfeng_jingdu_option_god = {
+			hd_nanfeng_jingdu_god_quyuan = {
+				default = { hd_nanfeng_jingdu_local_quyuan_trigger = yes }
+				ai_will_do = {
+					value = 1
+					if = {
+						limit = { hd_nanfeng_jingdu_local_quyuan_trigger = yes }
+						add = 20
+					}
+				}
+			}
+			hd_nanfeng_jingdu_god_wuzixu = {
+				default = { hd_nanfeng_jingdu_local_wuzixu_trigger = yes }
+				ai_will_do = {
+					value = 1
+					if = {
+						limit = { hd_nanfeng_jingdu_local_wuzixu_trigger = yes }
+						add = 20
+					}
+				}
+			}
+			hd_nanfeng_jingdu_god_goujian = {
+				default = { hd_nanfeng_jingdu_local_goujian_trigger = yes }
+				ai_will_do = {
+					value = 1
+					if = {
+						limit = { hd_nanfeng_jingdu_local_goujian_trigger = yes }
+						add = 20
+					}
+				}
+			}
+		}
+	}
+
+	###################
+	# GUEST HANDLING
+	###################
+
+	max_guests = 24
+
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_vassals
+			2 = activity_invite_rule_courtiers
+		}
+	}
+
+	can_be_activity_guest = {
+		is_adult = yes
+		in_diplomatic_range = scope:host
+	}
+
+	host_intents = {
+		intents = { reduce_stress_intent befriend_attendee_intent }
+		default = reduce_stress_intent
+	}
+
+	guest_intents = {
+		intents = { reduce_stress_intent befriend_attendee_intent }
+		default = reduce_stress_intent
+	}
+
+	guest_join_chance = {
+		base = 30
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+	}
+
+	open_invite = no
+	max_guest_arrival_delay_time = { days = 10 }
+
+	###################
+	# PHASES
+	###################
+
+	phases = {
+		hd_nanfeng_jingdu_prepare = {
+			order = 1
+			is_predefined = yes
+
+			on_phase_active_activity = {
+				scope:host = {
+					trigger_event = { on_action = hd_nanfeng_jingdu_prepare_pool days = 3 }
+					trigger_event = { id = hd_nanfeng.3101 days = 8 }
+				}
+				progress_activity_phase_after = { days = 12 }
+			}
+		}
+
+		hd_nanfeng_jingdu_welcome = {
+			order = 2
+			is_predefined = yes
+
+			on_enter_phase = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { days = 1 } }
+				}
+			}
+
+			on_phase_active_activity = {
+				scope:host = {
+					trigger_event = { on_action = hd_nanfeng_jingdu_welcome_pool days = 3 }
+					trigger_event = { id = hd_nanfeng.3102 days = 8 }
+				}
+				progress_activity_phase_after = { days = 12 }
+			}
+		}
+
+		hd_nanfeng_jingdu_race = {
+			order = 3
+			is_predefined = yes
+
+			on_enter_phase = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { days = 1 } }
+				}
+			}
+
+			on_phase_active_activity = {
+				scope:host = {
+					trigger_event = { on_action = hd_nanfeng_jingdu_race_pool days = 3 }
+					trigger_event = { id = hd_nanfeng.3103 days = 8 }
+				}
+				progress_activity_phase_after = { days = 12 }
+			}
+		}
+
+		hd_nanfeng_jingdu_disperse = {
+			order = 4
+			is_predefined = yes
+
+			on_enter_phase = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { days = 1 } }
+				}
+			}
+
+			on_phase_active_activity = {
+				scope:host = {
+					trigger_event = { on_action = hd_nanfeng_jingdu_disperse_pool days = 3 }
+					trigger_event = { id = hd_nanfeng.3104 days = 8 }
+				}
+				progress_activity_phase_after = { days = 10 }
+			}
+		}
+	}
+
+	###################
+	# WINDOW CHARACTERS
+	###################
+
+	window_characters = {
+		host = {
+			camera = camera_body
+
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { personality_honorable throne_room_conversation_4 }
+				}
+			}
+		}
+
+		guest = {
+			camera = camera_body_left
+
+			effect = {
+				every_attending_character = {
+					limit = {
+						location = scope:activity.activity_location
+						this != scope:host
+					}
+					add_to_list = characters
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { admiration happiness }
+				}
+			}
+		}
+	}
+
+	# 窗口底部盛况进度条（照抄傩仪的写法）
+	activity_window_widgets = {
+		zz_hd_nanfeng_jingdu_progression = "activity_plugin_widgets_summary"
+	}
+
+	###################
+	# GRAPHICS
+	###################
+
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_festival.dds"
+
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/tgp_docks_asia.dds"
+		environment = "environment_tgp_docks_asia"
+		ambience = "event:/DLC/EP4/SFX/Events/Event_Backgrounds/tgp_docks_asia"
+	}
+}

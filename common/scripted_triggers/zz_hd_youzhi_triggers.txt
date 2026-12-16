@@ -1,0 +1,36 @@
+﻿# 有志冒险者（hd_youzhi）条件。
+
+# 占用名额：带标记且仍为无地冒险者。
+hd_youzhi_active_trigger = {
+	has_character_flag = hd_youzhi
+	is_landless_adventurer = yes
+}
+
+# 候选资格。THIS = 独立统治者。
+hd_youzhi_candidate_trigger = {
+	ep3_adventurer_ai_logic_valid_trigger = yes
+	owns_story_of_type = story_adventurer_ai
+	is_adult = yes
+	age < 60
+	is_incapable = no
+	is_imprisoned = no
+	is_at_war = no
+	is_travelling = no
+	NOR = {
+		has_trait = craven
+		has_trait = content
+		has_realm_law = camp_purpose_legitimists
+		has_realm_law = camp_purpose_scholars
+		has_realm_law = camp_purpose_explorers
+		has_realm_law = camp_purpose_hd_zj_chuandao
+		has_character_flag = hd_youzhi_used
+		AND = {
+			exists = character:liu_bei
+			this = character:liu_bei
+		}
+		AND = {
+			exists = character:lv_bu
+			this = character:lv_bu
+		}
+	}
+}

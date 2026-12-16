@@ -32,34 +32,6 @@ hd_hanfl_quarterly_ruler = {
 }
 
 ############################################################
-# 6.3 州郡风物（每年，只给玩家）
-############################################################
-yearly_playable_pulse = { on_actions = { hd_hanfl_yearly_player } }
-
-hd_hanfl_yearly_player = {
-	trigger = {
-		is_ai = no
-		is_landed = yes
-		hd_yiguan_is_huaxia_trigger = yes
-	}
-	random_events = {
-		400 = 0
-		100 = hd_hanfl.2001
-		100 = hd_hanfl.2002
-		100 = hd_hanfl.2003
-		100 = hd_hanfl.2004
-		100 = hd_hanfl.2005
-		100 = hd_hanfl.2006
-		100 = hd_hanfl.2007
-		100 = hd_hanfl.2008
-		100 = hd_hanfl.2009
-		100 = hd_hanfl.2010
-		100 = hd_hanfl.2011
-		100 = hd_hanfl.2012
-	}
-}
-
-############################################################
 # D11 定德运
 ############################################################
 on_title_gain = { on_actions = { hd_hanfl_dewu_title_gain } }

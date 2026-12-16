@@ -1,0 +1,286 @@
+﻿# 西南风味第三期：西南三道的断与通（2026-12-15）
+# 状态只靠县修正：道梗 hd_xinan_daogeng_modifier（永久）；复通 hd_xinan_daofu_meng / lu / bing_modifier（20 / 5 / 10 年）。
+# 断、通都对该道全部关键县一起做，先撤掉对方修正，所以道梗与复通不会同时存在。
+# 复通修正到期只是失去加成，道仍是通的（没有道梗）。哪种方式通的，看县上是哪种复通修正。
+#
+# 再断只在三类事发生时判断（on_action 见 zz_hd_xinan_dao_on_actions.txt），不做逐月逐年扫描：
+#   (1) 关键县因战争易主（transfer_type 为 conquest 四种；继承、授予、改换封臣不算）：
+#       基础 40%；盟誓所通 20%；以兵护道 70%
+#   (2) 关键县所在的民变派系起事（peasant_war / populist_war 开战，关键县是派系成员县）：
+#       基础 40%；以兵护道 70%；盟誓所通、或受南方篇夷汉盟约保护的县不断
+#   (3) 南方篇毁盟（hd_nanfeng_meng_break_effect）：毁盟者领内有关键县的道立刻断
+# 博南道 69 年以前不存在：不设、不断、不出现在选项里。
+# 参数 DAO 取 lingguan / wuchi / bonan，WAY 取 meng / lu / bing。
+
+################ 关键县名单（与 zz_hd_xinan_dao_triggers.txt 的 any_county_trigger 同步）################
+
+hd_xinan_dao_lingguan_every_county_effect = {
+	title:c_uuii_p_3259 = { $EFFECT$ = yes } # 严道
+	title:c_uuii_p_3260 = { $EFFECT$ = yes } # 汉源（旄牛）
+	title:c_uuii_p_5377 = { $EFFECT$ = yes } # 邛都
+}
+
+hd_xinan_dao_wuchi_every_county_effect = {
+	title:c_uuii_p_3226 = { $EFFECT$ = yes } # 僰道
+	title:c_uuii_p_5354 = { $EFFECT$ = yes } # 南昌（朱提郡）
+	title:c_uuii_p_6486 = { $EFFECT$ = yes } # 味
+}
+
+hd_xinan_dao_bonan_every_county_effect = {
+	title:c_uuii_p_5333 = { $EFFECT$ = yes } # 楪榆
+	title:c_uuii_p_5336 = { $EFFECT$ = yes } # 邪龙
+	title:c_uuii_p_6162 = { $EFFECT$ = yes } # 比苏
+}
+
+################ 沿线部族首领收进临时列表 hd_xinan_dao_chiefs（与 triggers 的 any_chief_trigger 同步）################
+
+hd_xinan_dao_county_chief_to_list_effect = {
+	if = {
+		limit = {
+			holder ?= {
+				hd_xinan_dao_chief_trigger = yes
+				NOT = { is_in_list = hd_xinan_dao_chiefs }
+			}
+		}
+		holder = { add_to_temporary_list = hd_xinan_dao_chiefs }
+	}
+}
+
+hd_xinan_dao_lingguan_chiefs_effect = {
+	title:d_hanjia = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+	title:d_yuexi = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+}
+
+hd_xinan_dao_wuchi_chiefs_effect = {
+	title:d_qianwei = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+	title:d_zhuti = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+	title:d_jianning = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+}
+
+hd_xinan_dao_bonan_chiefs_effect = {
+	title:d_yongchang = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+	title:d_yunnan = { every_de_jure_county = { hd_xinan_dao_county_chief_to_list_effect = yes } }
+}
+
+################ 县作用域：断 / 通 ################
+
+hd_xinan_dao_county_clear_open_effect = {
+	if = { limit = { has_county_modifier = hd_xinan_daofu_meng_modifier } remove_county_modifier = hd_xinan_daofu_meng_modifier }
+	if = { limit = { has_county_modifier = hd_xinan_daofu_lu_modifier } remove_county_modifier = hd_xinan_daofu_lu_modifier }
+	if = { limit = { has_county_modifier = hd_xinan_daofu_bing_modifier } remove_county_modifier = hd_xinan_daofu_bing_modifier }
+}
+
+hd_xinan_dao_county_set_blocked_effect = {
+	hd_xinan_dao_county_clear_open_effect = yes
+	if = { limit = { has_county_modifier = hd_xinan_daogeng_modifier } remove_county_modifier = hd_xinan_daogeng_modifier }
+	add_county_modifier = hd_xinan_daogeng_modifier
+}
+
+hd_xinan_dao_county_open_meng_effect = {
+	if = { limit = { has_county_modifier = hd_xinan_daogeng_modifier } remove_county_modifier = hd_xinan_daogeng_modifier }
+	hd_xinan_dao_county_clear_open_effect = yes
+	add_county_modifier = {
+		modifier = hd_xinan_daofu_meng_modifier
+		years = 20
+	}
+}
+
+hd_xinan_dao_county_open_lu_effect = {
+	if = { limit = { has_county_modifier = hd_xinan_daogeng_modifier } remove_county_modifier = hd_xinan_daogeng_modifier }
+	hd_xinan_dao_county_clear_open_effect = yes
+	add_county_modifier = {
+		modifier = hd_xinan_daofu_lu_modifier
+		years = 5
+	}
+}
+
+# 以兵护道：我或封臣持有的关键县控制力上升
+hd_xinan_dao_county_open_bing_effect = {
+	if = { limit = { has_county_modifier = hd_xinan_daogeng_modifier } remove_county_modifier = hd_xinan_daogeng_modifier }
+	hd_xinan_dao_county_clear_open_effect = yes
+	add_county_modifier = {
+		modifier = hd_xinan_daofu_bing_modifier
+		years = 10
+	}
+	if = {
+		limit = { hd_xinan_dao_county_held_by_root_trigger = yes }
+		change_county_control = 20
+	}
+}
+
+# 收集要通知的玩家：关键县持有者及其最高领主。参数 LIST 为临时列表名（每道一个，免得同一次执行里两道互串）
+hd_xinan_dao_county_notify_to_list_effect = {
+	holder ?= {
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { is_in_list = $LIST$ }
+			}
+			add_to_temporary_list = $LIST$
+		}
+		top_liege ?= {
+			if = {
+				limit = {
+					is_ai = no
+					NOT = { is_in_list = $LIST$ }
+				}
+				add_to_temporary_list = $LIST$
+			}
+		}
+	}
+}
+
+hd_xinan_dao_county_notify_lingguan_effect = { hd_xinan_dao_county_notify_to_list_effect = { LIST = hd_xinan_dao_notify_lingguan } }
+hd_xinan_dao_county_notify_wuchi_effect = { hd_xinan_dao_county_notify_to_list_effect = { LIST = hd_xinan_dao_notify_wuchi } }
+hd_xinan_dao_county_notify_bonan_effect = { hd_xinan_dao_county_notify_to_list_effect = { LIST = hd_xinan_dao_notify_bonan } }
+
+################ 按道：断 / 通 ################
+
+# 设为道梗，不发通知（开局用）。已梗或该道尚未出现时什么也不做
+hd_xinan_dao_block_effect = {
+	if = {
+		limit = {
+			hd_xinan_dao_$DAO$_era_trigger = yes
+			NOT = { hd_xinan_dao_blocked_trigger = { DAO = $DAO$ } }
+		}
+		hd_xinan_dao_$DAO$_every_county_effect = { EFFECT = hd_xinan_dao_county_set_blocked_effect }
+	}
+}
+
+# 再断：设为道梗，并给持有关键县的玩家（及其最高领主）发一条消息。已梗时什么也不做，不重复通知
+hd_xinan_dao_break_effect = {
+	if = {
+		limit = {
+			hd_xinan_dao_$DAO$_era_trigger = yes
+			NOT = { hd_xinan_dao_blocked_trigger = { DAO = $DAO$ } }
+		}
+		hd_xinan_dao_$DAO$_every_county_effect = { EFFECT = hd_xinan_dao_county_notify_$DAO$_effect }
+		hd_xinan_dao_$DAO$_every_county_effect = { EFFECT = hd_xinan_dao_county_set_blocked_effect }
+		every_in_list = {
+			list = hd_xinan_dao_notify_$DAO$
+			send_interface_message = {
+				type = event_generic_bad
+				title = hd_xinan_dao_broken_$DAO$_msg
+				desc = hd_xinan_dao_broken_$DAO$_msg_desc
+			}
+		}
+	}
+}
+
+# 复通。Scope：复通者（root）
+hd_xinan_dao_open_effect = {
+	hd_xinan_dao_$DAO$_every_county_effect = { EFFECT = hd_xinan_dao_county_open_$WAY$_effect }
+}
+
+# 第二个事件按选中的道（scope:hd_xinan_dao）复通
+hd_xinan_dao_open_selected_effect = {
+	if = {
+		limit = { scope:hd_xinan_dao = flag:lingguan }
+		hd_xinan_dao_open_effect = { DAO = lingguan WAY = $WAY$ }
+	}
+	else_if = {
+		limit = { scope:hd_xinan_dao = flag:wuchi }
+		hd_xinan_dao_open_effect = { DAO = wuchi WAY = $WAY$ }
+	}
+	else = {
+		hd_xinan_dao_open_effect = { DAO = bonan WAY = $WAY$ }
+	}
+}
+
+# 以兵护道：沿线部族首领对我的好感下降。Scope：root
+hd_xinan_dao_bing_chiefs_opinion_effect = {
+	if = {
+		limit = { scope:hd_xinan_dao = flag:lingguan }
+		hd_xinan_dao_lingguan_chiefs_effect = yes
+	}
+	else_if = {
+		limit = { scope:hd_xinan_dao = flag:wuchi }
+		hd_xinan_dao_wuchi_chiefs_effect = yes
+	}
+	else = {
+		hd_xinan_dao_bonan_chiefs_effect = yes
+	}
+	every_in_list = {
+		list = hd_xinan_dao_chiefs
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
+}
+
+################ 再断的三个入口 ################
+
+# (1) 战争易主。Scope：县（易主的县）。只在它是某道关键县时判断
+hd_xinan_dao_conquest_check_effect = {
+	save_scope_as = hd_xinan_dao_county
+	if = {
+		limit = { hd_xinan_dao_$DAO$_any_county_trigger = { TRIGGER = hd_xinan_dao_county_is_saved_trigger } }
+		random = {
+			chance = 40
+			modifier = {
+				add = -20
+				has_county_modifier = hd_xinan_daofu_meng_modifier
+			}
+			modifier = {
+				add = 30
+				has_county_modifier = hd_xinan_daofu_bing_modifier
+			}
+			hd_xinan_dao_break_effect = { DAO = $DAO$ }
+		}
+	}
+}
+
+# (2) 当地起义。Scope：县（民变派系的成员县）
+hd_xinan_dao_revolt_check_effect = {
+	save_scope_as = hd_xinan_dao_county
+	if = {
+		limit = {
+			hd_xinan_dao_$DAO$_any_county_trigger = { TRIGGER = hd_xinan_dao_county_is_saved_trigger }
+			NOT = { hd_xinan_dao_county_revolt_protected_trigger = yes }
+		}
+		random = {
+			chance = 40
+			modifier = {
+				add = 30
+				has_county_modifier = hd_xinan_daofu_bing_modifier
+			}
+			hd_xinan_dao_break_effect = { DAO = $DAO$ }
+		}
+	}
+}
+
+# (3) 毁盟。Scope：毁盟者。由 hd_nanfeng_meng_break_effect 在确有盟约时调用
+hd_xinan_dao_meng_break_effect = {
+	save_scope_as = hd_xinan_dao_breaker
+	if = {
+		limit = { hd_xinan_dao_lingguan_any_county_trigger = { TRIGGER = hd_xinan_dao_county_in_breaker_realm_trigger } }
+		hd_xinan_dao_break_effect = { DAO = lingguan }
+	}
+	if = {
+		limit = { hd_xinan_dao_wuchi_any_county_trigger = { TRIGGER = hd_xinan_dao_county_in_breaker_realm_trigger } }
+		hd_xinan_dao_break_effect = { DAO = wuchi }
+	}
+	if = {
+		limit = { hd_xinan_dao_bonan_any_county_trigger = { TRIGGER = hd_xinan_dao_county_in_breaker_realm_trigger } }
+		hd_xinan_dao_break_effect = { DAO = bonan }
+	}
+}
+
+################ 开局 ################
+
+# 灵关道（旄牛道）在 160、190、218 三个剧本开局为道梗：“自旄牛绝道，已百余年”，张嶷与旄牛夷盟誓后才重开。
+# 其余剧本（22、89、253 及以后）三道都通，不设修正。
+hd_xinan_dao_game_start_effect = {
+	if = {
+		limit = {
+			OR = {
+				game_start_date = 160.1.26
+				game_start_date = 190.1.1
+				game_start_date = 218.1.1
+			}
+		}
+		hd_xinan_dao_block_effect = { DAO = lingguan }
+	}
+}

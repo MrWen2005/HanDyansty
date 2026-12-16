@@ -43,6 +43,13 @@ for line in lines:
         defs[m.group(1)] = m.group(3).strip()
 
 
+# 2026-12-15 boki：1.21.2 把次要资源小建筑产出翻倍（10/20/30 → 20/40/60），mod 不跟进，仍以 1.21.1.1 的原版值为底
+MINOR_1211 = {
+    **{"minor_%s_output_%d" % (g, i + 1): v for g in ("cattle", "ceramics", "cotton", "dyes", "fish", "flax", "fruit", "furs", "grain", "hemp", "honey", "horses", "incense", "ivory", "medicaments", "millet", "oil", "rice", "salt", "silk", "tea", "wine", "wood", "wool",) for i, v in enumerate((10, 20, 30))},
+}
+defs.update({k: str(v) for k, v in MINOR_1211.items() if k in defs})
+
+
 def resolve(name, seen=()):
     rhs = defs.get(name)
     if rhs is None or name in seen:
@@ -71,6 +78,10 @@ for line in lines:
         out.append(line)
         continue
     name, eq, rhs, tail = m.group(1), m.group(2), m.group(3).strip(), m.group(4) or ""
+    if name in MINOR_1211:
+        rhs = str(MINOR_1211[name])
+        if name not in used:
+            line = "%s%s%s #汉晋春秋：维持 1.21.1.1 产出，不跟进 1.21.2 翻倍%s" % (name, eq, rhs, cr)
     if name in used:
         orig = resolve(name)
         new = max(1, int(orig * FACTOR + 0.5)) if orig > 0 else orig

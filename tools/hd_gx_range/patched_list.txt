@@ -1,6 +1,6 @@
 ﻿# hd_gx_range 生成器输出清单（自动生成，勿手改）
-# 打补丁的互动定义 634 个，其中最终生效的 570 个
-# 从原版复制的新覆盖文件 32 份
+# 打补丁的互动定义 631 个，其中最终生效的 567 个
+# 从原版复制的新覆盖文件 30 份
 
 [新增原版覆盖]
 00_accolade_interactions.txt
@@ -15,11 +15,9 @@
 00_modifiy_vassal_contract.txt
 00_mongol_interactions.txt
 00_poetry_interactions.txt
-00_prison_interactions.txt
 00_religious_interactions.txt
 00_tradition_interactions.txt
 00_trait_interactions.txt
-00_tribal_interactions.txt
 00_witch_interactions.txt
 01_fp1_interactions.txt
 01_puppet_interactions.txt
@@ -465,9 +463,6 @@ WJ_peerage_interactions.txt	WJ_peer_grant_interaction	default	生效
 WJ_peerage_interactions.txt	WJ_peer_revoke_interaction	default	生效
 WJ_peerage_interactions.txt	WJ_royal_peer_grant_interaction	default	生效
 WJ_peerage_interactions.txt	WJ_royal_peer_revoke_interaction	default	生效
-WJ_real_fief_interactions.txt	WJ_fief_designate_duke_heir_interaction	default	生效
-WJ_real_fief_interactions.txt	WJ_fief_designate_king_heir_interaction	default	生效
-WJ_real_fief_interactions.txt	WJ_fief_dismiss_heir_interaction	default	生效
 WJ_tenure_interactions.txt	WJ_tenure_revoke_interaction	default	生效
 WJ_tianjia_royal_interactions.txt	CeLi_taizi_interaction	default	生效
 WJ_tianjia_royal_interactions.txt	FeiChu_taizi_interaction	default	生效
@@ -511,6 +506,7 @@ gdp_republic_interactions.txt	rescind_trade_monopoly_interaction	default	生效
 gdp_republic_interactions.txt	expel_rival_leagues_interaction	default	生效
 gdp_republic_interactions.txt	gdp_republic_request_patrician_support_interaction	default	生效
 gdp_republic_interactions.txt	gdp_invite_to_republic_interaction	default	生效
+gdp_republic_interactions.txt	break_trade_monopoly_interaction	trigger	生效
 hd_adv_interactions.txt	hd_adv_offer_laamp_invasion_sponsorship_interaction	yes	生效
 hd_adv_interactions.txt	hd_adv_challenge_for_dominance_interaction	default	生效
 hd_adv_interactions.txt	hd_adv_offer_contract	default	生效
@@ -524,7 +520,6 @@ hd_adv_kejiang_interactions.txt	hd_adv_call_kejiang_to_war_interaction	default	�
 hd_adv_kejiang_interactions.txt	hd_adv_gift_maa_interaction	default	生效
 hd_adv_kejiang_interactions.txt	hd_adv_request_kejiang_interaction	yes	生效
 hd_adv_scheme_interactions.txt	hd_adv_start_raid_camp_interaction	yes	生效
-hd_court_counter_interactions.txt	hd_court_suborn_interaction	default	生效
 hd_court_dudu_interactions.txt	hd_court_dudu_grant_claim_interaction	default	生效
 hd_court_privilege_interactions.txt	hd_court_grant_rank_interaction	default	生效
 hd_court_privilege_interactions.txt	hd_court_yaoling_interaction	default	生效

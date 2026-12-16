@@ -1,0 +1,32 @@
+﻿# 两淮风味：风物事件池（2026-12-15）
+# 共用低频入口下的无空项池，见 common/on_action/zz_hd_fengwu_shared_on_actions.txt：
+#   …… → hd_zhongyuan_fengwu_pool → 本池 → hd_qilu_fengwu_pool → hd_fengwu_repeat
+# 小区事件权重 200，全境事件 100；本池不另设 trigger、不另掷骰
+
+hd_lianghuai_fengwu_pool = {
+	random_events = {
+		100 = hd_lianghuai.1001 # 饮别下泣（全境）
+		200 = hd_lianghuai.1101 # 彭沛谯·沛宫旧曲
+		200 = hd_lianghuai.1102 # 彭沛谯·伊蒲之馔
+		200 = hd_lianghuai.1103 # 彭沛谯·大飨谯中
+		200 = hd_lianghuai.1104 # 彭沛谯·戏马登高
+		200 = hd_lianghuai.1201 # 淮泗广陵·漂母一饭
+		200 = hd_lianghuai.1202 # 淮泗广陵·圯上遗履
+		200 = hd_lianghuai.1203 # 淮泗广陵·江水之祠
+		200 = hd_lianghuai.1204 # 淮泗广陵·生鱼之脍
+		200 = hd_lianghuai.1205 # 淮泗广陵·流人托庇
+		200 = hd_lianghuai.1301 # 淮南·鸡犬升天
+		200 = hd_lianghuai.1302 # 淮南·辛壬癸甲
+		200 = hd_lianghuai.1303 # 淮南·亚父之井
+		200 = hd_lianghuai.1304 # 淮南·捧檄而喜
+		200 = hd_lianghuai.1305 # 淮南·庐江小吏
+		200 = hd_lianghuai.1306 # 淮南·留犊淮南
+		200 = hd_lianghuai.1307 # 淮南·苫蓑覆城
+		200 = hd_lianghuai.1308 # 淮南·山上草木
+		200 = hd_lianghuai.1309 # 淮南·壶飧豚髀
+		# 淮南、庐江、六安三郡由 hd_fengwu_draw_effect 直接从本池抽起，前面各池里对三郡开放的在此另行登记
+		200 = hd_nanfeng.1010 # 淮南·山神娶妇
+		100 = hd_xinan.2101 # 身毒商人（握有博南道者，不看首府）
+	}
+	fallback = hd_qilu_fengwu_pool
+}

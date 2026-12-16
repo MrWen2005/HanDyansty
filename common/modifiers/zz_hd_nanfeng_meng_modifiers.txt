@@ -1,0 +1,37 @@
+﻿# 南方风味第四期：夷汉盟誓（2026-12-15）
+# 盟约状态全从修正读：人物身上有 hd_nanfeng_meng_modifier 即在盟约期，十年到期自然失效；
+# 毁盟后人物带 hd_nanfeng_meng_broken_modifier 十年，期内不能重盟。
+
+# 人物：盟约在期
+hd_nanfeng_meng_modifier = {
+	icon = diplomacy_positive
+	monthly_prestige = 0.1
+}
+
+# 人物：背盟之名
+hd_nanfeng_meng_broken_modifier = {
+	icon = diplomacy_negative
+	monthly_prestige = -0.2
+	diplomacy = -1
+}
+
+# 县：盟誓（投石结草、赐锦与铁券）
+hd_nanfeng_meng_county_strong_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+	monthly_control_change_when_below_baseline_mult = 0.3
+}
+
+# 县：只立文书
+hd_nanfeng_meng_county_weak_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_mult = 0.1
+}
+
+# 县：盟约被毁
+hd_nanfeng_meng_broken_county_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -25
+	monthly_control_change_when_below_baseline_mult = -0.3
+}

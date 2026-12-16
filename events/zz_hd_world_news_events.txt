@@ -6,57 +6,7 @@
 # 当事双方不收（他们有自己的事件或战争通知）。
 
 # hd_world_news.0001（黄巾起事通报）2026-12-14 随 184 三路起事一并删除，160 剧本改用 hd_zj.0404。
-
-hd_world_news.0002 = {
-	type = character_event
-	title = hd_world_news.0002.t
-	desc = hd_world_news.0002.desc
-	theme = intrigue
-	left_portrait = { character = scope:hd_news_a }
-	right_portrait = {
-		character = scope:hd_news_b
-		animation = personality_rational
-		trigger = { NOT = { scope:hd_news_b = scope:hd_news_a } }
-	}
-	option = {
-		name = hd_world_news.a
-		ai_chance = { base = 100 }
-	}
-}
-
-hd_world_news.0003 = {
-	type = character_event
-	title = hd_world_news.0003.t
-	desc = hd_world_news.0003.desc
-	theme = war
-	left_portrait = { character = scope:hd_news_a animation = personality_bold }
-	right_portrait = {
-		character = scope:hd_news_b
-		animation = personality_coward
-		trigger = { NOT = { scope:hd_news_b = scope:hd_news_a } }
-	}
-	option = {
-		name = hd_world_news.a
-		ai_chance = { base = 100 }
-	}
-}
-
-hd_world_news.0004 = {
-	type = character_event
-	title = hd_world_news.0004.t
-	desc = hd_world_news.0004.desc
-	theme = intrigue
-	left_portrait = { character = scope:hd_news_a animation = personality_bold }
-	right_portrait = {
-		character = scope:hd_news_b
-		animation = personality_rational
-		trigger = { NOT = { scope:hd_news_b = scope:hd_news_a } }
-	}
-	option = {
-		name = hd_world_news.a
-		ai_chance = { base = 100 }
-	}
-}
+# hd_world_news.0002～0004（灵帝驾崩、董卓入雒、废立通报）2026-12-15 随宫变旧链一并删除。
 
 hd_world_news.0005 = {
 	type = character_event

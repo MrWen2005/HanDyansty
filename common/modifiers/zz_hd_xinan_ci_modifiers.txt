@@ -1,0 +1,19 @@
+﻿# 西南风味第四期：祠祀两处的县修正（2026-12-15）。量级同南方篇祠神三策（封神立庙 hd_nanfeng_ci_feng_modifier 民意 +10）。
+
+# 杜主封祀：农耕县发展略快（不限时，改听、改毁时撤去）
+hd_xinan_ci_duzhu_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+}
+
+# 毁杜主祠：春耕时乡人怨望（10 年，改封、改听时撤去）
+hd_xinan_ci_duzhu_hui_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+# 黑水神封祀：滇人县民意上升（不限时，改听、改毁时撤去）
+hd_xinan_ci_heishui_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}

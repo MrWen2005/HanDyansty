@@ -1,6 +1,6 @@
 ﻿# 汉代风味内容 6.3：州郡风物 12 则（只给玩家）（2026-10-25）。计划：/mnt/project-files/汉代风味内容/汉代风味内容_计划.md §4.10
-# 入口：yearly_playable_pulse 子 on_action hd_hanfl_yearly_player（400 = 0 空项）
-# 地区按首府的法理郡/州判断；每则一生一次（人物旗标 hd_hanfl_region_<编号>_seen，不限期）
+# 入口：2026-12-15 起并入各地风物共用入口 hd_fengwu_yearly_player（每年 5%，家族歇 3 年），按地区登记在南方、西南、东北、西北、中原、齐鲁各池
+# 地区按首府的法理郡/州判断；没见过的优先、都见过才重复，由共用入口的家族记录管；只给华夏文化的领主
 namespace = hd_hanfl
 
 # 火井煮盐（蜀郡）
@@ -12,10 +12,11 @@ hd_hanfl.2001 = {
 	override_background = { reference = tgp_farm_asia }
 	left_portrait = { character = root animation = admiration }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2001_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2001 }
+		hd_yiguan_is_huaxia_trigger = yes
 		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shujun }
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2001_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2001 } }
 
 	option = {
 		name = hd_hanfl.2001.a
@@ -49,10 +50,11 @@ hd_hanfl.2002 = {
 	override_background = { reference = tgp_market_asia }
 	left_portrait = { character = root animation = happiness }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2002_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2002 }
+		hd_yiguan_is_huaxia_trigger = yes
 		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shujun }
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2002_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2002 } }
 
 	option = {
 		name = hd_hanfl.2002.a
@@ -86,10 +88,11 @@ hd_hanfl.2003 = {
 	override_background = { reference = tgp_village_sea }
 	left_portrait = { character = root animation = thinking }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2003_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2003 }
+		hd_yiguan_is_huaxia_trigger = yes
 		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_nanyang }
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2003_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2003 } }
 
 	option = {
 		name = hd_hanfl.2003.a
@@ -123,13 +126,14 @@ hd_hanfl.2004 = {
 	override_background = { reference = tgp_rice_fields }
 	left_portrait = { character = root animation = disapproval }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2004_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2004 }
+		hd_yiguan_is_huaxia_trigger = yes
 		OR = {
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jingzhao }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fengyi }
 		}
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2004_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2004 } }
 
 	option = {
 		name = hd_hanfl.2004.a
@@ -166,14 +170,15 @@ hd_hanfl.2005 = {
 	override_background = { reference = mpo_steppe_evening }
 	left_portrait = { character = root animation = worry }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2005_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2005 }
+		hd_yiguan_is_huaxia_trigger = yes
 		OR = {
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xihai }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhangye }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wuwei_liangzhou }
 		}
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2005_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2005 } }
 
 	option = {
 		name = hd_hanfl.2005.a
@@ -205,13 +210,14 @@ hd_hanfl.2006 = {
 	override_background = { reference = tgp_crossroad_inn_asia }
 	left_portrait = { character = root animation = personality_honorable }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2006_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2006 }
+		hd_yiguan_is_huaxia_trigger = yes
 		OR = {
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunhuang_hexi }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dunhuang }
 		}
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2006_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2006 } }
 
 	option = {
 		name = hd_hanfl.2006.a
@@ -244,10 +250,11 @@ hd_hanfl.2007 = {
 	override_background = { reference = tgp_market_asia }
 	left_portrait = { character = root animation = thinking }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2007_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2007 }
+		hd_yiguan_is_huaxia_trigger = yes
 		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shanggu }
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2007_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2007 } }
 
 	option = {
 		name = hd_hanfl.2007.a
@@ -283,10 +290,11 @@ hd_hanfl.2008 = {
 	override_background = { reference = army_camp }
 	left_portrait = { character = root animation = thinking }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2008_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2008 }
+		hd_yiguan_is_huaxia_trigger = yes
 		hd_hanfl_capital_in_kingdom_trigger = { KINGDOM = k_uuii_liangzhou }
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2008_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2008 } }
 
 	option = {
 		name = hd_hanfl.2008.a
@@ -328,10 +336,11 @@ hd_hanfl.2009 = {
 	override_background = { reference = tgp_study_asia }
 	left_portrait = { character = root animation = admiration }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2009_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2009 }
+		hd_yiguan_is_huaxia_trigger = yes
 		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yinchuan }
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2009_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2009 } }
 
 	option = {
 		name = hd_hanfl.2009.a
@@ -363,13 +372,14 @@ hd_hanfl.2010 = {
 	override_background = { reference = tgp_examination_room }
 	left_portrait = { character = root animation = thinking }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2010_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2010 }
+		hd_yiguan_is_huaxia_trigger = yes
 		OR = {
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_henan }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_luoyang }
 		}
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2010_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2010 } }
 
 	option = {
 		name = hd_hanfl.2010.a
@@ -401,13 +411,14 @@ hd_hanfl.2011 = {
 	override_background = { reference = tgp_docks_asia }
 	left_portrait = { character = root animation = thinking }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2011_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2011 }
+		hd_yiguan_is_huaxia_trigger = yes
 		OR = {
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_langya }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_qiguo }
 		}
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2011_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2011 } }
 
 	option = {
 		name = hd_hanfl.2011.a
@@ -453,13 +464,14 @@ hd_hanfl.2012 = {
 	override_background = { reference = wilderness_mountains }
 	left_portrait = { character = root animation = worry }
 	trigger = {
-		NOT = { has_character_flag = hd_hanfl_region_2012_seen }
+		hd_fengwu_unseen_trigger = { ID = hd_hanfl_2012 }
+		hd_yiguan_is_huaxia_trigger = yes
 		OR = {
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_kuaiji }
 			hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_danyang }
 		}
 	}
-	immediate = { add_character_flag = hd_hanfl_region_2012_seen }
+	immediate = { hd_fengwu_mark_effect = { ID = hd_hanfl_2012 } }
 
 	option = {
 		name = hd_hanfl.2012.a

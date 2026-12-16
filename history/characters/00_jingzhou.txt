@@ -396,6 +396,7 @@ huang_qiong={#黄琼字世英 司空(151)司徒(153)太尉(159)司空（161）
 	86.1.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	164.1.1={
 		death=yes
 	}
@@ -2365,6 +2366,7 @@ xingye_deng_036={#邓万世 河南尹
 	110.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	165.7.1={
 		death = { death_reason = death_execution } #及后废，万世下狱死
 	}
@@ -4042,7 +4044,7 @@ anzhong_liu_011 = { #刘逸字大过 司空
 	dynasty_house = anzhong_liu #南阳安众刘氏
 	name = "Yi_9038"
 	trait = historical_character
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	father = anzhong_liu_010
 	#birth and death dates unknown
@@ -4054,11 +4056,12 @@ anzhong_liu_012 = { #刘弘字子高 光禄勋 司空
 	dynasty_house = anzhong_liu #南阳安众刘氏
 	name = "Hong_5F18"
 	trait = historical_character
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	father = anzhong_liu_011
 	#birth and death dates unknown
 	137.1.1 = { birth = yes }
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	195.1.1 = { death = yes }
 }
 anzhong_liu_013 = { #刘礼
@@ -4083,6 +4086,7 @@ hd_22_liu_long = { #刘隆字元伯 骠骑将军，行大司马事 慎靖侯
 	father = anzhong_liu_013
 	#birth date unknown
 	1.1.1 = { birth = yes }
+	22.11.13 = { employer = liu_yan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	57.1.1 = { death = yes }#中元二年，卒
 }
 #子安嗣
@@ -4101,11 +4105,12 @@ anzhong_liu_015 = {#刘某
 	dynasty_house = anzhong_liu #南阳安众刘氏
 	name = "Bo_6CE2" #随机
 	trait = historical_character
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	father = anzhong_liu_011
 	#birth and death dates unknown
 	157.1.1 = { birth = yes }
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	199.1.1 = { death = yes }
 }
 #廙兄望之
@@ -4759,6 +4764,7 @@ xi_pi_luo = {
 	534.1.1 = {
 		birth = yes
 	}
+	580.6.23 = { employer = xifang_yuchi_031 }	# 原 hd_580_courtier_effect 开局入廷，搬入 history
 	580.10.1 = {
 		death = yes
 	}
@@ -5429,6 +5435,7 @@ zong_yu = {#宗预
 	182.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.7.1={
 		death=yes #咸熙元年春，化、预俱内徙洛阳，道病卒。
 	}
@@ -5712,7 +5719,7 @@ nanyang_zong_004 = {#宗炳，字少文
 	name = "Bing_70B3"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_002
 	#mother = 南阳师氏
 	#spouse = 襄阳罗氏
@@ -5729,7 +5736,7 @@ nanyang_zong_005 = {#宗朔，南谯王义宣车骑参军
 	name = "Shuo_6714"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_004
 	#mother = 襄阳罗氏
     sexuality = sexuality_heterosexual
@@ -5745,7 +5752,7 @@ nanyang_zong_006 = { #宗绮，江夏王义恭司空主簿
 	name = "Qi_7DBA"
 	trait = historical_character
 	culture = han
-	rite = dhyana
+	rite = mahayana
 	father = nanyang_zong_004
 	sexuality = sexuality_heterosexual
 	400.1.1 = {
@@ -5760,7 +5767,7 @@ nanyang_zong_007 = {#宗昭，郢州治中
 	name = "Zhao_662D"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_004
 	#mother = 襄阳罗氏
     sexuality = sexuality_heterosexual
@@ -5776,7 +5783,7 @@ nanyang_zong_008 = {#宗说，正员郎
 	name = "Shuo_8AAA"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_004
 	#mother = 襄阳罗氏
     sexuality = sexuality_heterosexual
@@ -5869,7 +5876,7 @@ nanyang_zong_014 = {#宗繁，西中郎谘议参军
 	name = "Fan_7E41"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_004
     sexuality = sexuality_heterosexual
 	419.1.1 = { 
@@ -5884,7 +5891,7 @@ nanyang_zong_015 = {#宗夬，字明扬 五兵尚书（503）
 	name = "Guai_592C"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_014
     sexuality = sexuality_heterosexual
 	456.1.1 = { 
@@ -5899,7 +5906,7 @@ nanyang_zong_016 = {#宗岳
 	name = "Yue_5CB3"
 	trait = historical_character
     culture = han
-    rite = dhyana
+    rite = mahayana
 	father = nanyang_zong_007
     sexuality = sexuality_heterosexual
 	460.1.1 = { 

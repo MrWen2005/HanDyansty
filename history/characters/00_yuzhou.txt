@@ -3755,6 +3755,7 @@ runan_yuan_an = {#袁安字邵公 司徒
 	20.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	92.4.9={
 		death=yes #四年春，薨
 	}
@@ -4108,7 +4109,6 @@ yuan_yin={#袁胤
 }
 ##### 【袁术】
 yuan_shu = {
-	trait = WJ_mr_zhonglang_huben
 	name = uuii_book_yuan_shu_name #术
 	dna = hand_yuan_shu_dna
 	portrait_override = {
@@ -4136,6 +4136,7 @@ yuan_shu = {
 	155.7.1 = {
 		birth = yes
 	}
+	184.1.1 = { trait = WJ_mr_zhonglang_huben }	# 中平元年（184）拜；原为无日期特质、160 开局由 hd_160_strip_rank_effect 去掉，改按日期写
 	199.7.1 = {
 		death = yes
 	}
@@ -5746,7 +5747,7 @@ yingchuan_tang_001 = { #唐贲 御史
 	dynasty_house=yingchuan_tang #颍川唐氏
 	name = "Ben_8CC1"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture="yuzhou"
 	#birth and death dates unknown
 	80.1.1 = { birth = yes }
@@ -5757,7 +5758,7 @@ yingchuan_tang_002 = { #唐珍 司空
 	dynasty_house = yingchuan_tang #颍川唐氏
 	name = Zhen_73CD
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture = yuzhou
 	father = yingchuan_tang_001
 	117.1.1 = { birth = yes }
@@ -5767,12 +5768,13 @@ yingchuan_tang_003 = { #唐衡 中常侍
 	dynasty_house=yingchuan_tang #颍川唐氏
 	name = "Heng_8861"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture="yuzhou"
 	father = yingchuan_tang_001
 	trait = eunuch_1
 	#birth date unknown
 	116.1.1 = { birth = yes }
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	164.1.1 = { death = yes }
 }
 yingchuan_tang_004 = { #唐氏
@@ -5804,11 +5806,12 @@ yingchuan_tang_006 = { #唐瑁 会稽太守
 	dynasty_house=yingchuan_tang #颍川唐氏
 	name = "Mao_7441"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture="yuzhou"
 	father = yingchuan_tang_002
 	#birth and death dates unknown
 	135.1.1 = { birth = yes }
+	190.1.1 = { rite = shangqing }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	199.1.1 = { death = yes }
 }
 yingchuan_tang_007 = { #唐姬 汉少帝皇后 弘农王妃
@@ -5832,11 +5835,12 @@ yingchuan_tang_008 = { #唐翔 丹杨太守
 	dynasty_house=yingchuan_tang #颍川唐氏
 	name = "Xiang_7FD4"
 	trait = historical_character
-	rite = shangqing
+	rite = jingxue
 	culture="yuzhou"
 	father = yingchuan_tang_006
 	#birth and death dates unknown
 	157.1.1 = { birth = yes }
+	190.1.1 = { rite = shangqing }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	206.1.1 = { death = yes }
 }
 
@@ -7960,6 +7964,7 @@ yingchuan_zhong_022 = { #钟毓字稚叔 尚书（255）青州刺史（259）都
 	194.1.1 = {
 		birth = yes
 	}
+	253.3.1 = { employer = cao_fang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	263.1.1 = {
 		death = yes #景元四年薨
 	}
@@ -8008,6 +8013,8 @@ yingchuan_zhong_024 = { #钟会字士秀 司徒
 	225.1.1 = {
 		birth = yes
 	}
+	253.3.1 = { employer = si_ma_shi }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	264.3.3 = {
 		death = { death_reason = death_execution killer = anding_hu_018 } #众既格斩维，争赴杀会。会时年四十，将士死者数百人。
 	}
@@ -8201,6 +8208,7 @@ yingchuan_li_006 = {#李膺字元礼 太尉
         birth = yes
     }
 	136.1.1 = { add_spouse = longkang_huan_085 }
+    160.1.26 = { employer = liu_zhi }	# 原 hd_160_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
     169.1.1 = {
         death = { death_reason = death_execution } #乃诣诏狱。考死
     }
@@ -11451,6 +11459,7 @@ chen_fan_2 = { #陈蕃，字仲举 太尉、太傅
 	90.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_ministers_effect 授官前入廷，搬入 history（授官仍在开局脚本）
 	168.7.1={
 		death= { death_reason = death_execution }#黄门从官驺驺，蹋踧蕃曰：“死老魅！复能损我曹员数，夺我曹禀假不？”即日害之。徙其家属于比景，宗族、门生、故吏皆斥免禁锢。
 	}
@@ -12284,6 +12293,7 @@ xia_hou_ba={#夏侯霸
 	184.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = jiang_wei }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	262.7.1={
 		death=yes
 	}
@@ -12392,6 +12402,7 @@ xia_hou_xuan={#夏侯玄字泰初
 	209.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = cao_fang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	254.2.27={
 		death = { death_reason = death_execution }#丰子韬，以尚主，赐死狱中
 	}

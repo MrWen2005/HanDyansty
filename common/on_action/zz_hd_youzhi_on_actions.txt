@@ -1,0 +1,59 @@
+﻿# 有志冒险者（hd_youzhi，2026-12-15 boki）：每年从 AI 冒险者中选少数人加强，助其夺地崛起。不做必胜保障。
+# 只追加，不占用原版钩子的 effect。效果见 zz_hd_youzhi_effects.txt，条件见 zz_hd_youzhi_triggers.txt，数值见 zz_hd_youzhi_values.txt。
+# 起兵门槛与目标放宽：common/story_cycles/ep3_story_cycle_adventurer_ai_contract.txt、common/scripted_triggers/07_ep3_triggers.txt（均标 # HD）。
+# 诊断：game.log 搜 "hd_youzhi:"。
+yearly_global_pulse = { on_actions = { hd_youzhi_yearly } }
+on_government_change = { on_actions = { hd_youzhi_on_government_change } }
+on_title_gain = { on_actions = { hd_youzhi_on_title_gain } }
+
+# 每年选人。无作用域。
+hd_youzhi_yearly = {
+	trigger = {
+		has_global_variable = game_has_started
+	}
+	effect = {
+		hd_youzhi_pick_effect = yes
+		if = {	# 群雄割据每年至多补 2 人
+			limit = { hd_cycle_phase_is_struggle_trigger = yes }
+			hd_youzhi_pick_effect = yes
+		}
+	}
+}
+
+# 冒险者政体换成别的政体。ROOT = 角色；scope:old_government = 原政体。
+hd_youzhi_on_government_change = {
+	trigger = {
+		is_alive = yes
+		is_ai = yes
+		has_character_flag = hd_youzhi
+		scope:old_government = { government_type_has_flag = government_is_landless_adventurer }
+	}
+	effect = { hd_youzhi_queue_effect = yes }
+}
+
+# 兜底：拿到有地头衔时仍是冒险者政体（脚本授地不一定换政体）。ROOT = 新持有人；scope:title = 头衔。
+hd_youzhi_on_title_gain = {
+	trigger = {
+		is_alive = yes
+		is_ai = yes
+		has_character_flag = hd_youzhi
+		government_has_flag = government_is_landless_adventurer
+		scope:title = { is_landless_type_title = no }
+	}
+	effect = { hd_youzhi_queue_effect = yes }
+}
+
+# 延后 2 天执行（冒险旧部改编 hd_lmc 在第 1 天）。ROOT = 角色。
+hd_youzhi_land = {
+	trigger = {
+		is_alive = yes
+		has_character_flag = hd_youzhi_pending
+	}
+	effect = {
+		remove_character_flag = hd_youzhi_pending
+		if = {
+			limit = { has_character_flag = hd_youzhi }
+			hd_youzhi_land_effect = yes
+		}
+	}
+}

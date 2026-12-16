@@ -1,0 +1,235 @@
+﻿# 世族认定的年度计算与宗族修正「四世三公」（2026-12-15）。认定本身见 hd_party_identity_triggers.txt 的 hd_party_is_shizu_trigger
+# 记在家族上的两个标记：
+#   hd_shizu_lineage = 三代以内有人为卿为公，或至少三人贤望到州
+#   hd_shizu_top20 = 家族势力在同一最高领主治下的世族头衔家族里排前二十
+# 存标记而不实时判的理由：前者要把十个官署的历任持有者和几代族人逐一查过，后者要给全国世族头衔排序，
+# 而归组触发器对每个角色都会求值。每年由 hd_shizu_refresh_effect 全部重写，族长换人时单家重算前者。
+
+############################################################
+# 年度刷新（任意作用域）。开局、开局第 6 天、每年朋党结算前各调一次
+############################################################
+hd_shizu_refresh_effect = {
+	# 1. 在世者：族长清掉自家旧标记；贤望到州者的家族列为待判
+	every_living_character = {
+		limit = { exists = house }
+		if = {
+			limit = {
+				is_house_head = yes
+				house = {
+					OR = {
+						has_variable = hd_shizu_lineage
+						has_variable = hd_shizu_top20
+					}
+				}
+			}
+			house = {
+				remove_variable = hd_shizu_lineage
+				remove_variable = hd_shizu_top20
+			}
+		}
+		if = {
+			limit = { merit_level >= 5 }
+			house = { add_to_list = hd_shizu_houses }
+		}
+	}
+	# 2. 公卿历任者的家族也列为待判
+	hd_shizu_gather_officials_effect = yes
+	every_in_list = {
+		list = hd_shizu_qing
+		house ?= { add_to_list = hd_shizu_houses }
+	}
+	every_in_list = {
+		list = hd_shizu_houses
+		hd_shizu_judge_house_effect = yes
+	}
+	# 3. 各政权的世族头衔家族按家族势力取前二十
+	every_independent_ruler = {
+		limit = { hd_party_capital_in_china_trigger = yes }
+		ordered_noble_family = {
+			limit = {
+				holder ?= { is_house_head = yes }
+			}
+			order_by = {
+				value = 0
+				add = holder.house.house_power_score
+			}
+			max = 20
+			check_range_bounds = no
+			holder.house = { set_variable = hd_shizu_top20 }
+		}
+	}
+}
+
+# 把公卿官署的现任与历任持有者收进列表：hd_shizu_gong = 公；hd_shizu_qing = 卿，公也算在内
+hd_shizu_gather_officials_effect = {
+	hd_shizu_gather_gong_office_effect = { TITLE = e_WJ_minister_cheng_xiang }	# 丞相府（相国同一头衔）
+	hd_shizu_gather_gong_office_effect = { TITLE = e_minister_chancellor }		# 司徒府
+	hd_shizu_gather_gong_office_effect = { TITLE = e_minister_of_war }			# 太尉府
+	hd_shizu_gather_gong_office_effect = { TITLE = e_minister_censor }			# 司空府
+	hd_shizu_gather_gong_office_effect = { TITLE = e_minister_grand_marshal }	# 大将军府
+	hd_shizu_gather_office_effect = { TITLE = e_minister_of_rites LIST = hd_shizu_qing }		# 太常寺
+	hd_shizu_gather_office_effect = { TITLE = e_minister_of_revenue LIST = hd_shizu_qing }		# 大司农寺
+	hd_shizu_gather_office_effect = { TITLE = e_minister_of_justice LIST = hd_shizu_qing }		# 廷尉寺
+	hd_shizu_gather_office_effect = { TITLE = e_minister_of_works LIST = hd_shizu_qing }		# 太仆寺
+	hd_shizu_gather_office_effect = { TITLE = e_minister_of_personnel LIST = hd_shizu_qing }	# 尚书台
+}
+
+hd_shizu_gather_gong_office_effect = {
+	hd_shizu_gather_office_effect = { TITLE = $TITLE$ LIST = hd_shizu_gong }
+	hd_shizu_gather_office_effect = { TITLE = $TITLE$ LIST = hd_shizu_qing }
+}
+
+hd_shizu_gather_office_effect = {
+	title:$TITLE$ = {
+		holder ?= { add_to_list = $LIST$ }
+		every_past_holder = { add_to_list = $LIST$ }
+	}
+}
+
+############################################################
+# 单家判定（Scope：家族）。须先调 hd_shizu_gather_officials_effect
+# 族长为第一代，父辈、祖辈、曾祖辈为二、三、四代；旁支同辈都算，只算本家族的人，死活不论
+############################################################
+hd_shizu_judge_house_effect = {
+	save_scope_as = hd_shizu_house
+	set_local_variable = { name = hd_shizu_gong_count value = 0 }	# 四代以内为公者
+	set_local_variable = { name = hd_shizu_qing_count value = 0 }	# 三代以内为卿为公者
+	set_local_variable = { name = hd_shizu_zhou_count value = 0 }	# 三代以内贤望到州者
+	# 从族长往上找到本家族最早的一代（至多曾祖），再从那一代的兄弟姐妹往下数
+	house_head ?= {
+		if = {
+			limit = { hd_shizu_has_house_parent_trigger = yes }
+			random_parent = {
+				even_if_dead = yes
+				limit = { hd_shizu_lineal_parent_trigger = yes }
+				if = {
+					limit = { hd_shizu_has_house_parent_trigger = yes }
+					random_parent = {
+						even_if_dead = yes
+						limit = { hd_shizu_lineal_parent_trigger = yes }
+						if = {
+							limit = { hd_shizu_has_house_parent_trigger = yes }
+							random_parent = {
+								even_if_dead = yes
+								limit = { hd_shizu_lineal_parent_trigger = yes }
+								hd_shizu_count_siblings_effect = { GEN = 4 }
+							}
+						}
+						else = { hd_shizu_count_siblings_effect = { GEN = 3 } }
+					}
+				}
+				else = { hd_shizu_count_siblings_effect = { GEN = 2 } }
+			}
+		}
+		else = { hd_shizu_count_siblings_effect = { GEN = 1 } }
+	}
+	if = {
+		limit = {
+			OR = {
+				local_var:hd_shizu_qing_count >= 1
+				local_var:hd_shizu_zhou_count >= 3
+			}
+		}
+		set_variable = hd_shizu_lineage
+	}
+	else = { remove_variable = hd_shizu_lineage }
+	if = {
+		limit = { local_var:hd_shizu_gong_count >= 3 }
+		house_dynasty = { hd_shizu_grant_sishi_sangong_effect = yes }
+	}
+}
+
+# Scope：character。$GEN$ = 本人的代数。数本人与其兄弟姐妹，各自连同后代
+hd_shizu_count_siblings_effect = {
+	hd_shizu_count_gen_$GEN$_effect = yes
+	every_sibling = {
+		even_if_dead = yes
+		limit = { house ?= scope:hd_shizu_house }
+		hd_shizu_count_gen_$GEN$_effect = yes
+	}
+}
+
+hd_shizu_count_gen_4_effect = {
+	if = {
+		limit = { hd_shizu_is_gong_trigger = yes }
+		change_local_variable = { name = hd_shizu_gong_count add = 1 }
+	}
+	hd_shizu_count_children_effect = { GEN = 3 }
+}
+hd_shizu_count_gen_3_effect = {
+	hd_shizu_count_person_effect = yes
+	hd_shizu_count_children_effect = { GEN = 2 }
+}
+hd_shizu_count_gen_2_effect = {
+	hd_shizu_count_person_effect = yes
+	hd_shizu_count_children_effect = { GEN = 1 }
+}
+hd_shizu_count_gen_1_effect = {
+	hd_shizu_count_person_effect = yes
+}
+
+hd_shizu_count_children_effect = {
+	every_child = {
+		even_if_dead = yes
+		limit = {
+			house ?= scope:hd_shizu_house
+			# 父母同家族时只随父亲数一次
+			OR = {
+				prev = { is_male = yes }
+				NOT = { father ?= { house ?= scope:hd_shizu_house } }
+			}
+		}
+		hd_shizu_count_gen_$GEN$_effect = yes
+	}
+}
+
+# Scope：character（三代以内）
+hd_shizu_count_person_effect = {
+	if = {
+		limit = { hd_shizu_is_gong_trigger = yes }
+		change_local_variable = { name = hd_shizu_gong_count add = 1 }
+	}
+	if = {
+		limit = { hd_shizu_is_qing_trigger = yes }
+		change_local_variable = { name = hd_shizu_qing_count add = 1 }
+	}
+	if = {
+		limit = {
+			is_alive = yes
+			merit_level >= 5
+		}
+		change_local_variable = { name = hd_shizu_zhou_count add = 1 }
+	}
+}
+
+############################################################
+# 四世三公（Scope：宗族）。授予 60 年；在身时不刷新，到期后由下一次年度判定重新给
+############################################################
+hd_shizu_grant_sishi_sangong_effect = {
+	if = {
+		limit = {
+			NOT = { has_dynasty_modifier = hd_shizu_sishi_sangong_modifier }
+		}
+		save_scope_as = hd_shizu_dynasty
+		add_dynasty_modifier = {
+			modifier = hd_shizu_sishi_sangong_modifier
+			years = 60
+		}
+		every_player = {
+			limit = { dynasty ?= scope:hd_shizu_dynasty }
+			send_interface_message = {
+				type = event_generic_good_with_text
+				title = hd_shizu_sishi_sangong_message_title
+				desc = hd_shizu_sishi_sangong_message_desc
+				show_as_tooltip = {
+					scope:hd_shizu_dynasty = {
+						add_dynasty_modifier = {
+							modifier = hd_shizu_sishi_sangong_modifier
+							years = 60
+						}
+					}
+				}
+			}
+		}
+	}
+}

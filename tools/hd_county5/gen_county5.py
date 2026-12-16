@@ -5,6 +5,8 @@
 导致前几年很卡（190 开局县本就分散，所以不卡）。见 docs/开局县持有上限5_生成报告.md。
 
 用法：python -I tools/hd_county5/gen_county5.py [mod 根目录] [--check]
+注意（2026-12-15）：头衔历史已在生成后多次手改，现在重跑分出的县令与现文件不同（试跑：人物文件 12175 行差异、头衔文件约 956 行），
+  须照 2026-11-30 的做法用 HD_COUNTY5_OUT 输出到别处比对后定点并回；写完人物文件会自动套用 tools/hd_history_overlay 的手工改动覆盖表。
 输出：
   history/titles/zzzzz_hd_county5_titles.txt        各剧本开局日条目 + 开局次日撤销条目
   history/characters/zz_hd_county5_fill_characters.txt  虚构县令（hd_fill_c5_<剧本>_ 前缀；hbirth 生成器已排除 hd_fill_）
@@ -527,5 +529,9 @@ if CHECK_ONLY:
 _OD = os.environ.get('HD_COUNTY5_OUT')
 open((_OD or ROOT + '/history/titles') + '/' + OUT_TITLES, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines) + '\n')
 open((_OD or ROOT + '/history/characters') + '/' + OUT_CHARS, 'w', encoding='utf-8', newline='\n').write('\n'.join(clines))
+# 2026-12-15：套回手工改动覆盖表（开局脚本搬入 history 的文化、礼制、雇主、卒日等），见 tools/hd_history_overlay
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'hd_history_overlay'))
+import history_overlay
+history_overlay.apply_file((_OD or ROOT + '/history/characters') + '/' + OUT_CHARS, 'history/characters/' + OUT_CHARS)
 open((_OD or ROOT + '/docs') + '/开局县持有上限5_生成报告.md', 'w', encoding='utf-8', newline='\n').write('\n'.join(rep) + '\n')
 print('written')

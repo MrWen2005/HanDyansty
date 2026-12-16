@@ -3820,7 +3820,6 @@ scripted_effect versus_next_pair_summary_effect = {
 		}
 	}
 }
-
 scripted_effect versus_last_pair_summary_effect = {
 	if = {
 		limit = {
@@ -3845,7 +3844,7 @@ scripted_effect versus_last_pair_summary_effect = {
 	}
 	if = {
 		limit = {
-			versus_show_pair_trigger = { NUM = 3 TIME = next }
+			versus_show_pair_trigger = { NUM = 3 TIME = last }
 			versus_show_pair_existing_trigger = { NUM = 3 COMPARE = 1 TIME = last }
 			versus_show_pair_existing_trigger = { NUM = 3 COMPARE = 2 TIME = last }
 		}
@@ -3857,7 +3856,7 @@ scripted_effect versus_last_pair_summary_effect = {
 	}
 	if = {
 		limit = {
-			versus_show_pair_trigger = { NUM = 4 TIME = next }
+			versus_show_pair_trigger = { NUM = 4 TIME = last }
 			versus_show_pair_existing_trigger = { NUM = 4 COMPARE = 1 TIME = last }
 			versus_show_pair_existing_trigger = { NUM = 4 COMPARE = 2 TIME = last }
 			versus_show_pair_existing_trigger = { NUM = 4 COMPARE = 3 TIME = last }
@@ -3870,11 +3869,11 @@ scripted_effect versus_last_pair_summary_effect = {
 	}
 	if = {
 		limit = {
-			versus_show_pair_trigger = { NUM = 5 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 1 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 2 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 3 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 4 TIME = next }	
+			versus_show_pair_trigger = { NUM = 5 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 1 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 2 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 3 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 5 COMPARE = 4 TIME = last }	
 		}
 		custom_description = {
 			text = tournament_contest_round_tt
@@ -3884,12 +3883,12 @@ scripted_effect versus_last_pair_summary_effect = {
 	}
 	if = {
 		limit = {
-			versus_show_pair_trigger = { NUM = 6 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 1 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 2 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 3 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 4 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 5 TIME = next }
+			versus_show_pair_trigger = { NUM = 6 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 1 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 2 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 3 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 4 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 6 COMPARE = 5 TIME = last }
 		}
 		custom_description = {
 			text = tournament_contest_round_tt
@@ -3899,13 +3898,13 @@ scripted_effect versus_last_pair_summary_effect = {
 	}
 	if = {
 		limit = {
-			versus_show_pair_trigger = { NUM = 7 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 1 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 2 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 3 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 4 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 5 TIME = next }
-			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 6 TIME = next }
+			versus_show_pair_trigger = { NUM = 7 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 1 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 2 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 3 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 4 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 5 TIME = last }
+			versus_show_pair_existing_trigger = { NUM = 7 COMPARE = 6 TIME = last }
 		}
 		custom_description = {
 			text = tournament_contest_round_tt

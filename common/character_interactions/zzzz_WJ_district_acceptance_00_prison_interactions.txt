@@ -2527,8 +2527,8 @@ release_from_prison_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		trigger_if = { limit = { WJ_prison_needs_vote = { ORDER = 5 } } scope:recipient = { WJ_prison_unreserved = yes } }
 		hd_gx_range_valid_trigger = { ACTOR = scope:actor RECIPIENT = scope:recipient } # hd_gx_range
+		trigger_if = { limit = { WJ_prison_needs_vote = { ORDER = 5 } } scope:recipient = { WJ_prison_unreserved = yes } }
 		scope:recipient = {
 			custom_description = {
 				text = "currently_being_tortured"

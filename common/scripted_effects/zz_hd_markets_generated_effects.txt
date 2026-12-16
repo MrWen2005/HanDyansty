@@ -19,7 +19,7 @@
 #   HD_MARKETS MERGE done / HD_MARKETS RESTORE done；开关关闭时 HD_MARKETS MERGE disabled。
 #   期望：merge_after market_exists=no dejure=hub；restore_before market_exists=yes merged=yes dejure=hub；
 #         restore_after 与 day5 merged=yes dejure=real。
-# 样本县挑法见 tools/hd_markets/gen_markets.py 的 pick_samples。本次样本：关中 陈仓（c_uuii_p_1507，扶风郡治所，市场首府县 长安）；雁门 高柳（c_uuii_p_1314，代郡治所，市场首府县 阴馆）；牂牁 夜郎（c_uuii_p_6402，夜郎郡治所，市场首府县 毋敛）
+# 样本县挑法见 tools/hd_markets/gen_markets.py 的 pick_samples。本次样本：关中 陈仓（c_uuii_p_1507，扶风郡治所，市场首府县 长安）；河套 临戎（c_uuii_p_1418，朔方郡治所，市场首府县 九原）；牂牁 夜郎（c_uuii_p_6402，夜郎郡治所，市场首府县 毋敛）
 
 # on_game_start 末尾（common/on_action/zzzzzzzzzzzzzzz_hd_markets_merge_on_actions.txt）
 hd_markets_game_start_merge_effect = {
@@ -64,41 +64,41 @@ hd_markets_game_start_merge_effect = {
 			}
 			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1507 market_exists=no merged=no dejure=other" }
 		}
-		# 雁门：代郡治所 高柳（真实郡 d_daijun），市场首府县 阴馆（c_uuii_p_1270，首府郡 d_yanmen_youzhou）
+		# 河套：朔方郡治所 临戎（真实郡 d_shuofang），市场首府县 九原（c_uuii_p_1407，首府郡 d_tuoba）
 		if = {
-			limit = { title:c_uuii_p_1314.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1270 } }
+			limit = { title:c_uuii_p_1418.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1407 } }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=yes merged=yes dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=yes merged=yes dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=yes merged=yes dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=yes merged=yes dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=yes merged=yes dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=yes merged=yes dejure=other" }
 		}
 		else_if = {
-			limit = { exists = title:c_uuii_p_1314.title_province.barony.trade_market }
+			limit = { exists = title:c_uuii_p_1418.title_province.barony.trade_market }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=yes merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=yes merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=yes merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=yes merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=yes merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=yes merged=no dejure=other" }
 		}
 		else = {
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=no merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=no merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=no merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=no merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1314 market_exists=no merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK merge_before c_uuii_p_1418 market_exists=no merged=no dejure=other" }
 		}
 		# 牂牁：夜郎郡治所 夜郎（真实郡 d_yelang），市场首府县 毋敛（c_uuii_p_5297，首府郡 d_zangke）
 		if = {
@@ -174,41 +174,41 @@ hd_markets_game_start_merge_effect = {
 			}
 			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1507 market_exists=no merged=no dejure=other" }
 		}
-		# 雁门：代郡治所 高柳（真实郡 d_daijun），市场首府县 阴馆（c_uuii_p_1270，首府郡 d_yanmen_youzhou）
+		# 河套：朔方郡治所 临戎（真实郡 d_shuofang），市场首府县 九原（c_uuii_p_1407，首府郡 d_tuoba）
 		if = {
-			limit = { title:c_uuii_p_1314.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1270 } }
+			limit = { title:c_uuii_p_1418.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1407 } }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=yes merged=yes dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=yes merged=yes dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=yes merged=yes dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=yes merged=yes dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=yes merged=yes dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=yes merged=yes dejure=other" }
 		}
 		else_if = {
-			limit = { exists = title:c_uuii_p_1314.title_province.barony.trade_market }
+			limit = { exists = title:c_uuii_p_1418.title_province.barony.trade_market }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=yes merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=yes merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=yes merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=yes merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=yes merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=yes merged=no dejure=other" }
 		}
 		else = {
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=no merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=no merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=no merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=no merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1314 market_exists=no merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK merge_after c_uuii_p_1418 market_exists=no merged=no dejure=other" }
 		}
 		# 牂牁：夜郎郡治所 夜郎（真实郡 d_yelang），市场首府县 毋敛（c_uuii_p_5297，首府郡 d_zangke）
 		if = {
@@ -297,41 +297,41 @@ hd_markets_after_lobby_effect = {
 			}
 			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1507 market_exists=no merged=no dejure=other" }
 		}
-		# 雁门：代郡治所 高柳（真实郡 d_daijun），市场首府县 阴馆（c_uuii_p_1270，首府郡 d_yanmen_youzhou）
+		# 河套：朔方郡治所 临戎（真实郡 d_shuofang），市场首府县 九原（c_uuii_p_1407，首府郡 d_tuoba）
 		if = {
-			limit = { title:c_uuii_p_1314.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1270 } }
+			limit = { title:c_uuii_p_1418.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1407 } }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=yes merged=yes dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=yes merged=yes dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=yes merged=yes dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=yes merged=yes dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=yes merged=yes dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=yes merged=yes dejure=other" }
 		}
 		else_if = {
-			limit = { exists = title:c_uuii_p_1314.title_province.barony.trade_market }
+			limit = { exists = title:c_uuii_p_1418.title_province.barony.trade_market }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=yes merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=yes merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=yes merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=yes merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=yes merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=yes merged=no dejure=other" }
 		}
 		else = {
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=no merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=no merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=no merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=no merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1314 market_exists=no merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK restore_before c_uuii_p_1418 market_exists=no merged=no dejure=other" }
 		}
 		# 牂牁：夜郎郡治所 夜郎（真实郡 d_yelang），市场首府县 毋敛（c_uuii_p_5297，首府郡 d_zangke）
 		if = {
@@ -407,41 +407,41 @@ hd_markets_after_lobby_effect = {
 			}
 			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1507 market_exists=no merged=no dejure=other" }
 		}
-		# 雁门：代郡治所 高柳（真实郡 d_daijun），市场首府县 阴馆（c_uuii_p_1270，首府郡 d_yanmen_youzhou）
+		# 河套：朔方郡治所 临戎（真实郡 d_shuofang），市场首府县 九原（c_uuii_p_1407，首府郡 d_tuoba）
 		if = {
-			limit = { title:c_uuii_p_1314.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1270 } }
+			limit = { title:c_uuii_p_1418.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1407 } }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=yes merged=yes dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=yes merged=yes dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=yes merged=yes dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=yes merged=yes dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=yes merged=yes dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=yes merged=yes dejure=other" }
 		}
 		else_if = {
-			limit = { exists = title:c_uuii_p_1314.title_province.barony.trade_market }
+			limit = { exists = title:c_uuii_p_1418.title_province.barony.trade_market }
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=yes merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=yes merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=yes merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=yes merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=yes merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=yes merged=no dejure=other" }
 		}
 		else = {
 			if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=no merged=no dejure=hub"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=no merged=no dejure=hub"
 			}
 			else_if = {
-				limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=no merged=no dejure=real"
+				limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+				debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=no merged=no dejure=real"
 			}
-			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1314 market_exists=no merged=no dejure=other" }
+			else = { debug_log = "HD_MARKETS CHECK restore_after c_uuii_p_1418 market_exists=no merged=no dejure=other" }
 		}
 		# 牂牁：夜郎郡治所 夜郎（真实郡 d_yelang），市场首府县 毋敛（c_uuii_p_5297，首府郡 d_zangke）
 		if = {
@@ -531,41 +531,41 @@ hd_markets_day5_effect = {
 		}
 		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1507 market_exists=no merged=no dejure=other" }
 	}
-	# 雁门：代郡治所 高柳（真实郡 d_daijun），市场首府县 阴馆（c_uuii_p_1270，首府郡 d_yanmen_youzhou）
+	# 河套：朔方郡治所 临戎（真实郡 d_shuofang），市场首府县 九原（c_uuii_p_1407，首府郡 d_tuoba）
 	if = {
-		limit = { title:c_uuii_p_1314.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1270 } }
+		limit = { title:c_uuii_p_1418.title_province.barony.trade_market ?= { trade_market_capital.county ?= title:c_uuii_p_1407 } }
 		if = {
-			limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=yes merged=yes dejure=hub"
+			limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=yes merged=yes dejure=hub"
 		}
 		else_if = {
-			limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=yes merged=yes dejure=real"
+			limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=yes merged=yes dejure=real"
 		}
-		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=yes merged=yes dejure=other" }
+		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=yes merged=yes dejure=other" }
 	}
 	else_if = {
-		limit = { exists = title:c_uuii_p_1314.title_province.barony.trade_market }
+		limit = { exists = title:c_uuii_p_1418.title_province.barony.trade_market }
 		if = {
-			limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=yes merged=no dejure=hub"
+			limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=yes merged=no dejure=hub"
 		}
 		else_if = {
-			limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=yes merged=no dejure=real"
+			limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=yes merged=no dejure=real"
 		}
-		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=yes merged=no dejure=other" }
+		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=yes merged=no dejure=other" }
 	}
 	else = {
 		if = {
-			limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_yanmen_youzhou } }
-			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=no merged=no dejure=hub"
+			limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_tuoba } }
+			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=no merged=no dejure=hub"
 		}
 		else_if = {
-			limit = { title:c_uuii_p_1314 = { de_jure_liege ?= title:d_daijun } }
-			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=no merged=no dejure=real"
+			limit = { title:c_uuii_p_1418 = { de_jure_liege ?= title:d_shuofang } }
+			debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=no merged=no dejure=real"
 		}
-		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1314 market_exists=no merged=no dejure=other" }
+		else = { debug_log = "HD_MARKETS CHECK day5 c_uuii_p_1418 market_exists=no merged=no dejure=other" }
 	}
 	# 牂牁：夜郎郡治所 夜郎（真实郡 d_yelang），市场首府县 毋敛（c_uuii_p_5297，首府郡 d_zangke）
 	if = {
@@ -605,7 +605,7 @@ hd_markets_day5_effect = {
 	}
 }
 
-# 合并：1327 个县改挂市场首府郡
+# 合并：1323 个县改挂市场首府郡
 hd_markets_merge_dejure_effect = {
 	if = {
 		limit = {
@@ -728,8 +728,8 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_6294 = { set_de_jure_liege_title = title:d_jingzhao } # 五丈原
 		title:c_uuii_p_880 = { set_de_jure_liege_title = title:d_jingzhao } # 散关
 		title:c_uuii_p_881 = { set_de_jure_liege_title = title:d_jingzhao } # 北原
-		title:c_uuii_p_890 = { set_de_jure_liege_title = title:d_jingzhao } # 雍
-		title:c_uuii_p_891 = { set_de_jure_liege_title = title:d_jingzhao } # 郿
+		title:c_uuii_p_890 = { set_de_jure_liege_title = title:d_jingzhao } # 雍城
+		title:c_uuii_p_891 = { set_de_jure_liege_title = title:d_jingzhao } # 郿城
 		title:c_uuii_p_892 = { set_de_jure_liege_title = title:d_jingzhao } # 阳遂
 		title:c_uuii_p_899 = { set_de_jure_liege_title = title:d_jingzhao } # 咸阳
 		title:c_uuii_p_5644 = { set_de_jure_liege_title = title:d_jingzhao } # 长平
@@ -748,13 +748,13 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_820 = { set_de_jure_liege_title = title:d_henan } # 函谷关
 		title:c_uuii_p_829 = { set_de_jure_liege_title = title:d_henan } # 长水
 		title:c_uuii_p_839 = { set_de_jure_liege_title = title:d_henan } # 绳池
-		title:c_uuii_p_842 = { set_de_jure_liege_title = title:d_henan } # 陕
+		title:c_uuii_p_842 = { set_de_jure_liege_title = title:d_henan } # 陕城
 		title:c_uuii_p_843 = { set_de_jure_liege_title = title:d_henan } # 曹阳
 		title:c_uuii_p_845 = { set_de_jure_liege_title = title:d_henan } # 弘农
 		title:c_uuii_p_849 = { set_de_jure_liege_title = title:d_henan } # 潼关
 		title:c_uuii_p_850 = { set_de_jure_liege_title = title:d_henan } # 华阴
 		title:c_uuii_p_1751 = { set_de_jure_liege_title = title:d_henan } # 上洛
-		title:c_uuii_p_1749 = { set_de_jure_liege_title = title:d_henan } # 商
+		title:c_uuii_p_1749 = { set_de_jure_liege_title = title:d_henan } # 商城
 		title:c_uuii_p_1748 = { set_de_jure_liege_title = title:d_henan } # 武关
 		title:c_uuii_p_3758 = { set_de_jure_liege_title = title:d_henan } # 卢氏
 		title:c_uuii_p_800 = { set_de_jure_liege_title = title:d_henan } # 一泉坞
@@ -767,36 +767,36 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_805 = { set_de_jure_liege_title = title:d_yinchuan } # 陆浑
 		title:c_uuii_p_809 = { set_de_jure_liege_title = title:d_yinchuan } # 长乐
 		title:c_uuii_p_1607 = { set_de_jure_liege_title = title:d_yinchuan } # 阳人
-		title:c_uuii_p_1608 = { set_de_jure_liege_title = title:d_yinchuan } # 郏
+		title:c_uuii_p_1608 = { set_de_jure_liege_title = title:d_yinchuan } # 郏城
 		title:c_uuii_p_1107 = { set_de_jure_liege_title = title:d_henei } # 获嘉
-		title:c_uuii_p_2478 = { set_de_jure_liege_title = title:d_henei } # 汲
-		title:c_uuii_p_1104 = { set_de_jure_liege_title = title:d_henei } # 共
+		title:c_uuii_p_2478 = { set_de_jure_liege_title = title:d_henei } # 汲城
+		title:c_uuii_p_1104 = { set_de_jure_liege_title = title:d_henei } # 共城
 		title:c_uuii_p_2477 = { set_de_jure_liege_title = title:d_henei } # 脩武
 		title:c_uuii_p_1109 = { set_de_jure_liege_title = title:d_henei } # 朝歌
-		title:c_uuii_p_2330 = { set_de_jure_liege_title = title:d_pencheng } # 铚
-		title:c_uuii_p_2379 = { set_de_jure_liege_title = title:d_pencheng } # 郸
+		title:c_uuii_p_2330 = { set_de_jure_liege_title = title:d_pencheng } # 铚城
+		title:c_uuii_p_2379 = { set_de_jure_liege_title = title:d_pencheng } # 郸城
 		title:c_uuii_p_2383 = { set_de_jure_liege_title = title:d_pencheng } # 龙亢
 		title:c_uuii_p_3564 = { set_de_jure_liege_title = title:d_pencheng } # 临睢
-		title:c_uuii_p_3952 = { set_de_jure_liege_title = title:d_pencheng } # 向
+		title:c_uuii_p_3952 = { set_de_jure_liege_title = title:d_pencheng } # 向城
 		title:c_uuii_p_4354 = { set_de_jure_liege_title = title:d_pencheng } # 山桑
-		title:c_uuii_p_2317 = { set_de_jure_liege_title = title:d_pencheng } # 蒙
+		title:c_uuii_p_2317 = { set_de_jure_liege_title = title:d_pencheng } # 蒙邑
 		title:c_uuii_p_2846 = { set_de_jure_liege_title = title:d_pencheng } # 太寿
 		title:c_uuii_p_2859 = { set_de_jure_liege_title = title:d_pencheng } # 睢阳
-		title:c_uuii_p_4167 = { set_de_jure_liege_title = title:d_pencheng } # 虞
+		title:c_uuii_p_4167 = { set_de_jure_liege_title = title:d_pencheng } # 虞城
 		title:c_uuii_p_486 = { set_de_jure_liege_title = title:d_pencheng } # 下邑
 		title:c_uuii_p_529 = { set_de_jure_liege_title = title:d_pencheng } # 楚丘
 		title:c_uuii_p_556 = { set_de_jure_liege_title = title:d_pencheng } # 考诚
 		title:c_uuii_p_562 = { set_de_jure_liege_title = title:d_pencheng } # 宁陵
 		title:c_uuii_p_4513 = { set_de_jure_liege_title = title:d_pencheng } # 毂熟
-		title:c_uuii_p_495 = { set_de_jure_liege_title = title:d_pencheng } # 砀
+		title:c_uuii_p_495 = { set_de_jure_liege_title = title:d_pencheng } # 砀城
 		title:c_uuii_p_616 = { set_de_jure_liege_title = title:d_chenguo } # 下蔡
 		title:c_uuii_p_7104 = { set_de_jure_liege_title = title:d_chenguo } # 平阿
-		title:c_uuii_p_2359 = { set_de_jure_liege_title = title:d_chenguo } # 慎
+		title:c_uuii_p_2359 = { set_de_jure_liege_title = title:d_chenguo } # 慎城
 		title:c_uuii_p_6886 = { set_de_jure_liege_title = title:d_chenguo } # 蒙城
 		title:c_uuii_p_2356 = { set_de_jure_liege_title = title:d_chenguo } # 思善
 		title:c_uuii_p_7035 = { set_de_jure_liege_title = title:d_chenguo } # 城父
 		title:c_uuii_p_4135 = { set_de_jure_liege_title = title:d_chenguo } # 细阳
-		title:c_uuii_p_607 = { set_de_jure_liege_title = title:d_chenguo } # 宋
+		title:c_uuii_p_607 = { set_de_jure_liege_title = title:d_chenguo } # 宋城
 		title:c_uuii_p_1656 = { set_de_jure_liege_title = title:d_chenguo } # 定颍
 		title:c_uuii_p_1659 = { set_de_jure_liege_title = title:d_chenguo } # 灈阳
 		title:c_uuii_p_1662 = { set_de_jure_liege_title = title:d_chenguo } # 阳安
@@ -816,7 +816,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1688 = { set_de_jure_liege_title = title:d_chenguo } # 新息
 		title:c_uuii_p_4128 = { set_de_jure_liege_title = title:d_chenguo } # 鲍阳
 		title:c_uuii_p_3997 = { set_de_jure_liege_title = title:d_chenguo } # 南顿
-		title:c_uuii_p_4244 = { set_de_jure_liege_title = title:d_chenguo } # 项
+		title:c_uuii_p_4244 = { set_de_jure_liege_title = title:d_chenguo } # 项城
 		title:c_uuii_p_4109 = { set_de_jure_liege_title = title:d_chenguo } # 乐嘉
 		title:c_uuii_p_1680 = { set_de_jure_liege_title = title:d_chenguo } # 平舆
 		title:c_uuii_p_1624 = { set_de_jure_liege_title = title:d_chenguo } # 汝阳
@@ -827,48 +827,48 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_4318 = { set_de_jure_liege_title = title:d_yinchuan } # 濦彊
 		title:c_uuii_p_4300 = { set_de_jure_liege_title = title:d_yinchuan } # 繁昌
 		title:c_uuii_p_1619 = { set_de_jure_liege_title = title:d_yinchuan } # 西华
-		title:c_uuii_p_2372 = { set_de_jure_liege_title = title:d_pencheng } # 拓
-		title:c_uuii_p_2376 = { set_de_jure_liege_title = title:d_pencheng } # 苦
-		title:c_uuii_p_2373 = { set_de_jure_liege_title = title:d_pencheng } # 鄢
+		title:c_uuii_p_2372 = { set_de_jure_liege_title = title:d_pencheng } # 拓城
+		title:c_uuii_p_2376 = { set_de_jure_liege_title = title:d_pencheng } # 苦城
+		title:c_uuii_p_2373 = { set_de_jure_liege_title = title:d_pencheng } # 鄢城
 		title:c_uuii_p_494 = { set_de_jure_liege_title = title:d_pencheng } # 建平
 		title:c_uuii_p_2297 = { set_de_jure_liege_title = title:d_pencheng } # 太丘
-		title:c_uuii_p_502 = { set_de_jure_liege_title = title:d_pencheng } # 酂
-		title:c_uuii_p_6953 = { set_de_jure_liege_title = title:d_pencheng } # 赖
-		title:c_uuii_p_586 = { set_de_jure_liege_title = title:d_pencheng } # 虹
+		title:c_uuii_p_502 = { set_de_jure_liege_title = title:d_pencheng } # 酂城
+		title:c_uuii_p_6953 = { set_de_jure_liege_title = title:d_pencheng } # 赖城
+		title:c_uuii_p_586 = { set_de_jure_liege_title = title:d_pencheng } # 虹城
 		title:c_uuii_p_2912 = { set_de_jure_liege_title = title:d_pencheng } # 毂阳
 		title:c_uuii_p_4544 = { set_de_jure_liege_title = title:d_pencheng } # 符离
-		title:c_uuii_p_4223 = { set_de_jure_liege_title = title:d_pencheng } # 蔪
+		title:c_uuii_p_4223 = { set_de_jure_liege_title = title:d_pencheng } # 蔪城
 		title:c_uuii_p_4138 = { set_de_jure_liege_title = title:d_pencheng } # 义成
 		title:c_uuii_p_1638 = { set_de_jure_liege_title = title:d_yinchuan } # 舞阳
 		title:c_uuii_p_1646 = { set_de_jure_liege_title = title:d_yinchuan } # 昆阳
 		title:c_uuii_p_7005 = { set_de_jure_liege_title = title:d_yinchuan } # 父城
-		title:c_uuii_p_1632 = { set_de_jure_liege_title = title:d_yinchuan } # 梁
+		title:c_uuii_p_1632 = { set_de_jure_liege_title = title:d_yinchuan } # 梁城
 		title:c_uuii_p_4319 = { set_de_jure_liege_title = title:d_yinchuan } # 定陵
-		title:c_uuii_p_1651 = { set_de_jure_liege_title = title:d_yinchuan } # 郾
+		title:c_uuii_p_1651 = { set_de_jure_liege_title = title:d_yinchuan } # 郾城
 		title:c_uuii_p_1636 = { set_de_jure_liege_title = title:d_yinchuan } # 鲁阳
 		title:c_uuii_p_4202 = { set_de_jure_liege_title = title:d_dongping } # 糓城
-		title:c_uuii_p_6929 = { set_de_jure_liege_title = title:d_dongping } # 卢
+		title:c_uuii_p_6929 = { set_de_jure_liege_title = title:d_dongping } # 卢城
 		title:c_uuii_p_4645 = { set_de_jure_liege_title = title:d_dongping } # 须昌
 		title:c_uuii_p_4203 = { set_de_jure_liege_title = title:d_dongping } # 祝阿
 		title:c_uuii_p_2281 = { set_de_jure_liege_title = title:d_dongping } # 南武阳
-		title:c_uuii_p_2835 = { set_de_jure_liege_title = title:d_dongping } # 华
-		title:c_uuii_p_383 = { set_de_jure_liege_title = title:d_dongping } # 费
+		title:c_uuii_p_2835 = { set_de_jure_liege_title = title:d_dongping } # 华城
+		title:c_uuii_p_383 = { set_de_jure_liege_title = title:d_dongping } # 费城
 		title:c_uuii_p_391 = { set_de_jure_liege_title = title:d_dongping } # 南城
-		title:c_uuii_p_2278 = { set_de_jure_liege_title = title:d_dongping } # 卞
+		title:c_uuii_p_2278 = { set_de_jure_liege_title = title:d_dongping } # 卞城
 		title:c_uuii_p_2277 = { set_de_jure_liege_title = title:d_dongping } # 梁甫
-		title:c_uuii_p_232 = { set_de_jure_liege_title = title:d_dongping } # 盖
+		title:c_uuii_p_232 = { set_de_jure_liege_title = title:d_dongping } # 盖城
 		title:c_uuii_p_369 = { set_de_jure_liege_title = title:d_dongping } # 蒙阴
 		title:c_uuii_p_235 = { set_de_jure_liege_title = title:d_dongping } # 平阳
 		title:c_xintai = { set_de_jure_liege_title = title:d_dongping } # 新泰
-		title:c_uuii_p_2879 = { set_de_jure_liege_title = title:d_dongping } # 牟
+		title:c_uuii_p_2879 = { set_de_jure_liege_title = title:d_dongping } # 牟城
 		title:c_uuii_p_3532 = { set_de_jure_liege_title = title:d_shanyang } # 任城
 		title:c_uuii_p_4519 = { set_de_jure_liege_title = title:d_shanyang } # 暇丘
-		title:c_uuii_p_7090 = { set_de_jure_liege_title = title:d_shanyang } # 樊
+		title:c_uuii_p_7090 = { set_de_jure_liege_title = title:d_shanyang } # 樊城
 		title:c_uuii_p_6937 = { set_de_jure_liege_title = title:d_shanyang } # 负瑕
 		title:c_uuii_p_4410 = { set_de_jure_liege_title = title:d_shanyang } # 单父
 		title:c_uuii_p_521 = { set_de_jure_liege_title = title:d_shanyang } # 成武
 		title:c_uuii_p_537 = { set_de_jure_liege_title = title:d_shanyang } # 乘氏
-		title:c_uuii_p_547 = { set_de_jure_liege_title = title:d_shanyang } # 薄
+		title:c_uuii_p_547 = { set_de_jure_liege_title = title:d_shanyang } # 薄城
 		title:c_uuii_p_7087 = { set_de_jure_liege_title = title:d_shanyang } # 己氏
 		title:c_uuii_p_2323 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 东昏
 		title:c_uuii_p_548 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 济阳
@@ -881,11 +881,11 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_674 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 平丘
 		title:c_uuii_p_2432 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 冤句
 		title:c_uuii_p_20 = { set_de_jure_liege_title = title:d_dongping } # 莱芜
-		title:c_uuii_p_2119 = { set_de_jure_liege_title = title:d_dongping } # 赢
-		title:c_uuii_p_3379 = { set_de_jure_liege_title = title:d_dongping } # 博
+		title:c_uuii_p_2119 = { set_de_jure_liege_title = title:d_dongping } # 赢城
+		title:c_uuii_p_3379 = { set_de_jure_liege_title = title:d_dongping } # 博城
 		title:c_uuii_p_345 = { set_de_jure_liege_title = title:d_dongping } # 山茌
 		title:c_uuii_p_343 = { set_de_jure_liege_title = title:d_dongping } # 钜平
-		title:c_uuii_p_341 = { set_de_jure_liege_title = title:d_dongping } # 成
+		title:c_uuii_p_341 = { set_de_jure_liege_title = title:d_dongping } # 成城
 		title:c_uuii_p_6934 = { set_de_jure_liege_title = title:d_dongping } # 奉高
 		title:c_uuii_p_685 = { set_de_jure_liege_title = title:d_dongjun } # 离狐
 		title:c_uuii_p_700 = { set_de_jure_liege_title = title:d_dongjun } # 句阳
@@ -897,21 +897,21 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_461 = { set_de_jure_liege_title = title:d_shanyang } # 钜野
 		title:c_uuii_p_6963 = { set_de_jure_liege_title = title:d_shanyang } # 金乡
 		title:c_qufu = { set_de_jure_liege_title = title:d_shanyang } # 曲阜
-		title:c_uuii_p_4114 = { set_de_jure_liege_title = title:d_shanyang } # 薛
-		title:c_uuii_p_421 = { set_de_jure_liege_title = title:d_shanyang } # 蕃
-		title:c_uuii_p_4231 = { set_de_jure_liege_title = title:d_shanyang } # 驺
-		title:c_uuii_p_442 = { set_de_jure_liege_title = title:d_shanyang } # 鲁
+		title:c_uuii_p_4114 = { set_de_jure_liege_title = title:d_shanyang } # 薛城
+		title:c_uuii_p_421 = { set_de_jure_liege_title = title:d_shanyang } # 蕃城
+		title:c_uuii_p_4231 = { set_de_jure_liege_title = title:d_shanyang } # 驺城
+		title:c_uuii_p_442 = { set_de_jure_liege_title = title:d_shanyang } # 鲁城
 		title:c_uuii_p_2292 = { set_de_jure_liege_title = title:d_shanyang } # 仲奿
-		title:c_uuii_p_2314 = { set_de_jure_liege_title = title:d_shanyang } # 丰
+		title:c_uuii_p_2314 = { set_de_jure_liege_title = title:d_shanyang } # 丰邑
 		title:c_uuii_p_4304 = { set_de_jure_liege_title = title:d_shanyang } # 公丘
-		title:c_uuii_p_4349 = { set_de_jure_liege_title = title:d_shanyang } # 沛
+		title:c_uuii_p_4349 = { set_de_jure_liege_title = title:d_shanyang } # 沛城
 		title:c_uuii_p_2393 = { set_de_jure_liege_title = title:d_shanyang } # 抒秋
 		title:c_uuii_p_2396 = { set_de_jure_liege_title = title:d_shanyang } # 郑陂
-		title:c_uuii_p_761 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 荣阳
-		title:c_uuii_p_2430 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 京
+		title:c_uuii_p_761 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 荥阳
+		title:c_uuii_p_2430 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 京邑
 		title:c_uuii_p_757 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 成皋
-		title:c_uuii_p_2442 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 索
-		title:c_uuii_p_763 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 密
+		title:c_uuii_p_2442 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 索城
+		title:c_uuii_p_763 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 密城
 		title:c_uuii_p_629 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 新郑
 		title:c_uuii_p_636 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 苑陵
 		title:c_uuii_p_637 = { set_de_jure_liege_title = title:d_chenliu_yuzhou } # 中牟
@@ -919,16 +919,16 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_149 = { set_de_jure_liege_title = title:d_beihai } # 曲城
 		title:c_uuii_p_154 = { set_de_jure_liege_title = title:d_beihai } # 卢乡
 		title:c_uuii_p_158 = { set_de_jure_liege_title = title:d_beihai } # 当利
-		title:c_uuii_p_2840 = { set_de_jure_liege_title = title:d_beihai } # 掖
-		title:c_uuii_p_4337 = { set_de_jure_liege_title = title:d_beihai } # 惤
+		title:c_uuii_p_2840 = { set_de_jure_liege_title = title:d_beihai } # 掖城
+		title:c_uuii_p_4337 = { set_de_jure_liege_title = title:d_beihai } # 惤城
 		title:c_uuii_p_6916 = { set_de_jure_liege_title = title:d_beihai } # 黄县
 		title:c_uuii_p_2177 = { set_de_jure_liege_title = title:d_qiguo } # 东平陵
-		title:c_uuii_p_2180 = { set_de_jure_liege_title = title:d_qiguo } # 台
+		title:c_uuii_p_2180 = { set_de_jure_liege_title = title:d_qiguo } # 台城
 		title:c_uuii_p_33 = { set_de_jure_liege_title = title:d_qiguo } # 土鼓
 		title:c_uuii_p_35 = { set_de_jure_liege_title = title:d_qiguo } # 于陵
 		title:c_uuii_p_3539 = { set_de_jure_liege_title = title:d_qiguo } # 历城
 		title:c_uuii_p_37 = { set_de_jure_liege_title = title:d_qiguo } # 般阳
-		title:c_uuii_p_60 = { set_de_jure_liege_title = title:d_qiguo } # 营
+		title:c_uuii_p_60 = { set_de_jure_liege_title = title:d_qiguo } # 营城
 		title:c_uuii_p_6907 = { set_de_jure_liege_title = title:d_qiguo } # 邹平
 		title:c_uuii_p_6996 = { set_de_jure_liege_title = title:d_qiguo } # 梁邹
 		title:c_uuii_p_2197 = { set_de_jure_liege_title = title:d_pingyuan } # 漯沃
@@ -948,7 +948,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_2 = { set_de_jure_liege_title = title:d_qiguo } # 南丰
 		title:c_uuii_p_4066 = { set_de_jure_liege_title = title:d_dongjun } # 临邑
 		title:c_uuii_p_75 = { set_de_jure_liege_title = title:d_dongjun } # 高鱼
-		title:c_uuii_p_709 = { set_de_jure_liege_title = title:d_dongjun } # 范
+		title:c_uuii_p_709 = { set_de_jure_liege_title = title:d_dongjun } # 范城
 		title:c_uuii_p_463 = { set_de_jure_liege_title = title:d_dongjun } # 安民
 		title:c_uuii_p_2191 = { set_de_jure_liege_title = title:d_dongjun } # 清亭
 		title:c_uuii_p_727 = { set_de_jure_liege_title = title:d_dongjun } # 仓亭
@@ -965,7 +965,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_199 = { set_de_jure_liege_title = title:d_beihai } # 黔陬
 		title:c_uuii_p_4442 = { set_de_jure_liege_title = title:d_beihai } # 琅琊
 		title:c_uuii_p_6927 = { set_de_jure_liege_title = title:d_beihai } # 海曲
-		title:c_uuii_p_7053 = { set_de_jure_liege_title = title:d_beihai } # 诸
+		title:c_uuii_p_7053 = { set_de_jure_liege_title = title:d_beihai } # 诸城
 		title:c_uuii_p_7058 = { set_de_jure_liege_title = title:d_beihai } # 东武
 		title:c_uuii_p_2933 = { set_de_jure_liege_title = title:d_beihai } # 平昌
 		title:c_uuii_p_7061 = { set_de_jure_liege_title = title:d_beihai } # 姑慕
@@ -975,18 +975,18 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_2850 = { set_de_jure_liege_title = title:d_beihai } # 夷安
 		title:c_puwang = { set_de_jure_liege_title = title:d_langya } # 蒲汪
 		title:c_uuii_p_2231 = { set_de_jure_liege_title = title:d_langya } # 沂南
-		title:c_uuii_p_2236 = { set_de_jure_liege_title = title:d_langya } # 莒
+		title:c_uuii_p_2236 = { set_de_jure_liege_title = title:d_langya } # 莒城
 		title:c_uuii_p_231 = { set_de_jure_liege_title = title:d_langya } # 东莞
 		title:c_uuii_p_7015 = { set_de_jure_liege_title = title:d_langya } # 沂源
 		title:c_uuii_p_7113 = { set_de_jure_liege_title = title:d_langya } # 东安
 		title:c_uuii_p_2245 = { set_de_jure_liege_title = title:d_langya } # 东海
 		title:c_uuii_p_258 = { set_de_jure_liege_title = title:d_langya } # 祝其
-		title:c_uuii_p_270 = { set_de_jure_liege_title = title:d_langya } # 郯
+		title:c_uuii_p_270 = { set_de_jure_liege_title = title:d_langya } # 郯城
 		title:c_uuii_p_271 = { set_de_jure_liege_title = title:d_langya } # 厚丘
 		title:c_uuii_p_275 = { set_de_jure_liege_title = title:d_langya } # 利城
 		title:c_uuii_p_2921 = { set_de_jure_liege_title = title:d_langya } # 赣榆
-		title:c_uuii_p_257 = { set_de_jure_liege_title = title:d_langya } # 朐
-		title:c_uuii_p_305 = { set_de_jure_liege_title = title:d_guangling } # 舆
+		title:c_uuii_p_257 = { set_de_jure_liege_title = title:d_langya } # 朐城
+		title:c_uuii_p_305 = { set_de_jure_liege_title = title:d_guangling } # 舆城
 		title:c_uuii_p_4542 = { set_de_jure_liege_title = title:d_guangling } # 淮阴
 		title:c_uuii_p_4654 = { set_de_jure_liege_title = title:d_guangling } # 平安
 		title:c_uuii_p_7011 = { set_de_jure_liege_title = title:d_guangling } # 临泽
@@ -994,22 +994,22 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_277 = { set_de_jure_liege_title = title:d_pencheng } # 司吾
 		title:c_uuii_p_284 = { set_de_jure_liege_title = title:d_pencheng } # 下邳
 		title:c_uuii_p_285 = { set_de_jure_liege_title = title:d_pencheng } # 取虑
-		title:c_uuii_p_291 = { set_de_jure_liege_title = title:d_pencheng } # 僮
+		title:c_uuii_p_291 = { set_de_jure_liege_title = title:d_pencheng } # 僮城
 		title:c_uuii_p_2911 = { set_de_jure_liege_title = title:d_pencheng } # 吕梁
 		title:c_uuii_p_3377 = { set_de_jure_liege_title = title:d_pencheng } # 泗口
-		title:c_uuii_p_4009 = { set_de_jure_liege_title = title:d_pencheng } # 徐
+		title:c_uuii_p_4009 = { set_de_jure_liege_title = title:d_pencheng } # 徐城
 		title:c_uuii_p_4027 = { set_de_jure_liege_title = title:d_pencheng } # 睢陵
-		title:c_uuii_p_4087 = { set_de_jure_liege_title = title:d_pencheng } # 凌
+		title:c_uuii_p_4087 = { set_de_jure_liege_title = title:d_pencheng } # 凌城
 		title:c_uuii_p_4307 = { set_de_jure_liege_title = title:d_pencheng } # 良成
 		title:c_uuii_p_4648 = { set_de_jure_liege_title = title:d_pencheng } # 曲阳
-		title:c_uuii_p_587 = { set_de_jure_liege_title = title:d_pencheng } # 洨
+		title:c_uuii_p_587 = { set_de_jure_liege_title = title:d_pencheng } # 洨城
 		title:c_uuii_p_6878 = { set_de_jure_liege_title = title:d_pencheng } # 夏丘
 		title:c_xiaxiang = { set_de_jure_liege_title = title:d_pencheng } # 下相
 		title:c_uuii_p_465 = { set_de_jure_liege_title = title:d_pencheng } # 兰陵
-		title:c_uuii_p_6974 = { set_de_jure_liege_title = title:d_pencheng } # 承
+		title:c_uuii_p_6974 = { set_de_jure_liege_title = title:d_pencheng } # 承城
 		title:c_uuii_p_2289 = { set_de_jure_liege_title = title:d_pencheng } # 襄贵
 		title:c_uuii_p_402 = { set_de_jure_liege_title = title:d_pencheng } # 阴平
-		title:c_uuii_p_6900 = { set_de_jure_liege_title = title:d_pencheng } # 咸
+		title:c_uuii_p_6900 = { set_de_jure_liege_title = title:d_pencheng } # 咸城
 		title:c_uuii_p_4515 = { set_de_jure_liege_title = title:d_pencheng } # 合乡
 		title:c_uuii_p_399 = { set_de_jure_liege_title = title:d_pencheng } # 昌虑
 		title:c_uuii_p_1282 = { set_de_jure_liege_title = title:d_guangyang } # 涿鹿
@@ -1017,20 +1017,20 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1286 = { set_de_jure_liege_title = title:d_guangyang } # 沮阳
 		title:c_uuii_p_1289 = { set_de_jure_liege_title = title:d_guangyang } # 下落
 		title:c_uuii_p_1292 = { set_de_jure_liege_title = title:d_guangyang } # 广宁
-		title:c_uuii_p_1294 = { set_de_jure_liege_title = title:d_guangyang } # 宁
+		title:c_uuii_p_1294 = { set_de_jure_liege_title = title:d_guangyang } # 宁城
 		title:c_uuii_p_2605 = { set_de_jure_liege_title = title:d_guangyang } # 沽阳
 		title:c_uuii_p_2553 = { set_de_jure_liege_title = title:d_guangyang } # 无终
 		title:c_uuii_p_2567 = { set_de_jure_liege_title = title:d_guangyang } # 土垠
-		title:c_uuii_p_2569 = { set_de_jure_liege_title = title:d_guangyang } # 纍
+		title:c_uuii_p_2569 = { set_de_jure_liege_title = title:d_guangyang } # 纍城
 		title:c_uuii_p_2570 = { set_de_jure_liege_title = title:d_guangyang } # 俊靡
 		title:c_uuii_p_2908 = { set_de_jure_liege_title = title:d_guangyang } # 徐无
 		title:c_uuii_p_1233 = { set_de_jure_liege_title = title:d_guangyang } # 方城
-		title:c_uuii_p_1234 = { set_de_jure_liege_title = title:d_guangyang } # 涿
+		title:c_uuii_p_1234 = { set_de_jure_liege_title = title:d_guangyang } # 涿城
 		title:c_uuii_p_1236 = { set_de_jure_liege_title = title:d_guangyang } # 临乡
 		title:c_uuii_p_3562 = { set_de_jure_liege_title = title:d_guangyang } # 良乡
-		title:c_uuii_p_524 = { set_de_jure_liege_title = title:d_guangyang } # 易
+		title:c_uuii_p_524 = { set_de_jure_liege_title = title:d_guangyang } # 易城
 		title:c_uuii_p_542 = { set_de_jure_liege_title = title:d_guangyang } # 容城
-		title:c_uuii_p_559 = { set_de_jure_liege_title = title:d_guangyang } # 遒
+		title:c_uuii_p_559 = { set_de_jure_liege_title = title:d_guangyang } # 遒城
 		title:c_uuii_p_7039 = { set_de_jure_liege_title = title:d_guangyang } # 故安
 		title:c_uuii_p_6992 = { set_de_jure_liege_title = title:d_guangyang } # 易京
 		title:c_uuii_p_1246 = { set_de_jure_liege_title = title:d_guangyang } # 安乐
@@ -1039,7 +1039,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1256 = { set_de_jure_liege_title = title:d_guangyang } # 雍奴
 		title:c_uuii_p_1259 = { set_de_jure_liege_title = title:d_guangyang } # 犷平
 		title:c_uuii_p_2538 = { set_de_jure_liege_title = title:d_guangyang } # 泉州
-		title:c_uuii_p_2550 = { set_de_jure_liege_title = title:d_guangyang } # 潞
+		title:c_uuii_p_2550 = { set_de_jure_liege_title = title:d_guangyang } # 潞邑
 		title:c_uuii_p_4384 = { set_de_jure_liege_title = title:d_guangyang } # 渔阳
 		title:c_uuii_p_4471 = { set_de_jure_liege_title = title:d_guangyang } # 平谷
 		title:c_uuii_p_3460 = { set_de_jure_liege_title = title:d_liaodong } # 沓氏
@@ -1086,12 +1086,12 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_121 = { set_de_jure_liege_title = title:d_pingyuan } # 浮阳
 		title:c_uuii_p_122 = { set_de_jure_liege_title = title:d_pingyuan } # 章武
 		title:c_uuii_p_4126 = { set_de_jure_liege_title = title:d_pingyuan } # 南皮
-		title:c_uuii_p_104 = { set_de_jure_liege_title = title:d_pingyuan } # 般
+		title:c_uuii_p_104 = { set_de_jure_liege_title = title:d_pingyuan } # 般城
 		title:c_uuii_p_4295 = { set_de_jure_liege_title = title:d_pingyuan } # 新乐
 		title:c_wudi = { set_de_jure_liege_title = title:d_pingyuan } # 无棣
 		title:c_uuii_p_103 = { set_de_jure_liege_title = title:d_pingyuan } # 重合
 		title:c_linjing = { set_de_jure_liege_title = title:d_pingyuan } # 临津
-		title:c_uuii_p_101 = { set_de_jure_liege_title = title:d_pingyuan } # 鬲
+		title:c_uuii_p_101 = { set_de_jure_liege_title = title:d_pingyuan } # 鬲城
 		title:c_uuii_p_109 = { set_de_jure_liege_title = title:d_pingyuan } # 东光
 		title:c_uuii_p_1215 = { set_de_jure_liege_title = title:d_zhongshan } # 任丘
 		title:c_uuii_p_1217 = { set_de_jure_liege_title = title:d_zhongshan } # 长丰
@@ -1101,16 +1101,16 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1228 = { set_de_jure_liege_title = title:d_zhongshan } # 束州
 		title:c_uuii_p_2934 = { set_de_jure_liege_title = title:d_zhongshan } # 弓高
 		title:c_uuii_p_4419 = { set_de_jure_liege_title = title:d_zhongshan } # 乐城
-		title:c_uuii_p_1210 = { set_de_jure_liege_title = title:d_anping } # 魏
+		title:c_uuii_p_1210 = { set_de_jure_liege_title = title:d_anping } # 魏城
 		title:c_uuii_p_16 = { set_de_jure_liege_title = title:d_anping } # 馆陶
 		title:c_uuii_p_21 = { set_de_jure_liege_title = title:d_anping } # 清渊
 		title:c_uuii_p_6873 = { set_de_jure_liege_title = title:d_anping } # 平恩
 		title:c_uuii_p_4032 = { set_de_jure_liege_title = title:d_anping } # 广宗
-		title:c_uuii_p_25 = { set_de_jure_liege_title = title:d_anping } # 鄃
+		title:c_uuii_p_25 = { set_de_jure_liege_title = title:d_anping } # 鄃城
 		title:c_uuii_p_31 = { set_de_jure_liege_title = title:d_anping } # 甘陵
-		title:c_uuii_p_38 = { set_de_jure_liege_title = title:d_anping } # 灵
-		title:c_uuii_p_39 = { set_de_jure_liege_title = title:d_anping } # 厝
-		title:c_uuii_p_6894 = { set_de_jure_liege_title = title:d_anping } # 东武城
+		title:c_uuii_p_38 = { set_de_jure_liege_title = title:d_anping } # 灵城
+		title:c_uuii_p_39 = { set_de_jure_liege_title = title:d_anping } # 厝城
+		title:c_uuii_p_6894 = { set_de_jure_liege_title = title:d_anping } # 清武
 		title:c_uuii_p_7088 = { set_de_jure_liege_title = title:d_anping } # 贝丘
 		title:c_boping = { set_de_jure_liege_title = title:d_anping } # 博平
 		title:c_leping = { set_de_jure_liege_title = title:d_anping } # 乐平
@@ -1136,31 +1136,31 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_164 = { set_de_jure_liege_title = title:d_changshan } # 廮陶
 		title:c_uuii_p_200 = { set_de_jure_liege_title = title:d_changshan } # 杨氏
 		title:c_uuii_p_4310 = { set_de_jure_liege_title = title:d_changshan } # 巨鹿
-		title:c_uuii_p_7014 = { set_de_jure_liege_title = title:d_changshan } # 任
-		title:c_uuii_p_3923 = { set_de_jure_liege_title = title:d_changshan } # 鄡
+		title:c_uuii_p_7014 = { set_de_jure_liege_title = title:d_changshan } # 任邑
+		title:c_uuii_p_3923 = { set_de_jure_liege_title = title:d_changshan } # 鄡城
 		title:c_uuii_p_417 = { set_de_jure_liege_title = title:d_zhongshan } # 饶阳
 		title:c_uuii_p_6863 = { set_de_jure_liege_title = title:d_zhongshan } # 武遂
 		title:c_uuii_p_173 = { set_de_jure_liege_title = title:d_zhongshan } # 南深泽
 		title:c_uuii_p_400 = { set_de_jure_liege_title = title:d_zhongshan } # 安平
-		title:c_uuii_p_7099 = { set_de_jure_liege_title = title:d_zhongshan } # 安
+		title:c_uuii_p_7099 = { set_de_jure_liege_title = title:d_zhongshan } # 安城
 		title:c_uuii_p_7100 = { set_de_jure_liege_title = title:d_zhongshan } # 博陵
 		title:c_uuii_p_2579 = { set_de_jure_liege_title = title:d_changshan } # 乐平
 		title:c_uuii_p_331 = { set_de_jure_liege_title = title:d_changshan } # 上艾
 		title:c_uuii_p_339 = { set_de_jure_liege_title = title:d_changshan } # 广牧
-		title:c_uuii_p_2580 = { set_de_jure_liege_title = title:d_changshan } # 沾
+		title:c_uuii_p_2580 = { set_de_jure_liege_title = title:d_changshan } # 沾城
 		title:c_uuii_p_512 = { set_de_jure_liege_title = title:d_zhongshan } # 北平
 		title:c_uuii_p_543 = { set_de_jure_liege_title = title:d_zhongshan } # 范阳
 		title:c_uuii_p_1281 = { set_de_jure_liege_title = title:d_zhongshan } # 广昌
 		title:c_uuii_p_522 = { set_de_jure_liege_title = title:d_zhongshan } # 灵丘
-		title:c_uuii_p_4818 = { set_de_jure_liege_title = title:d_zhongshan } # 北新城
-		title:c_uuii_p_6954 = { set_de_jure_liege_title = title:d_zhongshan } # 鄚
-		title:c_uuii_p_438 = { set_de_jure_liege_title = title:d_zhongshan } # 唐
+		title:c_uuii_p_4818 = { set_de_jure_liege_title = title:d_zhongshan } # 北新
+		title:c_uuii_p_6954 = { set_de_jure_liege_title = title:d_zhongshan } # 鄚城
+		title:c_uuii_p_438 = { set_de_jure_liege_title = title:d_zhongshan } # 唐城
 		title:c_uuii_p_487 = { set_de_jure_liege_title = title:d_zhongshan } # 蒲阴
 		title:c_uuii_p_473 = { set_de_jure_liege_title = title:d_zhongshan } # 高阳
 		title:c_uuii_p_4334 = { set_de_jure_liege_title = title:d_zhongshan } # 中水
 		title:c_uuii_p_4360 = { set_de_jure_liege_title = title:d_zhongshan } # 武垣
 		title:c_uuii_p_1170 = { set_de_jure_liege_title = title:d_weijun } # 毛城
-		title:c_uuii_p_1201 = { set_de_jure_liege_title = title:d_weijun } # 襄
+		title:c_uuii_p_1201 = { set_de_jure_liege_title = title:d_weijun } # 襄都
 		title:c_uuii_p_2535 = { set_de_jure_liege_title = title:d_weijun } # 南和
 		title:c_uuii_p_4351 = { set_de_jure_liege_title = title:d_weijun } # 武安
 		title:c_uuii_p_2227 = { set_de_jure_liege_title = title:d_weijun } # 中丘
@@ -1169,11 +1169,11 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_95 = { set_de_jure_liege_title = title:d_anping } # 南宫
 		title:c_uuii_p_55 = { set_de_jure_liege_title = title:d_anping } # 广川
 		title:c_uuii_p_3995 = { set_de_jure_liege_title = title:d_anping } # 绎幕
-		title:c_uuii_p_74 = { set_de_jure_liege_title = title:d_anping } # 经
+		title:c_uuii_p_74 = { set_de_jure_liege_title = title:d_anping } # 经城
 		title:c_uuii_p_68 = { set_de_jure_liege_title = title:d_anping } # 南㱍
 		title:c_dongwuyang = { set_de_jure_liege_title = title:d_dongjun } # 东武阳
 		title:c_dunqiu = { set_de_jure_liege_title = title:d_dongjun } # 顿丘
-		title:c_weiguo = { set_de_jure_liege_title = title:d_dongjun } # 卫
+		title:c_weiguo = { set_de_jure_liege_title = title:d_dongjun } # 卫城
 		title:c_yinan = { set_de_jure_liege_title = title:d_dongjun } # 阴安
 		title:c_yangping = { set_de_jure_liege_title = title:d_dongjun } # 阳平
 		title:c_uuii_p_1208 = { set_de_jure_liege_title = title:d_dongjun } # 繁阳
@@ -1230,12 +1230,12 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_3048 = { set_de_jure_liege_title = title:d_tianshui } # 平襄
 		title:c_uuii_p_3040 = { set_de_jure_liege_title = title:d_tianshui } # 阿阳
 		title:c_uuii_p_3038 = { set_de_jure_liege_title = title:d_tianshui } # 越勤
-		title:c_uuii_p_3027 = { set_de_jure_liege_title = title:d_tianshui } # 月支城
+		title:c_uuii_p_3027 = { set_de_jure_liege_title = title:d_tianshui } # 月支
 		title:c_baitu = { set_de_jure_liege_title = title:d_tianshui } # 白土
 		title:c_dahua = { set_de_jure_liege_title = title:d_tianshui } # 达化
-		title:c_wanxiucheng = { set_de_jure_liege_title = title:d_tianshui } # 宛秀城
+		title:c_wanxiucheng = { set_de_jure_liege_title = title:d_tianshui } # 宛秀
 		title:c_uuii_p_1542 = { set_de_jure_liege_title = title:d_tianshui } # 河关
-		title:c_uuii_p_1515 = { set_de_jure_liege_title = title:d_tianshui } # 陇
+		title:c_uuii_p_1515 = { set_de_jure_liege_title = title:d_tianshui } # 陇城
 		title:c_uuii_p_1513 = { set_de_jure_liege_title = title:d_tianshui } # 略阳
 		title:c_uuii_p_1509 = { set_de_jure_liege_title = title:d_tianshui } # 陇关
 		title:c_uuii_p_1538 = { set_de_jure_liege_title = title:d_tianshui } # 显亲
@@ -1248,7 +1248,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_shendu = { set_de_jure_liege_title = title:d_tianshui } # 申都
 		title:c_uuii_p_3057 = { set_de_jure_liege_title = title:d_tianshui } # 洮阳
 		title:c_uuii_p_3058 = { set_de_jure_liege_title = title:d_tianshui } # 钟题
-		title:c_uuii_p_1531 = { set_de_jure_liege_title = title:d_tianshui } # 鄣
+		title:c_uuii_p_1531 = { set_de_jure_liege_title = title:d_tianshui } # 鄣城
 		title:c_xiangwu1 = { set_de_jure_liege_title = title:d_tianshui } # 襄武
 		title:c_uuii_p_1522 = { set_de_jure_liege_title = title:d_tianshui } # 狟道
 		title:c_uuii_p_3049 = { set_de_jure_liege_title = title:d_tianshui } # 勇士
@@ -1260,12 +1260,12 @@ hd_markets_merge_dejure_effect = {
 		title:c_xiningzhou = { set_de_jure_liege_title = title:d_fusi } # 鄯州
 		title:c_xining = { set_de_jure_liege_title = title:d_fusi } # 西宁
 		title:c_gerqen = { set_de_jure_liege_title = title:d_fusi } # 赛乾
-		title:c_huang = { set_de_jure_liege_title = title:d_fusi } # 湟
+		title:c_huang = { set_de_jure_liege_title = title:d_fusi } # 湟城
 		title:c_nanmut = { set_de_jure_liege_title = title:d_fusi } # 南木塘
 		title:c_gande = { set_de_jure_liege_title = title:d_fusi } # 甘德
 		title:c_bailan = { set_de_jure_liege_title = title:d_fusi } # 白兰
 		title:c_uuii_p_1967 = { set_de_jure_liege_title = title:d_lujiang } # 六安
-		title:c_uuii_p_1968 = { set_de_jure_liege_title = title:d_lujiang } # 灊
+		title:c_uuii_p_1968 = { set_de_jure_liege_title = title:d_lujiang } # 灊城
 		title:c_uuii_p_1969 = { set_de_jure_liege_title = title:d_lujiang } # 龙舒
 		title:c_uuii_p_1993 = { set_de_jure_liege_title = title:d_lujiang } # 镬里
 		title:c_uuii_p_2000 = { set_de_jure_liege_title = title:d_lujiang } # 合肥
@@ -1277,9 +1277,9 @@ hd_markets_merge_dejure_effect = {
 		title:c_chiyin = { set_de_jure_liege_title = title:d_anfeng } # 池阴
 		title:c_uuii_p_2814 = { set_de_jure_liege_title = title:d_anfeng } # 阴陵
 		title:c_uuii_p_4791 = { set_de_jure_liege_title = title:d_dongyang } # 黎阳
-		title:c_uuii_p_5708 = { set_de_jure_liege_title = title:d_dongyang } # 歙
+		title:c_uuii_p_5708 = { set_de_jure_liege_title = title:d_dongyang } # 歙城
 		title:c_uuii_p_6133 = { set_de_jure_liege_title = title:d_dongyang } # 休阳
-		title:c_uuii_p_6136 = { set_de_jure_liege_title = title:d_dongyang } # 黟
+		title:c_uuii_p_6136 = { set_de_jure_liege_title = title:d_dongyang } # 黟城
 		title:c_uuii_p_6154 = { set_de_jure_liege_title = title:d_dongyang } # 遂安
 		title:c_uuii_p_6124 = { set_de_jure_liege_title = title:d_dongyang } # 始新
 		title:c_uuii_p_4812 = { set_de_jure_liege_title = title:d_dongyang } # 建德
@@ -1313,7 +1313,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_2133 = { set_de_jure_liege_title = title:d_danyang } # 凓阳
 		title:c_uuii_p_5581 = { set_de_jure_liege_title = title:d_danyang } # 赭圻
 		title:c_uuii_p_4789 = { set_de_jure_liege_title = title:d_danyang } # 宣城
-		title:c_uuii_p_6060 = { set_de_jure_liege_title = title:d_danyang } # 泾
+		title:c_uuii_p_6060 = { set_de_jure_liege_title = title:d_danyang } # 泾城
 		title:c_uuii_p_2159 = { set_de_jure_liege_title = title:d_danyang } # 春谷
 		title:c_uuii_p_6116 = { set_de_jure_liege_title = title:d_danyang } # 宛陵
 		title:c_uuii_p_3533 = { set_de_jure_liege_title = title:d_wujun } # 永平
@@ -1341,7 +1341,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_4899 = { set_de_jure_liege_title = title:d_jianan } # 晋江
 		title:c_uuii_p_4882 = { set_de_jure_liege_title = title:d_jianan } # 莆田
 		title:c_uuii_p_4870 = { set_de_jure_liege_title = title:d_jianan } # 长乐
-		title:c_uuii_p_5531 = { set_de_jure_liege_title = title:d_jianan } # 闽
+		title:c_uuii_p_5531 = { set_de_jure_liege_title = title:d_jianan } # 闽城
 		title:c_uuii_p_4874 = { set_de_jure_liege_title = title:d_jianan } # 连江
 		title:c_uuii_p_4876 = { set_de_jure_liege_title = title:d_jianan } # 长溪
 		title:c_uuii_p_5085 = { set_de_jure_liege_title = title:d_jianan } # 基隆
@@ -1373,8 +1373,8 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_6024 = { set_de_jure_liege_title = title:d_luling } # 南野
 		title:c_uuii_p_5154 = { set_de_jure_liege_title = title:d_luling } # 全南
 		title:c_uuii_p_4917 = { set_de_jure_liege_title = title:d_luling } # 信丰
-		title:c_uuii_p_6661 = { set_de_jure_liege_title = title:d_luling } # 雩
-		title:c_uuii_p_6388 = { set_de_jure_liege_title = title:d_luling } # 赣
+		title:c_uuii_p_6661 = { set_de_jure_liege_title = title:d_luling } # 雩城
+		title:c_uuii_p_6388 = { set_de_jure_liege_title = title:d_luling } # 赣城
 		title:c_uuii_p_4954 = { set_de_jure_liege_title = title:d_yuzhang } # 玉山
 		title:c_uuii_p_5622 = { set_de_jure_liege_title = title:d_yuzhang } # 馀汗
 		title:c_uuii_p_5691 = { set_de_jure_liege_title = title:d_yuzhang } # 余干
@@ -1406,7 +1406,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_6277 = { set_de_jure_liege_title = title:d_luling } # 建城
 		title:c_uuii_p_1788 = { set_de_jure_liege_title = title:d_nanyang } # 襄阳
 		title:c_uuii_p_1789 = { set_de_jure_liege_title = title:d_nanyang } # 中庐
-		title:c_uuii_p_1794 = { set_de_jure_liege_title = title:d_nanyang } # 邔
+		title:c_uuii_p_1794 = { set_de_jure_liege_title = title:d_nanyang } # 邔城
 		title:c_uuii_p_1795 = { set_de_jure_liege_title = title:d_nanyang } # 宜城
 		title:c_uuii_p_1797 = { set_de_jure_liege_title = title:d_nanyang } # 祁口
 		title:c_uuii_p_1801 = { set_de_jure_liege_title = title:d_nanyang } # 上黄
@@ -1429,8 +1429,8 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1889 = { set_de_jure_liege_title = title:d_nanjun } # 夔道
 		title:c_uuii_p_3742 = { set_de_jure_liege_title = title:d_nanjun } # 沙渠
 		title:c_uuii_p_3744 = { set_de_jure_liege_title = title:d_nanjun } # 野厢关
-		title:c_uuii_p_3172 = { set_de_jure_liege_title = title:d_nanjun } # 巫
-		title:c_uuii_p_3112 = { set_de_jure_liege_title = title:d_nanyang } # 锡
+		title:c_uuii_p_3172 = { set_de_jure_liege_title = title:d_nanjun } # 巫城
+		title:c_uuii_p_3112 = { set_de_jure_liege_title = title:d_nanyang } # 锡城
 		title:c_uuii_p_3642 = { set_de_jure_liege_title = title:d_nanyang } # 上庸
 		title:c_uuii_p_3643 = { set_de_jure_liege_title = title:d_nanyang } # 武陵
 		title:c_uuii_p_3637 = { set_de_jure_liege_title = title:d_nanyang } # 洵口
@@ -1444,24 +1444,24 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_3754 = { set_de_jure_liege_title = title:d_wuling } # 石门
 		title:c_uuii_p_5031 = { set_de_jure_liege_title = title:d_wuling } # 龙山
 		title:c_uuii_p_5032 = { set_de_jure_liege_title = title:d_wuling } # 永陵
-		title:c_uuii_p_6014 = { set_de_jure_liege_title = title:d_wuling } # 充
+		title:c_uuii_p_6014 = { set_de_jure_liege_title = title:d_wuling } # 充城
 		title:c_uuii_p_6424 = { set_de_jure_liege_title = title:d_wuling } # 酉水
 		title:c_uuii_p_6762 = { set_de_jure_liege_title = title:d_wuling } # 慈利
 		title:c_uuii_p_1757 = { set_de_jure_liege_title = title:d_nanyang } # 南乡
 		title:c_uuii_p_1766 = { set_de_jure_liege_title = title:d_nanyang } # 顺阳
-		title:c_uuii_p_1771 = { set_de_jure_liege_title = title:d_nanyang } # 酇
+		title:c_uuii_p_1771 = { set_de_jure_liege_title = title:d_nanyang } # 酇城
 		title:c_uuii_p_1782 = { set_de_jure_liege_title = title:d_nanyang } # 武当
-		title:c_uuii_p_1746 = { set_de_jure_liege_title = title:d_nanyang } # 析
+		title:c_uuii_p_1746 = { set_de_jure_liege_title = title:d_nanyang } # 析城
 		title:c_uuii_p_1755 = { set_de_jure_liege_title = title:d_nanyang } # 丹水
 		title:c_uuii_p_1898 = { set_de_jure_liege_title = title:d_nanyang } # 平春
 		title:c_uuii_p_1911 = { set_de_jure_liege_title = title:d_nanyang } # 安陆
 		title:c_uuii_p_1922 = { set_de_jure_liege_title = title:d_nanyang } # 石阳
-		title:c_uuii_p_1900 = { set_de_jure_liege_title = title:d_nanyang } # 鄳
+		title:c_uuii_p_1900 = { set_de_jure_liege_title = title:d_nanyang } # 鄳城
 		title:c_uuii_p_1715 = { set_de_jure_liege_title = title:d_nanyang } # 义阳
 		title:c_uuii_p_1698 = { set_de_jure_liege_title = title:d_nanyang } # 复阳
 		title:c_uuii_p_1909 = { set_de_jure_liege_title = title:d_nanyang } # 吉阳
 		title:c_uuii_p_1849 = { set_de_jure_liege_title = title:d_nanyang } # 应山
-		title:c_uuii_p_1844 = { set_de_jure_liege_title = title:d_nanyang } # 随
+		title:c_uuii_p_1844 = { set_de_jure_liege_title = title:d_nanyang } # 随城
 		title:c_uuii_p_1916 = { set_de_jure_liege_title = title:d_nanyang } # 沙羡
 		title:c_uuii_p_1923 = { set_de_jure_liege_title = title:d_nanyang } # 西陵
 		title:c_uuii_p_1867 = { set_de_jure_liege_title = title:d_nanyang } # 竟陵
@@ -1469,31 +1469,31 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1859 = { set_de_jure_liege_title = title:d_nanyang } # 石梵
 		title:c_uuii_p_1851 = { set_de_jure_liege_title = title:d_nanyang } # 南新
 		title:c_uuii_p_1847 = { set_de_jure_liege_title = title:d_nanyang } # 安昌
-		title:c_uuii_p_1861 = { set_de_jure_liege_title = title:d_nanyang } # 鄀
-		title:c_uuii_p_2080 = { set_de_jure_liege_title = title:d_lujiang } # 邾
+		title:c_uuii_p_1861 = { set_de_jure_liege_title = title:d_nanyang } # 鄀城
+		title:c_uuii_p_2080 = { set_de_jure_liege_title = title:d_lujiang } # 邾城
 		title:c_uuii_p_2084 = { set_de_jure_liege_title = title:d_lujiang } # 蔪春
 		title:c_uuii_p_2077 = { set_de_jure_liege_title = title:d_lujiang } # 寻阳
 		title:c_uuii_p_1723 = { set_de_jure_liege_title = title:d_nanyang } # 新野
 		title:c_uuii_p_1727 = { set_de_jure_liege_title = title:d_nanyang } # 湖阳
 		title:c_uuii_p_1800 = { set_de_jure_liege_title = title:d_nanyang } # 蔡阳
-		title:c_uuii_p_1769 = { set_de_jure_liege_title = title:d_nanyang } # 邓
+		title:c_uuii_p_1769 = { set_de_jure_liege_title = title:d_nanyang } # 邓城
 		title:c_uuii_p_1764 = { set_de_jure_liege_title = title:d_nanyang } # 朝阳
 		title:c_uuii_p_1834 = { set_de_jure_liege_title = title:d_nanyang } # 襄乡
-		title:c_uuii_p_1773 = { set_de_jure_liege_title = title:d_nanyang } # 阴
+		title:c_uuii_p_1773 = { set_de_jure_liege_title = title:d_nanyang } # 阴城
 		title:c_uuii_p_1740 = { set_de_jure_liege_title = title:d_nanyang } # 平氏
 		title:c_uuii_p_1934 = { set_de_jure_liege_title = title:d_anfeng } # 戈阳
 		title:c_uuii_p_1944 = { set_de_jure_liege_title = title:d_anfeng } # 西阳
 		title:c_uuii_p_1943 = { set_de_jure_liege_title = title:d_anfeng } # 期思
-		title:c_uuii_p_1932 = { set_de_jure_liege_title = title:d_anfeng } # 轪
+		title:c_uuii_p_1932 = { set_de_jure_liege_title = title:d_anfeng } # 轪城
 		title:c_uuii_p_5067 = { set_de_jure_liege_title = title:d_lingling } # 炎陵
 		title:c_uuii_p_6038 = { set_de_jure_liege_title = title:d_lingling } # 茶陵
-		title:c_uuii_p_6199 = { set_de_jure_liege_title = title:d_lingling } # 酃
+		title:c_uuii_p_6199 = { set_de_jure_liege_title = title:d_lingling } # 酃城
 		title:c_uuii_p_6466 = { set_de_jure_liege_title = title:d_lingling } # 阴山
 		title:c_uuii_p_6811 = { set_de_jure_liege_title = title:d_lingling } # 容陵
-		title:c_uuii_p_6254 = { set_de_jure_liege_title = title:d_lingling } # 便
+		title:c_uuii_p_6254 = { set_de_jure_liege_title = title:d_lingling } # 便城
 		title:c_uuii_p_5072 = { set_de_jure_liege_title = title:d_lingling } # 泠道
 		title:c_uuii_p_5507 = { set_de_jure_liege_title = title:d_lingling } # 耒阳
-		title:c_uuii_p_5596 = { set_de_jure_liege_title = title:d_lingling } # 郴
+		title:c_uuii_p_5596 = { set_de_jure_liege_title = title:d_lingling } # 郴城
 		title:c_uuii_p_6412 = { set_de_jure_liege_title = title:d_lingling } # 汉宁
 		title:c_uuii_p_5593 = { set_de_jure_liege_title = title:d_lingling } # 观阳
 		title:c_uuii_p_5063 = { set_de_jure_liege_title = title:d_lingling } # 常宁
@@ -1515,7 +1515,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_5808 = { set_de_jure_liege_title = title:d_changsha } # 都梁
 		title:c_uuii_p_5039 = { set_de_jure_liege_title = title:d_changsha } # 昭陵
 		title:c_uuii_p_5432 = { set_de_jure_liege_title = title:d_changsha } # 连道
-		title:c_uuii_p_4990 = { set_de_jure_liege_title = title:d_changsha } # 鄂
+		title:c_uuii_p_4990 = { set_de_jure_liege_title = title:d_changsha } # 鄂城
 		title:c_uuii_p_4991 = { set_de_jure_liege_title = title:d_changsha } # 江夏
 		title:c_uuii_p_5457 = { set_de_jure_liege_title = title:d_changsha } # 阳新
 		title:c_uuii_p_5661 = { set_de_jure_liege_title = title:d_changsha } # 州陵
@@ -1554,9 +1554,9 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_3269 = { set_de_jure_liege_title = title:d_yuexi } # 临邛
 		title:c_uuii_p_3283 = { set_de_jure_liege_title = title:d_shujun } # 什邡
 		title:c_uuii_p_4051 = { set_de_jure_liege_title = title:d_shujun } # 雁桥
-		title:c_uuii_p_3302 = { set_de_jure_liege_title = title:d_shujun } # 郪
+		title:c_uuii_p_3302 = { set_de_jure_liege_title = title:d_shujun } # 郪城
 		title:c_uuii_p_3282 = { set_de_jure_liege_title = title:d_shujun } # 雒城
-		title:c_uuii_p_3284 = { set_de_jure_liege_title = title:d_shujun } # 繁
+		title:c_uuii_p_3284 = { set_de_jure_liege_title = title:d_shujun } # 繁城
 		title:c_uuii_p_3705 = { set_de_jure_liege_title = title:d_shujun } # 观阪
 		title:c_uuii_p_3711 = { set_de_jure_liege_title = title:d_shujun } # 绵虒
 		title:c_uuii_p_3713 = { set_de_jure_liege_title = title:d_shujun } # 汶江
@@ -1644,7 +1644,7 @@ hd_markets_merge_dejure_effect = {
 			limit = { game_start_date >= 280.1.1 }
 			title:c_uuii_p_2168 = { set_de_jure_liege_title = title:d_hanzhong }
 		}
-		title:c_uuii_p_3133 = { set_de_jure_liege_title = title:d_hanzhong } # 沮
+		title:c_uuii_p_3133 = { set_de_jure_liege_title = title:d_hanzhong } # 沮城
 		title:c_uuii_p_3134 = { set_de_jure_liege_title = title:d_hanzhong } # 两当
 		title:c_uuii_p_3136 = { set_de_jure_liege_title = title:d_hanzhong } # 武都
 		title:c_uuii_p_3138 = { set_de_jure_liege_title = title:d_hanzhong } # 河池
@@ -1660,24 +1660,20 @@ hd_markets_merge_dejure_effect = {
 		title:c_wujie = { set_de_jure_liege_title = title:d_zitong } # 武街
 		title:c_juchenbg1 = { set_de_jure_liege_title = title:d_zitong } # 麹城
 		title:c_uuii_p_3122 = { set_de_jure_liege_title = title:d_zitong } # 白水
-		title:c_uuii_p_4751 = { set_de_jure_liege_title = title:d_jianning } # 云南
-		title:c_uuii_p_6002 = { set_de_jure_liege_title = title:d_jianning } # 弄栋
-		title:c_uuii_p_5699 = { set_de_jure_liege_title = title:d_jianning } # 秦臧
-		title:c_uuii_p_6658 = { set_de_jure_liege_title = title:d_jianning } # 双柏
+		title:c_uuii_p_4751 = { set_de_jure_liege_title = title:d_yongchang } # 云南
+		title:c_uuii_p_6002 = { set_de_jure_liege_title = title:d_yongchang } # 弄栋
+		title:c_uuii_p_5699 = { set_de_jure_liege_title = title:d_yongchang } # 秦臧
+		title:c_uuii_p_6658 = { set_de_jure_liege_title = title:d_yongchang } # 双柏
 		title:c_uuii_p_5347 = { set_de_jure_liege_title = title:d_zangke } # 涪陵
 		title:c_uuii_p_6088 = { set_de_jure_liege_title = title:d_zangke } # 绥阳
 		title:c_uuii_p_5294 = { set_de_jure_liege_title = title:d_zangke } # 涪川
-		title:c_uuii_p_3701 = { set_de_jure_liege_title = title:d_zangke } # 枳
+		title:c_uuii_p_3701 = { set_de_jure_liege_title = title:d_zangke } # 枳城
 		title:c_uuii_p_5380 = { set_de_jure_liege_title = title:d_yuexi } # 三缝
 		title:c_uuii_p_5381 = { set_de_jure_liege_title = title:d_yuexi } # 会无
 		title:c_uuii_p_5537 = { set_de_jure_liege_title = title:d_yuexi } # 姑复
 		title:c_uuii_p_5655 = { set_de_jure_liege_title = title:d_yuexi } # 大莋
 		title:c_uuii_p_5980 = { set_de_jure_liege_title = title:d_yuexi } # 定莋
 		title:c_uuii_p_6579 = { set_de_jure_liege_title = title:d_yuexi } # 科部
-		title:c_uuii_p_6162 = { set_de_jure_liege_title = title:d_jianning } # 比苏
-		title:c_uuii_p_5333 = { set_de_jure_liege_title = title:d_jianning } # 楪榆
-		title:c_uuii_p_5336 = { set_de_jure_liege_title = title:d_jianning } # 邪龙
-		title:c_uuii_p_5942 = { set_de_jure_liege_title = title:d_jianning } # 遂久
 		title:c_uuii_p_6402 = { set_de_jure_liege_title = title:d_zangke } # 夜郎
 		title:c_uuii_p_6210 = { set_de_jure_liege_title = title:d_zangke } # 始安
 		title:c_uuii_p_6185 = { set_de_jure_liege_title = title:d_zangke } # 隆昆
@@ -1764,7 +1760,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1263 = { set_de_jure_liege_title = title:d_taiyuan } # 原平
 		title:c_uuii_p_2596 = { set_de_jure_liege_title = title:d_taiyuan } # 广武
 		title:c_uuii_p_1053 = { set_de_jure_liege_title = title:d_taiyuan } # 界休
-		title:c_uuii_p_1054 = { set_de_jure_liege_title = title:d_taiyuan } # 邬
+		title:c_uuii_p_1054 = { set_de_jure_liege_title = title:d_taiyuan } # 邬城
 		title:c_uuii_p_1370 = { set_de_jure_liege_title = title:d_taiyuan } # 平周
 		title:c_uuii_p_1505 = { set_de_jure_liege_title = title:d_taiyuan } # 兹氏
 		title:c_uuii_p_1503 = { set_de_jure_liege_title = title:d_taiyuan } # 平陶
@@ -1775,14 +1771,14 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_2670 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 中陵
 		title:c_uuii_p_2674 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 武成
 		title:c_uuii_p_1384 = { set_de_jure_liege_title = title:d_taiyuan } # 中阳
-		title:c_uuii_p_1394 = { set_de_jure_liege_title = title:d_taiyuan } # 蔺
+		title:c_uuii_p_1394 = { set_de_jure_liege_title = title:d_taiyuan } # 蔺城
 		title:c_uuii_p_1389 = { set_de_jure_liege_title = title:d_taiyuan } # 皋狼
-		title:c_uuii_p_1348 = { set_de_jure_liege_title = title:d_taiyuan } # 骆
+		title:c_uuii_p_1348 = { set_de_jure_liege_title = title:d_taiyuan } # 骆城
 		title:c_uuii_p_1303 = { set_de_jure_liege_title = title:d_taiyuan } # 武州
-		title:c_uuii_p_1032 = { set_de_jure_liege_title = title:d_hedong } # 绎
+		title:c_uuii_p_1032 = { set_de_jure_liege_title = title:d_hedong } # 绎城
 		title:c_uuii_p_1036 = { set_de_jure_liege_title = title:d_hedong } # 翼城
 		title:c_uuii_p_1039 = { set_de_jure_liege_title = title:d_hedong } # 襄陵
-		title:c_uuii_p_1046 = { set_de_jure_liege_title = title:d_hedong } # 杨
+		title:c_uuii_p_1046 = { set_de_jure_liege_title = title:d_hedong } # 杨城
 		title:c_uuii_p_1052 = { set_de_jure_liege_title = title:d_hedong } # 永安
 		title:c_uuii_p_1350 = { set_de_jure_liege_title = title:d_hedong } # 皮氏
 		title:c_uuii_p_1354 = { set_de_jure_liege_title = title:d_hedong } # 临汾
@@ -1813,10 +1809,10 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1059 = { set_de_jure_liege_title = title:d_taiyuan } # 榆次
 		title:c_uuii_p_2462 = { set_de_jure_liege_title = title:d_taiyuan } # 狼孟
 		title:c_uuii_p_346 = { set_de_jure_liege_title = title:d_taiyuan } # 阳曲
-		title:c_uuii_p_1057 = { set_de_jure_liege_title = title:d_taiyuan } # 祁
+		title:c_uuii_p_1057 = { set_de_jure_liege_title = title:d_taiyuan } # 祁城
 		title:c_uuii_p_2463 = { set_de_jure_liege_title = title:d_taiyuan } # 京陵
 		title:c_uuii_p_1055 = { set_de_jure_liege_title = title:d_taiyuan } # 中都
-		title:c_uuii_p_1278 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 代
+		title:c_uuii_p_1278 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 代城
 		title:c_uuii_p_1296 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 马城
 		title:c_uuii_p_1308 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 北平邑
 		title:c_uuii_p_1309 = { set_de_jure_liege_title = title:d_yanmen_youzhou } # 狋氏
@@ -1848,7 +1844,7 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_1440 = { set_de_jure_liege_title = title:d_shangjun } # 延水
 		title:c_uuii_p_1452 = { set_de_jure_liege_title = title:d_shangjun } # 门山
 		title:c_uuii_p_1449 = { set_de_jure_liege_title = title:d_shangjun } # 儒林
-		title:c_uuii_p_2785 = { set_de_jure_liege_title = title:d_shangjun } # 妨
+		title:c_uuii_p_2785 = { set_de_jure_liege_title = title:d_shangjun } # 妨城
 		title:c_uuii_p_2800 = { set_de_jure_liege_title = title:d_shangjun } # 缬那
 		title:c_uuii_p_1466 = { set_de_jure_liege_title = title:d_shangjun } # 洛都
 		title:c_uuii_p_1460 = { set_de_jure_liege_title = title:d_shangjun } # 雕阴
@@ -1871,31 +1867,31 @@ hd_markets_merge_dejure_effect = {
 		title:c_uuii_p_2743 = { set_de_jure_liege_title = title:d_wuwei } # 神泉
 		title:c_uuii_p_4722 = { set_de_jure_liege_title = title:d_wuwei } # 步落稽
 		title:c_uuii_p_3579 = { set_de_jure_liege_title = title:d_wuwei } # 三封
-		title:c_uuii_p_2748 = { set_de_jure_liege_title = title:d_wuwei } # 廉
+		title:c_uuii_p_2748 = { set_de_jure_liege_title = title:d_wuwei } # 廉城
 		title:c_uuii_p_1572 = { set_de_jure_liege_title = title:d_wuwei } # 沙陀
 		title:c_uuii_p_3089 = { set_de_jure_liege_title = title:d_wuwei } # 罗伊
 		title:c_uuii_p_2448 = { set_de_jure_liege_title = title:d_fengyi } # 富平
-		title:c_uuii_p_910 = { set_de_jure_liege_title = title:d_fengyi } # 黄白城
+		title:c_uuii_p_910 = { set_de_jure_liege_title = title:d_fengyi } # 黄白
 		title:c_uuii_p_917 = { set_de_jure_liege_title = title:d_fengyi } # 泥阳
 		title:c_uuii_p_923 = { set_de_jure_liege_title = title:d_fengyi } # 云阳
-		title:c_uuii_p_964 = { set_de_jure_liege_title = title:d_fengyi } # 衙
+		title:c_uuii_p_964 = { set_de_jure_liege_title = title:d_fengyi } # 衙城
 		title:c_uuii_p_946 = { set_de_jure_liege_title = title:d_fengyi } # 宜君
 		title:c_uuii_p_937 = { set_de_jure_liege_title = title:d_fengyi } # 祋翉
-		title:c_uuii_p_942 = { set_de_jure_liege_title = title:d_fengyi } # 栗
+		title:c_uuii_p_942 = { set_de_jure_liege_title = title:d_fengyi } # 栗城
 		title:c_uuii_p_929 = { set_de_jure_liege_title = title:d_fengyi } # 漆垣
 		title:c_uuii_p_951 = { set_de_jure_liege_title = title:d_fengyi } # 枸邑
 		title:c_uuii_p_1469 = { set_de_jure_liege_title = title:d_fengyi } # 泥阳
 		title:c_uuii_p_1467 = { set_de_jure_liege_title = title:d_fengyi } # 戈居
 		title:c_uuii_p_1485 = { set_de_jure_liege_title = title:d_fengyi } # 阴盘
 		title:c_uuii_p_1490 = { set_de_jure_liege_title = title:d_fengyi } # 鹑觚
-		title:c_uuii_p_2805 = { set_de_jure_liege_title = title:d_fengyi } # 漆
+		title:c_uuii_p_2805 = { set_de_jure_liege_title = title:d_fengyi } # 漆城
 		title:c_uuii_p_2806 = { set_de_jure_liege_title = title:d_fengyi } # 杜阳
 		title:c_uuii_p_1496 = { set_de_jure_liege_title = title:d_fengyi } # 隃糜
-		title:c_uuii_p_1495 = { set_de_jure_liege_title = title:d_anding } # 缯
+		title:c_uuii_p_1495 = { set_de_jure_liege_title = title:d_anding } # 缯邑
 		title:c_uuii_p_2992 = { set_de_jure_liege_title = title:d_anding } # 焉氏塞
 		title:c_uuii_p_3002 = { set_de_jure_liege_title = title:d_anding } # 乌枝
 		title:c_uuii_p_2999 = { set_de_jure_liege_title = title:d_anding } # 泾阳
-		title:c_uuii_p_2813 = { set_de_jure_liege_title = title:d_anding } # 汧
+		title:c_uuii_p_2813 = { set_de_jure_liege_title = title:d_anding } # 汧城
 		title:c_SW_zhongcheziguo = { set_de_jure_liege_title = title:d_SW_dashiweiguo } # 中车子国
 		title:c_SW_dongcheziguo = { set_de_jure_liege_title = title:d_SW_dashiweiguo } # 东车子国
 		title:c_chezier = { set_de_jure_liege_title = title:d_SW_dashiweiguo } # 车子儿
@@ -1991,7 +1987,7 @@ hd_markets_merge_dejure_effect = {
 	}
 }
 
-# 恢复：同样 1327 个县改回真实法理郡
+# 恢复：同样 1323 个县改回真实法理郡
 hd_markets_restore_dejure_effect = {
 	if = {
 		limit = {
@@ -2115,8 +2111,8 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_6294 = { set_de_jure_liege_title = title:d_fufeng } # 五丈原
 		title:c_uuii_p_880 = { set_de_jure_liege_title = title:d_fufeng } # 散关
 		title:c_uuii_p_881 = { set_de_jure_liege_title = title:d_fufeng } # 北原
-		title:c_uuii_p_890 = { set_de_jure_liege_title = title:d_fufeng } # 雍
-		title:c_uuii_p_891 = { set_de_jure_liege_title = title:d_fufeng } # 郿
+		title:c_uuii_p_890 = { set_de_jure_liege_title = title:d_fufeng } # 雍城
+		title:c_uuii_p_891 = { set_de_jure_liege_title = title:d_fufeng } # 郿城
 		title:c_uuii_p_892 = { set_de_jure_liege_title = title:d_fufeng } # 阳遂
 		title:c_uuii_p_899 = { set_de_jure_liege_title = title:d_xianyang } # 咸阳
 		title:c_uuii_p_5644 = { set_de_jure_liege_title = title:d_xianyang } # 长平
@@ -2135,13 +2131,13 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_820 = { set_de_jure_liege_title = title:d_hongnong } # 函谷关
 		title:c_uuii_p_829 = { set_de_jure_liege_title = title:d_hongnong } # 长水
 		title:c_uuii_p_839 = { set_de_jure_liege_title = title:d_hongnong } # 绳池
-		title:c_uuii_p_842 = { set_de_jure_liege_title = title:d_hongnong } # 陕
+		title:c_uuii_p_842 = { set_de_jure_liege_title = title:d_hongnong } # 陕城
 		title:c_uuii_p_843 = { set_de_jure_liege_title = title:d_hongnong } # 曹阳
 		title:c_uuii_p_845 = { set_de_jure_liege_title = title:d_hongnong } # 弘农
 		title:c_uuii_p_849 = { set_de_jure_liege_title = title:d_hongnong } # 潼关
 		title:c_uuii_p_850 = { set_de_jure_liege_title = title:d_hongnong } # 华阴
 		title:c_uuii_p_1751 = { set_de_jure_liege_title = title:d_shangluo } # 上洛
-		title:c_uuii_p_1749 = { set_de_jure_liege_title = title:d_shangluo } # 商
+		title:c_uuii_p_1749 = { set_de_jure_liege_title = title:d_shangluo } # 商城
 		title:c_uuii_p_1748 = { set_de_jure_liege_title = title:d_shangluo } # 武关
 		title:c_uuii_p_3758 = { set_de_jure_liege_title = title:d_shangluo } # 卢氏
 		title:c_uuii_p_800 = { set_de_jure_liege_title = title:d_shangluo } # 一泉坞
@@ -2154,36 +2150,36 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_805 = { set_de_jure_liege_title = title:d_henan_yuzhou } # 陆浑
 		title:c_uuii_p_809 = { set_de_jure_liege_title = title:d_henan_yuzhou } # 长乐
 		title:c_uuii_p_1607 = { set_de_jure_liege_title = title:d_henan_yuzhou } # 阳人
-		title:c_uuii_p_1608 = { set_de_jure_liege_title = title:d_henan_yuzhou } # 郏
+		title:c_uuii_p_1608 = { set_de_jure_liege_title = title:d_henan_yuzhou } # 郏城
 		title:c_uuii_p_1107 = { set_de_jure_liege_title = title:d_ji } # 获嘉
-		title:c_uuii_p_2478 = { set_de_jure_liege_title = title:d_ji } # 汲
-		title:c_uuii_p_1104 = { set_de_jure_liege_title = title:d_ji } # 共
+		title:c_uuii_p_2478 = { set_de_jure_liege_title = title:d_ji } # 汲城
+		title:c_uuii_p_1104 = { set_de_jure_liege_title = title:d_ji } # 共城
 		title:c_uuii_p_2477 = { set_de_jure_liege_title = title:d_ji } # 脩武
 		title:c_uuii_p_1109 = { set_de_jure_liege_title = title:d_ji } # 朝歌
-		title:c_uuii_p_2330 = { set_de_jure_liege_title = title:d_qiaojun } # 铚
-		title:c_uuii_p_2379 = { set_de_jure_liege_title = title:d_qiaojun } # 郸
+		title:c_uuii_p_2330 = { set_de_jure_liege_title = title:d_qiaojun } # 铚城
+		title:c_uuii_p_2379 = { set_de_jure_liege_title = title:d_qiaojun } # 郸城
 		title:c_uuii_p_2383 = { set_de_jure_liege_title = title:d_qiaojun } # 龙亢
 		title:c_uuii_p_3564 = { set_de_jure_liege_title = title:d_qiaojun } # 临睢
-		title:c_uuii_p_3952 = { set_de_jure_liege_title = title:d_qiaojun } # 向
+		title:c_uuii_p_3952 = { set_de_jure_liege_title = title:d_qiaojun } # 向城
 		title:c_uuii_p_4354 = { set_de_jure_liege_title = title:d_qiaojun } # 山桑
-		title:c_uuii_p_2317 = { set_de_jure_liege_title = title:d_liangguo } # 蒙
+		title:c_uuii_p_2317 = { set_de_jure_liege_title = title:d_liangguo } # 蒙邑
 		title:c_uuii_p_2846 = { set_de_jure_liege_title = title:d_liangguo } # 太寿
 		title:c_uuii_p_2859 = { set_de_jure_liege_title = title:d_liangguo } # 睢阳
-		title:c_uuii_p_4167 = { set_de_jure_liege_title = title:d_liangguo } # 虞
+		title:c_uuii_p_4167 = { set_de_jure_liege_title = title:d_liangguo } # 虞城
 		title:c_uuii_p_486 = { set_de_jure_liege_title = title:d_liangguo } # 下邑
 		title:c_uuii_p_529 = { set_de_jure_liege_title = title:d_liangguo } # 楚丘
 		title:c_uuii_p_556 = { set_de_jure_liege_title = title:d_liangguo } # 考诚
 		title:c_uuii_p_562 = { set_de_jure_liege_title = title:d_liangguo } # 宁陵
 		title:c_uuii_p_4513 = { set_de_jure_liege_title = title:d_liangguo } # 毂熟
-		title:c_uuii_p_495 = { set_de_jure_liege_title = title:d_liangguo } # 砀
+		title:c_uuii_p_495 = { set_de_jure_liege_title = title:d_liangguo } # 砀城
 		title:c_uuii_p_616 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 下蔡
 		title:c_uuii_p_7104 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 平阿
-		title:c_uuii_p_2359 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 慎
+		title:c_uuii_p_2359 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 慎城
 		title:c_uuii_p_6886 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 蒙城
 		title:c_uuii_p_2356 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 思善
 		title:c_uuii_p_7035 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 城父
 		title:c_uuii_p_4135 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 细阳
-		title:c_uuii_p_607 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 宋
+		title:c_uuii_p_607 = { set_de_jure_liege_title = title:d_huainan_yuzhou } # 宋城
 		title:c_uuii_p_1656 = { set_de_jure_liege_title = title:d_runan } # 定颍
 		title:c_uuii_p_1659 = { set_de_jure_liege_title = title:d_runan } # 灈阳
 		title:c_uuii_p_1662 = { set_de_jure_liege_title = title:d_runan } # 阳安
@@ -2203,7 +2199,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1688 = { set_de_jure_liege_title = title:d_xincai } # 新息
 		title:c_uuii_p_4128 = { set_de_jure_liege_title = title:d_xincai } # 鲍阳
 		title:c_uuii_p_3997 = { set_de_jure_liege_title = title:d_nandun } # 南顿
-		title:c_uuii_p_4244 = { set_de_jure_liege_title = title:d_nandun } # 项
+		title:c_uuii_p_4244 = { set_de_jure_liege_title = title:d_nandun } # 项城
 		title:c_uuii_p_4109 = { set_de_jure_liege_title = title:d_nandun } # 乐嘉
 		title:c_uuii_p_1680 = { set_de_jure_liege_title = title:d_nandun } # 平舆
 		title:c_uuii_p_1624 = { set_de_jure_liege_title = title:d_ruyang } # 汝阳
@@ -2214,48 +2210,48 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_4318 = { set_de_jure_liege_title = title:d_xiangcheng } # 濦彊
 		title:c_uuii_p_4300 = { set_de_jure_liege_title = title:d_xiangcheng } # 繁昌
 		title:c_uuii_p_1619 = { set_de_jure_liege_title = title:d_xiangcheng } # 西华
-		title:c_uuii_p_2372 = { set_de_jure_liege_title = title:d_longkang } # 拓
-		title:c_uuii_p_2376 = { set_de_jure_liege_title = title:d_longkang } # 苦
-		title:c_uuii_p_2373 = { set_de_jure_liege_title = title:d_longkang } # 鄢
+		title:c_uuii_p_2372 = { set_de_jure_liege_title = title:d_longkang } # 拓城
+		title:c_uuii_p_2376 = { set_de_jure_liege_title = title:d_longkang } # 苦城
+		title:c_uuii_p_2373 = { set_de_jure_liege_title = title:d_longkang } # 鄢城
 		title:c_uuii_p_494 = { set_de_jure_liege_title = title:d_longkang } # 建平
 		title:c_uuii_p_2297 = { set_de_jure_liege_title = title:d_longkang } # 太丘
-		title:c_uuii_p_502 = { set_de_jure_liege_title = title:d_longkang } # 酂
-		title:c_uuii_p_6953 = { set_de_jure_liege_title = title:d_longkang } # 赖
-		title:c_uuii_p_586 = { set_de_jure_liege_title = title:d_linhuan } # 虹
+		title:c_uuii_p_502 = { set_de_jure_liege_title = title:d_longkang } # 酂城
+		title:c_uuii_p_6953 = { set_de_jure_liege_title = title:d_longkang } # 赖城
+		title:c_uuii_p_586 = { set_de_jure_liege_title = title:d_linhuan } # 虹城
 		title:c_uuii_p_2912 = { set_de_jure_liege_title = title:d_linhuan } # 毂阳
 		title:c_uuii_p_4544 = { set_de_jure_liege_title = title:d_linhuan } # 符离
-		title:c_uuii_p_4223 = { set_de_jure_liege_title = title:d_linhuan } # 蔪
+		title:c_uuii_p_4223 = { set_de_jure_liege_title = title:d_linhuan } # 蔪城
 		title:c_uuii_p_4138 = { set_de_jure_liege_title = title:d_linhuan } # 义成
 		title:c_uuii_p_1638 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 舞阳
 		title:c_uuii_p_1646 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 昆阳
 		title:c_uuii_p_7005 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 父城
-		title:c_uuii_p_1632 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 梁
+		title:c_uuii_p_1632 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 梁城
 		title:c_uuii_p_4319 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 定陵
-		title:c_uuii_p_1651 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 郾
+		title:c_uuii_p_1651 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 郾城
 		title:c_uuii_p_1636 = { set_de_jure_liege_title = title:d_yingchuan_jingzhou } # 鲁阳
 		title:c_uuii_p_4202 = { set_de_jure_liege_title = title:d_jibei_yanzhou } # 糓城
-		title:c_uuii_p_6929 = { set_de_jure_liege_title = title:d_jibei_yanzhou } # 卢
+		title:c_uuii_p_6929 = { set_de_jure_liege_title = title:d_jibei_yanzhou } # 卢城
 		title:c_uuii_p_4645 = { set_de_jure_liege_title = title:d_jibei_yanzhou } # 须昌
 		title:c_uuii_p_4203 = { set_de_jure_liege_title = title:d_jibei_yanzhou } # 祝阿
 		title:c_uuii_p_2281 = { set_de_jure_liege_title = title:d_taishan } # 南武阳
-		title:c_uuii_p_2835 = { set_de_jure_liege_title = title:d_taishan } # 华
-		title:c_uuii_p_383 = { set_de_jure_liege_title = title:d_taishan } # 费
+		title:c_uuii_p_2835 = { set_de_jure_liege_title = title:d_taishan } # 华城
+		title:c_uuii_p_383 = { set_de_jure_liege_title = title:d_taishan } # 费城
 		title:c_uuii_p_391 = { set_de_jure_liege_title = title:d_taishan } # 南城
-		title:c_uuii_p_2278 = { set_de_jure_liege_title = title:d_taishan } # 卞
+		title:c_uuii_p_2278 = { set_de_jure_liege_title = title:d_taishan } # 卞城
 		title:c_uuii_p_2277 = { set_de_jure_liege_title = title:d_taishan } # 梁甫
-		title:c_uuii_p_232 = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 盖
+		title:c_uuii_p_232 = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 盖城
 		title:c_uuii_p_369 = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 蒙阴
 		title:c_uuii_p_235 = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 平阳
 		title:c_xintai = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 新泰
-		title:c_uuii_p_2879 = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 牟
+		title:c_uuii_p_2879 = { set_de_jure_liege_title = title:d_dongguan_yanzhou } # 牟城
 		title:c_uuii_p_3532 = { set_de_jure_liege_title = title:d_rencheng } # 任城
 		title:c_uuii_p_4519 = { set_de_jure_liege_title = title:d_rencheng } # 暇丘
-		title:c_uuii_p_7090 = { set_de_jure_liege_title = title:d_rencheng } # 樊
+		title:c_uuii_p_7090 = { set_de_jure_liege_title = title:d_rencheng } # 樊城
 		title:c_uuii_p_6937 = { set_de_jure_liege_title = title:d_rencheng } # 负瑕
 		title:c_uuii_p_4410 = { set_de_jure_liege_title = title:d_jiyin } # 单父
 		title:c_uuii_p_521 = { set_de_jure_liege_title = title:d_jiyin } # 成武
 		title:c_uuii_p_537 = { set_de_jure_liege_title = title:d_jiyin } # 乘氏
-		title:c_uuii_p_547 = { set_de_jure_liege_title = title:d_jiyin } # 薄
+		title:c_uuii_p_547 = { set_de_jure_liege_title = title:d_jiyin } # 薄城
 		title:c_uuii_p_7087 = { set_de_jure_liege_title = title:d_jiyin } # 己氏
 		title:c_uuii_p_2323 = { set_de_jure_liege_title = title:d_chenliu } # 东昏
 		title:c_uuii_p_548 = { set_de_jure_liege_title = title:d_chenliu } # 济阳
@@ -2268,11 +2264,11 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_674 = { set_de_jure_liege_title = title:d_chenliu } # 平丘
 		title:c_uuii_p_2432 = { set_de_jure_liege_title = title:d_chenliu } # 冤句
 		title:c_uuii_p_20 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 莱芜
-		title:c_uuii_p_2119 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 赢
-		title:c_uuii_p_3379 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 博
+		title:c_uuii_p_2119 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 赢城
+		title:c_uuii_p_3379 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 博城
 		title:c_uuii_p_345 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 山茌
 		title:c_uuii_p_343 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 钜平
-		title:c_uuii_p_341 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 成
+		title:c_uuii_p_341 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 成城
 		title:c_uuii_p_6934 = { set_de_jure_liege_title = title:d_taishan_qingzhou } # 奉高
 		title:c_uuii_p_685 = { set_de_jure_liege_title = title:d_dunqiu } # 离狐
 		title:c_uuii_p_700 = { set_de_jure_liege_title = title:d_dunqiu } # 句阳
@@ -2284,21 +2280,21 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_461 = { set_de_jure_liege_title = title:d_puyang } # 钜野
 		title:c_uuii_p_6963 = { set_de_jure_liege_title = title:d_puyang } # 金乡
 		title:c_qufu = { set_de_jure_liege_title = title:d_lujun } # 曲阜
-		title:c_uuii_p_4114 = { set_de_jure_liege_title = title:d_lujun } # 薛
-		title:c_uuii_p_421 = { set_de_jure_liege_title = title:d_lujun } # 蕃
-		title:c_uuii_p_4231 = { set_de_jure_liege_title = title:d_lujun } # 驺
-		title:c_uuii_p_442 = { set_de_jure_liege_title = title:d_lujun } # 鲁
+		title:c_uuii_p_4114 = { set_de_jure_liege_title = title:d_lujun } # 薛城
+		title:c_uuii_p_421 = { set_de_jure_liege_title = title:d_lujun } # 蕃城
+		title:c_uuii_p_4231 = { set_de_jure_liege_title = title:d_lujun } # 驺城
+		title:c_uuii_p_442 = { set_de_jure_liege_title = title:d_lujun } # 鲁城
 		title:c_uuii_p_2292 = { set_de_jure_liege_title = title:d_peiguo } # 仲奿
-		title:c_uuii_p_2314 = { set_de_jure_liege_title = title:d_peiguo } # 丰
+		title:c_uuii_p_2314 = { set_de_jure_liege_title = title:d_peiguo } # 丰邑
 		title:c_uuii_p_4304 = { set_de_jure_liege_title = title:d_peiguo } # 公丘
-		title:c_uuii_p_4349 = { set_de_jure_liege_title = title:d_peiguo } # 沛
+		title:c_uuii_p_4349 = { set_de_jure_liege_title = title:d_peiguo } # 沛城
 		title:c_uuii_p_2393 = { set_de_jure_liege_title = title:d_peiguo } # 抒秋
 		title:c_uuii_p_2396 = { set_de_jure_liege_title = title:d_peiguo } # 郑陂
-		title:c_uuii_p_761 = { set_de_jure_liege_title = title:d_rongyang } # 荣阳
-		title:c_uuii_p_2430 = { set_de_jure_liege_title = title:d_rongyang } # 京
+		title:c_uuii_p_761 = { set_de_jure_liege_title = title:d_rongyang } # 荥阳
+		title:c_uuii_p_2430 = { set_de_jure_liege_title = title:d_rongyang } # 京邑
 		title:c_uuii_p_757 = { set_de_jure_liege_title = title:d_rongyang } # 成皋
-		title:c_uuii_p_2442 = { set_de_jure_liege_title = title:d_rongyang } # 索
-		title:c_uuii_p_763 = { set_de_jure_liege_title = title:d_rongyang } # 密
+		title:c_uuii_p_2442 = { set_de_jure_liege_title = title:d_rongyang } # 索城
+		title:c_uuii_p_763 = { set_de_jure_liege_title = title:d_rongyang } # 密城
 		title:c_uuii_p_629 = { set_de_jure_liege_title = title:d_rongyang } # 新郑
 		title:c_uuii_p_636 = { set_de_jure_liege_title = title:d_rongyang } # 苑陵
 		title:c_uuii_p_637 = { set_de_jure_liege_title = title:d_rongyang } # 中牟
@@ -2306,16 +2302,16 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_149 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 曲城
 		title:c_uuii_p_154 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 卢乡
 		title:c_uuii_p_158 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 当利
-		title:c_uuii_p_2840 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 掖
-		title:c_uuii_p_4337 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 惤
+		title:c_uuii_p_2840 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 掖城
+		title:c_uuii_p_4337 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 惤城
 		title:c_uuii_p_6916 = { set_de_jure_liege_title = title:d_uuii_p_4337 } # 黄县
 		title:c_uuii_p_2177 = { set_de_jure_liege_title = title:d_jinan } # 东平陵
-		title:c_uuii_p_2180 = { set_de_jure_liege_title = title:d_jinan } # 台
+		title:c_uuii_p_2180 = { set_de_jure_liege_title = title:d_jinan } # 台城
 		title:c_uuii_p_33 = { set_de_jure_liege_title = title:d_jinan } # 土鼓
 		title:c_uuii_p_35 = { set_de_jure_liege_title = title:d_jinan } # 于陵
 		title:c_uuii_p_3539 = { set_de_jure_liege_title = title:d_jinan } # 历城
 		title:c_uuii_p_37 = { set_de_jure_liege_title = title:d_jinan } # 般阳
-		title:c_uuii_p_60 = { set_de_jure_liege_title = title:d_jinan } # 营
+		title:c_uuii_p_60 = { set_de_jure_liege_title = title:d_jinan } # 营城
 		title:c_uuii_p_6907 = { set_de_jure_liege_title = title:d_jinan } # 邹平
 		title:c_uuii_p_6996 = { set_de_jure_liege_title = title:d_jinan } # 梁邹
 		title:c_uuii_p_2197 = { set_de_jure_liege_title = title:d_leling_qingzhou } # 漯沃
@@ -2335,7 +2331,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_2 = { set_de_jure_liege_title = title:d_lean } # 南丰
 		title:c_uuii_p_4066 = { set_de_jure_liege_title = title:d_jibei } # 临邑
 		title:c_uuii_p_75 = { set_de_jure_liege_title = title:d_jibei } # 高鱼
-		title:c_uuii_p_709 = { set_de_jure_liege_title = title:d_jibei } # 范
+		title:c_uuii_p_709 = { set_de_jure_liege_title = title:d_jibei } # 范城
 		title:c_uuii_p_463 = { set_de_jure_liege_title = title:d_jibei } # 安民
 		title:c_uuii_p_2191 = { set_de_jure_liege_title = title:d_jibei } # 清亭
 		title:c_uuii_p_727 = { set_de_jure_liege_title = title:d_jibei } # 仓亭
@@ -2352,7 +2348,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_199 = { set_de_jure_liege_title = title:d_chengyang } # 黔陬
 		title:c_uuii_p_4442 = { set_de_jure_liege_title = title:d_chengyang } # 琅琊
 		title:c_uuii_p_6927 = { set_de_jure_liege_title = title:d_chengyang } # 海曲
-		title:c_uuii_p_7053 = { set_de_jure_liege_title = title:d_chengyang } # 诸
+		title:c_uuii_p_7053 = { set_de_jure_liege_title = title:d_chengyang } # 诸城
 		title:c_uuii_p_7058 = { set_de_jure_liege_title = title:d_chengyang } # 东武
 		title:c_uuii_p_2933 = { set_de_jure_liege_title = title:d_pingchang } # 平昌
 		title:c_uuii_p_7061 = { set_de_jure_liege_title = title:d_pingchang } # 姑慕
@@ -2362,18 +2358,18 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_2850 = { set_de_jure_liege_title = title:d_pingchang } # 夷安
 		title:c_puwang = { set_de_jure_liege_title = title:d_dongguan } # 蒲汪
 		title:c_uuii_p_2231 = { set_de_jure_liege_title = title:d_dongguan } # 沂南
-		title:c_uuii_p_2236 = { set_de_jure_liege_title = title:d_dongguan } # 莒
+		title:c_uuii_p_2236 = { set_de_jure_liege_title = title:d_dongguan } # 莒城
 		title:c_uuii_p_231 = { set_de_jure_liege_title = title:d_dongguan } # 东莞
 		title:c_uuii_p_7015 = { set_de_jure_liege_title = title:d_dongguan } # 沂源
 		title:c_uuii_p_7113 = { set_de_jure_liege_title = title:d_dongguan } # 东安
 		title:c_uuii_p_2245 = { set_de_jure_liege_title = title:d_donghai } # 东海
 		title:c_uuii_p_258 = { set_de_jure_liege_title = title:d_donghai } # 祝其
-		title:c_uuii_p_270 = { set_de_jure_liege_title = title:d_donghai } # 郯
+		title:c_uuii_p_270 = { set_de_jure_liege_title = title:d_donghai } # 郯城
 		title:c_uuii_p_271 = { set_de_jure_liege_title = title:d_donghai } # 厚丘
 		title:c_uuii_p_275 = { set_de_jure_liege_title = title:d_donghai } # 利城
 		title:c_uuii_p_2921 = { set_de_jure_liege_title = title:d_donghai } # 赣榆
-		title:c_uuii_p_257 = { set_de_jure_liege_title = title:d_donghai } # 朐
-		title:c_uuii_p_305 = { set_de_jure_liege_title = title:d_huaiyin } # 舆
+		title:c_uuii_p_257 = { set_de_jure_liege_title = title:d_donghai } # 朐城
+		title:c_uuii_p_305 = { set_de_jure_liege_title = title:d_huaiyin } # 舆城
 		title:c_uuii_p_4542 = { set_de_jure_liege_title = title:d_huaiyin } # 淮阴
 		title:c_uuii_p_4654 = { set_de_jure_liege_title = title:d_huaiyin } # 平安
 		title:c_uuii_p_7011 = { set_de_jure_liege_title = title:d_huaiyin } # 临泽
@@ -2381,22 +2377,22 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_277 = { set_de_jure_liege_title = title:d_xiapei } # 司吾
 		title:c_uuii_p_284 = { set_de_jure_liege_title = title:d_xiapei } # 下邳
 		title:c_uuii_p_285 = { set_de_jure_liege_title = title:d_xiapei } # 取虑
-		title:c_uuii_p_291 = { set_de_jure_liege_title = title:d_xiapei } # 僮
+		title:c_uuii_p_291 = { set_de_jure_liege_title = title:d_xiapei } # 僮城
 		title:c_uuii_p_2911 = { set_de_jure_liege_title = title:d_xiapei } # 吕梁
 		title:c_uuii_p_3377 = { set_de_jure_liege_title = title:d_xiapei } # 泗口
-		title:c_uuii_p_4009 = { set_de_jure_liege_title = title:d_xiapei } # 徐
+		title:c_uuii_p_4009 = { set_de_jure_liege_title = title:d_xiapei } # 徐城
 		title:c_uuii_p_4027 = { set_de_jure_liege_title = title:d_xiapei } # 睢陵
-		title:c_uuii_p_4087 = { set_de_jure_liege_title = title:d_xiapei } # 凌
+		title:c_uuii_p_4087 = { set_de_jure_liege_title = title:d_xiapei } # 凌城
 		title:c_uuii_p_4307 = { set_de_jure_liege_title = title:d_xiapei } # 良成
 		title:c_uuii_p_4648 = { set_de_jure_liege_title = title:d_xiapei } # 曲阳
-		title:c_uuii_p_587 = { set_de_jure_liege_title = title:d_xiapei } # 洨
+		title:c_uuii_p_587 = { set_de_jure_liege_title = title:d_xiapei } # 洨城
 		title:c_uuii_p_6878 = { set_de_jure_liege_title = title:d_xiapei } # 夏丘
 		title:c_xiaxiang = { set_de_jure_liege_title = title:d_xiapei } # 下相
 		title:c_uuii_p_465 = { set_de_jure_liege_title = title:d_lanling } # 兰陵
-		title:c_uuii_p_6974 = { set_de_jure_liege_title = title:d_lanling } # 承
+		title:c_uuii_p_6974 = { set_de_jure_liege_title = title:d_lanling } # 承城
 		title:c_uuii_p_2289 = { set_de_jure_liege_title = title:d_lanling } # 襄贵
 		title:c_uuii_p_402 = { set_de_jure_liege_title = title:d_lanling } # 阴平
-		title:c_uuii_p_6900 = { set_de_jure_liege_title = title:d_lanling } # 咸
+		title:c_uuii_p_6900 = { set_de_jure_liege_title = title:d_lanling } # 咸城
 		title:c_uuii_p_4515 = { set_de_jure_liege_title = title:d_lanling } # 合乡
 		title:c_uuii_p_399 = { set_de_jure_liege_title = title:d_lanling } # 昌虑
 		title:c_uuii_p_1282 = { set_de_jure_liege_title = title:d_shanggu } # 涿鹿
@@ -2404,20 +2400,20 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1286 = { set_de_jure_liege_title = title:d_shanggu } # 沮阳
 		title:c_uuii_p_1289 = { set_de_jure_liege_title = title:d_shanggu } # 下落
 		title:c_uuii_p_1292 = { set_de_jure_liege_title = title:d_shanggu } # 广宁
-		title:c_uuii_p_1294 = { set_de_jure_liege_title = title:d_shanggu } # 宁
+		title:c_uuii_p_1294 = { set_de_jure_liege_title = title:d_shanggu } # 宁城
 		title:c_uuii_p_2605 = { set_de_jure_liege_title = title:d_shanggu } # 沽阳
 		title:c_uuii_p_2553 = { set_de_jure_liege_title = title:d_youbeiping } # 无终
 		title:c_uuii_p_2567 = { set_de_jure_liege_title = title:d_youbeiping } # 土垠
-		title:c_uuii_p_2569 = { set_de_jure_liege_title = title:d_youbeiping } # 纍
+		title:c_uuii_p_2569 = { set_de_jure_liege_title = title:d_youbeiping } # 纍城
 		title:c_uuii_p_2570 = { set_de_jure_liege_title = title:d_youbeiping } # 俊靡
 		title:c_uuii_p_2908 = { set_de_jure_liege_title = title:d_youbeiping } # 徐无
 		title:c_uuii_p_1233 = { set_de_jure_liege_title = title:d_zhuojun } # 方城
-		title:c_uuii_p_1234 = { set_de_jure_liege_title = title:d_zhuojun } # 涿
+		title:c_uuii_p_1234 = { set_de_jure_liege_title = title:d_zhuojun } # 涿城
 		title:c_uuii_p_1236 = { set_de_jure_liege_title = title:d_zhuojun } # 临乡
 		title:c_uuii_p_3562 = { set_de_jure_liege_title = title:d_zhuojun } # 良乡
-		title:c_uuii_p_524 = { set_de_jure_liege_title = title:d_zhuojun } # 易
+		title:c_uuii_p_524 = { set_de_jure_liege_title = title:d_zhuojun } # 易城
 		title:c_uuii_p_542 = { set_de_jure_liege_title = title:d_zhuojun } # 容城
-		title:c_uuii_p_559 = { set_de_jure_liege_title = title:d_zhuojun } # 遒
+		title:c_uuii_p_559 = { set_de_jure_liege_title = title:d_zhuojun } # 遒城
 		title:c_uuii_p_7039 = { set_de_jure_liege_title = title:d_zhuojun } # 故安
 		title:c_uuii_p_6992 = { set_de_jure_liege_title = title:d_zhuojun } # 易京
 		title:c_uuii_p_1246 = { set_de_jure_liege_title = title:d_yuyang } # 安乐
@@ -2426,7 +2422,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1256 = { set_de_jure_liege_title = title:d_yuyang } # 雍奴
 		title:c_uuii_p_1259 = { set_de_jure_liege_title = title:d_yuyang } # 犷平
 		title:c_uuii_p_2538 = { set_de_jure_liege_title = title:d_yuyang } # 泉州
-		title:c_uuii_p_2550 = { set_de_jure_liege_title = title:d_yuyang } # 潞
+		title:c_uuii_p_2550 = { set_de_jure_liege_title = title:d_yuyang } # 潞邑
 		title:c_uuii_p_4384 = { set_de_jure_liege_title = title:d_yuyang } # 渔阳
 		title:c_uuii_p_4471 = { set_de_jure_liege_title = title:d_yuyang } # 平谷
 		title:c_uuii_p_3460 = { set_de_jure_liege_title = title:d_daifangjun } # 沓氏
@@ -2473,12 +2469,12 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_121 = { set_de_jure_liege_title = title:d_bohai } # 浮阳
 		title:c_uuii_p_122 = { set_de_jure_liege_title = title:d_bohai } # 章武
 		title:c_uuii_p_4126 = { set_de_jure_liege_title = title:d_bohai } # 南皮
-		title:c_uuii_p_104 = { set_de_jure_liege_title = title:d_leling } # 般
+		title:c_uuii_p_104 = { set_de_jure_liege_title = title:d_leling } # 般城
 		title:c_uuii_p_4295 = { set_de_jure_liege_title = title:d_leling } # 新乐
 		title:c_wudi = { set_de_jure_liege_title = title:d_leling } # 无棣
 		title:c_uuii_p_103 = { set_de_jure_liege_title = title:d_leling } # 重合
 		title:c_linjing = { set_de_jure_liege_title = title:d_leling } # 临津
-		title:c_uuii_p_101 = { set_de_jure_liege_title = title:d_leling } # 鬲
+		title:c_uuii_p_101 = { set_de_jure_liege_title = title:d_leling } # 鬲城
 		title:c_uuii_p_109 = { set_de_jure_liege_title = title:d_leling } # 东光
 		title:c_uuii_p_1215 = { set_de_jure_liege_title = title:d_hejian } # 任丘
 		title:c_uuii_p_1217 = { set_de_jure_liege_title = title:d_hejian } # 长丰
@@ -2488,16 +2484,16 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1228 = { set_de_jure_liege_title = title:d_hejian } # 束州
 		title:c_uuii_p_2934 = { set_de_jure_liege_title = title:d_hejian } # 弓高
 		title:c_uuii_p_4419 = { set_de_jure_liege_title = title:d_hejian } # 乐城
-		title:c_uuii_p_1210 = { set_de_jure_liege_title = title:d_yangping } # 魏
+		title:c_uuii_p_1210 = { set_de_jure_liege_title = title:d_yangping } # 魏城
 		title:c_uuii_p_16 = { set_de_jure_liege_title = title:d_yangping } # 馆陶
 		title:c_uuii_p_21 = { set_de_jure_liege_title = title:d_yangping } # 清渊
 		title:c_uuii_p_6873 = { set_de_jure_liege_title = title:d_yangping } # 平恩
 		title:c_uuii_p_4032 = { set_de_jure_liege_title = title:d_yangping } # 广宗
-		title:c_uuii_p_25 = { set_de_jure_liege_title = title:d_qinghe } # 鄃
+		title:c_uuii_p_25 = { set_de_jure_liege_title = title:d_qinghe } # 鄃城
 		title:c_uuii_p_31 = { set_de_jure_liege_title = title:d_qinghe } # 甘陵
-		title:c_uuii_p_38 = { set_de_jure_liege_title = title:d_qinghe } # 灵
-		title:c_uuii_p_39 = { set_de_jure_liege_title = title:d_qinghe } # 厝
-		title:c_uuii_p_6894 = { set_de_jure_liege_title = title:d_qinghe } # 东武城
+		title:c_uuii_p_38 = { set_de_jure_liege_title = title:d_qinghe } # 灵城
+		title:c_uuii_p_39 = { set_de_jure_liege_title = title:d_qinghe } # 厝城
+		title:c_uuii_p_6894 = { set_de_jure_liege_title = title:d_qinghe } # 清武
 		title:c_uuii_p_7088 = { set_de_jure_liege_title = title:d_qinghe } # 贝丘
 		title:c_boping = { set_de_jure_liege_title = title:d_pingyuan_jizhou } # 博平
 		title:c_leping = { set_de_jure_liege_title = title:d_pingyuan_jizhou } # 乐平
@@ -2523,31 +2519,31 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_164 = { set_de_jure_liege_title = title:d_julu } # 廮陶
 		title:c_uuii_p_200 = { set_de_jure_liege_title = title:d_julu } # 杨氏
 		title:c_uuii_p_4310 = { set_de_jure_liege_title = title:d_julu } # 巨鹿
-		title:c_uuii_p_7014 = { set_de_jure_liege_title = title:d_julu } # 任
-		title:c_uuii_p_3923 = { set_de_jure_liege_title = title:d_julu } # 鄡
+		title:c_uuii_p_7014 = { set_de_jure_liege_title = title:d_julu } # 任邑
+		title:c_uuii_p_3923 = { set_de_jure_liege_title = title:d_julu } # 鄡城
 		title:c_uuii_p_417 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 饶阳
 		title:c_uuii_p_6863 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 武遂
 		title:c_uuii_p_173 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 南深泽
 		title:c_uuii_p_400 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 安平
-		title:c_uuii_p_7099 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 安
+		title:c_uuii_p_7099 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 安城
 		title:c_uuii_p_7100 = { set_de_jure_liege_title = title:d_zhuojun_jizhou } # 博陵
 		title:c_uuii_p_2579 = { set_de_jure_liege_title = title:d_leping_jizhou } # 乐平
 		title:c_uuii_p_331 = { set_de_jure_liege_title = title:d_leping_jizhou } # 上艾
 		title:c_uuii_p_339 = { set_de_jure_liege_title = title:d_leping_jizhou } # 广牧
-		title:c_uuii_p_2580 = { set_de_jure_liege_title = title:d_leping_jizhou } # 沾
+		title:c_uuii_p_2580 = { set_de_jure_liege_title = title:d_leping_jizhou } # 沾城
 		title:c_uuii_p_512 = { set_de_jure_liege_title = title:d_fanyang } # 北平
 		title:c_uuii_p_543 = { set_de_jure_liege_title = title:d_fanyang } # 范阳
 		title:c_uuii_p_1281 = { set_de_jure_liege_title = title:d_fanyang } # 广昌
 		title:c_uuii_p_522 = { set_de_jure_liege_title = title:d_fanyang } # 灵丘
-		title:c_uuii_p_4818 = { set_de_jure_liege_title = title:d_fanyang } # 北新城
-		title:c_uuii_p_6954 = { set_de_jure_liege_title = title:d_fanyang } # 鄚
-		title:c_uuii_p_438 = { set_de_jure_liege_title = title:d_fanyang } # 唐
+		title:c_uuii_p_4818 = { set_de_jure_liege_title = title:d_fanyang } # 北新
+		title:c_uuii_p_6954 = { set_de_jure_liege_title = title:d_fanyang } # 鄚城
+		title:c_uuii_p_438 = { set_de_jure_liege_title = title:d_fanyang } # 唐城
 		title:c_uuii_p_487 = { set_de_jure_liege_title = title:d_fanyang } # 蒲阴
 		title:c_uuii_p_473 = { set_de_jure_liege_title = title:d_gaoyang } # 高阳
 		title:c_uuii_p_4334 = { set_de_jure_liege_title = title:d_gaoyang } # 中水
 		title:c_uuii_p_4360 = { set_de_jure_liege_title = title:d_gaoyang } # 武垣
 		title:c_uuii_p_1170 = { set_de_jure_liege_title = title:d_xiangguo } # 毛城
-		title:c_uuii_p_1201 = { set_de_jure_liege_title = title:d_xiangguo } # 襄
+		title:c_uuii_p_1201 = { set_de_jure_liege_title = title:d_xiangguo } # 襄都
 		title:c_uuii_p_2535 = { set_de_jure_liege_title = title:d_xiangguo } # 南和
 		title:c_uuii_p_4351 = { set_de_jure_liege_title = title:d_xiangguo } # 武安
 		title:c_uuii_p_2227 = { set_de_jure_liege_title = title:d_xiangguo } # 中丘
@@ -2556,11 +2552,11 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_95 = { set_de_jure_liege_title = title:d_guangchuan } # 南宫
 		title:c_uuii_p_55 = { set_de_jure_liege_title = title:d_guangchuan } # 广川
 		title:c_uuii_p_3995 = { set_de_jure_liege_title = title:d_guangchuan } # 绎幕
-		title:c_uuii_p_74 = { set_de_jure_liege_title = title:d_guangchuan } # 经
+		title:c_uuii_p_74 = { set_de_jure_liege_title = title:d_guangchuan } # 经城
 		title:c_uuii_p_68 = { set_de_jure_liege_title = title:d_guangchuan } # 南㱍
 		title:c_dongwuyang = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 东武阳
 		title:c_dunqiu = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 顿丘
-		title:c_weiguo = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 卫
+		title:c_weiguo = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 卫城
 		title:c_yinan = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 阴安
 		title:c_yangping = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 阳平
 		title:c_uuii_p_1208 = { set_de_jure_liege_title = title:d_yangping_yanzhou } # 繁阳
@@ -2617,12 +2613,12 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_3048 = { set_de_jure_liege_title = title:d_nanan } # 平襄
 		title:c_uuii_p_3040 = { set_de_jure_liege_title = title:d_nanan } # 阿阳
 		title:c_uuii_p_3038 = { set_de_jure_liege_title = title:d_nanan } # 越勤
-		title:c_uuii_p_3027 = { set_de_jure_liege_title = title:d_nanan } # 月支城
+		title:c_uuii_p_3027 = { set_de_jure_liege_title = title:d_nanan } # 月支
 		title:c_baitu = { set_de_jure_liege_title = title:d_xiping } # 白土
 		title:c_dahua = { set_de_jure_liege_title = title:d_xiping } # 达化
-		title:c_wanxiucheng = { set_de_jure_liege_title = title:d_xiping } # 宛秀城
+		title:c_wanxiucheng = { set_de_jure_liege_title = title:d_xiping } # 宛秀
 		title:c_uuii_p_1542 = { set_de_jure_liege_title = title:d_xiping } # 河关
-		title:c_uuii_p_1515 = { set_de_jure_liege_title = title:d_long1 } # 陇
+		title:c_uuii_p_1515 = { set_de_jure_liege_title = title:d_long1 } # 陇城
 		title:c_uuii_p_1513 = { set_de_jure_liege_title = title:d_long1 } # 略阳
 		title:c_uuii_p_1509 = { set_de_jure_liege_title = title:d_long1 } # 陇关
 		title:c_uuii_p_1538 = { set_de_jure_liege_title = title:d_long1 } # 显亲
@@ -2635,7 +2631,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_shendu = { set_de_jure_liege_title = title:d_taoxi1 } # 申都
 		title:c_uuii_p_3057 = { set_de_jure_liege_title = title:d_taoxi1 } # 洮阳
 		title:c_uuii_p_3058 = { set_de_jure_liege_title = title:d_taoxi1 } # 钟题
-		title:c_uuii_p_1531 = { set_de_jure_liege_title = title:d_taoxi1 } # 鄣
+		title:c_uuii_p_1531 = { set_de_jure_liege_title = title:d_taoxi1 } # 鄣城
 		title:c_xiangwu1 = { set_de_jure_liege_title = title:d_xiangwu1 } # 襄武
 		title:c_uuii_p_1522 = { set_de_jure_liege_title = title:d_xiangwu1 } # 狟道
 		title:c_uuii_p_3049 = { set_de_jure_liege_title = title:d_xiangwu1 } # 勇士
@@ -2647,12 +2643,12 @@ hd_markets_restore_dejure_effect = {
 		title:c_xiningzhou = { set_de_jure_liege_title = title:d_longyou } # 鄯州
 		title:c_xining = { set_de_jure_liege_title = title:d_longyou } # 西宁
 		title:c_gerqen = { set_de_jure_liege_title = title:d_longyou } # 赛乾
-		title:c_huang = { set_de_jure_liege_title = title:d_golong } # 湟
+		title:c_huang = { set_de_jure_liege_title = title:d_golong } # 湟城
 		title:c_nanmut = { set_de_jure_liege_title = title:d_golong } # 南木塘
 		title:c_gande = { set_de_jure_liege_title = title:d_golong } # 甘德
 		title:c_bailan = { set_de_jure_liege_title = title:d_golong } # 白兰
 		title:c_uuii_p_1967 = { set_de_jure_liege_title = title:d_luan } # 六安
-		title:c_uuii_p_1968 = { set_de_jure_liege_title = title:d_luan } # 灊
+		title:c_uuii_p_1968 = { set_de_jure_liege_title = title:d_luan } # 灊城
 		title:c_uuii_p_1969 = { set_de_jure_liege_title = title:d_luan } # 龙舒
 		title:c_uuii_p_1993 = { set_de_jure_liege_title = title:d_luan } # 镬里
 		title:c_uuii_p_2000 = { set_de_jure_liege_title = title:d_luan } # 合肥
@@ -2664,9 +2660,9 @@ hd_markets_restore_dejure_effect = {
 		title:c_chiyin = { set_de_jure_liege_title = title:d_guangling_yangzhou } # 池阴
 		title:c_uuii_p_2814 = { set_de_jure_liege_title = title:d_guangling_yangzhou } # 阴陵
 		title:c_uuii_p_4791 = { set_de_jure_liege_title = title:d_xindou } # 黎阳
-		title:c_uuii_p_5708 = { set_de_jure_liege_title = title:d_xindou } # 歙
+		title:c_uuii_p_5708 = { set_de_jure_liege_title = title:d_xindou } # 歙城
 		title:c_uuii_p_6133 = { set_de_jure_liege_title = title:d_xindou } # 休阳
-		title:c_uuii_p_6136 = { set_de_jure_liege_title = title:d_xindou } # 黟
+		title:c_uuii_p_6136 = { set_de_jure_liege_title = title:d_xindou } # 黟城
 		title:c_uuii_p_6154 = { set_de_jure_liege_title = title:d_xindou } # 遂安
 		title:c_uuii_p_6124 = { set_de_jure_liege_title = title:d_xindou } # 始新
 		title:c_uuii_p_4812 = { set_de_jure_liege_title = title:d_xindou } # 建德
@@ -2700,7 +2696,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_2133 = { set_de_jure_liege_title = title:d_yicheng } # 凓阳
 		title:c_uuii_p_5581 = { set_de_jure_liege_title = title:d_yicheng } # 赭圻
 		title:c_uuii_p_4789 = { set_de_jure_liege_title = title:d_yicheng } # 宣城
-		title:c_uuii_p_6060 = { set_de_jure_liege_title = title:d_yicheng } # 泾
+		title:c_uuii_p_6060 = { set_de_jure_liege_title = title:d_yicheng } # 泾城
 		title:c_uuii_p_2159 = { set_de_jure_liege_title = title:d_yicheng } # 春谷
 		title:c_uuii_p_6116 = { set_de_jure_liege_title = title:d_yicheng } # 宛陵
 		title:c_uuii_p_3533 = { set_de_jure_liege_title = title:d_wuxing } # 永平
@@ -2728,7 +2724,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_4899 = { set_de_jure_liege_title = title:d_jinanjun } # 晋江
 		title:c_uuii_p_4882 = { set_de_jure_liege_title = title:d_jinanjun } # 莆田
 		title:c_uuii_p_4870 = { set_de_jure_liege_title = title:d_jinanjun } # 长乐
-		title:c_uuii_p_5531 = { set_de_jure_liege_title = title:d_jinanjun } # 闽
+		title:c_uuii_p_5531 = { set_de_jure_liege_title = title:d_jinanjun } # 闽城
 		title:c_uuii_p_4874 = { set_de_jure_liege_title = title:d_jinanjun } # 连江
 		title:c_uuii_p_4876 = { set_de_jure_liege_title = title:d_jinanjun } # 长溪
 		title:c_uuii_p_5085 = { set_de_jure_liege_title = title:d_taibei } # 基隆
@@ -2760,8 +2756,8 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_6024 = { set_de_jure_liege_title = title:d_nankang } # 南野
 		title:c_uuii_p_5154 = { set_de_jure_liege_title = title:d_nankang } # 全南
 		title:c_uuii_p_4917 = { set_de_jure_liege_title = title:d_nankang } # 信丰
-		title:c_uuii_p_6661 = { set_de_jure_liege_title = title:d_nankang } # 雩
-		title:c_uuii_p_6388 = { set_de_jure_liege_title = title:d_nankang } # 赣
+		title:c_uuii_p_6661 = { set_de_jure_liege_title = title:d_nankang } # 雩城
+		title:c_uuii_p_6388 = { set_de_jure_liege_title = title:d_nankang } # 赣城
 		title:c_uuii_p_4954 = { set_de_jure_liege_title = title:d_poyang } # 玉山
 		title:c_uuii_p_5622 = { set_de_jure_liege_title = title:d_poyang } # 馀汗
 		title:c_uuii_p_5691 = { set_de_jure_liege_title = title:d_poyang } # 余干
@@ -2793,7 +2789,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_6277 = { set_de_jure_liege_title = title:d_ancheng } # 建城
 		title:c_uuii_p_1788 = { set_de_jure_liege_title = title:d_xiangyang } # 襄阳
 		title:c_uuii_p_1789 = { set_de_jure_liege_title = title:d_xiangyang } # 中庐
-		title:c_uuii_p_1794 = { set_de_jure_liege_title = title:d_xiangyang } # 邔
+		title:c_uuii_p_1794 = { set_de_jure_liege_title = title:d_xiangyang } # 邔城
 		title:c_uuii_p_1795 = { set_de_jure_liege_title = title:d_xiangyang } # 宜城
 		title:c_uuii_p_1797 = { set_de_jure_liege_title = title:d_xiangyang } # 祁口
 		title:c_uuii_p_1801 = { set_de_jure_liege_title = title:d_xiangyang } # 上黄
@@ -2816,8 +2812,8 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1889 = { set_de_jure_liege_title = title:d_jianping } # 夔道
 		title:c_uuii_p_3742 = { set_de_jure_liege_title = title:d_jianping } # 沙渠
 		title:c_uuii_p_3744 = { set_de_jure_liege_title = title:d_jianping } # 野厢关
-		title:c_uuii_p_3172 = { set_de_jure_liege_title = title:d_jianping } # 巫
-		title:c_uuii_p_3112 = { set_de_jure_liege_title = title:d_shangyong } # 锡
+		title:c_uuii_p_3172 = { set_de_jure_liege_title = title:d_jianping } # 巫城
+		title:c_uuii_p_3112 = { set_de_jure_liege_title = title:d_shangyong } # 锡城
 		title:c_uuii_p_3642 = { set_de_jure_liege_title = title:d_shangyong } # 上庸
 		title:c_uuii_p_3643 = { set_de_jure_liege_title = title:d_shangyong } # 武陵
 		title:c_uuii_p_3637 = { set_de_jure_liege_title = title:d_shangyong } # 洵口
@@ -2831,24 +2827,24 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_3754 = { set_de_jure_liege_title = title:d_tianmen } # 石门
 		title:c_uuii_p_5031 = { set_de_jure_liege_title = title:d_tianmen } # 龙山
 		title:c_uuii_p_5032 = { set_de_jure_liege_title = title:d_tianmen } # 永陵
-		title:c_uuii_p_6014 = { set_de_jure_liege_title = title:d_tianmen } # 充
+		title:c_uuii_p_6014 = { set_de_jure_liege_title = title:d_tianmen } # 充城
 		title:c_uuii_p_6424 = { set_de_jure_liege_title = title:d_tianmen } # 酉水
 		title:c_uuii_p_6762 = { set_de_jure_liege_title = title:d_tianmen } # 慈利
 		title:c_uuii_p_1757 = { set_de_jure_liege_title = title:d_nanxiang } # 南乡
 		title:c_uuii_p_1766 = { set_de_jure_liege_title = title:d_nanxiang } # 顺阳
-		title:c_uuii_p_1771 = { set_de_jure_liege_title = title:d_nanxiang } # 酇
+		title:c_uuii_p_1771 = { set_de_jure_liege_title = title:d_nanxiang } # 酇城
 		title:c_uuii_p_1782 = { set_de_jure_liege_title = title:d_nanxiang } # 武当
-		title:c_uuii_p_1746 = { set_de_jure_liege_title = title:d_nanxiang } # 析
+		title:c_uuii_p_1746 = { set_de_jure_liege_title = title:d_nanxiang } # 析城
 		title:c_uuii_p_1755 = { set_de_jure_liege_title = title:d_nanxiang } # 丹水
 		title:c_uuii_p_1898 = { set_de_jure_liege_title = title:d_anlu } # 平春
 		title:c_uuii_p_1911 = { set_de_jure_liege_title = title:d_anlu } # 安陆
 		title:c_uuii_p_1922 = { set_de_jure_liege_title = title:d_anlu } # 石阳
-		title:c_uuii_p_1900 = { set_de_jure_liege_title = title:d_anlu } # 鄳
+		title:c_uuii_p_1900 = { set_de_jure_liege_title = title:d_anlu } # 鄳城
 		title:c_uuii_p_1715 = { set_de_jure_liege_title = title:d_anlu } # 义阳
 		title:c_uuii_p_1698 = { set_de_jure_liege_title = title:d_anlu } # 复阳
 		title:c_uuii_p_1909 = { set_de_jure_liege_title = title:d_anlu } # 吉阳
 		title:c_uuii_p_1849 = { set_de_jure_liege_title = title:d_anlu } # 应山
-		title:c_uuii_p_1844 = { set_de_jure_liege_title = title:d_anlu } # 随
+		title:c_uuii_p_1844 = { set_de_jure_liege_title = title:d_anlu } # 随城
 		title:c_uuii_p_1916 = { set_de_jure_liege_title = title:d_anlu } # 沙羡
 		title:c_uuii_p_1923 = { set_de_jure_liege_title = title:d_anlu } # 西陵
 		title:c_uuii_p_1867 = { set_de_jure_liege_title = title:d_jingling } # 竟陵
@@ -2856,31 +2852,31 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1859 = { set_de_jure_liege_title = title:d_jingling } # 石梵
 		title:c_uuii_p_1851 = { set_de_jure_liege_title = title:d_jingling } # 南新
 		title:c_uuii_p_1847 = { set_de_jure_liege_title = title:d_jingling } # 安昌
-		title:c_uuii_p_1861 = { set_de_jure_liege_title = title:d_jingling } # 鄀
-		title:c_uuii_p_2080 = { set_de_jure_liege_title = title:d_qichun } # 邾
+		title:c_uuii_p_1861 = { set_de_jure_liege_title = title:d_jingling } # 鄀城
+		title:c_uuii_p_2080 = { set_de_jure_liege_title = title:d_qichun } # 邾城
 		title:c_uuii_p_2084 = { set_de_jure_liege_title = title:d_qichun } # 蔪春
 		title:c_uuii_p_2077 = { set_de_jure_liege_title = title:d_qichun } # 寻阳
 		title:c_uuii_p_1723 = { set_de_jure_liege_title = title:d_xinye } # 新野
 		title:c_uuii_p_1727 = { set_de_jure_liege_title = title:d_xinye } # 湖阳
 		title:c_uuii_p_1800 = { set_de_jure_liege_title = title:d_xinye } # 蔡阳
-		title:c_uuii_p_1769 = { set_de_jure_liege_title = title:d_xinye } # 邓
+		title:c_uuii_p_1769 = { set_de_jure_liege_title = title:d_xinye } # 邓城
 		title:c_uuii_p_1764 = { set_de_jure_liege_title = title:d_xinye } # 朝阳
 		title:c_uuii_p_1834 = { set_de_jure_liege_title = title:d_xinye } # 襄乡
-		title:c_uuii_p_1773 = { set_de_jure_liege_title = title:d_xinye } # 阴
+		title:c_uuii_p_1773 = { set_de_jure_liege_title = title:d_xinye } # 阴城
 		title:c_uuii_p_1740 = { set_de_jure_liege_title = title:d_xinye } # 平氏
 		title:c_uuii_p_1934 = { set_de_jure_liege_title = title:d_yiyang } # 戈阳
 		title:c_uuii_p_1944 = { set_de_jure_liege_title = title:d_yiyang } # 西阳
 		title:c_uuii_p_1943 = { set_de_jure_liege_title = title:d_yiyang } # 期思
-		title:c_uuii_p_1932 = { set_de_jure_liege_title = title:d_yiyang } # 轪
+		title:c_uuii_p_1932 = { set_de_jure_liege_title = title:d_yiyang } # 轪城
 		title:c_uuii_p_5067 = { set_de_jure_liege_title = title:d_xiangdong } # 炎陵
 		title:c_uuii_p_6038 = { set_de_jure_liege_title = title:d_xiangdong } # 茶陵
-		title:c_uuii_p_6199 = { set_de_jure_liege_title = title:d_xiangdong } # 酃
+		title:c_uuii_p_6199 = { set_de_jure_liege_title = title:d_xiangdong } # 酃城
 		title:c_uuii_p_6466 = { set_de_jure_liege_title = title:d_xiangdong } # 阴山
 		title:c_uuii_p_6811 = { set_de_jure_liege_title = title:d_xiangdong } # 容陵
-		title:c_uuii_p_6254 = { set_de_jure_liege_title = title:d_xiangdong } # 便
+		title:c_uuii_p_6254 = { set_de_jure_liege_title = title:d_xiangdong } # 便城
 		title:c_uuii_p_5072 = { set_de_jure_liege_title = title:d_guiyang } # 泠道
 		title:c_uuii_p_5507 = { set_de_jure_liege_title = title:d_guiyang } # 耒阳
-		title:c_uuii_p_5596 = { set_de_jure_liege_title = title:d_guiyang } # 郴
+		title:c_uuii_p_5596 = { set_de_jure_liege_title = title:d_guiyang } # 郴城
 		title:c_uuii_p_6412 = { set_de_jure_liege_title = title:d_guiyang } # 汉宁
 		title:c_uuii_p_5593 = { set_de_jure_liege_title = title:d_yingyang } # 观阳
 		title:c_uuii_p_5063 = { set_de_jure_liege_title = title:d_yingyang } # 常宁
@@ -2902,7 +2898,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_5808 = { set_de_jure_liege_title = title:d_shaoling } # 都梁
 		title:c_uuii_p_5039 = { set_de_jure_liege_title = title:d_shaoling } # 昭陵
 		title:c_uuii_p_5432 = { set_de_jure_liege_title = title:d_shaoling } # 连道
-		title:c_uuii_p_4990 = { set_de_jure_liege_title = title:d_jiangxia } # 鄂
+		title:c_uuii_p_4990 = { set_de_jure_liege_title = title:d_jiangxia } # 鄂城
 		title:c_uuii_p_4991 = { set_de_jure_liege_title = title:d_jiangxia } # 江夏
 		title:c_uuii_p_5457 = { set_de_jure_liege_title = title:d_jiangxia } # 阳新
 		title:c_uuii_p_5661 = { set_de_jure_liege_title = title:d_jiangxia } # 州陵
@@ -2941,9 +2937,9 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_3269 = { set_de_jure_liege_title = title:d_hanjia } # 临邛
 		title:c_uuii_p_3283 = { set_de_jure_liege_title = title:d_guanghan } # 什邡
 		title:c_uuii_p_4051 = { set_de_jure_liege_title = title:d_guanghan } # 雁桥
-		title:c_uuii_p_3302 = { set_de_jure_liege_title = title:d_guanghan } # 郪
+		title:c_uuii_p_3302 = { set_de_jure_liege_title = title:d_guanghan } # 郪城
 		title:c_uuii_p_3282 = { set_de_jure_liege_title = title:d_guanghan } # 雒城
-		title:c_uuii_p_3284 = { set_de_jure_liege_title = title:d_wenshan } # 繁
+		title:c_uuii_p_3284 = { set_de_jure_liege_title = title:d_wenshan } # 繁城
 		title:c_uuii_p_3705 = { set_de_jure_liege_title = title:d_wenshan } # 观阪
 		title:c_uuii_p_3711 = { set_de_jure_liege_title = title:d_wenshan } # 绵虒
 		title:c_uuii_p_3713 = { set_de_jure_liege_title = title:d_wenshan } # 汶江
@@ -3031,7 +3027,7 @@ hd_markets_restore_dejure_effect = {
 			limit = { game_start_date >= 280.1.1 }
 			title:c_uuii_p_2168 = { set_de_jure_liege_title = title:d_weixing }
 		}
-		title:c_uuii_p_3133 = { set_de_jure_liege_title = title:d_wudou } # 沮
+		title:c_uuii_p_3133 = { set_de_jure_liege_title = title:d_wudou } # 沮城
 		title:c_uuii_p_3134 = { set_de_jure_liege_title = title:d_wudou } # 两当
 		title:c_uuii_p_3136 = { set_de_jure_liege_title = title:d_wudou } # 武都
 		title:c_uuii_p_3138 = { set_de_jure_liege_title = title:d_wudou } # 河池
@@ -3054,17 +3050,13 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_5347 = { set_de_jure_liege_title = title:d_fuling } # 涪陵
 		title:c_uuii_p_6088 = { set_de_jure_liege_title = title:d_fuling } # 绥阳
 		title:c_uuii_p_5294 = { set_de_jure_liege_title = title:d_fuling } # 涪川
-		title:c_uuii_p_3701 = { set_de_jure_liege_title = title:d_fuling } # 枳
+		title:c_uuii_p_3701 = { set_de_jure_liege_title = title:d_fuling } # 枳城
 		title:c_uuii_p_5380 = { set_de_jure_liege_title = title:d_yuexi_ningzhou } # 三缝
 		title:c_uuii_p_5381 = { set_de_jure_liege_title = title:d_yuexi_ningzhou } # 会无
 		title:c_uuii_p_5537 = { set_de_jure_liege_title = title:d_yuexi_ningzhou } # 姑复
 		title:c_uuii_p_5655 = { set_de_jure_liege_title = title:d_yuexi_ningzhou } # 大莋
 		title:c_uuii_p_5980 = { set_de_jure_liege_title = title:d_yuexi_ningzhou } # 定莋
 		title:c_uuii_p_6579 = { set_de_jure_liege_title = title:d_yuexi_ningzhou } # 科部
-		title:c_uuii_p_6162 = { set_de_jure_liege_title = title:d_yongchang } # 比苏
-		title:c_uuii_p_5333 = { set_de_jure_liege_title = title:d_yongchang } # 楪榆
-		title:c_uuii_p_5336 = { set_de_jure_liege_title = title:d_yongchang } # 邪龙
-		title:c_uuii_p_5942 = { set_de_jure_liege_title = title:d_yongchang } # 遂久
 		title:c_uuii_p_6402 = { set_de_jure_liege_title = title:d_yelang } # 夜郎
 		title:c_uuii_p_6210 = { set_de_jure_liege_title = title:d_yelang } # 始安
 		title:c_uuii_p_6185 = { set_de_jure_liege_title = title:d_yelang } # 隆昆
@@ -3151,7 +3143,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1263 = { set_de_jure_liege_title = title:d_xinxing } # 原平
 		title:c_uuii_p_2596 = { set_de_jure_liege_title = title:d_xinxing } # 广武
 		title:c_uuii_p_1053 = { set_de_jure_liege_title = title:d_xihe } # 界休
-		title:c_uuii_p_1054 = { set_de_jure_liege_title = title:d_xihe } # 邬
+		title:c_uuii_p_1054 = { set_de_jure_liege_title = title:d_xihe } # 邬城
 		title:c_uuii_p_1370 = { set_de_jure_liege_title = title:d_xihe } # 平周
 		title:c_uuii_p_1505 = { set_de_jure_liege_title = title:d_xihe } # 兹氏
 		title:c_uuii_p_1503 = { set_de_jure_liege_title = title:d_xihe } # 平陶
@@ -3162,14 +3154,14 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_2670 = { set_de_jure_liege_title = title:d_dingxiang } # 中陵
 		title:c_uuii_p_2674 = { set_de_jure_liege_title = title:d_dingxiang } # 武成
 		title:c_uuii_p_1384 = { set_de_jure_liege_title = title:d_xihe_sili } # 中阳
-		title:c_uuii_p_1394 = { set_de_jure_liege_title = title:d_xihe_sili } # 蔺
+		title:c_uuii_p_1394 = { set_de_jure_liege_title = title:d_xihe_sili } # 蔺城
 		title:c_uuii_p_1389 = { set_de_jure_liege_title = title:d_xihe_sili } # 皋狼
-		title:c_uuii_p_1348 = { set_de_jure_liege_title = title:d_xihe_sili } # 骆
+		title:c_uuii_p_1348 = { set_de_jure_liege_title = title:d_xihe_sili } # 骆城
 		title:c_uuii_p_1303 = { set_de_jure_liege_title = title:d_xihe_sili } # 武州
-		title:c_uuii_p_1032 = { set_de_jure_liege_title = title:d_pingyang } # 绎
+		title:c_uuii_p_1032 = { set_de_jure_liege_title = title:d_pingyang } # 绎城
 		title:c_uuii_p_1036 = { set_de_jure_liege_title = title:d_pingyang } # 翼城
 		title:c_uuii_p_1039 = { set_de_jure_liege_title = title:d_pingyang } # 襄陵
-		title:c_uuii_p_1046 = { set_de_jure_liege_title = title:d_pingyang } # 杨
+		title:c_uuii_p_1046 = { set_de_jure_liege_title = title:d_pingyang } # 杨城
 		title:c_uuii_p_1052 = { set_de_jure_liege_title = title:d_pingyang } # 永安
 		title:c_uuii_p_1350 = { set_de_jure_liege_title = title:d_pingyang } # 皮氏
 		title:c_uuii_p_1354 = { set_de_jure_liege_title = title:d_pingyang } # 临汾
@@ -3200,10 +3192,10 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1059 = { set_de_jure_liege_title = title:d_wuxiang } # 榆次
 		title:c_uuii_p_2462 = { set_de_jure_liege_title = title:d_wuxiang } # 狼孟
 		title:c_uuii_p_346 = { set_de_jure_liege_title = title:d_wuxiang } # 阳曲
-		title:c_uuii_p_1057 = { set_de_jure_liege_title = title:d_wuxiang } # 祁
+		title:c_uuii_p_1057 = { set_de_jure_liege_title = title:d_wuxiang } # 祁城
 		title:c_uuii_p_2463 = { set_de_jure_liege_title = title:d_wuxiang } # 京陵
 		title:c_uuii_p_1055 = { set_de_jure_liege_title = title:d_wuxiang } # 中都
-		title:c_uuii_p_1278 = { set_de_jure_liege_title = title:d_daijun } # 代
+		title:c_uuii_p_1278 = { set_de_jure_liege_title = title:d_daijun } # 代城
 		title:c_uuii_p_1296 = { set_de_jure_liege_title = title:d_daijun } # 马城
 		title:c_uuii_p_1308 = { set_de_jure_liege_title = title:d_daijun } # 北平邑
 		title:c_uuii_p_1309 = { set_de_jure_liege_title = title:d_daijun } # 狋氏
@@ -3235,7 +3227,7 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_1440 = { set_de_jure_liege_title = title:d_xuegan } # 延水
 		title:c_uuii_p_1452 = { set_de_jure_liege_title = title:d_xuegan } # 门山
 		title:c_uuii_p_1449 = { set_de_jure_liege_title = title:d_xuegan } # 儒林
-		title:c_uuii_p_2785 = { set_de_jure_liege_title = title:d_xuegan } # 妨
+		title:c_uuii_p_2785 = { set_de_jure_liege_title = title:d_xuegan } # 妨城
 		title:c_uuii_p_2800 = { set_de_jure_liege_title = title:d_beidi_bingzhou } # 缬那
 		title:c_uuii_p_1466 = { set_de_jure_liege_title = title:d_beidi_bingzhou } # 洛都
 		title:c_uuii_p_1460 = { set_de_jure_liege_title = title:d_beidi_bingzhou } # 雕阴
@@ -3258,31 +3250,31 @@ hd_markets_restore_dejure_effect = {
 		title:c_uuii_p_2743 = { set_de_jure_liege_title = title:d_hexixianbei_liangzhou } # 神泉
 		title:c_uuii_p_4722 = { set_de_jure_liege_title = title:d_hexixianbei_liangzhou } # 步落稽
 		title:c_uuii_p_3579 = { set_de_jure_liege_title = title:d_hexixianbei_liangzhou } # 三封
-		title:c_uuii_p_2748 = { set_de_jure_liege_title = title:d_wuhai } # 廉
+		title:c_uuii_p_2748 = { set_de_jure_liege_title = title:d_wuhai } # 廉城
 		title:c_uuii_p_1572 = { set_de_jure_liege_title = title:d_wuhai } # 沙陀
 		title:c_uuii_p_3089 = { set_de_jure_liege_title = title:d_wuhai } # 罗伊
 		title:c_uuii_p_2448 = { set_de_jure_liege_title = title:d_xiabeidi } # 富平
-		title:c_uuii_p_910 = { set_de_jure_liege_title = title:d_xiabeidi } # 黄白城
+		title:c_uuii_p_910 = { set_de_jure_liege_title = title:d_xiabeidi } # 黄白
 		title:c_uuii_p_917 = { set_de_jure_liege_title = title:d_xiabeidi } # 泥阳
 		title:c_uuii_p_923 = { set_de_jure_liege_title = title:d_xiabeidi } # 云阳
-		title:c_uuii_p_964 = { set_de_jure_liege_title = title:d_changcheng } # 衙
+		title:c_uuii_p_964 = { set_de_jure_liege_title = title:d_changcheng } # 衙城
 		title:c_uuii_p_946 = { set_de_jure_liege_title = title:d_changcheng } # 宜君
 		title:c_uuii_p_937 = { set_de_jure_liege_title = title:d_changcheng } # 祋翉
-		title:c_uuii_p_942 = { set_de_jure_liege_title = title:d_changcheng } # 栗
+		title:c_uuii_p_942 = { set_de_jure_liege_title = title:d_changcheng } # 栗城
 		title:c_uuii_p_929 = { set_de_jure_liege_title = title:d_shangjun_sili } # 漆垣
 		title:c_uuii_p_951 = { set_de_jure_liege_title = title:d_shangjun_sili } # 枸邑
 		title:c_uuii_p_1469 = { set_de_jure_liege_title = title:d_shangjun_sili } # 泥阳
 		title:c_uuii_p_1467 = { set_de_jure_liege_title = title:d_shangjun_sili } # 戈居
 		title:c_uuii_p_1485 = { set_de_jure_liege_title = title:d_xinping } # 阴盘
 		title:c_uuii_p_1490 = { set_de_jure_liege_title = title:d_xinping } # 鹑觚
-		title:c_uuii_p_2805 = { set_de_jure_liege_title = title:d_xinping } # 漆
+		title:c_uuii_p_2805 = { set_de_jure_liege_title = title:d_xinping } # 漆城
 		title:c_uuii_p_2806 = { set_de_jure_liege_title = title:d_xinping } # 杜阳
 		title:c_uuii_p_1496 = { set_de_jure_liege_title = title:d_xinping } # 隃糜
-		title:c_uuii_p_1495 = { set_de_jure_liege_title = title:d_pingliang } # 缯
+		title:c_uuii_p_1495 = { set_de_jure_liege_title = title:d_pingliang } # 缯邑
 		title:c_uuii_p_2992 = { set_de_jure_liege_title = title:d_pingliang } # 焉氏塞
 		title:c_uuii_p_3002 = { set_de_jure_liege_title = title:d_pingliang } # 乌枝
 		title:c_uuii_p_2999 = { set_de_jure_liege_title = title:d_pingliang } # 泾阳
-		title:c_uuii_p_2813 = { set_de_jure_liege_title = title:d_pingliang } # 汧
+		title:c_uuii_p_2813 = { set_de_jure_liege_title = title:d_pingliang } # 汧城
 		title:c_SW_zhongcheziguo = { set_de_jure_liege_title = title:d_SW_heicheziguo } # 中车子国
 		title:c_SW_dongcheziguo = { set_de_jure_liege_title = title:d_SW_heicheziguo } # 东车子国
 		title:c_chezier = { set_de_jure_liege_title = title:d_SW_heicheziguo } # 车子儿

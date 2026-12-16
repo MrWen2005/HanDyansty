@@ -1,0 +1,26 @@
+﻿# 南方风味第四期：铸铜鼓（2026-12-15）
+
+# Scope：角色。百越（含僚人、夜郎）、百濮（含骆越、九真越）传承
+hd_nanfeng_tonggu_culture_trigger = {
+	culture ?= {
+		OR = {
+			has_cultural_pillar = heritage_baiyue
+			has_cultural_pillar = heritage_baipu
+			this = culture:liaoren
+		}
+	}
+}
+
+# Scope：角色。所铸铜鼓为滇式：夜郎人，或首府在南中七郡；不合的铸岭南式。外观、描述与事件 4101 正文共用
+hd_nanfeng_tonggu_dian_style_trigger = {
+	OR = {
+		culture ?= culture:yelang
+		hd_nanfeng_fw_nanzhong_trigger = yes
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhuti }
+	}
+}
+
+# Scope：角色。身边已有一面铜鼓（自铸或继承来的都算）
+hd_nanfeng_tonggu_has_drum_trigger = {
+	any_character_artifact = { has_variable = hd_nanfeng_tonggu }
+}

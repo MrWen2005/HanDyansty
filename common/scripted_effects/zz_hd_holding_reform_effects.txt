@@ -5,12 +5,52 @@ hd_hr_feudalize_holding_effect = {
 	holding_pre_feudalize_effect = yes
 	if = {
 		limit = {
-			barony.holder ?= { hd_hr_city_valid_holder_trigger = yes }
+			barony.holder ?= { can_hold_holding_type = city_holding } # 1.21.2 起用原版触发器：政体可无惩罚持有城市就优先城市
 		}
 		set_holding_type = city_holding
 	}
 	else = {
 		set_holding_type = castle_holding
+	}
+}
+
+# Scope：省份。封建化互动（1.21.2 原版加了地产类型选项）：玩家按所选，AI 走上面的优先城市规则
+# 需要 scope:actor 与互动选项 city_holding / castle_holding / church_holding / temple_citadel_holding
+hd_hr_feudalize_by_option_effect = {
+	if = {
+		limit = {
+			scope:actor = { is_ai = no }
+			scope:city_holding = yes
+		}
+		holding_pre_feudalize_effect = yes
+		set_holding_type = city_holding
+	}
+	else_if = {
+		limit = {
+			scope:actor = { is_ai = no }
+			scope:castle_holding = yes
+		}
+		holding_pre_feudalize_effect = yes
+		set_holding_type = castle_holding
+	}
+	else_if = {
+		limit = {
+			scope:actor = { is_ai = no }
+			scope:church_holding = yes
+		}
+		holding_pre_feudalize_effect = yes
+		set_holding_type = church_holding
+	}
+	else_if = {
+		limit = {
+			scope:actor = { is_ai = no }
+			scope:temple_citadel_holding = yes
+		}
+		holding_pre_feudalize_effect = yes
+		set_holding_type = temple_citadel_holding
+	}
+	else = {
+		hd_hr_feudalize_holding_effect = yes
 	}
 }
 

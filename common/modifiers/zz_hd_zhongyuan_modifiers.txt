@@ -1,0 +1,167 @@
+﻿# 中原风味：修正（2026-12-15）。tonghao 为角色修正，其余为县修正；风物事件的加在首府县，5 年
+
+hd_zhongyuan_minyue_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_zhongyuan_minyuan_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+}
+
+hd_zhongyuan_zhengsu_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.5
+}
+
+hd_zhongyuan_yanfa_modifier = {
+	icon = county_modifier_control_mixed
+	monthly_control_change_when_below_baseline_add = 0.5
+	popular_opinion_add = -5
+}
+
+hd_zhongyuan_shanglu_modifier = {
+	icon = economy_positive
+	commerce_tax_mult = 0.1
+}
+
+hd_zhongyuan_guke_modifier = {
+	icon = county_modifier_opinion_positive
+	commerce_tax_mult = 0.05
+	popular_opinion_add = 5
+}
+
+hd_zhongyuan_xingxue_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+	popular_opinion_add = 5
+}
+
+hd_zhongyuan_shangwu_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+}
+
+hd_zhongyuan_wugui_modifier = {
+	icon = county_modifier_control_negative
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = -0.2
+}
+
+hd_zhongyuan_zhongnong_modifier = {
+	icon = stewardship_positive
+	agricultural_tax_mult = 0.05
+	popular_opinion_add = 5
+}
+
+hd_zhongyuan_jiuguan_modifier = {
+	icon = stewardship_mixed
+	commerce_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+hd_zhongyuan_jinjiu_modifier = {
+	icon = stewardship_mixed
+	agricultural_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+hd_zhongyuan_dijuan_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+	popular_opinion_add = 5
+}
+
+hd_zhongyuan_kenhuang_modifier = {
+	icon = stewardship_positive
+	agricultural_tax_mult = 0.1
+}
+
+hd_zhongyuan_renxia_modifier = {
+	icon = martial_mixed
+	levy_size = 0.1
+	monthly_control_change_when_below_baseline_add = -0.2
+}
+
+hd_zhongyuan_liangshu_modifier = {
+	icon = intrigue_positive
+	garrison_size = 0.15
+	monthly_control_change_when_below_baseline_add = -0.2
+}
+
+hd_zhongyuan_yili_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+hd_zhongyuan_qianjin_da_modifier = {
+	icon = county_modifier_prosperity_positive
+	commerce_tax_mult = 0.1
+	supply_limit_mult = 0.2
+	prosperity_growth_factor = 0.1
+}
+
+hd_zhongyuan_qianjin_xiao_modifier = {
+	icon = county_modifier_prosperity_positive
+	commerce_tax_mult = 0.05
+	supply_limit_mult = 0.1
+}
+
+hd_zhongyuan_shimen_da_modifier = {
+	icon = county_modifier_prosperity_positive
+	commerce_tax_mult = 0.1
+	prosperity_growth_factor = 0.1
+}
+
+hd_zhongyuan_shimen_xiao_modifier = {
+	icon = county_modifier_prosperity_positive
+	commerce_tax_mult = 0.05
+}
+
+hd_zhongyuan_liumen_da_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.15
+	prosperity_growth_factor = 0.1
+}
+
+hd_zhongyuan_liumen_xiao_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+}
+
+hd_zhongyuan_wumeng_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+	garrison_size = 0.15
+}
+
+hd_zhongyuan_wushou_modifier = {
+	icon = martial_mixed
+	levy_size = 0.15
+	popular_opinion_add = -5
+}
+
+hd_zhongyuan_wubei_modifier = {
+	icon = county_modifier_control_negative
+	monthly_control_change_when_below_baseline_add = -0.5
+}
+
+hd_zhongyuan_heshi_modifier = {
+	icon = economy_positive
+	commerce_tax_mult = 0.1
+	popular_opinion_add = 5
+}
+
+hd_zhongyuan_siyili_modifier = {
+	icon = county_modifier_prosperity_mixed
+	commerce_tax_mult = 0.1
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = -5
+}
+
+# 角色：两岸通好，双方各得
+hd_zhongyuan_tonghao_modifier = {
+	icon = economy_positive
+	domain_tax_mult = 0.05
+}

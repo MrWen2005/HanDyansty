@@ -1,0 +1,193 @@
+﻿# 西北风味：三项新文化传统（2026-12-15）。参数与修正都用原版已有的，不另写机制。
+# 于阗＝行像之国；烧当羌、先零羌＝解仇交质；吐谷浑＝青海龙种。
+
+# 行像之国。出处：《佛国记》于阗四月行像十四日，众僧大会，宾客有客僧供养
+tradition_hd_xibei_xingxiang = {
+	category = ritual
+
+	layers = {
+		0 = learning
+		1 = indian
+		4 = temple.dds
+	}
+
+	is_shown = {
+		culture_head ?= {
+			has_religion = religion:buddhism_religion
+		}
+	}
+
+	parameters = {
+		cheaper_guest_recruitment = yes
+	}
+
+	character_modifier = {
+		courtier_and_guest_opinion = 5
+		monthly_piety_from_buildings_mult = 0.15
+	}
+
+	county_modifier = {
+		popular_opinion_add = 5
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_spiritual_or_egalitarian_desc
+				}
+			}
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_hd_xibei_xingxiang }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+}
+
+# 解仇交质。出处：《汉书·赵充国传》《后汉书·西羌传》诸羌解仇交质，共拒外敌
+tradition_hd_xibei_jiechou = {
+	category = societal
+
+	layers = {
+		0 = diplo
+		1 = steppe
+		4 = hostages.dds
+	}
+
+	is_shown = {
+		has_cultural_pillar = heritage_qiang
+	}
+
+	parameters = {
+		facilitate_alliance_acceptance = yes
+		more_hostage_acceptance = yes
+		rivalries_more_common = yes
+	}
+
+	character_modifier = {
+		defender_advantage = 3
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_hd_xibei_jiechou }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+}
+
+# 青海龙种。出处：《魏书·吐谷浑传》冬冰合后放良牝马于青海中小山，所生得驹号为龙种
+tradition_hd_xibei_qinghai_longzhong = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = steppe
+		4 = horses.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:tuyuhun }
+	}
+
+	character_modifier = {
+		diplomatic_range_mult = 0.2
+		light_cavalry_damage_mult = 0.1
+		heavy_cavalry_damage_mult = 0.1
+		trade_good_horses_sell_price_mult = 0.02
+	}
+
+	county_modifier = {
+		trade_good_horses_production_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_bellicose = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_stoic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_bellicose_stoic_or_communal_desc
+				}
+			}
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_hd_xibei_qinghai_longzhong }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+}

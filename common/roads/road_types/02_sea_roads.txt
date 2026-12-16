@@ -1,11 +1,11 @@
-﻿# 汉晋春秋路网，由 tools/hd_markets/recut_roads.py 从 tools/hd_markets/roads_src/ 的快照（tools/hd_roads/gen_roads.py 的产出）重切，端点为 tools/hd_markets/markets.txt 的 87 个市场首府；勿手改。
+﻿# 汉晋春秋路网，由 tools/hd_markets/recut_roads.py 从 tools/hd_markets/roads_src/ 的快照（tools/hd_roads/gen_roads.py 的产出）重切，端点为 tools/hd_markets/markets.txt 的 88 个市场首府；勿手改。
 # 只用快照里已有的相邻省对，gfx/map/spline_network/spline_network.splnet 无需重新生成。
 # 与原版同名，用来盖掉原版那套按原版省份 ID 写的路线。
 
 ########## 沿海海路 ##########
 
 hd_mk_sea_chenguo_to_anfeng_01_road = {
-	# 海路：陈汝（陈） → 寿春（寿春）
+	# 海路：陈汝（陈城） → 寿春（寿春）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -23,7 +23,7 @@ hd_mk_sea_chenguo_to_anfeng_01_road = {
 }
 
 hd_mk_sea_chenguo_to_danyang_01_road = {
-	# 海路：陈汝（陈） → 建业（建业）
+	# 海路：陈汝（陈城） → 建业（建业）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -153,7 +153,7 @@ hd_mk_sea_pingyuan_to_anping_01_road = {
 }
 
 hd_mk_sea_pingyuan_to_guangyang_01_road = {
-	# 海路：平原（平原） → 蓟（蓟）
+	# 海路：平原（平原） → 蓟（蓟城）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -230,7 +230,7 @@ hd_mk_sea_guangling_to_danyang_01_road = {
 }
 
 hd_mk_sea_guangling_to_wujun_01_road = {
-	# 海路：广陵（广陵） → 吴（吴）
+	# 海路：广陵（广陵） → 吴（吴城）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -264,7 +264,7 @@ hd_mk_sea_guangling_to_dongyang_01_road = {
 }
 
 hd_mk_sea_anping_to_guangyang_01_road = {
-	# 海路：信都（信都） → 蓟（蓟）
+	# 海路：信都（信都） → 蓟（蓟城）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -330,7 +330,7 @@ hd_mk_sea_anping_to_lelang_01_road = {
 }
 
 hd_mk_sea_guangyang_to_liaoxi_01_road = {
-	# 海路：蓟（蓟） → 辽西（海阳）
+	# 海路：蓟（蓟城） → 辽西（海阳）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -344,7 +344,7 @@ hd_mk_sea_guangyang_to_liaoxi_01_road = {
 }
 
 hd_mk_sea_guangyang_to_liaodong_01_road = {
-	# 海路：蓟（蓟） → 辽东（辽队）
+	# 海路：蓟（蓟城） → 辽东（辽队）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -360,7 +360,7 @@ hd_mk_sea_guangyang_to_liaodong_01_road = {
 }
 
 hd_mk_sea_guangyang_to_lelang_01_road = {
-	# 海路：蓟（蓟） → 乐浪（增池）
+	# 海路：蓟（蓟城） → 乐浪（增池）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -438,7 +438,7 @@ hd_mk_sea_anfeng_to_danyang_01_road = {
 }
 
 hd_mk_sea_anfeng_to_wujun_01_road = {
-	# 海路：寿春（寿春） → 吴（吴）
+	# 海路：寿春（寿春） → 吴（吴城）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -476,7 +476,7 @@ hd_mk_sea_anfeng_to_dongyang_01_road = {
 }
 
 hd_mk_sea_danyang_to_wujun_01_road = {
-	# 海路：建业（建业） → 吴（吴）
+	# 海路：建业（建业） → 吴（吴城）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -527,7 +527,7 @@ hd_mk_sea_danyang_to_jianan_01_road = {
 }
 
 hd_mk_sea_wujun_to_dongyang_01_road = {
-	# 海路：吴（吴） → 东阳（乌伤）
+	# 海路：吴（吴城） → 东阳（乌伤）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -544,7 +544,7 @@ hd_mk_sea_wujun_to_dongyang_01_road = {
 }
 
 hd_mk_sea_wujun_to_jianan_01_road = {
-	# 海路：吴（吴） → 建安（建安）
+	# 海路：吴（吴城） → 建安（建安）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -673,7 +673,7 @@ hd_mk_sea_zhuzi_to_huimo_01_road = {
 ########## 内河航线 ##########
 
 hd_mk_river_chenguo_to_chenliu_yuzhou_01_road = {
-	# 内河航线：陈汝（陈） → 陈留（陈留）
+	# 内河航线：陈汝（陈城） → 陈留（陈留）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {
@@ -684,7 +684,7 @@ hd_mk_river_chenguo_to_chenliu_yuzhou_01_road = {
 }
 
 hd_mk_river_chenguo_to_dongjun_01_road = {
-	# 内河航线：陈汝（陈） → 濮阳（濮阳）
+	# 内河航线：陈汝（陈城） → 濮阳（濮阳）
 	tier = 0
 	spline_asset_id = 1
 	provinces = {

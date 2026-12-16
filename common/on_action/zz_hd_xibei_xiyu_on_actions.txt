@@ -1,0 +1,16 @@
+﻿# 西北风味：学乌孙言，少年客死异乡时向遣他去的那一家交代（西北二，2026-12-15）
+on_death = { on_actions = { hd_xibei_xiyu_xueyu_death } }
+
+# Root：将死之人。变量 hd_xibei_xueyu_home 只有在外学语的少年才有
+hd_xibei_xiyu_xueyu_death = {
+	trigger = { has_variable = hd_xibei_xueyu_home }
+	effect = {
+		save_scope_as = hd_xibei_shaonian
+		var:hd_xibei_xueyu_home.holder ?= {
+			if = {
+				limit = { NOT = { this = scope:hd_xibei_shaonian } }
+				trigger_event = hd_xibei.2134
+			}
+		}
+	}
+}

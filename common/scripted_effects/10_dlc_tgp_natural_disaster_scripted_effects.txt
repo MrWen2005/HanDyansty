@@ -599,9 +599,9 @@ natural_disaster_death_damage_roll_effect = {
 		else = {
 			random = {
 				chance = natural_disaster_base_death_chance_value
-				add_to_list = killed_characters
 				commanding_army ?= { add_to_list = damaged_armies }
 				knight_army ?= { add_to_list = damaged_armies }
+				hd_bz_disaster_roll_effect = yes	# hd_bz 玩家进列表；AI 先避灾，真死才进
 			}
 		}
 	}
@@ -1045,6 +1045,7 @@ natural_disaster_impact_effect = {
 			natural_disaster_flood = {
 				every_situation_county = {
 					custom = every_disaster_county_custom
+					limit = { NOT = { has_county_modifier = hd_nanfeng_jindi_modifier } } # 南方风味·筑金堤：有金堤的县不受洪水所伤
 					change_county_control = natural_disaster_flood_control_loss_value
 					every_county_province = {
 						limit = { has_holding = yes }

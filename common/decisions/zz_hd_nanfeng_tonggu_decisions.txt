@@ -1,0 +1,44 @@
+﻿# 南方风味第四期：铸铜鼓（2026-12-15）。420 年起，一人一次，已持有铜鼓时不能再铸
+hd_nanfeng_tonggu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	desc = hd_nanfeng_tonggu_decision_desc
+	selection_tooltip = hd_nanfeng_tonggu_decision_tooltip
+	decision_group_type = realm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 420
+		hd_nanfeng_tonggu_culture_trigger = yes
+		NOT = { has_character_flag = hd_nanfeng_tonggu_cast }
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_nanfeng_tonggu_has_drum_tt
+			NOT = { hd_nanfeng_tonggu_has_drum_trigger = yes }
+		}
+	}
+
+	cost = { gold = 300 }
+
+	effect = {
+		hd_nanfeng_tonggu_create_effect = yes
+		hidden_effect = {
+			add_character_flag = hd_nanfeng_tonggu_cast
+			if = {
+				limit = { is_ai = no }
+				trigger_event = hd_nanfeng.4101
+			}
+		}
+	}
+
+	ai_check_interval = 60
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < 600
+		}
+	}
+}

@@ -479,3 +479,4 @@
  culture_parameter_block_printing_university_bonuses_text: "[GetActivityType('activity_adult_education').GetName]学习资料花费：#P -50%#!"
  culture_parameter_cupellation_mine_building_bonuses: "所有拥有#V 矿井#![special_district|E]的[baronies|E][holding|E][taxes|E]：#P @gold_icon![EmptyScope.ScriptValue('innovation_cupellation_mine_tax_bonus_value')|%0+=]#!"
  culture_parameter_unlocks_waterworks_buildings: "解锁[GetBuilding('waterworks_01').GetTypeName|V]线的[buildings|E]"
+ unlock_divine_right_buildings: "解锁[district_tiers|E]：\n$BULLET_WITH_TAB$III级[GetDistrictType('governance_district').GetName]\n$BULLET_WITH_TAB$III级[GetDistrictType('mandala_district').GetName]"

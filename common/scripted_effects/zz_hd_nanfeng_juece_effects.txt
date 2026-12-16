@@ -1,0 +1,314 @@
+﻿# 南方风味第五期：十项决议的效果（2026-12-15）
+# root 一律是办决议的人。scope:hd_nanfeng_juece_target＝抉择事件的对象（俚帅、山中大帅、相持的邻国）。
+#
+# 开峤道与通海道（一对）：
+#   峤道已开＝全局变量 hd_nanfeng_qiaodao_built；海道已通＝全局变量 hd_nanfeng_haidao_port（值为港口县）。
+#   港口县上带全额 hd_nanfeng_haidao_modifier 或半额 hd_nanfeng_haidao_half_modifier：
+#   先通海道再开峤道，开峤道时把全额换成半额；先开峤道再通海道，通海道时直接给半额。两种次序都落到半额。
+#   沉船：yearly_global_pulse 每年看一次港口县，5% 使持有者失一笔钱（见 zz_hd_nanfeng_juece_on_actions.txt），不逐月扫描。
+
+################ 开峤道 ################
+
+# 峤道沿线六县（与 triggers 的 hd_nanfeng_juece_qiaodao_any_county_trigger 同步）
+hd_nanfeng_juece_qiaodao_every_county_effect = {
+	title:c_uuii_p_5624 = { $EFFECT$ = yes } # 零陵
+	title:c_uuii_p_5596 = { $EFFECT$ = yes } # 郴城
+	title:c_uuii_p_5119 = { $EFFECT$ = yes } # 桂阳
+	title:c_uuii_p_5122 = { $EFFECT$ = yes } # 含洭
+	title:c_uuii_p_5653 = { $EFFECT$ = yes } # 浈阳
+	title:c_uuii_p_6860 = { $EFFECT$ = yes } # 曲江
+}
+
+hd_nanfeng_juece_qiaodao_county_effect = {
+	if = {
+		limit = { NOT = { has_county_modifier = hd_nanfeng_qiaodao_modifier } }
+		add_county_modifier = hd_nanfeng_qiaodao_modifier
+	}
+}
+
+# 港口县按峤道是否已开，挂全额或半额海道修正。Scope：任意
+hd_nanfeng_juece_haidao_refresh_effect = {
+	if = {
+		limit = { has_global_variable = hd_nanfeng_haidao_port }
+		global_var:hd_nanfeng_haidao_port = {
+			if = {
+				limit = { has_county_modifier = hd_nanfeng_haidao_modifier }
+				remove_county_modifier = hd_nanfeng_haidao_modifier
+			}
+			if = {
+				limit = { has_county_modifier = hd_nanfeng_haidao_half_modifier }
+				remove_county_modifier = hd_nanfeng_haidao_half_modifier
+			}
+			if = {
+				limit = { has_global_variable = hd_nanfeng_qiaodao_built }
+				add_county_modifier = hd_nanfeng_haidao_half_modifier
+			}
+			else = {
+				add_county_modifier = hd_nanfeng_haidao_modifier
+			}
+		}
+	}
+}
+
+hd_nanfeng_juece_qiaodao_open_effect = {
+	custom_tooltip = {
+		text = hd_nanfeng_qiaodao_counties_tt
+		hd_nanfeng_juece_qiaodao_every_county_effect = { EFFECT = hd_nanfeng_juece_qiaodao_county_effect }
+	}
+	if = {
+		limit = { has_global_variable = hd_nanfeng_haidao_port }
+		custom_tooltip = hd_nanfeng_qiaodao_halves_haidao_tt
+	}
+	hidden_effect = {
+		set_global_variable = { name = hd_nanfeng_qiaodao_built value = root }
+		hd_nanfeng_juece_haidao_refresh_effect = yes
+	}
+}
+
+################ 通海道 ################
+
+# 选港口：连江（温麻船屯故地，临海；东冶在地图上不临海）在我领内就用连江，否则在闽地我领内的沿海县里随取一个。存为 scope:hd_nanfeng_juece_port
+hd_nanfeng_juece_haidao_pick_port_effect = {
+	if = {
+		limit = { title:c_uuii_p_4874 = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } }
+		title:c_uuii_p_4874 = { save_scope_as = hd_nanfeng_juece_port }
+	}
+	else = {
+		title:d_jianan = { every_de_jure_county = { limit = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } add_to_temporary_list = hd_nanfeng_juece_ports } }
+		title:d_jinanjun = { every_de_jure_county = { limit = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } add_to_temporary_list = hd_nanfeng_juece_ports } }
+		title:d_linhai = { every_de_jure_county = { limit = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } add_to_temporary_list = hd_nanfeng_juece_ports } }
+		title:d_linhai_jiangzhou = { every_de_jure_county = { limit = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } add_to_temporary_list = hd_nanfeng_juece_ports } }
+		title:d_taibei = { every_de_jure_county = { limit = { hd_nanfeng_juece_coastal_realm_county_trigger = yes } add_to_temporary_list = hd_nanfeng_juece_ports } }
+		random_in_list = {
+			list = hd_nanfeng_juece_ports
+			save_scope_as = hd_nanfeng_juece_port
+		}
+	}
+}
+
+hd_nanfeng_juece_haidao_open_effect = {
+	hidden_effect = { hd_nanfeng_juece_haidao_pick_port_effect = yes }
+	scope:hd_nanfeng_juece_port ?= {
+		if = {
+			limit = { has_global_variable = hd_nanfeng_qiaodao_built }
+			add_county_modifier = hd_nanfeng_haidao_half_modifier
+		}
+		else = {
+			add_county_modifier = hd_nanfeng_haidao_modifier
+		}
+	}
+	if = {
+		limit = { has_global_variable = hd_nanfeng_qiaodao_built }
+		custom_tooltip = hd_nanfeng_haidao_halved_tt
+	}
+	else = {
+		custom_tooltip = hd_nanfeng_haidao_qiaodao_warning_tt
+	}
+	custom_tooltip = hd_nanfeng_haidao_wreck_tt
+	hidden_effect = {
+		set_global_variable = { name = hd_nanfeng_haidao_port value = scope:hd_nanfeng_juece_port }
+	}
+}
+
+# 沉船：每年一次，5%。Scope：任意
+hd_nanfeng_juece_haidao_wreck_effect = {
+	global_var:hd_nanfeng_haidao_port = {
+		if = {
+			limit = {
+				exists = holder
+				OR = {
+					has_county_modifier = hd_nanfeng_haidao_modifier
+					has_county_modifier = hd_nanfeng_haidao_half_modifier
+				}
+			}
+			random = {
+				chance = 5
+				holder = {
+					if = {
+						limit = { is_ai = no }
+						send_interface_message = {
+							type = event_generic_bad_with_text
+							title = hd_nanfeng_haidao_wreck_msg
+							desc = hd_nanfeng_haidao_wreck_msg_desc
+							left_icon = this
+							remove_short_term_gold = minor_gold_value
+						}
+					}
+					else = {
+						remove_short_term_gold = minor_gold_value
+					}
+				}
+			}
+		}
+	}
+}
+
+################ 俚帅、山中大帅 ################
+
+# Scope：县。持有者的最高领主若是不服的非华夏领主，收进临时列表 hd_nanfeng_juece_lords
+hd_nanfeng_juece_lord_to_list_effect = {
+	if = {
+		limit = {
+			hd_nanfeng_juece_county_of_yi_lord_trigger = yes
+			holder.top_liege = { NOT = { is_in_list = hd_nanfeng_juece_lords } }
+		}
+		holder.top_liege = { add_to_temporary_list = hd_nanfeng_juece_lords }
+	}
+}
+
+# 苍郁、高凉七郡的俚帅（与 triggers 的 hd_nanfeng_juece_any_lishuai_trigger 同步）
+hd_nanfeng_juece_lishuai_list_effect = {
+	title:d_cangwu = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	title:d_cangwu_xiangzhou = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	title:d_yulin = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	title:d_guilin = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	title:d_shian = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	title:d_gaoliang = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	title:d_xinggu_guangzhou = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+}
+
+# 选俚帅：兵力最强的一个，存为 scope:hd_nanfeng_juece_target
+hd_nanfeng_juece_pick_lishuai_effect = {
+	hd_nanfeng_juece_lishuai_list_effect = yes
+	ordered_in_list = {
+		list = hd_nanfeng_juece_lords
+		order_by = max_military_strength
+		save_scope_as = hd_nanfeng_juece_target
+	}
+}
+
+# 选山中大帅：建安郡里兵力最强的一个；再取他在建安郡的一个县（建安县优先），存为 scope:hd_nanfeng_juece_county
+hd_nanfeng_juece_pick_shanshuai_effect = {
+	title:d_jianan = { every_de_jure_county = { hd_nanfeng_juece_lord_to_list_effect = yes } }
+	ordered_in_list = {
+		list = hd_nanfeng_juece_lords
+		order_by = max_military_strength
+		save_scope_as = hd_nanfeng_juece_target
+	}
+	if = {
+		limit = { title:c_uuii_p_5995.holder.top_liege ?= scope:hd_nanfeng_juece_target }
+		title:c_uuii_p_5995 = { save_scope_as = hd_nanfeng_juece_county }
+	}
+	else = {
+		title:d_jianan = {
+			random_de_jure_county = {
+				limit = { holder.top_liege ?= scope:hd_nanfeng_juece_target }
+				save_scope_as = hd_nanfeng_juece_county
+			}
+		}
+	}
+}
+
+# 进讨：对方在当地的其他俚帅好感下降。Scope：root
+hd_nanfeng_juece_jintao_opinion_effect = {
+	hd_nanfeng_juece_lishuai_list_effect = yes
+	every_in_list = {
+		list = hd_nanfeng_juece_lords
+		limit = { NOT = { this = scope:hd_nanfeng_juece_target } }
+		add_opinion = {
+			target = root
+			modifier = hd_nanfeng_jintao_opinion
+			opinion = -20
+		}
+	}
+}
+
+# 劝其归附：照对方 AI 的接受度决定（execute_threshold = accept，好感、兵力等都由互动的 ai_accept 权衡）。
+# mod 的“劝其归附”与原版“要求臣服”的 is_shown 互斥，先试前者，未成再试后者；不合条件的互动 run_interaction 什么也不做。
+# Scope：root；对象 scope:hd_nanfeng_juece_target
+hd_nanfeng_juece_try_vassalize_effect = {
+	run_interaction = {
+		interaction = hd_warlord_offer_vassalization_interaction
+		actor = root
+		recipient = scope:hd_nanfeng_juece_target
+		execute_threshold = accept
+	}
+	if = {
+		limit = {
+			scope:hd_nanfeng_juece_target = { NOT = { target_is_liege_or_above = root } }
+		}
+		run_interaction = {
+			interaction = offer_vassalization_interaction
+			actor = root
+			recipient = scope:hd_nanfeng_juece_target
+			execute_threshold = accept
+		}
+	}
+}
+
+# 遗以财币、许以官号，再看对方肯不肯归附；结果以通知告知。参数 FUZU = yes 时（开建安），归附后我得“山民不入租赋”5 年
+hd_nanfeng_juece_zhaofu_effect = {
+	scope:hd_nanfeng_juece_target = {
+		add_opinion = {
+			target = root
+			modifier = hd_nanfeng_zhaofu_opinion
+			opinion = 30
+		}
+	}
+	custom_tooltip = hd_nanfeng_zhaofu_weigh_tt
+	hidden_effect = {
+		hd_nanfeng_juece_try_vassalize_effect = yes
+		if = {
+			limit = {
+				scope:hd_nanfeng_juece_target = { target_is_liege_or_above = root }
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_nanfeng_zhaofu_yes_toast
+				left_icon = root
+				right_icon = scope:hd_nanfeng_juece_target
+				if = {
+					limit = { always = $FUZU$ }
+					add_character_modifier = {
+						modifier = hd_nanfeng_buruzufu_modifier
+						years = 5
+					}
+				}
+			}
+		}
+		else = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = hd_nanfeng_zhaofu_no_toast
+				left_icon = root
+				right_icon = scope:hd_nanfeng_juece_target
+			}
+		}
+	}
+}
+
+################ 开建安：进兵得胜，收山民为兵 ################
+
+# on_title_gain（root＝新持有者，scope:title＝易主的县）。县上的标记由开建安甲选项写下（值为宣战者），易主后一律清掉
+hd_nanfeng_juece_jianan_title_gain_effect = {
+	if = {
+		limit = {
+			scope:title.var:hd_nanfeng_jianan_dw ?= root
+			OR = {
+				scope:transfer_type = flag:conquest
+				scope:transfer_type = flag:conquest_holy_war
+				scope:transfer_type = flag:conquest_claim
+				scope:transfer_type = flag:conquest_populist
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = hd_nanfeng_shanbing_toast
+				left_icon = root
+				add_character_modifier = {
+					modifier = hd_nanfeng_shanbing_modifier
+					years = 10
+				}
+			}
+		}
+		else = {
+			add_character_modifier = {
+				modifier = hd_nanfeng_shanbing_modifier
+				years = 10
+			}
+		}
+	}
+	scope:title = { remove_variable = hd_nanfeng_jianan_dw }
+}

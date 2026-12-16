@@ -1,0 +1,16 @@
+﻿# 东北风味第三期：经略决议数值（2026-12-15）
+
+# Scope：县头衔（胜利结算时）。取地的先后：与我接壤的优先，其次带方旧地，再看繁荣
+hd_dongbei_jl_county_value = {
+	value = prosperity_level
+	if = {
+		limit = {
+			any_neighboring_county = { holder.top_liege ?= scope:attacker.top_liege }
+		}
+		add = 1000
+	}
+	if = {
+		limit = { duchy ?= title:d_daifang }
+		add = 500
+	}
+}

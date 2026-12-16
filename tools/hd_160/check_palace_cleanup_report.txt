@@ -1,0 +1,105 @@
+1. 编码、换行、括号
+   ok common/on_action/zz_hd_palace_crisis_on_actions.txt CRLF BOM
+   ok common/scripted_effects/zz_hd_palace_crisis_effects.txt CRLF BOM
+   ok common/scripted_effects/zzzzzz_hd4_cao_effects.txt LF BOM
+   ok common/scripted_effects/zzzzzz_hd4_core_effects.txt LF BOM
+   ok events/zz_hd_anti_regent_events.txt LF BOM
+   已删文件 events/zz_hd_cao_chain_events.txt
+   ok events/zz_hd_palace_crisis_events.txt CRLF BOM
+   ok localization/english/zz_hd_cao_chain_l_english.yml LF BOM
+   已删文件 localization/english/zz_tr_zz_hd_cao_chain_l_english.yml
+   ok localization/japanese/zz_hd_cao_chain_l_japanese.yml LF BOM
+   ok localization/korean/zz_hd_cao_chain_l_korean.yml LF BOM
+   ok localization/replace/english/zz_tr_zzzzzz_hd4_l_english.yml LF BOM
+   ok localization/replace/japanese/zzzzzz_hd4_l_japanese.yml LF BOM
+   ok localization/replace/korean/zzzzzz_hd4_l_korean.yml LF BOM
+   ok localization/replace/simp_chinese/zzzzzz_hd4_l_simp_chinese.yml CRLF BOM
+   ok localization/simp_chinese/zz_hd_cao_chain_l_simp_chinese.yml CRLF BOM
+   ok common/on_action/WJ_sili_on_actions.txt CRLF BOM
+   ok common/on_action/WJ_zhoumu_on_actions.txt LF BOM
+   ok common/on_action/hd_legendary_weapons_startup.txt LF BOM
+   ok common/scripted_effects/zz_hd184r_dong_effects.txt LF BOM
+   已删文件 common/scripted_effects/zz_hd_dong_arrival_liangzhou_effects.txt
+   ok common/scripted_effects/zzzzzz_hds_core_effects.txt LF BOM
+   ok common/scripted_triggers/zz_hd_lc_triggers.txt LF BOM
+   已删文件 common/scripted_triggers/zz_hd_palace_crisis_triggers.txt
+   ok events/zz_hd_world_news_events.txt LF BOM
+   ok localization/english/zz_hd_english_completion_news_names_l_english.yml LF BOM
+   ok localization/english/zz_hd_palace_crisis_l_english.yml LF BOM
+   ok localization/english/zz_tr_hd184r_l_english.yml LF BOM
+   ok localization/japanese/zz_hd_palace_crisis_l_japanese.yml LF BOM
+   ok localization/korean/zz_hd_palace_crisis_l_korean.yml LF BOM
+   ok localization/simp_chinese/zz_hd184r_l_simp_chinese.yml CRLF BOM
+   ok localization/simp_chinese/zz_hd_palace_crisis_l_simp_chinese.yml CRLF BOM
+   ok localization/simp_chinese/zz_hd_world_news_l_simp_chinese.yml CRLF BOM
+2. 残留引用（去注释）
+   残留 0 处
+3. 190 开局脚本用到的事件 / 效果 / 旗标
+   事件 hd_anti_regent.0002 存在
+   事件 hd_anti_regent.0092 存在
+   事件 hd_palace_crisis.0023 存在
+   190 开局两文件引用的 effect/trigger/事件/on_action：253 个，全部有定义：是
+   旗标 hd_palace_crisis_started：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt']
+   旗标 hd_palace_he_jin_killed：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt']
+   旗标 hd_palace_purge_completed：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt']
+   旗标 hds_dong_entered：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt', 'common/scripted_triggers/zzzzzz_hds_triggers.txt']
+   旗标 hd_hev_184_deposition：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt']
+   旗标 hd_hev_184_dingyuan_killed：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt']
+   旗标 hd_hev_184_yuan_flee：190 仍预置；读取方 ['common/scripted_guis/hd_hev_scripted_guis.txt']
+   旗标 hd_dong_arrival_liangzhou_released：190 仍预置；读取方 无（只剩写入，无害）
+4. 各开局日可达集：改前 vs 改后
+  == 第一轮+第二轮合计（第一轮改前 → 现在）
+   22.11.13   改前 20959 改后 20958；少了 1（其中被删定义 0）多了 0
+      另有 1 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   89.1.30    改前 20978 改后 20977；少了 1（其中被删定义 0）多了 0
+      另有 1 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   160.1.26   改前 54267 改后 54187；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）：effect:hd184r_dong_xiliang_troops_effect, effect:hd4_cao_companions_effect, effect:hd4_cao_employ_family_effect, effect:hd4_cao_finish_early_effect, effect:hd4_cao_sword_effect, effect:hd4_yuan_bohai_reward_effect, effect:hd4_yuan_recruit_effect, effect:hd_create_qixing_baodao_effect, effect:hd_yuan_expansion_bootstrap_effect, effect:hd_yuan_expansion_complete_effect, effect:hd_yuan_expansion_create_controller_effect, effect:hd_yuan_expansion_finish_region_effect, effect:hd_yuan_expansion_queue_menu_effect, effect:hd_yuan_expansion_start_region_effect, effect:hd_yuan_expansion_tick_effect, effect:hd_yuan_expansion_try_war_effect, effect:hd_yuan_expansion_update_personal_story_effect, effect:hds_claim_owned_duchies_effect, effect:hds_launch_selected_effect, effect:hds_nr_scan_regional_pairs_effect, effect:hds_try_regional_war_effect, effect:hds_yuan_split_effect, effect:hds_yuan_tick_effect, event:hd4_yuan.0001, event:hd_anti_regent.0092, event:hd_yuan_expansion.1000, event:hds.2000, event:hds.2001, event:hds.2002, on_action:hd_legendary_weapons_after_lobby, story_cycles:hd_story_yuan_expansion, trigger:hd_yuan_expansion_all_regions_controlled_trigger, trigger:hd_yuan_expansion_any_region_has_target_trigger, trigger:hd_yuan_expansion_controls_region_trigger, trigger:hd_yuan_expansion_region_has_target_trigger, trigger:hd_yuan_expansion_region_war_running_trigger, trigger:hds_can_campaign_trigger, trigger:hds_candidate_enemy_trigger, trigger:hds_target_not_owned_trigger, trigger:hds_yuan_split_ready_trigger
+   190.1.1    改前 53757 改后 53716；少了 41（其中被删定义 41）多了 0
+      少掉的被删定义：effect:hd184r_mei_drop_kingdom_effect, effect:hd184r_mei_move_dejure_effect, effect:hd184r_meiguo_add_bingzhou_effect, effect:hd184r_meiguo_create_effect, effect:hd4_cao_dispatch_stage_effect, effect:hd4_cao_escape_effect, effect:hd4_yuan_arrive_effect, effect:hd4_yuan_recovery_effect, effect:hd_cao_abort_chenliu_migration_effect, effect:hd_dong_arrival_release_liangzhou_dukes_effect, effect:hd_dong_lock_succession_effect, effect:hd_force_dong_celestial_effect, effect:hd_force_dong_regency_effect, effect:hd_palace_purge_effect, effect:hd_try_start_palace_crisis_effect, effect:hds_dong_arrived_effect, event:hd_anti_regent.0091, event:hd_cao_chain.0001, event:hd_cao_chain.0002, event:hd_cao_chain.0003, event:hd_cao_chain.0004, event:hd_cao_chain.0006, event:hd_cao_chain.0090, event:hd_cao_chain.0094, event:hd_palace_crisis.0001, event:hd_palace_crisis.0002, event:hd_palace_crisis.0003, event:hd_palace_crisis.0004, event:hd_palace_crisis.0005, event:hd_palace_crisis.0006, event:hd_palace_crisis.0007, event:hd_palace_crisis.0015, event:hd_palace_crisis.0016, event:hd_palace_crisis.0020, event:hd_palace_crisis.0021, event:hd_palace_crisis.0022, event:hd_world_news.0002, event:hd_world_news.0003, event:hd_world_news.0004, on_action:hd_palace_crisis_on_death, trigger:hd_palace_crisis_conditions_met
+   218.1.1    改前 53484 改后 53406；少了 78（其中被删定义 40）多了 0
+      少掉的被删定义：effect:hd184r_mei_drop_kingdom_effect, effect:hd184r_mei_move_dejure_effect, effect:hd184r_meiguo_add_bingzhou_effect, effect:hd184r_meiguo_create_effect, effect:hd4_cao_escape_effect, effect:hd4_yuan_arrive_effect, effect:hd4_yuan_recovery_effect, effect:hd_cao_abort_chenliu_migration_effect, effect:hd_dong_arrival_release_liangzhou_dukes_effect, effect:hd_dong_lock_succession_effect, effect:hd_force_dong_celestial_effect, effect:hd_force_dong_regency_effect, effect:hd_palace_purge_effect, effect:hd_try_start_palace_crisis_effect, effect:hds_dong_arrived_effect, event:hd_anti_regent.0091, event:hd_cao_chain.0001, event:hd_cao_chain.0002, event:hd_cao_chain.0003, event:hd_cao_chain.0004, event:hd_cao_chain.0006, event:hd_cao_chain.0090, event:hd_cao_chain.0094, event:hd_palace_crisis.0001, event:hd_palace_crisis.0002, event:hd_palace_crisis.0003, event:hd_palace_crisis.0004, event:hd_palace_crisis.0005, event:hd_palace_crisis.0006, event:hd_palace_crisis.0007, event:hd_palace_crisis.0015, event:hd_palace_crisis.0016, event:hd_palace_crisis.0020, event:hd_palace_crisis.0021, event:hd_palace_crisis.0022, event:hd_world_news.0002, event:hd_world_news.0003, event:hd_world_news.0004, on_action:hd_palace_crisis_on_death, trigger:hd_palace_crisis_conditions_met
+      另有 38 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）：effect:hd184r_dong_xiliang_troops_effect, effect:hd4_cao_companions_effect, effect:hd4_cao_employ_family_effect, effect:hd4_cao_finish_early_effect, effect:hd4_cao_sword_effect, effect:hd4_yuan_bohai_reward_effect, effect:hd4_yuan_recruit_effect, effect:hd_yuan_expansion_bootstrap_effect, effect:hd_yuan_expansion_complete_effect, effect:hd_yuan_expansion_create_controller_effect, effect:hd_yuan_expansion_finish_region_effect, effect:hd_yuan_expansion_queue_menu_effect, effect:hd_yuan_expansion_start_region_effect, effect:hd_yuan_expansion_tick_effect, effect:hd_yuan_expansion_try_war_effect, effect:hd_yuan_expansion_update_personal_story_effect, effect:hds_claim_owned_duchies_effect, effect:hds_launch_selected_effect, effect:hds_nr_scan_regional_pairs_effect, effect:hds_try_regional_war_effect, effect:hds_yuan_split_effect, effect:hds_yuan_tick_effect, event:hd4_yuan.0001, event:hd_anti_regent.0092, event:hd_yuan_expansion.1000, event:hds.2000, event:hds.2001, event:hds.2002, story_cycles:hd_story_yuan_expansion, trigger:hd_yuan_expansion_all_regions_controlled_trigger, trigger:hd_yuan_expansion_any_region_has_target_trigger, trigger:hd_yuan_expansion_controls_region_trigger, trigger:hd_yuan_expansion_region_has_target_trigger, trigger:hd_yuan_expansion_region_war_running_trigger, trigger:hds_can_campaign_trigger, trigger:hds_candidate_enemy_trigger, trigger:hds_target_not_owned_trigger, trigger:hds_yuan_split_ready_trigger
+   253.3.1    改前 53076 改后 52996；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   263.9.20   改前 53019 改后 52939；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   304.11.20  改前 54300 改后 54220；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   346.12.10  改前 54300 改后 54220；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   370.2.13   改前 54295 改后 54215；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   404.3.24   改前 54298 改后 54218；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   466.1.9    改前 52977 改后 52897；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   528.5.18   改前 52982 改后 52902；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   550.2.2    改前 52967 改后 52887；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   580.6.23   改前 52946 改后 52866；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+   617.6.23   改前 52924 改后 52844；少了 80（其中被删定义 40）多了 0
+      另有 40 个定义改后不可达，改前只经被删定义或新闸门入口到达（预期）
+  == 第二轮（第二轮改前 → 现在）
+   22.11.13   改前 20958 改后 20958；少了 0（其中被删定义 0）多了 0
+   89.1.30    改前 20977 改后 20977；少了 0（其中被删定义 0）多了 0
+   160.1.26   改前 54188 改后 54187；少了 1（其中被删定义 1）多了 0
+   190.1.1    改前 53728 改后 53716；少了 12（其中被删定义 12）多了 0
+      少掉的被删定义：effect:hd4_cao_dispatch_stage_effect, effect:hd4_cao_escape_effect, effect:hd4_yuan_arrive_effect, effect:hd4_yuan_recovery_effect, effect:hd_cao_abort_chenliu_migration_effect, event:hd_cao_chain.0001, event:hd_cao_chain.0002, event:hd_cao_chain.0003, event:hd_cao_chain.0004, event:hd_cao_chain.0006, event:hd_cao_chain.0090, event:hd_cao_chain.0094
+   218.1.1    改前 53407 改后 53406；少了 1（其中被删定义 1）多了 0
+      少掉的被删定义：effect:hd_cao_abort_chenliu_migration_effect
+   253.3.1    改前 52997 改后 52996；少了 1（其中被删定义 1）多了 0
+   263.9.20   改前 52940 改后 52939；少了 1（其中被删定义 1）多了 0
+   304.11.20  改前 54221 改后 54220；少了 1（其中被删定义 1）多了 0
+   346.12.10  改前 54221 改后 54220；少了 1（其中被删定义 1）多了 0
+   370.2.13   改前 54216 改后 54215；少了 1（其中被删定义 1）多了 0
+   404.3.24   改前 54219 改后 54218；少了 1（其中被删定义 1）多了 0
+   466.1.9    改前 52898 改后 52897；少了 1（其中被删定义 1）多了 0
+   528.5.18   改前 52903 改后 52902；少了 1（其中被删定义 1）多了 0
+   550.2.2    改前 52888 改后 52887；少了 1（其中被删定义 1）多了 0
+   580.6.23   改前 52867 改后 52866；少了 1（其中被删定义 1）多了 0
+   617.6.23   改前 52845 改后 52844；少了 1（其中被删定义 1）多了 0
+
+问题数：0

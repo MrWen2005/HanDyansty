@@ -497,9 +497,13 @@ city_01 = {
 		siege_phase_time = -0.2 # HD 2026-12-13 地产大修：只缩短围攻事件间隔，恢复 12-09 值
 		fort_level = -1 # HD 2026-12-13 地产大修：城市要塞等级 -1（围攻总量少 75）
 		garrison_size = -0.3 # HD 2026-12-13 地产大修：城市守军 -30%
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_1
+		province_size_baseline_add = city_primary_province_size_baseline_tier_1
 		stationed_maa_toughness_mult = low_maa_toughness_tier_1
 		stationed_maa_damage_mult = low_maa_damage_tier_1
+	}
+
+	county_modifier = {
+		county_capital_province_size_baseline_add = city_primary_county_capital_province_size_baseline_tier_1
 	}
 
 	character_government_modifier = {
@@ -2147,9 +2151,13 @@ city_02 = {
 		garrison_size = -0.3 # HD 2026-12-13 地产大修：城市守军 -30%
 		building_slots_for_host_district = 2
 		monthly_urban_tax = good_building_tax_halved_tier_4
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_2
+		province_size_baseline_add = city_primary_province_size_baseline_tier_2
 		stationed_maa_toughness_mult = low_maa_toughness_tier_2
 		stationed_maa_damage_mult = low_maa_damage_tier_2
+	}
+
+	county_modifier = {
+		county_capital_province_size_baseline_add = city_primary_county_capital_province_size_baseline_tier_2
 	}
 
 	character_government_modifier = {
@@ -3787,9 +3795,14 @@ city_03 = {
 		garrison_size = -0.3 # HD 2026-12-13 地产大修：城市守军 -30%
 		building_slots_for_host_district = 3
 		monthly_urban_tax = good_building_tax_halved_tier_6
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_3
+		popular_opinion_add = 2
+		province_size_baseline_add = city_primary_province_size_baseline_tier_3
 		stationed_maa_toughness_mult = low_maa_toughness_tier_3
 		stationed_maa_damage_mult = low_maa_damage_tier_3
+	}
+
+	county_modifier = {
+		county_capital_province_size_baseline_add = city_primary_county_capital_province_size_baseline_tier_3
 	}
 
 	character_government_modifier = {
@@ -4923,6 +4936,8 @@ city_03 = {
 			add = 0.1
 			scope:holder.culture = { has_cultural_parameter = ai_more_likely_to_city }
 		}
+		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_holding_district_upgrade_modifier = { LEVEL = 3 }
 	}
@@ -5395,9 +5410,14 @@ city_04 = {
 		garrison_size = -0.3 # HD 2026-12-13 地产大修：城市守军 -30%
 		building_slots_for_host_district = 4
 		monthly_urban_tax = good_building_tax_halved_tier_8
-		province_size_baseline_add = holding_primary_province_size_baseline_tier_4
+		popular_opinion_add = 2
+		province_size_baseline_add = city_primary_province_size_baseline_tier_4
 		stationed_maa_toughness_mult = low_maa_toughness_tier_4
 		stationed_maa_damage_mult = low_maa_damage_tier_4
+	}
+
+	county_modifier = {
+		county_capital_province_size_baseline_add = city_primary_county_capital_province_size_baseline_tier_4
 	}
 
 	character_government_modifier = {
@@ -6544,6 +6564,8 @@ city_04 = {
 			add = 0.1
 			scope:holder.culture = { has_cultural_parameter = ai_more_likely_to_city }
 		}
+		ai_opinion_baseline_building_modifier = { VALUE = 2 }
+		ai_popular_opinion_need_modifier = yes
 		ai_capital_preference_modifier = yes
 		ai_holding_district_upgrade_modifier = { LEVEL = 4 }
 	}

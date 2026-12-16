@@ -1,0 +1,30 @@
+﻿# 2026-12-15 南方风味第三期：五月竞渡各阶段随机事件池（由活动阶段 trigger_event = { on_action = … days = N } 调用）
+# 事件自身 trigger 负责活动类型、当前阶段与年代；420 年前每个池至少有一则可出（见事件文件头部的表）。
+
+hd_nanfeng_jingdu_prepare_pool = {
+	random_events = {
+		100 = hd_nanfeng.3001
+		100 = hd_nanfeng.3002
+	}
+}
+
+hd_nanfeng_jingdu_welcome_pool = {
+	random_events = {
+		100 = hd_nanfeng.3003
+		100 = hd_nanfeng.3004
+	}
+}
+
+hd_nanfeng_jingdu_race_pool = {
+	random_events = {
+		100 = hd_nanfeng.3005
+		100 = hd_nanfeng.3007
+	}
+}
+
+hd_nanfeng_jingdu_disperse_pool = {
+	random_events = {
+		100 = hd_nanfeng.3006
+		100 = hd_nanfeng.3008
+	}
+}

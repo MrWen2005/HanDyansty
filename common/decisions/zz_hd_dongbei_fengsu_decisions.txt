@@ -1,0 +1,400 @@
+﻿# 东北风味第二期：4 项风俗决议、4 项开发决议（2026-12-15）
+# 点下后先进一则写风土的事件（events/zz_hd_dongbei_fengsu_events.txt），得失由选项决定
+# “据某郡”＝该郡过半法理县在我或我的封臣手里（hd_dongbei_ju_jun_trigger）；金钱用按收入缩放的原版档位
+
+############################################################
+# 风俗
+############################################################
+
+# 岁时大会：一项决议按文化换名换文（扶余迎鼓、高句丽与沃沮东盟、濊舞天、乌桓与鲜卑水上大会）
+hd_dongbei_suishi_decision = {
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { culture = culture:fuyu }
+				desc = hd_dongbei_suishi_decision_fuyu
+			}
+			triggered_desc = {
+				trigger = { hd_dongbei_suishi_dongmeng_culture_trigger = yes }
+				desc = hd_dongbei_suishi_decision_dongmeng
+			}
+			triggered_desc = {
+				trigger = { culture = culture:ye }
+				desc = hd_dongbei_suishi_decision_wutian
+			}
+			desc = hd_dongbei_suishi_decision
+		}
+	}
+	picture = {
+		trigger = { hd_dongbei_donghu_culture_trigger = yes }
+		reference = "gfx/interface/illustrations/decisions/mpo_decision_confederation.dds"
+	}
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_activity.dds" }
+	decision_group_type = religious
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { culture = culture:fuyu }
+				desc = hd_dongbei_suishi_decision_fuyu_desc
+			}
+			triggered_desc = {
+				trigger = { culture = culture:hd_woju }
+				desc = hd_dongbei_suishi_decision_woju_desc
+			}
+			triggered_desc = {
+				trigger = { culture = culture:goguryeo }
+				desc = hd_dongbei_suishi_decision_dongmeng_desc
+			}
+			triggered_desc = {
+				trigger = { culture = culture:ye }
+				desc = hd_dongbei_suishi_decision_wutian_desc
+			}
+			desc = hd_dongbei_suishi_decision_desc
+		}
+	}
+	selection_tooltip = hd_dongbei_suishi_decision_tooltip
+	confirm_text = hd_dongbei_suishi_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			culture = culture:fuyu
+			hd_dongbei_suishi_dongmeng_culture_trigger = yes
+			culture = culture:ye
+			hd_dongbei_donghu_culture_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 5 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_suishi_decision_effect_tt
+		hidden_effect = {
+			if = {
+				limit = { culture = culture:fuyu }
+				trigger_event = hd_dongbei.2001
+			}
+			else_if = {
+				limit = { hd_dongbei_suishi_dongmeng_culture_trigger = yes }
+				trigger_event = hd_dongbei.2002
+			}
+			else_if = {
+				limit = { culture = culture:ye }
+				trigger_event = hd_dongbei.2003
+			}
+			else = { trigger_event = hd_dongbei.2004 }
+		}
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 开胡市通盐铁：420 年后据昌黎者改写为和龙交市
+hd_dongbei_hushi_decision = {
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_dongbei_helong_jiaoshi_trigger = yes }
+				desc = hd_dongbei_hushi_decision_helong
+			}
+			desc = hd_dongbei_hushi_decision
+		}
+	}
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	decision_group_type = realm
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_dongbei_helong_jiaoshi_trigger = yes }
+				desc = hd_dongbei_hushi_decision_helong_desc
+			}
+			desc = hd_dongbei_hushi_decision_desc
+		}
+	}
+	selection_tooltip = hd_dongbei_hushi_decision_tooltip
+	confirm_text = hd_dongbei_hushi_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		NOT = { government_has_flag = government_is_nomadic }
+		OR = {
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_shanggu }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_yuyang }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_changli }
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_hushi_decision_effect_tt
+		trigger_event = hd_dongbei.2011
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 延请避地士人：190 至 238，据辽东，每人一次
+hd_dongbei_yanshi_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_scholars.dds" }
+	decision_group_type = realm
+	desc = hd_dongbei_yanshi_decision_desc
+	selection_tooltip = hd_dongbei_yanshi_decision_tooltip
+	confirm_text = hd_dongbei_yanshi_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 190
+		current_year <= 238
+		highest_held_title_tier >= tier_duchy
+		NOT = { has_character_flag = hd_dongbei_yanshi_done }
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_liaodong }
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { prestige = 200 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_yanshi_decision_effect_tt
+		hidden_effect = { add_character_flag = hd_dongbei_yanshi_done }
+		trigger_event = hd_dongbei.2021
+	}
+
+	ai_check_interval = 36
+	ai_potential = { is_at_war = no }
+	ai_will_do = { base = 50 }
+}
+
+# 申八条之教：据乐浪或带方
+hd_dongbei_bajiao_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = realm
+	desc = hd_dongbei_bajiao_decision_desc
+	selection_tooltip = hd_dongbei_bajiao_decision_tooltip
+	confirm_text = hd_dongbei_bajiao_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_lelang }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_daifang }
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { piety = 150 }
+	cooldown = { years = 20 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_bajiao_decision_effect_tt
+		trigger_event = hd_dongbei.2031
+	}
+
+	ai_check_interval = 120
+	ai_will_do = { base = 20 }
+}
+
+############################################################
+# 开发
+############################################################
+
+# 造戾陵堰：据广阳、渔阳，220 起。阶段记在全局变量 hd_dongbei_liling_stage（building / done / broken / repaired）
+hd_dongbei_liling_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	decision_group_type = realm
+	desc = hd_dongbei_liling_decision_desc
+	selection_tooltip = hd_dongbei_liling_decision_tooltip
+	confirm_text = hd_dongbei_liling_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 220
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			NOT = { has_global_variable = hd_dongbei_liling_stage }
+			global_var:hd_dongbei_liling_stage ?= flag:broken
+		}
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_guangyang }
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_yuyang }
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = massive_gold_value }
+
+	effect = {
+		custom_tooltip = hd_dongbei_liling_decision_effect_tt
+		hidden_effect = {
+			set_global_variable = { name = hd_dongbei_liling_stage value = flag:building }
+			set_global_variable = { name = hd_dongbei_liling_year value = current_year }
+		}
+		trigger_event = hd_dongbei.2041
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_massive_gold_value
+		}
+	}
+}
+
+# 立侨郡安流民：据昌黎或辽东，304 起。只加修正和人物，不建头衔
+hd_dongbei_qiaojun_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = realm
+	desc = hd_dongbei_qiaojun_decision_desc
+	selection_tooltip = hd_dongbei_qiaojun_decision_tooltip
+	confirm_text = hd_dongbei_qiaojun_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 304
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_changli }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_liaodong }
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = major_gold_value }
+	cooldown = { years = 15 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_qiaojun_decision_effect_tt
+		trigger_event = hd_dongbei.2051
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_major_gold_value
+		}
+	}
+}
+
+# 令民种桑柘：据昌黎、辽西或辽东，300 起
+hd_dongbei_sangzhe_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	decision_group_type = realm
+	desc = hd_dongbei_sangzhe_decision_desc
+	selection_tooltip = hd_dongbei_sangzhe_decision_tooltip
+	confirm_text = hd_dongbei_sangzhe_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 300
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_changli }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_liaoxi }
+			hd_dongbei_ju_jun_trigger = { DUCHY = d_liaodong }
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 20 }
+
+	effect = {
+		custom_tooltip = hd_dongbei_sangzhe_decision_effect_tt
+		trigger_event = hd_dongbei.2061
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 营建龙城：据昌黎与白庚县，337 起。用现成的龙城特殊建筑一级；建成与否直接看建筑
+hd_dongbei_longcheng_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds" }
+	decision_group_type = major
+	desc = hd_dongbei_longcheng_decision_desc
+	selection_tooltip = hd_dongbei_longcheng_decision_tooltip
+	confirm_text = hd_dongbei_longcheng_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 337
+		highest_held_title_tier >= tier_duchy
+		hd_dongbei_longcheng_built_trigger = no
+		hd_dongbei_ju_jun_trigger = { DUCHY = d_changli }
+		hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_3484 }
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_dongbei_longcheng_settled_tt
+			NOT = { government_has_flag = government_is_nomadic }
+			NOT = { government_has_flag = government_is_tribal }
+			title:c_uuii_p_3484.holder ?= {
+				NOT = { government_has_flag = government_is_nomadic }
+				NOT = { government_has_flag = government_is_tribal }
+			}
+		}
+	}
+
+	cost = { gold = major_gold_value }
+
+	effect = {
+		custom_tooltip = hd_dongbei_longcheng_decision_effect_tt
+		trigger_event = hd_dongbei.2071
+	}
+
+	ai_check_interval = 36
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 50
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_major_gold_value
+		}
+	}
+}

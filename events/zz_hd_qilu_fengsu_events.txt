@@ -1,0 +1,338 @@
+﻿# 齐鲁风味：三项决议的事件（2026-12-15）
+# 2001–2002 鱼盐织作；2011–2012 祠八神；2021–2022 修夫子庙与通德门
+namespace = hd_qilu
+
+# 临淄织作
+hd_qilu.2001 = {
+	type = character_event
+	title = hd_qilu.2001.t
+	desc = hd_qilu.2001.desc
+	theme = stewardship
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = personality_rational }
+
+	option = {
+		name = hd_qilu.2001.a
+		trigger = { short_term_gold >= medium_gold_value }
+		show_as_unavailable = { short_term_gold < medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2001.t
+			left_icon = root
+			hidden_effect = { hd_qilu_create_bingwan_effect = yes }
+			custom_tooltip = hd_qilu.2001.a_tt
+			title:c_uuii_p_2221 = { add_county_modifier = hd_qilu_fuguan_modifier }
+		}
+		custom_tooltip = hd_qilu.2001.src
+		stress_and_fulfillment_impact = { humble = minor_stress_impact_gain }
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				short_term_gold < hd_dongbei_ai_medium_gold_value
+			}
+		}
+	}
+
+	option = {
+		name = hd_qilu.2001.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2001.t
+			left_icon = root
+			title:c_uuii_p_2221 = { add_county_modifier = hd_qilu_baguan_modifier }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_qilu.2001.c
+		trigger = { hd_qilu_yuyan_any_hai_trigger = yes }
+		custom_tooltip = hd_qilu.2001.c_tt
+		trigger_event = hd_qilu.2002
+		ai_chance = { base = 25 }
+	}
+}
+
+# 海滨鱼盐：先东莱，后东海
+hd_qilu.2002 = {
+	type = character_event
+	title = hd_qilu.2002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hd_qilu_hai = title:d_donghai }
+				desc = hd_qilu.2002.desc_donghai
+			}
+			desc = hd_qilu.2002.desc
+		}
+	}
+	theme = stewardship
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = personality_greedy }
+	trigger = { hd_qilu_yuyan_any_hai_trigger = yes }
+	immediate = {
+		if = {
+			limit = { hd_qilu_yuyan_hai_trigger = { DUCHY = d_uuii_p_4337 } }
+			title:d_uuii_p_4337 = { save_scope_as = hd_qilu_hai }
+		}
+		else = { title:d_donghai = { save_scope_as = hd_qilu_hai } }
+	}
+
+	option = {
+		name = hd_qilu.2002.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2002.t
+			left_icon = root
+			hd_qilu_hai_modifier_effect = { MOD = hd_qilu_guanyan_modifier }
+		}
+		stress_and_fulfillment_impact = { generous = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_qilu.2002.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2002.t
+			left_icon = root
+			hd_qilu_hai_modifier_effect = { MOD = hd_qilu_haonu_modifier }
+			hidden_effect = {
+				hd_qilu_create_haonu_effect = yes
+				add_courtier = scope:hd_qilu_haonu
+			}
+			custom_tooltip = hd_qilu.2002.b_tt
+		}
+		custom_tooltip = hd_qilu.2002.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 祠八神
+hd_qilu.2011 = {
+	type = character_event
+	title = hd_qilu.2011.t
+	desc = hd_qilu.2011.desc
+	theme = faith
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = personality_zealous }
+
+	option = {
+		name = hd_qilu.2011.a
+		trigger = { short_term_gold >= medium_gold_value }
+		show_as_unavailable = { short_term_gold < medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2011.t
+			left_icon = root
+			add_piety = major_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_qilu_bashen_modifier years = 10 } }
+			hidden_effect = { trigger_event = { id = hd_qilu.2012 days = 30 } }
+		}
+		custom_tooltip = hd_qilu.2011.src
+		stress_and_fulfillment_impact = { cynical = medium_stress_impact_gain }
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				short_term_gold < hd_dongbei_ai_medium_gold_value
+			}
+		}
+	}
+
+	option = {
+		name = hd_qilu.2011.b
+		trigger = { hd_qilu_fw_linzi_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2011.t
+			left_icon = root
+			add_piety = medium_piety_gain
+		}
+		custom_tooltip = hd_qilu.2011.b_src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_qilu.2011.c
+		trigger = { hd_qilu_fw_linzi_trigger = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2011.t
+			left_icon = root
+			add_piety = medium_piety_gain
+		}
+		custom_tooltip = hd_qilu.2011.c_src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 儒生讥多祀
+hd_qilu.2012 = {
+	type = character_event
+	title = hd_qilu.2012.t
+	desc = hd_qilu.2012.desc
+	theme = faith
+	override_background = { reference = tgp_study_asia }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = {
+		character = scope:hd_qilu_rusheng
+		trigger = { exists = scope:hd_qilu_rusheng }
+		animation = debating
+	}
+	trigger = {
+		OR = {
+			any_courtier = { hd_qilu_rusheng_trigger = { LEARNING = 12 } }
+			any_vassal = { hd_qilu_rusheng_trigger = { LEARNING = 12 } }
+		}
+	}
+	immediate = {
+		hd_qilu_find_rusheng_effect = { LEARNING = 12 SCOPE = hd_qilu_rusheng }
+	}
+
+	option = {
+		name = hd_qilu.2012.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2012.t
+			left_icon = root
+			add_piety = minor_piety_loss
+			hd_qilu_ruzhe_opinion_effect = { LEARNING = 12 MOD = pleased_opinion OPINION = 10 }
+		}
+		custom_tooltip = hd_qilu.2012.src
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_qilu.2012.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2012.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			hd_qilu_ruzhe_opinion_effect = { LEARNING = 12 MOD = disappointed_opinion OPINION = -10 }
+		}
+		stress_and_fulfillment_impact = { humble = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 修夫子庙
+hd_qilu.2021 = {
+	type = character_event
+	title = hd_qilu.2021.t
+	desc = hd_qilu.2021.desc
+	theme = learning
+	override_background = { reference = tgp_temple_asia }
+	left_portrait = { character = root animation = admiration }
+
+	option = {
+		name = hd_qilu.2021.a
+		trigger = { short_term_gold >= medium_gold_value }
+		show_as_unavailable = { short_term_gold < medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2021.t
+			left_icon = root
+			hd_dongbei_duchy_modifier_effect = { DUCHY = d_lujun MOD = hd_qilu_fuzimiao_modifier YEARS = 10 }
+			add_character_modifier = { modifier = hd_qilu_miaoxue_modifier years = 10 }
+			hidden_effect = {
+				hd_dongbei_create_shi_effect = { CULTURE = qingzhou SCOPE = hd_qilu_rushi }
+				add_courtier = scope:hd_qilu_rushi
+			}
+			custom_tooltip = hd_qilu.2021.a_tt
+		}
+		custom_tooltip = hd_qilu.2021.src
+		hidden_effect = { trigger_event = { id = hd_qilu.2022 days = 30 } }
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+			modifier = {
+				factor = 0
+				short_term_gold < hd_dongbei_ai_medium_gold_value
+			}
+		}
+	}
+
+	option = {
+		name = hd_qilu.2021.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2021.t
+			left_icon = root
+			hd_dongbei_duchy_modifier_effect = { DUCHY = d_lujun MOD = hd_qilu_fuyao_modifier YEARS = 10 }
+			add_piety = minor_piety_gain
+		}
+		hidden_effect = { trigger_event = { id = hd_qilu.2022 days = 30 } }
+		stress_and_fulfillment_impact = { callous = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+}
+
+# 通德门：境内有大儒时，修庙后一月
+hd_qilu.2022 = {
+	type = character_event
+	title = hd_qilu.2022.t
+	desc = hd_qilu.2022.desc
+	theme = learning
+	override_background = { reference = tgp_chinese_city }
+	left_portrait = { character = root animation = admiration }
+	right_portrait = {
+		character = scope:hd_qilu_dajia
+		trigger = { exists = scope:hd_qilu_dajia }
+		animation = personality_rational
+	}
+	trigger = {
+		# 每局只立一次：县修正十年即消，留不住痕迹，所以立门时另记一个全局变量
+		NOT = { has_global_variable = hd_qilu_tongde_done }
+		save_temporary_scope_as = hd_qilu_zhujun
+		OR = {
+			character:zheng_xuan ?= { hd_qilu_zhengxuan_trigger = yes }
+			global_var:hd_hb_p_zheng_xuan ?= { hd_qilu_zhengxuan_trigger = yes }
+			any_courtier = { hd_qilu_rusheng_trigger = { LEARNING = 18 } }
+			any_vassal = { hd_qilu_rusheng_trigger = { LEARNING = 18 } }
+		}
+	}
+	immediate = { hd_qilu_find_dajia_effect = yes }
+
+	option = {
+		name = hd_qilu.2022.a
+		remove_short_term_gold = minor_gold_value
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2022.t
+			left_icon = root
+			add_prestige = medium_prestige_gain
+			scope:hd_qilu_dajia = {
+				add_prestige = medium_prestige_gain
+				add_opinion = { target = root modifier = respect_opinion opinion = 20 }
+			}
+			capital_county = { add_county_modifier = { modifier = hd_qilu_tongde_modifier years = 10 } }
+		}
+		hidden_effect = { set_global_variable = { name = hd_qilu_tongde_done value = yes } }
+		custom_tooltip = hd_qilu.2022.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = hd_qilu.2022.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_qilu.2022.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			scope:hd_qilu_dajia = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		}
+		ai_chance = { base = 50 }
+	}
+}

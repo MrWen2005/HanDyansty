@@ -1,0 +1,123 @@
+﻿# 齐鲁风味：造人、宝物与决议效果（2026-12-15）
+
+# Scope：角色（root）。丹柰夜守的年轻孝子，先在我首府所在地（hd_qilu.1024）
+hd_qilu_create_xiaozi_effect = {
+	create_character = {
+		location = root.capital_province
+		age = { 18 25 }
+		gender_female_chance = 0
+		culture = culture:qingzhou
+		faith = faith:confucian_faith
+		rite = rite:jingxue
+		dynasty = generate
+		random_traits = no
+		trait = compassionate
+		trait = patient
+		trait = humble
+		trait = education_learning_2
+		learning = { 8 12 }
+		save_scope_as = hd_qilu_xiaozi
+	}
+}
+
+# Scope：角色（root）。刀间所用的那种豪奴（hd_qilu.2002）
+hd_qilu_create_haonu_effect = {
+	create_character = {
+		location = root.capital_province
+		age = { 25 40 }
+		gender_female_chance = 0
+		culture = culture:hd_qi_state
+		faith = root.faith
+		rite = root.rite
+		dynasty = none
+		random_traits = no
+		trait = arrogant
+		trait = deceitful
+		trait = diligent
+		trait = education_stewardship_3
+		stewardship = { 12 16 }
+		intrigue = { 8 12 }
+		save_scope_as = hd_qilu_haonu
+	}
+}
+
+# Scope：角色。临淄织成的冰纨，外观用原版布帛卷
+hd_qilu_create_bingwan_effect = {
+	save_scope_as = hd_qilu_bingwan_owner
+	create_artifact = {
+		name = hd_qilu_bingwan_name
+		description = hd_qilu_bingwan_desc
+		type = miscellaneous
+		visuals = fabric_roll
+		modifier = artifact_monthly_prestige_2_modifier
+		creator = scope:hd_qilu_bingwan_owner
+		wealth = 40
+		quality = 40
+	}
+}
+
+# Scope：角色。给 scope:hd_qilu_hai 郡里归我或我封臣所有的沿海县加永久修正 $MOD$
+hd_qilu_hai_modifier_effect = {
+	save_scope_as = hd_qilu_ju
+	scope:hd_qilu_hai = {
+		every_de_jure_county = {
+			limit = {
+				is_coastal_county = yes
+				holder ?= {
+					OR = {
+						this = scope:hd_qilu_ju
+						is_vassal_or_below_of = scope:hd_qilu_ju
+					}
+				}
+			}
+			add_county_modifier = $MOD$
+		}
+	}
+}
+
+# Scope：角色。封臣与廷臣中有学识（$LEARNING$ 起）的儒者对我好感变化
+hd_qilu_ruzhe_opinion_effect = {
+	every_vassal = {
+		custom = hd_qilu_every_ru_vassal_tt
+		limit = { hd_qilu_rusheng_trigger = { LEARNING = $LEARNING$ } }
+		add_opinion = { target = root modifier = $MOD$ opinion = $OPINION$ }
+	}
+	every_courtier = {
+		custom = hd_qilu_every_ru_courtier_tt
+		limit = { hd_qilu_rusheng_trigger = { LEARNING = $LEARNING$ } }
+		add_opinion = { target = root modifier = $MOD$ opinion = $OPINION$ }
+	}
+}
+
+# Scope：角色。在廷臣、封臣里取学识最高的儒者（至少 $LEARNING$），存为 scope:$SCOPE$；找不到则不存
+hd_qilu_find_rusheng_effect = {
+	ordered_courtier = {
+		order_by = learning
+		limit = { hd_qilu_rusheng_trigger = { LEARNING = $LEARNING$ } }
+		save_scope_as = $SCOPE$
+	}
+	if = {
+		limit = { NOT = { exists = scope:$SCOPE$ } }
+		ordered_vassal = {
+			order_by = learning
+			limit = { hd_qilu_rusheng_trigger = { LEARNING = $LEARNING$ } }
+			save_scope_as = $SCOPE$
+		}
+	}
+}
+
+# Scope：角色。通德门的主人：郑玄在我境内则用郑玄，否则取境内大儒
+hd_qilu_find_dajia_effect = {
+	save_scope_as = hd_qilu_zhujun
+	if = {
+		limit = { character:zheng_xuan ?= { hd_qilu_zhengxuan_trigger = yes } }
+		character:zheng_xuan = { save_scope_as = hd_qilu_dajia }
+	}
+	else_if = {
+		limit = { global_var:hd_hb_p_zheng_xuan ?= { hd_qilu_zhengxuan_trigger = yes } }
+		global_var:hd_hb_p_zheng_xuan = { save_scope_as = hd_qilu_dajia }
+	}
+	else = {
+		hd_qilu_find_rusheng_effect = { LEARNING = 18 SCOPE = hd_qilu_dajia }
+	}
+}

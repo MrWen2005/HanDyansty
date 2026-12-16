@@ -182,6 +182,24 @@ hd_hanfl_yinsi_seed_effect = {
 	debug_log = "HD_HANFL YINSI SEEDED"
 }
 
+# Scope：角色。禁断淫祀：除去所持各县（楚巫县除外）的淫祀之风，随后出 hd_hanfl.1201 定乡里反应。
+# 2026-12-15 南方风味第三期：从决议 hd_hanfl_destroy_yinsi_decision 的 effect 原样抽出，祠神三策的“毁”也调用（毁盟在三策一侧调用，本效果行为与原决议一致）。
+hd_hanfl_yinsi_destroy_effect = {
+	every_held_title = {
+		limit = {
+			tier = tier_county
+			has_county_modifier = hd_hanfl_yinsi_modifier
+			hd_hanfl_county_not_chuwu_trigger = yes
+		}
+		remove_county_modifier = hd_hanfl_yinsi_modifier
+		change_county_control = 10
+		set_variable = { name = hd_hanfl_yinsi_just_destroyed value = yes days = 30 }
+	}
+	custom_tooltip = hd_hanfl_destroy_yinsi_decision_effect_tooltip
+	trigger_event = hd_hanfl.1201
+	debug_log = "HD_HANFL YINSI DESTROYED"
+}
+
 ############################################################
 # 6.1 考课公务：事件 immediate 的快照，照 wj_kaoke_duties.1001
 ############################################################

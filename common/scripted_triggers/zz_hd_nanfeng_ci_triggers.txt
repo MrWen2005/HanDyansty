@@ -1,0 +1,97 @@
+﻿# 2026-12-15 南方风味第三期：祠神三策（封、听、毁）与蒋侯加封线。
+# 神按首府所在的法理郡判断（沿用 hd_hanfl_capital_in_duchy_trigger）：
+#   蒋侯 d_danyang（229 年起）、伍子胥 d_wujun / d_kuaiji、竹王 d_yelang、城阳景王 d_jinan
+#   西南风味第四期（2026-12-15）加：杜主（望帝）d_shujun、滇池黑水神 d_jianning；两神各自的修正与效果见 zz_hd_xinan_ci_*
+#   南方风味第五期（2026-12-15）加：武夷君 d_jianan（建安郡，不限年代；d_jianan_yangzhou 是另一郡，不含）；无专属修正，只走三策通用效果
+# 三策的现状从县修正读出，不另存变量：有 hd_nanfeng_ci_feng_modifier = 已封；有 hd_hanfl_yinsi_modifier = 听其自祀；都没有、县上有变量 hd_nanfeng_ci_hui = 已毁（“毁”没有可读的原版状态，只好记一个县变量）；全都没有 = 未定。
+
+# Scope：角色。首府郡有祠神
+hd_nanfeng_ci_god_here_trigger = {
+	OR = {
+		hd_nanfeng_ci_god_is_trigger = { GOD = jianghou }
+		hd_nanfeng_ci_god_is_trigger = { GOD = wuzixu }
+		hd_nanfeng_ci_god_is_trigger = { GOD = zhuwang }
+		hd_nanfeng_ci_god_is_trigger = { GOD = chengyang }
+		hd_nanfeng_ci_god_is_trigger = { GOD = duzhu }
+		hd_nanfeng_ci_god_is_trigger = { GOD = heishui }
+		hd_nanfeng_ci_god_is_trigger = { GOD = wuyi }
+	}
+}
+
+# Scope：角色。首府郡的祠神是 $GOD$（jianghou / wuzixu / zhuwang / chengyang / duzhu / heishui / wuyi）
+hd_nanfeng_ci_god_is_trigger = {
+	hd_nanfeng_ci_god_$GOD$_trigger = yes
+}
+
+hd_nanfeng_ci_god_jianghou_trigger = {
+	current_year >= 229
+	hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_danyang }
+}
+
+hd_nanfeng_ci_god_wuzixu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wujun }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_kuaiji }
+	}
+}
+
+hd_nanfeng_ci_god_zhuwang_trigger = {
+	hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yelang }
+}
+
+hd_nanfeng_ci_god_chengyang_trigger = {
+	hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jinan }
+}
+
+# 西南风味第四期：杜主（望帝），蜀郡；不限年代
+hd_nanfeng_ci_god_duzhu_trigger = {
+	hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shujun }
+}
+
+# 西南风味第四期：滇池黑水神，建宁；不限年代
+hd_nanfeng_ci_god_heishui_trigger = {
+	hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianning }
+}
+
+# 南方风味第五期：武夷君，建安；不限年代
+hd_nanfeng_ci_god_wuyi_trigger = {
+	hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_jianan }
+}
+
+# Scope：县。属于本次处置的祠神之郡（scope:hd_nanfeng_ci_duchy）
+hd_nanfeng_ci_county_in_duchy_trigger = {
+	tier = tier_county
+	duchy ?= scope:hd_nanfeng_ci_duchy
+}
+
+# Scope：角色。现状：已封神立庙
+hd_nanfeng_ci_state_feng_trigger = {
+	any_held_title = {
+		hd_nanfeng_ci_county_in_duchy_trigger = yes
+		has_county_modifier = hd_nanfeng_ci_feng_modifier
+	}
+}
+
+# Scope：角色。现状：听其自祀（有淫祀之风，且未封）
+hd_nanfeng_ci_state_ting_trigger = {
+	NOT = { hd_nanfeng_ci_state_feng_trigger = yes }
+	any_held_title = {
+		hd_nanfeng_ci_county_in_duchy_trigger = yes
+		has_county_modifier = hd_hanfl_yinsi_modifier
+	}
+}
+
+# Scope：角色。现状：已禁断毁祠（毁时写县变量 hd_nanfeng_ci_hui，封、听时删去；此后若又挂上淫祀之风，按“听”算）
+hd_nanfeng_ci_state_hui_trigger = {
+	NOT = { hd_nanfeng_ci_state_feng_trigger = yes }
+	NOT = { hd_nanfeng_ci_state_ting_trigger = yes }
+	any_held_title = {
+		hd_nanfeng_ci_county_in_duchy_trigger = yes
+		has_variable = hd_nanfeng_ci_hui
+	}
+}
+
+# 蒋侯爵位（全局变量 hd_nanfeng_jianghou_rank：0 未封 / 1 中都侯 / 2 祠毁 / 3 钟山王）
+hd_nanfeng_jianghou_rank_is_trigger = {
+	global_var:hd_nanfeng_jianghou_rank ?= $RANK$
+}

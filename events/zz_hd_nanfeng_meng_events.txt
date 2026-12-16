@@ -1,0 +1,51 @@
+﻿# 南方风味第四期：夷汉盟誓（2026-12-15）
+# 入口：决议 hd_pacify_nanman_decision（common/decisions/zz_hd_regional_decisions.txt）
+namespace = hd_nanfeng
+
+# 与诸部盟誓：三种礼数，外加放弃
+hd_nanfeng.4001 = {
+	type = character_event
+	title = hd_nanfeng.4001.t
+	desc = hd_nanfeng.4001.desc
+	theme = diplomacy
+	override_background = { reference = wilderness_jungle }
+	left_portrait = { character = root animation = personality_honorable }
+
+	option = {
+		name = hd_nanfeng.4001.a
+		trigger = { prestige >= medium_prestige_value }
+		add_prestige = medium_prestige_loss
+		hd_nanfeng_meng_make_effect = { STRENGTH = strong }
+		custom_tooltip = hd_nanfeng.4001.src
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.4001.b
+		trigger = { short_term_gold >= medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		hd_nanfeng_meng_make_effect = { STRENGTH = strong }
+		ai_chance = {
+			base = 40
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.4001.c
+		trigger = { short_term_gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		hd_nanfeng_meng_make_effect = { STRENGTH = weak }
+		ai_chance = {
+			base = 20
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.4001.d
+		ai_chance = {
+			base = 5
+		}
+	}
+}

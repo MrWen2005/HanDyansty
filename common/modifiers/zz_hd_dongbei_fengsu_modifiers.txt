@@ -1,0 +1,88 @@
+﻿# 东北风味第二期：风俗与开发决议修正（2026-12-15）。guanti、shima 为角色修正，其余为县修正
+
+hd_dongbei_liling_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+	prosperity_growth_factor = 0.15
+	levy_size = 0.05
+}
+
+hd_dongbei_houxing_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+}
+
+hd_dongbei_shenjie_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+hd_dongbei_jiangxue_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = 5
+}
+
+hd_dongbei_jiuyue_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+	monthly_control_change_when_below_baseline_add = 0.2
+}
+
+hd_dongbei_zengjin_modifier = {
+	icon = county_modifier_control_positive
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = 1
+}
+
+hd_dongbei_yaoyi_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -5
+	levy_size = -0.05
+}
+
+hd_dongbei_qiaojun_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+	levy_size = 0.05
+}
+
+hd_dongbei_gongba_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.15
+	popular_opinion_add = -10
+}
+
+hd_dongbei_weijin_modifier = {
+	icon = county_modifier_opinion_positive
+	all_tax_mult = 0.05
+	popular_opinion_add = 10
+}
+
+hd_dongbei_cuisang_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+hd_dongbei_sangzhe_modifier = {
+	icon = county_modifier_prosperity_positive
+	all_tax_mult = 0.1
+}
+
+hd_dongbei_sangzhe_cui_modifier = {
+	icon = county_modifier_prosperity_positive
+	all_tax_mult = 0.15
+}
+
+hd_dongbei_guanti_modifier = {
+	icon = martial_positive
+	movement_speed = 0.1
+	army_maintenance_mult = -0.1
+}
+
+hd_dongbei_shima_modifier = {
+	icon = horse_positive
+	archer_cavalry_recruitment_cost_mult = -0.15
+	light_cavalry_recruitment_cost_mult = -0.15
+	heavy_cavalry_recruitment_cost_mult = -0.15
+}

@@ -1,0 +1,157 @@
+﻿# 两淮风味：修正（2026-12-15）
+# 一、风物事件县修正（加在首府县，5 年，另注明的除外）
+
+hd_lianghuai_minxin_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_lianghuai_congsu_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	agricultural_tax_mult = 0.05
+}
+
+hd_lianghuai_fuyi_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+	all_tax_mult = -0.1
+}
+
+hd_lianghuai_sanqian_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+hd_lianghuai_fajin_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.5
+	popular_opinion_add = -5
+}
+
+hd_lianghuai_ruji_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.05
+	levy_size = 0.05
+	popular_opinion_add = -5
+}
+
+hd_lianghuai_yinhu_modifier = {
+	icon = stewardship_mixed
+	popular_opinion_add = 5
+	prosperity_growth_factor = 0.1
+	all_tax_mult = -0.05
+}
+
+hd_lianghuai_lianli_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.3
+	popular_opinion_add = 5
+}
+
+hd_lianghuai_fucheng_modifier = {
+	icon = martial_positive
+	garrison_size = 0.1
+	popular_opinion_add = 5
+}
+
+hd_lianghuai_zhengmu_modifier = {
+	icon = martial_mixed
+	garrison_size = 0.2
+	popular_opinion_add = -10
+}
+
+# 固守待援（2 年）
+hd_lianghuai_gushou_modifier = {
+	icon = martial_positive
+	garrison_size = 0.25
+	supply_limit_mult = 0.2
+}
+
+# 生鱼之脍：角色修正（5 年）
+hd_lianghuai_jiekou_modifier = {
+	icon = health_positive
+	health = 0.1
+}
+
+hd_lianghuai_kuaiji_modifier = {
+	icon = health_negative
+	health = -0.25
+}
+
+# 二、决议县修正
+
+# 芍陂（永久，寿春）：刻石立约，上下游依次放水
+hd_lianghuai_shaobei_keshi_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.15
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = 5
+}
+
+# 芍陂（永久，寿春）：不立约，豪家多占
+hd_lianghuai_shaobei_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.25
+	prosperity_growth_factor = 0.1
+	popular_opinion_add = -5
+}
+
+# 郑陂（永久，郑陂、萧、相三县中在治下的）
+hd_lianghuai_zhengbei_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.2
+	prosperity_growth_factor = 0.1
+}
+
+# 郑陂施工之年：正好抵掉上面的农业增收，民心下降。强行开工 1 年，先试一处 3 年
+hd_lianghuai_zhengbei_qiangxing_modifier = {
+	icon = county_modifier_opinion_negative
+	agricultural_tax_mult = -0.2
+	popular_opinion_add = -20
+}
+
+hd_lianghuai_zhengbei_xianshi_modifier = {
+	icon = stewardship_mixed
+	agricultural_tax_mult = -0.2
+	popular_opinion_add = -5
+}
+
+# 且田且守（15 年，寿春、沛两郡在治下的县）
+hd_lianghuai_tianshou_modifier = {
+	icon = martial_positive
+	supply_limit_mult = 0.3
+	garrison_size = 0.15
+	levy_size = 0.05
+}
+
+# 合肥（20 年）
+hd_lianghuai_hefei_min_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.3
+	popular_opinion_add = 10
+	garrison_size = 0.1
+}
+
+hd_lianghuai_hefei_cheng_modifier = {
+	icon = martial_positive
+	fort_level = 1
+	garrison_size = 0.3
+	prosperity_growth_factor = 0.1
+	popular_opinion_add = -5
+}
+
+# 安置流人（15 年，首府县）
+hd_lianghuai_dahu_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+	levy_size = 0.1
+	all_tax_mult = -0.05
+}
+
+hd_lianghuai_bianhu_modifier = {
+	icon = county_modifier_opinion_positive
+	prosperity_growth_factor = 0.1
+	all_tax_mult = 0.05
+	popular_opinion_add = 10
+}

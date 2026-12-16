@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """OE（Oriental Empires / All Under Heaven, 工坊 2506311074）1~700 年东亚人物、家族整合。
 
+2026-12-15 注：本机已没有输入（OE 工坊目录 D:/SteamLibrary/steamapps/workshop/content/1158310/2506311074、
+docs/人物审查/ 下的合并记录与人物总表都不在），现在跑不了。若恢复输入重跑，write 末尾会套用 tools/hd_history_overlay 的覆盖表，
+把整合之后在 zz_hd_oe_characters.txt 里手工做的改动套回 out/ 里的新文件；但整合之后的其他人工去重、删人不在覆盖表里，拷回前须逐项比对。
 用法（在本目录）：python -I import_oe.py analyze|write
 analyze 只统计；write 把结果写到本目录 out/（按 mod 路径排布），核对后再拷入 mod。
 重跑时会忽略 mod 里已有的 zz_hd_oe_* 输出文件，所以去重仍以整合前的本 mod 为准。
@@ -796,6 +799,10 @@ for c in sorted(KEEP, key=lambda c: (c['file'], c['birth'], c['id'])):
     line_of[IDMAP[c['id']]] = len(lines) + 1
     lines += emit_char(c)
 wfile('history/characters/' + CHAR_FILE, lines)
+# 2026-12-15：套回手工改动覆盖表（开局脚本搬入 history 的文化、礼制、雇主、卒日等），见 tools/hd_history_overlay
+sys.path.insert(0, os.path.join(MOD, 'tools', 'hd_history_overlay'))
+import history_overlay
+history_overlay.apply_file(os.path.join(OUT, 'history', 'characters', CHAR_FILE), 'history/characters/' + CHAR_FILE)
 
 # ---------------------------------------------------------------- 王朝 / 家族
 for h in list(NEED_HOUSE):

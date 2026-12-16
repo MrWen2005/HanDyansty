@@ -8,18 +8,6 @@
 hd_89_game_start_effect = {
 	# OE 整合带进来的重复人物：本 mod 那份留下，OE 副本在 89 开局除去，在世子女改挂（计划 §3.5、复核必改 1）
 	hd_89_oe_dup_effect = yes
-	# 东汉早期宗教校正：县份（太平道、西域佛教等）与在世人物仪轨（/mnt/project-files/东汉早期宗教调研/），排在去重之后
-	hd_eh_religion_effect = yes
-	# 北单于的直辖牧民地产先改为游牧地产，保证翰海迁都后仍与游牧政体一致。
-	character:hd_89_bei_chanyu ?= {
-		every_held_title = {
-			limit = {
-				tier = tier_county
-				title_province = { has_holding_type = herder_holding }
-			}
-			title_province = { set_holding_type = nomad_holding }
-		}
-	}
 	# 政体：对每个 89 持有者按需补设（22 撤销文件不撤政体，历史里的残留值不可靠，计划 5.5）
 	hd_89_gov_fix_effect = yes
 	# 不设 hd_anti_regent_chain_resolved：开局在治世，招降、请求归附两套系统整体不开（复核必改 2 乙）
@@ -88,7 +76,6 @@ hd_89_oe_dup_effect = {
 	# 张陵（张道陵）：OE 张陵在世子女张文、张衡（天师道）、张機等改挂本 mod 张道陵（复核补充）。
 	# OE 的 fengxian_zhang_0003 是张陵之子张衡（天师），不是南阳科学家张衡 nanyang_zhang_000，不除去；本 mod 天师张衡 zhang_heng 生于 90，开局不存在
 	hd_89_oe_dup_one_effect = { OE = fengxian_zhang_0001 KEEP = zhang_dao_ling }    # 张陵
-	hd_89_oe_dup_one_effect = { OE = 1407804 KEEP = lean_sun_shu }                # 孙儵
 }
 
 hd_89_gov_fix_one_effect = {
@@ -568,7 +555,6 @@ hd_89_after_lobby_effect = {
 	}
 	# 先授朝官：授官会走 WJ 尚书台同步，二元统治落到大将军窦宪（复核必改 3、拍板 A），之后不再改摄政
 	hd_89_ministers_effect = yes
-	hd_89_courtiers_effect = yes
 	hd_89_tributary_effect = yes
 	hd_89_era_effect = yes
 	hd_89_realm_display_effect = yes
@@ -632,75 +618,6 @@ hd_89_diarchy_log_effect = {
 		}
 		else = { debug_log = "HD_89 DIARCH NONE" }
 	}
-}
-
-# 无地的史实人物进宫廷（计划 6.2；刘氏诸王入本国国相宫廷）
-hd_89_courtier_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				character:$COURT$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$COURT$ }
-			}
-			character:$COURT$ = { add_courtier = character:$WHO$ }
-		}
-	}
-}
-hd_89_courtiers_effect = {
-	# 洛阳：窦太后、和帝诸弟、朝臣、宦者
-	hd_89_courtier_effect = { WHO = hd_89_dou_taihou COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = liu_quan_2 COURT = liu_zhao }       # 平春王
-	hd_89_courtier_effect = { WHO = liu_shou_2 COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = liu_kai COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = liu_shu COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = liu_qing COURT = liu_zhao }         # 清河王，与和帝亲善
-	hd_89_courtier_effect = { WHO = he_chang COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = han_leng COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = le_hui COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = lu_gong COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = zheng_zhong COURT = liu_zhao }      # 中常侍
-	hd_89_courtier_effect = { WHO = cai_lun COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = hd_89_ban_zhao COURT = liu_zhao }
-	hd_89_courtier_effect = { WHO = hd_89_dou_gui COURT = liu_zhao }    # 光禄勋
-	hd_89_courtier_effect = { WHO = guo_huang COURT = liu_zhao }        # 长乐少府
-	hd_89_courtier_effect = { WHO = bai_ba COURT = liu_zhao }           # 龟兹侍子
-	# 窦宪幕府
-	hd_89_courtier_effect = { WHO = geng_bing COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = geng_kui COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = ren_shang COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = hd_89_ban_gu COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = fu_yi COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = cui_yin COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = deng_die COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = guo_ju COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = liang_feng COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = yan_pan COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = hd_89_dou_du COURT = hd_89_dou_xian }
-	hd_89_courtier_effect = { WHO = hd_89_dou_jing COURT = hd_89_dou_xian }
-	# 南单于
-	hd_89_courtier_effect = { WHO = hd_89_an_guo COURT = hd_89_tun_tu_he }
-	hd_89_courtier_effect = { WHO = hd_89_shi_zi COURT = hd_89_tun_tu_he }
-	# 班超、焉耆
-	hd_89_courtier_effect = { WHO = hd_89_xu_gan COURT = hd_89_ban_chao }
-	hd_89_courtier_effect = { WHO = hd_89_yuan_meng COURT = hd_89_yanqi_guang }
-	# 刘氏诸王：东汉诸王不治民，各入本国国相（郡守）宫廷（复核必改 4、拍板 B）
-	hd_89_courtier_effect = { WHO = liu_kang_2 COURT = hd_89_gov_lean }          # 千乘王
-	hd_89_courtier_effect = { WHO = liu_chang COURT = hd_89_gov_liangguo }       # 梁王
-	hd_89_courtier_effect = { WHO = liu_kang COURT = hd_89_gov_jinan }           # 济南王
-	hd_89_courtier_effect = { WHO = liu_yan_3 COURT = hd_89_gov_zhongshan }      # 中山王
-	hd_89_courtier_effect = { WHO = liu_ding COURT = hd_89_gov_peiguo }          # 沛王
-	hd_89_courtier_effect = { WHO = liu_zheng COURT = hd_89_cishi_xuzhou }       # 东海王（东海郡是徐州刺史治所）
-	hd_89_courtier_effect = { WHO = liu_gong COURT = hd_89_gov_pencheng }        # 彭城王
-	hd_89_courtier_effect = { WHO = liu_dang COURT = hd_89_gov_hejian }          # 乐成王
-	hd_89_courtier_effect = { WHO = liu_yu COURT = hd_89_gov_langya }            # 琅邪王
-	hd_89_courtier_effect = { WHO = liu_yan_4 COURT = hd_89_gov_xiapei }         # 下邳王
-	hd_89_courtier_effect = { WHO = liu_xian COURT = hd_89_gov_chenguo }         # 陈王
-	hd_89_courtier_effect = { WHO = liu_chang_2 COURT = hd_89_gov_dongping }     # 东平王
-	hd_89_courtier_effect = { WHO = liu_shang_2 COURT = hd_89_gov_rencheng }     # 任城王
-	hd_89_courtier_effect = { WHO = liu_yan_2 COURT = hd_89_gov_guangling_yangzhou } # 阜陵王（阜陵在九江）
-	hd_89_courtier_effect = { WHO = liu_ce COURT = hd_89_cishi_jizhou }          # 常山王（常山是冀州刺史治所）
 }
 
 # 疏勒、于阗、鄯善奉和帝为宗主（天朝朝贡合同：只有纳贡、册封，无参战义务）。

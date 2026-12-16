@@ -1,0 +1,23 @@
+﻿# 南方风味第五期：十项决议的好感修正（2026-12-15）。数值都由 add_opinion 的 opinion = N 给出
+
+# 招抚俚帅、招山中大帅：遗以财币、许以官号（逐渐淡去）
+hd_nanfeng_zhaofu_opinion = {
+	monthly_change = 0.5
+	decaying = yes
+}
+
+# 进讨俚帅：当地其他俚帅兔死狐悲（逐渐淡去）
+hd_nanfeng_jintao_opinion = {
+	monthly_change = 0.3
+	decaying = yes
+}
+
+# 减戍垦田：开诚相约（10 年）
+hd_nanfeng_kaicheng_opinion = {
+	opinion = 20
+}
+
+# 增戍：邻国警惕（10 年）
+hd_nanfeng_zengshu_opinion = {
+	opinion = -20
+}

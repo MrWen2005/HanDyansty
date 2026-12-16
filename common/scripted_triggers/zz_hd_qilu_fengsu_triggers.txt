@@ -1,0 +1,69 @@
+﻿# 齐鲁风味：三项决议的条件（2026-12-15）
+# “据某郡”“某县在我境内”沿用 hd_dongbei_ju_jun_trigger、hd_dongbei_county_in_realm_trigger
+# 兴鱼盐织作每处限一次：办过的地方留有永久县修正，看修正即可，不另设变量
+
+# Scope：角色。临淄在我境内，且尚未兴复织作
+hd_qilu_yuyan_linzi_trigger = {
+	hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_2221 }
+	title:c_uuii_p_2221 = {
+		NOR = {
+			has_county_modifier = hd_qilu_fuguan_modifier
+			has_county_modifier = hd_qilu_baguan_modifier
+		}
+	}
+}
+
+# Scope：角色。据 $DUCHY$ 郡，有沿海县在我境内，且该郡尚未兴鱼盐
+hd_qilu_yuyan_hai_trigger = {
+	hd_dongbei_ju_jun_trigger = { DUCHY = $DUCHY$ }
+	save_temporary_scope_as = hd_qilu_ju
+	title:$DUCHY$ = {
+		any_de_jure_county = {
+			is_coastal_county = yes
+			holder ?= {
+				OR = {
+					this = scope:hd_qilu_ju
+					is_vassal_or_below_of = scope:hd_qilu_ju
+				}
+			}
+		}
+		NOT = {
+			any_de_jure_county = {
+				OR = {
+					has_county_modifier = hd_qilu_guanyan_modifier
+					has_county_modifier = hd_qilu_haonu_modifier
+				}
+			}
+		}
+	}
+}
+hd_qilu_yuyan_any_hai_trigger = {
+	OR = {
+		hd_qilu_yuyan_hai_trigger = { DUCHY = d_uuii_p_4337 }
+		hd_qilu_yuyan_hai_trigger = { DUCHY = d_donghai }
+	}
+}
+
+# Scope：角色。可出来说话的读书人（学识至少 $LEARNING$）
+hd_qilu_rusheng_trigger = {
+	is_adult = yes
+	is_ai = yes
+	is_imprisoned = no
+	is_incapable = no
+	learning >= $LEARNING$
+	faith = faith:confucian_faith
+}
+
+# Scope：角色。郑玄在世，且就住在 scope:hd_qilu_zhujun 的境内
+hd_qilu_zhengxuan_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { this = scope:hd_qilu_zhujun }
+	location.county.holder ?= {
+		OR = {
+			this = scope:hd_qilu_zhujun
+			is_vassal_or_below_of = scope:hd_qilu_zhujun
+		}
+	}
+}

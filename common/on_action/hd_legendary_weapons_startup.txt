@@ -6,7 +6,14 @@
 
 # 雌雄双股剑、丈八蛇矛、亮银枪、无双方天画戟、青龍偃月刀已挪入各人 history/characters 的 184.7.1 条目。
 # 七星刀要先给王允、190 开局第 1 天再转曹操（hd190_cao_sword_effect），历史里写不了转手，仍留在这里。
+# 2026-12-15 加开局日闸门：只为 190（王允在世，次日转曹操）与 218（曹操在世）服务；160 开局王允二十出头，不该先拿到刀。
 hd_legendary_weapons_after_lobby = {
+	trigger = {
+		OR = {
+			game_start_date = 190.1.1
+			game_start_date = 218.1.1
+		}
+	}
 	effect = {
 		if = {
 			limit = {

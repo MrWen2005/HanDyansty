@@ -1,0 +1,1527 @@
+﻿# 中原风味：风物事件 29 则（只给玩家）（2026-12-15）
+# 走共用低频入口 hd_fengwu_yearly_player → …… → hd_zhongyuan_fengwu_pool（zz_hd_zhongyuan_fengwu_on_actions.txt）；掷骰、冷却、见过与否都归共用入口
+# 地区按首府所在法理郡分五小区；县修正加在首府县，5 年；出处写在第一个可见选项的提示里
+# 学鲜卑语（1002）、修墓之使（1036）按领主是汉人还是异族写两套文字与选项
+namespace = hd_zhongyuan
+
+# 桃人苇茭（全境，汉起）
+hd_zhongyuan.1001 = {
+	type = character_event
+	title = hd_zhongyuan.1001.t
+	desc = hd_zhongyuan.1001.desc
+	theme = realm
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1001 }
+		hd_zhongyuan_fw_any_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1001 } }
+
+	option = {
+		name = hd_zhongyuan.1001.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1001.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1001.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1001.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1001.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+}
+
+# 学鲜卑语（全境，304 年起）
+hd_zhongyuan.1002 = {
+	type = character_event
+	title = hd_zhongyuan.1002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_zhongyuan_han_lord_trigger = yes }
+				desc = hd_zhongyuan.1002.desc
+			}
+			desc = hd_zhongyuan.1002.desc_hu
+		}
+	}
+	theme = family
+	override_background = { reference = tgp_feast_asia }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_zhongyuan_zi animation = idle trigger = { exists = scope:hd_zhongyuan_zi } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1002 }
+		hd_zhongyuan_fw_any_trigger = yes
+		current_year >= 304
+		hd_zhongyuan_jin_hu_trigger = yes
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_zhongyuan_1002 }
+		if = {
+			limit = { hd_zhongyuan_han_lord_trigger = yes }
+			random_child = {
+				limit = {
+					is_alive = yes
+					age >= 6
+					age <= 17
+					NOT = { knows_language_of_culture = culture:xianbei }
+				}
+				save_scope_as = hd_zhongyuan_zi
+			}
+		}
+		else = {
+			random_child = {
+				limit = {
+					is_alive = yes
+					age >= 6
+					age <= 17
+					NOT = { knows_language_of_culture = root.capital_county.culture }
+				}
+				save_scope_as = hd_zhongyuan_zi
+			}
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1002.a
+		trigger = { hd_zhongyuan_han_lord_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1002.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			if = {
+				limit = { exists = scope:hd_zhongyuan_zi }
+				scope:hd_zhongyuan_zi = { learn_language_of_culture = culture:xianbei }
+			}
+		}
+		custom_tooltip = hd_zhongyuan.1002.src
+		stress_and_fulfillment_impact = { stubborn = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1002.b
+		trigger = { hd_zhongyuan_han_lord_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1002.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { ambitious = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1002.c
+		trigger = { hd_zhongyuan_han_lord_trigger = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1002.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			if = {
+				limit = { exists = scope:hd_zhongyuan_zi }
+				scope:hd_zhongyuan_zi = { learn_language_of_culture = root.capital_county.culture }
+			}
+		}
+		custom_tooltip = hd_zhongyuan.1002.src
+		stress_and_fulfillment_impact = { stubborn = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1002.d
+		trigger = { hd_zhongyuan_han_lord_trigger = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1002.t
+			left_icon = root
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { diligent = minor_stress_impact_gain }
+	}
+}
+
+# 歧路欢笑（全境，304 年起）
+hd_zhongyuan.1003 = {
+	type = character_event
+	title = hd_zhongyuan.1003.t
+	desc = hd_zhongyuan.1003.desc
+	theme = diplomacy
+	override_background = { reference = tgp_crossroad_inn_asia }
+	left_portrait = { character = root animation = sadness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1003 }
+		hd_zhongyuan_fw_any_trigger = yes
+		current_year >= 304
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1003 } }
+
+	option = {
+		name = hd_zhongyuan.1003.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1003.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_guke_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1003.src
+	}
+
+	option = {
+		name = hd_zhongyuan.1003.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1003.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			add_stress = miniscule_stress_loss
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1003.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1003.t
+			left_icon = root
+			add_stress = minor_stress_loss
+		}
+		stress_and_fulfillment_impact = { callous = minor_stress_impact_gain }
+	}
+}
+
+# 转毂百数（河洛，汉起）
+hd_zhongyuan.1011 = {
+	type = character_event
+	title = hd_zhongyuan.1011.t
+	desc = hd_zhongyuan.1011.desc
+	theme = stewardship
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1011 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1011 } }
+
+	option = {
+		name = hd_zhongyuan.1011.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1011.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_shanglu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1011.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1011.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1011.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 洛水祓禊（河洛，190 年起）
+hd_zhongyuan.1012 = {
+	type = character_event
+	title = hd_zhongyuan.1012.t
+	desc = hd_zhongyuan.1012.desc
+	theme = diplomacy
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1012 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1012 } }
+
+	option = {
+		name = hd_zhongyuan.1012.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1012.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			add_prestige = miniscule_prestige_gain
+		}
+		custom_tooltip = hd_zhongyuan.1012.src
+		stress_and_fulfillment_impact = { shy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1012.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1012.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_stress = minor_stress_loss
+		}
+		stress_and_fulfillment_impact = { temperate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1012.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1012.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { callous = minor_stress_impact_gain }
+	}
+}
+
+# 柳下锻铁（河洛，190 年起）
+hd_zhongyuan.1013 = {
+	type = character_event
+	title = hd_zhongyuan.1013.t
+	desc = hd_zhongyuan.1013.desc
+	theme = learning
+	override_background = { reference = tgp_garden_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1013 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1013 } }
+
+	option = {
+		name = hd_zhongyuan.1013.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1013.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+		}
+		custom_tooltip = hd_zhongyuan.1013.src
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1013.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1013.t
+			left_icon = root
+			add_prestige = miniscule_prestige_loss
+			add_stress = medium_stress_loss
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1013.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1013.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_gain
+			vengeful = minor_stress_impact_loss
+		}
+	}
+}
+
+# 四月行像（河洛，466 年起）
+hd_zhongyuan.1014 = {
+	type = character_event
+	title = hd_zhongyuan.1014.t
+	desc = hd_zhongyuan.1014.desc
+	theme = faith
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1014 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 466
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1014 } }
+
+	option = {
+		name = hd_zhongyuan.1014.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1014.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_yanfa_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1014.src
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1014.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1014.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_guke_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1014.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1014.t
+			left_icon = root
+			add_piety = miniscule_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { gregarious = minor_stress_impact_gain }
+	}
+}
+
+# 鱼鳖之市（河洛，466 年起）
+hd_zhongyuan.1015 = {
+	type = character_event
+	title = hd_zhongyuan.1015.t
+	desc = hd_zhongyuan.1015.desc
+	theme = diplomacy
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = disapproval }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1015 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 466
+		NOT = { title:d_danyang.holder.top_liege ?= root.top_liege } # 江南另有其主，才谈得上南来归附
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1015 } }
+
+	option = {
+		name = hd_zhongyuan.1015.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1015.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_guke_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1015.src
+		stress_and_fulfillment_impact = { callous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1015.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1015.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1015.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1015.t
+			left_icon = root
+			add_stress = miniscule_stress_loss
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_shanglu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 白堕春醪（河洛，466 年起）
+hd_zhongyuan.1016 = {
+	type = character_event
+	title = hd_zhongyuan.1016.t
+	desc = hd_zhongyuan.1016.desc
+	theme = stewardship
+	override_background = { reference = tgp_tavern_asia }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1016 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 466
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1016 } }
+
+	option = {
+		name = hd_zhongyuan.1016.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1016.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_jiuguan_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1016.src
+		stress_and_fulfillment_impact = { generous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1016.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1016.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1016.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1016.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_jinjiu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = {
+			drunkard = minor_stress_impact_gain
+			temperate = minor_stress_impact_loss
+		}
+	}
+}
+
+# 雁臣秋来（河洛，466 年起）
+hd_zhongyuan.1017 = {
+	type = character_event
+	title = hd_zhongyuan.1017.t
+	desc = hd_zhongyuan.1017.desc
+	theme = diplomacy
+	override_background = { reference = tgp_chinese_city }
+	left_portrait = { character = root animation = personality_rational }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1017 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 466
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1017 } }
+
+	option = {
+		name = hd_zhongyuan.1017.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1017.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_guke_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1017.src
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1017.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1017.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = medium_prestige_gain
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 白马甜榴（河洛，466 年起）
+hd_zhongyuan.1018 = {
+	type = character_event
+	title = hd_zhongyuan.1018.t
+	desc = hd_zhongyuan.1018.desc
+	theme = realm
+	override_background = { reference = tgp_asia_estate }
+	left_portrait = { character = root animation = happiness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1018 }
+		hd_zhongyuan_fw_heluo_trigger = yes
+		current_year >= 466
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1018 } }
+
+	option = {
+		name = hd_zhongyuan.1018.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1018.t
+			left_icon = root
+			add_stress = minor_stress_loss
+		}
+		custom_tooltip = hd_zhongyuan.1018.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1018.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1018.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_gain }
+	}
+}
+
+# 梁上君子（颍汝，160 年起）
+hd_zhongyuan.1021 = {
+	type = character_event
+	title = hd_zhongyuan.1021.t
+	desc = hd_zhongyuan.1021.desc
+	theme = realm
+	override_background = { reference = tgp_chinese_corridor_night }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1021 }
+		hd_zhongyuan_fw_yingru_trigger = yes
+		current_year >= 160
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1021 } }
+
+	option = {
+		name = hd_zhongyuan.1021.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1021.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1021.src
+		stress_and_fulfillment_impact = {
+			callous = minor_stress_impact_gain
+			vengeful = minor_stress_impact_gain
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1021.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1021.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_zhengsu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+			forgiving = minor_stress_impact_gain
+		}
+	}
+}
+
+# 鲍鱼成神（颍汝，汉起）
+hd_zhongyuan.1022 = {
+	type = character_event
+	title = hd_zhongyuan.1022.t
+	desc = hd_zhongyuan.1022.desc
+	theme = faith
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = disbelief }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1022 }
+		hd_zhongyuan_fw_yingru_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1022 } }
+
+	option = {
+		name = hd_zhongyuan.1022.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1022.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyuan_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1022.src
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1022.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1022.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_wugui_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_gain }
+	}
+}
+
+# 壶中天地（颍汝，汉起）
+hd_zhongyuan.1023 = {
+	type = character_event
+	title = hd_zhongyuan.1023.t
+	desc = hd_zhongyuan.1023.desc
+	theme = faith
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = disbelief }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1023 }
+		hd_zhongyuan_fw_yingru_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1023 } }
+
+	option = {
+		name = hd_zhongyuan.1023.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1023.t
+			left_icon = root
+			add_piety = minor_piety_gain
+		}
+		custom_tooltip = hd_zhongyuan.1023.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1023.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1023.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1023.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1023.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			add_stress = miniscule_stress_loss
+		}
+		stress_and_fulfillment_impact = { lazy = minor_stress_impact_gain }
+	}
+}
+
+# 利锥钝锤（颍汝，466 年起）
+hd_zhongyuan.1024 = {
+	type = character_event
+	title = hd_zhongyuan.1024.t
+	desc = hd_zhongyuan.1024.desc
+	theme = learning
+	override_background = { reference = tgp_study_asia }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1024 }
+		hd_zhongyuan_fw_yingru_trigger = yes
+		current_year >= 466
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1024 } }
+
+	option = {
+		name = hd_zhongyuan.1024.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1024.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_xingxue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1024.src
+		stress_and_fulfillment_impact = { humble = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1024.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1024.t
+			left_icon = root
+			add_prestige = miniscule_prestige_gain
+			add_stewardship_lifestyle_xp = minor_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 负薪塞河（陈留东郡，汉起）
+hd_zhongyuan.1031 = {
+	type = character_event
+	title = hd_zhongyuan.1031.t
+	desc = hd_zhongyuan.1031.desc
+	theme = stewardship
+	override_background = { reference = tgp_overflowing_river }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1031 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		capital_county = { hd_hh_county_in_area_trigger = yes }
+		NOT = { hd_hh_phase_is_trigger = { PHASE = clear } }
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			factor = 2
+			hd_hh_phase_is_trigger = { PHASE = disaster }
+		}
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1031 } }
+
+	option = {
+		name = hd_zhongyuan.1031.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1031.t
+			left_icon = root
+			add_prestige = medium_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_dijuan_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1031.src
+		stress_and_fulfillment_impact = {
+			lazy = minor_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1031.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1031.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_yanfa_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1031.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1031.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 枳棘鸾凤（陈留东郡，160 年起）
+hd_zhongyuan.1032 = {
+	type = character_event
+	title = hd_zhongyuan.1032.t
+	desc = hd_zhongyuan.1032.desc
+	theme = realm
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = { character = root animation = personality_rational }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1032 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		current_year >= 160
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1032 } }
+
+	option = {
+		name = hd_zhongyuan.1032.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1032.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1032.src
+		stress_and_fulfillment_impact = { wrathful = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1032.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1032.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_yanfa_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1032.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1032.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_xingxue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 杯中弩影（陈留东郡，汉起）
+hd_zhongyuan.1033 = {
+	type = character_event
+	title = hd_zhongyuan.1033.t
+	desc = hd_zhongyuan.1033.desc
+	theme = realm
+	override_background = { reference = tgp_feast_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1033 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1033 } }
+
+	option = {
+		name = hd_zhongyuan.1033.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1033.t
+			left_icon = root
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			add_stress = minor_stress_loss
+		}
+		custom_tooltip = hd_zhongyuan.1033.src
+	}
+
+	option = {
+		name = hd_zhongyuan.1033.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1033.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+}
+
+# 七月晒衣（陈留东郡，190 年起）
+hd_zhongyuan.1034 = {
+	type = character_event
+	title = hd_zhongyuan.1034.t
+	desc = hd_zhongyuan.1034.desc
+	theme = family
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = { character = root animation = disbelief }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1034 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1034 } }
+
+	option = {
+		name = hd_zhongyuan.1034.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1034.t
+			left_icon = root
+			add_stress = minor_stress_loss
+		}
+		custom_tooltip = hd_zhongyuan.1034.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1034.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1034.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1034.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1034.t
+			left_icon = root
+			add_prestige = miniscule_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+			humble = minor_stress_impact_gain
+		}
+	}
+}
+
+# 河堡两属（陈留东郡，304 年起）
+hd_zhongyuan.1035 = {
+	type = character_event
+	title = hd_zhongyuan.1035.t
+	desc = hd_zhongyuan.1035.desc
+	theme = realm
+	override_background = { reference = tgp_chinese_corridor_night }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_zhongyuan_wuzhu animation = worry trigger = { exists = scope:hd_zhongyuan_wuzhu } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1035 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		current_year >= 304
+		hd_zhongyuan_has_duian_trigger = yes
+		hd_zhongyuan_has_wuzhu_trigger = yes
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_zhongyuan_1035 }
+		hd_zhongyuan_collect_wuzhu_effect = yes
+	}
+
+	option = {
+		name = hd_zhongyuan.1035.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1035.t
+			left_icon = root
+			scope:hd_zhongyuan_wuzhu = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+			add_intrigue_lifestyle_xp = minor_lifestyle_xp
+			scope:hd_zhongyuan_wu_county = { add_county_modifier = { modifier = hd_zhongyuan_liangshu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1035.src
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1035.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1035.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			scope:hd_zhongyuan_wuzhu = { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+			scope:hd_zhongyuan_wu_county = { add_county_modifier = { modifier = hd_zhongyuan_zhengsu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1035.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1035.t
+			left_icon = root
+			scope:hd_zhongyuan_wuzhu = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			scope:hd_zhongyuan_wu_county = { add_county_modifier = { modifier = hd_zhongyuan_minyuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_gain }
+	}
+}
+
+# 修墓之使（陈留东郡，304 年起）
+hd_zhongyuan.1036 = {
+	type = character_event
+	title = hd_zhongyuan.1036.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_zhongyuan_han_lord_trigger = yes }
+				desc = hd_zhongyuan.1036.desc
+			}
+			desc = hd_zhongyuan.1036.desc_hu
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_zhongyuan_duian animation = personality_rational trigger = { exists = scope:hd_zhongyuan_duian } }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1036 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		current_year >= 304
+		hd_zhongyuan_has_duian_trigger = yes
+	}
+	immediate = {
+		hd_fengwu_mark_effect = { ID = hd_zhongyuan_1036 }
+		hd_zhongyuan_save_duian_effect = yes
+	}
+
+	option = {
+		name = hd_zhongyuan.1036.a
+		trigger = { hd_zhongyuan_han_lord_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1036.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+			hd_zhongyuan_acceptance_effect = { VALUE = miniscule_positive_culture_acceptance }
+			hd_zhongyuan_yilun_effect = yes
+		}
+		custom_tooltip = hd_zhongyuan.1036.src
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1036.b
+		trigger = { hd_zhongyuan_han_lord_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1036.t
+			left_icon = root
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_shanglu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1036.c
+		trigger = { hd_zhongyuan_han_lord_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1036.t
+			left_icon = root
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_zhengsu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { trusting = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1036.d
+		trigger = { hd_zhongyuan_han_lord_trigger = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1036.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+			hd_zhongyuan_acceptance_effect = { VALUE = miniscule_positive_culture_acceptance }
+			hd_zhongyuan_yilun_effect = yes
+		}
+		custom_tooltip = hd_zhongyuan.1036.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1036.e
+		trigger = { hd_zhongyuan_han_lord_trigger = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1036.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_piety = minor_piety_gain
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		}
+		stress_and_fulfillment_impact = { callous = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1036.f
+		trigger = { hd_zhongyuan_han_lord_trigger = no }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1036.t
+			left_icon = root
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			scope:hd_zhongyuan_duian = { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+# 遗黎之歌（陈留东郡，304 年起）
+hd_zhongyuan.1037 = {
+	type = character_event
+	title = hd_zhongyuan.1037.t
+	desc = hd_zhongyuan.1037.desc
+	theme = realm
+	override_background = { reference = tgp_feast_asia }
+	left_portrait = { character = root animation = sadness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1037 }
+		hd_zhongyuan_fw_chenliu_trigger = yes
+		current_year >= 304
+		hd_zhongyuan_han_lord_trigger = yes
+		hd_zhongyuan_has_duian_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1037 } }
+
+	option = {
+		name = hd_zhongyuan.1037.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1037.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_yili_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1037.src
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			deceitful = minor_stress_impact_gain
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1037.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1037.t
+			left_icon = root
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_shangwu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_loss }
+	}
+}
+
+# 宛丘击鼓（梁宋与陈，汉起）
+hd_zhongyuan.1041 = {
+	type = character_event
+	title = hd_zhongyuan.1041.t
+	desc = hd_zhongyuan.1041.desc
+	theme = faith
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = { character = root animation = interested }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1041 }
+		hd_zhongyuan_fw_liangchen_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1041 } }
+
+	option = {
+		name = hd_zhongyuan.1041.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1041.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_wugui_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1041.src
+		stress_and_fulfillment_impact = { shy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1041.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1041.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_zhongnong_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+	}
+}
+
+# 兔园旧客（梁宋与陈，汉起）
+hd_zhongyuan.1042 = {
+	type = character_event
+	title = hd_zhongyuan.1042.t
+	desc = hd_zhongyuan.1042.desc
+	theme = learning
+	override_background = { reference = tgp_ruined_holding }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1042 }
+		hd_zhongyuan_fw_liangchen_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1042 } }
+
+	option = {
+		name = hd_zhongyuan.1042.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1042.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_xingxue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1042.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1042.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1042.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_kenhuang_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+	}
+}
+
+# 钓翁之祀（梁宋与陈，汉起）
+hd_zhongyuan.1043 = {
+	type = character_event
+	title = hd_zhongyuan.1043.t
+	desc = hd_zhongyuan.1043.desc
+	theme = faith
+	override_background = { reference = mpo_rural_village_asian }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1043 }
+		hd_zhongyuan_fw_liangchen_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1043 } }
+
+	option = {
+		name = hd_zhongyuan.1043.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1043.t
+			left_icon = root
+			add_piety = minor_piety_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1043.src
+		stress_and_fulfillment_impact = { cynical = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1043.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1043.t
+			left_icon = root
+			add_learning_lifestyle_xp = medium_lifestyle_xp
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+	}
+}
+
+# 桥公墓前（梁宋与陈，190 年起）
+hd_zhongyuan.1044 = {
+	type = character_event
+	title = hd_zhongyuan.1044.t
+	desc = hd_zhongyuan.1044.desc
+	theme = death
+	override_background = { reference = tgp_ruined_holding }
+	left_portrait = { character = root animation = sadness }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1044 }
+		hd_zhongyuan_fw_liangchen_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1044 } }
+
+	option = {
+		name = hd_zhongyuan.1044.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1044.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_piety = minor_piety_gain
+			add_stress = miniscule_stress_loss
+		}
+		custom_tooltip = hd_zhongyuan.1044.src
+	}
+
+	option = {
+		name = hd_zhongyuan.1044.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1044.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_prestige = medium_prestige_gain
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+			callous = minor_stress_impact_gain
+		}
+	}
+}
+
+# 悬鱼拒馈（南阳，160 年起）
+hd_zhongyuan.1051 = {
+	type = character_event
+	title = hd_zhongyuan.1051.t
+	desc = hd_zhongyuan.1051.desc
+	theme = realm
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = { character = root animation = personality_honorable }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1051 }
+		hd_zhongyuan_fw_nanyang_trigger = yes
+		current_year >= 160
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1051 } }
+
+	option = {
+		name = hd_zhongyuan.1051.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1051.t
+			left_icon = root
+			add_prestige = minor_prestige_gain
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_zhengsu_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1051.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1051.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1051.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_yanfa_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = {
+			shy = minor_stress_impact_gain
+			forgiving = minor_stress_impact_gain
+		}
+	}
+
+	option = {
+		name = hd_zhongyuan.1051.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1051.t
+			left_icon = root
+			add_stress = minor_stress_loss
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_minyuan_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+			gluttonous = minor_stress_impact_loss
+		}
+	}
+}
+
+# 宛市游侠（南阳，汉起）
+hd_zhongyuan.1052 = {
+	type = character_event
+	title = hd_zhongyuan.1052.t
+	desc = hd_zhongyuan.1052.desc
+	theme = martial
+	override_background = { reference = tgp_market_asia }
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1052 }
+		hd_zhongyuan_fw_nanyang_trigger = yes
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1052 } }
+
+	option = {
+		name = hd_zhongyuan.1052.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1052.t
+			left_icon = root
+			remove_short_term_gold = miniscule_gold_value
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_renxia_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1052.src
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1052.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1052.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_yanfa_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1052.c
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1052.t
+			left_icon = root
+			add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_shanglu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+		}
+	}
+}
+
+# 三方之间（南阳，190 年起）
+hd_zhongyuan.1053 = {
+	type = character_event
+	title = hd_zhongyuan.1053.t
+	desc = hd_zhongyuan.1053.desc
+	theme = realm
+	override_background = { reference = tgp_study_asia }
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		hd_fengwu_unseen_trigger = { ID = hd_zhongyuan_1053 }
+		hd_zhongyuan_fw_nanyang_trigger = yes
+		current_year >= 190
+	}
+	immediate = { hd_fengwu_mark_effect = { ID = hd_zhongyuan_1053 } }
+
+	option = {
+		name = hd_zhongyuan.1053.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1053.t
+			left_icon = root
+			remove_short_term_gold = minor_gold_value
+			add_learning_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_xingxue_modifier years = 5 } }
+		}
+		custom_tooltip = hd_zhongyuan.1053.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+	}
+
+	option = {
+		name = hd_zhongyuan.1053.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_zhongyuan.1053.t
+			left_icon = root
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+			capital_county = { add_county_modifier = { modifier = hd_zhongyuan_shangwu_modifier years = 5 } }
+		}
+		stress_and_fulfillment_impact = { calm = minor_stress_impact_gain }
+	}
+}

@@ -1,0 +1,15 @@
+﻿# 南方风味第四期：夷汉盟誓（2026-12-15）
+
+# Scope：文化。可与之盟誓的族群：南蛮、西南夷传承，以及夜郎
+hd_nanfeng_meng_culture_trigger = {
+	OR = {
+		has_cultural_pillar = heritage_uuii_nanman
+		has_cultural_pillar = heritage_uuii_xinanman
+		this = culture:yelang
+	}
+}
+
+# Scope：县头衔。县民属上述族群
+hd_nanfeng_meng_county_trigger = {
+	culture ?= { hd_nanfeng_meng_culture_trigger = yes }
+}

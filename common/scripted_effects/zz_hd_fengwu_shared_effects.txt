@@ -1,0 +1,36 @@
+﻿# 四篇风物共用低频入口：效果（南方风味第五期，2026-12-15）
+# 变量说明见 common/scripted_triggers/zz_hd_fengwu_shared_triggers.txt
+
+# Scope：角色。每则年度风物事件的 immediate 里写：hd_fengwu_mark_effect = { ID = hd_nanfeng_1101 }
+# 记入家族“见过”、写冷却年份、清除本年的重复放行标记；无家族者什么也不做
+hd_fengwu_mark_effect = {
+	house ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable_list = hd_fengwu_seen }
+					NOT = { is_target_in_variable_list = { name = hd_fengwu_seen target = flag:$ID$ } }
+				}
+			}
+			add_to_variable_list = { name = hd_fengwu_seen target = flag:$ID$ }
+		}
+		set_variable = { name = hd_fengwu_last_year value = current_year }
+		if = {
+			limit = { has_variable = hd_fengwu_repeat }
+			remove_variable = hd_fengwu_repeat
+		}
+	}
+}
+
+# Scope：角色。定从哪一池抽起；入口掷中后与 hd_fengwu_repeat 重抽都走这里
+# 淮南、庐江、六安三郡跨两池：山神娶妇（hd_nanfeng.1010）在南方池，其余在两淮池。从南方池抽起，它总抢在两淮各则前面，
+#   所以三郡直接从两淮池抽起，山神娶妇在两淮池另行登记
+# 前面五池里能在这三郡出的只有 hd_nanfeng.1010 与身毒商人（hd_xinan.2101，看是否握有博南道，不看首府），两则都已登记进两淮池；
+#   以后往前面各池加对这三郡开放的事件，也须登记进两淮池
+hd_fengwu_draw_effect = {
+	if = {
+		limit = { hd_nanfeng_fw_jianghuai_shanshen_trigger = yes }
+		trigger_event = { on_action = hd_lianghuai_fengwu_pool }
+	}
+	else = { trigger_event = { on_action = hd_nanfeng_fengwu_pool } }
+}

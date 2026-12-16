@@ -949,7 +949,7 @@
 									}
 
 									button = {
-										visible = "[Not( Army.GetOwner.HasActiveCompanionAISetting('assign_commanders') )]"
+										visible = "[Not( Army.GetOwner.HasActiveWarfareAutomationSetting('assign_commanders') )]"
 										size = { 50 50 }
 										enabled = "[ArmyWindow.CanShowCommanders]"
 										onclick = "[ArmyWindow.ShowCommanders]"

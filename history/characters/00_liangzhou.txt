@@ -127,6 +127,7 @@ anding_huangfu_008 = { #皇甫真 前燕侍中、太尉 前秦奉车都尉 皇�
     307.1.1 = {
         birth = yes
     }
+    370.2.13 = { employer = changli_murong_077 }	# 原 hd_370_courtier_effect 开局入廷，搬入 history
     373.1.1 = {
         death = yes
     }
@@ -389,6 +390,7 @@ anding_huangfu_025 = { #皇甫规 度辽将军
     104.1.1 = {
         birth = yes
     }
+    160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
     174.1.1 = {
         death = yes
     }
@@ -400,7 +402,6 @@ anding_huangfu_025 = { #皇甫规 度辽将军
 	prowess="5"
 }
 huang_fu_song = { #皇甫嵩 征西将军，太尉
-	trait = WJ_mr_zhonglang_zuo
 	dynasty_house = anding_huangfu #安定皇甫氏
 	name = Song_5D69
 	trait = historical_character
@@ -421,6 +422,7 @@ huang_fu_song = { #皇甫嵩 征西将军，太尉
 	127.1.1 = {
 		birth = yes
 	}
+	184.1.1 = { trait = WJ_mr_zhonglang_zuo }	# 中平元年（184）拜；原为无日期特质、160 开局由 hd_160_strip_rank_effect 去掉，改按日期写
 	189.1.1 = {
 		effect = {
 			if = {
@@ -1152,6 +1154,7 @@ anding_hu_018 = {#胡烈，字玄武，秦州刺史
     220.1.1 = {
         birth = yes
     }
+    263.9.20 = { employer = yingchuan_zhong_024 }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
     270.7.9 = {
         death = { death_reason = death_battle killer = tufa_004 }#秃发树机能
     }

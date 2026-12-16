@@ -2884,6 +2884,7 @@ zheng_yi_4 = { #郑译 太子宫尹 御正下大夫(572) 相州吏部大夫兼�
 	mother = dongzu_li_063 #赵郡李稚媛 七兵尚书李宪第五女
 	#spouse = lanling_xiao_642
 	540.1.1 = { birth = yes }
+	580.6.23 = { employer = hd_hi_yangjian }	# 原 hd_580_courtier_effect 开局入廷，搬入 history
 	591.8.25 = { death = yes }
 }
 
@@ -3084,7 +3085,7 @@ han_shi_7 = {#韩氏 《北魏宇文永妻昌黎韩氏墓志铭碑》
 yujiulv_10001 = {
     name = "hd_name_yujiulv_10001"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_05 #Disuyuan
     334.1.1 = {
@@ -3106,7 +3107,7 @@ qi_ba = {
 	dynasty = Rouran_yujiulv_dynasty
     name = "hd_name_qi_ba" #启拔 或为闾伯升、闾详兄弟之曾祖闾懃？
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_10001 #Pihouba
     380.1.1 = {
@@ -3122,7 +3123,7 @@ an_feng_gong = {
 	dynasty_house = house_rouran_lv
     name = "hd_name_an_feng_gong" #安丰公/河间王闾琼？闾虎皮
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = an_feng_gong_lv_gen
     435.1.1 = {
@@ -3466,6 +3467,7 @@ xingyang_mao_fan = { #毛璠 宁州刺史 # 毛璠｜荥阳毛氏
 	351.1.1 = {
 		birth = yes
 	}
+	404.1.1 = { employer = xingyang_mao_qu }	# 2026-12-15 西南风味第一期：404 建宁郡改交爨宝子，毛璠入兄毛璩（宁州）宫廷
 	405.1.1 = {
 		death = yes
 	}
@@ -6323,7 +6325,7 @@ liaoxi_duan_mou = {#段某 # 段某｜辽西段氏
 liaoxi_duan_di_mou = {#厍狄某 # 厍狄某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "hd_name_liaoxi_duan_di_mou"
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_100
     351.1.1 = {
@@ -6342,7 +6344,7 @@ liaoxi_duan_di_mou = {#厍狄某 # 厍狄某｜辽西段氏
 liaoxi_duan_mou_3 = {#段某 段匹䃅三代孙（四世孙） # 段某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "Asu" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_032
     372.1.1 = {
@@ -6359,7 +6361,7 @@ liaoxi_duan_mou_3 = {#段某 段匹䃅三代孙（四世孙） # 段某｜辽西
 liaoxi_duan_di_mou_2 = {#厍狄某 # 厍狄某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "hd_name_liaoxi_duan_di_mou_2"
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_di_mou
     388.1.1 = {
@@ -6380,7 +6382,7 @@ liaoxi_duan_di_mou_2 = {#厍狄某 # 厍狄某｜辽西段氏
 liaoxi_duan_mou_4 = {#段某 段匹䃅四代孙（五世孙） # 段某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "Ambaghai" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_mou_3
     390.1.1 = {
@@ -6425,7 +6427,7 @@ liaoxi_duan_di_mou_3 = {#厍狄某 # 厍狄某｜辽西段氏
 liaoxi_duan_mou_6 = {#段某 段匹䃅六世孙 # 段某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "Khabichi" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_mou_5
     426.1.1 = {
@@ -6440,7 +6442,7 @@ liaoxi_duan_mou_6 = {#段某 段匹䃅六世孙 # 段某｜辽西段氏
 liaoxi_duan_mou_7 = {#段某 段匹䃅七世孙 # 段某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "Maiju" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_mou_6
     444.1.1 = {
@@ -6455,7 +6457,7 @@ liaoxi_duan_mou_7 = {#段某 段匹䃅七世孙 # 段某｜辽西段氏
 liaoxi_duan_mou_8 = {#段某 段匹䃅八世孙 # 段某｜辽西段氏
 	dynasty_house = liaoxi_duan #辽西段氏
 	name = "Chidukhul" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_duan
     rite = tengri_pagan
 	father = liaoxi_duan_mou_7
     462.1.1 = {
@@ -7282,7 +7284,7 @@ chou_chi_zhen_jiang = {#闾𬴊 仇池镇将
 	dynasty_house = house_rouran_lv
     name = "hd_name_chou_chi_zhen_jiang" #𬴊
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun #Puhun
     382.1.1 = {
@@ -7374,7 +7376,7 @@ he_mou = {#贺某
 xie_mou = {
 	dynasty_house = kuaiji_xie # 来源2明确同族，来源1与主均无家族字段时补充。 #谢某
 	name = "yuan" # 原名「某」，2026-11-29 按词库补名
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	#birth and death dates unknown
 	100.1.1 = { birth = yes }
@@ -7387,7 +7389,7 @@ xie_mou = {
 xie_mou_5 = {
 	dynasty_house = kuaiji_xie # 来源2明确同族，来源1与主均无家族字段时补充。 #谢某
 	name = "Zijian_5B50_5EFA" # 原名「某」，2026-11-29 按词库补名
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	father = xie_mou
 	#birth and death dates unknown
@@ -7415,11 +7417,12 @@ he_chun_2 = {#贺纯，字仲真 侍中、江夏太守
 # 来源1 history\characters\dong_han_buyi.txt:296
 xie_mou_2 = { #谢某
 	name = "nanming745" # 原名「某」，2026-11-29 按词库补名
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	father = xie_mou
 	#birth and death dates unknown
 	130.1.1 = { birth = yes }
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	194.1.1 = { death = yes }
 
 	# 来源2明确字段补缺；来源1及原主无对应字段。
@@ -7471,11 +7474,12 @@ xi_lv = {#郗虑 东汉御史大夫
 # 来源1 history\characters\dong_han_buyi.txt:489
 xie_mou_3 = { #谢某
 	name = "nanming505" # 原名「某」，2026-11-29 按词库补名
-	rite = zhengyi
+	rite = jingxue
 	culture = han
 	father = xie_mou_2
 	#birth and death dates unknown
 	160.1.1 = { birth = yes }
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	224.1.1 = { death = yes }
 
 	# 来源2明确字段补缺；来源1及原主无对应字段。
@@ -8434,7 +8438,7 @@ he_lan_ai_tou = {#贺兰蔼头
 	dynasty_house = henan_helan #河南贺兰氏
 	name = "Aitou_853C_5934"
 	trait = historical_character
-	culture = xianbei
+	culture = hd_tuoba
 	rite = tengri_pagan
 	father = he_lan_mou
 	sexuality = heterosexual
@@ -8450,7 +8454,7 @@ he_lan_ai_tou = {#贺兰蔼头
 he_lan_shi_2 = {#贺兰氏
 	dynasty_house = henan_helan #河南贺兰氏
 	name = "Guo_6C0F"
-	culture = xianbei
+	culture = hd_tuoba
 	rite = tengri_pagan
 	father = he_lan_mou
 	female = yes
@@ -8516,7 +8520,7 @@ zhang_sun_mou_4 = { #长孙某
 	dynasty_house = henan_zhangsun #河南长孙氏
 	name = "Aituka" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_tuoba
 	father = zhang_sun_mou
 	#birth and death dates unknown
 	282.1.1 = {
@@ -8686,7 +8690,7 @@ zhang_sun_mou_2 = { #长孙某
 	dynasty_house = henan_zhangsun #河南长孙氏
 	name = "Belgutei" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_tuoba
 	father = zhang_sun_mou
 	#birth and death dates unknown
 	291.1.1 = {
@@ -8812,7 +8816,7 @@ zhou_cheng_2 = {
 chi_luo_mou = { #叱罗某
 	name = "Ukhuna" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_tuoba
 	302.1.1 = {
 		birth = yes
 	}
@@ -9280,7 +9284,7 @@ chi_gan_mou = {
 	dynasty = chigan_dyn # 来源2明确同族，来源1与主均无家族字段时补充。#叱干某
 	name = "Badai" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_tuoba
 	330.1.1 = {
 		birth = yes
 	}
@@ -9317,7 +9321,7 @@ chu_xin = {#褚歆 散骑常侍、秘书监
 yu_chi_mou = { #尉迟某
 	dynasty_house = henan_yuchi #河南尉迟氏
 	name = "Bilge" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_tuoba
     rite = tengri_pagan
     327.1.1 = {
         birth = yes
@@ -9353,7 +9357,7 @@ han_kuang = {#韩匡 太尉属
 # 来源1 history\characters\dong_jin_shiliuguo_buyi.txt:1810
 lou_mou = { #楼某
 	name = "Chanai" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_tuoba
     rite = tengri_pagan
     332.1.1 = {
         birth = yes
@@ -9394,6 +9398,7 @@ xi_chao = {#郗超，字景兴、敬舆，小字嘉宾
 		birth = yes
 	}
 	351.1.1 = { add_spouse = runan_zhou_036 }
+	370.2.13 = { employer = longkang_huan_017 }	# 原 hd_370_courtier_effect 开局入廷，搬入 history
 	377.1.1 = {
 		death = yes
 	}
@@ -9444,7 +9449,7 @@ xi_jian_zhi = {#郗俭之
 chi_luo_mou_2 = { #叱罗某
 	name = "Dibage" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_tuoba
 	father = chi_luo_mou
 	338.1.1 = {
 		birth = yes
@@ -9626,7 +9631,7 @@ chi_gan_mou_2 = {
 	dynasty = chigan_dyn # 来源2明确同族，来源1与主均无家族字段时补充。#叱干某
 	name = "Daritai" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_tuoba
 	father = chi_gan_mou
 	350.1.1 = {
 		birth = yes
@@ -9643,7 +9648,7 @@ chi_gan_mou_2 = {
 # 来源1 history\characters\dong_jin_shiliuguo_buyi.txt:2730
 lou_mou_2 = { #楼某
 	name = "Shige" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_tuoba
     rite = tengri_pagan
 	father = lou_mou
     350.1.1 = {
@@ -9708,7 +9713,7 @@ bu_liu_gu_tu = {
 	dynasty = bulugu_dyn # 来源2明确同族，来源1与主均无家族字段时补充。 #步六孤突 离石镇将（396年后）、上党太守（398-404左右）、东安王
 	name = "Tu_7A81"
 	trait = historical_character
-    culture = xianbei
+    culture = hd_tuoba
     rite = tengri_pagan
     father = bulugu_002
     sexuality = heterosexual
@@ -9752,7 +9757,7 @@ gao_zong = { #高宗 第一领民酋长
 yi_mou = {
 	dynasty = yilou_dyn # 来源2明确同族，来源1与主均无家族字段时补充。 #伊某
 	name = "Sangge" # 原名「某」，2026-11-29 按词库补名
-	culture = xianbei
+	culture = hd_tuoba
 	rite = tengri_pagan
 	sexuality = heterosexual
 	352.1.1 = {
@@ -9808,7 +9813,7 @@ mu_rong_mou = { #慕容某
 	dynasty_house = changli_murong
 	name = "Borjigidai" # 原名「某」，2026-11-29 按词库补名
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_murong
 	360.1.1={
 		birth=yes
 	}
@@ -10105,7 +10110,7 @@ chu_xiu_zhi = {#褚秀之 宋侍中、大司马、右司马、祠部尚书，任
 # 来源1 history\characters\dong_jin_shiliuguo_buyi.txt:4031
 lou_mou_3 = { #楼某
 	name = "Eljigedei" # 原名「某」，2026-11-29 按词库补名
-    culture = xianbei
+    culture = hd_tuoba
     rite = tengri_pagan
 	father = lou_mou_2
     378.1.1 = {
@@ -10165,7 +10170,7 @@ quan_pi = {
 yi_mou_2 = {
 	dynasty = yilou_dyn # 来源2明确同族，来源1与主均无家族字段时补充。 #伊某
 	name = "Nataha" # 原名「某」，2026-11-29 按词库补名
-	culture = xianbei
+	culture = hd_tuoba
 	rite = tengri_pagan
 	father = yi_mou
 	sexuality = heterosexual
@@ -10979,7 +10984,7 @@ liu_zheng_6 = {#刘征
 yujiulv_04 = {
     name = "hd_name_yujiulv_04"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_03 #Tunugui
     290.1.1 = {
@@ -11028,7 +11033,7 @@ wu_wan_mou_2 = {#乌丸某
 yujiulv_05 = {
     name = "hd_name_yujiulv_05"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_04 #Bati
     315.1.1 = {
@@ -11105,7 +11110,7 @@ wu_wan_mou_3 = {#乌丸某
 yujiulv_10002 = {
     name = "hd_name_yujiulv_10002"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_05 #Disuyuan
     335.1.1 = {
@@ -11136,7 +11141,7 @@ xiongnu_cao_xi = {#曹玺 # 曹玺｜匈奴曹氏
 pu_hun = {
     name = "hd_name_pu_hun" #仆浑
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_05 #Disuyuan
     332.1.1 = {
@@ -11166,7 +11171,7 @@ xiongnu_cao_yin = {#曹寅 # 曹寅｜匈奴曹氏
 # 来源1 history\characters\dong_jin_shiliuguo_nomad.txt:719
 yujiulv_20003 = {
     name = "Daruka" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_10002 #Wenheti
     355.1.1 = {
@@ -11184,7 +11189,7 @@ yujiulv_20003 = {
 yujiulv_20005 = {
     name = "hd_name_yujiulv_20005"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_10002 #Wenheti
     trait = education_diplomacy_4
@@ -11210,7 +11215,7 @@ he_duo_han = {
 	dynasty = Rouran_yujiulv_dynasty
     name = "hd_name_he_duo_han" #曷多汗
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_10002 #Wenheti
     361.1.1 = {
@@ -11228,7 +11233,7 @@ ta_wu_wu_lu_hu = {
 	dynasty = Rouran_yujiulv_dynasty
     name = "hd_name_ta_wu_wu_lu_hu" #他吾无鹿胡
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun
     365.1.1 = {
@@ -11256,7 +11261,7 @@ xiongnu_cao_hong = {#曹弘 # 曹弘｜匈奴曹氏
 yujiulv_pi_01 = {
     name = "hd_name_yujiulv_pi_01" #延襄康公闾延
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun #Puhun
     369.1.1 = {
@@ -11274,7 +11279,7 @@ yujiulv_pi_01 = {
 da_tan = {
     name = "hd_name_da_tan" #大檀
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun
     trait = education_martial_4
@@ -11303,7 +11308,7 @@ da_tan = {
 # 来源1 history\characters\dong_jin_shiliuguo_nomad.txt:925
 yujiulv_muman_1= {
     name = "Chanai" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun #Puhun
     370.1.1 = {
@@ -11321,7 +11326,7 @@ yujiulv_muman_1= {
 pi_li = {
     name = "Pili" #匹黎
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun
     371.1.1 = {
@@ -11339,7 +11344,7 @@ pi_li = {
 lv_da_ni_bei_yi = {
     name = "hd_name_lv_da_ni_bei_yi" #闾大埿倍颐
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun #Puhun
     373.1.1 = {
@@ -11361,7 +11366,7 @@ lv_da_ni_bei_yi = {
 lv_da_fei = {
     name = "hd_name_lv_da_fei" #闾大肥/悦勃大肥
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun #Puhun
     #spouse = tuoba_024 #华阴公主
@@ -11382,7 +11387,7 @@ lv_da_fei = {
 yujiulv_30001 = {
     name = "hd_name_yujiulv_30001"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_20003
     trait = education_intrigue_3
@@ -11401,7 +11406,7 @@ yujiulv_30001 = {
 wu_jie = {
     name = "hd_name_wu_jie" #吴颉
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_10001 #Pihouba
     378.1.1 = {
@@ -11419,7 +11424,7 @@ wu_jie = {
 lv_feng = {#闾凤 肆州刺史
     name = "hd_name_lv_feng"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = pu_hun #Puhun
     385.1.1 = {
@@ -11438,7 +11443,7 @@ tu_lu_gui = {
 	dynasty = Rouran_yujiulv_dynasty
     name = "hd_name_tu_lu_gui" #秃鹿傀
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = da_tan #Datan
     386.1.1 = {
@@ -11454,7 +11459,7 @@ qi_lie_gui = {
 	dynasty = Rouran_yujiulv_dynasty
     name = "hd_name_qi_lie_gui" #乞列归
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = da_tan #Datan
     387.1.1 = {
@@ -11472,7 +11477,7 @@ qi_lie_gui = {
 wu_ti = {
     name = "hd_name_wu_ti" #吴提
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = da_tan #Datan
     trait = craven
@@ -11498,7 +11503,7 @@ yu_zhi_jin = {
 	dynasty_house = house_rouran_lv
     name = "hd_name_yu_zhi_jin" #于陟斤 Ötüqän
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = lv_da_fei
     390.1.1 = {
@@ -11513,7 +11518,7 @@ yu_zhi_jin = {
 yujiulv_30004 = {
     name = "Zhaoyi"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_20005 #Hulv
     female = yes
@@ -11531,7 +11536,7 @@ yujiulv_30004 = {
 # 来源1 history\characters\dong_jin_shiliuguo_nomad.txt:1337
 yujiulv_muman_2 = {
     name = "Barghujin" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_muman_1
     390.1.1 = {
@@ -11549,7 +11554,7 @@ yujiulv_muman_2 = {
 yujiulv_pi_02 = {
     name = "hd_name_yujiulv_pi_02" #定襄懿王闾辰
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_pi_01
     390.1.1 = {
@@ -11571,7 +11576,7 @@ yujiulv_pi_02 = {
 yujiulv_30002 = {
     name = "Duba"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_20004
     396.1.1 = { # 其子度拔年少,未能御众,部落立社崘弟斛律。
@@ -11591,7 +11596,7 @@ yujiulv_30002 = {
 # 来源1 history\characters\dong_jin_shiliuguo_nomad.txt:1423
 yujiulv_30003 = {
     name = "Megetu" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_20004
     397.1.1 = {
@@ -11611,7 +11616,7 @@ yujiulv_30003 = {
 # 来源1 history\characters\dong_jin_shiliuguo_nomad.txt:1439
 yujiulv_wujie_0001 = {
     name = "Chormakhan" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = wu_jie
     396.1.1 = {
@@ -11629,7 +11634,7 @@ yujiulv_wujie_0001 = {
 lv_pu_sa = {
     name = "hd_name_lv_pu_sa" #闾菩萨
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = lv_da_fei
     402.1.1 = {
@@ -11863,7 +11868,7 @@ lanling_xiao_mou = {#萧某 # 萧某｜兰陵萧氏
 	dynasty_house = lanling_xiao #兰陵萧氏
 	name = "nanming745" # 原名「某」，2026-11-29 按词库补名
 	culture = han
-	rite = dhyana
+	rite = mahayana
 	father = lanling_xiao_liang_zi_bao_zuo
 	#birth and death dates unknown
 	347.1.1 = { birth = yes }
@@ -11893,7 +11898,7 @@ lanling_xiao_mo_zhi = { #萧摹之 益州刺史 南蛮校尉（426）湘州刺�
 	name = "hd_name_lanling_xiao_mo_zhi"
 	trait = historical_character
 	culture = han
-	rite = dhyana
+	rite = mahayana
 	father = lanling_xiao_mou
 	#birth and death dates unknown
 	370.1.1 = { birth = yes }
@@ -12277,6 +12282,7 @@ chenjun_yuan_jin = {#袁瑾 # 袁瑾｜陈郡袁氏
 	father = chenjun_yuan_zhen
 	#birth and death dates unknown
 	340.1.1 = { birth = yes }
+	370.2.13 = { employer = chenjun_yuan_zhen }	# 原 hd_370_courtier_effect 开局入廷，搬入 history
 	371.3.1 = { death = yes } # 370 剧本：寿春 371 年正月破后被斩（原 370.1.1）
 }
 
@@ -12821,7 +12827,7 @@ xiping_guo_mou = {#郭某 # 郭某｜西平郭氏
 	dynasty_house = xiping_guo #西平西都郭氏
 	name = "Dewen_5FB7_6587" # 原名「某」，2026-11-29 按词库补名
 	culture = han
-	rite = dhyana
+	rite = jingxue
 	#birth and death dates unknown
 	140.1.1 = { birth = yes }
 	190.1.1 = { death = yes }
@@ -12832,10 +12838,11 @@ xiping_guo_mou_2 = {#郭某 # 郭某｜西平郭氏
 	dynasty_house = xiping_guo #西平西都郭氏
 	name = "nanming506" # 原名「某」，2026-11-29 按词库补名
 	culture = han
-	rite = dhyana
+	rite = jingxue
 	father = xiping_guo_mou
 	#birth and death dates unknown
 	160.1.1 = { birth = yes }
+	190.1.1 = { rite = mahayana }	# 原佛教东传开局脚本 hd_fo 搬入
 	200.1.1 = { death = yes }
 }
 
@@ -13712,6 +13719,7 @@ pingchang_meng_chang = {
 	#spouse = 周氏
 	#birth and death dates unknown
 	370.1.1 = { birth = yes }
+	404.3.24 = { employer = suiyuli_liu_013 }	# 404 开局入刘裕宫廷（原 hd_nbc404_court_effect 搬入）
 	410.6.1 = { death = { death_reason = death_suicide } }#自杀
 }
 
@@ -14145,7 +14153,7 @@ han_shou_gui = {
 qi_fu_mou_2 = {#乞伏某
 	dynasty_house = jincheng_qifu #金城乞伏氏
 	name = "hd_name_qi_fu_mou_2"
-    culture = xianbei
+    culture = hd_qifu
     rite = tengri_pagan
     father = qifu_019
     428.1.1 = {
@@ -14229,6 +14237,7 @@ chu_yuan = {#褚渊 尚书右仆射（471）中书令、护军将军（472）
 	435.1.1 = {
 		birth = yes
 	}
+	466.1.9 = { employer = 1800951 }	# 原 hd_466_courtier_effect 开局入廷，搬入 history
 	482.1.1 = {
 		death = yes
 	}
@@ -14274,7 +14283,7 @@ mu_rong_shi_2 = { #慕容氏
 	dynasty_house = changli_murong
 	name = "Shi_6C0F"
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_murong
 	father = changli_murong_050
 	#spouse = 长孙季
 	female = yes
@@ -14483,7 +14492,7 @@ gaochang_zhang_meng_ming = {
 qi_fu_mou = {#乞伏某
 	dynasty_house = maiyi_qifu #马邑乞伏氏
 	name = "hd_name_qi_fu_mou"
-    culture = xianbei
+    culture = hd_qifu
     rite = tengri_pagan
     441.1.1 = { birth = yes
     }
@@ -14731,7 +14740,7 @@ gao_qian_3 = { #高迁
 mu_rong_shi = { #慕容氏
 	name = "Guo_6C0F"
 	rite = tengri_pagan
-	culture = xianbei
+	culture = hd_murong
 	female = yes
 	#birth date unknown
 	458.1.1 = { birth = yes }
@@ -14848,7 +14857,7 @@ lu_xu_5 = {
 	dynasty = bulugu_dyn # 来源2明确同族，来源1与主均无家族字段时补充。 #陆旭 赠柱国，上庸宣公
 	name = "Uk_65ED"
 	trait = historical_character
-    culture = xianbei
+    culture = hd_tuoba
     rite = tengri_pagan
     father = bulugu_087
     sexuality = heterosexual
@@ -15518,6 +15527,7 @@ hou_yuan = {#侯渊
 		birth=yes
 	}
 	509.1.1 = { add_spouse = nian_shi }#念氏
+	528.5.18 = { employer = erzhu_013 }	# 原 hd_528_courtier_effect 开局入廷，搬入 history
 	535.1.1 = {
 		death = yes
 	}
@@ -15973,6 +15983,7 @@ ren_zhong_2 = {#任忠
 	520.1.1 = {
 		birth = yes
 	}
+	580.6.23 = { employer = 1406860 }	# 原 hd_580_courtier_effect 开局入廷，搬入 history
 	597.1.1 = {
 		death = yes
 	}
@@ -16282,7 +16293,7 @@ jiang_xia_gong_lv_ran = {
 qi_li_fu = {
     name = "hd_name_qi_li_fu" #俟力弗
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = da_tan #Datan
     415.1.1 = {
@@ -16316,7 +16327,7 @@ yujiulv_shiying_01 = {
 # 来源1 history\characters\nanbeichao_early_nomad.txt:155
 yujiulv_muman_3 = {
     name = "Altan" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_muman_2
     430.1.1 = {
@@ -16334,7 +16345,7 @@ yujiulv_muman_3 = {
 yujiulv_50001 = {
     name = "hd_name_yujiulv_50001"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     trait = education_diplomacy_4
     trait = generous
@@ -16376,7 +16387,7 @@ yujiulv_wujie_0003 = {
 yu_jiu_lv_he_gen = {
     name = "hd_name_yu_jiu_lv_he_gen" #郁久闾贺根
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = wu_ti
     442.1.1 = {
@@ -16431,7 +16442,7 @@ yujiulv_pi_07 = {
 # 来源1 history\characters\nanbeichao_early_nomad.txt:266
 yujiulv_ye_2 = {
     name = "Bujeg" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_ye_1
     449.1.1 = {
@@ -16483,7 +16494,7 @@ yujiulv_wujie_0004 = {
 yujiulv_50002 = {
     name = "hd_name_yujiulv_50002"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     trait = just
     trait = brave
@@ -16508,7 +16519,7 @@ yi_tong_san_si = {
 	dynasty_house = house_rouran_lv
     name = "hd_name_yi_tong_san_si" #仪同三司
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = qi_zhou_ci_shi
     454.1.1 = {
@@ -16523,7 +16534,7 @@ yi_tong_san_si = {
 yujiulv_yucheng_1 = {
     name = "hd_name_yujiulv_yucheng_1"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     trait = arrogant
     trait = sadistic
@@ -16547,7 +16558,7 @@ yujiulv_yucheng_1 = {
 yujiulv_50003 = {
     name = "hd_name_yujiulv_50003"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = tu_he_zhen #Tuhezhen
     462.1.1 = {
@@ -16584,7 +16595,7 @@ wang_yue_3 = {#王悦，字文欢 略阳太守 《魏故使持节平西将军秦
 lv_a_ge_tou = {
     name = "hd_name_lv_a_ge_tou" #闾阿各头
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = lv_pu_sa
     465.1.1 = {
@@ -16602,7 +16613,7 @@ lv_a_ge_tou = {
 yu_jiu_lv_fu_zhen = {
     name = "hd_name_yu_jiu_lv_fu_zhen" #郁久闾伏真
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_muman_3
     465.1.1 = {
@@ -16688,7 +16699,7 @@ yujiulv_wujie_0005 = {
 yujiulv_furen_1 = {
     name = "hd_name_yujiulv_furen_1" #吐万度吐河入弗
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = qi_li_fu
     470.1.1 = {
@@ -16727,7 +16738,7 @@ fu_tu = {
 yujiulv_60002 = {
     name = "hd_name_yujiulv_60002"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_50002 #Nagai
     475.1.1 = {
@@ -16761,7 +16772,7 @@ yujiulv_60003 = {
 # 来源1 history\characters\nanbeichao_early_nomad.txt:541
 yujiulv_60004 = {
     name = "Menggei" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_50002 #Nagai
     477.1.1 = {
@@ -16779,7 +16790,7 @@ yujiulv_60004 = {
 hu_lv_sha_men = {#斛律沙门
 	name = "Shamen_6C99_95E8"
 	trait = historical_character
-	culture = xiongnu
+	culture = hd_gaoche
 	rite = tengri_pagan
 	480.1.1 = {
 		birth = yes
@@ -16797,7 +16808,7 @@ qi_fu_zhou = {
 	dynasty_house = jincheng_qifu #金城乞伏氏
     name = "hd_name_qi_fu_zhou" #乞伏周
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_qifu
     rite = tengri_pagan
     480.1.1 = {
         birth = yes
@@ -16842,7 +16853,7 @@ hu_ba_mi_e_tu = {
 yu_jiu_lv_ju_ming = {
     name = "hd_name_yu_jiu_lv_ju_ming" #郁久闾巨明
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yu_jiu_lv_he_gen
     490.1.1 = {
@@ -16933,7 +16944,7 @@ yujiulv_70003 = {
 a_na_gui = {
     name = "hd_name_a_na_gui" #阿那瓌
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = fu_tu #Futu
     trait=arrogant
@@ -16960,7 +16971,7 @@ deng_zhu_qi_li = {
 	dynasty = Rouran_yujiulv_dynasty # 来源2明确同族，来源1与主均无家族字段时补充。
     name = "hd_name_deng_zhu_qi_li" #登注俟利
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_60004
     495.1.1 = {
@@ -17051,7 +17062,7 @@ yujiulv_muman_5 = {
 yujiulv_70006 = {
     name = "hd_name_yujiulv_70006"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = fu_tu #Futu
 
@@ -17069,7 +17080,7 @@ yujiulv_70006 = {
 # 来源1 history\characters\nanbeichao_early_nomad.txt:793
 yujiulv_70007 = {
     name = "Nataka" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = fu_tu #Futu
     503.1.1 = {
@@ -17087,7 +17098,7 @@ yujiulv_70007 = {
 yujiulv_70008 = {
     name = "hd_name_yujiulv_70008"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = fu_tu
     506.1.1 = {
@@ -17105,7 +17116,7 @@ yujiulv_70008 = {
 yujiulv_80001 = {
     name = "hd_name_yujiulv_80001"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = a_na_gui #Anagui
     trait=arrogant
@@ -17147,7 +17158,7 @@ qi_fu_cuan = {
 	dynasty_house = jincheng_qifu #金城乞伏氏
     name = "hd_name_qi_fu_cuan" #乞伏篡
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_qifu
     rite = tengri_pagan
     father = qi_fu_zhou
     510.1.1 = {
@@ -17163,7 +17174,7 @@ ku_ti = {
 	dynasty = Rouran_yujiulv_dynasty # 来源2明确同族，来源1与主均无家族字段时补充。
     name = "Kuti" #库提
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = deng_zhu_qi_li
     515.1.1 = {
@@ -17177,7 +17188,7 @@ ku_ti = {
 # 来源1 history\characters\nanbeichao_early_nomad.txt:877
 yujiulv_80002 = {
     name = "Goland" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = a_na_gui #Anagui
     female=yes
@@ -17199,7 +17210,7 @@ yujiulv_80002 = {
 # 来源1 history\characters\nanbeichao_early_nomad.txt:894
 yujiulv_80003 = {
     name = "Al-Alta" # 原名「某」，2026-11-29 按词库补名
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = a_na_gui #Anagui
     female=yes
@@ -17219,7 +17230,7 @@ tie_fa = {
 	dynasty = Rouran_yujiulv_dynasty
     name = "hd_name_tie_fa" #铁伐
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = deng_zhu_qi_li
     519.1.1 = {
@@ -17234,7 +17245,7 @@ tie_fa = {
 che_zhu_hun = {
     name = "hd_name_che_zhu_hun" #车朱浑
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_furen_1
     520.1.1 = {
@@ -17258,7 +17269,7 @@ che_zhu_hun = {
 yujiulv_hegen_3 = {
     name = "hd_name_yujiulv_hegen_3"  #郁久闾可婆头
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yu_jiu_lv_ju_ming
     529.1.1 = {
@@ -17279,7 +17290,7 @@ yujiulv_90001 = {
     name = "hd_name_yujiulv_90001"
     trait = historical_character
     female = yes
-    culture = "xianbei"
+    culture = hd_rouran
     rite = mahayana
     father = yujiulv_80001
     532.2.1 = {
@@ -17299,7 +17310,7 @@ beidi_mao_tian_ai = {#毛天爱 # 毛天爱｜北地毛氏
 	name = "hd_name_beidi_mao_tian_ai"
 	trait = historical_character
 	culture = qiang
-	rite = dhyana
+	rite = mahayana
 	#birth and death dates unknown
 	378.1.1 = { birth = yes }
 	445.1.1 = { death = yes }
@@ -17322,7 +17333,7 @@ beidi_mao_mou_2 = {#毛某 # 毛某｜北地毛氏
 	dynasty_house = beidi_mao #北地三原毛氏
 	name = "Mjinhenx" # 原名「某」，2026-11-29 按词库补名
 	culture = qiang
-	rite = dhyana
+	rite = mahayana
 	father = beidi_mao_mou
 	#birth and death dates unknown
 	441.1.1 = { birth = yes }
@@ -17350,10 +17361,11 @@ beidi_mao_xia = {#毛遐，字鸿远 尚书兼雍秦二州行台 # 毛遐｜北�
 	name = "Xia_9050"
 	trait = historical_character
 	culture = qiang
-	rite = dhyana
+	rite = mahayana
 	father = beidi_mao_mou_2
 	#birth and death dates unknown
 	465.1.1 = { birth = yes }
+	527.1.1 = { rite = dhyana }	# 达摩开禅（约527）；恢复原值（此前开局由原佛教东传开局脚本 hd_fo 改写）
 	530.1.1 = { death = yes }
 }
 
@@ -18080,7 +18092,7 @@ dunhuang_suo_mou = { #索某 # 索某｜敦煌索氏
 	dynasty_house = dunhuang_suo #敦煌龙勒索氏
 	name = "xuan2" # 原名「某」，2026-11-29 按词库补名
 	culture = han
-	rite = dhyana
+	rite = jingxue
 	#Birth and death date unknown
 	77.1.1 = { birth = yes }
 	144.1.1 = { death = yes }
@@ -18091,7 +18103,7 @@ dunhuang_suo_mou_2 = { #索某 # 索某｜敦煌索氏
 	dynasty_house = dunhuang_suo #敦煌龙勒索氏
 	name = "hdvm_60DF" # 原名「某」，2026-11-29 按词库补名
 	culture = han
-	rite = dhyana
+	rite = mahayana
 	father = dunhuang_suo_mou
 	#Birth and death date unknown
 	184.1.1 = { birth = yes }
@@ -18115,6 +18127,7 @@ quan_yi_4 = {
 	321.1.1 = {
 		birth = yes
 	}
+	370.2.13 = { employer = lueyang_fu_020 }	# 原 hd_370_courtier_effect 开局入廷，搬入 history
 	386.1.1 = {
 		death = yes
 	}
@@ -18129,6 +18142,7 @@ wang_tong_2 = {#王统 前秦扶风内史 益州刺史（371.2）南秦州刺史
 	father = wang_zhuo_3
 	#birth and death dates unknown.
 	330.1.1 = { birth = yes }
+	370.2.13 = { employer = lueyang_fu_020 }	# 原 hd_370_courtier_effect 开局入廷，搬入 history
 	392.1.1 = {
 		death = { death_reason = death_execution killer = shaodang_yao_013 }#姚兴
 	}
@@ -19395,6 +19409,7 @@ fanyang_li_xin = {#李䜣，字元盛，小名真奴 # 李䜣｜范阳李氏
         birth = yes
     }
 	425.1.1 = { add_spouse = weijun_du_012 }#魏郡杜氏 杜超之女
+    466.1.9 = { employer = 1415014 }	# 原 hd_466_courtier_effect 开局入廷，搬入 history
     477.2.24 = {
         death = { death_reason = death_execution  }#孝文帝
     }
@@ -19724,7 +19739,7 @@ mu_gu_lv = {
 yujiulv_20004 = {
     name = "hd_name_yujiulv_20004"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_10002 #Wenheti
     trait = education_martial_4
@@ -20189,6 +20204,7 @@ he_lan_mou = {#贺兰某
 	260.1.1 = {
 		birth = yes
 	}
+	304.11.20 = { culture = hd_tuoba }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 	310.1.1 = {
 		death = yes
 	}
@@ -20238,6 +20254,7 @@ zhang_sun_mou = { #长孙某
 	261.1.1 = {
 		birth = yes
 	}
+	304.11.20 = { culture = hd_tuoba }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 	322.1.1 = {
 		death = yes
 	}
@@ -20507,6 +20524,7 @@ yujiulv_02 = {
     254.1.1 = {
         birth = yes
     }
+	304.11.20 = { culture = hd_rouran }	# 原南北朝新文化开局脚本 hd_nbc 搬入
     310.1.1 = {
         death = yes
     }
@@ -20549,7 +20567,7 @@ wu_wan_mou = {#乌丸某
 yujiulv_03 = {
     name = "hd_name_yujiulv_03"
     trait = historical_character
-    culture = "xianbei"
+    culture = hd_rouran
     rite = tengri_pagan
     father = yujiulv_02 #Chelvhui
     272.1.1 = {
@@ -21653,6 +21671,7 @@ si_ma_wang_3 = { # 司马望｜河内司马氏
     trait = greedy
     father = si_ma_lang
 	205.1.1 = { birth = yes }
+	263.9.20 = { employer = cao_huan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	271.1.1 = { death = yes }
 }
 
@@ -23495,6 +23514,7 @@ si_ma_yao = { # 司马曜｜河内司马氏
 	father = si_ma_yu_2
 	#mother = 李陵容
 	362.1.1 = { birth = yes }
+	370.2.13 = { employer = si_ma_yu_2 }	# 原 hd_370_courtier_effect 开局入廷，搬入 history
 	388.1.1 = { add_concubine = hd_j16_zhang_guiren } #张贵人
 	396.11.6 = { death = yes }
 }

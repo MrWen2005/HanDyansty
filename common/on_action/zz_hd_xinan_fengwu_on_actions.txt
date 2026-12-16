@@ -1,0 +1,41 @@
+﻿# 西南风味第二期：风物事件入口（2026-12-15）
+# 南方风味第五期（2026-12-15）改为四篇共用低频入口下的无空项池：
+#   hd_fengwu_yearly_player（冷却与 5%）→ hd_nanfeng_fengwu_pool → fallback 本池 → fallback hd_dongbei_fengwu_pool → fallback hd_fengwu_repeat
+#   见 common/on_action/zz_hd_fengwu_shared_on_actions.txt；本池不另设 trigger，入口已判玩家、有地、有家族
+# 原随南方篇做进 mod 的巴蜀、南中年度 4 则（白虎旧盟、投石结草、竹王三郎、遑耶）移进本池，事件本身不改；巴渝舞仍走宴会池
+
+hd_xinan_fengwu_pool = {
+	random_events = {
+		100 = hd_xinan.1001
+		100 = hd_xinan.1002
+		100 = hd_xinan.1003
+		100 = hd_xinan.1004
+		100 = hd_xinan.1005
+		100 = hd_xinan.1006
+		100 = hd_xinan.1007
+		100 = hd_xinan.1008
+		100 = hd_xinan.1009
+		100 = hd_xinan.1010
+		100 = hd_xinan.1011
+		100 = hd_xinan.1012
+		100 = hd_xinan.1013
+		100 = hd_xinan.1014
+		100 = hd_xinan.1015
+		100 = hd_xinan.1016
+		100 = hd_xinan.1017
+		100 = hd_xinan.1018
+		100 = hd_xinan.1019
+		100 = hd_xinan.1020
+		100 = hd_xinan.1021
+		100 = hd_xinan.2101 # 第三期：身毒商人
+		100 = hd_nanfeng.1020 # 白虎旧盟（巴蜀）
+		100 = hd_nanfeng.1022 # 投石结草（南中）
+		100 = hd_nanfeng.1023 # 竹王三郎（南中）
+		100 = hd_nanfeng.1024 # 遑耶（南中）
+		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
+		100 = hd_hanfl.2001 # 蜀郡·火井煮盐
+		100 = hd_hanfl.2002 # 蜀郡·蜀锦
+	}
+	fallback = hd_dongbei_fengwu_pool
+	# 东北池（再经西北池）接到 hd_fengwu_repeat
+}

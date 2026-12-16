@@ -1270,6 +1270,7 @@ anshangli_liu_019 = {#刘勔,字伯猷
 	rite = jingxue
 	father = anshangli_liu_018
 	418.1.1 = { birth = yes }
+	466.1.9 = { employer = 1800951 }	# 原 hd_466_courtier_effect 开局入廷，搬入 history
 	474.1.1 = { 
 		death = yes
 	}
@@ -1480,6 +1481,7 @@ suiyuli_liu_014 = { #刘道邻 长沙景王 并州刺史、义昌太守(408)北�
 	#spouse = 檀宪子
 	368.4.16 = { birth = yes }
 	385.1.1 = { add_spouse = gaoping_tan_033 }#檀宪子
+	404.3.24 = { employer = suiyuli_liu_013 }	# 404 开局入刘裕宫廷（原 hd_nbc404_court_effect 搬入）
 	422.7.21 = {
 		death = yes
 		give_nickname = shihao_changshajingwang
@@ -1498,6 +1500,7 @@ suiyuli_liu_015 = { #刘道规 临川烈武王 荆州刺史 (410.5.20)豫州刺�
 	mother = lanling_xiao_yi_huang_hou
 	#spouse = 临川王太妃曹氏
 	370.4.16 = { birth = yes }
+	404.3.24 = { employer = suiyuli_liu_013 }	# 404 开局入刘裕宫廷（原 hd_nbc404_court_effect 搬入）
 	412.7.25 = {
 		death = yes
 		give_nickname = shihao_linchuanliewuwang
@@ -2183,6 +2186,7 @@ WJ_history_gengshi = { #更始帝 刘玄
 	father = WesternHan22
 	trait = historical_character
 	-10.1.1 = { birth = yes }
+	22.11.13 = { employer = hd_22_chen_mu }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	25.12.5 = { death = yes }
 }
 #后十余岁，亭长子报杀更始弟骞
@@ -3413,6 +3417,7 @@ liu_ding = {#刘定 沛厘王
 	45.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_peiguo }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	101.7.1={
 		death=yes
 		give_nickname = shihao_peiliwang
@@ -3618,6 +3623,7 @@ liu_kang={#刘康 济南安王
 	29.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_jinan }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	97.7.1={
 		death=yes
 			give_nickname = shihao_jinananwang
@@ -3718,6 +3724,7 @@ liu_yan_3={#刘焉 中山简王
 	34.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_zhongshan }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	90.7.27={
 		death=yes #六月辛卯，中山王焉薨
 		give_nickname = shihao_houhan_zhongshanjianwang
@@ -3791,6 +3798,7 @@ liu_gong={#刘恭 彭城靖王
 	50.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_pencheng }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	117.7.1={
 		death=yes
 		give_nickname = shihao_pengchengjingwang
@@ -3851,6 +3859,7 @@ liu_shang_2={#刘尚 任城孝王
 	60.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_rencheng }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	101.3.18={
 		death=yes #（永元十三年）二月，任城王尚薨
 		give_nickname = shihao_renchengxiaowang
@@ -3874,6 +3883,7 @@ liu_dang={#刘党 乐成靖王
 	52.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_hejian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	96.5.28={
 		death=yes
 		give_nickname = shihao_lechengjingwang
@@ -3942,6 +3952,7 @@ liu_yu={#刘宇 琅邪夷王
 	55.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_langya }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	104.1.24={
 		death=yes #十二月庚子，琅邪王宇薨
 		give_nickname = shihao_langyeyiwang
@@ -3989,6 +4000,7 @@ liu_yan_4={#刘衍 下邳惠王
 	58.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_xiapei }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	125.4.2={
 		death=yes
 		give_nickname = shihao_xiapihuiwang
@@ -4012,6 +4024,7 @@ liu_chang={#刘畅 梁节王
 	60.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_liangguo }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	98.7.1={
 		death=yes
 		give_nickname = shihao_liangjiewang
@@ -4148,6 +4161,7 @@ liu_kang_2 = {#刘伉 千乘贞王
 	72.7.1 = {
 		birth = yes
 	}
+	89.1.30 = { employer = hd_89_gov_lean }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	93.3.10 = {
 		death = yes #戊子，千乘王伉薨
 		give_nickname = shihao_qianshengzhenwang
@@ -4216,6 +4230,7 @@ liu_qing={#刘庆 清河孝王
 	78.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	107.7.1={
 		death=yes #遂薨，年二十九
 		give_nickname = shihao_qinghexiaowang
@@ -4263,6 +4278,7 @@ liu_chang_2={#刘敞 东平孝王
 	80.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_dongping }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	132.7.1={
 		death=yes
 		give_nickname = shihao_dongpingxiaowang
@@ -4285,6 +4301,7 @@ liu_shou_2={#刘寿 济北惠王
 	80.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	120.7.1={
 		death=yes
 		give_nickname = shihao_jibeihuiwang
@@ -4308,6 +4325,7 @@ liu_kai={#刘开 河间孝王
 	82.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	131.4.2={
 		death=yes #六年春二月庚午，河閒王开薨
 		give_nickname = shihao_hejianxiaowang
@@ -4352,6 +4370,7 @@ liu_shu={#刘淑 城阳怀王
 	83.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	94.7.1={
 		death=yes #五月，城阳王淑薨
 		give_nickname = shihao_chengyanghuaiwang
@@ -4441,6 +4460,7 @@ liu_ce={#刘侧 常山殇王
 	86.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_cishi_jizhou }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	102.8.14={
 		death=yes #壬子，常山王侧薨
 		give_nickname = shihao_changshanshangwang
@@ -4671,6 +4691,7 @@ liu_xian={#刘羡 陈敬王
 	48.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_chenguo }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	97.7.1={
 		death=yes
 		give_nickname = shihao_chenjingwang
@@ -5754,6 +5775,7 @@ peifengyi_liu_013 = { # 刘祉字巨伯 城阳恭王
 	rite = jingxue
 	trait = historical_character
 	-8.1.1 = { birth = yes }
+	22.11.13 = { employer = liu_yan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	35.4.5 = {
 		death = yes
 		give_nickname = shihao_chengyanggongwang
@@ -5770,6 +5792,7 @@ peifengyi_liu_014 = { # 刘嘉字孝孙 顺阳怀侯
 	trait = historical_character
 	-10.1.1 = { birth = yes }
 	10.1.1 = { add_spouse = xinye_lai_001 }
+	22.11.13 = { employer = liu_yan }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	39.1.1 = {
 		death = yes
 		give_nickname = shihao_shunyanghuaihou
@@ -6854,6 +6877,7 @@ liu_zheng={#刘政 东海靖王
 	48.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_cishi_xuzhou }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	102.3.21={
 		death=yes #十四年春二月乙卯，东海王政薨
 		give_nickname = shihao_donghaijingwang
@@ -7896,6 +7920,7 @@ liu_yan_2={#刘延 阜陵质王
 	30.7.1={
 		birth=yes
 	}
+	89.1.30 = { employer = hd_89_gov_guangling_yangzhou }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	89.12.8={
 		death=yes #庚子，阜陵王延薨
 		give_nickname = shihao_fulingzhiwang
@@ -8332,6 +8357,7 @@ liu_pen_zi = { #刘盆子 建世帝
 	rite = jingxue
 	father = chengyangwang_liu_meng
 	10.1.1 = { birth = yes }
+	22.11.13 = { employer = fan_chong }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	55.1.1 = { death = yes }
 }
 #梁国睢阳刘氏
@@ -8451,6 +8477,7 @@ hd_22_liu_yong = {#刘永
 	trait = historical_character
 	father = liangwang_liu_li
 	-5.1.1 = { birth = yes }
+	22.11.13 = { employer = hd_22_gov_liangguo }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	27.7.1 = { 
 		death = { death_reason = death_battle } 
 	}

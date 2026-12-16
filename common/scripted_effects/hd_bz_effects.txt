@@ -1,0 +1,69 @@
+﻿# 避灾（hd_bz）：自然灾害伤亡判定。
+# 由 natural_disaster_death_damage_roll_effect（10_dlc_tgp_natural_disaster_scripted_effects.txt）
+# 和 natural_disaster.5101（tgp_natural_disaster_events.txt）调用。
+
+# 被抽中的非流浪者：玩家进 killed_characters 以触发 5101；AI 静默避灾，只有真死的才进 killed_characters
+hd_bz_disaster_roll_effect = {
+	if = {
+		limit = { is_ai = no }
+		add_to_list = killed_characters
+	}
+	else_if = {
+		limit = { short_term_gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+	}
+	else = {
+		random = {
+			chance = hd_bz_fail_chance_value
+			random_list = {
+				80 = { increase_wounds_no_death_effect = { REASON = accident } }
+				20 = { add_to_list = killed_characters }
+			}
+		}
+	}
+}
+
+# 玩家事件判定失败：八成受伤、两成丧命
+# VICTIM 须是具名作用域（root、scope:at_risk_character），不能写 this：natural_disaster_death_effect 会先切到 scope:situation
+# DESC 为本地化键前缀，需有 $DESC$_wounded 与 $DESC$_dead
+hd_bz_fail_effect = {
+	random_list = {
+		80 = {
+			desc = $DESC$_wounded
+			$VICTIM$ = { increase_wounds_no_death_effect = { REASON = accident } }
+			hidden_effect = {
+				root = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = $DESC$_wounded
+						left_icon = $VICTIM$
+					}
+				}
+			}
+		}
+		20 = {
+			desc = $DESC$_dead
+			hidden_effect = {
+				root = {
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = $DESC$_dead
+						left_icon = $VICTIM$
+					}
+				}
+			}
+			natural_disaster_death_effect = { VICTIM = $VICTIM$ }
+		}
+	}
+}
+
+# 玩家事件中避灾成功的提示（只显示，不执行）
+hd_bz_safe_tooltip_effect = {
+	if = {
+		limit = { exists = scope:at_risk_character }
+		custom_tooltip = hd_bz_5101_both_safe
+	}
+	else = {
+		custom_tooltip = hd_bz_5101_self_safe
+	}
+}

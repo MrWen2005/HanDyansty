@@ -1,0 +1,100 @@
+﻿# 西北风味（河西与关陇）：修正（西北一，2026-12-15）。zhuqian 为角色修正，其余为县修正
+
+# 筑候坞（长期）
+hd_xibei_houwu_modifier = {
+	icon = martial_positive
+	garrison_size = 0.2
+	supply_limit_mult = 0.15
+	monthly_control_change_when_below_baseline_add = 0.2
+}
+
+# 筑候坞征发，10 年
+hd_xibei_fayi_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+# 招羌豪守塞（长期）
+hd_xibei_shousai_modifier = {
+	icon = county_modifier_opinion_positive
+	garrison_size = 0.1
+	levy_size = 0.05
+	popular_opinion_add = 5
+}
+
+# 教作耧犁（长期）
+hd_xibei_louli_modifier = {
+	icon = county_modifier_prosperity_positive
+	agricultural_tax_mult = 0.1
+	prosperity_growth_factor = 0.1
+}
+
+# 初学耧犁，3 年：抵掉长期修正，过后才见效
+hd_xibei_chuxue_modifier = {
+	icon = county_modifier_prosperity_negative
+	agricultural_tax_mult = -0.1
+	prosperity_growth_factor = -0.1
+}
+
+# 准布用钱，10 年
+hd_xibei_wuzhu_modifier = {
+	icon = trade_goods_positive
+	commerce_tax_mult = 0.15
+}
+
+# 钱布并行，10 年
+hd_xibei_qianbu_modifier = {
+	icon = trade_goods_positive
+	commerce_tax_mult = 0.08
+}
+
+# 角色修正：铸钱收布，2 年
+hd_xibei_zhuqian_modifier = {
+	icon = economy_negative
+	domain_tax_mult = -0.1
+}
+
+# 以下为事件修正，加在首府县，5 年
+hd_xibei_jiaocheng_modifier = {
+	icon = trade_goods_positive
+	commerce_tax_mult = 0.1
+}
+
+hd_xibei_huyuan_modifier = {
+	icon = trade_goods_negative
+	commerce_tax_mult = -0.05
+	popular_opinion_add = -5
+}
+
+hd_xibei_anmin_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_xibei_zengma_modifier = {
+	icon = horse_positive
+	levy_size = 0.05
+}
+
+hd_xibei_guosuo_modifier = {
+	icon = trade_goods_positive
+	commerce_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+hd_xibei_rugu_modifier = {
+	icon = trade_goods_mixed
+	commerce_tax_mult = -0.05
+}
+
+hd_xibei_qiaojun_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+	levy_size = 0.05
+}
+
+hd_xibei_sanru_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.05
+	levy_size = 0.05
+}

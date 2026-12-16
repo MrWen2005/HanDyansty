@@ -1113,7 +1113,26 @@ ep3_become_landed_transfer_effect = {
 				}
 			}
 			government_type:herder_government = {
-				change_government = herder_government
+				if = {
+					limit = {
+						OR = {
+							scope:ascended_throne_value = flag:seized_pastureland
+							is_ai = no
+							highest_held_title_tier > tier_county
+						}
+					}
+					every_held_title = {
+						limit = {
+							tier = tier_county
+							title_province = { has_holding_type = herder_holding }
+						}
+						title_province = { set_holding_type = nomad_holding }
+					}
+					change_government = nomad_government
+				}
+				else = {
+					change_government = herder_government
+				}
 			}
 			government_type:celestial_government = {
 				change_government = celestial_government
@@ -1137,7 +1156,20 @@ ep3_become_landed_transfer_effect = {
 				else = { change_government = feudal_government }
 			}
 			fallback = {
-				change_government = scope:old_government
+				if = {
+					limit = {
+						scope:old_government = {
+							OR = {
+								government_type_has_flag = government_is_theocracy
+								government_type_has_flag = government_is_republic
+							}
+						}
+					}
+					assign_feudal_governments_effect = yes
+				}
+				else = {
+					change_government = scope:old_government
+				}
 			}
 		}
 	}
@@ -6047,7 +6079,7 @@ individual_chariot_race_payout_effect = {
 		add_gold = {
 			value = scope:current_gambler.var:wager_value
 			multiply = scope:activity.var:first_place.var:win_payout
-			max = scope:current_gambler.monumental_gold_value
+			max = scope:current_gambler.chariot_wager_payout_cap_value
 		}
 	}
 	else_if = {
@@ -6060,8 +6092,8 @@ individual_chariot_race_payout_effect = {
 		}
 		add_gold = {
 			value = scope:current_gambler.var:wager_value
-			multiply = scope:activity.var:second_place.var:place_payout
-			max = scope:current_gambler.monumental_gold_value
+			multiply = scope:current_gambler.var:wager_target.var:place_payout
+			max = scope:current_gambler.chariot_wager_payout_cap_value
 		}
 	}
 	else_if = {
@@ -6075,8 +6107,8 @@ individual_chariot_race_payout_effect = {
 		}
 		add_gold = {
 			value = scope:current_gambler.var:wager_value
-			multiply = scope:activity.var:third_place.var:show_payout
-			max = scope:current_gambler.monumental_gold_value
+			multiply = scope:current_gambler.var:wager_target.var:show_payout
+			max = scope:current_gambler.chariot_wager_payout_cap_value
 		}
 	}
 	# Handle team based bets
@@ -6093,7 +6125,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:blue_win_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6103,7 +6135,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:green_win_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6113,7 +6145,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:white_win_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6123,7 +6155,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:red_win_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6147,7 +6179,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:blue_place_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6162,7 +6194,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:green_place_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6177,7 +6209,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:white_place_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6192,7 +6224,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:red_place_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6217,7 +6249,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:blue_show_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6233,7 +6265,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:green_show_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6249,7 +6281,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:white_show_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6265,7 +6297,7 @@ individual_chariot_race_payout_effect = {
 					add_gold = {
 						value = scope:current_gambler.var:wager_value
 						multiply = scope:activity.var:red_show_payout
-						max = scope:current_gambler.monumental_gold_value
+						max = scope:current_gambler.chariot_wager_payout_cap_value
 					}
 				}
 			}
@@ -6276,7 +6308,6 @@ individual_chariot_race_payout_effect = {
 		custom_tooltip = chariot_race_lost_bet_tt
 	}
 }
-
 chariot_race_payout_effect = {
 	scope:activity = {
 		every_guest_subset = {
@@ -6299,7 +6330,7 @@ chariot_race_payout_effect = {
 							add_gold = {
 								value = scope:current_gambler.var:wager_value
 								multiply = scope:activity.var:first_place.var:win_payout
-								max = scope:current_gambler.monumental_gold_value
+								max = scope:current_gambler.chariot_wager_payout_cap_value
 							}
 						}
 						change_variable = {
@@ -6331,15 +6362,15 @@ chariot_race_payout_effect = {
 						scope:current_gambler = {
 							add_gold = {
 								value = scope:current_gambler.var:wager_value
-								multiply = scope:activity.var:second_place.var:place_payout
-								max = scope:current_gambler.monumental_gold_value
+								multiply = scope:current_gambler.var:wager_target.var:place_payout
+								max = scope:current_gambler.chariot_wager_payout_cap_value
 							}
 						}
 						change_variable = {
 							name = chariot_race_pot
 							subtract = {
 								value = scope:current_gambler.var:wager_value
-								multiply = scope:activity.var:second_place.var:place_payout
+								multiply = scope:current_gambler.var:wager_target.var:place_payout
 							}
 						}
 					}
@@ -6365,15 +6396,15 @@ chariot_race_payout_effect = {
 						scope:current_gambler = {
 							add_gold = {
 								value = scope:current_gambler.var:wager_value
-								multiply = scope:activity.var:third_place.var:show_payout
-								max = scope:current_gambler.monumental_gold_value
+								multiply = scope:current_gambler.var:wager_target.var:show_payout
+								max = scope:current_gambler.chariot_wager_payout_cap_value
 							}
 						}
 						change_variable = {
 							name = chariot_race_pot
 							subtract = {
 								value = scope:current_gambler.var:wager_value
-								multiply = scope:activity.var:third_place.var:show_payout
+								multiply = scope:current_gambler.var:wager_target.var:show_payout
 							}
 						}
 					}
@@ -6402,7 +6433,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:blue_win_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6431,7 +6462,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:green_win_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6460,7 +6491,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:white_win_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6489,7 +6520,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:red_win_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6532,7 +6563,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:blue_place_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6566,7 +6597,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:green_place_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6600,7 +6631,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:white_place_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6634,7 +6665,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:red_place_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6678,7 +6709,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:blue_show_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6713,7 +6744,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:green_show_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6748,7 +6779,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:white_show_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {
@@ -6783,7 +6814,7 @@ chariot_race_payout_effect = {
 										add_gold = {
 											value = scope:current_gambler.var:wager_value
 											multiply = scope:activity.var:red_show_payout
-											max = scope:current_gambler.monumental_gold_value
+											max = scope:current_gambler.chariot_wager_payout_cap_value
 										}
 									}
 									change_variable = {

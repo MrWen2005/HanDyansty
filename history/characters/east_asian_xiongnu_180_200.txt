@@ -8,7 +8,7 @@ ta_dun={
 	name="uuii_book_ta_dun_name" #顿
 	trait = historical_character
 	dynasty_house="house_131090021001013"
-	culture="xiongnu"
+	culture="wuhuan"
 	rite="tengri_pagan"
 	diplomacy="7"
 	martial="7"
@@ -21,6 +21,9 @@ ta_dun={
 	 
 	165.7.1={
 		birth=yes
+	}
+	190.1.1={
+		employer=qiu_li_ju
 	}
 	207.7.1={
 		death=yes
@@ -241,9 +244,7 @@ liu_meng={
 	189.7.1={
 		birth=yes
 	}
-	272.7.1={
-		death=yes
-	}
+	263.9.20 = { death = { death_reason = death_vanished } }	# 刘猛副本（正本 xiongnu_liu_011），原 263 开局脚本除去；原卒日 272.7.1
 }
 
 ##### 【贺术迄里伏】

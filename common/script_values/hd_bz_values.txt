@@ -1,0 +1,44 @@
+﻿# 避灾（hd_bz）：自然灾害中被抽中的非流浪者 AI 先花钱、再按能力判定。
+# 用于 hd_bz_effects.txt 与 natural_disaster.5101。
+
+# 本人学识、军事、勇武三项取最高
+hd_bz_own_skill_value = {
+	value = learning
+	if = {
+		limit = { martial > learning }
+		value = martial
+	}
+	if = {
+		limit = {
+			prowess > learning
+			prowess > martial
+		}
+		value = prowess
+	}
+}
+
+# 本人与所在宫廷主人取较高者（有地者的宫廷主人即自己）
+hd_bz_skill_value = {
+	value = hd_bz_own_skill_value
+	if = {
+		limit = {
+			exists = court_owner
+			court_owner = { hd_bz_own_skill_value > prev.hd_bz_own_skill_value }
+		}
+		value = court_owner.hd_bz_own_skill_value
+	}
+}
+
+# 避灾成功率：20 + 能力 x3，限 20~90（能力 10 时五成，与 medium_skill_rating 对齐）
+hd_bz_success_chance_value = {
+	value = hd_bz_skill_value
+	multiply = 3
+	add = 20
+	min = 20
+	max = 90
+}
+
+hd_bz_fail_chance_value = {
+	value = 100
+	subtract = hd_bz_success_chance_value
+}

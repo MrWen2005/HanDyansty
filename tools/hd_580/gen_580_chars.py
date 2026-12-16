@@ -153,6 +153,10 @@ def main():
         out.append('}')
         out.append('')
     open(OUT, 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(out).rstrip('\n') + '\n')
+    # 2026-12-15：套回手工改动覆盖表（开局脚本搬入 history 的文化、礼制、雇主、卒日等），见 tools/hd_history_overlay
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'hd_history_overlay'))
+    import history_overlay
+    history_overlay.apply_file(OUT, 'history/characters/zz_hd_580_characters.txt')
     print('written', OUT, len(ids), 'fictional;', dict(src_rep))
 
 

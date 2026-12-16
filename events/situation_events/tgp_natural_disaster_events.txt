@@ -1013,7 +1013,20 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 				}
 				desc = natural_disaster.5101.a.tt.failure
 				random_list = {
-					50 = {
+					80 = {	# hd_bz 失败八成受伤
+						desc = hd_bz_5101_a_wounded
+						increase_wounds_no_death_effect = { REASON = accident }
+						scope:at_risk_character = { increase_wounds_no_death_effect = { REASON = accident } }
+						hidden_effect = {
+							send_interface_toast = {
+								type = event_toast_effect_bad
+								title = hd_bz_5101_a_wounded
+								left_icon = root
+							}
+						}
+					}
+					10 = {	# hd_bz
+						desc = natural_disaster.5101.a.tt.failure_root	# hd_bz
 						send_interface_toast = {
 							type = event_toast_effect_bad
 							title = natural_disaster.5101.a.tt.failure_root
@@ -1022,7 +1035,8 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 						natural_disaster_death_effect = { VICTIM = root }
 						scope:at_risk_character = { add_trait = wounded_1 }
 					}
-					50 = {
+					10 = {	# hd_bz
+						desc = natural_disaster.5101.a.tt.failure_secondary	# hd_bz
 						send_interface_toast = {
 							type = event_toast_effect_bad
 							title = natural_disaster.5101.a.tt.failure_secondary
@@ -1071,19 +1085,14 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 					multiplier = -3.0
 					min = -19
 				}
-				desc = natural_disaster.5101.b.tt.failure
-				send_interface_toast = {
-					type = event_toast_effect_bad
-					title = natural_disaster.5101.b.tt.failure
-					left_icon = root
-				}
-				natural_disaster_death_effect = { VICTIM = root }
+				desc = hd_bz_5101_check_failure	# hd_bz
+				hd_bz_fail_effect = { VICTIM = root DESC = hd_bz_root }	# hd_bz 八成受伤、两成丧命
 			}
 		}
 
 		scope:at_risk_character ?= {
 			custom_tooltip = {
-				text = natural_disaster.5101.b.tt.at_risk_character_duel
+				text = hd_bz_5101_at_risk_duel	# hd_bz
 				duel = {
 					skill = prowess
 					value = medium_skill_rating
@@ -1103,7 +1112,7 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 							multiplier = -3.0
 							min = -19
 						}
-						natural_disaster_death_effect = { VICTIM = root }
+						hd_bz_fail_effect = { VICTIM = scope:at_risk_character DESC = hd_bz_at_risk }	# hd_bz 原为 VICTIM = root
 					}
 				}
 			}
@@ -1112,6 +1121,87 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 		stress_and_fulfillment_impact = {
 			brave = minor_stress_impact_gain
 			craven = minor_stress_impact_loss
+		}
+	}
+
+	# hd_bz 花钱避灾：本人与 at_risk_character 都平安
+	option = {
+		name = hd_bz_5101_gold
+		trigger = { short_term_gold >= medium_gold_value }
+		show_as_unavailable = { short_term_gold < medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		hd_bz_safe_tooltip_effect = yes
+	}
+
+	# hd_bz 学识判定：成则同脱险，败则各自八成受伤、两成丧命
+	option = {
+		name = hd_bz_5101_learning
+		add_internal_flag = dangerous
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.0
+					min = -39
+				}
+				desc = hd_bz_5101_check_success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hd_bz_5101_check_success
+					left_icon = root
+				}
+				hd_bz_safe_tooltip_effect = yes
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.0
+					min = -19
+				}
+				desc = hd_bz_5101_check_failure
+				hd_bz_fail_effect = { VICTIM = root DESC = hd_bz_root }
+				scope:at_risk_character ?= {
+					hd_bz_fail_effect = { VICTIM = scope:at_risk_character DESC = hd_bz_at_risk }
+				}
+			}
+		}
+	}
+
+	# hd_bz 军政（军事）判定：同上
+	option = {
+		name = hd_bz_5101_martial
+		add_internal_flag = dangerous
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 3.0
+					min = -39
+				}
+				desc = hd_bz_5101_check_success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = hd_bz_5101_check_success
+					left_icon = root
+				}
+				hd_bz_safe_tooltip_effect = yes
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -3.0
+					min = -19
+				}
+				desc = hd_bz_5101_check_failure
+				hd_bz_fail_effect = { VICTIM = root DESC = hd_bz_root }
+				scope:at_risk_character ?= {
+					hd_bz_fail_effect = { VICTIM = scope:at_risk_character DESC = hd_bz_at_risk }
+				}
+			}
 		}
 	}
 
@@ -1145,7 +1235,7 @@ natural_disaster.5101 = { # You May Die. Players only, AI always dies
 			limit = { is_alive = yes }
 			natural_disaster_survival_memory_effect = yes
 		}
-		scope:at_risk_character = {
+		scope:at_risk_character ?= {	# hd_bz
 			if = {
 				limit = { is_alive = yes }
 				natural_disaster_survival_memory_effect = yes

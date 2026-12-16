@@ -135,6 +135,8 @@ luo_xian={
 	218.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = liu_chan }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	270.7.1={
 		death=yes
 	}
@@ -331,6 +333,7 @@ sun_hao={
 	242.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = sun_xiu }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	284.7.1={
 		death=yes
 	}
@@ -479,6 +482,7 @@ sun_jun={
 	219.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = sun_liang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	256.7.1={
 		death=yes
 	}
@@ -590,6 +594,8 @@ tang_zi={
 	196.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = sun_liang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	265.7.1={
 		death=yes
 	}
@@ -759,6 +765,7 @@ zhang_bu_2={
 	225.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = sun_xiu }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.7.1={
 		death=yes
 	}
@@ -787,6 +794,7 @@ deng_zhong={
 	230.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = deng_ai }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.7.1={
 		death=yes
 	}
@@ -815,6 +823,9 @@ fu_qian={
 	216.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = jiang_wei }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
+	263.9.20 = { employer = jiang_wei }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	263.11.1={
 		death=yes
 	}
@@ -931,6 +942,9 @@ dong_jue={
 	204.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = liu_chan }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	271.7.1={
 		death=yes
 	}
@@ -1013,9 +1027,7 @@ deng_yang={
 	218.7.1={
 		birth=yes
 	}
-	283.7.1={
-		death=yes
-	}
+	249.1.1 = { death = yes }	# 邓飏，249 卒（原 253/263 开局脚本除去）；原卒日 283.7.1
 }
 
 ##### 【蒋舒】
@@ -1041,6 +1053,7 @@ jiang_shu={
 	225.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = jiang_wei }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	290.7.1={
 		death=yes
 	}
@@ -1098,6 +1111,7 @@ cao_mao={
 	241.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = cao_fang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	260.6.2={
 		death=yes
 	}
@@ -1153,6 +1167,8 @@ hu_ji={
 	207.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = jiang_wei }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	264.7.1={
 		death=yes
 	}
@@ -1235,9 +1251,7 @@ tao_huang={
 	234.7.1={
 		birth=yes
 	}
-	290.7.1={
-		death=yes
-	}
+	263.9.20 = { death = { death_reason = death_vanished } }	# 陶璜副本（正本 danyang_tao_002），原 263 开局脚本除去；原卒日 290.7.1
 }
 
 ##### 【万彧】
@@ -1312,6 +1326,7 @@ ju_an={
 	221.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = yingchuan_zhong_024 }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	286.7.1={
 		death=yes
 	}
@@ -1395,6 +1410,9 @@ jiang_bin={
 	216.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = jiang_wei }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
+	263.9.20 = { employer = jiang_wei }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.3.3={
 		death=yes
 	}
@@ -1604,6 +1622,7 @@ pu_yang_xing={
 	224.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = sun_xiu }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	264.7.1={
 		death=yes
 	}
@@ -1631,9 +1650,7 @@ hu_zong={
 	213.7.1={
 		birth=yes
 	}
-	278.7.1={
-		death=yes
-	}
+	243.1.1 = { death = yes }	# 胡综，243 卒（原 253/263 开局脚本除去）；原卒日 278.7.1
 }
 
 ##### 【谢景】
@@ -1907,6 +1924,8 @@ cao_huan={
 	246.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = cao_fang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	302.7.1={
 		death=yes
 	}
@@ -2113,6 +2132,7 @@ sun_he={
 	224.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = sun_liang }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	253.7.1={
 		death=yes
 	}
@@ -2535,6 +2555,8 @@ chen_zhi={
 	213.7.1={
 		birth=yes
 	}
+	253.3.1 = { employer = liu_chan }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	278.7.1={
 		death=yes
 	}
@@ -3169,6 +3191,7 @@ xu_ling={
 	507.7.1={
 		birth=yes
 	}
+	580.6.23 = { employer = 1406860 }	# 原 hd_580_courtier_effect 开局入廷，搬入 history
 	583.7.1={
 		death=yes
 	}

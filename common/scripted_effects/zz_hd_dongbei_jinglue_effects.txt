@@ -1,0 +1,715 @@
+﻿# 东北风味第三期：经略决议效果（2026-12-15）
+
+############################################################
+# 宣战
+############################################################
+# 目标须先用 hd_wct_add_input_effect 加好。$ATT$ $DEF$ 传作用域。宣战成败都打日志；成功后场次挂在战争上，战争存为 scope:hd_dongbei_jl_war
+hd_dongbei_jl_start_effect = {
+	clear_saved_scope = hd_dongbei_jl_war
+	if = {
+		limit = { $ATT$ = { is_allied_to = $DEF$ } }
+		$ATT$ = { break_alliance = $DEF$ }
+	}
+	hd_wct_start_war_effect = { CB = hd_dongbei_jinglue_cb ATTACKER = $ATT$ DEFENDER = $DEF$ }
+	hd_wct_clear_input_effect = yes
+	$ATT$ = {
+		random_character_war = {
+			limit = {
+				using_cb = hd_dongbei_jinglue_cb
+				primary_attacker = $ATT$
+				primary_defender = $DEF$
+				NOT = { has_variable = hd_dongbei_jl_kind }
+			}
+			set_variable = { name = hd_dongbei_jl_kind value = flag:$KIND$ }
+			set_variable = { name = hd_peace_scripted_war value = yes }
+			save_scope_as = hd_dongbei_jl_war
+		}
+	}
+	if = {
+		limit = { exists = scope:hd_dongbei_jl_war }
+		# 只给电脑用：史实一战打过一次就不再点
+		set_global_variable = hd_dongbei_jl_$KIND$_fought
+		debug_log = "HD_DONGBEI JINGLUE WAR_STARTED $KIND$"
+	}
+	else = {
+		hd_dongbei_jl_clear_modifiers_effect = { WHO = $ATT$ }
+		# 花费由事件选项退还
+		$ATT$ = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = hd_dongbei_jl_xuanzhan_shibai_toast
+				left_icon = $ATT$
+			}
+		}
+		debug_log = "HD_DONGBEI JINGLUE START_WAR_FAILED $KIND$"
+		debug_log_scopes = yes
+	}
+}
+
+# 备战所加的修正，随战争结束一并撤去
+hd_dongbei_jl_clear_modifiers_effect = {
+	$WHO$ = {
+		hd_dongbei_jl_remove_modifier_effect = { MOD = hd_dongbei_jl_binhai_modifier }
+		hd_dongbei_jl_remove_modifier_effect = { MOD = hd_dongbei_jl_qibing_modifier }
+		hd_dongbei_jl_remove_modifier_effect = { MOD = hd_dongbei_jl_xuanche_modifier }
+		hd_dongbei_jl_remove_modifier_effect = { MOD = hd_dongbei_jl_fuyuliang_modifier }
+		hd_dongbei_jl_remove_modifier_effect = { MOD = hd_dongbei_jl_suiqin_modifier }
+	}
+}
+hd_dongbei_jl_remove_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = $MOD$ }
+		remove_character_modifier = $MOD$
+	}
+}
+
+############################################################
+# 五场战争的目标与宣战。Scope：出兵者（root）；scope:hd_dongbei_diren 为对方
+############################################################
+hd_dongbei_jl_war_liucheng_effect = {
+	hd_wct_add_input_effect = { TARGET = title:d_dongwuhuan }
+	hd_dongbei_jl_start_effect = { KIND = liucheng ATT = root DEF = scope:hd_dongbei_diren }
+}
+hd_dongbei_jl_war_gouli_effect = {
+	hd_wct_add_input_effect = { TARGET = title:d_gaojuli }
+	hd_dongbei_jl_start_effect = { KIND = gouli ATT = root DEF = scope:hd_dongbei_diren }
+}
+hd_dongbei_jl_war_daifang_effect = {
+	if = {
+		limit = { scope:hd_dongbei_diren = { any_sub_realm_county = { duchy ?= title:d_daifang } } }
+		hd_wct_add_input_effect = { TARGET = title:d_daifang }
+	}
+	else = {
+		scope:hd_dongbei_diren = {
+			every_sub_realm_county = {
+				limit = {
+					any_neighboring_county = { holder.top_liege ?= root.top_liege }
+				}
+				save_scope_as = hd_dongbei_jl_mubiao
+				hd_wct_add_input_effect = { TARGET = scope:hd_dongbei_jl_mubiao }
+			}
+		}
+	}
+	hd_dongbei_jl_start_effect = { KIND = daifang ATT = root DEF = scope:hd_dongbei_diren }
+}
+# 一战只争一郡：scope:hd_dongbei_jun，由 hd_dongbei_jl_find_lelang_effect 选定
+hd_dongbei_jl_war_lelang_effect = {
+	hd_wct_add_input_effect = { TARGET = scope:hd_dongbei_jun }
+	hd_dongbei_jl_start_effect = { KIND = lelang ATT = root DEF = scope:hd_dongbei_diren }
+}
+# scope:hd_dongbei_guiren 为求援者，记在战争上
+hd_dongbei_jl_war_fuguo_effect = {
+	if = {
+		limit = { scope:hd_dongbei_diren = { any_sub_realm_county = { duchy ?= title:d_BAL_buyeo } } }
+		hd_wct_add_input_effect = { TARGET = title:d_BAL_buyeo }
+	}
+	if = {
+		limit = { scope:hd_dongbei_diren = { any_sub_realm_county = { duchy ?= title:d_fuyu } } }
+		hd_wct_add_input_effect = { TARGET = title:d_fuyu }
+	}
+	hd_dongbei_jl_start_effect = { KIND = fuguo ATT = root DEF = scope:hd_dongbei_diren }
+	if = {
+		limit = { exists = scope:hd_dongbei_jl_war }
+		scope:hd_dongbei_jl_war = {
+			set_variable = { name = hd_dongbei_jl_guiren value = scope:hd_dongbei_guiren }
+			set_variable = { name = hd_dongbei_jl_guiren_title value = scope:hd_dongbei_guiren.primary_title }
+		}
+		scope:hd_dongbei_guiren = { trigger_event = hd_dongbei.3058 }
+	}
+	else = {
+		scope:hd_dongbei_guiren = { trigger_event = hd_dongbei.3059 }
+	}
+}
+
+############################################################
+# 找人。Scope：出兵者（root）
+############################################################
+# 对方：整置带方先找韩、濊君长，没有再找占着带方旧地的邻主
+hd_dongbei_jl_find_hanhui_effect = {
+	top_liege = {
+		random_neighboring_top_liege_realm_owner = {
+			limit = { hd_dongbei_jl_hanhui_trigger = yes }
+			alternative_limit = { hd_dongbei_jl_daifang_jiudi_trigger = yes }
+			save_scope_as = hd_dongbei_diren
+		}
+	}
+}
+# 所争之郡与对方：先乐浪，乐浪已在手才争带方
+hd_dongbei_jl_find_lelang_effect = {
+	if = {
+		limit = { NOT = { hd_dongbei_ju_jun_trigger = { DUCHY = d_lelang } } }
+		hd_dongbei_jl_save_jun_effect = { DUCHY = d_lelang }
+	}
+	else = {
+		hd_dongbei_jl_save_jun_effect = { DUCHY = d_daifang }
+	}
+}
+hd_dongbei_jl_save_jun_effect = {
+	title:$DUCHY$ = { save_scope_as = hd_dongbei_jun }
+	if = {
+		limit = {
+			title:$DUCHY$.holder ?= { hd_dongbei_jl_jun_zhu_trigger = { DUCHY = $DUCHY$ } }
+		}
+		title:$DUCHY$.holder = { save_scope_as = hd_dongbei_diren }
+	}
+	else_if = {
+		limit = {
+			title:$DUCHY$.title_capital_county.holder ?= { hd_dongbei_jl_foe_ok_trigger = yes }
+		}
+		title:$DUCHY$.title_capital_county.holder = { save_scope_as = hd_dongbei_diren }
+	}
+	else = {
+		title:$DUCHY$ = {
+			random_de_jure_county = {
+				limit = {
+					holder ?= { hd_dongbei_jl_foe_ok_trigger = yes }
+				}
+				holder = { save_scope_as = hd_dongbei_diren }
+			}
+		}
+	}
+}
+# 据夫余故地者：先看扶余，再看西扶余；已在辽东之主手里的不算
+hd_dongbei_jl_find_gudi_effect = {
+	if = {
+		limit = {
+			exists = title:d_BAL_buyeo.title_capital_county.holder
+			NOT = { title:d_BAL_buyeo.title_capital_county.holder.top_liege = title:d_liaodong.title_capital_county.holder.top_liege }
+		}
+		title:d_BAL_buyeo.title_capital_county.holder.top_liege = { save_scope_as = hd_dongbei_diren }
+	}
+	else = {
+		title:d_fuyu.title_capital_county.holder.top_liege ?= { save_scope_as = hd_dongbei_diren }
+	}
+}
+
+# 麾下带兵之人，存为 scope:hd_dongbei_ren；先认历史原生人物，再认按年出场的指针
+hd_dongbei_jl_try_ren_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_dongbei_ren }
+			character:$ID$ ?= { hd_dongbei_jl_ren_ok_trigger = yes }
+		}
+		character:$ID$ = { save_scope_as = hd_dongbei_ren }
+	}
+	else_if = {
+		limit = {
+			NOT = { exists = scope:hd_dongbei_ren }
+			global_var:hd_hb_p_$ID$ ?= { hd_dongbei_jl_ren_ok_trigger = yes }
+		}
+		global_var:hd_hb_p_$ID$ = { save_scope_as = hd_dongbei_ren }
+	}
+}
+hd_dongbei_jl_find_ren_gouli_effect = {
+	hd_dongbei_jl_try_ren_effect = { ID = hedong_wuqiu_002 }
+	hd_dongbei_jl_try_ren_effect = { ID = wang_qi }
+}
+hd_dongbei_jl_find_ren_daifang_effect = {
+	hd_dongbei_jl_try_ren_effect = { ID = hd_ff_gongsun_mo }
+	hd_dongbei_jl_try_ren_effect = { ID = zhang_chang_2 }
+	hd_dongbei_jl_try_ren_effect = { ID = gong_zun }
+	hd_dongbei_jl_try_ren_effect = { ID = liu_mao_3 }
+	hd_dongbei_jl_try_ren_effect = { ID = wang_qi }
+}
+hd_dongbei_jl_find_tian_chou_effect = {
+	if = {
+		limit = { character:tian_chou ?= { is_alive = yes is_imprisoned = no is_ruler = no } }
+		character:tian_chou = { save_scope_as = hd_dongbei_tian }
+	}
+	else_if = {
+		limit = { global_var:hd_160_hb_p_tian_chou ?= { is_alive = yes is_adult = yes is_imprisoned = no is_ruler = no } }
+		global_var:hd_160_hb_p_tian_chou = { save_scope_as = hd_dongbei_tian }
+	}
+}
+
+# 卢龙道沿线：肥如（卢水在其境内）、厍狄、白庚三县。战败也不撤
+hd_dongbei_jl_lulongdao_effect = {
+	hd_dongbei_jl_daolu_effect = { P = 3506 }
+	hd_dongbei_jl_daolu_effect = { P = 3498 }
+	hd_dongbei_jl_daolu_effect = { P = 3484 }
+}
+hd_dongbei_jl_daolu_effect = {
+	province:$P$.county = {
+		if = {
+			limit = { NOT = { has_county_modifier = hd_dongbei_jl_lulongdao_modifier } }
+			add_county_modifier = { modifier = hd_dongbei_jl_lulongdao_modifier years = 20 }
+		}
+	}
+}
+
+############################################################
+# 战争结局。只由 hd_dongbei_jinglue_cb 的四个结算块调用：root 是战争理由，战争在 root.war
+############################################################
+# 把场次存成 scope:hd_dongbei_jl_changci，供事件分文
+hd_dongbei_jl_save_kind_effect = {
+	if = {
+		limit = { root.war.var:hd_dongbei_jl_kind ?= flag:$KIND$ }
+		save_scope_value_as = { name = hd_dongbei_jl_changci value = flag:$KIND$ }
+	}
+}
+hd_dongbei_jl_settle_common_effect = {
+	hd_dongbei_jl_save_kind_effect = { KIND = liucheng }
+	hd_dongbei_jl_save_kind_effect = { KIND = gouli }
+	hd_dongbei_jl_save_kind_effect = { KIND = daifang }
+	hd_dongbei_jl_save_kind_effect = { KIND = lelang }
+	hd_dongbei_jl_save_kind_effect = { KIND = fuguo }
+	scope:defender = {
+		save_scope_as = hd_dongbei_diren
+		primary_title ?= { save_scope_as = hd_dongbei_dititle }
+	}
+	hd_dongbei_jl_clear_modifiers_effect = { WHO = scope:attacker }
+	# 夫余复国：求援者已故，改认承其头衔之人
+	if = {
+		limit = { scope:hd_dongbei_jl_changci ?= flag:fuguo }
+		if = {
+			limit = { root.war.var:hd_dongbei_jl_guiren ?= { is_alive = yes } }
+			root.war.var:hd_dongbei_jl_guiren = { save_scope_as = hd_dongbei_guiren }
+		}
+		else = {
+			root.war.var:hd_dongbei_jl_guiren_title ?= {
+				holder ?= { save_scope_as = hd_dongbei_guiren }
+			}
+		}
+	}
+}
+
+# 白和、失效（EVENT 3081）与战败（EVENT 3082）
+hd_dongbei_jl_end_effect = {
+	hd_dongbei_jl_settle_common_effect = yes
+	scope:attacker = { trigger_event = $EVENT$ }
+	if = {
+		limit = {
+			scope:hd_dongbei_jl_changci ?= flag:fuguo
+			scope:hd_dongbei_guiren ?= { is_alive = yes }
+		}
+		scope:hd_dongbei_guiren = { trigger_event = hd_dongbei.3059 }
+	}
+	debug_log = "HD_DONGBEI JINGLUE RESULT $RESULT$"
+}
+
+hd_dongbei_jl_victory_effect = {
+	hd_dongbei_jl_settle_common_effect = yes
+	hd_dongbei_jl_list_counties_effect = yes
+	if = {
+		limit = { NOT = { scope:hd_dongbei_jl_changci ?= flag:lelang } }
+		hd_dongbei_jl_pick_counties_effect = yes
+	}
+	if = {
+		limit = { scope:hd_dongbei_jl_changci ?= flag:liucheng }
+		scope:attacker = { trigger_event = hd_dongbei.3011 }
+	}
+	else_if = {
+		limit = { scope:hd_dongbei_jl_changci ?= flag:gouli }
+		scope:attacker = { trigger_event = hd_dongbei.3021 }
+	}
+	else_if = {
+		limit = { scope:hd_dongbei_jl_changci ?= flag:daifang }
+		scope:attacker = { trigger_event = hd_dongbei.3031 }
+	}
+	else_if = {
+		limit = { scope:hd_dongbei_jl_changci ?= flag:lelang }
+		# 这一战只有一个目标头衔，就是所争之郡
+		random_in_list = {
+			list = target_titles
+			save_scope_as = hd_dongbei_jun
+		}
+		# 晚两天：错开原版 on_war_won_attacker 当天对失地者的处理，失地者的去向由取郡效果自己定
+		scope:attacker = {
+			trigger_event = { id = hd_dongbei.3041 days = 2 }
+		}
+	}
+	else_if = {
+		limit = { scope:hd_dongbei_jl_changci ?= flag:fuguo }
+		# 故地当场归还；照原版无地冒险者夺地的写法，政体、都城都由它处理
+		if = {
+			limit = { scope:hd_dongbei_guiren ?= { is_alive = yes } }
+			ordered_in_list = {
+				list = target_titles
+				order_by = tier
+				save_scope_as = target
+			}
+			scope:hd_dongbei_guiren = {
+				ep3_landless_invasion_titles_taken_effect = {
+					TITLE_GIVER = scope:defender
+					TITLE_RECEIVER = scope:hd_dongbei_guiren
+					TITLE = scope:target
+					TITLE_LIST = target_titles
+				}
+				trigger_event = hd_dongbei.3052
+			}
+		}
+		scope:attacker = { trigger_event = hd_dongbei.3051 }
+	}
+	debug_log = "HD_DONGBEI JINGLUE RESULT won"
+}
+
+# 胜利当日所争之地里归守方及其下属的县，记入名单 hd_dongbei_zhan
+hd_dongbei_jl_list_counties_effect = {
+	every_in_list = {
+		list = target_titles
+		every_in_de_jure_hierarchy = {
+			limit = {
+				tier = tier_county
+				holder ?= { OR = { this = scope:defender target_is_liege_or_above = scope:defender } }
+			}
+			add_to_list = hd_dongbei_zhan
+		}
+	}
+}
+
+# 取乐浪带方以外的各场：从名单里选一两县：scope:hd_dongbei_c1、c2。柳城必先取；对方都城不动
+# 对方只剩都城时，除高句丽外才取都城（高句丽王总能脱身，不灭国）
+hd_dongbei_jl_pick_counties_effect = {
+	if = {
+		limit = {
+			scope:hd_dongbei_jl_changci ?= flag:liucheng
+			title:c_uuii_p_3484 = { is_in_list = hd_dongbei_zhan }
+		}
+		title:c_uuii_p_3484 = { save_scope_as = hd_dongbei_c1 }
+	}
+	else = {
+		ordered_in_list = {
+			list = hd_dongbei_zhan
+			limit = { NOT = { this = scope:defender.capital_county } }
+			order_by = hd_dongbei_jl_county_value
+			save_scope_as = hd_dongbei_c1
+		}
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_dongbei_c1 }
+			NOT = { scope:hd_dongbei_jl_changci ?= flag:gouli }
+		}
+		random_in_list = {
+			list = hd_dongbei_zhan
+			save_scope_as = hd_dongbei_c1
+		}
+	}
+	if = {
+		limit = { exists = scope:hd_dongbei_c1 }
+		ordered_in_list = {
+			list = hd_dongbei_zhan
+			limit = {
+				NOT = { this = scope:hd_dongbei_c1 }
+				NOT = { this = scope:defender.capital_county }
+				any_neighboring_county = { this = scope:hd_dongbei_c1 }
+			}
+			order_by = hd_dongbei_jl_county_value
+			save_scope_as = hd_dongbei_c2
+		}
+	}
+}
+
+############################################################
+# 胜后两条路。Scope：出兵者（root）
+############################################################
+# 称藩。事件久置、对方已故时改认其主头衔现在的主人；我若是权臣而非天下之主，藩属归于天子
+hd_dongbei_jl_chengfan_effect = {
+	custom_tooltip = hd_dongbei_jl_chengfan_tt
+	hidden_effect = {
+		root.top_liege = { save_scope_as = hd_dongbei_zongzhu }
+		hd_dongbei_jl_ren_diren_effect = yes
+		hd_dongbei_jl_make_tributary_effect = { WHO = scope:hd_dongbei_diren }
+		# 藩约立不成（宗主之法不许有藩属、自己另有宗主等）：有县可取则改为取县，取乐浪带方则改为取郡
+		if = {
+			limit = { NOT = { scope:hd_dongbei_diren = { is_tributary_of = scope:hd_dongbei_zongzhu } } }
+			if = {
+				limit = { scope:hd_dongbei_jl_changci ?= flag:lelang }
+				hd_dongbei_jl_qu_jun_zhixing_effect = { MOD = hd_dongbei_jl_limin_modifier }
+			}
+			else_if = {
+				limit = { exists = scope:hd_dongbei_c1 }
+				hd_dongbei_jl_zhan_zhixing_effect = { MOD = hd_dongbei_jl_zhishu_modifier }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:hd_dongbei_diren = { is_alive = yes is_ai = no }
+			}
+			scope:hd_dongbei_diren = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = hd_dongbei_jl_bei_chengfan_toast
+					left_icon = scope:hd_dongbei_zongzhu
+				}
+			}
+		}
+	}
+}
+# 对方已故或已失地时，改认其主头衔现在的主人
+hd_dongbei_jl_ren_diren_effect = {
+	if = {
+		limit = {
+			OR = {
+				scope:hd_dongbei_diren = { is_alive = no }
+				scope:hd_dongbei_diren = { is_landed = no }
+			}
+			exists = scope:hd_dongbei_dititle.holder
+		}
+		scope:hd_dongbei_dititle.holder = { save_scope_as = hd_dongbei_diren }
+	}
+}
+# $WHO$ 向 scope:hd_dongbei_zongzhu 称藩
+hd_dongbei_jl_make_tributary_effect = {
+	if = {
+		limit = {
+			$WHO$ = {
+				is_alive = yes
+				is_landed = yes
+				NOT = { top_liege = scope:hd_dongbei_zongzhu }
+			}
+		}
+		if = {
+			limit = { $WHO$ = { is_independent_ruler = no } }
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = hd_dongbei_indep_change
+				add_claim_on_loss = no
+			}
+			$WHO$ = { becomes_independent = { change = scope:hd_dongbei_indep_change } }
+			resolve_title_and_vassal_change = scope:hd_dongbei_indep_change
+		}
+		if = {
+			limit = { $WHO$ = { is_tributary = yes } }
+			$WHO$ = { end_tributary = yes }
+		}
+		start_tributary_interaction_effect = { TRIBUTARY = $WHO$ SUZERAIN = scope:hd_dongbei_zongzhu }
+		if = {
+			limit = { $WHO$ = { is_tributary_of = scope:hd_dongbei_zongzhu } }
+			debug_log = "HD_DONGBEI JINGLUE TRIBUTARY_OK"
+		}
+		else = {
+			root = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = hd_dongbei_jl_chengfan_shibai_toast
+					left_icon = root
+				}
+			}
+			debug_log = "HD_DONGBEI JINGLUE TRIBUTARY_FAILED"
+			debug_log_scopes = yes
+		}
+	}
+	else = {
+		root = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = hd_dongbei_jl_chengfan_shibai_toast
+				left_icon = root
+			}
+		}
+		debug_log = "HD_DONGBEI JINGLUE TRIBUTARY_NO_TARGET"
+		debug_log_scopes = yes
+	}
+}
+
+# 占一两县，加 $MOD$。执行时再核一遍县仍在对方手里
+hd_dongbei_jl_zhan_effect = {
+	if = {
+		limit = { exists = scope:hd_dongbei_c2 }
+		custom_tooltip = hd_dongbei_jl_zhan_liang_tt
+	}
+	else = { custom_tooltip = hd_dongbei_jl_zhan_yi_tt }
+	hidden_effect = { hd_dongbei_jl_zhan_zhixing_effect = { MOD = $MOD$ } }
+}
+hd_dongbei_jl_zhan_zhixing_effect = {
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = hd_dongbei_change
+		add_claim_on_loss = yes
+	}
+	hd_dongbei_jl_take_county_effect = { COUNTY = scope:hd_dongbei_c1 }
+	hd_dongbei_jl_take_county_effect = { COUNTY = scope:hd_dongbei_c2 }
+	resolve_title_and_vassal_change = scope:hd_dongbei_change
+	hd_dongbei_jl_mod_county_effect = { COUNTY = scope:hd_dongbei_c1 MOD = $MOD$ }
+	hd_dongbei_jl_mod_county_effect = { COUNTY = scope:hd_dongbei_c2 MOD = $MOD$ }
+}
+hd_dongbei_jl_take_county_effect = {
+	if = {
+		limit = { $COUNTY$ ?= { hd_dongbei_jl_still_di_trigger = yes } }
+		$COUNTY$ = { change_title_holder = { holder = root change = scope:hd_dongbei_change } }
+	}
+}
+hd_dongbei_jl_mod_county_effect = {
+	if = {
+		limit = { $COUNTY$ ?= { holder ?= root } }
+		$COUNTY$ = { add_county_modifier = { modifier = $MOD$ years = 10 } }
+	}
+}
+
+# 取整郡（只用于取乐浪带方），所得各县加 $MOD$
+hd_dongbei_jl_qu_jun_effect = {
+	custom_tooltip = hd_dongbei_jl_qu_jun_tt
+	hidden_effect = { hd_dongbei_jl_qu_jun_zhixing_effect = { MOD = $MOD$ } }
+}
+# 取战胜当刻归守方及其下属、现在仍归他们的县，守方都城也取；郡头衔在他们手里则一并取来。Scope：出兵者（root）
+hd_dongbei_jl_qu_jun_zhixing_effect = {
+	hd_dongbei_jl_ren_diren_effect = yes
+	# 先核对再交割：hd_dongbei_qu 为所取之县，hd_dongbei_shizhu 为各县原主
+	every_in_list = {
+		list = hd_dongbei_zhan
+		limit = { hd_dongbei_jl_still_di_trigger = yes }
+		add_to_list = hd_dongbei_qu
+		# 原版失国事件 ep3_laamps.0001 从 target_titles 里找所失之地
+		add_to_list = target_titles
+		holder = {
+			if = {
+				limit = { NOT = { is_in_list = hd_dongbei_shizhu } }
+				add_to_list = hd_dongbei_shizhu
+			}
+		}
+	}
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = hd_dongbei_change
+		add_claim_on_loss = yes
+	}
+	if = {
+		limit = { scope:hd_dongbei_jun = { hd_dongbei_jl_still_di_trigger = yes } }
+		scope:hd_dongbei_jun = { change_title_holder = { holder = root change = scope:hd_dongbei_change } }
+	}
+	every_in_list = {
+		list = hd_dongbei_qu
+		change_title_holder = { holder = root change = scope:hd_dongbei_change }
+	}
+	resolve_title_and_vassal_change = scope:hd_dongbei_change
+	every_in_list = {
+		list = hd_dongbei_qu
+		limit = { holder ?= root }
+		add_county_modifier = { modifier = $MOD$ years = 10 }
+	}
+	hd_dongbei_jl_qiaozhi_effect = yes
+	# 其余失尽土地的人照原版战败失国处理：玩家可转为流亡之主，电脑按原版几率。原版只在战争结算当天查，这里补上
+	save_scope_as = winner
+	save_scope_as = attacker
+	save_scope_as = new_holder
+	every_in_list = {
+		list = hd_dongbei_shizhu
+		limit = {
+			is_alive = yes
+			is_landed = no
+			NOT = { scope:hd_dongbei_dongtou ?= this }
+		}
+		trigger_event = ep3_laamps.0002
+	}
+	debug_log = "HD_DONGBEI JINGLUE JUN_TAKEN"
+	debug_log_scopes = yes
+}
+
+# 对方失尽土地，率众投昌黎之主，一个月后到；昌黎已安置过乐浪流民的不再来。电脑原主存为 scope:hd_dongbei_dongtou
+hd_dongbei_jl_qiaozhi_effect = {
+	if = {
+		limit = {
+			scope:hd_dongbei_diren = { is_landed = no }
+			title:d_changli.title_capital_county.holder.top_liege ?= {
+				NOT = { this = root.top_liege }
+				NOT = { this = scope:hd_dongbei_diren }
+				capital_county ?= {
+					NOR = {
+						has_county_modifier = hd_dongbei_jl_qiaozhi_modifier
+						has_county_modifier = hd_dongbei_jl_sanhu_modifier
+					}
+				}
+			}
+		}
+		if = {
+			limit = { scope:hd_dongbei_diren = { is_alive = yes is_ai = yes } }
+			scope:hd_dongbei_diren = { save_scope_as = hd_dongbei_dongtou }
+		}
+		title:d_changli.title_capital_county.holder.top_liege = {
+			trigger_event = { id = hd_dongbei.3043 days = 30 }
+		}
+	}
+}
+# 来投之人：原郡守，其次王遵，都不可得则一位乐浪士人。Scope：昌黎之主（root）
+hd_dongbei_jl_find_laitou_effect = {
+	if = {
+		limit = { scope:hd_dongbei_diren ?= { hd_dongbei_jl_laitou_trigger = yes } }
+		scope:hd_dongbei_diren = { save_scope_as = hd_dongbei_laitou }
+	}
+	else_if = {
+		limit = { character:lelang_wang_000 ?= { hd_dongbei_jl_laitou_trigger = yes } }
+		character:lelang_wang_000 = { save_scope_as = hd_dongbei_laitou }
+	}
+	else_if = {
+		limit = { global_var:hd_hb_p_lelang_wang_000 ?= { hd_dongbei_jl_laitou_trigger = yes } }
+		global_var:hd_hb_p_lelang_wang_000 = { save_scope_as = hd_dongbei_laitou }
+	}
+	else = {
+		hd_dongbei_create_shi_effect = { CULTURE = hd_dongbei SCOPE = hd_dongbei_laitou }
+	}
+}
+hd_dongbei_jl_shou_laitou_effect = {
+	if = {
+		limit = { scope:hd_dongbei_laitou = { hd_dongbei_jl_laitou_trigger = yes } }
+		add_courtier = scope:hd_dongbei_laitou
+	}
+	scope:hd_dongbei_laitou = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+}
+
+############################################################
+# 夫余
+############################################################
+# 夫余君主遣使。Scope：夫余君主或失国的夫余后人（root）
+hd_dongbei_jl_qiuyuan_effect = {
+	title:d_liaodong.title_capital_county.holder.top_liege = { save_scope_as = hd_dongbei_host }
+	if = {
+		limit = { is_landless_adventurer = yes }
+		save_scope_as = hd_dongbei_guiren
+		hd_dongbei_jl_find_gudi_effect = yes
+		scope:hd_dongbei_host = { trigger_event = hd_dongbei.3055 }
+	}
+	else = {
+		save_scope_as = hd_dongbei_fuyuwang
+		scope:hd_dongbei_host = { trigger_event = hd_dongbei.3050 }
+	}
+}
+# 辽东之主收夫余为藩。Scope：辽东之主（root）
+hd_dongbei_jl_shoufan_effect = {
+	custom_tooltip = hd_dongbei_jl_shoufan_tt
+	hidden_effect = {
+		root.top_liege = { save_scope_as = hd_dongbei_zongzhu }
+		hd_dongbei_jl_make_tributary_effect = { WHO = scope:hd_dongbei_fuyuwang }
+	}
+}
+# 回报夫余君主：藩约立成则 3056，未成则 3057
+hd_dongbei_jl_huibao_effect = {
+	scope:hd_dongbei_fuyuwang = {
+		if = {
+			limit = { is_tributary_of = root.top_liege }
+			trigger_event = hd_dongbei.3056
+		}
+		else = { trigger_event = hd_dongbei.3057 }
+	}
+}
+# 找肯供军粮的夫余君主：独立，且已向我称藩或对我好感不低。Scope：出兵者（root）
+hd_dongbei_jl_find_fuyu_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:hd_dongbei_fuyuwang }
+			title:$DUCHY$.holder ?= {
+				culture = culture:fuyu
+				is_independent_ruler = yes
+				NOT = { this = root }
+				OR = {
+					is_tributary_of = root.top_liege
+					opinion = { target = root value >= 20 }
+				}
+			}
+		}
+		title:$DUCHY$.holder = { save_scope_as = hd_dongbei_fuyuwang }
+	}
+}
+
+# 收集遗民：我在带方郡的县；一县也没有则改加乐浪郡。Scope：出兵者（root）
+hd_dongbei_jl_yimin_effect = {
+	if = {
+		limit = {
+			any_sub_realm_county = { duchy ?= title:d_daifang }
+		}
+		hd_dongbei_duchy_modifier_effect = { DUCHY = d_daifang MOD = hd_dongbei_jl_yimin_modifier YEARS = 10 }
+	}
+	else = {
+		hd_dongbei_duchy_modifier_effect = { DUCHY = d_lelang MOD = hd_dongbei_jl_yimin_modifier YEARS = 10 }
+	}
+}

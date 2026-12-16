@@ -1,0 +1,188 @@
+﻿# 西南风味第二期：风物事件县修正（均加在首府县，5 年；禹神之野 3 年）（2026-12-15）
+# 通用结果复用南方篇的 hd_nanfeng_minxin_modifier、hd_nanfeng_fajin_modifier、hd_nanfeng_jiazheng_modifier
+
+# 百两嫁车
+hd_xinan_jiejian_modifier = {
+	icon = stewardship_mixed
+	prosperity_growth_factor = 0.1
+	artisan_tax_mult = -0.1
+}
+
+hd_xinan_shefeng_modifier = {
+	icon = stewardship_mixed
+	artisan_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+hd_xinan_cheke_modifier = {
+	icon = stewardship_mixed
+	artisan_tax_mult = 0.1
+	popular_opinion_add = -10
+}
+
+# 杜主春祀
+hd_xinan_quannong_modifier = {
+	icon = stewardship_mixed
+	prosperity_growth_factor = 0.1
+	popular_opinion_add = -5
+}
+
+# 石人量水
+hd_xinan_xiuyan_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.15
+}
+
+hd_xinan_fenshui_modifier = {
+	icon = economy_negative
+	agricultural_tax_mult = -0.1
+}
+
+hd_xinan_shuihuan_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -0.15
+	agricultural_tax_mult = -0.1
+}
+
+# 石室遇火
+hd_xinan_shishi_modifier = {
+	icon = learning_positive
+	popular_opinion_add = 5
+	prosperity_growth_factor = 0.05
+}
+
+# 南安名茶
+hd_xinan_chagong_modifier = {
+	icon = stewardship_mixed
+	agricultural_tax_mult = 0.1
+	popular_opinion_add = -5
+}
+
+# 道旁义舍
+hd_xinan_yishe_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+	all_tax_mult = -0.05
+}
+
+hd_xinan_guanshe_modifier = {
+	icon = county_modifier_control_positive
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = 0.5
+}
+
+# 三原其罪
+hd_xinan_sanyuan_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+	monthly_control_change_when_below_baseline_add = -0.5
+}
+
+# 入蜀为佣
+hd_xinan_gongjia_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+	artisan_tax_mult = -0.1
+}
+
+hd_xinan_yongshe_modifier = {
+	icon = county_modifier_control_positive
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = 0.5
+}
+
+# 禹神之野（3 年）
+hd_xinan_yushen_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+	monthly_control_change_when_below_baseline_add = -0.5
+}
+
+hd_xinan_rubu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -15
+	monthly_control_change_when_below_baseline_add = 0.5
+}
+
+# 累石邛笼
+hd_xinan_qionglong_modifier = {
+	icon = martial_positive
+	garrison_size = 0.15
+	popular_opinion_add = 5
+}
+
+# 滇池神驹
+hd_xinan_junma_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+	popular_opinion_add = -5
+}
+
+# 桄榔救荒
+hd_xinan_zhengmu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+	prosperity_growth_factor = -0.1
+}
+
+# 荒裔求学
+hd_xinan_junxue_modifier = {
+	icon = learning_positive
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_add = 0.5
+}
+
+# 左儋七里
+hd_xinan_zaodao_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.1
+	supply_limit_mult = 0.2
+}
+
+hd_xinan_tingjiu_modifier = {
+	icon = county_modifier_control_positive
+	monthly_control_change_when_below_baseline_add = 0.5
+	supply_limit_mult = 0.1
+}
+
+hd_xinan_raodao_modifier = {
+	icon = economy_negative
+	artisan_tax_mult = -0.1
+}
+
+# 官属受供
+hd_xinan_tanqu_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -10
+}
+
+# 布衣二领
+hd_xinan_shaozeng_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.05
+	popular_opinion_add = -5
+}
+
+hd_xinan_aolao_modifier = {
+	icon = county_modifier_control_negative
+	popular_opinion_add = -20
+	monthly_control_change_when_below_baseline_add = -0.5
+}
+
+# 定莋盐池
+hd_xinan_yanguan_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.05
+	popular_opinion_add = 5
+}
+
+hd_xinan_fenyan_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+hd_xinan_duoyan_modifier = {
+	icon = stewardship_mixed
+	all_tax_mult = 0.15
+	popular_opinion_add = -15
+}

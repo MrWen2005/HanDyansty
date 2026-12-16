@@ -52,6 +52,7 @@ hd_89_dou_taihou = {
 	diplomacy = 9
 	62.1.1 = { birth = yes }
 	78.4.1 = { add_spouse = liu_da }
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	97.9.1 = { death = yes }
 }
 
@@ -64,6 +65,7 @@ hd_89_dou_du = {
 	rite = jingxue
 	trait = historical_character
 	58.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.8.14 = { death = yes }
 }
 
@@ -77,6 +79,7 @@ hd_89_dou_jing = {
 	trait = historical_character
 	trait = arrogant
 	60.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.8.14 = { death = yes }
 }
 
@@ -89,6 +92,7 @@ hd_89_dou_gui = {
 	rite = jingxue
 	trait = historical_character
 	64.1.1 = { birth = yes }
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	98.1.1 = { death = yes }
 }
 
@@ -105,6 +109,7 @@ hd_89_ban_gu = {
 	learning = 16
 	diplomacy = 8
 	32.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.9.1 = { death = yes }
 }
 
@@ -139,6 +144,7 @@ hd_89_ban_zhao = {
 	trait = education_learning_4
 	learning = 15
 	49.1.1 = { birth = yes }
+	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	120.1.1 = { death = yes }
 }
 
@@ -150,6 +156,7 @@ hd_89_xu_gan = {
 	trait = historical_character
 	martial = 9
 	40.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_ban_chao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	100.1.1 = { death = yes }
 }
 
@@ -177,6 +184,7 @@ hd_89_an_guo = {
 	rite = tengri_pagan
 	trait = historical_character
 	45.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_tun_tu_he }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	94.10.1 = { death = yes }
 }
 
@@ -191,6 +199,7 @@ hd_89_shi_zi = {
 	martial = 12
 	prowess = 13
 	50.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_tun_tu_he }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	98.1.1 = { death = yes }
 }
 
@@ -214,7 +223,7 @@ hd_89_guang_de = {
 	name = "hdvm_5E7F_5FB7"
 	dynasty_house = hd_89_yutian
 	culture = khotan
-	rite = mahayana
+	rite = mazdayasna
 	trait = historical_character
 	30.1.1 = { birth = yes }
 	100.1.1 = { death = yes }
@@ -225,7 +234,7 @@ hd_89_yanqi_guang = {
 	name = "hdvm_5E7F"
 	dynasty_house = hd_89_yanqi
 	culture = kucha
-	rite = mahayana
+	rite = mazdayasna
 	trait = historical_character
 	40.1.1 = { birth = yes }
 	94.10.1 = { death = yes }
@@ -236,9 +245,10 @@ hd_89_yuan_meng = {
 	name = "hdvm_5143_5B5F"
 	dynasty_house = hd_89_yanqi
 	culture = kucha
-	rite = mahayana
+	rite = mazdayasna
 	trait = historical_character
 	55.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_yanqi_guang }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	120.1.1 = { death = yes }
 }
 
@@ -257,7 +267,7 @@ hd_89_chief_BAL_buyeo = {
 hd_89_chief_BAL_cheolli = {
 	name = "uuii_book_lu_lou_da_da_name"
 	culture = sushen
-	rite = shamanism
+	rite = saman
 	51.4.10 = { birth = yes }
 	116.2.19 = { death = yes }
 }
@@ -266,7 +276,7 @@ hd_89_chief_BAL_cheolli = {
 hd_89_chief_BAL_yeojintang = {
 	name = "nanming1040"
 	culture = sushen
-	rite = shamanism
+	rite = saman
 	59.10.1 = { birth = yes }
 	109.3.19 = { death = yes }
 }
@@ -293,7 +303,7 @@ hd_89_chief_LIAO_linhuang = {
 hd_89_chief_LIAO_shangjing = {
 	name = "mongolic_wuhuan_nn_20"
 	culture = wuhuan
-	rite = mahayana
+	rite = beidifangling
 	38.1.1 = { birth = yes }
 	104.9.8 = { death = yes }
 }
@@ -347,7 +357,7 @@ hd_89_chief_baiji_mahan = {
 hd_89_chief_baishui = {
 	name = "hd184_independent_name_d_baishui"
 	culture = kangju
-	rite = mahayana
+	rite = mazdayasna
 	52.7.9 = { birth = yes }
 	105.9.10 = { death = yes }
 }
@@ -392,7 +402,7 @@ hd_89_chief_dadao = {
 hd_89_chief_dawan = {
 	name = "hd184_independent_name_d_dawan"
 	culture = dayuan
-	rite = mahayana
+	rite = mazdayasna
 	33.8.7 = { birth = yes }
 	111.7.21 = { death = yes }
 }
@@ -473,7 +483,7 @@ hd_89_chief_gounu = {
 hd_89_chief_heishui = {
 	name = "hd184_independent_name_d_heishui"
 	culture = pulei
-	rite = mahayana
+	rite = tengri_pagan
 	59.9.6 = { birth = yes }
 	108.9.6 = { death = yes }
 }
@@ -572,7 +582,7 @@ hd_89_chief_sagu = {
 hd_89_chief_shanshan = {
 	name = "hdvm_665E"
 	culture = shanshan
-	rite = mahayana
+	rite = mazdayasna
 	54.4.7 = { birth = yes }
 	106.1.26 = { death = yes }
 }
@@ -581,7 +591,7 @@ hd_89_chief_shanshan = {
 hd_89_chief_shuanghe = {
 	name = "hd184_independent_name_d_shuanghe"
 	culture = pulei
-	rite = mahayana
+	rite = tengri_pagan
 	50.10.22 = { birth = yes }
 	121.1.18 = { death = yes }
 }
@@ -590,7 +600,7 @@ hd_89_chief_shuanghe = {
 hd_89_chief_suiye = {
 	name = "hd184_independent_name_d_suiye"
 	culture = wusun
-	rite = mahayana
+	rite = tengri_pagan
 	47.10.16 = { birth = yes }
 	128.11.13 = { death = yes }
 }
@@ -616,7 +626,7 @@ hd_89_chief_tuyuhun = {
 # 沃沮首领（虚构）
 hd_89_chief_woju_fuyu = {
 	name = "hd184_independent_name_d_woju_fuyu"
-	culture = fuyu
+	culture = hd_woju
 	rite = yemaek_shamanism
 	55.10.9 = { birth = yes }
 	117.11.14 = { death = yes }
@@ -653,7 +663,7 @@ hd_89_chief_xixianbei = {
 hd_89_chief_yuni = {
 	name = "nanming217"
 	culture = dayuan
-	rite = mahayana
+	rite = mazdayasna
 	41.10.24 = { birth = yes }
 	116.7.26 = { death = yes }
 }

@@ -1,0 +1,74 @@
+﻿# 东北风味第二期：风俗与开发决议条件（2026-12-15）
+
+# Scope：角色。$DUCHY$ 郡过半法理县在我或我的封臣手里（“据某郡”）
+hd_dongbei_ju_jun_trigger = {
+	save_temporary_scope_as = hd_dongbei_ju
+	title:$DUCHY$ = {
+		any_de_jure_county = {
+			percent >= 0.5
+			holder ?= {
+				OR = {
+					this = scope:hd_dongbei_ju
+					is_vassal_or_below_of = scope:hd_dongbei_ju
+				}
+			}
+		}
+	}
+}
+
+# Scope：角色。$COUNTY$ 县在我或我的封臣手里
+hd_dongbei_county_in_realm_trigger = {
+	save_temporary_scope_as = hd_dongbei_ju
+	title:$COUNTY$.holder ?= {
+		OR = {
+			this = scope:hd_dongbei_ju
+			is_vassal_or_below_of = scope:hd_dongbei_ju
+		}
+	}
+}
+
+# Scope：角色。东胡各部：乌桓、鲜卑及慕容、段、宇文
+hd_dongbei_donghu_culture_trigger = {
+	OR = {
+		culture = culture:wuhuan
+		culture = culture:xianbei
+		culture = culture:hd_murong
+		culture = culture:hd_duan
+		culture = culture:hd_yuwen
+	}
+}
+
+# Scope：角色。行东盟者：高句丽；沃沮史书只说其俗似句丽，从之
+hd_dongbei_suishi_dongmeng_culture_trigger = {
+	OR = {
+		culture = culture:goguryeo
+		culture = culture:hd_woju
+	}
+}
+
+# Scope：角色。胡市改写为和龙交市：420 年后据昌黎
+hd_dongbei_helong_jiaoshi_trigger = {
+	current_year >= 420
+	hd_dongbei_ju_jun_trigger = { DUCHY = d_changli }
+}
+
+# Scope：角色。草原君长：东胡传承或游牧政体
+hd_dongbei_junzhang_trigger = {
+	is_alive = yes
+	OR = {
+		culture = { has_cultural_pillar = heritage_donghu }
+		government_has_flag = government_is_nomadic
+	}
+}
+
+# Scope：角色。避地士人在世、成年、无主、未仕
+hd_dongbei_shi_available_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_ruler = no
+	is_imprisoned = no
+	OR = {
+		is_pool_character = yes
+		is_pool_guest = yes
+	}
+}

@@ -266,8 +266,8 @@ NCharacter = {
 	MAA_STARTING_HERD_EXPENSE_MIN = 0.7 # Rulers at game start will start out spending this much herd (or a bit more, as it'll overshoot) on men at arms
 	MAA_STARTING_HERD_EXPENSE_MAX = 0.9 # Rulers will never start out spending more than this much herd on men at arms. For herd-poor rulers this can mean they end up under MAA_STARTING_HERD_EXPENSE_MIN if one more MaA would put them above the max
 
-	MAXIMUM_DIPLOMATIC_RANGE = 700
-	MAXIMUM_DIPLOMATIC_RANGE_RESTRICTED = 500	# Used if a game rule with the restricted_diplomatic_range flag is used
+	MAXIMUM_DIPLOMATIC_RANGE = 1500
+	MAXIMUM_DIPLOMATIC_RANGE_RESTRICTED = 1070	# Used if a game rule with the restricted_diplomatic_range flag is used
 	HOOK_COOLDOWN_DURATION_YEARS = 5	# How many years do strong hooks go on cooldown when used?
 	MAX_COUNTIES_IN_REALM_AS_DUKE = 30						# As a duke or below, the player (but not the AI) will suffer penalties when they go beyond this # of counties in their realm. They can form a kingdom to get the penalties to go away
 	INCOME_PENALTY_PER_COUNTY_ABOVE_LIMIT = 0.05			# For each county above MAX_COUNTIES_IN_REALM_AS_DUKE, you get 10% less income
@@ -2029,8 +2029,12 @@ NTrade = {
 	MIN_DISTRIBUTION_ROUTE_TIER = "duchy" # Minimum tier required to be able to use Distribution routes
 
 	MAX_COMMISSION_IDLE_TIME = 3 # How many months can a commission route remain idle before being automatically destroyed?
+	COMMISSION_ROUTE_REFRESH_INTERVAL = 5 # How often should a commission route update its markets and extra goods? Number is in years.
 
 	MIN_MERCHANT_MARRIAGE_CANDIDATES = 3 # How many other marriage recipient characters should a merchant try to find in their traded markets?
+
+	MONOPOLY_GRACE_PERIOD_DAYS = 30 # How many days is a newly granted monopoly active before it can go dormant? Must be >= 0
+	MONOPOLY_DORMANCY_DELAY_DAYS = 30 # For how long can a holder not use a given monopoly before it goes dormant? Dormancy is checked in the monthly tick so the minimum value is 30
 }
 NRoad = {
 	# Road tiers are values [0,5], Default is 0, historical roads start at 1.

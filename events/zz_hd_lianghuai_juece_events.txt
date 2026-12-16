@@ -1,0 +1,244 @@
+﻿# 两淮风味：三项决议的后续事件（2026-12-15）。决议见 common/decisions/zz_hd_lianghuai_decisions.txt
+# 地区、年代与能不能办都在决议里判过，这里只让人选办法
+namespace = hd_lianghuai
+
+# 淮上陂塘
+hd_lianghuai.2001 = {
+	type = character_event
+	title = hd_lianghuai.2001.t
+	desc = hd_lianghuai.2001.desc
+	theme = stewardship
+	override_background = { reference = tgp_rice_fields }
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = hd_lianghuai.2001.a
+		trigger = { hd_lianghuai_shaobei_ok_trigger = yes }
+		custom_tooltip = hd_lianghuai.2001.a.tt
+		trigger_event = hd_lianghuai.2002
+		custom_tooltip = hd_lianghuai.2001.src
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = hd_lianghuai.2001.b
+		trigger = { hd_lianghuai_zhengbei_ok_trigger = yes }
+		custom_tooltip = hd_lianghuai.2001.b.tt
+		trigger_event = hd_lianghuai.2003
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = {
+		name = hd_lianghuai.2001.c
+		trigger = { hd_lianghuai_tianshou_ok_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2001.t
+			left_icon = root
+			hd_lianghuai_tianshou_duchy_effect = { DUCHY = d_anfeng }
+			hd_lianghuai_tianshou_duchy_effect = { DUCHY = d_peiguo }
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 60
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# 芍陂旧堤
+hd_lianghuai.2002 = {
+	type = character_event
+	title = hd_lianghuai.2002.t
+	desc = hd_lianghuai.2002.desc
+	theme = stewardship
+	override_background = { reference = tgp_rice_fields }
+	left_portrait = { character = root animation = interested }
+
+	option = {
+		name = hd_lianghuai.2002.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2002.t
+			left_icon = root
+			title:c_uuii_p_1961 = { add_county_modifier = hd_lianghuai_shaobei_keshi_modifier }
+		}
+		custom_tooltip = hd_lianghuai.2002.src
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_honor = 0.5
+				ai_compassion = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = hd_lianghuai.2002.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2002.t
+			left_icon = root
+			title:c_uuii_p_1961 = { add_county_modifier = hd_lianghuai_shaobei_modifier }
+		}
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_greed = 1
+			}
+		}
+	}
+}
+
+# 沛中开陂
+hd_lianghuai.2003 = {
+	type = character_event
+	title = hd_lianghuai.2003.t
+	desc = hd_lianghuai.2003.desc
+	theme = stewardship
+	override_background = { reference = tgp_overflowing_river }
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = hd_lianghuai.2003.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2003.t
+			left_icon = root
+			hd_lianghuai_zhengbei_build_effect = { MOD = hd_lianghuai_zhengbei_qiangxing_modifier YEARS = 1 }
+		}
+		custom_tooltip = hd_lianghuai.2003.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_boldness = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = hd_lianghuai.2003.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2003.t
+			left_icon = root
+			hd_lianghuai_zhengbei_build_effect = { MOD = hd_lianghuai_zhengbei_xianshi_modifier YEARS = 3 }
+		}
+		stress_and_fulfillment_impact = { impatient = minor_stress_impact_gain }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = 0.5
+				ai_rationality = 0.5
+			}
+		}
+	}
+}
+
+# 合肥空城
+hd_lianghuai.2011 = {
+	type = character_event
+	title = hd_lianghuai.2011.t
+	desc = hd_lianghuai.2011.desc
+	theme = stewardship
+	override_background = { reference = tgp_chinese_city }
+	left_portrait = { character = root animation = personality_bold }
+
+	option = {
+		name = hd_lianghuai.2011.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2011.t
+			left_icon = root
+			title:c_uuii_p_2000 = { add_county_modifier = { modifier = hd_lianghuai_hefei_min_modifier years = 20 } }
+			hd_lianghuai_jiangnan_jingti_effect = yes
+		}
+		custom_tooltip = hd_lianghuai.2011.src
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = hd_lianghuai.2011.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2011.t
+			left_icon = root
+			title:c_uuii_p_2000 = { add_county_modifier = { modifier = hd_lianghuai_hefei_cheng_modifier years = 20 } }
+			hd_lianghuai_jiangnan_jingti_effect = yes
+		}
+		ai_chance = {
+			base = 30
+			modifier = {
+				add = 60
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# 淮上流人
+hd_lianghuai.2021 = {
+	type = character_event
+	title = hd_lianghuai.2021.t
+	desc = hd_lianghuai.2021.desc
+	theme = realm
+	override_background = { reference = tgp_village_sea }
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = hd_lianghuai.2021.a
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2021.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_lianghuai_dahu_modifier years = 15 } }
+			every_vassal = {
+				custom = hd_lianghuai_shizu_vassals_tt
+				limit = { hd_party_is_shizu_trigger = yes }
+				add_opinion = { target = root modifier = pleased_opinion opinion = 15 }
+			}
+		}
+		custom_tooltip = hd_lianghuai.2021.src
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_greed = 0.5
+			}
+		}
+	}
+
+	option = {
+		name = hd_lianghuai.2021.b
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = hd_lianghuai.2021.t
+			left_icon = root
+			capital_county = { add_county_modifier = { modifier = hd_lianghuai_bianhu_modifier years = 15 } }
+			every_vassal = {
+				custom = hd_lianghuai_shizu_vassals_tt
+				limit = { hd_party_is_shizu_trigger = yes }
+				add_opinion = { target = root modifier = disappointed_opinion opinion = -10 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_compassion = 0.5
+			}
+		}
+	}
+}

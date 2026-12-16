@@ -287,7 +287,10 @@ single_heir_succession_law = {
 		NOT = { exists = var:administrative_ui_special_title.holder }
 	}
 	can_have = {
-		NOT = { government_has_flag = government_is_nomadic }
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_republic # 1.21.2
+		}
 		can_have_single_heir_succession_law_trigger = yes
 	}
 	can_pass = {

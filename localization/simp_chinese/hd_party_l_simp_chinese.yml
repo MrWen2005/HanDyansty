@@ -580,3 +580,9 @@
  hd_party_sat_petition_rejected: "近年上书遭驳回"
  hd_party_sat_bloc_fuzhi: "天子扶植本阶级的集团"
  hd_party_sat_bloc_chajin: "天子查禁本阶级的集团"
+ # 2026-12-15 世族认定重写与宗族修正「四世三公」
+ hd_shizu_criteria: "世族一律按[house_head|E]判定，全族随族长，每年重判。满足任一条即为世族：\n$EFFECT_LIST_BULLET$家族是[powerful_family|E]或[dominant_family|E]\n$EFFECT_LIST_BULLET$与本朝君主同[house|E]\n$EFFECT_LIST_BULLET$族长名下有至少#V 2#!座已建成的坞堡，且家族势力在同一[top_liege|E]治下的世族头衔家族中位列前#V 20#!\n$EFFECT_LIST_BULLET$族长、父辈、祖辈三代之中，有人为卿或为公，或至少#V 3#!人[merit_level|E]达到州等\n$EFFECT_LIST_BULLET$[dynasty|E]拥有“$hd_shizu_sishi_sangong_modifier$”修正\n\n#weak 公指历任丞相、司徒、太尉、司空、大将军，或贤望达到公等者；卿指历任太常、大司农、廷尉、太仆、尚书令，或贤望达到卿等者。旁支与已故族人同样计入，已故者只看官职。#!"
+ hd_shizu_sishi_sangong_modifier: "四世三公"
+ hd_shizu_sishi_sangong_modifier_desc: "该宗族有一家四代之内三人为公，门生故吏遍于天下。"
+ hd_shizu_sishi_sangong_message_title: "四世三公"
+ hd_shizu_sishi_sangong_message_desc: "你的宗族累世为公，海内以“四世三公”相称。"

@@ -1,0 +1,97 @@
+﻿# 南方风味第四期：夷汉盟誓（2026-12-15）
+# 盟约状态只靠修正：领主身上 hd_nanfeng_meng_modifier（十年）表示在盟约期，到期自然失效；
+# 各县 hd_nanfeng_meng_county_strong/weak_modifier（十年）是盟约的好处。不另存变量，不做每月扫描。
+
+# Scope：领主。立盟。$STRENGTH$ = strong / weak
+hd_nanfeng_meng_make_effect = {
+	save_scope_as = hd_nanfeng_meng_lord
+	add_character_modifier = {
+		modifier = hd_nanfeng_meng_modifier
+		years = 10
+	}
+	custom_tooltip = {
+		text = hd_nanfeng_meng_make_$STRENGTH$_tt
+		every_realm_county = {
+			limit = { hd_nanfeng_meng_county_trigger = yes }
+			remove_county_modifier = hd_nanfeng_meng_county_strong_modifier
+			remove_county_modifier = hd_nanfeng_meng_county_weak_modifier
+			remove_county_modifier = hd_nanfeng_meng_broken_county_modifier
+			add_county_modifier = {
+				modifier = hd_nanfeng_meng_county_$STRENGTH$_modifier
+				years = 10
+			}
+		}
+	}
+}
+
+# Scope：领主（须先 save_scope_as = hd_nanfeng_meng_lord）。撤去本领主盟约给各县的好处；
+# 领内另有自己立盟的下级领主时，其县不动。$BROKEN$ = yes 时各县改挂反噬修正
+hd_nanfeng_meng_clear_counties_effect = {
+	every_realm_county = {
+		limit = {
+			OR = {
+				has_county_modifier = hd_nanfeng_meng_county_strong_modifier
+				has_county_modifier = hd_nanfeng_meng_county_weak_modifier
+			}
+			NOT = {
+				holder ?= {
+					NOT = { this = scope:hd_nanfeng_meng_lord }
+					has_character_modifier = hd_nanfeng_meng_modifier
+				}
+			}
+		}
+		remove_county_modifier = hd_nanfeng_meng_county_strong_modifier
+		remove_county_modifier = hd_nanfeng_meng_county_weak_modifier
+		if = {
+			limit = { always = $BROKEN$ }
+			add_county_modifier = {
+				modifier = hd_nanfeng_meng_broken_county_modifier
+				years = 10
+			}
+		}
+	}
+}
+
+hd_nanfeng_meng_break_apply_effect = {
+	remove_character_modifier = hd_nanfeng_meng_modifier
+	add_character_modifier = {
+		modifier = hd_nanfeng_meng_broken_modifier
+		years = 10
+	}
+	custom_tooltip = {
+		text = hd_nanfeng_meng_break_counties_tt
+		hd_nanfeng_meng_clear_counties_effect = { BROKEN = yes }
+	}
+}
+
+# 毁盟（接口，第二期加征、第三期毁祠、本期夺地调用）
+# Scope：领主。没有盟约时什么也不做，也不出提示；重复调用无害（第一次已撤去盟约修正）
+hd_nanfeng_meng_break_effect = {
+	if = {
+		limit = { has_character_modifier = hd_nanfeng_meng_modifier }
+		save_scope_as = hd_nanfeng_meng_lord
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = event_generic_bad
+				title = hd_nanfeng_meng_broken_msg
+				left_icon = scope:hd_nanfeng_meng_lord
+				hd_nanfeng_meng_break_apply_effect = yes
+			}
+		}
+		else = {
+			hd_nanfeng_meng_break_apply_effect = yes
+		}
+		# 西南风味第三期：毁盟者领内有关键县的西南三道随即断绝（zz_hd_xinan_dao_effects.txt）
+		hidden_effect = { hd_xinan_dao_meng_break_effect = yes }
+	}
+}
+
+# 立盟者死去：盟约随之而终，各县的好处一并撤去，不算毁盟。Scope：将死的领主（仍持有头衔）
+hd_nanfeng_meng_end_on_death_effect = {
+	if = {
+		limit = { has_character_modifier = hd_nanfeng_meng_modifier }
+		save_scope_as = hd_nanfeng_meng_lord
+		hd_nanfeng_meng_clear_counties_effect = { BROKEN = no }
+	}
+}

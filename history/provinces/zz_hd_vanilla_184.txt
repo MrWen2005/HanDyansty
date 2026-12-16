@@ -11,12 +11,10 @@
 # Liao_Weizhou
 7441 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = sushen
+	rite = yemaek_shamanism
+	culture = fuyu
 	holding = herder_holding
-	304.11.20 = {
-		culture = fuyu
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_BAL_xinzhou
 # Liao_Changchun2
@@ -35,12 +33,10 @@
 # Liao_Xinzhou
 7444 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = sushen
+	rite = yemaek_shamanism
+	culture = fuyu
 	holding = nomad_holding
-	304.11.20 = {
-		culture = fuyu
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_fuyu
 ## c_BAL_yizhou
@@ -53,12 +49,10 @@
 # Liao_Yizhou
 7434 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = yemaek_shamanism
+	culture = fuyu
 	holding = nomad_holding
-	304.11.20 = {
-		culture = fuyu
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # Liao_Fengzhou3
 7439 = {
@@ -70,12 +64,10 @@
 # FIC_Liao_Yumitudi
 7435 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = yemaek_shamanism
+	culture = fuyu
 	holding = nomad_holding
-	304.11.20 = {
-		culture = fuyu
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # FIC_Liao_Heihorqin
 7436 = {
@@ -105,12 +97,11 @@
 # FIC_Liao_Horqin
 7437 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = yemaek_shamanism
+	culture = fuyu
 	holding = nomad_holding
-	304.11.20 = {
-		culture = khitan
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	304.11.20 = { culture = khitan }
 }
 ##### k_dzungaria ############################
 
@@ -120,8 +111,12 @@
 7261 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = xiongnu
+	culture = cheshi
 	holding = nomad_holding
+	460.1.1 = {
+		rite = jingxue
+		culture = liangzhou
+	}
 }
 # Chumy-su
 7262 = {
@@ -140,8 +135,12 @@
 7257 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = xiongnu
+	culture = cheshi
 	holding = nomad_holding
+	460.1.1 = {
+		rite = jingxue
+		culture = liangzhou
+	}
 }
 # Liaotun
 7258 = {
@@ -160,8 +159,12 @@
 7253 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = xiongnu
+	culture = cheshi
 	holding = nomad_holding
+	460.1.1 = {
+		rite = jingxue
+		culture = liangzhou
+	}
 }
 # Cheshi
 7254 = {
@@ -180,8 +183,12 @@
 7255 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = xiongnu
+	culture = cheshi
 	holding = nomad_holding
+	460.1.1 = {
+		rite = jingxue
+		culture = liangzhou
+	}
 }
 # Yizhi
 7260 = {
@@ -482,6 +489,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = nomad_holding
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # Tuul Khentii
 7288 = {
@@ -498,6 +507,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = nomad_holding
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # Burkal
 7290 = {
@@ -524,6 +535,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = herder_holding
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # FIC_Mong_Ulantolgod
 7362 = {
@@ -544,6 +557,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = nomad_holding
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 ## c_ulaanbaatar
 # Ulaanbaatar
@@ -552,6 +567,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = nomad_holding
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # Moltsog Els
 7284 = {
@@ -579,6 +596,10 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = herder_holding
+	89.1.30 = { holding = nomad_holding }	# 89开局北单于所领县改游牧领地（原开局脚本 set_holding_type 搬入）
+	89.1.31 = { holding = herder_holding }	# 只到 89 开局，次日恢复牧民领地
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 ## c_hanhai
 # Hanhai
@@ -587,6 +608,10 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = herder_holding
+	89.1.30 = { holding = nomad_holding }	# 89开局北单于所领县改游牧领地（原开局脚本 set_holding_type 搬入）
+	89.1.31 = { holding = herder_holding }	# 只到 89 开局，次日恢复牧民领地
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # Karabalgasun
 7277 = {
@@ -607,6 +632,10 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = herder_holding
+	89.1.30 = { holding = nomad_holding }	# 89开局北单于所领县改游牧领地（原开局脚本 set_holding_type 搬入）
+	89.1.31 = { holding = herder_holding }	# 只到 89 开局，次日恢复牧民领地
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 ## c_karakorum
 # Shankh
@@ -621,6 +650,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = herder_holding
+	89.1.30 = { holding = nomad_holding }	# 89开局北单于所领县改游牧领地（原开局脚本 set_holding_type 搬入）
+	89.1.31 = { holding = herder_holding }	# 只到 89 开局，次日恢复牧民领地
 	867.1.1 = {
 		districts = { district = { type = tribal_economy_prestige_district level = 1 } }
 	}
@@ -649,6 +680,8 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = nomad_holding
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # Sharga_OTU
 7281 = {
@@ -663,6 +696,10 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = herder_holding
+	89.1.30 = { holding = nomad_holding }	# 89开局北单于所领县改游牧领地（原开局脚本 set_holding_type 搬入）
+	89.1.31 = { holding = herder_holding }	# 只到 89 开局，次日恢复牧民领地
+	555.1.1 = { culture = xiongnu }	# 柔然为突厥所灭（555）；恢复原值（此前开局由原柔然开局脚本 改写）
+	402.1.1 = { culture = hd_rouran }	# 社仑称可汗（402）；原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # Khoyorgol
 7270 = {

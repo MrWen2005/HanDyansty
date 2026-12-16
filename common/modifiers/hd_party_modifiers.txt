@@ -524,3 +524,12 @@ hd_party_favor_hanmen_hd_standoff_modifier = {
 	monthly_prestige_gain_mult = 0.1
 	prosperity_growth_factor = 0.1
 }
+
+# 宗族修正「四世三公」（2026-12-15，hd_shizu_effects.txt 授予，60 年）。志向任务的同名个人修正是 hd_asp_mod_sishi_sangong，两者无关
+hd_shizu_sishi_sangong_modifier = {
+	icon = prestige_positive
+	monthly_prestige_gain_mult = 0.1
+	monthly_influence_mult = 0.1
+	monthly_merit_mult = 0.1
+	same_culture_opinion = 5
+}

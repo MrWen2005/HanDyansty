@@ -1,0 +1,292 @@
+﻿# 南方风味第五期：十项决议中有甲乙两策的四项，各由决议打开一则抉择事件（2026-12-15）。
+# 花费都在选项里扣，选“再议”不扣。对象由决议在 hidden_effect 里选定，存为 scope:hd_nanfeng_juece_target（开建安另有 scope:hd_nanfeng_juece_county）。
+# 5001 申旧约（交趾、九真）  5011 招抚俚帅（苍郁、高凉）  5021 减戍垦田（襄阳）  5031 开建安（会稽、晋安）
+# 效果与对象的选法见 common/scripted_effects/zz_hd_nanfeng_juece_effects.txt。
+
+namespace = hd_nanfeng
+
+############################################################
+# 5001 申旧约
+############################################################
+hd_nanfeng.5001 = {
+	type = character_event
+	title = hd_nanfeng.5001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.5001.desc_native
+			}
+			desc = hd_nanfeng.5001.desc
+		}
+	}
+	theme = realm
+	override_background = { reference = tgp_rice_fields }
+	left_portrait = { character = root animation = thinking }
+
+	# 甲：逐条申明越人旧制
+	option = {
+		name = hd_nanfeng.5001.a
+		every_realm_county = {
+			limit = { hd_nanfeng_juece_yue_county_trigger = yes }
+			custom = hd_nanfeng_juece_luoyue_counties_list
+			add_county_modifier = {
+				modifier = hd_nanfeng_jiuyue_modifier
+				years = 20
+			}
+			change_county_control = 10
+		}
+		custom_tooltip = hd_nanfeng.5001.src
+		stress_and_fulfillment_impact = { arrogant = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+			modifier = { add = 20 has_trait = just }
+		}
+	}
+
+	# 乙：一概用汉律
+	option = {
+		name = hd_nanfeng.5001.b
+		every_realm_county = {
+			limit = { hd_nanfeng_juece_yue_county_trigger = yes }
+			custom = hd_nanfeng_juece_luoyue_counties_list
+			add_county_modifier = {
+				modifier = hd_nanfeng_hanlv_modifier
+				years = 20
+			}
+		}
+		hd_nanfeng_meng_break_effect = yes
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			modifier = { add = 20 has_trait = greedy }
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.5001.c
+		ai_chance = { base = 0 }
+	}
+}
+
+############################################################
+# 5011 招抚俚帅
+############################################################
+hd_nanfeng.5011 = {
+	type = character_event
+	title = hd_nanfeng.5011.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.5011.desc_native
+			}
+			desc = hd_nanfeng.5011.desc
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = wilderness_jungle }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_nanfeng_juece_target animation = personality_bold }
+
+	trigger = {
+		exists = scope:hd_nanfeng_juece_target
+		scope:hd_nanfeng_juece_target = { is_alive = yes }
+	}
+
+	# 甲：遗以财币、许以官号
+	option = {
+		name = hd_nanfeng.5011.a
+		trigger = { gold >= medium_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = medium_gold_value
+		hd_nanfeng_juece_zhaofu_effect = { FUZU = no }
+		custom_tooltip = hd_nanfeng.5011.src
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+			modifier = { add = 20 has_trait = generous }
+		}
+	}
+
+	# 乙：进讨
+	option = {
+		name = hd_nanfeng.5011.b
+		add_unpressed_claim = scope:hd_nanfeng_juece_target.capital_county
+		custom_tooltip = hd_nanfeng_jintao_chiefs_tt
+		hidden_effect = { hd_nanfeng_juece_jintao_opinion_effect = yes }
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			modifier = { add = 30 has_trait = wrathful }
+			modifier = { add = 20 has_trait = ambitious }
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.5011.c
+		ai_chance = { base = 0 }
+	}
+}
+
+############################################################
+# 5021 减戍垦田
+############################################################
+hd_nanfeng.5021 = {
+	type = character_event
+	title = hd_nanfeng.5021.t
+	desc = hd_nanfeng.5021.desc
+	theme = martial
+	override_background = { reference = tgp_farm_asia }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_nanfeng_juece_target animation = personality_rational }
+
+	trigger = {
+		exists = scope:hd_nanfeng_juece_target
+		scope:hd_nanfeng_juece_target = { hd_nanfeng_juece_jianshu_target_trigger = yes }
+	}
+
+	# 甲：与敌帅开诚相约，减戍一半垦田。十年停战：先动手者照原版毁约之例失威望
+	option = {
+		name = hd_nanfeng.5021.a
+		add_truce_both_ways = {
+			character = scope:hd_nanfeng_juece_target
+			years = 10
+			name = hd_nanfeng_jianshu_truce
+		}
+		custom_tooltip = hd_nanfeng_jianshu_truce_tt
+		add_opinion = {
+			target = scope:hd_nanfeng_juece_target
+			modifier = hd_nanfeng_kaicheng_opinion
+			opinion = 20
+			years = 10
+		}
+		scope:hd_nanfeng_juece_target = {
+			add_opinion = {
+				target = root
+				modifier = hd_nanfeng_kaicheng_opinion
+				opinion = 20
+				years = 10
+			}
+		}
+		title:d_xiangyang = {
+			every_de_jure_county = {
+				limit = { hd_nanfeng_juece_county_in_realm_trigger = yes }
+				custom = hd_nanfeng_juece_xiangyang_counties
+				add_county_modifier = {
+					modifier = hd_nanfeng_kentian_modifier
+					years = 10
+				}
+			}
+		}
+		custom_tooltip = hd_nanfeng.5021.src
+		stress_and_fulfillment_impact = { paranoid = minor_stress_impact_gain }
+		ai_chance = {
+			base = 50
+			modifier = { add = 30 has_trait = honest }
+			modifier = { add = 20 has_trait = content }
+		}
+	}
+
+	# 乙：增戍
+	option = {
+		name = hd_nanfeng.5021.b
+		trigger = { gold >= medium_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = medium_gold_value
+		title:d_xiangyang = {
+			every_de_jure_county = {
+				limit = { hd_nanfeng_juece_county_in_realm_trigger = yes }
+				custom = hd_nanfeng_juece_xiangyang_counties
+				add_county_modifier = {
+					modifier = hd_nanfeng_zengshu_modifier
+					years = 10
+				}
+			}
+		}
+		scope:hd_nanfeng_juece_target = {
+			add_opinion = {
+				target = root
+				modifier = hd_nanfeng_zengshu_opinion
+				opinion = -20
+				years = 10
+			}
+		}
+		stress_and_fulfillment_impact = { trusting = minor_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			modifier = { add = 30 has_trait = paranoid }
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.5021.c
+		ai_chance = { base = 0 }
+	}
+}
+
+############################################################
+# 5031 开建安
+############################################################
+hd_nanfeng.5031 = {
+	type = character_event
+	title = hd_nanfeng.5031.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { hd_nanfeng_fw_is_yue_trigger = yes }
+				desc = hd_nanfeng.5031.desc_native
+			}
+			desc = hd_nanfeng.5031.desc
+		}
+	}
+	theme = martial
+	override_background = { reference = wilderness_jungle }
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:hd_nanfeng_juece_target animation = personality_bold }
+
+	trigger = {
+		exists = scope:hd_nanfeng_juece_target
+		exists = scope:hd_nanfeng_juece_county
+		scope:hd_nanfeng_juece_target = { is_alive = yes }
+	}
+
+	# 甲：进兵立都尉府
+	option = {
+		name = hd_nanfeng.5031.a
+		add_unpressed_claim = scope:hd_nanfeng_juece_county
+		custom_tooltip = hd_nanfeng_shanbing_tt
+		hidden_effect = {
+			scope:hd_nanfeng_juece_county = {
+				set_variable = { name = hd_nanfeng_jianan_dw value = root }
+			}
+		}
+		custom_tooltip = hd_nanfeng.5031.src
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 50
+			modifier = { add = 30 has_trait = ambitious }
+			modifier = { add = 20 has_trait = wrathful }
+		}
+	}
+
+	# 乙：招山中大帅出来授官
+	option = {
+		name = hd_nanfeng.5031.b
+		trigger = { gold >= medium_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = medium_gold_value
+		hd_nanfeng_juece_zhaofu_effect = { FUZU = yes }
+		custom_tooltip = hd_nanfeng_buruzufu_tt
+		stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = generous }
+		}
+	}
+
+	option = {
+		name = hd_nanfeng.5031.c
+		ai_chance = { base = 0 }
+	}
+}

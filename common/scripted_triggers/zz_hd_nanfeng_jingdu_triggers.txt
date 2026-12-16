@@ -1,0 +1,133 @@
+﻿# 2026-12-15 南方风味第三期：五月竞渡（activity_hd_nanfeng_jingdu）共用触发器。
+# 骨架照搬地方傩仪 activity_hd_nuo_local。第五期起地区改用风物小区触发器（zz_hd_nanfeng_fengwu_triggers.txt，按首府法理郡）。
+
+# 最高头衔公国或王国级
+hd_nanfeng_jingdu_rank_trigger = {
+	OR = {
+		highest_held_title_tier = tier_duchy
+		highest_held_title_tier = tier_kingdom
+	}
+}
+
+# 首府在荆襄与长江五小区，或临海、永嘉（南方风味第五期改：交广、夷州不再能办；不看文化）
+hd_nanfeng_jingdu_region_trigger = {
+	OR = {
+		hd_nanfeng_fw_jingjiang_trigger = yes
+		hd_nanfeng_jingdu_capital_linhai_trigger = yes
+	}
+}
+
+# 首府在临海、永嘉（瓯越与夷州小区去掉夷州）
+hd_nanfeng_jingdu_capital_linhai_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_linhai } # 临海
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_linhai_jiangzhou } # 永嘉
+	}
+}
+
+hd_nanfeng_jingdu_may_trigger = {
+	custom_tooltip = {
+		text = hd_nanfeng_jingdu_need_may_tt
+		current_month = 5
+	}
+}
+
+# 420 年起才有竞舟争胜
+hd_nanfeng_jingdu_late_trigger = {
+	current_year >= 420
+}
+
+############################################################
+# 本地之神（root = 主办者）。南方风味第五期改为只按首府所在小区，不再看文化：
+#   屈原＝襄阳沔水、江陵湘中、武陵五溪；伍子胥＝江左、江右；勾践＝临海、永嘉
+# 在可办竞渡的范围内三者恰好一个成立（各小区两两不重叠）
+############################################################
+hd_nanfeng_jingdu_local_quyuan_trigger = {
+	OR = {
+		hd_nanfeng_fw_xiangyang_trigger = yes
+		hd_nanfeng_fw_jiangling_trigger = yes
+		hd_nanfeng_fw_wuling_trigger = yes
+	}
+}
+
+hd_nanfeng_jingdu_local_wuzixu_trigger = {
+	OR = {
+		hd_nanfeng_fw_jiangzuo_trigger = yes
+		hd_nanfeng_fw_jiangyou_trigger = yes
+	}
+}
+
+hd_nanfeng_jingdu_local_goujian_trigger = {
+	hd_nanfeng_jingdu_capital_linhai_trigger = yes
+}
+
+# 本场所祭之神（$GOD$ = quyuan / wuzixu / goujian）；root = 活动
+hd_nanfeng_jingdu_activity_god_trigger = {
+	has_activity_option = {
+		category = hd_nanfeng_jingdu_option_god
+		option = hd_nanfeng_jingdu_god_$GOD$
+	}
+}
+
+# 本场所祭之神是不是主办者首府的本地之神；root = 主办者，scope:activity 已存在
+hd_nanfeng_jingdu_god_is_local_trigger = {
+	OR = {
+		AND = {
+			scope:activity = { hd_nanfeng_jingdu_activity_god_trigger = { GOD = quyuan } }
+			hd_nanfeng_jingdu_local_quyuan_trigger = yes
+		}
+		AND = {
+			scope:activity = { hd_nanfeng_jingdu_activity_god_trigger = { GOD = wuzixu } }
+			hd_nanfeng_jingdu_local_wuzixu_trigger = yes
+		}
+		AND = {
+			scope:activity = { hd_nanfeng_jingdu_activity_god_trigger = { GOD = goujian } }
+			hd_nanfeng_jingdu_local_goujian_trigger = yes
+		}
+	}
+}
+
+############################################################
+# 随机事件可用：root 是本场主办者，活动类型、阶段正确（$PHASE$ = 完整阶段键）
+############################################################
+hd_nanfeng_jingdu_event_trigger = {
+	is_alive = yes
+	exists = involved_activity
+	involved_activity = {
+		has_activity_type = activity_hd_nanfeng_jingdu
+		has_current_phase = $PHASE$
+		activity_host = root
+	}
+}
+
+# 核心事件可用（root = 主办者）
+hd_nanfeng_jingdu_core_valid_trigger = {
+	is_alive = yes
+	exists = involved_activity
+	involved_activity = {
+		has_activity_type = activity_hd_nanfeng_jingdu
+		activity_host = root
+		has_variable = hd_nanfeng_jingdu_success
+		NOT = { has_variable = hd_nanfeng_jingdu_core_$CORE$_done }
+	}
+}
+
+# 在场的成年宾客（root = 主办者，事件 trigger 块里用）
+hd_nanfeng_jingdu_ev_guest_trigger = {
+	is_alive = yes
+	is_participant_in_activity = root.involved_activity
+	location = root.involved_activity.activity_location
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { this = root }
+}
+
+# 州将：在场宾客中主办者的领主，或更高位的统治者
+hd_nanfeng_jingdu_ev_zhoujiang_trigger = {
+	hd_nanfeng_jingdu_ev_guest_trigger = yes
+	is_ruler = yes
+	OR = {
+		root.liege ?= this
+		highest_held_title_tier > root.highest_held_title_tier
+	}
+}

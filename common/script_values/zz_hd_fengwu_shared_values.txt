@@ -1,0 +1,7 @@
+﻿# 四篇风物共用低频入口：数值（南方风味第五期，2026-12-15）
+
+# Scope：角色。距家族上次出风物事件已过几年；读前须先判 house 有 hd_fengwu_last_year
+hd_fengwu_years_since_value = {
+	value = current_year
+	subtract = house.var:hd_fengwu_last_year
+}

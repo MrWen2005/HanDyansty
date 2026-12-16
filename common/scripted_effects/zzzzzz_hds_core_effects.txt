@@ -43,14 +43,6 @@ hds_tick_effect = {
  character:sun_jian ?= { if = { limit = { is_alive = yes } hds_sun_tick_effect = yes } }
  if = { limit = { has_global_variable = wj_hchar_sun_ce } global_var:wj_hchar_sun_ce ?= { if = { limit = { is_alive = yes } hds_sc_tick_effect = yes } } }
 }
-hds_dong_arrived_effect = {
- if = {
-  limit = { this = character:dong_zhuo_2 is_alive = yes has_title = title:k_uuii_sili }
-  set_global_variable = hds_dong_entered
-  hds_bootstrap_effect = yes
-  character:yuan_shu ?= { if = { limit = { is_alive = yes } hds_yuan_tick_effect = yes } }
- }
-}
 hds_coalition_dissolved_effect = {
  if = {
   limit = { NOT = { exists = global_var:hds_coalition_ended } }

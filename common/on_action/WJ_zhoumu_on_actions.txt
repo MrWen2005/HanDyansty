@@ -22,16 +22,7 @@ WJ_zhoumu_capital_changed = {
 WJ_zhoumu_after_change = {
  trigger = { is_alive = yes }
  effect = {
-  if = {
-   limit = { character:dong_zhuo_2 = { has_character_flag = hd_palace_sili_trace_active } }
-   debug_log = "HD_HISTORY SILI_TRACE ZHOUMU_RECONCILE_BEGIN"
-   debug_log_scopes = yes
-  }
   WJ_zhoumu_reconcile_subrealm = yes
-  if = {
-   limit = { character:dong_zhuo_2 = { has_character_flag = hd_palace_sili_trace_active } }
-   debug_log = "HD_HISTORY SILI_TRACE ZHOUMU_RECONCILE_DONE"
-  }
  }
 }
 WJ_zhoumu_member_died = {

@@ -1,6 +1,6 @@
 ﻿# 370 年剧本「王猛伐燕」开局效果。只由 common/on_action/zz_hd_370_startup.txt 调用，调用处已带 370.2.13 闸门。
 # 计划见 docs/370苻坚剧本_计划.md 第 6、14 节。复用的 nbc 效果都是不分开局日期的通用效果
-# （hd_nbc_yiguan_late_start_effect、hd_nbc_dynastic_cycle_effect、hd_nbc_culture_effect、hd_nbc_set_era_effect、
+# （hd_nbc_yiguan_late_start_effect、hd_nbc_dynastic_cycle_effect、hd_nbc_set_era_effect、
 #   hd_nbc_realm_name_effect、hd_nbc_style_effect、hd_nbc_qiaojun_effect、hd_nbc_start_war_effect、hd_nbc_spawn_army_effect、
 #   hd_nbc_minister_effect），只对 346、404 生效的日期分支在 370 下不会执行。
 # scripted effect 里不写 root，人物一律用 character:ID。
@@ -47,32 +47,8 @@ hd_370_game_start_effect = {
 	}
 	# 天朝循环：对峙阶段，晋金德（nbc 版本身没有日期分支，直接用）
 	hd_nbc_dynastic_cycle_effect = yes
-	hd_nbc_culture_effect = yes
-	hd_370_exia_effect = yes
 	hd_370_realm_display_effect = yes
 	debug_log = "HD_370 STAGE GAME_START"
-}
-
-# 夏（e_xia）历史上从没有条目，写进头衔历史会漏进 404、531（计划复核必改 6），改由开局脚本交给苻坚
-hd_370_exia_effect = {
-	character:lueyang_fu_020 ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				NOT = { exists = title:e_xia.holder }
-			}
-			save_scope_as = hd_370_exia_new
-			create_title_and_vassal_change = { type = created save_scope_as = hd_370_exia_change add_claim_on_loss = no }
-			title:e_xia = {
-				change_title_holder = {
-					holder = scope:hd_370_exia_new
-					change = scope:hd_370_exia_change
-				}
-			}
-			resolve_title_and_vassal_change = scope:hd_370_exia_change
-			debug_log = "HD_370 E_XIA TO FU_JIAN"
-		}
-	}
 }
 
 ############################################################
@@ -80,7 +56,6 @@ hd_370_exia_effect = {
 ############################################################
 hd_370_after_lobby_effect = {
 	hd_370_capitals_effect = yes
-	hd_370_courtiers_effect = yes
 	hd_370_heir_effect = yes
 	hd_370_era_effect = yes
 	hd_370_realm_display_effect = yes
@@ -123,51 +98,6 @@ hd_370_capitals_effect = {
 	hd_370_capital_effect = { WHO = chenjun_yuan_zhen COUNTY = c_uuii_p_1961 }     # 寿春
 	hd_370_capital_effect = { WHO = zhang_tian_xi COUNTY = c_uuii_p_1564 }         # 姑臧
 	hd_370_capital_effect = { WHO = tuoba_005 COUNTY = c_uuii_p_1333 }             # 云中（盛乐）
-}
-
-# 无地的史实人物进宫廷（计划第 6 节；谢安持世族头衔，是统治者，不进宫廷，计划复核建议 10）
-hd_370_courtier_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				character:$COURT$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$COURT$ }
-			}
-			character:$COURT$ = { add_courtier = character:$WHO$ }
-		}
-	}
-}
-hd_370_courtiers_effect = {
-	# 长安：苻氏宗室与朝臣、将领
-	hd_370_courtier_effect = { WHO = lueyang_fu_021 COURT = lueyang_fu_020 }       # 苻融
-	hd_370_courtier_effect = { WHO = lueyang_fu_024 COURT = lueyang_fu_020 }       # 苻丕
-	hd_370_courtier_effect = { WHO = lueyang_fu_039 COURT = lueyang_fu_020 }       # 苻洛
-	hd_370_courtier_effect = { WHO = lueyang_fu_040 COURT = lueyang_fu_020 }       # 苻重
-	hd_370_courtier_effect = { WHO = lueyang_fu_025 COURT = lueyang_fu_020 }       # 苻晖
-	hd_370_courtier_effect = { WHO = lueyang_fu_029 COURT = lueyang_fu_020 }       # 苻睿
-	hd_370_courtier_effect = { WHO = lueyang_fu_026 COURT = lueyang_fu_020 }       # 苻宏（太子）
-	hd_370_courtier_effect = { WHO = quan_yi_4 COURT = lueyang_fu_020 }            # 权翼
-	hd_370_courtier_effect = { WHO = wang_tong_2 COURT = lueyang_fu_020 }          # 王统
-	hd_370_courtier_effect = { WHO = lueyang_lv_002 COURT = lueyang_fu_020 }       # 吕光
-	hd_370_courtier_effect = { WHO = shaodang_yao_006 COURT = lueyang_fu_020 }     # 姚苌
-	# 随慕容垂奔秦的子侄
-	hd_370_courtier_effect = { WHO = changli_murong_041 COURT = changli_murong_038 } # 慕容宝
-	hd_370_courtier_effect = { WHO = changli_murong_040 COURT = changli_murong_038 } # 慕容农
-	hd_370_courtier_effect = { WHO = changli_murong_034 COURT = changli_murong_038 } # 慕容楷
-	hd_370_courtier_effect = { WHO = changli_murong_037 COURT = changli_murong_038 } # 慕容绍
-	hd_370_courtier_effect = { WHO = changli_murong_044 COURT = changli_murong_038 } # 慕容麟
-	# 邺：燕宗室与朝臣
-	hd_370_courtier_effect = { WHO = changli_murong_028 COURT = changli_murong_077 } # 慕容德
-	hd_370_courtier_effect = { WHO = changli_murong_072 COURT = changli_murong_077 } # 慕容臧（乐安王，领兵救洛阳）
-	hd_370_courtier_effect = { WHO = changli_murong_078 COURT = changli_murong_077 } # 慕容泓
-	hd_370_courtier_effect = { WHO = anding_huangfu_008 COURT = changli_murong_077 } # 皇甫真
-	# 建康与广陵
-	hd_370_courtier_effect = { WHO = taiyuan_wang_055 COURT = si_ma_yi_4 }         # 王坦之
-	hd_370_courtier_effect = { WHO = si_ma_yao COURT = si_ma_yu_2 }                # 司马曜随父
-	hd_370_courtier_effect = { WHO = xi_chao COURT = longkang_huan_017 }           # 郗超，桓温参军
-	hd_370_courtier_effect = { WHO = chenjun_yuan_jin COURT = chenjun_yuan_zhen }  # 袁瑾随父在寿春
 }
 
 # 储君：秦太子苻宏（357 年立）；袁真之子袁瑾

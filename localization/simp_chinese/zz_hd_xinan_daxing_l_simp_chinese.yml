@@ -1,0 +1,55 @@
+﻿l_simp_chinese:
+ # 西南风味第四期：南中大姓线（聘夷为曲、收其俊杰、大姓相争）与滇国贮贝器（2026-12-15）
+
+ # 聘夷为曲
+ hd_xinan_pinyi_buqu_decision:0 "聘夷为曲"
+ hd_xinan_pinyi_buqu_decision_desc:0 "南中的夷帅各拥部众，不服郡县，却贪金帛。若拿出钱帛，聘他们的部众做我家的部曲，夷人得了财货，日久便会亲附；我也多了一支熟悉山路的兵马。只是朝中未必乐见臣下私蓄部曲。"
+ hd_xinan_pinyi_buqu_decision_tooltip:0 "出金帛聘夷帅部众为家部曲，得一支可传给继承人的部曲"
+ hd_xinan_pinyi_buqu_decision_confirm:0 "出金帛聘之！"
+ hd_xinan_buqu_army:0 "夷汉部曲"
+ hd_xinan_buqu_native_counties:0 "你在南中直辖的南蛮、西南夷[county|E]"
+ hd_xinan_pinyi_buqu_once_tt:0 "你的[house|E]此后不能再聘夷为曲"
+ hd_xinan_buqu_county_modifier:0 "夷汉部曲"
+ hd_xinan_buqu_county_modifier_desc:0 "夷帅的部众受了金帛之聘，成了统治者的家部曲，族人也随之亲附。"
+ hd_xinan_buqu_liege_opinion:0 "私聘部曲"
+
+ # 3101 收其俊杰
+ hd_xinan.3101.t:0 "收其俊杰"
+ hd_xinan.3101.desc:0 "南征的军中送来一份名单。上面没有多谈战事，只列了几个南中人的名字，说他们在本地素有声望，夷人肯听他们的话，与其留在乡里，不如收为官属，替朝廷安抚南方。"
+ hd_xinan.3101.desc_both:0 "\n\n名单上头一个是[hd_xinan_shouqi_meng.GetFirstName]，南中诸部都推他为首；另一个是建宁的[hd_xinan_shouqi_cuan.GetFirstName]，爨氏在当地根深叶茂。授他们官职，南中人便知道朝廷不记旧怨；可朝中也有人说，夷人反复，不可轻信。"
+ hd_xinan.3101.desc_meng:0 "\n\n名单上头一个是[hd_xinan_shouqi_meng.GetFirstName]，南中诸部都推他为首。授他官职，南中人便知道朝廷不记旧怨；可朝中也有人说，夷人反复，不可轻信。"
+ hd_xinan.3101.desc_cuan:0 "\n\n名单上为首的是建宁的[hd_xinan_shouqi_cuan.GetFirstName]，爨氏在当地根深叶茂。授他官职，南中人便知道朝廷肯用本地人；可朝中也有人说，南人反复，不可轻信。"
+ hd_xinan.3101.a:0 "量才授官，以安南人。"
+ hd_xinan.3101.b:0 "南人反复，不可轻授。"
+ hd_xinan.3101.src:0 "事见《华阳国志·南中志》：诸葛亮收南中俊杰为官属，“习官至领军，琰辅汉将军，获御史中丞”"
+ hd_xinan_shouqi_nanzhong_counties:0 "你[realm|E]内南中七郡的所有[county|E]"
+ hd_xinan_shouqi_county_modifier:0 "俊杰入仕"
+ hd_xinan_shouqi_county_modifier_desc:0 "朝廷授南中俊杰官职，当地人心渐安。"
+ hd_xinan_shouqi_refused_county_modifier:0 "南人怀贰"
+ hd_xinan_shouqi_refused_county_modifier_desc:0 "朝廷不肯任用南中豪杰，当地人心不安，动辄思乱。"
+ hd_xinan_shouqi_yushi_modifier:0 "御史中丞"
+ hd_xinan_shouqi_yushi_modifier_desc:0 "该角色以南中豪帅入朝，拜御史中丞。"
+ hd_xinan_shouqi_lingjun_modifier:0 "领军"
+ hd_xinan_shouqi_lingjun_modifier_desc:0 "该角色出自南中大姓，官至领军。"
+
+ # 3201 大姓相争
+ hd_xinan.3201.t:0 "大姓相争"
+ hd_xinan.3201.desc:0 "[hd_xinan_daxing_a.GetTitledFirstName]与[hd_xinan_daxing_b.GetTitledFirstName]两家又闹起来了。起因不过是一片山田、几户夷人部曲的归属，两家却各自召集部众，在界上对峙了半个多月，往来的商旅都绕道而行。\n\n南中的大姓家家有兵有粮，夷帅也多半与他们结了亲。他们争得越凶，越要我出面说一句话；可这句话向着谁说，说到什么分寸，都得掂量。"
+ hd_xinan.3201.a:0 "两家各让一步，我为之和。"
+ hd_xinan.3201.b:0 "右[hd_xinan_daxing_a.GetFirstNameNoTooltip]，抑其仇家。"
+ hd_xinan.3201.c:0 "右[hd_xinan_daxing_b.GetFirstNameNoTooltip]，抑其仇家。"
+ hd_xinan.3201.d:0 "坐观其斗，以收其弊。"
+ hd_xinan.3201.e:0 "此事姑且搁下。"
+ hd_xinan.3201.src:0 "事见《华阳国志·南中志》：诸葛亮平南中，分其羸弱配焦、雍、娄、爨、孟、量、毛、李诸大姓为部曲，南人谓之“四姓五子”"
+ hd_xinan_daxing_party_counties:0 "其在宁州境内直辖的所有[county|E]"
+ hd_xinan_daxing_mediated_opinion:0 "调停之恩"
+ hd_xinan_daxing_reconciled_opinion:0 "释怨言和"
+ hd_xinan_daxing_favored_opinion:0 "刺史偏袒"
+ hd_xinan_daxing_slighted_opinion:0 "刺史薄待"
+ hd_xinan_daxing_feud_opinion:0 "大姓结仇"
+
+ # 滇国贮贝器
+ hd_xinan_zhubeiqi_name:0 "贮贝器"
+ hd_xinan_zhubeiqi_desc:0 "一只青铜铸的贮贝器，形如铜鼓，器盖上铸着一圈小人，有的织布，有的献祭，有的骑马。滇国的贵人用它收藏贝币，死后也带进墓中。"
+ hd_xinan_zhubeiqi_modifier:0 "滇王遗器"
+ hd_xinan_zhubeiqi_modifier_desc:0 "持有者藏着一件滇国旧器，南中人都说那是滇王家的东西。"

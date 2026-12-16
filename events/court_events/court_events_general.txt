@@ -126,23 +126,22 @@
 
 # Tutor reads a boring book to a ward
 court.0107 = {
-	type = court_event
+	type = character_event
 	title = court.0107.t
 	desc = court.0107.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:tutor
-		roles = {
-			scope:tutor = {
-				group = event_group
-				animation = anger
-			}
-			scope:unruly_child = {
-				group = event_group
-				animation = boredom
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:tutor
+		animation = anger
+	}
+	lower_left_portrait = {
+		character = scope:unruly_child
+		animation = boredom
 	}
 
 	cooldown = { years = 5 }
@@ -468,27 +467,26 @@ scripted_effect spawn_foreign_prince_effect = {
 
 # Foreign Prince comes to propose to an available daughter/son
 court.0108 = {
-	type = court_event
+	type = character_event
 	title = court.0108.t
 	desc = court.0108.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:sceptical_courtier
-		roles = {
-			scope:sceptical_courtier = {
-				group = event_group
-				animation = personality_cynical
-			}
-			scope:available_child = {
-				group = event_group
-				animation = love
-			}
-			scope:foreign_prince = {
-				group = event_group
-				animation = flirtation_left
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:sceptical_courtier
+		animation = personality_cynical
+	}
+	lower_left_portrait = {
+		character = scope:available_child
+		animation = love
+	}
+	lower_center_portrait = {
+		character = scope:foreign_prince
+		animation = flirtation_left
 	}
 
 	cooldown = { years = 50 }
@@ -734,23 +732,22 @@ court.0108 = {
 
 # Executioner knows medicine, wants to be a doctor
 court.0109 = {
-	type = court_event
+	type = character_event
 	title = court.0109.t
 	desc = court.0109.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:executioner
-		roles = {
-			scope:executioner = {
-				group = event_group
-				animation = personality_rational
-			}
-			scope:learned_courtier = {
-				group = event_group
-				animation = admiration
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:executioner
+		animation = personality_rational
+	}
+	lower_left_portrait = {
+		character = scope:learned_courtier
+		animation = admiration
 	}
 
 	cooldown = { years = 20 }
@@ -1035,23 +1032,24 @@ scripted_trigger enticingly_skulled_prisoner = {
 }
 
 court.0111 = {
-	type = court_event
+	type = character_event
 	title = court.0111.t
 	desc = court.0111.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:executioner
-		roles = {
-			scope:executioner = {
-				group = event_group
-				animation = scheme
-			}
-			scope:antiquarian = {
-				group = event_group
-				animation = anger
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:executioner }
+		character = scope:executioner
+		animation = scheme
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:antiquarian }
+		character = scope:antiquarian
+		animation = anger
 	}
 
 	cooldown = { years = 50 }
@@ -1298,19 +1296,18 @@ scripted_trigger valid_lady_in_waiting_like_character_trigger = {
 }
 
 court.0112 = {
-	type = court_event
+	type = character_event
 	title = court.0112.t
 	desc = court.0112.desc
 
 	theme = court
-	court_scene = {
-		button_position_character = scope:guilty_courtier
-		roles = {
-			scope:guilty_courtier = {
-				group = event_group
-				animation = fear
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:guilty_courtier
+		animation = fear
 	}
 
 	cooldown = { years = 20 }
@@ -1585,25 +1582,24 @@ scripted_trigger court_2201_valid_younger_heir_child_trigger = {
 }
 
 court.2201 = {
-	type = court_event
+	type = character_event
 	title = court.2201.t
 	desc = court.2201.desc
 	theme = court
 
 	cooldown = { years = 10 }
 
-	court_scene = {
-		button_position_character = scope:eldest_heir
-		roles = {
-			scope:eldest_heir = {
-				group = event_group
-				animation = anger
-			}
-			scope:younger_heir = {
-				group = event_group
-				animation = dismissal
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:eldest_heir
+		animation = anger
+	}
+	lower_left_portrait = {
+		character = scope:younger_heir
+		animation = dismissal
 	}
 
 	trigger = {
@@ -1895,21 +1891,20 @@ scripted_trigger court_2401_valid_scope_seller_trigger = {
 }
 
 court.2401 = {
-	type = court_event
+	type = character_event
 	title = court.2401.t
 	desc = court.2401.desc
 	theme = court
 
 	cooldown = { years = 15 }
 
-	court_scene = {
-		button_position_character = scope:seller
-		roles = {
-			scope:seller = {
-				group = event_group
-				animation = flirtation
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:seller
+		animation = flirtation
 	}
 
 	trigger = {
@@ -2219,6 +2214,7 @@ court.3011 = {
 		animation = happiness
 	}
 
+	cooldown = { years = 10 }
 	trigger = {
 		has_ep1_dlc_trigger = yes
 		NOT = { has_trait = blind }
@@ -2291,23 +2287,18 @@ court.3011 = {
 #
 ## Court position smooths things over with people
 court.3031 = {
-	type = court_event
+	type = character_event
 	title = court.3031.t
 	desc = court.3031.desc
 	theme = court
 	cooldown = { years = 15 }
-	court_scene = {
-		button_position_character = scope:liw
-		roles = {
-			scope:liw = {
-				group = event_group
-				animation = happiness
-			}
-			root = {
-				group = event_group
-				animation = personality_rational
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:liw
+		animation = happiness
 	}
 
 	weight_multiplier = {
@@ -2532,23 +2523,18 @@ court.3031 = {
 
 # Your parent of a different culture is caught feeling homesick
 court.3040 = {
-	type = court_event
+	type = character_event
 	title = court.3040.t
 	desc = court.3040.desc
 	theme = court
 	cooldown = { years = 20 }
-	court_scene = {
-		button_position_character = scope:homesick_parent
-		roles = {
-			scope:homesick_parent = {
-				group = event_group
-				animation = sadness
-			}
-			root = {
-				group = event_group
-				animation = personality_rational
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:homesick_parent
+		animation = sadness
 	}
 	lower_left_portrait = scope:jester
 
@@ -2971,19 +2957,19 @@ court.3040 = {
 
 # Court Cat
 court.3060 = {
-	type = court_event
+	type = character_event
 	title = court.3060.t
 	desc = court.3060.desc
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:cat_finder
-		roles = {
-			scope:cat_finder = {
-				group = event_group
-				animation = happiness
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		trigger = { exists = scope:cat_finder }
+		character = scope:cat_finder
+		animation = happiness
 	}
 
 	weight_multiplier = {
@@ -3206,7 +3192,7 @@ scripted_trigger valmiki_trigger = {
 }
 
 court.4750 = {
-	type = court_event
+	type = character_event
 	title = court.4750.t
 	desc = court.4750.desc
 	theme = court
@@ -3229,18 +3215,14 @@ court.4750 = {
 		}
 	}
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:poet
-		roles = {
-			scope:poet = {
-				group = event_group
-				animation = happiness
-			}
-			root = {
-				group = event_group
-				animation = personality_bold
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		trigger = { exists = scope:poet }
+		character = scope:poet
+		animation = happiness
 	}
 
 	weight_multiplier = {
@@ -4024,7 +4006,7 @@ court.4751 = {
 
 #A child is struggling to focus on ruling
 court.5030 = {
-	type = court_event
+	type = character_event
 	title = court.5030.t
 	desc = {
 		desc = court.5030.desc_opening
@@ -4039,14 +4021,13 @@ court.5030 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:child
-		roles = {
-			scope:child = {
-				group = event_group
-				animation = boredom
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:child
+		animation = boredom
 	}
 
 	trigger = {
@@ -4154,19 +4135,18 @@ scripted_trigger court_5055_child_painter_trigger = {
 
 #A young courtier is exploring their artistic side - encourage or dissuade?
 court.5055 = {
-	type = court_event
+	type = character_event
 	title = court.5055.t
 	desc = court.5055.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:painter
-		roles = {
-			scope:painter = {
-				group = event_group
-				animation = admiration
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:painter
+		animation = admiration
 	}
 	cooldown = { years = 25 }
 
@@ -4233,19 +4213,18 @@ scripted_trigger court_5060_knight_trigger = {
 
 #A knight has excelled during recent battles (injured or killed enemies) and you are expected to reward them
 court.5060 = {
-	type = court_event
+	type = character_event
 	title = court.5060.t
 	desc = court.5060.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:knight
-		roles = {
-			scope:knight = {
-				group = event_group
-				animation = personality_honorable
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:knight
+		animation = personality_honorable
 	}
 
 	trigger = {
@@ -4525,19 +4504,18 @@ court.5061 = {
 
 #Court tutor asks for more funds
 court.5070 = {
-	type = court_event
+	type = character_event
 	title = court.5070.t
 	desc = court.5070.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:court_tutor
-		roles = {
-			scope:court_tutor = {
-				group = event_group
-				animation = admiration
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:court_tutor
+		animation = admiration
 	}
 
 	trigger = {
@@ -4677,7 +4655,7 @@ scripted_trigger court_5075_neighbor_trigger = {
 }
 
 court.5075 = {
-	type = court_event
+	type = character_event
 	title = court.5075.t
 	desc = {
 		desc = court.5075.desc_opening
@@ -4697,18 +4675,18 @@ court.5075 = {
 		reference = courtyard
 	}
 
-	court_scene = {
-		button_position_character = scope:master_of_the_horse
-		roles = {
-			scope:neighbor = {
-				group = event_group
-				animation = admiration
-			}
-			scope:master_of_the_horse = {
-				group = event_group
-				animation = happiness
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		trigger = { exists = scope:master_of_the_horse }
+		character = scope:master_of_the_horse
+		animation = happiness
+	}
+	lower_left_portrait = {
+		character = scope:neighbor
+		animation = admiration
 	}
 
 	trigger = {
@@ -4952,7 +4930,7 @@ scripted_trigger court_6000_has_valid_secret_trigger = {
 # A book detailing the nefarious deeds of your predecessor and their court is being circulated at your court. #
 
 court.6000 = {
-	type = court_event
+	type = character_event
 	title = court.6000.t
 	desc = {
 		desc = court.6000.desc_opening
@@ -4971,18 +4949,13 @@ court.6000 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:courtier
-		roles = {
-			scope:courtier = {
-				group = event_group
-				animation = shame
-			}
-			root = {
-				group = event_group
-				animation = shock
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:courtier
+		animation = shame
 	}
 
 	trigger = {
@@ -5305,23 +5278,18 @@ scripted_trigger court_6010_valid_preacher_trigger = {
 # A guest of a different faith has been preaching their beliefs at court a bit too enthusiastically. #
 
 court.6010 = {
-	type = court_event
+	type = character_event
 	title = court.6010.t
 	desc = court.6010.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:preacher
-		roles = {
-			scope:preacher = {
-				group = event_group
-				animation = personality_zealous
-			}
-			root = {
-				group = event_group
-				animation = disapproval
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = personality_zealous
 	}
 
 	cooldown = { years = 20 }
@@ -5602,7 +5570,7 @@ court.6011 = {
 # A possessed courtier is scaring your more religion-oriented courtiers. #
 
 court.6020 = {
-	type = court_event
+	type = character_event
 	title = court.6020.t
 	desc = {
 		desc = court.6020.desc_opening
@@ -5629,22 +5597,23 @@ court.6020 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:possessed_char
-		roles = {
-			scope:possessed_char = {
-				group = event_group
-				animation = worry
-			}
-			scope:court_chaplain = {
-				group = event_group
-				animation = disgust
-			}
-			scope:court_physician = {
-				group = event_group
-				animation = disbelief
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:possessed_char
+		animation = worry
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:court_chaplain }
+		character = scope:court_chaplain
+		animation = disgust
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:court_physician }
+		character = scope:court_physician
+		animation = disbelief
 	}
 
 	trigger = {
@@ -5896,7 +5865,7 @@ scripted_trigger court_6050_valid_courtier_trigger = {
 # Some "compromising" literature is circulating at court #
 
 court.6050 = {
-	type = court_event
+	type = character_event
 	title = court.6050.t
 	desc = {
 		desc = court.6050.desc_opening
@@ -5950,23 +5919,19 @@ court.6050 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:courtier
-		roles = {
-			scope:courtier = {
-				group = event_group
-				animation = throne_room_writer
-			}
-			root = {
-				group = event_group
-				animation = shock
-			}
-			scope:court_chaplain = {
-				group = event_group
-				animation = disapproval
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = shock
 	}
+	right_portrait = {
+		character = scope:courtier
+		animation = throne_room_writer
+	}
+	lower_left_portrait = {
+		character = scope:court_chaplain
+		animation = disapproval
+	}
+	cooldown = { years = 10 }
 
 	trigger = {
 		has_court_event_flag = no
@@ -6172,7 +6137,7 @@ court.6050 = {
 # Your chaplain preaches against wine; your physician (and the court drunkard!) disagrees #
 
 court.6060 = {
-	type = court_event
+	type = character_event
 	title = court.6060.t
 	desc = {
 		desc = court.6060.desc_opening
@@ -6186,23 +6151,24 @@ court.6060 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:court_chaplain
-		roles = {
-			scope:court_chaplain = {
-				group = event_group
-				animation = disapproval
-			}
-			scope:courtier_drunkard = {
-				group = event_group
-				animation = rage
-			}
-			scope:court_physician = {
-				group = event_group
-				animation = anger
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = worry
 	}
+	right_portrait = {
+		character = scope:court_chaplain
+		animation = disapproval
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:courtier_drunkard }
+		character = scope:courtier_drunkard
+		animation = rage
+	}
+	lower_center_portrait = {
+		character = scope:court_physician
+		animation = anger
+	}
+	cooldown = { years = 10 }
 
 	trigger = {
 		is_adult = yes
@@ -6498,42 +6464,38 @@ court.6060 = {
 # Your courtiers are dissatisfied with you being completely illiterate. How do you react? #
 
 court.6070 = {
-	type = court_event
+	type = character_event
 	title = court.6070.t
 	desc = court.6070.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:tutor_6070
-		roles = {
-			scope:tutor_6070 = {
-				group = event_group
-				animation = personality_rational
-			}
-			root = {
-				group = event_group
-				triggered_animation = {
-					trigger = {
-						OR = {
-							has_trait = arrogant
-							has_trait = stubborn
-						}
-					}
-					animation = personality_bold
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = {
+				OR = {
+					has_trait = arrogant
+					has_trait = stubborn
 				}
-				triggered_animation = {
-					trigger = {
-						NOR = {
-							has_trait = arrogant
-							has_trait = stubborn
-						}
-					}
-					animation = shame
-				}
-				animation = shame
 			}
+			animation = personality_bold
 		}
+		triggered_animation = {
+			trigger = {
+				NOR = {
+					has_trait = arrogant
+					has_trait = stubborn
+				}
+			}
+			animation = shame
+		}
+		animation = shame
 	}
+	right_portrait = {
+		character = scope:tutor_6070
+		animation = personality_rational
+	}
+	cooldown = { years = 10 }
 
 	trigger = {
 		has_court_event_flag = no
@@ -6949,7 +6911,7 @@ scripted_trigger court_6080_valid_visitor_trigger = {
 }
 
 court.6080 = {
-	type = court_event
+	type = character_event
 	title = court.6080.t
 	desc = {
 		first_valid = {
@@ -6980,23 +6942,24 @@ court.6080 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:6080_visitor
-		roles = {
-			scope:6080_visitor = {
-				group = event_group
-				animation = personality_compassionate
-			}
-			scope:beneficiary_1 = {
-				group = event_group
-				animation = admiration
-			}
-			scope:beneficiary_2 = {
-				group = event_group
-				animation = admiration
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
 	}
+	right_portrait = {
+		character = scope:6080_visitor
+		animation = personality_compassionate
+	}
+	lower_left_portrait = {
+		character = scope:beneficiary_1
+		animation = admiration
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:beneficiary_2 }
+		character = scope:beneficiary_2
+		animation = admiration
+	}
+	cooldown = { years = 10 }
 
 	trigger = {
 		any_sub_realm_county = {
@@ -7270,7 +7233,7 @@ court.6080 = {
 # Your Court Poet is giving a lecture to your children on the finer arts of rhetoric and they aren't having any of it #
 
 court.6090 = {
-	type = court_event
+	type = character_event
 	title = court.6090.t
 	desc = {
 		desc = court.6090.desc
@@ -7299,23 +7262,25 @@ court.6090 = {
 	}
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:6090_poet
-		roles = {
-			scope:6090_poet = {
-				group = event_group
-				animation = beg
-			}
-			scope:6090_child_a = {
-				group = event_group
-				animation = dismissal
-			}
-			scope:6090_child_b = {
-				group = event_group
-				animation = dismissal
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
 	}
+	right_portrait = {
+		character = scope:6090_poet
+		animation = beg
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:6090_child_a }
+		character = scope:6090_child_a
+		animation = dismissal
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:6090_child_b }
+		character = scope:6090_child_b
+		animation = dismissal
+	}
+	cooldown = { years = 10 }
 
 	trigger = {
 		any_child = {
@@ -7636,23 +7601,18 @@ scripted_trigger court_7300_court_food_taster_trigger = {
 
 ## Food Taster QUITS
 court.7300 = {
-	type = court_event
+	type = character_event
 	title = court.7300.t
 	desc = court.7300.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:taster
-		roles = {
-			scope:taster = {
-				group = event_group
-				animation = disgust
-			}
-			root = {
-				group = event_group
-				animation = worry
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:taster
+		animation = disgust
 	}
 
 	cooldown = { years = 25 }
@@ -7773,23 +7733,22 @@ scripted_trigger active_child_trigger = {
 }
 
 court.7600 = {
-	type = court_event
+	type = character_event
 	title = court.7600.t
 	desc = court.7600.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:child
-		roles = {
-			scope:child = {
-				group = event_group
-				animation = ecstasy
-			}
-			scope:huntmaster = {
-				group = event_group
-				animation = happiness
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:child
+		animation = ecstasy
+	}
+	lower_left_portrait = {
+		character = scope:huntmaster
+		animation = happiness
 	}
 
 	cooldown = { years = 15 }
@@ -7951,18 +7910,17 @@ scripted_trigger pigeon_assistance_scheme_trigger = {
 }
 
 court.7700 = {
-	type = court_event
+	type = character_event
 	title = court.7700.t
 	desc = court.7700.desc
 	theme = court
-	court_scene = {
-		button_position_character = scope:spymaster
-		roles = {
-			scope:spymaster = {
-				group = event_group
-				animation = scheme
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:spymaster
+		animation = scheme
 	}
 	cooldown = { years = 25 }
 
@@ -8148,7 +8106,7 @@ scripted_effect court_8001_skill_effect = {
 }
 
 court.8001 = {
-	type = court_event
+	type = character_event
 	title = court.8001.t
 	desc = {
 		desc = court.8001.desc.intro
@@ -8189,22 +8147,17 @@ court.8001 = {
 	}
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:gardener
-		roles = {
-			root = {
-				group = event_group
-				animation = war_over_tie
-			}
-			scope:gardener = {
-				group = event_group
-				animation = rage
-			}
-			scope:child_1 = {
-				group = event_group
-				animation = shame
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = war_over_tie
+	}
+	right_portrait = {
+		character = scope:gardener
+		animation = rage
+	}
+	lower_left_portrait = {
+		character = scope:child_1
+		animation = shame
 	}
 
 	trigger = {
@@ -8524,7 +8477,7 @@ scripted_trigger court_8010_underequipped_trigger = {
 }
 
 court.8010 = {
-	type = court_event
+	type = character_event
 	title = court.8010.t
 	desc = {
 		desc = court.8010.desc.intro
@@ -8589,18 +8542,13 @@ court.8010 = {
 	}
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:underequipped
-		roles = {
-			scope:underequipped = {
-				group = event_group
-				animation = sadness
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:underequipped
+		animation = sadness
 	}
 
 	trigger = {
@@ -8951,23 +8899,22 @@ court.8010 = {
 #########################
 
 court.8020 = {
-	type = court_event
+	type = character_event
 	title = court.8020.t
 	desc = court.8020.desc
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:couture_spouse
-		roles = {
-			scope:couture_spouse = {
-				group = event_group
-				animation = anger
-			}
-			scope:couture_guest = {
-				group = event_group
-				animation = schadenfreude
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:couture_spouse
+		animation = anger
+	}
+	lower_left_portrait = {
+		character = scope:couture_guest
+		animation = schadenfreude
 	}
 
 	trigger = {
@@ -9124,7 +9071,7 @@ scripted_trigger court_8030_child_trigger = {
 }
 
 court.8030 = {
-	type = court_event
+	type = character_event
 	title = court.8030.t
 	desc = {
 		desc = court.8030.desc.intro
@@ -9139,22 +9086,22 @@ court.8030 = {
 	}
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:huntmaster
-		roles = {
-			scope:huntmaster = {
-				group = event_group
-				animation = happiness
-			}
-			scope:child_1 = {
-				group = event_group
-				animation = beg
-			}
-			scope:child_2 = {
-				group = event_group
-				animation = interested
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:huntmaster
+		animation = happiness
+	}
+	lower_left_portrait = {
+		character = scope:child_1
+		animation = beg
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:child_2 }
+		character = scope:child_2
+		animation = interested
 	}
 
 	trigger = {
@@ -9567,7 +9514,7 @@ scripted_effect court_8040_desc_effect = {
 }
 
 court.8040 = {
-	type = court_event
+	type = character_event
 	title = court.8040.t
 	desc = {
 		desc = court.8040.desc.intro
@@ -9616,22 +9563,24 @@ court.8040 = {
 	theme = court
 	override_background = { reference = throne_room }
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:courtier_3
-		roles = {
-			scope:courtier_1 = {
-				group = event_group
-				animation = personality_irrational
-			}
-			scope:courtier_2 = {
-				group = event_group
-				animation = personality_coward
-			}
-			scope:courtier_3 = {
-				group = event_group
-				animation = personality_dishonorable
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:courtier_3 }
+		character = scope:courtier_3
+		animation = personality_dishonorable
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:courtier_1 }
+		character = scope:courtier_1
+		animation = personality_irrational
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:courtier_2 }
+		character = scope:courtier_2
+		animation = personality_coward
 	}
 
 	trigger = {
@@ -10071,24 +10020,20 @@ scripted_trigger court_8050_secrets_trigger = {
 }
 
 court.8050 = {
-	type = court_event
+	type = character_event
 	title = court.8050.t
 	desc = court.8050.desc
 	theme = court
 	override_background = { reference = throne_room }
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:servant
-		roles = {
-			ROOT = {
-				group = event_group
-				animation = throne_room_conversation_4
-			}
-			scope:servant = {
-				group = event_group
-				animation = throne_room_conversation_1
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = throne_room_conversation_4
+	}
+	right_portrait = {
+		trigger = { exists = scope:servant }
+		character = scope:servant
+		animation = throne_room_conversation_1
 	}
 
 	trigger = {
@@ -10352,7 +10297,7 @@ scripted_trigger court_8090_barony_trigger = {
 }
 
 court.8090 = {
-	type = court_event
+	type = character_event
 	title = court.8090.t
 	desc = {
 		first_valid = {
@@ -10386,18 +10331,17 @@ court.8090 = {
 	}
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:architect
-		roles = {
-			scope:architect = {
-				group = event_group
-				animation = throne_room_chancellor
-			}
-			scope:steward = {
-				group = event_group
-				animation = throne_room_conversation_3
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:architect
+		animation = throne_room_chancellor
+	}
+	lower_left_portrait = {
+		character = scope:steward
+		animation = throne_room_conversation_3
 	}
 
 	trigger = {
@@ -10731,24 +10675,25 @@ court.8090 = {
 #########################
 
 court.8140 = {
-	type = court_event
+	type = character_event
 	title = court.8140.t
 	desc = court.8140.desc
 	theme = court
 	cooldown = { years = 10 }
 
-	court_scene = {
-		button_position_character = scope:vassal_1
-		roles = {
-			scope:vassal_1 = {
-				group = event_group
-				animation = throne_room_kneel_2
-			}
-			scope:vassal_2 = {
-				group = event_group
-				animation = throne_room_conversation_4
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		trigger = { exists = scope:vassal_1 }
+		character = scope:vassal_1
+		animation = throne_room_kneel_2
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:vassal_2 }
+		character = scope:vassal_2
+		animation = throne_room_conversation_4
 	}
 
 	trigger = {
@@ -11065,7 +11010,7 @@ scripted_trigger court_8150_vassal_trigger = {
 }
 
 court.8150 = {
-    type = court_event
+    type = character_event
     title = court.8150.t
     desc = {
     	desc = court.8150.desc.intro
@@ -11094,22 +11039,24 @@ court.8150 = {
     }
     theme = court
     cooldown = { years = 10 }
-    court_scene = {
-        button_position_character = scope:vassal_1
-        roles = {
-            scope:vassal_1 = {
-                group = event_group
-                animation = throne_room_conversation_1
-            }
-            scope:vassal_2 = {
-                group = event_group
-                animation = throne_room_conversation_2
-            }
-            scope:vassal_3 = {
-                group = event_group
-                animation = throne_room_conversation_3
-            }
-        }
+    left_portrait = {
+        character = root
+        animation = thinking
+    }
+    right_portrait = {
+        trigger = { exists = scope:vassal_1 }
+        character = scope:vassal_1
+        animation = throne_room_conversation_1
+    }
+    lower_left_portrait = {
+        trigger = { exists = scope:vassal_2 }
+        character = scope:vassal_2
+        animation = throne_room_conversation_2
+    }
+    lower_center_portrait = {
+        trigger = { exists = scope:vassal_3 }
+        character = scope:vassal_3
+        animation = throne_room_conversation_3
     }
 
     trigger = {
@@ -11490,25 +11437,24 @@ scripted_trigger court_8160_knight_trigger = {
 }
 
 court.8160 = {
-    type = court_event
+    type = character_event
     title = court.8160.t
     desc = {
     	desc = court.8160.desc.intro
     }
     theme = court
     cooldown = { years = 10 }
-    court_scene = {
-        button_position_character = scope:knight_1
-        roles = {
-            scope:knight_1 = {
-                group = event_group
-                animation = rage
-            }
-            scope:knight_2 = {
-                group = event_group
-                animation = anger
-            }
-        }
+    left_portrait = {
+        character = root
+        animation = worry
+    }
+    right_portrait = {
+        character = scope:knight_1
+        animation = rage
+    }
+    lower_left_portrait = {
+        character = scope:knight_2
+        animation = anger
     }
 
     trigger = {
@@ -11943,7 +11889,7 @@ scripted_effect court_8170_torture_etc_setup_effect = {
 }
 
 court.8170 = {
-	type = court_event
+	type = character_event
 	title = court.8170.t
 	desc = {
    	 	first_valid = {
@@ -12004,14 +11950,14 @@ court.8170 = {
 	}
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:criminal
-		roles = {
-			scope:criminal = {
-				group = event_group
-				animation = shame
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:criminal }
+		character = scope:criminal
+		animation = shame
 	}
 
 	trigger = {
@@ -12258,19 +12204,18 @@ scripted_trigger court_8180_relation_trigger = {
 }
 
 court.8180 = {
-	type = court_event
+	type = character_event
 	title = court.8180.t
 	desc = court.8180.desc.intro
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:criminal
-		roles = {
-			scope:criminal = {
-				group = event_group
-				animation = worry
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:criminal
+		animation = worry
 	}
 
 	trigger = {
@@ -12434,23 +12379,22 @@ scripted_trigger suitably_flirty_knight = {
 
 # A Knight's Declaration
 court.9000 = {
-	type = court_event
+	type = character_event
 	title = court.9000.t
 	desc = court.9000.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:flirty_knight
-		roles = {
-			scope:flirty_knight = {
-				group = event_group
-				animation = flirtation_left
-			}
-			scope:flirty_spouse = {
-				group = event_group
-				animation = flirtation
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:flirty_knight
+		animation = flirtation_left
+	}
+	lower_left_portrait = {
+		character = scope:flirty_spouse
+		animation = flirtation
 	}
 
 	cooldown = {
@@ -12643,23 +12587,22 @@ court.9000 = {
 
 # A Knight's Dedication
 court.9001 = {
-	type = court_event
+	type = character_event
 	title = court.9001.t
 	desc = court.9001.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:flirty_knight
-		roles = {
-			scope:flirty_knight = {
-				group = event_group
-				animation = flirtation_left
-			}
-			scope:flirty_spouse = {
-				group = event_group
-				animation = flirtation
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:flirty_knight
+		animation = flirtation_left
+	}
+	lower_left_portrait = {
+		character = scope:flirty_spouse
+		animation = flirtation
 	}
 
 	cooldown = {
@@ -13131,27 +13074,26 @@ court.9005 = {
 
 # Your courtiers love your expensive food!
 court.9100 = {
-	type = court_event
+	type = character_event
 	title = court.9100.t
 	desc = court.9100.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:food_lover_1
-		roles = {
-			scope:food_lover_1 = {
-				group = event_group
-				animation = ecstasy
-			}
-			scope:food_lover_2 = {
-				group = event_group
-				animation = admiration
-			}
-			scope:food_lover_3 = {
-				group = event_group
-				animation = personality_greedy
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:food_lover_1
+		animation = ecstasy
+	}
+	lower_left_portrait = {
+		character = scope:food_lover_2
+		animation = admiration
+	}
+	lower_center_portrait = {
+		character = scope:food_lover_3
+		animation = personality_greedy
 	}
 
 	cooldown = {
@@ -13397,23 +13339,22 @@ court.9100 = {
 
 # Someone eats all of the food!
 court.9300 = {
-	type = court_event
+	type = character_event
 	title = court.9300.t
 	desc = court.9300.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:worried_courtier
-		roles = {
-			scope:worried_courtier = {
-				group = event_group
-				animation = fear
-			}
-			scope:overindulger_target = {
-				group = event_group
-				animation = admiration
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:worried_courtier
+		animation = fear
+	}
+	lower_left_portrait = {
+		character = scope:overindulger_target
+		animation = admiration
 	}
 
 	cooldown = {
@@ -13706,23 +13647,22 @@ scripted_trigger court_9400_courtier_trigger = {
 
 # Court Jester pie event, loosely based on Jeffrey Hudson
 court.9400 = {
-	type = court_event
+	type = character_event
 	title = court.9400.t
 	desc = court.9400.desc
 	theme = court
 
-	court_scene = {
-		button_position_character = scope:pie_presenting_courtier
-		roles = {
-			scope:pie_presenting_courtier = {
-				group = event_group
-				animation = ecstasy
-			}
-			scope:court_jester = {
-				group = event_group
-				animation = happiness
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:pie_presenting_courtier
+		animation = ecstasy
+	}
+	lower_left_portrait = {
+		character = scope:court_jester
+		animation = happiness
 	}
 
 	cooldown = {
@@ -14090,7 +14030,7 @@ scripted_trigger has_a_good_language_trigger = {
 
 # Someone offers to teach your child a language
 court.9500 = {
-	type = court_event
+	type = character_event
 	title = court.9500.t
 	desc = court.9500.desc
 	theme = court
@@ -14099,20 +14039,13 @@ court.9500 = {
 		years = 10
 	}
 
-	court_scene = {
-		button_position_character = scope:child_to_learn_language
-		roles = {
-			scope:child_to_learn_language = {
-				group = event_group
-				animation = dismissal
-			}
-		}
-		roles = {
-			scope:teacher_target = {
-				group = event_group
-				animation = personality_rational
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:child_to_learn_language
+		animation = dismissal
 	}
 
 	trigger = {

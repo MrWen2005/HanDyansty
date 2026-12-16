@@ -4264,6 +4264,8 @@ zhu_ge_liang = {
 	197.7.1 = {
 		add_spouse = huang_yue_ying
 	}
+	218.1.1 = { dynasty_house = hd218_house_zhuge_liang }	# 218 开局分家（原 hd218_cadet_houses_effect 搬入）
+	218.1.2 = { dynasty_house = langya_zhuge }	# 分家只在 218 开局，次日恢复，其余开局照旧
 	234.7.1 = {
 		death = yes
 	}
@@ -4587,6 +4589,9 @@ zhu_ge_zhan={
 		birth=yes
 	}
 	243.1.1 = { add_spouse = 1800067 }
+	253.3.1 = { employer = liu_chan }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
+	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	263.12.1={
 		death=yes #遂战，大败，临陈死，时年三十七
 	}
@@ -4616,6 +4621,7 @@ zhu_ge_shang={
 	246.7.1={
 		birth=yes
 	}
+	263.9.20 = { employer = liu_chan }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
 	263.12.1={
 		death=yes
 	}
@@ -4890,6 +4896,7 @@ hd_nbc_zhuge_changmin = {#诸葛长民
 	culture = xuzhou
 	rite = jingxue
 	360.1.1 = { birth = yes }
+	404.3.24 = { employer = suiyuli_liu_013 }	# 404 开局入刘裕宫廷（原 hd_nbc404_court_effect 搬入）
 	413.2.1 = { death = yes }
 }
 
@@ -5250,6 +5257,7 @@ chen_qiu={
 	118.7.1={
 		birth=yes
 	}
+	160.1.26 = { employer = liu_zhi }	# 原 hd_160_courtier_effect 开局入廷，搬入 history
 	179.7.1={
 		death=yes
 	}
@@ -5478,7 +5486,7 @@ xu_ning = {#徐宁 江州刺史
 	name = "Ning_5BE7"
 	trait = historical_character
 	culture="xuzhou"
-	rite = dhyana
+	rite = mahayana
 	#birth and death dates unknown
 	299.1.1 = { birth = yes }
 	351.1.1 = { death = yes }
@@ -5492,7 +5500,7 @@ xu_zuo_zhi = { #徐祚之
 	name = "hd_name_xu_zuo_zhi"
 	trait = historical_character
 	culture="xuzhou"
-	rite = dhyana
+	rite = mahayana
 	father = xu_ning
 	#birth and death dates unknown
 	332.1.1 = { birth = yes }

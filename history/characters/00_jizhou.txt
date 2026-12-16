@@ -10,6 +10,7 @@ cui_yin = { #崔骃，字亭伯
 	culture = jizhou
 	rite = jingxue
 	47.1.1 = { birth = yes }
+	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
 	92.1.1 = {
 		death = yes
 	}
@@ -2043,7 +2044,7 @@ zhang_jiao={
 	dynasty_house="house_111010024005013"
 	father="zhang_tong"
 	culture="jizhou"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="20"
 	martial="8"
 	stewardship="16"
@@ -2072,7 +2073,7 @@ zhang_liang={
 	dynasty_house="house_111010024005013"
 	father="zhang_tong"
 	culture="jizhou"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="16"
 	martial="16"
 	stewardship="10"
@@ -2101,7 +2102,7 @@ zhang_bao={
 	dynasty_house="house_111010024005013"
 	father="zhang_tong"
 	culture="jizhou"
-	rite="taipingdao"
+	rite=jingxue
 	diplomacy="16"
 	martial="17"
 	stewardship="13"
@@ -2155,7 +2156,7 @@ zhang_tong={
 	trait = historical_character
 	dynasty_house="house_111010024005013"
 	culture="jizhou"
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="5"
 	martial="7"
 	stewardship="9"
@@ -2235,7 +2236,7 @@ zuo_xiao={
 	dynasty_house="house_111010185001013"
 	father="zuo_guang"
 	culture = jizhou
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="4"
 	martial="8"
 	stewardship="4"
@@ -2248,6 +2249,7 @@ zuo_xiao={
 	151.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}
@@ -2260,7 +2262,7 @@ zuo_zi_zhang_ba={
 	dynasty_house="house_111010185001013"
 	father="zuo_xuan"
 	culture = jizhou
-	rite="zhengyi"
+	rite=jingxue
 	diplomacy="6"
 	martial="7"
 	stewardship="7"
@@ -2273,6 +2275,7 @@ zuo_zi_zhang_ba={
 	154.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	193.7.1={
 		death=yes
 	}

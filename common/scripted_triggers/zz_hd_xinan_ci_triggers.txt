@@ -1,0 +1,12 @@
+﻿# 西南风味第四期：祠祀两处（2026-12-15）。神的判定写在 zz_hd_nanfeng_ci_triggers.txt（hd_nanfeng_ci_god_duzhu / heishui_trigger），这里只放杜主的“农耕县”。
+
+# Scope：县。农耕县：县首府所在地块的地形是农田、平原或泛滥平原
+hd_xinan_ci_farm_county_trigger = {
+	title_province ?= {
+		OR = {
+			terrain = farmlands
+			terrain = plains
+			terrain = floodplains
+		}
+	}
+}

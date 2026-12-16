@@ -55,7 +55,7 @@
   - 飞地 1 县：山阳1（防东）
 - **hd_160_cishi_qingzhou**（k_uuii_qingzhou（青州），3 县，3 块）主块 1 县
   - 飞地 1 县：齐1（广饶）
-  - 飞地 1 县：齐1（昌）
+  - 飞地 1 县：齐1（昌城）
 - **hd_160_cishi_xuzhou**（k_uuii_xuzhou（徐州），2 县，2 块）主块 1 县
   - 飞地 1 县：东海1（赣榆）
 
@@ -66,10 +66,17 @@
 - 22.11.13：0 处差异
 - 89.1.30：0 处差异
 - 184.1.1：0 处差异
-- 190.1.1：0 处差异
-- 218.1.1：0 处差异
-- 253.3.1：0 处差异
-- 263.9.20：0 处差异
+- 190.1.1：4 处差异
+  - c_hd_nf_famous_h_uuii_book_house_d8c5b5c5ec35（沛国夏侯氏） 前 ('xia_hou_shang', 'h_china', 'celestial_government') → 后 None
+  - c_uuii_p_2442（索城） 前 ('wj_184_county_c_uuii_p_2442', 'h_china', 'celestial_government') → 后 ('wj_184_county_c_uuii_p_2442', 'd_rongyang', 'celestial_government')
+  - c_uuii_p_757（成皋） 前 ('wj_184_county_c_uuii_p_757', 'h_china', 'celestial_government') → 后 ('wj_184_county_c_uuii_p_757', 'd_rongyang', 'celestial_government')
+  - c_uuii_p_761（荥阳） 前 ('ren_jun', 'h_china', 'celestial_government') → 后 ('ren_jun', 'd_rongyang', 'celestial_government')
+- 218.1.1：1 处差异
+  - c_hd_nf_famous_h_uuii_book_house_d8c5b5c5ec35（沛国夏侯氏） 前 ('xia_hou_shang', 'k_uuii_jizhou', 'celestial_government') → 后 None
+- 253.3.1：1 处差异
+  - c_hd_nf_famous_h_uuii_book_house_d8c5b5c5ec35（沛国夏侯氏） 前 ('xia_hou_mao', 'h_china', 'celestial_government') → 后 None
+- 263.9.20：1 处差异
+  - c_hd_nf_famous_h_uuii_book_house_d8c5b5c5ec35（沛国夏侯氏） 前 ('xia_hou_he', 'h_china', 'celestial_government') → 后 None
 - 304.11.20：0 处差异
 - 346.12.10：0 处差异
 - 370.2.13：0 处差异
@@ -80,7 +87,7 @@
 - 580.6.23：0 处差异
 - 617.6.23：0 处差异
 
-合计 0 处。
+合计 7 处。
 
 ## 五、顶层势力与县数
 

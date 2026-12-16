@@ -1,0 +1,93 @@
+﻿# 有志冒险者（hd_youzhi）效果。钩子见 common/on_action/zz_hd_youzhi_on_actions.txt。
+
+# 选 1 人（名额未满时）。无作用域。
+hd_youzhi_pick_effect = {
+	if = {
+		limit = {
+			NOT = {
+				any_independent_ruler = {
+					count >= hd_youzhi_cap_value
+					hd_youzhi_active_trigger = yes
+				}
+			}
+		}
+		ordered_independent_ruler = {
+			limit = { hd_youzhi_candidate_trigger = yes }
+			order_by = hd_youzhi_pick_score_value
+			hd_youzhi_grant_effect = yes
+		}
+	}
+}
+
+# 选中后：加标记，按威望等级送一支轻步兵事件兵。THIS = 被选中的冒险者（ROOT 不是此人）。
+hd_youzhi_grant_effect = {
+	add_character_flag = { flag = hd_youzhi years = 10 }	# 到期即让出名额
+	add_character_flag = hd_youzhi_used	# 永久：每人只选一次
+	if = {
+		limit = { exists = location }
+		location = { save_scope_as = hd_youzhi_loc }
+		save_temporary_scope_value_as = {
+			name = hd_youzhi_men
+			value = hd_youzhi_army_men_value
+		}
+		spawn_army = {
+			name = hd_youzhi_army_name
+			men_at_arms = {
+				type = light_footmen
+				men = { value = scope:hd_youzhi_men }
+			}
+			location = scope:hd_youzhi_loc
+			inheritable = yes
+			uses_supply = yes
+		}
+		debug_log = "hd_youzhi: picked, army spawned"
+	}
+	else = {
+		debug_log = "hd_youzhi: picked, no location, army skipped"
+	}
+	debug_log_scopes = yes
+}
+
+# 钩子调用。ROOT = 角色。同一时刻多个钩子只排一次。
+hd_youzhi_queue_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = hd_youzhi_pending } }
+		add_character_flag = { flag = hd_youzhi_pending days = 4 }
+		trigger_event = { on_action = hd_youzhi_land days = 2 }
+		debug_log = "hd_youzhi: landing queued"
+		debug_log_scopes = yes
+	}
+}
+
+# 落地结算。ROOT = 原有志冒险者（仍带 hd_youzhi）。
+hd_youzhi_land_effect = {
+	if = {
+		limit = {
+			is_landed = yes
+			is_independent_ruler = yes
+			is_ai = yes
+		}
+		if = {
+			limit = { NOT = { owns_story_of_type = story_conqueror } }
+			create_story = story_conqueror	# on_setup 按游戏规则给征服者特质并计数
+		}
+		add_treasury_or_gold = 300
+		add_character_modifier = {
+			modifier = hd_youzhi_foothold_modifier
+			years = 5
+		}
+		remove_character_flag = hd_youzhi
+		debug_log = "hd_youzhi: landed independent, conqueror granted"
+		debug_log_scopes = yes
+	}
+	else_if = {
+		limit = { is_landed = yes }
+		remove_character_flag = hd_youzhi	# 落地但不独立（如向资助者称臣）：只移除标记
+		debug_log = "hd_youzhi: landed but not independent, flag removed"
+		debug_log_scopes = yes
+	}
+	else = {
+		debug_log = "hd_youzhi: queued but not landed, kept flag"	# 仍是冒险者，保留名额
+		debug_log_scopes = yes
+	}
+}

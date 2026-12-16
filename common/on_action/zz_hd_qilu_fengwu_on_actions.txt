@@ -1,0 +1,38 @@
+﻿# 齐鲁风味：风物事件池（2026-12-15）
+# 各地风物共用低频入口下的无空项池，见 common/on_action/zz_hd_fengwu_shared_on_actions.txt：
+#   …… → hd_zhongyuan_fengwu_pool → hd_lianghuai_fengwu_pool → 本池 → hd_fengwu_repeat
+# 本池是整条链的最后一环，fallback 必须是 hd_fengwu_repeat，否则“当地都见过才重复”的回合不会发生
+# 都是分区事件，权重一律 200；本池不另设 trigger、不另掷骰
+
+hd_qilu_fengwu_pool = {
+	random_events = {
+		200 = hd_qilu.1001 # 临淄齐地·举袂成幕
+		200 = hd_qilu.1002 # 临淄齐地·长女巫儿
+		200 = hd_qilu.1003 # 临淄齐地·盗牛遗布
+		200 = hd_qilu.1004 # 临淄齐地·市中卖饼
+		200 = hd_qilu.1005 # 临淄齐地·蓼莪废篇
+		200 = hd_qilu.1006 # 临淄齐地·同上营丘
+		200 = hd_qilu.1007 # 临淄齐地·麹王之祝
+		200 = hd_qilu.1011 # 东莱海滨·成山迎日
+		200 = hd_qilu.1012 # 东莱海滨·水下宫阙
+		200 = hd_qilu.1013 # 东莱海滨·朴鲁之民
+		200 = hd_qilu.1021 # 琅琊东海·东海孝妇
+		200 = hd_qilu.1022 # 琅琊东海·吕母醇酒
+		200 = hd_qilu.1023 # 琅琊东海·台上神渊
+		200 = hd_qilu.1024 # 琅琊东海·丹柰夜守
+		200 = hd_qilu.1025 # 琅琊东海·沭水之堨
+		200 = hd_qilu.1031 # 洙泗鲁地·洙泗相让
+		200 = hd_qilu.1032 # 洙泗鲁地·鸡黍之约
+		200 = hd_qilu.1033 # 洙泗鲁地·暮夜怀金
+		200 = hd_qilu.1034 # 洙泗鲁地·海鸟止郊
+		200 = hd_qilu.1035 # 洙泗鲁地·石床失窃
+		200 = hd_qilu.1036 # 洙泗鲁地·圣裔好博
+		200 = hd_qilu.1041 # 泰山济北·泰山府君
+		200 = hd_qilu.1042 # 泰山济北·谷城黄石
+		200 = hd_qilu.1043 # 泰山济北·祝阿蒸脍
+		200 = hd_qilu.1044 # 泰山济北·朗公谷寺
+		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
+		200 = hd_hanfl.2011 # 琅琊与齐国·海上方士
+	}
+	fallback = hd_fengwu_repeat
+}

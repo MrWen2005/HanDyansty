@@ -1,17 +1,6 @@
 ﻿# 佛教东传（hd_fo，2026-10-25）：触发器。设计见 docs/佛教东传_设计草案.md。
 
-# 角色或县：信的是当前日期还没开放的宗派（第 46 项）。开放年份与 history/faiths/00_buddhism.txt 一致；
-# 律、华严、唯识要到 617 以后才由事件开放，开局一律算未开放。
-hd_fo_has_closed_sect_trigger = {
-	OR = {
-		rite = rite:vinaya
-		rite = rite:avatamsaka
-		rite = rite:yogacara
-		AND = { rite = rite:sukhavati current_date < 402.1.1 }
-		AND = { rite = rite:dhyana current_date < 527.1.1 }
-		AND = { rite = rite:pundarika current_date < 575.1.1 }
-	}
-}
+# 第 46 项开局部分（开局在世、信当时还没开放的宗派者改大乘）已于 2026-12-15 写进 history，原 hd_fo_has_closed_sect_trigger 随之删除。
 
 # 角色：信的是此刻还没开放的宗派（第 46 项扩展到开局后按年出场的人，2026-10-25）。
 # 开局晚于史实开宗年份的，宗派开局即由 history 开放；否则要等开宗事件设下 hd_fo_open_<rite>。

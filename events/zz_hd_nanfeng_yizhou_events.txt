@@ -1,0 +1,28 @@
+﻿# 南方风味第四期：夷洲引子（2026-12-15）
+# 入口：yearly_playable_pulse 子 on_action hd_nanfeng_yizhou_yearly（只给玩家，一生一次）
+# 为“探索夷州”决议铺垫，不改该决议本身
+namespace = hd_nanfeng
+
+# 海外有洲
+hd_nanfeng.4201 = {
+	type = character_event
+	title = hd_nanfeng.4201.t
+	desc = hd_nanfeng.4201.desc
+	theme = travel_sea
+	override_background = { reference = tgp_village_sea }
+	left_portrait = { character = root animation = thinking }
+	trigger = { hd_nanfeng_yizhou_hint_trigger = yes }
+	immediate = { add_character_flag = hd_nanfeng_yizhou_heard }
+
+	option = {
+		name = hd_nanfeng.4201.a
+		trigger = { short_term_gold >= minor_gold_value }
+		remove_short_term_gold = minor_gold_value
+		add_prestige = minor_prestige_gain
+		custom_tooltip = hd_nanfeng.4201.src
+	}
+	option = {
+		name = hd_nanfeng.4201.b
+		add_stress = minor_stress_loss
+	}
+}

@@ -100,27 +100,22 @@ scripted_trigger court_8190_employed_booner_patient_trigger = {
 }
 
 court.8190 = {
-	type = court_event
+	type = character_event
 	title = court.8190.t
 	desc = court.8190.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = physician
-			}
-			root = {
-				group = event_group
-				triggered_animation = {
-					trigger = { is_healthy = no }
-					animation = sick
-				}
-				animation = idle
-			}
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { is_healthy = no }
+			animation = sick
 		}
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = physician
 	}
 
 	trigger = {
@@ -414,31 +409,26 @@ scripted_effect court_8191_portrait_effect = {
 }
 
 court.8191 = {
-	type = court_event
+	type = character_event
 	title = court.8191.t
 	desc = court.8191.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				triggered_animation = {
-					trigger = { exists = scope:baby }
-					animation = newborn
-				}
-				animation = happy_teacher
-			}
-			scope:portrait = {
-				group = event_group
-				animation = reading
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		triggered_animation = {
+			trigger = { exists = scope:baby }
+			animation = newborn
 		}
+		animation = happy_teacher
+	}
+	lower_left_portrait = {
+		character = scope:portrait
+		animation = reading
 	}
 
 	trigger = {
@@ -754,23 +744,18 @@ court.8191 = {
 # Seneschal
 
 court.8192 = {
-	type = court_event
+	type = character_event
 	title = court.8192.t
 	desc = court.8192.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = writing
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = writing
 	}
 
 	trigger = {
@@ -922,27 +907,22 @@ scripted_effect court_8193_employed_booner_reward_effect = {
 }
 
 court.8193 = {
-	type = court_event
+	type = character_event
 	title = court.8193.t
 	desc = court.8193.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				triggered_animation = {
-					trigger = { exists = scope:baby }
-					animation = newborn
-				}
-				animation = personality_compassionate
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		triggered_animation = {
+			trigger = { exists = scope:baby }
+			animation = newborn
 		}
+		animation = personality_compassionate
 	}
 
 	trigger = {
@@ -1291,23 +1271,18 @@ court.8193 = {
 # High Almoner
 
 court.8194 = {
-	type = court_event
+	type = character_event
 	title = court.8194.t
 	desc = court.8194.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = steward
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = steward
 	}
 
 	trigger = {
@@ -1450,27 +1425,22 @@ scripted_effect court_8195_employed_booner_reward_effect = {
 }
 
 court.8195 = {
-	type = court_event
+	type = character_event
 	title = court.8195.t
 	desc = court.8195.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = marshal_wooden_sword
-			}
-			scope:portrait = {
-				group = event_group
-				animation = throne_room_wooden_sword
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = marshal_wooden_sword
+	}
+	lower_left_portrait = {
+		character = scope:portrait
+		animation = marshal_wooden_sword
 	}
 
 	trigger = {
@@ -1820,23 +1790,18 @@ court.8195 = {
 # Horse Master
 
 court.8196 = {
-	type = court_event
+	type = character_event
 	title = court.8196.t
 	desc = court.8196.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = inspect_weapon
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = inspect_weapon
 	}
 
 	trigger = {
@@ -1940,23 +1905,18 @@ court.8196 = {
 # Caravan Master
 
 court.8197 = {
-	type = court_event
+	type = character_event
 	title = court.8197.t
 	desc = court.8197.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = writing
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = writing
 	}
 
 	trigger = {
@@ -2274,23 +2234,18 @@ scripted_effect court_8198_employed_booner_weak_effect = {
 }
 
 court.8198 = {
-	type = court_event
+	type = character_event
 	title = court.8198.t
 	desc = court.8198.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = thinking
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = thinking
 	}
 
 	trigger = {
@@ -2542,23 +2497,18 @@ court.8198 = {
 # Hunt Master
 
 court.8199 = {
-	type = court_event
+	type = character_event
 	title = court.8199.t
 	desc = court.8199.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = hunting_knife_start
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = hunting_knife_start
 	}
 
 	trigger = {
@@ -2663,23 +2613,18 @@ court.8199 = {
 # Royal Architect
 
 court.8200 = {
-	type = court_event
+	type = character_event
 	title = court.8200.t
 	desc = court.8200.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = writing
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = writing
 	}
 
 	trigger = {
@@ -2783,23 +2728,18 @@ court.8200 = {
 # Cupbearer
 
 court.8201 = {
-	type = court_event
+	type = character_event
 	title = court.8201.t
 	desc = court.8201.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = thinking
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = thinking
 	}
 
 	trigger = {
@@ -2903,23 +2843,18 @@ court.8201 = {
 # Lady-in-Waiting
 
 court.8203 = {
-	type = court_event
+	type = character_event
 	title = court.8203.t
 	desc = court.8203.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = admiration
-			}
-			root = {
-				group = event_group
-				animation = scheme
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = admiration
 	}
 
 	trigger = {
@@ -3027,23 +2962,18 @@ court.8203 = {
 # Food Taster
 
 court.8204 = {
-	type = court_event
+	type = character_event
 	title = court.8204.t
 	desc = court.8204.desc
 	theme = court
 	cooldown = { years = 25 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = thinking
-			}
-			root = {
-				group = event_group
-				animation = idle
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = idle
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = thinking
 	}
 
 	trigger = {
@@ -3366,7 +3296,7 @@ scripted_effect court_8301_fire_effect = {
 }
 
 court.8301 = {
-	type = court_event
+	type = character_event
 	title = court.8301.t
 	desc = {
 		desc = court.8301.intro
@@ -3375,22 +3305,18 @@ court.8301 = {
 	}
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = anger
-			}
-			scope:detractor = {
-				group = event_group
-				animation = dismissal
-			}
-			root = {
-				group = event_group
-				animation = happiness
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = anger
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:detractor }
+		character = scope:detractor
+		animation = dismissal
 	}
 
 	trigger = {
@@ -3570,23 +3496,18 @@ court.8301 = {
 # Bad Holder Improves
 
 court.8311 = {
-	type = court_event
+	type = character_event
 	title = court.8311.t
 	desc = court.8311.desc
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = thinking
-			}
-			root = {
-				group = event_group
-				animation = happiness
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = thinking
 	}
 
 	trigger = {
@@ -3720,23 +3641,18 @@ court.8311 = {
 # Holder Wants Raise
 
 court.8321 = {
-	type = court_event
+	type = character_event
 	title = court.8321.t
 	desc = court.8321.desc
 	theme = court
 	cooldown = { years = 10 }
-	court_scene = {
-		button_position_character = scope:position_holder
-		roles = {
-			scope:position_holder = {
-				group = event_group
-				animation = debating
-			}
-			root = {
-				group = event_group
-				animation = thinking
-			}
-		}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:position_holder
+		animation = debating
 	}
 
 	trigger = {

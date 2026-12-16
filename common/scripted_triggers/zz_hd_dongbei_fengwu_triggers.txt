@@ -1,0 +1,80 @@
+﻿# 东北风味第二期：风物事件条件（2026-12-15）
+# 八区按首府所在法理郡判断，沿用 hd_hanfl_capital_in_duchy_trigger；与南方、西南各小区不重叠
+
+# Scope：角色。首府在幽燕
+hd_dongbei_fw_youyan_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_zhuojun } # 涿郡
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_guangyang } # 广阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuyang } # 渔阳
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_youbeiping } # 右北平
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_shanggu } # 上谷
+	}
+}
+
+# Scope：角色。首府在辽西
+hd_dongbei_fw_liaoxi_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_liaoxi } # 辽西
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_changli } # 昌黎
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_dongwuhuan } # 东乌桓（柳城一带）
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_yuwen } # 宇文
+	}
+}
+
+# Scope：角色。首府在辽东
+hd_dongbei_fw_liaodong_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_liaodong } # 辽东
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_xuantu } # 玄菟
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_daifangjun } # 辽东半岛（键名带方，实为辽东）
+	}
+}
+
+# Scope：角色。首府在乐浪
+hd_dongbei_fw_lelang_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_lelang } # 乐浪
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_daifang } # 带方
+	}
+}
+
+# Scope：角色。首府在松辽平原
+hd_dongbei_fw_songliao_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_BAL_buyeo } # 夫余
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_fuyu } # 扶余
+	}
+}
+
+# Scope：角色。首府在长白山
+hd_dongbei_fw_changbai_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_gaojuli } # 高句丽
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_woju_fuyu } # 沃沮
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_huimo } # 濊貊
+	}
+}
+
+# Scope：角色。首府在东北北部
+hd_dongbei_fw_dongbeibu_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_BAL_cheolli } # 铁利
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_BAL_yeojintang } # 女真
+	}
+}
+
+# Scope：角色。首府在西辽河
+hd_dongbei_fw_xiliaohe_trigger = {
+	OR = {
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_LIAO_shangjing } # 上京
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_LIAO_linhuang } # 临潢
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_sagu } # 萨固
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_SW_qingxingan } # 庆兴安
+	}
+}
+
+# 龙城已营建（直接看白庚县的建筑，不另记标记）
+hd_dongbei_longcheng_built_trigger = {
+	title:c_uuii_p_3484.title_province = { has_building_or_higher = hd_longcheng_city_01_lv1 }
+}

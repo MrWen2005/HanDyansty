@@ -8,12 +8,10 @@ hd253_game_start_effect = {
 	# 先设：hd_court_regent_effects、hd_dc_kit_ten_effects 补授丞相时据此走 granted（同 218）
 	set_global_variable = hd253_startup_done
 	hd253_dedupe_effect = yes
-	hd253_dejure_effect = yes
 	hd253_three_empires_effect = yes
 	hd253_vassal_titles_effect = yes
 	hd253_capitals_effect = yes
 	hd253_frontier_chiefs_effect = yes
-	hd253_goguryeo_effect = yes
 	hd253_governors_effect = yes
 	hd253_xiandu_effect = yes
 	hd253_old_chiefs_effect = yes
@@ -48,74 +46,13 @@ hd253_vanish_effect = {
 	}
 }
 hd253_dedupe_effect = {
+	# 名单里其余的人 2026-12-15 已改为人物历史卒日（不再由开局脚本除去）；留下的是卒日写进 history 会影响头衔回放、遗腹子女或 304 开局的
+	# 2026-12-15 删 liu_yong（刘备子刘永）、si_ma_wang_3（司马望）两行：全库只有这一条，并非副本，除名会杀掉正本
 	hd253_vanish_effect = { WHO = ding_feng } # 丁奉副本（生于 236）
-	hd253_vanish_effect = { WHO = liu_yong } # 刘永副本
 	hd253_vanish_effect = { WHO = ma_zhong_2 } # 马忠，249 卒
 	hd253_vanish_effect = { WHO = li_yan } # 李严，234 卒
-	hd253_vanish_effect = { WHO = si_ma_wang_3 } # 司马望副本
-	hd253_vanish_effect = { WHO = hedong_wuqiu_002 } # 毌丘俭副本
-	hd253_vanish_effect = { WHO = hedong_wuqiu_002 } # 毌丘俭副本
-	hd253_vanish_effect = { WHO = taiyuan_sun_001 } # 孙资副本
-	hd253_vanish_effect = { WHO = wei_zhen } # 卫臻副本
-	hd253_vanish_effect = { WHO = xu_miao } # 徐邈，249 卒
-	hd253_vanish_effect = { WHO = wang_guan_2 } # 王观副本
-	hd253_vanish_effect = { WHO = ding_mi } # 丁谧，249 卒
-	hd253_vanish_effect = { WHO = deng_yang } # 邓飏，249 卒
 	hd253_vanish_effect = { WHO = lu_kai } # 陆凯副本
-	hd253_vanish_effect = { WHO = sun_lv } # 孙虑，232 卒
-	hd253_vanish_effect = { WHO = wujun_gu_011 } # 顾承副本
-	hd253_vanish_effect = { WHO = sun_huan_2 } # 孙奂，234 卒
-	hd253_vanish_effect = { WHO = hu_zong } # 胡综，243 卒
-	hd253_vanish_effect = { WHO = xue_zong_2 } # 薛综，243 卒
-	hd253_vanish_effect = { WHO = zhu_ge_zhi } # 诸葛直，231 卒
-	hd253_vanish_effect = { WHO = wu_yi_2 } # 吴懿，237 卒
-	hd253_vanish_effect = { WHO = meng_guang_2 } # 孟光副本
-	hd253_vanish_effect = { WHO = liu_yan_6 } # 刘琰，234 卒
-	hd253_vanish_effect = { WHO = zhang_yi_6 } # 张裔，230 卒
-	hd253_vanish_effect = { WHO = zhang_yi_12 } # 张裔副本
-	hd253_vanish_effect = { WHO = yang_hong_2 } # 杨洪，228 卒
-	hd253_vanish_effect = { WHO = wang_lian } # 王连，223 卒
-	hd253_vanish_effect = { WHO = du_qiong } # 杜琼，250 卒
-	hd253_vanish_effect = { WHO = gao_bo_gu } # 高句丽新大王，179 卒
 	hd253_vanish_effect = { WHO = liu_bao_2 } # 刘豹副本（正本 xiongnu_liu_010）
-}
-
-############################################################
-# 法理：只改郡→州、州→帝国、帝国→霸权，县一律不动（照 hd218_wei_dejure_effect；汉中、武都、阴平留蜀，挂梁州）
-############################################################
-hd253_dejure_effect = {
-	title:e_hd218_wei = { set_de_jure_liege_title = title:h_china }
-	title:k_uuii_sili = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_yuzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_yanzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_qingzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_xuzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_jizhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_youzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_liangzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	title:k_uuii_bingzhou = { set_de_jure_liege_title = title:e_hd218_wei }
-	# 魏实控的荆、扬州郡就近挂进魏的州（郡清单同 218，boki 10-13 定）
-	title:d_xiangyang = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_xinye = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_jingling = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_yiyang = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_anfeng = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_luan = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_anlu = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_nanyang = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_nanxiang = { set_de_jure_liege_title = title:k_uuii_yuzhou }
-	title:d_guangling_yangzhou = { set_de_jure_liege_title = title:k_uuii_xuzhou }
-	title:d_huainan = { set_de_jure_liege_title = title:k_uuii_xuzhou }
-	title:d_zhongli = { set_de_jure_liege_title = title:k_uuii_xuzhou }
-	title:d_liyang = { set_de_jure_liege_title = title:k_uuii_xuzhou }
-	title:d_shangyong = { set_de_jure_liege_title = title:k_uuii_sili }
-	title:d_fangling = { set_de_jure_liege_title = title:k_uuii_sili }
-	title:d_weixing = { set_de_jure_liege_title = title:k_uuii_sili }
-	# 梁州（拍板 1A）：汉中、武都、阴平改挂梁州；梁州本在巴蜀帝国之下
-	title:d_hanzhong = { set_de_jure_liege_title = title:k_liaozhou }
-	title:d_wudou = { set_de_jure_liege_title = title:k_liaozhou }
-	title:d_yinping1 = { set_de_jure_liege_title = title:k_liaozhou }
-	debug_log = "HD253 DEJURE SET"
 }
 
 ############################################################
@@ -411,74 +348,6 @@ hd253_fuping_effect = {
 	else = { debug_log = "HD253 FUPING SKIPPED" }
 }
 
-# 高句丽：山上王已死，开局由占位人曹芳持高句丽郡与高句骊县。生成新王（高氏），接郡、县与高句丽王国；郡内其他独立县主改投他
-hd253_goguryeo_effect = {
-	if = {
-		limit = { title:d_gaojuli.holder ?= character:cao_fang }
-		title:d_gaojuli = { save_temporary_scope_as = seceding_county }
-		if = {
-			limit = { exists = house:goguryeo_go }
-			create_character = {
-				location = title:d_gaojuli.title_capital_county.title_province
-				template = post_migration_minor_warlord_template
-				dynasty_house = house:goguryeo_go
-				gender_female_chance = 0
-				save_temporary_scope_as = hd253_gjl_king
-			}
-		}
-		else = {
-			create_character = {
-				location = title:d_gaojuli.title_capital_county.title_province
-				template = post_migration_minor_warlord_template
-				dynasty = generate
-				gender_female_chance = 0
-				save_temporary_scope_as = hd253_gjl_king
-			}
-		}
-		create_title_and_vassal_change = { type = usurped save_scope_as = hd253_gjl_change add_claim_on_loss = no }
-		title:d_gaojuli = {
-			every_in_de_jure_hierarchy = {
-				limit = { tier = tier_county holder ?= character:cao_fang }
-				change_title_holder = { holder = scope:hd253_gjl_king change = scope:hd253_gjl_change take_baronies = yes }
-			}
-			change_title_holder = { holder = scope:hd253_gjl_king change = scope:hd253_gjl_change }
-		}
-		title:k_uuii_goguryeo_region = { change_title_holder = { holder = scope:hd253_gjl_king change = scope:hd253_gjl_change } }
-		resolve_title_and_vassal_change = scope:hd253_gjl_change
-		create_title_and_vassal_change = { type = independency save_scope_as = hd253_gjl_free add_claim_on_loss = no }
-		scope:hd253_gjl_king = { becomes_independent = { change = scope:hd253_gjl_free } }
-		resolve_title_and_vassal_change = scope:hd253_gjl_free
-		create_title_and_vassal_change = { type = swear_fealty save_scope_as = hd253_gjl_vassals add_claim_on_loss = no }
-		title:d_gaojuli = {
-			every_in_de_jure_hierarchy = {
-				limit = {
-					tier = tier_county
-					holder ?= {
-						is_independent_ruler = yes
-						highest_held_title_tier = tier_county
-						NOT = { this = scope:hd253_gjl_king }
-					}
-				}
-				holder = { change_liege = { liege = scope:hd253_gjl_king change = scope:hd253_gjl_vassals } }
-			}
-		}
-		resolve_title_and_vassal_change = scope:hd253_gjl_vassals
-		scope:hd253_gjl_king = {
-			if = {
-				limit = { NOT = { has_government = feudal_government } }
-				change_government = feudal_government
-			}
-			if = {
-				limit = { has_title = title:k_uuii_goguryeo_region }
-				set_primary_title_to = title:k_uuii_goguryeo_region
-				debug_log = "HD253 GOGURYEO OK"
-			}
-			else = { debug_log = "HD253 GOGURYEO BAD" }
-		}
-	}
-	else = { debug_log = "HD253 GOGURYEO SKIPPED" }
-}
-
 # 险渎（宇文郡里唯一归魏的县）：郡守生成后交辽东郡守，免得成为天子远在东北的单县
 hd253_xiandu_effect = {
 	if = {
@@ -642,7 +511,6 @@ hd253_after_lobby_effect = {
 	hd253_wu_regent_effect = yes
 	hd253_jiang_wei_district_effect = yes
 	hd253_era_effect = yes
-	hd253_employer_check_effect = yes
 	hd253_council_effect = yes
 	hd253_rulers_effect = yes
 	hd253_alliance_effect = yes
@@ -860,53 +728,6 @@ hd253_era_effect = {
 	hd_nbc_set_era_effect = { WHO = sun_liang KEY = jianxing YEAR = 2 }
 }
 
-# 雇主：history 里只剩 218 年的过期记录，按史实所仕之国改投（逐个核对并写日志）
-hd253_employer_check_effect = {
-	hd253_employer_fix_effect = { WHO = chen_zhi BOSS = liu_chan } # 陈祗
-	hd253_employer_fix_effect = { WHO = dong_jue BOSS = liu_chan } # 董厥
-	hd253_employer_fix_effect = { WHO = zhu_ge_zhan BOSS = liu_chan } # 诸葛瞻
-	hd253_employer_fix_effect = { WHO = huang_hao BOSS = liu_chan } # 黄皓
-	hd253_employer_fix_effect = { WHO = qiao_zhou BOSS = liu_chan } # 谯周
-	hd253_employer_fix_effect = { WHO = luo_xian BOSS = liu_chan } # 罗宪
-	hd253_employer_fix_effect = { WHO = hu_ji BOSS = jiang_wei } # 胡济
-	hd253_employer_fix_effect = { WHO = xia_hou_ba BOSS = jiang_wei } # 夏侯霸，249 年降蜀
-	hd253_employer_fix_effect = { WHO = fu_qian BOSS = jiang_wei } # 傅佥
-	hd253_employer_fix_effect = { WHO = jiang_bin BOSS = jiang_wei } # 蒋斌
-	hd253_employer_fix_effect = { WHO = si_ma_fu BOSS = cao_fang } # 司马孚
-	hd253_employer_fix_effect = { WHO = cao_mao BOSS = cao_fang } # 高贵乡公，废立时迎立
-	hd253_employer_fix_effect = { WHO = cao_huan BOSS = cao_fang } # 常道乡公，曹髦死后迎立
-	hd253_employer_fix_effect = { WHO = xia_hou_xuan BOSS = cao_fang } # 夏侯玄
-	hd253_employer_fix_effect = { WHO = yingchuan_zhong_022 BOSS = cao_fang } # 钟毓
-	hd253_employer_fix_effect = { WHO = yingchuan_zhong_024 BOSS = si_ma_shi } # 钟会
-	hd253_employer_fix_effect = { WHO = deng_ai BOSS = taiyuan_guo_003 } # 邓艾（提前放到西线）
-	hd253_employer_fix_effect = { WHO = wen_qin BOSS = hedong_wuqiu_002 } # 文钦
-	hd253_employer_fix_effect = { WHO = sun_jun BOSS = sun_liang } # 孙峻
-	hd253_employer_fix_effect = { WHO = teng_yin BOSS = sun_liang } # 滕胤
-	hd253_employer_fix_effect = { WHO = sun_he BOSS = sun_liang } # 孙和
-	hd253_employer_fix_effect = { WHO = lv_ju BOSS = sun_liang } # 吕据
-	hd253_employer_fix_effect = { WHO = tang_zi BOSS = sun_liang } # 唐咨
-	hd253_employer_fix_effect = { WHO = ding_feng_2 BOSS = zhu_ge_ke } # 丁奉
-	hd253_employer_fix_effect = { WHO = zhu_yi BOSS = zhu_ge_ke } # 朱异
-	hd253_employer_fix_effect = { WHO = wujun_lu_013 BOSS = zhu_ge_ke } # 陆抗
-	hd253_employer_fix_effect = { WHO = xiongnu_liu_006 BOSS = xiongnu_liu_010 } # 去卑，留作刘豹廷臣
-}
-hd253_employer_fix_effect = {
-	character:$WHO$ ?= {
-		if = {
-			limit = {
-				is_alive = yes
-				is_landed = no
-				is_ruler = no
-				character:$BOSS$ ?= { is_alive = yes is_landed = yes }
-				NOT = { employer ?= character:$BOSS$ }
-			}
-			set_employer = character:$BOSS$
-			debug_log = "HD253 EMPLOYER_FIX $WHO$ -> $BOSS$"
-		}
-	}
-}
-
-# 议会：刘禅以陈祗、孙亮以滕胤为宰相席（席位不存在则跳过）
 hd253_council_effect = {
 	character:liu_chan ?= {
 		if = {

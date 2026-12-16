@@ -2334,6 +2334,22 @@ hd_sg218_check_nanzhong_effect = {
 		hd_sg218_rebel_effect = { WHO = yong_kai }
 		hd_sg218_rebel_effect = { WHO = gao_ding }
 		hd_sg218_rebel_effect = { WHO = zhu_bao }
+		# 西南风味第四期（2026-12-15）：叛乱确实起兵（至少一名叛首走了起兵分支，带 hd_sg218_nanzhong_rebel）时，五尺道有 50% 断绝；提示里不显示
+		if = {
+			limit = {
+				OR = {
+					character:yong_kai ?= { has_character_flag = hd_sg218_nanzhong_rebel }
+					character:gao_ding ?= { has_character_flag = hd_sg218_nanzhong_rebel }
+					character:zhu_bao ?= { has_character_flag = hd_sg218_nanzhong_rebel }
+				}
+			}
+			hidden_effect = {
+				random = {
+					chance = 50
+					hd_xinan_dao_break_effect = { DAO = wuchi }
+				}
+			}
+		}
 		if = {
 			limit = {
 				character:yong_kai ?= { is_alive = yes is_independent_ruler = yes }
@@ -2489,6 +2505,8 @@ hd_sg218_check_qiqin_effect = {
 		}
 		set_global_variable = hd_sg218_qiqin_done
 		global_var:hd218_hanzhong_title.holder = { trigger_event = hd_sg218.0205 }
+		# 西南风味第四期（2026-12-15）：七擒之后一个月，蜀主议授南中俊杰官职（hd_xinan.3101，人都不在了就不出）
+		global_var:hd218_hanzhong_title.holder = { trigger_event = { id = hd_xinan.3101 days = 30 } }
 	}
 }
 

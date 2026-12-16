@@ -1,0 +1,17 @@
+﻿# 南方风味第四期：夷洲引子（2026-12-15）
+# Scope：角色。已满足或接近满足“探索夷州”决议（hd_explore_yizhou_decision）的玩家：
+# 持有扬州或合浦郡之一，或首府在会稽郡、吴郡；夷州尚未探明，也没有正在进行的远航
+hd_nanfeng_yizhou_hint_trigger = {
+	is_ai = no
+	is_available_adult = yes
+	current_year >= 220
+	NOT = { has_character_flag = hd_nanfeng_yizhou_heard }
+	NOT = { has_global_variable = hd_yizhou_exploration_complete }
+	NOT = { has_global_variable = hd_yizhou_exploration_active }
+	OR = {
+		has_title = title:k_uuii_yangzhou
+		has_title = title:d_hepu_jiaozhou
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_kuaiji }
+		hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_wujun }
+	}
+}

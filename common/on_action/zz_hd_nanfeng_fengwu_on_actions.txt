@@ -1,0 +1,21 @@
+﻿# 南方风味第二期：风物事件入口（2026-12-15）；第五期把年度入口移到共用文件，这里只剩宴会池
+# 只追加子 on_action，不动已有 on_action 的 trigger/effect
+
+# 年度风物：第五期起改走四篇共用低频入口 hd_fengwu_yearly_player → hd_nanfeng_fengwu_pool（zz_hd_fengwu_shared_on_actions.txt）
+
+# 宴会歌舞：只给办宴的玩家本人，不限华夏；地区按其首府
+feast_default_event_selection = { on_actions = { hd_nanfeng_feast_flavor } }
+
+hd_nanfeng_feast_flavor = {
+	trigger = {
+		is_ai = no
+		exists = scope:activity
+		exists = scope:host
+		this = scope:host
+	}
+	random_events = {
+		chance_of_no_event = 75
+		100 = hd_nanfeng.1009
+		100 = hd_nanfeng.1021
+	}
+}

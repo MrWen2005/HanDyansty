@@ -1,0 +1,63 @@
+﻿# 齐鲁风味：三项决议的修正（2026-12-15）。quli 为角色修正，其余为县修正
+# fuguan、baguan、guanyan、haonu 四种为永久修正，兼作“此处已办过”的记号，勿改成限期
+
+# 复设三服官
+hd_qilu_fuguan_modifier = {
+	icon = stewardship_mixed
+	artisan_tax_mult = 0.2
+	popular_opinion_add = -5
+}
+
+# 罢官归民
+hd_qilu_baguan_modifier = {
+	icon = county_modifier_prosperity_positive
+	commerce_tax_mult = 0.1
+	popular_opinion_add = 5
+}
+
+# 官府煮盐
+hd_qilu_guanyan_modifier = {
+	icon = stewardship_mixed
+	maritime_tax_mult = 0.15
+	popular_opinion_add = -5
+}
+
+# 豪奴逐利
+hd_qilu_haonu_modifier = {
+	icon = county_modifier_prosperity_positive
+	maritime_tax_mult = 0.1
+	commerce_tax_mult = 0.05
+}
+
+# 八神俱祠
+hd_qilu_bashen_modifier = {
+	icon = piety_positive
+	popular_opinion_add = 10
+}
+
+# 夫子庙置吏卒
+hd_qilu_fuzimiao_modifier = {
+	icon = learning_positive
+	prosperity_growth_factor = 0.15
+	popular_opinion_add = 5
+}
+
+# 鲁庙礼乐
+hd_qilu_miaoxue_modifier = {
+	icon = learning_positive
+	monthly_learning_lifestyle_xp_gain_mult = 0.1
+}
+
+# 免孔氏徭役
+hd_qilu_fuyao_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+	levy_size = -0.05
+}
+
+# 通德门
+hd_qilu_tongde_modifier = {
+	icon = learning_positive
+	prosperity_growth_factor = 0.1
+	popular_opinion_add = 5
+}

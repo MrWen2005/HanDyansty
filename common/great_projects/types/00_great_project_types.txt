@@ -5769,7 +5769,7 @@ great_wall = { # This is a project to upgrade pre-existing wall sections within 
 	}
 
 	completion_sound_effect = @msg_completion_effect_military
-	show_in_list = no
+	is_shown_in_list = { always = no }
 }
 
 great_wall_extend_to_shanhai_pass = {
@@ -6188,7 +6188,7 @@ great_wall_extend_to_shanhai_pass = {
 	}
 
 	completion_sound_effect = @msg_completion_effect_military
-	show_in_list = no
+	is_shown_in_list = { always = no }
 }
 
 great_wall_extend_to_liaodong = {
@@ -6462,7 +6462,7 @@ great_wall_extend_to_liaodong = {
 	}
 
 	completion_sound_effect = @msg_completion_effect_military
-	show_in_list = no
+	is_shown_in_list = { always = no }
 }
 
 # Expand the Great Canal

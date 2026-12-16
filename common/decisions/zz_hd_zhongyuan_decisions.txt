@@ -1,0 +1,154 @@
+﻿# 中原风味：三项决议（2026-12-15）。点下后进事件（events/zz_hd_zhongyuan_decision_events.txt），得失由选项决定
+# “据某郡”＝该郡过半法理县在我或我的封臣手里；金钱用按收入缩放的原版档位
+
+# 修复中原陂渠：洛阳千金堨（190 起）、荥阳汴口石门、南阳六门陂，各限修一次。只修渠堨，不动大河堤防，不计入黄河局势
+hd_zhongyuan_beiqu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	decision_group_type = realm
+	desc = hd_zhongyuan_beiqu_decision_desc
+	selection_tooltip = hd_zhongyuan_beiqu_decision_tooltip
+	confirm_text = hd_zhongyuan_beiqu_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_zhongyuan_qianjin_ready_trigger = yes
+			hd_zhongyuan_shimen_ready_trigger = yes
+			hd_zhongyuan_liumen_ready_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_zhongyuan_beiqu_decision_river_tt
+			NOT = { hd_hh_phase_is_trigger = { PHASE = disaster } }
+		}
+	}
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = hd_zhongyuan_beiqu_decision_effect_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							hd_zhongyuan_qianjin_ready_trigger = yes
+							OR = {
+								hd_zhongyuan_shimen_ready_trigger = yes
+								hd_zhongyuan_liumen_ready_trigger = yes
+							}
+						}
+						AND = {
+							hd_zhongyuan_shimen_ready_trigger = yes
+							hd_zhongyuan_liumen_ready_trigger = yes
+						}
+					}
+				}
+				trigger_event = hd_zhongyuan.2001
+			}
+			else = {
+				if = {
+					limit = { hd_zhongyuan_qianjin_ready_trigger = yes }
+					title:c_luoyang = { save_scope_as = hd_zhongyuan_bei_county }
+				}
+				else_if = {
+					limit = { hd_zhongyuan_shimen_ready_trigger = yes }
+					title:c_uuii_p_761 = { save_scope_as = hd_zhongyuan_bei_county }
+				}
+				else = {
+					title:c_uuii_p_1763 = { save_scope_as = hd_zhongyuan_bei_county }
+				}
+				trigger_event = hd_zhongyuan.2002
+			}
+		}
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_zhongyuan_ai_medium_gold_value
+		}
+	}
+}
+
+# 会盟河上诸坞：304 起。坞主用现成坞堡系统的，境内（中原）没有坞主时不出现
+hd_zhongyuan_huimeng_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_social.dds" }
+	decision_group_type = realm
+	desc = hd_zhongyuan_huimeng_decision_desc
+	selection_tooltip = hd_zhongyuan_huimeng_decision_tooltip
+	confirm_text = hd_zhongyuan_huimeng_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 304
+		highest_held_title_tier >= tier_duchy
+		hd_zhongyuan_fw_any_trigger = yes
+		hd_zhongyuan_has_wuzhu_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = { prestige = 200 }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_zhongyuan_huimeng_decision_effect_tt
+		trigger_event = hd_zhongyuan.2011
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+	}
+}
+
+# 开河上互市：304 起。与一汉一胡、接壤而未交战的最高领主通商
+hd_zhongyuan_hushi_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	decision_group_type = realm
+	desc = hd_zhongyuan_hushi_decision_desc
+	selection_tooltip = hd_zhongyuan_hushi_decision_tooltip
+	confirm_text = hd_zhongyuan_hushi_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 304
+		highest_held_title_tier >= tier_duchy
+		hd_zhongyuan_fw_any_trigger = yes
+		hd_zhongyuan_has_duian_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 15 }
+
+	effect = {
+		custom_tooltip = hd_zhongyuan_hushi_decision_effect_tt
+		trigger_event = hd_zhongyuan.2021
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_zhongyuan_ai_medium_gold_value
+		}
+	}
+}

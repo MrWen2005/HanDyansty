@@ -1,0 +1,174 @@
+﻿# 东北风味第三期：经略决议条件（2026-12-15）
+
+# Scope：对方君长；root：出兵者。可以对他兴兵
+hd_dongbei_jl_foe_ok_trigger = {
+	is_alive = yes
+	is_landed = yes
+	NOT = { top_liege = root.top_liege }
+	NOT = { is_at_war_with = root }
+	NOT = { is_tributary_of = root.top_liege }
+	save_temporary_scope_as = hd_dongbei_jl_foe_temp
+	# 停战是单向的，战胜后只记在出兵者身上，要从出兵者一侧查
+	root = { NOT = { has_truce = scope:hd_dongbei_jl_foe_temp } }
+	root.top_liege = { NOT = { is_tributary_of = scope:hd_dongbei_jl_foe_temp } }
+	NOT = { any_character_war = { hd_peace_is_scripted_war_trigger = yes } }
+}
+
+# 无作用域要求。司马懿讨辽东、慕容皝灭宇文、高句丽好太王拓疆都不在进行
+hd_dongbei_jl_no_clash_trigger = {
+	NOR = {
+		hd_smy_liaodong_active_trigger = yes
+		has_global_variable = hd_nbc_yuwen344_active
+		title:k_uuii_goguryeo_region.holder ?= { any_character_war = { using_cb = hd_hi_invasion_cb } }
+	}
+}
+
+# Scope：角色。没有另一场自己发起的经略战争
+hd_dongbei_jl_no_other_trigger = {
+	NOT = {
+		any_character_war = {
+			using_cb = hd_dongbei_jinglue_cb
+			primary_attacker = root
+		}
+	}
+}
+
+# 柳城（白庚县）在东胡君长手里，且其主不过王一级
+hd_dongbei_jl_liucheng_hu_trigger = {
+	title:c_uuii_p_3484.holder ?= {
+		culture = { has_cultural_pillar = heritage_donghu }
+		top_liege = { highest_held_title_tier <= tier_kingdom }
+	}
+}
+
+# Scope：高句丽王（持王国头衔；王国头衔无主时持高句丽郡者）
+hd_dongbei_jl_is_gouli_king_trigger = {
+	culture = culture:goguryeo
+	is_independent_ruler = yes
+	trigger_if = {
+		limit = { exists = title:k_uuii_goguryeo_region.holder }
+		this = title:k_uuii_goguryeo_region.holder
+	}
+	trigger_else = { title:d_gaojuli.holder ?= this }
+}
+
+# Scope：相邻的最高领主；root：出兵者。韩、濊君长，或占着带方旧地的邻主
+hd_dongbei_jl_hanhui_trigger = {
+	OR = {
+		culture = culture:ye
+		culture = { has_cultural_pillar = heritage_samhan }
+	}
+	highest_held_title_tier <= tier_kingdom
+	hd_dongbei_jl_foe_ok_trigger = yes
+}
+hd_dongbei_jl_daifang_jiudi_trigger = {
+	any_sub_realm_county = { duchy ?= title:d_daifang }
+	NOT = { culture = culture:goguryeo }
+	highest_held_title_tier <= tier_kingdom
+	hd_dongbei_jl_foe_ok_trigger = yes
+}
+
+# Scope：角色；root：高句丽君主。不在我国中，且在 $DUCHY$ 郡有县（自己的或封臣的）
+hd_dongbei_jl_jun_zhu_trigger = {
+	NOT = { top_liege = root.top_liege }
+	any_sub_realm_county = { duchy ?= title:$DUCHY$ }
+}
+
+# Scope：高句丽君主（须为 root）。$DUCHY$ 郡之主可打：先认在该郡有县的郡头衔持有者；没有这样的人，再看各县之主
+hd_dongbei_jl_jun_foe_trigger = {
+	trigger_if = {
+		limit = {
+			title:$DUCHY$.holder ?= { hd_dongbei_jl_jun_zhu_trigger = { DUCHY = $DUCHY$ } }
+		}
+		title:$DUCHY$.holder = { hd_dongbei_jl_foe_ok_trigger = yes }
+	}
+	trigger_else = {
+		title:$DUCHY$ = {
+			any_de_jure_county = {
+				holder ?= { hd_dongbei_jl_foe_ok_trigger = yes }
+			}
+		}
+	}
+}
+
+# 无作用域要求。所争之郡（scope:hd_dongbei_jun）还有战胜当刻归守方、现在仍归守方的县
+hd_dongbei_jl_jun_ke_qu_trigger = {
+	any_in_list = {
+		list = hd_dongbei_zhan
+		hd_dongbei_jl_still_di_trigger = yes
+	}
+}
+
+# Scope：夫余君主或失国的夫余后人（须为 root）。辽东之主可以求告
+hd_dongbei_jl_host_ok_trigger = {
+	title:d_liaodong.title_capital_county.holder.top_liege ?= {
+		is_alive = yes
+		NOT = { this = root.top_liege }
+		NOT = { is_at_war_with = root }
+		NOT = { culture = culture:fuyu }
+	}
+}
+
+# Scope：失国的夫余后人（须为 root）。夫余故地为他人所据，且不在辽东之主手里
+hd_dongbei_jl_gudi_trigger = {
+	OR = {
+		AND = {
+			exists = title:d_BAL_buyeo.title_capital_county.holder
+			NOT = { title:d_BAL_buyeo.title_capital_county.holder.top_liege = title:d_liaodong.title_capital_county.holder.top_liege }
+		}
+		AND = {
+			exists = title:d_fuyu.title_capital_county.holder
+			NOT = { title:d_fuyu.title_capital_county.holder.top_liege = title:d_liaodong.title_capital_county.holder.top_liege }
+		}
+	}
+}
+
+# Scope：角色；root：出兵者。在世、成年、在我麾下，可以带兵
+hd_dongbei_jl_ren_ok_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { this = root }
+	target_is_liege_or_above = root
+}
+
+# Scope：县或郡头衔。仍归 scope:hd_dongbei_diren（或其主头衔现在的主人）及其下属
+hd_dongbei_jl_still_di_trigger = {
+	holder ?= {
+		OR = {
+			this = scope:hd_dongbei_diren
+			target_is_liege_or_above = scope:hd_dongbei_diren
+			AND = {
+				exists = scope:hd_dongbei_dititle.holder
+				OR = {
+					this = scope:hd_dongbei_dititle.holder
+					target_is_liege_or_above = scope:hd_dongbei_dititle.holder
+				}
+			}
+		}
+		NOT = { top_liege = root.top_liege }
+	}
+}
+
+# Scope：角色；root：昌黎之主。可以来投
+hd_dongbei_jl_laitou_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_ai = yes
+	is_ruler = no
+	is_imprisoned = no
+	NOT = { is_courtier_of = root }
+}
+
+# Scope：辽东之主（root）。室中未嫁之女
+hd_dongbei_jl_zongnv_trigger = {
+	is_ai = yes
+	is_adult = yes
+	is_female = yes
+	is_married = no
+	is_betrothed = no
+	is_imprisoned = no
+	is_ruler = no
+	is_close_or_extended_family_of = root
+	can_marry_trigger = yes
+}

@@ -2,7 +2,8 @@
 # 组的归属顺序由局势文件 participant_groups 的排列决定：
 #   天子 > 四夷 > 诸侯 > 宦官 > 外戚 > 世族 > 武勋 > 寒门（兜底）
 # 2026-12-04 朋党拆分（家族四机制深化 C 期）：世族排到武勋之前；世族/武勋/寒门三类「全族随族长」，
-#   宦官按个人、外戚按后族不随族长；族长不在本朝廷时按本人条件判。见 hd_party_class_*_trigger。
+#   宦官按个人、外戚按后族不随族长；武勋在族长不在本朝廷时按本人条件判（hd_party_class_wuxun_trigger）。
+#   2026-12-15 世族改为一律按族长判（hd_party_is_shizu_trigger）。
 # 简单条件放前，遍历放后。
 
 # Scope：character。首都在 h_china 法理范围内
@@ -150,33 +151,94 @@ hd_party_is_wuxun_trigger = {
 	}
 }
 
-# Scope：character。世族：宗族威望 ≥7、豪族/主导家族、本人或家主持有世族头衔、本人或家主有已建成的坞堡
+# Scope：character。世族（2026-12-15 重写）：一律按族长判，全族随族长；没有家族或家族没有族长的人不是世族。满足任一条：
+#   1. 豪族或主导家族
+#   2. 与本朝君主同家族（hd_party_is_huangzu_trigger）
+#   3. 家族势力在同一最高领主治下的世族头衔家族里排前二十，且族长名下有至少两座已建成的坞堡
+#   4. 三代以内有人为卿为公，或至少三人贤望到州
+#   5. 本宗族有「四世三公」修正
+# 第 3 条的名次与第 4 条由 hd_shizu_effects.txt 每年算好记在家族上，其余实时读
 hd_party_is_shizu_trigger = {
+	house ?= { exists = house_head }
 	OR = {
-		dynasty ?= { dynasty_prestige_level >= 7 }
-		house ?= {
+		dynasty ?= { has_dynasty_modifier = hd_shizu_sishi_sangong_modifier }
+		house = {
 			OR = {
+				has_variable = hd_shizu_lineage
 				is_powerful_family = yes
 				is_dominant_family = yes
 			}
 		}
-		any_held_title = { is_noble_family_title = yes }
-		house ?= {
-			house_head ?= {
-				any_held_title = { is_noble_family_title = yes }
-			}
-		}
-		# HD 坞堡：本人或家主拥有至少一座已建成的坞堡（不要求启用）
-		any_owned_trade_post_district = { hd_wubao_district_built_trigger = yes }
-		house ?= {
-			house_head ?= {
-				any_owned_trade_post_district = { hd_wubao_district_built_trigger = yes }
+		hd_party_is_huangzu_trigger = yes
+		AND = {
+			house = { has_variable = hd_shizu_top20 }
+			house.house_head = {
+				any_owned_trade_post_district = {
+					count >= 2
+					hd_wubao_district_built_trigger = yes
+				}
 			}
 		}
 	}
 }
 
-# ── 2026-12-04 朋党拆分：门第类（世族/武勋/寒门）全族随族长 ──
+# Scope：character。皇族：与本朝君主同家族（不是同宗族）。本朝君主的口径同外戚：所在朝廷君主，或受其册封朝贡的天子
+hd_party_is_huangzu_trigger = {
+	exists = house
+	OR = {
+		top_liege ?= {
+			hd_party_court_ruler_trigger = yes
+			house ?= prev.house
+		}
+		AND = {
+			exists = title:h_china.holder
+			is_tributary_of = title:h_china.holder
+			title:h_china.holder = { house ?= prev.house }
+		}
+	}
+}
+
+# Scope：character（死活均可）。公：现任或曾任公级官署，或在世且贤望到公。须先调 hd_shizu_gather_officials_effect
+# 死者读不到贤望，只看官职历任
+hd_shizu_is_gong_trigger = {
+	OR = {
+		is_in_list = hd_shizu_gong
+		AND = {
+			is_alive = yes
+			merit_level >= 9
+		}
+	}
+}
+
+# Scope：character（死活均可）。卿：现任或曾任卿级官署，或在世且贤望到卿。须先调 hd_shizu_gather_officials_effect
+hd_shizu_is_qing_trigger = {
+	OR = {
+		is_in_list = hd_shizu_qing
+		AND = {
+			is_alive = yes
+			merit_level >= 7
+		}
+	}
+}
+
+# Scope：character；scope:hd_shizu_house = 所判家族。父母中有本家族的人
+hd_shizu_has_house_parent_trigger = {
+	any_parent = {
+		even_if_dead = yes
+		house ?= scope:hd_shizu_house
+	}
+}
+
+# Scope：父或母；prev = 子女；scope:hd_shizu_house = 所判家族。往上找先人走这一位：父母同家族时走父亲
+hd_shizu_lineal_parent_trigger = {
+	house ?= scope:hd_shizu_house
+	OR = {
+		is_male = yes
+		NOT = { prev.father ?= { house ?= scope:hd_shizu_house } }
+	}
+}
+
+# ── 2026-12-04 朋党拆分：武勋、寒门随族长（世族见上，2026-12-15 起一律按族长判） ──
 # Scope：character。族长在世、不是本人、且与本人同属一个朝廷：最高领主相同（族长是天子或本朝君主本人时也算），
 # 或天子在位时两人都在天子政权或带天朝授封的朝贡国内。满足时本人的门第按族长判，否则按本人判。
 hd_party_follows_house_head_trigger = {
@@ -200,20 +262,9 @@ hd_party_follows_house_head_trigger = {
 	}
 }
 
-# Scope：character。门第为世族：族长在本朝廷时看族长，否则看本人（hd_party_is_shizu_trigger）
-hd_party_class_shizu_trigger = {
-	trigger_if = {
-		limit = { hd_party_follows_house_head_trigger = yes }
-		house.house_head ?= { hd_party_is_shizu_trigger = yes }
-	}
-	trigger_else = {
-		hd_party_is_shizu_trigger = yes
-	}
-}
-
 # Scope：character。门第为武勋：够不上世族，且（族长在本朝廷时）族长是武将，否则本人是武将（hd_party_is_wuxun_trigger）
 hd_party_class_wuxun_trigger = {
-	hd_party_class_shizu_trigger = no
+	hd_party_is_shizu_trigger = no
 	trigger_if = {
 		limit = { hd_party_follows_house_head_trigger = yes }
 		house.house_head ?= { hd_party_is_wuxun_trigger = yes }

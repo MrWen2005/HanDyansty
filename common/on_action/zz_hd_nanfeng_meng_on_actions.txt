@@ -1,0 +1,26 @@
+﻿# 南方风味第四期：夷汉盟誓（2026-12-15）
+# 只追加子 on_action，不给原版 on_action 写 trigger/effect。
+
+# 夺地毁盟：被夺者属可盟族群、被夺的是县及以上头衔、夺地者有盟约。
+# 原版 on_title_lost：root = 原持有人，scope:title、scope:new_holder、scope:transfer_type。
+# 夺一个郡会按头衔逐个触发，毁盟效果重复调用无害。
+on_title_lost = { on_actions = { hd_nanfeng_meng_on_title_lost } }
+
+hd_nanfeng_meng_on_title_lost = {
+	trigger = {
+		scope:transfer_type = flag:revoked
+		scope:title = { tier >= tier_county }
+		culture ?= { hd_nanfeng_meng_culture_trigger = yes }
+	}
+	effect = {
+		scope:new_holder ?= { hd_nanfeng_meng_break_effect = yes }
+	}
+}
+
+# 立盟者死去：盟约随之而终，不延续给继承人
+on_death = { on_actions = { hd_nanfeng_meng_on_death } }
+
+hd_nanfeng_meng_on_death = {
+	trigger = { has_character_modifier = hd_nanfeng_meng_modifier }
+	effect = { hd_nanfeng_meng_end_on_death_effect = yes }
+}

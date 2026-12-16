@@ -1,0 +1,13 @@
+﻿# 东北风味第二期：戾陵堰、侨郡、桑柘的长期推进（2026-12-15）。只追加子 on_action
+yearly_global_pulse = { on_actions = { hd_dongbei_fengsu_yearly } }
+
+hd_dongbei_fengsu_yearly = {
+	trigger = {
+		OR = {
+			has_global_variable = hd_dongbei_liling_stage
+			has_global_variable_list = hd_dongbei_qiaojun_list
+			has_global_variable_list = hd_dongbei_sangzhe_list
+		}
+	}
+	effect = { hd_dongbei_fengsu_yearly_effect = yes }
+}

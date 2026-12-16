@@ -911,7 +911,7 @@ zhang_wei={
 	trait = historical_character
 	dynasty_house="house_111010024044013"
 	culture="jingzhou"
-	rite="zhengyi"
+	rite=wudoumidao
 	diplomacy="12"
 	martial="15"
 	stewardship="9"
@@ -928,6 +928,7 @@ zhang_wei={
 	154.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	195.7.1={
 		death=yes
 	}
@@ -941,7 +942,7 @@ zhang_yu_lan={
 	female=yes
 	father="zhang_heng"
 	culture="jingzhou"
-	rite="zhengyi"
+	rite=wudoumidao
 	diplomacy="6"
 	martial="7"
 	stewardship="6"
@@ -954,6 +955,7 @@ zhang_yu_lan={
 	138.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	216.7.1={
 		death=yes
 	}
@@ -966,7 +968,7 @@ zhang_zheng={
 	dynasty_house="house_111010024044013"
 	father="zhang_heng"
 	culture="jingzhou"
-	rite="zhengyi"
+	rite=wudoumidao
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -979,6 +981,7 @@ zhang_zheng={
 	138.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	194.7.1={
 		death=yes
 	}
@@ -991,7 +994,7 @@ zhang_kui={
 	dynasty_house="house_111010024044013"
 	father="zhang_heng"
 	culture="jingzhou"
-	rite="zhengyi"
+	rite=wudoumidao
 	diplomacy="7"
 	martial="4"
 	stewardship="8"
@@ -1004,6 +1007,7 @@ zhang_kui={
 	138.7.1={
 		birth=yes
 	}
+	190.1.1 = { rite = zhengyi }	# 恢复原值（此前开局由原 160 开局脚本 改写）
 	246.7.1={
 		death=yes
 	}

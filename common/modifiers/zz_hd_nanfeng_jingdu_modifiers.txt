@@ -1,0 +1,38 @@
+﻿# 2026-12-15 南方风味第三期：五月竞渡结算的县修正（首府县）。仿 hd_nuo_local_county_*。
+# 所祭非本地之神时用 _half 档，县民好感减半。
+
+hd_nanfeng_jingdu_county_1 = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_nanfeng_jingdu_county_2 = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+
+hd_nanfeng_jingdu_county_3 = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+}
+
+hd_nanfeng_jingdu_county_1_half = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 2.5
+}
+
+hd_nanfeng_jingdu_county_2_half = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 5
+}
+
+hd_nanfeng_jingdu_county_3_half = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 7.5
+}
+
+# 大成：首府县 5 年内征召兵略增（写法同原版 divide_and_conquer_modifier）
+hd_nanfeng_jingdu_levy_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+}

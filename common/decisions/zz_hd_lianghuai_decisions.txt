@@ -1,0 +1,166 @@
+﻿# 两淮风味：三项特色决议（2026-12-15）
+# 点下后先进一则写当地情形的事件（events/zz_hd_lianghuai_juece_events.txt），做法与得失由选项决定
+# 合肥、寿春已有特殊建筑，这里只给所在县加修正，不另造建筑
+
+# 修淮上陂塘：据有寿春可修芍陂；190 年起据有沛郡可开郑陂，两地都有可分兵且田且守。陂塘每处限修一次，看县修正
+hd_lianghuai_beitang_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_great_project.dds" }
+	decision_group_type = realm
+	desc = hd_lianghuai_beitang_decision_desc
+	selection_tooltip = hd_lianghuai_beitang_decision_tooltip
+	confirm_text = hd_lianghuai_beitang_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			hd_lianghuai_shaobei_ok_trigger = yes
+			hd_lianghuai_zhengbei_ok_trigger = yes
+			hd_lianghuai_tianshou_ok_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = major_gold_value }
+
+	effect = {
+		custom_tooltip = hd_lianghuai_beitang_decision_effect_tt
+		hidden_effect = {
+			if = {
+				limit = { hd_lianghuai_tianshou_ok_trigger = yes }
+				trigger_event = hd_lianghuai.2001
+			}
+			else_if = {
+				limit = {
+					hd_lianghuai_shaobei_ok_trigger = yes
+					hd_lianghuai_zhengbei_ok_trigger = yes
+				}
+				trigger_event = hd_lianghuai.2001
+			}
+			else_if = {
+				limit = { hd_lianghuai_shaobei_ok_trigger = yes }
+				trigger_event = hd_lianghuai.2002
+			}
+			else = { trigger_event = hd_lianghuai.2003 }
+		}
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_major_gold_value
+		}
+	}
+}
+
+# 单马造合肥：190 年起据有合肥，繁荣很低或控制未复（刚经战乱）。修正存续期间不再出现
+hd_lianghuai_hefei_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds" }
+	decision_group_type = realm
+	desc = hd_lianghuai_hefei_decision_desc
+	selection_tooltip = hd_lianghuai_hefei_decision_tooltip
+	confirm_text = hd_lianghuai_hefei_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 190
+		highest_held_title_tier >= tier_duchy
+		hd_dongbei_county_in_realm_trigger = { COUNTY = c_uuii_p_2000 }
+		title:c_uuii_p_2000 = {
+			NOR = {
+				has_county_modifier = hd_lianghuai_hefei_min_modifier
+				has_county_modifier = hd_lianghuai_hefei_cheng_modifier
+			}
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = hd_lianghuai_hefei_canpo_tt
+			title:c_uuii_p_2000 = {
+				OR = {
+					prosperity_level < bad_prosperity_level
+					county_control < medium_county_control
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = hd_lianghuai_hefei_decision_effect_tt
+		trigger_event = hd_lianghuai.2011
+	}
+
+	ai_check_interval = 60
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 安置淮上流人：304 年起，首府在两淮，北方有战事
+hd_lianghuai_liuren_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = realm
+	desc = hd_lianghuai_liuren_decision_desc
+	selection_tooltip = hd_lianghuai_liuren_decision_tooltip
+	confirm_text = hd_lianghuai_liuren_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 304
+		highest_held_title_tier >= tier_duchy
+		hd_lianghuai_fw_all_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = hd_lianghuai_liuren_war_tt
+			hd_lianghuai_beifang_war_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		# 衣冠南渡“招集流民”、天子“招抚流民”“招募流民”已安置过的县，不重复得益
+		custom_tooltip = {
+			text = hd_lianghuai_liuren_done_tt
+			capital_county = {
+				NOR = {
+					has_county_modifier = hd_yiguan_liumin_county_modifier
+					has_county_modifier = hd_dc_rec_resettle_refugees_county_modifier
+					has_county_modifier = hd_dc_col_refugees_county_modifier
+				}
+			}
+		}
+	}
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 15 }
+
+	effect = {
+		custom_tooltip = hd_lianghuai_liuren_decision_effect_tt
+		trigger_event = hd_lianghuai.2021
+	}
+
+	ai_check_interval = 60
+	ai_potential = { is_at_war = no }
+	ai_will_do = {
+		base = 25
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}

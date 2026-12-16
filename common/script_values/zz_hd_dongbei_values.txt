@@ -1,0 +1,31 @@
+﻿# 东北风味：数值（2026-12-15）
+
+# Scope：角色。AI 花钱办决议前，手头要有花费的两倍
+hd_dongbei_ai_medium_gold_value = {
+	value = medium_gold_value
+	multiply = 2
+}
+hd_dongbei_ai_major_gold_value = {
+	value = major_gold_value
+	multiply = 2
+}
+hd_dongbei_ai_massive_gold_value = {
+	value = massive_gold_value
+	multiply = 1.5
+}
+
+# 戾陵堰：距本阶段开始已过几年。读前须先判有 hd_dongbei_liling_year
+hd_dongbei_liling_years_value = {
+	value = current_year
+	subtract = global_var:hd_dongbei_liling_year
+}
+
+# Scope：县头衔。立侨郡、种桑柘已过几年；读前须先判有对应变量
+hd_dongbei_qiaojun_years_value = {
+	value = current_year
+	subtract = var:hd_dongbei_qiaojun_year
+}
+hd_dongbei_sangzhe_years_value = {
+	value = current_year
+	subtract = var:hd_dongbei_sangzhe_year
+}

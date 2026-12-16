@@ -1,0 +1,143 @@
+﻿# 西北风味（河西与关陇）：筑候坞、教作耧犁、复行五铢（西北一，2026-12-15）
+# 点下后进一则写风土的事件（events/zz_hd_xibei_hexi_events.txt 2001–2021），得失由选项决定
+# 筑候坞、教作耧犁属开发类：一地一次，电脑也做；复行五铢属交流类：10 年一次，只给玩家
+
+# 筑候坞：据左冯翊或北地，境内不靖
+hd_xibei_houwu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_houwu_decision_desc
+	selection_tooltip = hd_xibei_houwu_decision_tooltip
+	confirm_text = hd_xibei_houwu_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		NOT = { government_has_flag = government_is_nomadic }
+		OR = {
+			hd_xibei_houwu_place_trigger = { DUCHY = d_fengyi }
+			hd_xibei_houwu_place_trigger = { DUCHY = d_beidi }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		custom_tooltip = {
+			text = hd_xibei_houwu_trouble_tt
+			OR = {
+				hd_xibei_houwu_ready_trigger = { DUCHY = d_fengyi }
+				hd_xibei_houwu_ready_trigger = { DUCHY = d_beidi }
+			}
+		}
+	}
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = hd_xibei_houwu_decision_effect_tt
+		trigger_event = hd_xibei.2001
+	}
+
+	# 史实在元初三年（116）
+	ai_check_interval = 36
+	ai_potential = { current_year >= 107 }
+	ai_will_do = {
+		base = 50
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 教作耧犁：据敦煌或酒泉，主事者晓学问或治理
+hd_xibei_louli_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_louli_decision_desc
+	selection_tooltip = hd_xibei_louli_decision_tooltip
+	confirm_text = hd_xibei_louli_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		NOT = { government_has_flag = government_is_nomadic }
+		OR = {
+			hd_xibei_louli_place_trigger = { DUCHY = d_dunhuang_hexi }
+			hd_xibei_louli_place_trigger = { DUCHY = d_jiuquan }
+		}
+	}
+
+	is_valid = {
+		OR = {
+			learning >= 10
+			stewardship >= 10
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = hd_xibei_louli_decision_effect_tt
+		trigger_event = hd_xibei.2011
+	}
+
+	# 史实在嘉平中（249–254）
+	ai_check_interval = 60
+	ai_potential = {
+		current_year >= 249
+		is_at_war = no
+	}
+	ai_will_do = {
+		base = 50
+		modifier = {
+			factor = 0
+			gold < hd_dongbei_ai_medium_gold_value
+		}
+	}
+}
+
+# 复行五铢：泰始中河西废钱用布（265），至唐武德四年（621）废五铢、行开元钱为止
+hd_xibei_wuzhu_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	decision_group_type = realm
+	desc = hd_xibei_wuzhu_decision_desc
+	selection_tooltip = hd_xibei_wuzhu_decision_tooltip
+	confirm_text = hd_xibei_wuzhu_decision_confirm
+
+	is_shown = {
+		is_landed = yes
+		current_year >= 265
+		current_year <= 620
+		highest_held_title_tier >= tier_kingdom
+		NOT = { government_has_flag = government_is_nomadic }
+		hd_xibei_fw_hexi_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = hd_xibei_wuzhu_cities_tt
+			any_sub_realm_county = {
+				count >= 3
+				hd_xibei_hexi_county_trigger = yes
+				any_county_province = { has_holding_type = city_holding }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = { is_available_adult = yes }
+
+	cost = { gold = medium_gold_value }
+	cooldown = { years = 10 }
+
+	effect = {
+		custom_tooltip = hd_xibei_wuzhu_decision_effect_tt
+		trigger_event = hd_xibei.2021
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

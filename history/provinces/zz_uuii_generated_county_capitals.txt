@@ -17,12 +17,10 @@
 # YUGU
 3844 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = jingxue
+	culture = fuyu
 	holding = nomad_holding
-	304.11.20 = {
-		culture = fuyu
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # DABO
 3848 = {
@@ -34,24 +32,21 @@
 # FANGHE
 4431 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = sushen
+	rite = yemaek_shamanism
+	culture = fuyu
 	holding = tribal_holding
-	304.11.20 = {
-		culture = fuyu
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_fuyu
 ## c_uuii_p_3837
 # YAFU
 3837 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = jingxue
+	culture = fuyu
 	holding = nomad_holding
-	304.11.20 = {
-		culture = hd_yuwen
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	304.11.20 = { culture = hd_yuwen }
 }
 # HUI1
 3838 = {
@@ -78,9 +73,10 @@
 # LOUDI
 5057 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = cheshi
 	holding = nomad_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6433
 6365 = {
@@ -130,9 +126,10 @@
 # PROVINCE_6695
 6619 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = cheshi
 	holding = nomad_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_heishui
 ## c_uuii_p_5533
@@ -157,9 +154,10 @@
 # PROVINCE_5567
 5533 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = tengri_pagan
 	culture = pulei
 	holding = nomad_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6075
 6020 = {
@@ -225,9 +223,10 @@
 # PROVINCE_5496
 5465 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = tengri_pagan
 	culture = pulei
 	holding = nomad_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_5672
 5632 = {
@@ -265,18 +264,20 @@
 # PROVINCE_6282
 6222 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = tengri_pagan
 	culture = pulei
 	holding = nomad_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_suiye
 ## c_uuii_p_4971
 # SHANGGAO
 4971 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = tengri_pagan
 	culture = wusun
 	holding = nomad_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6013
 5961 = {
@@ -338,9 +339,10 @@
 # NAWEI
 3813 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = beidifangling
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_yuwen
 	}
@@ -361,9 +363,10 @@
 # KEXI
 3819 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = beidifangling
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_yuwen
 	}
@@ -562,7 +565,7 @@
 229 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = xianling
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -593,7 +596,7 @@
 6045 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = xianling
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -611,7 +614,7 @@
 6917 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = shaodang
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -635,7 +638,7 @@
 4005 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = shaodang
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -664,7 +667,7 @@
 4373 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = shaodang
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -703,7 +706,7 @@
 6673 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = xianling
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -714,7 +717,7 @@
 4991 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = xianling
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -737,7 +740,7 @@
 6651 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = xianling
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -748,7 +751,7 @@
 5106 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = xianling
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -1352,9 +1355,11 @@
 # MACHENG
 1296 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = tribal_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_nan_xiongnu
 	}
@@ -1442,9 +1447,11 @@
 # DAOREN
 1314 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = castle_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_tuoba
 	}
@@ -1466,12 +1473,15 @@
 1318 = {
 	province_size = 1	# hd_ss
 	special_district_slot = yungang_grottoes_01_district
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = tribal_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_tuoba
 	}
+	460.1.1 = { rite = mahayana }	# 昙曜开凿云冈石窟（460）；原佛教东传开局脚本 hd_fo 搬入
 }
 # QIONGLU
 2655 = {
@@ -1490,9 +1500,11 @@
 # LIEYANG
 1319 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = castle_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	253.3.1 = {
 		culture = wuhuan
 	}
@@ -1534,9 +1546,11 @@
 # WOYANG
 1323 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	253.3.1 = {
 		culture = wuhuan
 	}
@@ -1586,9 +1600,11 @@
 # QI15
 2670 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	253.3.1 = {
 		culture = wuhuan
 	}
@@ -1941,9 +1957,11 @@
 # SHANAN
 1582 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	253.3.1 = {
 		culture = jieren
 	}
@@ -2025,9 +2043,11 @@
 # SHICHENG
 1593 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = tribal_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_tuoba
 	}
@@ -2046,6 +2066,7 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = tribal_holding
+	304.11.20 = { culture = hd_hexi_xianbei }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # XUANQIU
 2744 = {
@@ -2078,6 +2099,7 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = tribal_holding
+	304.11.20 = { culture = hd_hexi_xianbei }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # BEIYI
 2750 = {
@@ -2104,6 +2126,7 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = city_holding
+	304.11.20 = { culture = hd_hexi_xianbei }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 }
 ## c_uuii_p_4722
 # SANFENG
@@ -2118,6 +2141,7 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = tribal_holding
+	304.11.20 = { culture = hd_hexi_xianbei }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 }
 # AIHAI
 4723 = {
@@ -3693,9 +3717,10 @@
 # NINGHUA
 2684 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # SHAGOU
 2685 = {
@@ -3995,9 +4020,11 @@
 # SHATUO
 1572 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = tribal_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_qifu
 	}
@@ -4057,6 +4084,7 @@
 	rite = tengri_pagan
 	culture = xiongnu
 	holding = castle_holding
+	304.11.20 = { culture = hd_hexi_xianbei }	# 原南北朝新文化开局脚本 hd_nbc 搬入
 }
 ## c_uuii_p_3089
 # CHALA
@@ -4080,9 +4108,11 @@
 # LUOYI
 3089 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = tribal_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_qifu
 	}
@@ -4561,9 +4591,11 @@
 # LIE
 1304 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_nan_xiongnu
 	}
@@ -5184,9 +5216,11 @@
 # XIANYU1
 1266 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	253.3.1 = {
 		culture = jieren
 	}
@@ -5339,9 +5373,11 @@
 # ZHENLING
 1325 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	253.3.1 = {
 		culture = wuhuan
 	}
@@ -5394,9 +5430,11 @@
 # YUANYANG
 1333 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = castle_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	190.1.1 = {
 		culture = hd_beidi
 	}
@@ -5452,9 +5490,11 @@
 # WUGAO1
 2660 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	50.1.1 = { rite = tengri_pagan }	# 建武二十六年南匈奴入塞（50）；原东汉早期宗教开局脚本 hd_eh 搬入
 	190.1.1 = {
 		culture = hd_beidi
 	}
@@ -5950,9 +5990,10 @@
 # PROVINCE_5920
 5871 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kangju
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6482
 6414 = {
@@ -5976,9 +6017,10 @@
 # PROVINCE_5930
 5881 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = tengri_pagan
 	culture = wusun
 	holding = herder_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6316
 6256 = {
@@ -6003,9 +6045,10 @@
 # TIANPING
 5024 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_5593
 5558 = {
@@ -6029,9 +6072,10 @@
 # PROVINCE_5506
 5474 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6810
 6728 = {
@@ -6043,9 +6087,10 @@
 # PROVINCE_5853
 5806 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6937
 6843 = {
@@ -6063,9 +6108,10 @@
 # PROVINCE_6716
 6638 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_yuni
 ## c_uuii_p_5480
@@ -6078,9 +6124,10 @@
 # PROVINCE_5512
 5480 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6415
 6348 = {
@@ -6104,9 +6151,10 @@
 # PROVINCE_6372
 6308 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6339
 # PROVINCE_5940
@@ -6124,9 +6172,10 @@
 # PROVINCE_6404
 6339 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kangju
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6789
 # PROVINCE_5738
@@ -6150,9 +6199,10 @@
 # PROVINCE_6877
 6789 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = dayuan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6916
 6823 = {
@@ -6278,11 +6328,9 @@
 3435 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = fuyu
+	culture = hd_woju
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	304.11.20 = { culture = goguryeo }
 }
 # TIANQING
 3898 = {
@@ -6303,11 +6351,9 @@
 3496 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = fuyu
+	culture = hd_woju
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	304.11.20 = { culture = goguryeo }
 }
 # WOJU
 3569 = {
@@ -6326,11 +6372,9 @@
 3571 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = fuyu
+	culture = hd_woju
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	304.11.20 = { culture = goguryeo }
 }
 # BINHAI
 3572 = {
@@ -6342,8 +6386,9 @@
 3900 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = fuyu
+	culture = hd_woju
 	holding = tribal_holding
+	304.11.20 = { culture = fuyu }
 }
 # LINGQUAN
 3901 = {
@@ -6374,11 +6419,9 @@
 3896 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = fuyu
+	culture = hd_woju
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	304.11.20 = { culture = goguryeo }
 }
 ##### k_uuii_goguryeo_region ############################
 
@@ -6432,9 +6475,10 @@
 # GAOGOULI
 3483 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = yemaek_shamanism
 	culture = goguryeo
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # LIANGMO
 3852 = {
@@ -10089,9 +10133,10 @@
 #
 1949 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -10106,9 +10151,10 @@
 #
 1950 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -10386,9 +10432,10 @@
 1900 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_mineguan_01_lv1_district
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -10536,7 +10583,7 @@
 #
 1919 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = tribal_holding
 	304.11.20 = {
@@ -10545,31 +10592,31 @@
 }
 #
 1924 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1925 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1929 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 1930 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 1942 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
@@ -10578,25 +10625,25 @@
 # PINGJIANG
 5016 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 # PROVINCE_5445
 5422 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5705
 5663 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6709
 6631 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -10662,25 +10709,25 @@
 # PROVINCE_5459
 5431 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 # PROVINCE_5533
 5500 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5951
 5901 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6787
 6707 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -10761,13 +10808,13 @@
 # PROVINCE_5875
 5827 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 # PROVINCE_6164
 6107 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -10786,51 +10833,51 @@
 ## c_uuii_p_5977
 # BALING
 5026 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5943
 5894 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6030
 5977 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 # PROVINCE_6882
 6793 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6935
 6841 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 ## c_uuii_p_5985
 # LILING
 5051 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5458
 5430 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5915
 5866 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -10838,7 +10885,7 @@
 5985 = {
 	province_size = 2	# hd_ss
 	special_district_slot = yuelu_academy_01_district
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = castle_holding
 }
@@ -10851,52 +10898,52 @@
 ## c_uuii_p_6623
 # XIANGYIN
 5059 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5893
 5845 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6677
 6602 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6701
 6623 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 # PROVINCE_6874
 6786 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 ## c_uuii_p_6636
 # TONGCHENG_WUCHANG
 4994 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5749
 5704 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6714
 6636 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
@@ -10911,9 +10958,10 @@
 #
 1785 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -10934,7 +10982,7 @@
 #
 1786 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -10946,7 +10994,7 @@
 }
 #
 1791 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -10954,25 +11002,25 @@
 # HUANGGU
 2322 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # CENSHAN
 3651 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # XIESHAN
 3652 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # LUOMOSHAN
 3655 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -11005,52 +11053,52 @@
 ## c_uuii_p_3669
 # ZHONGLISAI
 2040 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # WULING1
 3641 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # FUYU1
 3669 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # QI18
 3671 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # BI4
 3672 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_3670
 # FANLIANG
 3667 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # WENG
 3668 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # YE4
 3670 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
@@ -11416,25 +11464,25 @@
 # LONGYANG
 5020 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = castle_holding
 }
 # PROVINCE_5527
 5494 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6831
 6746 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6914
 6821 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -11442,39 +11490,39 @@
 # PROVINCE_5995
 5944 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 # PROVINCE_6267
 6209 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6309
 6249 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6369
 6305 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 ## c_uuii_p_6042
 # NINGXIANG
 5048 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6098
 6042 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
@@ -11486,13 +11534,13 @@
 }
 # PROVINCE_6143
 6086 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6370
 6306 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -11505,130 +11553,130 @@
 ## c_uuii_p_6386
 # PROVINCE_5685
 5643 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5969
 5919 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6026
 5973 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6454
 6386 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 ## c_uuii_p_6472
 # DONGPING
 5052 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6543
 6472 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 }
 # PROVINCE_6759
 6680 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6928
 6834 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_6494
 # PROVINCE_5519
 5486 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5717
 5674 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_5954
 5904 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6566
 6494 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = castle_holding
 }
 ## c_uuii_p_6776
 # PROVINCE_6131
 6074 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6450
 6382 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6669
 6594 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6863
 6776 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 ## c_uuii_p_6845
 # SUXI
 5043 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5656
 5617 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6838
 6752 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6939
 6845 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
@@ -11662,26 +11710,26 @@
 ## c_uuii_p_4990
 # RUICHANG
 4987 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 # GUANGJI
 4988 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 # QISHUI
 4989 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 # QICHUN
 4990 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = city_holding
 	304.11.20 = {
@@ -11690,7 +11738,7 @@
 }
 # YONGXING_XINGGUO
 4997 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
@@ -11824,39 +11872,39 @@
 1887 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_wushan_copper_mines_01_district
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 #
 1894 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SUIYANG
 3656 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # GAOYANGCHENG3
 3663 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_1888
 #
 1886 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1888 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 	304.11.20 = {
@@ -11868,13 +11916,13 @@
 }
 #
 1891 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1893 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -11882,25 +11930,25 @@
 #
 1889 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 #
 1890 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # BADONG
 3173 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # JUZHONG
 3674 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -11929,26 +11977,26 @@
 # SHAQU
 3742 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # JIANSHI
 3743 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # DANXING
 3755 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_3744
 # YANYANG
 3741 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -11956,19 +12004,19 @@
 3744 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_hd_pass_p_3744_01_district
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # MUXU
 3745 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # LIANTIANGUAN
 3746 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12047,9 +12095,10 @@
 #
 1859 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12093,9 +12142,10 @@
 #
 1862 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12140,9 +12190,10 @@
 #
 1867 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jingzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12264,26 +12315,26 @@
 ## c_uuii_p_1805
 #
 1802 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1803 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1804 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1805 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -12297,25 +12348,25 @@
 #
 1806 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 #
 1807 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1808 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1809 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -12323,13 +12374,13 @@
 #
 1810 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 #
 1815 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -12338,9 +12389,10 @@
 1812 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_zhongxiang_copper_mines_01_district
-	rite = taipingdao
+	rite = jingxue
 	culture = jingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12354,7 +12406,7 @@
 ## c_uuii_p_1813
 #
 1811 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -12363,19 +12415,19 @@
 	special_district_slot = WJ_121_hd_jiangling_city_01_lv1_district
 	districts = { district = { type = WJ_121_hd_jiangling_city_01_lv1_district level = 2 } }	# 江陵城开局建成（2026-11-28）
 	province_size = 2	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = castle_holding
 }
 #
 1814 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1816 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -12383,7 +12435,7 @@
 #
 1821 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 	370.2.13 = {
@@ -12392,13 +12444,13 @@
 }
 #
 1822 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1829 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -12406,7 +12458,7 @@
 #
 1826 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -12418,7 +12470,7 @@
 }
 #
 1827 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12426,13 +12478,13 @@
 #
 1828 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 }
 #
 1830 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12440,9 +12492,10 @@
 #
 1871 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12474,7 +12527,7 @@
 ## c_uuii_p_1877
 #
 1876 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
@@ -12483,33 +12536,33 @@
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_TK_20_50_DongTingHu_lv1_district
 	districts = { district = { type = WJ_121_TK_20_50_DongTingHu_lv1_district level = 2 } }
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 ## c_uuii_p_3660
 # JINGFU
 3658 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # BIANLI
 3659 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # JUYUAN
 3660 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # YIXIANG
 3661 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12518,9 +12571,10 @@
 # ZHANLING
 3747 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12544,25 +12598,25 @@
 # PROVINCE_5916
 5867 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # PROVINCE_6385
 6321 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6447
 6379 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6476
 6408 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12588,9 +12642,11 @@
 # PROVINCE_6299
 6239 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	160.1.26 = { rite = jingxue }	# 原东汉早期宗教开局脚本 hd_eh 搬入
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12598,14 +12654,14 @@
 ## c_uuii_p_6439
 # PROVINCE_5523
 5490 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5570
 5536 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = city_holding
 	370.2.13 = {
@@ -12614,19 +12670,19 @@
 }
 # PROVINCE_6061
 6007 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6412
 6346 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # PROVINCE_6569
 6497 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12640,9 +12696,11 @@
 # PROVINCE_5541
 5508 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = chuwu
 	culture = baipu
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	160.1.26 = { rite = jingxue }	# 原东汉早期宗教开局脚本 hd_eh 搬入
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12699,9 +12757,11 @@
 # PROVINCE_6788
 6708 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	160.1.26 = { rite = jingxue }	# 原东汉早期宗教开局脚本 hd_eh 搬入
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12722,9 +12782,11 @@
 # PROVINCE_6855
 6768 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = chuwu
 	culture = wuling
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	160.1.26 = { rite = jingxue }	# 原东汉早期宗教开局脚本 hd_eh 搬入
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12774,9 +12836,10 @@
 # SHANGMI
 1757 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = diren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12815,9 +12878,10 @@
 # WEISHI1
 1766 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12831,14 +12895,14 @@
 ## c_uuii_p_1771
 # KUIYING
 1760 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # XIAYIN
 1771 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -12850,20 +12914,20 @@
 }
 # PROVINCE_6195
 6138 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_1782
 #
 1780 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1781 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12871,13 +12935,13 @@
 1782 = {
 	province_size = 1	# hd_ss
 	special_district_slot = wudang_mountain_temples_01_district
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 #
 1783 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -12892,9 +12956,10 @@
 # SHANGRONG
 1642 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12915,9 +12980,10 @@
 # XU5
 1644 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12950,9 +13016,10 @@
 # YANGQIU
 1705 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12967,9 +13034,10 @@
 # WUCHENG5
 1707 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -12987,9 +13055,10 @@
 # BOWANG1
 1709 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13022,9 +13091,10 @@
 # BIYANG2
 1712 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13051,9 +13121,10 @@
 # CIQIU
 1713 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13086,9 +13157,10 @@
 # HUANGJI
 1719 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13103,9 +13175,10 @@
 # E1
 1722 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13144,9 +13217,10 @@
 	province_size = 6	# hd_ss
 	special_district_slot = WJ_121_hd_wancheng_city_01_lv1_district
 	districts = { district = { type = WJ_121_hd_wancheng_city_01_lv1_district level = 2 } }
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13169,9 +13243,10 @@
 # YUYANG1
 1738 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13192,9 +13267,10 @@
 # ANZHONG
 1739 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13221,9 +13297,10 @@
 # NIEYANG
 1742 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13259,9 +13336,10 @@
 # LI17
 1744 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = wuling
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13282,9 +13360,10 @@
 # LINTAO
 1762 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13320,9 +13399,10 @@
 # LUYANG1
 1763 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13357,9 +13437,10 @@
 #
 2077 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -13367,26 +13448,26 @@
 ## c_uuii_p_2080
 #
 1918 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 1923 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 2079 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 2080 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = tribal_holding
 	304.11.20 = {
@@ -13396,32 +13477,32 @@
 ## c_uuii_p_2084
 #
 2078 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 2081 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 2082 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 2083 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 2084 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = tribal_holding
 	304.11.20 = {
@@ -13432,52 +13513,52 @@
 ## c_uuii_p_3112
 #
 1778 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SHIYAN
 3112 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # XUNXIANG
 3113 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # JIYANGSAI
 3645 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_3637
 # FENGLI1
 3111 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # AOSHAN
 3637 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # XUANDI
 3638 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SHANGJIN
 3639 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -13487,51 +13568,51 @@
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_hd_pass_p_3642_01_district
 	districts = { district = { type = WJ_121_hd_pass_p_3642_01_district level = 1 } }
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = castle_holding
 }
 # KONGYANG
 3644 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # BAIMASAI
 3646 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # RONG1
 3647 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # WEIDI
 3648 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_3643
 # XICHENG3
 3107 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PINGLI
 3108 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SHANGLIAN
 3643 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
@@ -13696,20 +13777,20 @@
 ## c_uuii_p_3752
 # CENYANG
 3749 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 # WEISHAN
 3751 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # GAOCHENG2
 3752 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = castle_holding
 	190.1.1 = {
@@ -13722,14 +13803,14 @@
 ## c_uuii_p_3754
 # LIYANG3
 3753 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SHIMEN1
 3754 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -13741,118 +13822,118 @@
 }
 # PROVINCE_6525
 6455 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_5031
 # RONGMEI
 5000 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # YONGSHUN_YONGSHUN
 5003 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SHIXI
 5031 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 ## c_uuii_p_5032
 # DAYONG
 5032 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5952
 5902 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # PROVINCE_6159
 6102 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_6014
 # CILI
 5030 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5805
 5760 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6069
 6014 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 ## c_uuii_p_6424
 # PROVINCE_5492
 5461 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5936
 5887 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6068
 6013 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6419
 6352 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6462
 6394 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6494
 6424 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 ## c_uuii_p_6762
 # SHIMEN
 5023 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6724
 6646 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -13861,7 +13942,7 @@
 	province_size = 1	# hd_ss
 	special_district_slot = wulingyuan_01_district
 	districts = { district = { type = wulingyuan_01_district level = 2 } }
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 }
@@ -13870,25 +13951,25 @@
 # WUZHAI
 5005 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # PROVINCE_5612
 5575 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6820
 6736 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6827
 6743 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -13896,13 +13977,13 @@
 # MAYANG
 5010 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # TONGREN
 5293 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -13910,123 +13991,123 @@
 5864 = {
 	special_district_slot = WJ_121_TK_20_87_WanShanZhuShaKuang1Ji_district
 	districts = { district = { type = WJ_121_TK_20_87_WanShanZhuShaKuang1Ji_district level = 1 } }
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6017
 5965 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_5036
 # YONGPING
 5035 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # TONGDAO
 5036 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # HUITONG
 5044 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6024
 5971 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_5299
 # QIONGSHUI
 5288 = {
-	rite = jingxue
+	rite = chuwu
 	culture = yelang
 	holding = none
 }
 # ZHENYUAN_SIZHOU
 5289 = {
-	rite = jingxue
+	rite = chuwu
 	culture = yelang
 	holding = none
 }
 # TIXI
 5298 = {
-	rite = jingxue
+	rite = chuwu
 	culture = yelang
 	holding = none
 }
 # TAIPENGRUODONG
 5300 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 ## c_uuii_p_5436
 # HEISHI
 4492 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # LUYANG
 5013 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # TIANZHU
 5045 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_5460
 # QIANYANG_YUANZHOU
 5006 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # HUAIHUA
 5012 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5491
 5460 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # PROVINCE_5591
 5556 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_5627
 5589 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6373
 6309 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -14034,32 +14115,32 @@
 # PROVINCE_5517
 5484 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
 # PROVINCE_6358
 6297 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6465
 6397 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_6281
 # SHANGXI
 5002 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # BAOJING
 5004 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -14067,20 +14148,20 @@
 5296 = {
 	special_district_slot = WJ_121_TK_20_87_YuanLingZhuShaKuang1Ji_district
 	districts = { district = { type = WJ_121_TK_20_87_YuanLingZhuShaKuang1Ji_district level = 1 } }
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # XIUSHAN
 5346 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6341
 6281 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = baipu
 	holding = tribal_holding
 }
@@ -14300,7 +14381,7 @@
 #
 1789 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -14312,21 +14393,21 @@
 }
 #
 1790 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 ## c_uuii_p_1794
 #
 1793 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1794 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -14350,20 +14431,20 @@
 ## c_uuii_p_1797
 # YIQING
 1758 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1792 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1797 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -14376,20 +14457,20 @@
 ## c_uuii_p_1801
 #
 1798 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1799 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1801 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -14403,25 +14484,25 @@
 # FANGZHU
 3649 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # DAHONG
 3650 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # CHANGWEI
 3654 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # SHANGFEN
 3657 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -14442,9 +14523,10 @@
 # ZHENGYE
 1723 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14459,9 +14541,10 @@
 # XINDU1
 1727 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14494,9 +14577,10 @@
 # PINGSHI
 1740 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14505,9 +14589,10 @@
 # DENGQIU
 1764 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14560,9 +14645,10 @@
 # ZAN
 1773 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14577,9 +14663,10 @@
 #
 1800 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14612,9 +14699,10 @@
 #
 1834 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14630,45 +14718,45 @@
 #
 1818 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 #
 1820 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1878 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 ## c_uuii_p_1825
 #
 1819 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1823 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1824 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1825 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	190.1.1 = {
@@ -14682,25 +14770,25 @@
 #
 1879 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = city_holding
 }
 #
 1880 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jingzhou
 	holding = none
 }
 #
 1881 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1882 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -14708,7 +14796,7 @@
 #
 1883 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = castle_holding
 	190.1.1 = {
@@ -14720,13 +14808,13 @@
 }
 # PROVINCE_5602
 5565 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # PROVINCE_6058
 6004 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -14734,7 +14822,7 @@
 #
 1884 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = city_holding
 	304.11.20 = {
@@ -14746,39 +14834,39 @@
 }
 #
 1885 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 #
 1892 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 ## c_uuii_p_3738
 #
 1895 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # YICHENG4
 3738 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = tribal_holding
 }
 # HEIXUE
 3739 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
 # CHIXUE
 3740 = {
-	rite = jingxue
+	rite = chuwu
 	culture = wuling
 	holding = none
 }
@@ -14930,9 +15018,10 @@
 #
 1932 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14947,9 +15036,10 @@
 #
 1934 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -14988,9 +15078,10 @@
 #
 1943 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15010,20 +15101,20 @@
 ## c_uuii_p_1944
 #
 1935 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 1941 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
 #
 1944 = {
 	province_size = 1	# hd_ss
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = city_holding
 	304.11.20 = {
@@ -15032,7 +15123,7 @@
 }
 #
 1945 = {
-	rite = jingxue
+	rite = chuwu
 	culture = jiangxia_man
 	holding = none
 }
@@ -15049,9 +15140,10 @@
 # GONGGAO
 146 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15066,9 +15158,10 @@
 # DONGCHANG
 147 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15095,9 +15188,10 @@
 # PROVINCE_7223
 2979 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15145,9 +15239,10 @@
 # PROVINCE_4234
 4226 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15175,9 +15270,10 @@
 4535 = {
 	special_district_slot = lize_academy_01_district	# 原版映射：丽泽书院（2026-11-26）
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15207,9 +15303,10 @@
 # PROVINCE_4675
 4665 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15230,9 +15327,10 @@
 # PROVINCE_5320
 5303 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15262,9 +15360,10 @@
 # PROVINCE_4662
 4652 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15339,9 +15438,10 @@
 # PROVINCE_2958
 2953 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15350,9 +15450,10 @@
 # ZHONGYI
 123 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15385,9 +15486,10 @@
 # PROVINCE_4193
 4185 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15420,9 +15522,10 @@
 # PROVINCE_4134
 4126 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15465,9 +15568,10 @@
 # FANWU1
 239 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15512,9 +15616,10 @@
 # PROVINCE_2947
 2942 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15532,9 +15637,10 @@
 # YUANSHI
 295 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15570,9 +15676,10 @@
 # SHI4
 322 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15593,9 +15700,10 @@
 # JIUMEN
 364 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15642,9 +15750,10 @@
 # NANXINGTANG
 381 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15762,9 +15871,10 @@
 # QUNI
 487 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15897,9 +16007,10 @@
 # PROVINCE_4343
 4334 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15923,9 +16034,10 @@
 # PROVINCE_4369
 4360 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15943,9 +16055,10 @@
 # BOLING1
 473 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -15981,9 +16094,10 @@
 # XIU2
 55 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16004,9 +16118,10 @@
 # NANGONG
 68 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16030,9 +16145,10 @@
 # LIAO1
 74 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16059,9 +16175,10 @@
 # LI11
 95 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16080,9 +16197,10 @@
 # JIQIU1
 1192 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16109,9 +16227,10 @@
 # LIEREN
 1193 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16147,9 +16266,10 @@
 # PROVINCE_4667
 4657 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16167,9 +16287,10 @@
 # JULU
 1197 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16187,9 +16308,10 @@
 # PROVINCE_2871
 2867 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16236,9 +16358,10 @@
 # WUYUAN
 1215 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16265,9 +16388,10 @@
 # A1
 1217 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16297,9 +16421,10 @@
 # JINGCHENG
 1219 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16332,9 +16457,10 @@
 # WENAN
 1224 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16364,9 +16490,10 @@
 # DONGPINGSHU
 1225 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16411,9 +16538,10 @@
 # SHUZHOU1
 1228 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16452,9 +16580,10 @@
 # PROVINCE_4187
 4179 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16481,9 +16610,10 @@
 # PROVINCE_4428
 4419 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16502,9 +16632,10 @@
 # SHI3
 164 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16540,9 +16671,10 @@
 # LEXIN
 200 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16607,9 +16739,10 @@
 # PROVINCE_4319
 4310 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16639,9 +16772,10 @@
 # REN1
 1198 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16672,9 +16806,10 @@
 # ZHONGQIU1
 102 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16695,9 +16830,10 @@
 # GE
 101 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16718,9 +16854,10 @@
 # QIANTONG
 103 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16741,9 +16878,10 @@
 # ZHONGPING
 104 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16764,9 +16902,10 @@
 # DONGGUANG
 109 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16805,9 +16944,10 @@
 # PROVINCE_4304
 4295 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16822,9 +16962,10 @@
 # LAOLING
 94 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16941,9 +17082,10 @@
 # TANG
 83 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16964,9 +17106,10 @@
 # QING1
 81 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -16987,9 +17130,10 @@
 # LIAO
 80 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17047,9 +17191,10 @@
 # SHU1
 38 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17064,9 +17209,10 @@
 # XINXIANG
 31 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17093,9 +17239,10 @@
 # LINGFU
 34 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17110,9 +17257,10 @@
 # PINGYUANJIN
 39 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17127,9 +17275,10 @@
 # DONGYANG2
 47 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17150,9 +17299,10 @@
 # PROVINCE_7182
 7088 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17162,9 +17312,10 @@
 # BOYANG
 1171 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17181,12 +17332,14 @@
 	province_size = 3	# hd_ss
 	special_district_slot = WJ_121_hd_yecheng_city_01_lv1_district
 	districts = { district = { type = WJ_121_hd_yecheng_city_01_lv1_district level = 2 } }
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
+	335.1.1 = { rite = mahayana }	# 石虎诏许佛图澄传教（335）；原佛教东传开局脚本 hd_fo 搬入
 	346.12.10 = {
 		culture = diren
 	}
@@ -17231,9 +17384,10 @@
 # LINZHANG
 1181 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17260,9 +17414,10 @@
 # QIANHOU
 1183 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17324,9 +17479,10 @@
 # PROVINCE_4294
 4285 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17362,9 +17518,10 @@
 # YONGYU
 1151 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17388,9 +17545,10 @@
 # NINGXINZHONG
 1156 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17432,9 +17590,10 @@
 # DANGYIN
 1159 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17523,9 +17682,10 @@
 	province_size = 5	# hd_ss
 	special_district_slot = WJ_121_TK_20_10_WaHuangGong_lv1_district
 	districts = { district = { type = WJ_121_TK_20_10_WaHuangGong_lv1_district level = 2 } }
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17555,9 +17715,10 @@
 # ZHANG1
 1201 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17594,9 +17755,10 @@
 # PROVINCE_7210
 2227 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17623,9 +17785,10 @@
 # PROVINCE_4177
 4169 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17646,9 +17809,10 @@
 # PROVINCE_4360
 4351 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17666,9 +17830,10 @@
 # GUANGXIANG
 1203 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17690,9 +17855,10 @@
 # JIPU
 1210 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17716,9 +17882,10 @@
 # GUANSHI
 16 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17730,9 +17897,10 @@
 # QINGYUAN1
 21 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17759,9 +17927,10 @@
 # PROVINCE_4039
 4032 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17785,9 +17954,10 @@
 # PROVINCE_7037
 6943 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17806,9 +17976,10 @@
 # XIANGNIU
 721 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17823,9 +17994,10 @@
 # TIE
 714 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17849,9 +18021,10 @@
 # WEI3
 1208 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17889,9 +18062,10 @@
 # CHAOCHENG
 726 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17900,9 +18074,10 @@
 # DUNQIU
 716 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -17950,9 +18125,10 @@
 # SONGZI
 264 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18017,9 +18193,10 @@
 # PROVINCE_3553
 3546 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18055,9 +18232,10 @@
 # PROVINCE_4048
 4041 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18084,9 +18262,10 @@
 # PROVINCE_4267
 4258 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18095,9 +18274,10 @@
 # BAIXIANG
 214 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18163,9 +18343,10 @@
 # PROVINCE_2980
 2974 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18186,9 +18367,10 @@
 # PROVINCE_4044
 4037 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18203,9 +18385,10 @@
 # SHANGQUYANG
 407 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18296,9 +18479,10 @@
 # PROVINCE_4315
 4306 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18317,9 +18501,10 @@
 # JIN1
 173 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18343,9 +18528,10 @@
 # SHENZE
 400 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18363,9 +18549,10 @@
 # ANGUO
 417 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18389,9 +18576,10 @@
 # PROVINCE_6957
 6863 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18409,9 +18597,10 @@
 # PROVINCE_7193
 7099 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18435,9 +18624,10 @@
 # PROVINCE_7194
 7100 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jieren
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -18729,8 +18919,11 @@
 5497 = {
 	province_size = 1	# hd_ss
 	rite = xianbei_polytheism
-	culture = xianbei
+	culture = xiongnu
 	holding = tribal_holding
+	160.1.26 = {
+		culture = xianbei
+	}
 }
 # PROVINCE_5614
 5577 = {
@@ -18749,8 +18942,11 @@
 5503 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = jieren
+	culture = xiongnu
 	holding = tribal_holding
+	190.1.1 = {
+		culture = jieren
+	}
 }
 # PROVINCE_5844
 5798 = {
@@ -18781,8 +18977,11 @@
 5862 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = jieren
+	culture = xiongnu
 	holding = tribal_holding
+	190.1.1 = {
+		culture = jieren
+	}
 }
 # PROVINCE_6464
 6396 = {
@@ -18819,8 +19018,11 @@
 6029 = {
 	province_size = 1	# hd_ss
 	rite = xianbei_polytheism
-	culture = xianbei
+	culture = xiongnu
 	holding = tribal_holding
+	160.1.26 = {
+		culture = xianbei
+	}
 }
 # PROVINCE_6097
 6041 = {
@@ -18847,12 +19049,9 @@
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_TK_20_50_YueYaQuan_lv1_district
 	districts = { district = { type = WJ_121_TK_20_50_YueYaQuan_lv1_district level = 2 } }
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = liangzhou
 	holding = castle_holding
-	253.3.1 = {
-		culture = xianbei
-	}
 }
 # PROVINCE_6059
 6005 = {
@@ -18899,12 +19098,9 @@
 # PROVINCE_6347
 6287 = {
 	province_size = 1	# hd_ss
-	rite = tengri_pagan
+	rite = jingxue
 	culture = liangzhou
 	holding = city_holding
-	253.3.1 = {
-		culture = jieren
-	}
 }
 # PROVINCE_6856
 6769 = {
@@ -18929,9 +19125,10 @@
 # PROVINCE_6349
 6289 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = ruoqiang
 	holding = castle_holding
+	160.1.26 = { culture = xianbei rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6403
 6338 = {
@@ -18968,7 +19165,7 @@
 6626 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = jieren
+	culture = ruoqiang
 	holding = city_holding
 	190.1.1 = {
 		culture = liangzhou
@@ -19003,7 +19200,7 @@
 6800 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = jieren
+	culture = lushuihu
 	holding = city_holding
 	190.1.1 = {
 		culture = liangzhou
@@ -19292,11 +19489,16 @@
 # PROVINCE_6806
 6724 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = lushuihu
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism culture = xianbei }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	253.3.1 = {
 		culture = jieren
+	}
+	304.11.20 = {
+		rite = jingxue
+		culture = liangzhou
 	}
 }
 ## c_uuii_p_6757
@@ -19316,9 +19518,10 @@
 6757 = {
 	province_size = 1	# hd_ss
 	rite = tengri_pagan
-	culture = jieren
+	culture = lushuihu
 	holding = city_holding
 	190.1.1 = {
+		rite = jingxue
 		culture = liangzhou
 	}
 }
@@ -19344,12 +19547,9 @@
 # PROVINCE_6949
 6855 = {
 	province_size = 1	# hd_ss
-	rite = tengri_pagan
-	culture = jieren
+	rite = jingxue
+	culture = liangzhou
 	holding = castle_holding
-	190.1.1 = {
-		culture = liangzhou
-	}
 }
 ### d_long1
 ## c_guandong
@@ -19371,11 +19571,8 @@
 3032 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = jieren
+	culture = zhongqiang
 	holding = city_holding
-	253.3.1 = {
-		culture = zhongqiang
-	}
 	304.11.20 = {
 		culture = diren
 	}
@@ -19508,9 +19705,10 @@
 # ZULI
 3047 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = zhongqiang
 	holding = tribal_holding
+	160.1.26 = { culture = xianbei rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_qifu
 	}
@@ -20087,10 +20285,12 @@
 	rite = xirongfangling
 	culture = hd_xibei
 	holding = castle_holding
-	253.3.1 = {
-		culture = xiutu
-	}
 	304.11.20 = {
+		rite = jingxue
+		culture = liangzhou
+	}
+	439.1.1 = {
+		rite = xirongfangling
 		culture = lushuihu
 	}
 }
@@ -20146,6 +20346,11 @@
 	culture = xiutu
 	holding = tribal_holding
 	304.11.20 = {
+		rite = jingxue
+		culture = liangzhou
+	}
+	439.1.1 = {
+		rite = xirongfangling
 		culture = lushuihu
 	}
 }
@@ -20177,9 +20382,10 @@
 # ZHEYI
 3088 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = xiutu
 	holding = tribal_holding
+	160.1.26 = { culture = xianbei rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_qifu
 	}
@@ -20243,9 +20449,10 @@
 # WULAN
 1571 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = xianling
 	holding = tribal_holding
+	160.1.26 = { culture = xianbei rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_qifu
 	}
@@ -20278,9 +20485,10 @@
 # YASU
 3080 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = xiutu
 	holding = tribal_holding
+	160.1.26 = { culture = xianbei rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_qifu
 	}
@@ -20523,7 +20731,7 @@
 4343 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = shaodang
 	holding = tribal_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -20540,7 +20748,7 @@
 4372 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = shaodang
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -20580,7 +20788,7 @@
 4015 = {
 	province_size = 1	# hd_ss
 	rite = xirongfangling
-	culture = tangut
+	culture = shaodang
 	holding = nomad_holding
 	304.11.20 = {
 		culture = tuyuhun
@@ -20617,12 +20825,9 @@
 # PROVINCE_5852
 5805 = {
 	province_size = 1	# hd_ss
-	rite = tengri_pagan
+	rite = jingxue
 	culture = liangzhou
 	holding = castle_holding
-	253.3.1 = {
-		culture = jieren
-	}
 }
 # PROVINCE_6563
 6491 = {
@@ -20705,9 +20910,10 @@
 # province_7245
 7245 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = lushuihu
 	holding = city_holding
+	160.1.26 = { culture = xianbei rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = lushuihu
 	}
@@ -20716,15 +20922,9 @@
 # DEAN
 4983 = {
 	province_size = 1	# hd_ss
-	rite = xirongfangling
+	rite = jingxue
 	culture = liangzhou
 	holding = city_holding
-	253.3.1 = {
-		culture = xiutu
-	}
-	304.11.20 = {
-		culture = lushuihu
-	}
 }
 # PROVINCE_5706
 5664 = {
@@ -20777,15 +20977,9 @@
 # PROVINCE_4164
 4156 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = xianbei
+	rite = jingxue
+	culture = liangzhou
 	holding = castle_holding
-	253.3.1 = {
-		culture = xiutu
-	}
-	304.11.20 = {
-		culture = lushuihu
-	}
 }
 # PROVINCE_6324
 6264 = {
@@ -20885,15 +21079,9 @@
 # PROVINCE_6955
 6861 = {
 	province_size = 1	# hd_ss
-	rite = xirongfangling
+	rite = jingxue
 	culture = liangzhou
 	holding = city_holding
-	253.3.1 = {
-		culture = xiutu
-	}
-	304.11.20 = {
-		culture = lushuihu
-	}
 }
 # province_7244
 7244 = {
@@ -22427,9 +22615,10 @@
 # DONGYANG
 137 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22484,9 +22673,10 @@
 # RAOGUO
 2210 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22522,9 +22712,10 @@
 # CHUNYU
 143 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22545,9 +22736,10 @@
 # JIMO
 168 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22592,9 +22784,10 @@
 # PROVINCE_4243
 4235 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22628,9 +22821,10 @@
 # PROVINCE_4322
 4313 = {
 	province_size = 4	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22672,9 +22866,10 @@
 # PROVINCE_4378
 4369 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22707,9 +22902,10 @@
 # PROVINCE_4652
 4642 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22758,9 +22954,10 @@
 # CHANGGUANG
 187 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22840,9 +23037,10 @@
 # PROVINCE_4178
 4170 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22869,9 +23067,10 @@
 # PROVINCE_4222
 4214 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -22904,9 +23103,10 @@
 # PROVINCE_4669
 4659 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23007,9 +23207,10 @@
 # QIANZOU
 197 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23043,9 +23244,10 @@
 199 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_jiaozhou_copper_mines_01_district
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23084,9 +23286,10 @@
 # PROVINCE_7242
 4442 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23191,9 +23394,10 @@
 # PROVINCE_7152
 7058 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23235,9 +23439,10 @@
 # XING
 72 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23264,9 +23469,10 @@
 # MEI1
 463 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23287,9 +23493,10 @@
 # YANGJIAO
 705 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23298,9 +23505,10 @@
 # BI1
 709 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23327,9 +23535,10 @@
 # QIN1
 710 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23344,9 +23553,10 @@
 # KE
 75 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23374,9 +23584,10 @@
 # GUO2
 2177 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23437,9 +23648,10 @@
 # WULING
 35 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23472,9 +23684,10 @@
 # PROVINCE_7228
 3539 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23489,9 +23702,10 @@
 # XUGUAN
 37 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23585,9 +23799,10 @@
 # JUDING
 2 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23673,9 +23888,10 @@
 # PROVINCE_3570
 3563 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23780,9 +23996,10 @@
 # PUGU
 9 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23798,9 +24015,10 @@
 # FENG4
 2195 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23821,9 +24039,10 @@
 # PUTAI
 2197 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23870,9 +24089,10 @@
 # PROVINCE_4079
 4072 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23919,9 +24139,10 @@
 # PROVINCE_4307
 4298 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23955,9 +24176,10 @@
 # PROVINCE_7211
 2228 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -23990,9 +24212,10 @@
 # PROVINCE_2854
 2850 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24196,9 +24419,10 @@
 # PROVINCE_4050
 4043 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24231,9 +24455,10 @@
 # PROVINCE_5057
 5041 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = jizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24248,9 +24473,10 @@
 # PROVINCE_3409
 3403 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24271,9 +24497,10 @@
 # YUGUO
 2187 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24294,9 +24521,10 @@
 # MUQIU
 66 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24324,9 +24552,10 @@
 # AI1
 131 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24350,9 +24579,10 @@
 # LI20
 2199 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24389,9 +24619,10 @@
 2221 = {
 	province_size = 5	# hd_ss
 	special_district_slot = WJ_121_hd_linzi_city_01_lv1_district
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24419,9 +24650,10 @@
 # PROVINCE_2849
 2845 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24454,9 +24686,10 @@
 # PROVINCE_7036
 6942 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24492,9 +24725,10 @@
 # PROVINCE_4042
 4035 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24509,9 +24743,10 @@
 # PROVINCE_4106
 4098 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24567,9 +24802,10 @@
 # YUZHI
 154 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -24608,9 +24844,10 @@
 # DANGLI
 158 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -25370,6 +25607,7 @@
 	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	495.1.1 = { rite = mahayana }	# 少林寺建成（495）；原佛教东传开局脚本 hd_fo 搬入
 }
 # HUANG3
 777 = {
@@ -25418,6 +25656,7 @@
 	rite = jingxue
 	culture = han
 	holding = city_holding
+	516.1.1 = { rite = mahayana }	# 永宁寺建成（516）；原佛教东传开局脚本 hd_fo 搬入
 }
 # YIN1
 791 = {
@@ -25600,9 +25839,10 @@
 # JIA1
 1608 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -26205,9 +26445,10 @@
 # ZHAOGE
 1109 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_henei
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -26387,6 +26628,7 @@
 	346.12.10 = {
 		culture = hd_lueyang_di
 	}
+	401.12.20 = { rite = mahayana }	# 鸠摩罗什至长安、逍遥园译经（401）；原佛教东传开局脚本 hd_fo 搬入
 }
 # GAO3
 868 = {
@@ -26875,9 +27117,10 @@
 # FENNING
 4976 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = xirongfangling
 	culture = ruoqiang
 	holding = castle_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_5851
 5804 = {
@@ -26907,9 +27150,10 @@
 # PROVINCE_6348
 6288 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = shanshan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6664
 6589 = {
@@ -26953,9 +27197,10 @@
 # PROVINCE_6524
 6454 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = ruoqiang
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6726
 # PROVINCE_5872
@@ -26979,9 +27224,10 @@
 # PROVINCE_6808
 6726 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = xiaowan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6826
 # PROVINCE_4242
@@ -27005,9 +27251,10 @@
 # PROVINCE_6920
 6826 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = xirongfangling
 	culture = ruoqiang
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_7247
 6929 = {
@@ -27020,9 +27267,10 @@
 # YUANNAN
 5022 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # CHANGSHA
 5061 = {
@@ -27046,9 +27294,10 @@
 # PROVINCE_6174
 6117 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6744
 6666 = {
@@ -27060,9 +27309,10 @@
 #
 2109 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_2833
 2830 = {
@@ -27098,9 +27348,10 @@
 # PROVINCE_6488
 6420 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6819
 6735 = {
@@ -27136,9 +27387,10 @@
 # PROVINCE_6623
 6550 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6627
 # XUPU
@@ -27162,9 +27414,10 @@
 # PROVINCE_6705
 6627 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6695
 # PROVINCE_3398
@@ -27188,9 +27441,10 @@
 # PROVINCE_6775
 6695 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6781
 6701 = {
@@ -27203,9 +27457,10 @@
 # LANKOU
 5152 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = qule
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_5551
 5518 = {
@@ -27235,9 +27490,10 @@
 # PROVINCE_5861
 5814 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = qiemo
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6860
 6773 = {
@@ -27285,9 +27541,10 @@
 # PROVINCE_6731
 6653 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = qule
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_shule
 ## c_uuii_p_5060
@@ -27300,9 +27557,10 @@
 # QIAOKOU
 5060 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = juandu
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_5762
 5717 = {
@@ -27332,9 +27590,10 @@
 # PROVINCE_6429
 6361 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = xiuxun
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6461
 # LUKOU
@@ -27346,9 +27605,10 @@
 # PROVINCE_6532
 6461 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = tengri_pagan
 	culture = wusun
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6755
 6677 = {
@@ -27384,9 +27644,10 @@
 # PROVINCE_6865
 6778 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = shule
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6844
 # PROVINCE_5882
@@ -27410,9 +27671,10 @@
 # PROVINCE_6938
 6844 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = shule
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_yanqi
 ## c_uuii_p_5541
@@ -27425,9 +27687,10 @@
 # PROVINCE_5575
 5541 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = weixu
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6225
 6167 = {
@@ -27451,9 +27714,10 @@
 # PROVINCE_6120
 6063 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = shanguo
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6286
 6226 = {
@@ -27471,9 +27735,10 @@
 # PROVINCE_6171
 6114 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6128
 #
@@ -27491,9 +27756,10 @@
 # PROVINCE_6185
 6128 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6775
 #
@@ -27517,18 +27783,20 @@
 # PROVINCE_6862
 6775 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = kucha
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ### d_yutian
 ## c_uuii_p_5548
 # PROVINCE_5582
 5548 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = pishan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6491
 6423 = {
@@ -27564,9 +27832,10 @@
 # PROVINCE_5923
 5874 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = qumi
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6093
 6037 = {
@@ -27596,9 +27865,10 @@
 # PROVINCE_6081
 6026 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = shache
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6560
 6488 = {
@@ -27629,9 +27899,10 @@
 6152 = {
 	special_district_slot = hetian_mines_01_district	# 原版映射：于阗玉矿（2026-11-26）
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = khotan
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 ## c_uuii_p_6243
 # PROVINCE_5420
@@ -27649,9 +27920,10 @@
 # PROVINCE_6303
 6243 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = shache
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6490
 6422 = {
@@ -27687,9 +27959,10 @@
 # PROVINCE_6853
 6766 = {
 	province_size = 1	# hd_ss
-	rite = mahayana
+	rite = mazdayasna
 	culture = qule
 	holding = castle_holding
+	160.1.26 = { rite = mahayana }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 }
 # PROVINCE_6871
 6783 = {
@@ -27835,9 +28108,10 @@
 # DONGGUAN1
 2231 = {
 	province_size = 3	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -27879,9 +28153,10 @@
 # FULAI
 231 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -27961,9 +28236,10 @@
 2234 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_yishan_district
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28017,9 +28293,10 @@
 # GUI
 257 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28052,9 +28329,10 @@
 # ZHUQI
 258 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28107,9 +28385,10 @@
 # PROVINCE_2946
 2941 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28136,9 +28415,10 @@
 # GAN
 275 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28183,9 +28463,10 @@
 # PROVINCE_7222
 2921 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28201,9 +28482,10 @@
 # LIANSHUI
 2248 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28290,9 +28572,10 @@
 # HAIXI
 276 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28447,9 +28730,10 @@
 # ZHUIQI
 2254 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28502,9 +28786,10 @@
 # PROVINCE_4551
 4542 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28525,9 +28810,10 @@
 # PINGAN
 302 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28581,9 +28867,10 @@
 # PROVINCE_4539
 4530 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28638,9 +28925,10 @@
 # WUYANG
 377 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28723,9 +29011,10 @@
 # PROVINCE_7232
 3996 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28844,9 +29133,10 @@
 # PROVINCE_4132
 4124 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28874,9 +29164,10 @@
 # GAOCHAI
 2289 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28891,9 +29182,10 @@
 # ZHONGLI
 399 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28920,9 +29212,10 @@
 # YINPING
 402 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -28975,9 +29268,10 @@
 # XIANGBI
 379 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29016,9 +29310,10 @@
 # PROVINCE_6994
 6900 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29039,9 +29334,10 @@
 # PROVINCE_7068
 6974 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29109,9 +29405,10 @@
 # GUANGQI
 411 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29178,9 +29475,10 @@
 # PROVINCE_4526
 4517 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29189,9 +29487,10 @@
 # BIYANG
 466 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29218,9 +29517,10 @@
 # XIAO
 481 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29297,9 +29597,10 @@
 # PROVINCE_7103
 7009 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29451,9 +29752,10 @@
 # LOUTING
 2252 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29512,9 +29814,10 @@
 # PROVINCE_3383
 3377 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29541,9 +29844,10 @@
 # PROVINCE_4016
 4009 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29570,9 +29874,10 @@
 # PROVINCE_4034
 4027 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29619,9 +29924,10 @@
 # PROVINCE_4316
 4307 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29654,9 +29960,10 @@
 # PROVINCE_4658
 4648 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29665,9 +29972,10 @@
 # GAIXIA
 587 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29706,9 +30014,10 @@
 # LOULIN
 291 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -29747,9 +30056,10 @@
 # PROVINCE_7137
 7043 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -30622,6 +30932,7 @@
 	rite = jingxue
 	culture = yangzhou
 	holding = castle_holding
+	527.1.1 = { rite = mahayana }	# 同泰寺建成（527）；原佛教东传开局脚本 hd_fo 搬入
 }
 # PROVINCE_4456
 4447 = {
@@ -31131,9 +31442,10 @@
 #
 2025 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -31204,9 +31516,10 @@
 # PROVINCE_4730
 4720 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -32671,6 +32984,7 @@
 	rite = jingxue
 	culture = dongou
 	holding = tribal_holding
+	598.1.1 = { rite = mahayana }	# 智顗遗愿建国清寺（598）；原佛教东传开局脚本 hd_fo 搬入
 }
 ## c_uuii_p_6039
 # DONGYANG
@@ -33441,9 +33755,10 @@
 #
 2072 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36212,6 +36527,7 @@
 	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	386.1.1 = { rite = mahayana }	# 慧远建东林寺（386）；原佛教东传开局脚本 hd_fo 搬入
 }
 # PROVINCE_6650
 6577 = {
@@ -36366,9 +36682,10 @@
 #
 1975 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36401,9 +36718,10 @@
 #
 2039 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36448,9 +36766,10 @@
 # PROVINCE_2428
 2425 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36515,9 +36834,10 @@
 # PROVINCE_4499
 4490 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yangzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36541,9 +36861,10 @@
 # AN3
 551 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36588,9 +36909,10 @@
 # YUANJU
 2432 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36617,9 +36939,10 @@
 # RONG
 548 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36634,9 +36957,10 @@
 # NINGLING
 555 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36663,9 +36987,10 @@
 # XINLI1
 576 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36704,9 +37029,10 @@
 # ZAI
 2328 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36727,9 +37053,10 @@
 # YUCHANG
 573 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36770,9 +37097,10 @@
 # DALIANG
 645 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36799,9 +37127,10 @@
 # PINGQIU
 674 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36835,9 +37164,10 @@
 # FUGOU
 2337 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36864,9 +37194,10 @@
 # ZHOU3
 2339 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36893,9 +37224,10 @@
 # GULING
 2342 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36954,9 +37286,10 @@
 # PROVINCE_4432
 4423 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -36977,9 +37310,10 @@
 # XIANGLING
 569 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37012,9 +37346,10 @@
 # LIU2
 591 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37029,9 +37364,10 @@
 # ZENG1
 561 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37058,9 +37394,10 @@
 # ZHONGMOU
 633 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37076,9 +37413,10 @@
 618 = {
 	special_district_slot = kaifeng_palace_01_district	# 开封皇城挪到开封男爵领（2026-11-26，原在大梁 572）
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37118,9 +37456,10 @@
 # MALING
 641 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zheng_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37232,9 +37571,10 @@
 # TANGAO
 369 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37284,9 +37624,10 @@
 # BI
 647 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37333,9 +37674,10 @@
 # ANCHENG
 655 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37368,9 +37710,10 @@
 # YANGWU
 659 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37391,9 +37734,10 @@
 # XU1
 664 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37414,9 +37758,10 @@
 # WANPU
 666 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37437,9 +37782,10 @@
 # TAOREN
 669 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37472,9 +37818,10 @@
 # PU1
 679 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37507,9 +37854,10 @@
 # CAO1
 681 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37533,9 +37881,10 @@
 # DIQIU
 686 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37560,9 +37909,10 @@
 # PROVINCE_2847
 2843 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37601,9 +37951,10 @@
 # PROVINCE_2856
 2852 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37630,9 +37981,10 @@
 # HUAN
 350 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37647,9 +37999,10 @@
 # HOU
 352 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37676,9 +38029,10 @@
 # GANG
 341 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37711,9 +38065,10 @@
 # CHENG1
 356 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37746,9 +38101,10 @@
 # PROVINCE_4213
 4205 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37804,9 +38160,10 @@
 # XUN
 685 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37853,9 +38210,10 @@
 # MENG2
 697 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37888,9 +38246,10 @@
 # DUGUAN
 703 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37926,9 +38285,10 @@
 # GU
 49 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -37961,9 +38321,10 @@
 # LU
 51 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38008,9 +38369,10 @@
 # PROVINCE_4655
 4645 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_wei_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38031,9 +38393,10 @@
 # SHIMEN
 2185 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38061,9 +38424,10 @@
 # PROVINCE_4419
 4410 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38084,9 +38448,10 @@
 # LIANGQIU
 521 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38119,9 +38484,10 @@
 # JIYING
 537 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38180,9 +38546,10 @@
 # PROVINCE_7181
 7087 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38244,9 +38611,10 @@
 # PROVINCE_4122
 4114 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38352,9 +38720,10 @@
 # PROVINCE_4313
 4304 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38375,9 +38744,10 @@
 # RONGYE
 2314 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38442,9 +38812,10 @@
 # TIAO
 2396 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38483,9 +38854,10 @@
 # PROVINCE_6993
 6899 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38512,9 +38884,10 @@
 # PROVINCE_4358
 4349 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38530,9 +38903,10 @@
 # CHONGQIU
 458 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38541,9 +38915,10 @@
 # JUYE
 461 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38609,9 +38984,10 @@
 # PROVINCE_3539
 3532 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38644,9 +39020,10 @@
 # PROVINCE_4528
 4519 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38667,9 +39044,10 @@
 # PROVINCE_7031
 6937 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38690,9 +39068,10 @@
 # PROVINCE_7184
 7090 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38812,9 +39191,10 @@
 # QING2
 631 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_zhou_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38928,9 +39308,10 @@
 # PROVINCE_3933
 3926 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -38971,9 +39352,10 @@
 # LANG
 435 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39012,9 +39394,10 @@
 # PROVINCE_4182
 4174 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39029,9 +39412,10 @@
 # XIANQIU
 460 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39052,9 +39436,10 @@
 # JI5
 516 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39099,9 +39484,10 @@
 # SHANYANG2
 518 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39287,9 +39673,10 @@
 # LIGU
 391 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = qingzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39305,9 +39692,10 @@
 # AILING
 20 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39391,9 +39779,10 @@
 # PROVINCE_3385
 3379 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39458,9 +39847,10 @@
 # PROVINCE_6979
 6885 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39469,9 +39859,10 @@
 # FEI
 345 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_qi_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -39608,7 +39999,7 @@
 2824 = {
 	province_size = 1	# hd_ss
 	rite = guiwu
-	culture = liaoren
+	culture = nanman
 	holding = tribal_holding
 	190.1.1 = {
 		culture = nanman
@@ -39672,7 +40063,7 @@
 3207 = {
 	province_size = 1	# hd_ss
 	rite = guiwu
-	culture = liaoren
+	culture = nanman
 	holding = tribal_holding
 	190.1.1 = {
 		culture = nanman
@@ -39767,7 +40158,7 @@
 7006 = {
 	province_size = 1	# hd_ss
 	rite = guiwu
-	culture = liaoren
+	culture = nanman
 	holding = tribal_holding
 	190.1.1 = {
 		culture = nanman
@@ -40239,9 +40630,10 @@
 # SHEHONG
 3304 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = guiwu
 	culture = banshun
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -40396,9 +40788,10 @@
 # XUANWU1
 3305 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = guiwu
 	culture = banshun
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -40451,9 +40844,10 @@
 # TONGSHAN
 3302 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = guiwu
 	culture = banshun
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -40887,7 +41281,7 @@
 3159 = {
 	province_size = 1	# hd_ss
 	rite = guiwu
-	culture = liaoren
+	culture = nanman
 	holding = tribal_holding
 	190.1.1 = {
 		culture = nanman
@@ -41140,9 +41534,10 @@
 # ZIYANG
 3236 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
-	culture = liaoren
+	rite = jingxue
+	culture = yizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -41215,9 +41610,10 @@
 # SHIJIAN1
 3243 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = guiwu
 	culture = qingyi
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -41296,9 +41692,10 @@
 # PSHAN
 3256 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = guiwu
 	culture = qingyi
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -41368,7 +41765,7 @@
 3269 = {
 	province_size = 1	# hd_ss
 	rite = guiwu
-	culture = ranpang
+	culture = qingyi
 	holding = tribal_holding
 	190.1.1 = {
 		culture = qingyi
@@ -41416,7 +41813,7 @@
 3277 = {
 	province_size = 1	# hd_ss
 	rite = guiwu
-	culture = ranpang
+	culture = qingyi
 	holding = city_holding
 	190.1.1 = {
 		culture = qingyi
@@ -41460,9 +41857,10 @@
 # NIUBEI
 3720 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
-	culture = ranpang
+	rite = jingxue
+	culture = yizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -41538,9 +41936,10 @@
 	province_size = 5	# hd_ss
 	special_district_slot = WJ_121_TK_20_21_JinGuanCheng_lv1_district
 	districts = { district = { type = WJ_121_TK_20_21_JinGuanCheng_lv1_district level = 2 } }
-	rite = taipingdao
+	rite = jingxue
 	culture = yizhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -41579,9 +41978,10 @@
 # PROVINCE_7135
 7041 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
-	culture = ranpang
+	rite = jingxue
+	culture = yizhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -42591,9 +42991,11 @@
 # CHANGLI
 3480 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -42672,9 +43074,11 @@
 # HUSU
 3771 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -42724,9 +43128,11 @@
 # BAOZU
 3787 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -42741,9 +43147,11 @@
 # WUJIE
 3789 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -42799,9 +43207,7 @@
 	culture = hd_dongbei
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 346年开局持有人非天朝制，保留部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 ## c_uuii_p_3348
 # BOJI
@@ -42810,9 +43216,7 @@
 	rite = yemaek_shamanism
 	culture = ye
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 # LIANGGU
 3889 = {
@@ -42863,9 +43267,7 @@
 	culture = youzhou
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 # LIEKOU
 3408 = {
@@ -42876,9 +43278,7 @@
 	184.1.1 = { holding = tribal_holding } # 184年开局持有人非天朝制，保留部落
 	218.1.1 = { holding = castle_holding } # 218年开局持有人为天朝制
 	346.12.10 = { holding = tribal_holding } # 346年开局持有人非天朝制，保留部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 # DAIFANG
 3409 = {
@@ -42887,9 +43287,7 @@
 	culture = youzhou
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 # HANZI
 3418 = {
@@ -42898,9 +43296,7 @@
 	culture = youzhou
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 ## c_uuii_p_3886
 # ZHENFAN
@@ -43043,8 +43439,9 @@
 3458 = {
 	special_district_slot = WJ_121_liaodong_salt_mines_01_district
 	rite = jingxue
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = none
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # LIANYUNDAO
 3477 = {
@@ -43092,9 +43489,11 @@
 # HUTUSAI
 2616 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_duan
 	}
@@ -43109,9 +43508,11 @@
 # LUYE
 2617 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_duan
 	}
@@ -43145,9 +43546,11 @@
 3484 = {
 	special_district_slot = WJ_121_hd_longcheng_city_01_lv1_district	# 龙城（2026-11-28）
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -43192,9 +43595,11 @@
 # PINGGANG
 3501 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -43352,9 +43757,10 @@
 # GUANGYANG1
 1241 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	190.1.1 = {
 		culture = youzhou
 	}
@@ -43410,9 +43816,10 @@
 # CHANGPING1
 1248 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_nan_xiongnu
 	}
@@ -43481,28 +43888,18 @@
 3410 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = fuyu
+	culture = hd_dongbei
 	holding = tribal_holding
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # CHAOXIAN
 3413 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # TIXI1
 3419 = {
@@ -43514,9 +43911,7 @@
 	190.1.1 = {
 		culture = hd_dongbei
 	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	314.9.1 = { culture = goguryeo }	# 建兴二年（314）带方没于高句丽
 }
 # WUGUAN1
 3424 = {
@@ -43538,65 +43933,43 @@
 	culture = hd_dongbei
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 346年开局持有人非天朝制，保留部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # SUICHENG
 3412 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # RANDAN
 3414 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 ## c_uuii_p_3416
 # HUNMI
 3415 = {
 	province_size = 1	# hd_ss
 	rite = jingxue
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = city_holding
 	346.12.10 = { holding = tribal_holding } # 2026-11-25 乐浪新县治所：346年起高句丽占据改部落
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # ZENGCHI
 3416 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # LANGSHUI
 3442 = {
@@ -43628,14 +44001,9 @@
 3422 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = fuyu
+	culture = hd_dongbei
 	holding = tribal_holding
-	190.1.1 = {
-		culture = hd_dongbei
-	}
-	304.11.20 = {
-		culture = goguryeo
-	}
+	313.10.1 = { culture = goguryeo }	# 建兴元年（313）乐浪没于高句丽
 }
 # BEIJIANG
 3423 = {
@@ -43656,8 +44024,9 @@
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_hyesan_copper_mines_01_district
 	rite = yemaek_shamanism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # MANFANHAN
 3884 = {
@@ -43676,8 +44045,9 @@
 3444 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # RENXINGLI
 3445 = {
@@ -43690,8 +44060,9 @@
 3446 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # BOZHUO
 3447 = {
@@ -43707,9 +44078,7 @@
 	culture = hd_dongbei
 	holding = city_holding
 	404.3.24 = { holding = tribal_holding } # 404年开局持有人非天朝制，保留部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # ZHILI
 3867 = {
@@ -43729,12 +44098,12 @@
 # XIANDU
 3466 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = jingxue
+	culture = hd_dongbei
 	holding = tribal_holding
-	304.11.20 = {
-		culture = hd_murong
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
+	319.12.1 = { culture = hd_murong }	# 太兴二年（319）慕容廆取辽东
 }
 # LIAOYANG1
 3467 = {
@@ -43758,12 +44127,11 @@
 # XINCHENG6
 3850 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = jingxue
+	culture = goguryeo
 	holding = nomad_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 }
 # HOUCHENG
 3851 = {
@@ -43794,11 +44162,9 @@
 3856 = {
 	province_size = 1	# hd_ss
 	rite = xianbei_polytheism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # ZHUANQIU
 3857 = {
@@ -43817,11 +44183,9 @@
 3859 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 ## c_uuii_p_3865
 # JUJIU
@@ -43840,11 +44204,9 @@
 3865 = {
 	province_size = 1	# hd_ss
 	rite = yemaek_shamanism
-	culture = goguryeo
+	culture = hd_dongbei
 	holding = tribal_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 ## c_uuii_p_3866
 # KETING
@@ -43854,9 +44216,7 @@
 	culture = hd_dongbei
 	holding = city_holding
 	404.3.24 = { holding = tribal_holding } # 404年开局持有人非天朝制，保留部落
-	304.11.20 = {
-		culture = goguryeo
-	}
+	404.3.24 = { culture = goguryeo }	# 高句丽取辽东
 }
 # SIXIAN
 3869 = {
@@ -44037,9 +44397,11 @@
 # YIYU
 1284 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_duan
 	}
@@ -44093,9 +44455,10 @@
 # XIALUO
 1289 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_tuoba
 	}
@@ -44133,9 +44496,11 @@
 # XIAONING
 1294 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = tribal_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_nan_xiongnu
 	}
@@ -44180,12 +44545,12 @@
 # WANGPING
 3468 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = jingxue
+	culture = hd_dongbei
 	holding = nomad_holding
-	304.11.20 = {
-		culture = hd_yuwen
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
+	304.11.20 = { culture = hd_yuwen }
 }
 # XINAN
 3843 = {
@@ -44221,12 +44586,11 @@
 # QIANGSHI
 3847 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
-	culture = wuhuan
+	rite = jingxue
+	culture = goguryeo
 	holding = nomad_holding
-	304.11.20 = {
-		culture = goguryeo
-	}
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 }
 ### d_youbeiping
 ## c_uuii_p_2553
@@ -44351,6 +44715,8 @@
 	rite = jingxue
 	culture = wuhuan
 	holding = city_holding
+	190.1.1 = { holding = nomad_holding }	# 190：乌延领右北平乌桓
+	218.1.1 = { holding = city_holding }
 	304.11.20 = {
 		culture = hd_duan
 	}
@@ -44407,9 +44773,11 @@
 # XIANDU1
 3777 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_murong
 	}
@@ -44478,9 +44846,11 @@
 # HUDIYU1
 3826 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = wuhuan
 	holding = nomad_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
+	49.1.1 = { rite = beidifangling }	# 建武二十五年乌桓内附（49）；原东汉早期宗教开局脚本 hd_eh 搬入
 	304.11.20 = {
 		culture = hd_yuwen
 	}
@@ -44526,9 +44896,10 @@
 # ANLE
 1246 = {
 	province_size = 1	# hd_ss
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_duan
 	}
@@ -44544,9 +44915,10 @@
 1254 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_xiquegou_copper_mines_01_district
-	rite = xianbei_polytheism
+	rite = jingxue
 	culture = xianbei
 	holding = city_holding
+	160.1.26 = { rite = xianbei_polytheism }	# 恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	304.11.20 = {
 		culture = hd_duan
 	}
@@ -44819,9 +45191,10 @@
 # XINCHENG
 1234 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -44854,9 +45227,10 @@
 # FANGCHENG
 1236 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -44915,9 +45289,10 @@
 # YI6
 524 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -44941,9 +45316,10 @@
 # RONGCHENG
 542 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = youzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45053,9 +45429,10 @@
 # PROVINCE_7272
 2398 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45082,9 +45459,10 @@
 # PROVINCE_2851
 2847 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45117,9 +45495,10 @@
 # PROVINCE_2918
 2913 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45140,9 +45519,10 @@
 # PROVINCE_4246
 4238 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45163,9 +45543,10 @@
 #
 4658 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45174,9 +45555,10 @@
 # FANG4
 599 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45203,9 +45585,10 @@
 # LI4
 606 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45256,9 +45639,10 @@
 # PROVINCE_6989
 6895 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45279,9 +45663,10 @@
 # PROVINCE_7186
 7092 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45297,9 +45682,10 @@
 # TANGLI
 2356 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45338,9 +45724,10 @@
 # PROVINCE_4508
 4499 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45407,9 +45794,10 @@
 # ZHOULAI
 616 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45460,9 +45848,10 @@
 # PROVINCE_6980
 6886 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45515,9 +45904,10 @@
 # PROVINCE_7198
 7104 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45527,9 +45917,10 @@
 # LUPU
 2317 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45612,9 +46003,10 @@
 # PROVINCE_2863
 2859 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45647,9 +46039,10 @@
 # PROVINCE_4175
 4167 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45688,9 +46081,10 @@
 # PROVINCE_4522
 4513 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45725,9 +46119,10 @@
 # DANG
 495 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45760,9 +46155,10 @@
 # DUOYU
 529 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45833,9 +46229,10 @@
 # SHANGQIU
 533 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45869,9 +46266,10 @@
 # PROVINCE_2917
 2912 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45904,9 +46302,10 @@
 # PROVINCE_4146
 4138 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -45945,9 +46344,10 @@
 # PROVINCE_4231
 4223 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46053,9 +46453,10 @@
 # MEI6
 2372 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46114,9 +46515,10 @@
 # YOU5
 2376 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46137,9 +46539,10 @@
 # QUANQIU
 494 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46172,9 +46575,10 @@
 # MAO1
 502 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46219,9 +46623,10 @@
 # PROVINCE_7047
 6953 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46243,9 +46648,10 @@
 # TONGYANG
 1680 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46278,9 +46684,10 @@
 # PROVINCE_4226
 4218 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_chen_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46370,9 +46777,10 @@
 # YONGCHENG
 2379 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46405,9 +46813,10 @@
 # LIAN2
 2383 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46428,9 +46837,10 @@
 # LINGBI1
 2388 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46469,9 +46879,10 @@
 # PROVINCE_3959
 3952 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yanzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46504,9 +46915,10 @@
 # PROVINCE_4363
 4354 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46535,9 +46947,10 @@
 # DINGYING
 1656 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46552,9 +46965,10 @@
 # QUYANG2
 1659 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46575,9 +46989,10 @@
 # WENCHENG
 1661 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46618,9 +47033,10 @@
 # YELU
 1664 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46655,9 +47071,10 @@
 # JIANG1
 1691 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46710,9 +47127,10 @@
 # YICHUN
 1696 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46739,9 +47157,10 @@
 # LANGLING
 1699 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46757,9 +47176,10 @@
 # DENG
 1620 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46786,9 +47206,10 @@
 # ZHAOLING
 1623 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46809,9 +47230,10 @@
 # YANGCHENG2
 1624 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46839,9 +47261,10 @@
 1626 = {
 	special_district_slot = WJ_121_hd_xuanhu_city_01_lv1_district
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46875,9 +47298,10 @@
 # FUBO
 1667 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46898,9 +47322,10 @@
 # QINQIU
 1677 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46939,9 +47364,10 @@
 # PROVINCE_4584
 4575 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46968,9 +47394,10 @@
 # PROVINCE_7158
 7064 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -46980,9 +47407,10 @@
 # XIBUGENG
 1613 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47015,9 +47443,10 @@
 # XIHUA
 1619 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47032,9 +47461,10 @@
 # PROVINCE_4309
 4300 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47049,9 +47479,10 @@
 # PROVINCE_4327
 4318 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47067,9 +47498,10 @@
 # LV3
 1676 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47096,9 +47528,10 @@
 # HUQIU2
 1686 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47119,9 +47552,10 @@
 # XI3
 1688 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47154,9 +47588,10 @@
 # PROVINCE_4136
 4128 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = xuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47198,9 +47633,10 @@
 # CHANGPING2
 2340 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47209,9 +47645,10 @@
 # CHENLING
 732 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47238,9 +47675,10 @@
 # XU
 738 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47261,9 +47699,10 @@
 # FEN
 740 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47284,9 +47723,10 @@
 # WAN
 745 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47295,9 +47735,10 @@
 # YANGLING
 746 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47312,9 +47753,10 @@
 # HUREN
 747 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47369,9 +47811,10 @@
 # NIULAN
 1636 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47393,9 +47836,10 @@
 1638 = {
 	province_size = 1	# hd_ss
 	special_district_slot = WJ_121_wuyang_iron_mines_01_district
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47434,9 +47878,10 @@
 # ZHANBAN
 1646 = {
 	province_size = 1	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47457,9 +47902,10 @@
 # HU4
 1651 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = yuzhou
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47492,9 +47938,10 @@
 # PROVINCE_4328
 4319 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = city_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47521,9 +47968,10 @@
 # PROVINCE_7252
 7005 = {
 	province_size = 2	# hd_ss
-	rite = taipingdao
+	rite = jingxue
 	culture = hd_han_state
 	holding = castle_holding
+	172.1.1 = { rite = taipingdao }	# 熹平年间张角传太平道，160 及以前为经学；恢复原值（此前开局由原东汉早期宗教开局脚本 hd_eh 改写）
 	218.1.1 = {
 		rite = jingxue
 	}
@@ -47737,6 +48185,8 @@
 	rite = xianbei_polytheism
 	culture = xianbei
 	holding = herder_holding
+	160.1.26 = { holding = nomad_holding }	# 160开局檀石槐所领县改游牧领地（原开局脚本 set_holding_type 搬入）
+	160.1.27 = { holding = herder_holding }	# 只到 160 开局，次日恢复牧民领地
 	304.11.20 = {
 		culture = hd_tuoba
 	}
