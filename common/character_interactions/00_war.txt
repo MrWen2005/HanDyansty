@@ -1301,6 +1301,14 @@ end_war_attacker_white_peace_interaction = {
 			}
 			factor = 0
 		}
+
+		# 2026-12-16 boki：AI 须开战满五年且双方战分都不到 60，或满八年，才提无条件和平（须置于末尾，压过上面所有加项）
+		modifier = {
+			scope:war = {
+				NOT = { hd_peace_ai_may_seek_peace_trigger = yes }
+			}
+			factor = 0
+		}
 	}
 
 	ai_accept = {

@@ -209,6 +209,21 @@ hd_dc_sta_cede_land_interaction = {
 				}
 			}
 		}
+		# 2026-12-16 boki：与和约、白和同一门槛——开战满五年且双方战分都不到 60，或满八年，才割地求和
+		modifier = {
+			factor = 0
+			scope:actor = {
+				NOT = {
+					any_character_war = {
+						hd_dc_sta_cede_land_war_trigger = {
+							ACTOR = scope:actor
+							ENEMY = scope:recipient
+						}
+						hd_peace_ai_may_seek_peace_trigger = yes
+					}
+				}
+			}
+		}
 		# （置于末尾，避免被 base 覆盖）原 ai_potential（已废弃，同时写了 is_available 时引擎忽略它）改为在此把 AI 意愿置 0
 		modifier = {
 			factor = 0

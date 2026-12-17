@@ -15,7 +15,7 @@ boki 原话：「独立统治者之间的外交距离为700。同级统治者外
 | 3 | 原 3 档关系名单，或任一方 `prestige_level >= 3` | 1500（脚本里按 1500² = 2250000 判，因为 `diplomatic_range_mult` 会让引擎距离超过 1500） |
 | 其余 | 基础距离（命中多条取最大）+ 发起者头衔加成 + 双方较高贤望等级 × 25，封顶 1500 | 算出来 |
 
-基础距离：双方 `is_independent_ruler = yes`、同一最高领主（同朝）、同一王朝（同族）→ 700（同朝、同族由 350 升到 700 是 boki 12-15 追加定案「同朝、同族也七百」）；双方 `is_landed = yes` 且 `highest_held_title_tier` 相同 → 350；相识、陆上接壤、任一方威望等级 >= 2 → 350；都不中 → 120。700 的三条抽成辅助触发器 `hd_gx_range_base700_trigger`，距离计算和 `hd_gx_range_base_wide_trigger` 共用。
+基础距离：双方 `is_independent_ruler = yes`、同一最高领主（同朝）、同一王朝（同族）→ 700（同朝、同族由 350 升到 700 是 boki 12-15 追加定案「同朝、同族也七百」）；相识、任一方威望等级 >= 2 → 350；都不中 → 120。（同级统治者、接壤 12-16 起并入 3 档，见 00.5c。）700 的三条抽成辅助触发器 `hd_gx_range_base700_trigger`，距离计算和 `hd_gx_range_base_wide_trigger` 共用。
 头衔加成（只看 ACTOR）：`tier_duchy` +50、`tier_kingdom` +100、`tier_empire` +200、`tier_hegemony` +300，县及以下 0。
 贤望：`merit_level >= 1` 时才读该人的 `merit_level`（与原版 `07_appointment_values` 的写法相同，不加政体门槛），取双方较大者 × 25。
 
@@ -83,6 +83,17 @@ boki 原话：「独立统治者之间的外交距离为700。同级统治者外
 - 只豁免同一场活动，不扩大到同在一地等情形。固定键、包装触发器名字参数不变。括号配平 138/138；生成器 `--check` 0 个文件变化。
 - 核对互动文件里另写的距离判定（只报告，没改）：常见的活动社交互动（送礼、交友、引诱、邀约等）没有另写 `in_diplomatic_range`。另写的都在与活动无关的互动里：`buy_artifact_claim`、`monastic_donation_interaction`、`lease_title_to_existing_monastic_order_interaction`、`start_dispute_border_interaction`、`start_subsume_province_interaction`、`start_teach_governor_interaction`、`steal_herd_interaction`、`gdp_pay_off_debt_for_hook_interaction`、`start_steal_trade_post_interaction`、`start_leverage_contribution_interaction` 的 `is_shown` / `is_valid` 中，以及若干互动的 `populate_recipient_list`、`ai_will_do`；`squared_distance` 也只出现在 AI 权重和候选筛选里。这些在活动中仍按引擎外交距离判。
 - 未验证：`involved_activity` 是否在宾客到场前（受邀、在途）就已存在；若是，在途宾客之间也会被豁免。另外 use_diplomatic_range 触发器里 `scope:actor.involved_activity` 能否取到值没有实测。
+
+### 00.5c 同级统治者、相邻统治者改为 1500（12-16，boki：「同级统治者、接壤基础为1500」）
+
+- 起因：boki 截图，对人物界面上标着「相邻统治者」的汉天子宣战，被「相距太远，双方的交情……不足以通达」挡住。
+- **并入 3 档（1500）**：双方都有地、且（最高头衔同级，或 `character_is_realm_neighbor`）。已从 2 档和 `hd_gx_range_base_wide_trigger` 里移走，没有重复判。现在 700 档是独立统治者、同朝、同族；350 档是相识、任一方威望等级 >= 2；陌生人 120；加成与封顶不变。
+- **接壤判定换成 `character_is_realm_neighbor`**（含隔水相邻）。原版里它和陆上版并用：`00_character_interaction_modifiers` 的 offer_vassalization 以「是 realm neighbor 但不是 land realm neighbor」判「隔海相连的远方国度」，可见前者包含隔水。作用域是人物对人物（`scope:actor = { character_is_realm_neighbor = scope:recipient }`）。仍要求双方有地。
+- **性能**：相邻判定放在 3 档 OR 的最后（先判威望、关系、同级）。`hd_gx_in_range_trigger` 拆出 `hd_gx_range_calc_trigger`（0/4/3 档都不中时按算出的上限判）。`hd_gx_range_valid_trigger` 改为 3 档只判一次：命中 3 档就只查 1500，否则直接调计算触发器，不再经固定键把 3 档重算一遍。
+- **失败提示**：新增 `hd_gx_range_fail_far_tt`「[recipient.GetShortUIName|U]相距太远」，专给已属 3 档、但首都相距超过 1500 的情形；英文「… is too far away」。原两句不变：基础 700/350 用「交情……不足以通达」，基础 120 用「素无往来」。
+- 宣战互动本身没动。固定键、两个包装触发器的名字和参数不变。
+- 自查：括号配平 142/142；`check_loc_hash` 冲突 0；文本风格脚本 0 错误、0 警告；生成器 `--check` 0 个文件变化。
+- 未验证：`character_is_realm_neighbor` 在封臣身上比的是哪一级疆域（推断是各自的下级疆域，同 12-14 的记录）；截图里那一对人物是否因此通过，要进游戏复测。
 
 ### 00.6 未验证（12-15 新增）
 

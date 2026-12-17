@@ -65,6 +65,7 @@ hd_peace.0401 = {
 			AND = {
 				NOT = { has_variable = hd_peace_treaty_locked }
 				NOT = { has_character_modifier = hd_peace_rebuffed_negotiator_modifier }
+				scope:war = { hd_peace_ai_may_seek_peace_trigger = yes }	# 2026-12-16 boki：原为开战满一年即可提，现须满五年且双方战分都不到 60，或满八年
 			}
 			scope:war = {
 				OR = {
@@ -84,7 +85,7 @@ hd_peace.0401 = {
 			hd_peace_ai_dispatch_treaty_effect = yes
 		}
 		else_if = {
-			limit = { scope:war = { war_days >= 365 } }
+			limit = { scope:war = { hd_peace_ai_may_seek_peace_trigger = yes } }
 			random = {
 				chance = 25
 				hd_peace_ai_compose_treaty_effect = yes

@@ -4,11 +4,11 @@
 #   0 档 君臣（含上级领主链）、宗藩、交战双方、同一宫廷（含客居、囚犯）、对自己 —— 不限（交给引擎，维持原版）
 #        同在一场活动（12-16）—— 也算 0 档，且同 4 档一样不查引擎外交距离
 #   4 档 挚友、结义、亲信/恩主、配偶、爱人/灵魂伴侣、死敌                    —— 不限（引擎也不查）
-#   3 档 近亲、朋友、宿敌、师生（含监护、门下）、世交、客将/主公、盟友；或任一方威望等级 >= 3 —— 1500
+#   3 档 近亲、朋友、宿敌、师生（含监护、门下）、世交、客将/主公、盟友；或任一方威望等级 >= 3；
+#        双方都有地且最高头衔同级、领地相邻（含隔水，12-16 boki：「同级统治者、接壤基础为1500」）—— 1500
 #   其余：基础距离取命中各条的最大值
 #     双方都是独立统治者、同一最高领主、同一王朝 —— 700（12-15 boki：「同朝、同族也七百」）
-#     双方都有地且最高头衔同级 350
-#     相识（潜在朋友/潜在宿敌/潜在爱人、任一方握有对方牵制）、陆上接壤；或任一方威望等级 >= 2 —— 350
+#     相识（潜在朋友/潜在宿敌/潜在爱人、任一方握有对方牵制）；或任一方威望等级 >= 2 —— 350
 #     都不中 120
 #   再加：发起者（ACTOR）最高头衔 郡 +50、州（王国级）+100、帝国级 +200、霸权 +300；双方较高的贤望等级 × 25；总和封顶 1500
 #
@@ -69,12 +69,22 @@ hd_gx_range_tier4_trigger = {
 	}
 }
 
-# 3 档：1500（任一方威望等级 >= 3，或下面的关系）
+# 3 档：1500（任一方威望等级 >= 3、下面的关系、同级统治者、领地相邻）
 hd_gx_range_tier3_trigger = {
 	OR = {
 		$ACTOR$ = { prestige_level >= 3 }
 		$RECIPIENT$ = { prestige_level >= 3 }
 		hd_gx_range_tier3_rel_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+		AND = {
+			$ACTOR$ = { is_landed = yes }
+			$RECIPIENT$ = { is_landed = yes }
+			OR = {
+				# 同级统治者
+				$ACTOR$ = { highest_held_title_tier = $RECIPIENT$.highest_held_title_tier }
+				# 领地相邻（含隔水；放最后：引擎判定，最贵）。原版用法见 00_character_interaction_modifiers 的 offer_vassalization
+				$ACTOR$ = { character_is_realm_neighbor = $RECIPIENT$ }
+			}
+		}
 	}
 }
 
@@ -100,7 +110,7 @@ hd_gx_range_tier3_rel_trigger = {
 	}
 }
 
-# 2 档：基础距离 350 的关系与名望（相识、陆上接壤、任一方威望等级 >= 2）
+# 2 档：基础距离 350 的关系与名望（相识、任一方威望等级 >= 2）
 hd_gx_range_tier2_trigger = {
 	OR = {
 		$ACTOR$ = { prestige_level >= 2 }
@@ -114,12 +124,6 @@ hd_gx_range_tier2_trigger = {
 			}
 		}
 		$RECIPIENT$ = { has_hook = $ACTOR$ }
-		# 领地接壤（放最后：引擎判定，比上面几条贵）。陆上接壤；同一领主下的相邻封臣已被「同一最高领主」覆盖
-		AND = {
-			$ACTOR$ = { is_landed = yes }
-			$RECIPIENT$ = { is_landed = yes }
-			$ACTOR$ = { character_is_land_realm_neighbor = $RECIPIENT$ }
-		}
 	}
 }
 
@@ -138,16 +142,11 @@ hd_gx_range_base700_trigger = {
 	}
 }
 
-# 基础距离高于 120 的情形（上面 700 的三条、同级统治者之间、2 档各条）
+# 基础距离高于 120 的情形（上面 700 的三条、2 档各条）
 hd_gx_range_base_wide_trigger = {
 	OR = {
 		hd_gx_range_base700_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
 		hd_gx_range_tier2_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
-		AND = {
-			$ACTOR$ = { is_landed = yes }
-			$RECIPIENT$ = { is_landed = yes }
-			$ACTOR$ = { highest_held_title_tier = $RECIPIENT$.highest_held_title_tier }
-		}
 	}
 }
 
@@ -198,10 +197,18 @@ hd_gx_in_range_trigger = {
 		always = yes
 	}
 	trigger_else_if = {
-		limit = { NOT = { hd_gx_range_anchor_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } } }
-		always = yes
+		limit = { hd_gx_range_tier3_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+		hd_gx_range_within_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ SQ = 2250000 }
 	}
 	trigger_else = {
+		hd_gx_range_calc_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+	}
+}
+
+# 0/4/3 档都不中时：按基础距离 + 头衔 + 贤望算上限（封顶 1500）。取不到锚点时判真。
+hd_gx_range_calc_trigger = {
+	trigger_if = {
+		limit = { hd_gx_range_anchor_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
 		scope:hd_gx_rp_a = {
 			OR = {
 				# 120 以内：谁都够得着，早退
@@ -209,55 +216,52 @@ hd_gx_in_range_trigger = {
 				AND = {
 					# 1500 以外：谁都够不着
 					squared_distance = { target = scope:hd_gx_rp_r value <= 2250000 }
-					OR = {
-						hd_gx_range_tier3_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
-						squared_distance = {
-							target = scope:hd_gx_rp_r
-							value <= {
-								# 基础距离：命中各条取最大
-								value = 120
-								if = {
-									limit = { hd_gx_range_base_wide_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
-									value = 350
-								}
-								if = {
-									limit = { hd_gx_range_base700_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
-									value = 700
-								}
-								# 发起者的最高头衔
-								if = {
-									limit = { $ACTOR$ = { highest_held_title_tier = tier_duchy } }
-									add = 50
-								}
-								else_if = {
-									limit = { $ACTOR$ = { highest_held_title_tier = tier_kingdom } }
-									add = 100
-								}
-								else_if = {
-									limit = { $ACTOR$ = { highest_held_title_tier = tier_empire } }
-									add = 200
-								}
-								else_if = {
-									limit = { $ACTOR$ = { highest_held_title_tier = tier_hegemony } }
-									add = 300
-								}
-								# 双方较高的贤望等级 × 25（只在等级 >= 1 时读，同原版 07_appointment_values 的写法）
-								add = {
-									value = 0
-									if = {
-										limit = { $ACTOR$ = { merit_level >= 1 } }
-										value = $ACTOR$.merit_level
-									}
-									if = {
-										limit = { $RECIPIENT$ = { merit_level >= 1 } }
-										min = $RECIPIENT$.merit_level
-									}
-									multiply = 25
-								}
-								max = 1500
-								save_temporary_value_as = hd_gx_rl
-								multiply = scope:hd_gx_rl
+					squared_distance = {
+						target = scope:hd_gx_rp_r
+						value <= {
+							# 基础距离：命中各条取最大
+							value = 120
+							if = {
+								limit = { hd_gx_range_base_wide_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+								value = 350
 							}
+							if = {
+								limit = { hd_gx_range_base700_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+								value = 700
+							}
+							# 发起者的最高头衔
+							if = {
+								limit = { $ACTOR$ = { highest_held_title_tier = tier_duchy } }
+								add = 50
+							}
+							else_if = {
+								limit = { $ACTOR$ = { highest_held_title_tier = tier_kingdom } }
+								add = 100
+							}
+							else_if = {
+								limit = { $ACTOR$ = { highest_held_title_tier = tier_empire } }
+								add = 200
+							}
+							else_if = {
+								limit = { $ACTOR$ = { highest_held_title_tier = tier_hegemony } }
+								add = 300
+							}
+							# 双方较高的贤望等级 × 25（只在等级 >= 1 时读，同原版 07_appointment_values 的写法）
+							add = {
+								value = 0
+								if = {
+									limit = { $ACTOR$ = { merit_level >= 1 } }
+									value = $ACTOR$.merit_level
+								}
+								if = {
+									limit = { $RECIPIENT$ = { merit_level >= 1 } }
+									min = $RECIPIENT$.merit_level
+								}
+								multiply = 25
+							}
+							max = 1500
+							save_temporary_value_as = hd_gx_rl
+							multiply = scope:hd_gx_rl
 						}
 					}
 				}
@@ -278,7 +282,7 @@ hd_gx_range_use_engine_trigger = {
 }
 
 # 互动 is_valid_showing_failures_only 用：失败时只出一行原因，不展开条件（不透露关系种类）。
-# 0/4 档、120 以内直接通过；其余调固定键判定。基础距离只有 120、又无 3 档关系的，用「素无往来」那句。
+# 0/4 档、120 以内直接通过；3 档只查 1500（「相距太远」）；其余按算出的上限判，基础 700/350 用「交情……不足以通达」，基础 120 用「素无往来」。
 hd_gx_range_valid_trigger = {
 	trigger_if = {
 		limit = {
@@ -289,22 +293,25 @@ hd_gx_range_valid_trigger = {
 				hd_gx_range_within_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ SQ = 14400 }
 			}
 		}
+		# 3 档只判一次：失败的唯一原因是首都相距超过 1500
 		trigger_if = {
-			limit = {
-				OR = {
-					hd_gx_range_tier3_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
-					hd_gx_range_base_wide_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
-				}
+			limit = { hd_gx_range_tier3_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
+			custom_tooltip = {
+				text = hd_gx_range_fail_far_tt
+				hd_gx_range_within_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ SQ = 2250000 }
 			}
+		}
+		trigger_else_if = {
+			limit = { hd_gx_range_base_wide_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ } }
 			custom_tooltip = {
 				text = hd_gx_range_fail_acquaint_tt
-				hd_gx_in_range_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+				hd_gx_range_calc_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
 			}
 		}
 		trigger_else = {
 			custom_tooltip = {
 				text = hd_gx_range_fail_stranger_tt
-				hd_gx_in_range_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
+				hd_gx_range_calc_trigger = { ACTOR = $ACTOR$ RECIPIENT = $RECIPIENT$ }
 			}
 		}
 	}

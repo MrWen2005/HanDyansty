@@ -1,4 +1,24 @@
-﻿# Clause availability for AI-authored proposals.
+﻿# 2026-12-16 boki：AI 主动议和的总门槛——开战满五年（1825 天），且双方战分都不到 60；满八年（2920 天）则不再看 60 分上限，
+# 以防僵持；此外一直打到 100 分再结算。Scope：战争
+# 用处：和约自动提案（hd_peace.0401）、原版白和与割地求和两个互动的 ai_will_do。
+# 只管 AI 主动提出；玩家的提议仍按 AI 接受度判断，不要把它加进 hd_peace_ai_accepts_treaty_trigger（玩家界面共用）
+hd_peace_ai_may_seek_peace_trigger = {
+	OR = {
+		AND = {
+			war_days >= 1825
+			attacker_war_score < 60
+			attacker_war_score > -60
+		}
+		# 满 100 分的照满分流程结算，不在此列
+		AND = {
+			war_days >= 2920
+			attacker_war_score < 100
+			attacker_war_score > -100
+		}
+	}
+}
+
+# Clause availability for AI-authored proposals.
 
 hd_peace_ai_can_offer_county_trigger = {
 	realm_size > 1
