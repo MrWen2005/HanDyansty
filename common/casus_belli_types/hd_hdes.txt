@@ -1,0 +1,62 @@
+﻿# 仅脚本宣战。沿东北篇以战争为单位保存战局，按原版 claim_cb 扶立。
+hd_hdes_cb = {
+ icon = conquest
+ group = claim
+ combine_into_one = no
+ should_show_war_goal_subview = yes
+ mutually_exclusive_titles = { always = yes }
+ allow_hostages = no
+ allowed_for_character = {}
+ allowed_against_character = {}
+ target_titles = claim
+ target_title_tier = all
+ target_de_jure_regions_above = yes
+ target_top_liege_if_outside_realm = no
+ ignore_effect = change_title_holder
+ should_check_for_interface_availability = no
+ valid_to_start = { always = no }
+ cost = {}
+ should_invalidate = {
+  OR = {
+   scope:claimant ?= { is_alive = no }
+   NOT = { any_in_list = { list = target_titles holder.top_liege ?= scope:defender } }
+  }
+ }
+ on_invalidated_desc = msg_county_conquest_war_invalidated_message
+ on_invalidated = { hd_hdes_end = yes }
+ on_declaration = { on_declared_war = yes }
+ on_victory_desc = { desc = hd_hdes_victory }
+ on_victory = {
+  add_truce_attacker_victory_effect = yes
+  if = {
+   limit = { scope:claimant ?= { is_alive = yes } }
+   create_title_and_vassal_change = { type = conquest_claim save_scope_as = change add_claim_on_loss = yes }
+   setup_claim_cb = {
+    titles = target_titles
+    attacker = scope:attacker
+    defender = scope:defender
+    claimant = scope:claimant
+    change = scope:change
+   }
+   resolve_title_and_vassal_change = scope:change
+  }
+  hd_hdes_end = yes
+ }
+ on_white_peace_desc = { desc = hd_hdes_defeat }
+ on_white_peace = { add_truce_white_peace_effect = yes hd_hdes_end = yes }
+ on_defeat_desc = { desc = hd_hdes_defeat }
+ on_defeat = { add_truce_attacker_defeat_effect = yes hd_hdes_end = yes }
+ on_primary_attacker_death = invalidate
+ on_primary_defender_death = inherit
+ transfer_behavior = transfer
+ attacker_allies_inherit = no
+ defender_allies_inherit = yes
+ war_name = "hd_hdes_war_name"
+ cb_name = "hd_hdes_cb_name"
+ interface_priority = 80
+ attacker_wargoal_percentage = 0.8
+ landless_attacker_needs_armies = no
+ full_occupation_by_defender_gives_victory = no
+ max_attacker_score_from_battles = 100
+ max_defender_score_from_battles = 100
+}

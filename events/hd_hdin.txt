@@ -1,0 +1,166 @@
+﻿namespace = hd_hdin
+
+hd_hdin.2001 = {
+    type = character_event
+    title = hd_hdin.2001.t
+    desc = hd_hdin.2001.desc
+    override_background = { reference = docks }
+    left_portrait = root
+    right_portrait = scope:hdin_guest
+    trigger = { scope:hdin_guest ?= { is_alive = yes is_landed = no } scope:hdin_host ?= { is_alive = yes } }
+    immediate = { save_scope_as = hdin_home }
+    option = {
+        name = hd_hdin.2001.a
+        custom_tooltip = hd_hdin.2001.source
+        pay_short_term_gold = { target = scope:hdin_guest gold = 10 } scope:hdin_host = { trigger_event = { on_action = hd_hdin_landfall days = 45 } } custom_tooltip = hd_hdin_sent
+        ai_chance = { base = 55 }
+    }
+    option = {
+        name = hd_hdin.2001.b
+        custom_tooltip = hd_hdin.2001.source
+        scope:hdin_guest = { remove_variable = hd_hdin_reserved } add_prestige = -15
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = hd_hdin.2001.c
+        custom_tooltip = hd_hdin.2001.source
+        trigger = { scope:hdin_host.gold >= 20 } scope:hdin_host = { pay_short_term_gold = { target = root gold = 20 } } scope:hdin_host = { trigger_event = { on_action = hd_hdin_landfall days = 45 } } custom_tooltip = hd_hdin_sent
+        ai_chance = { base = 15 }
+    }
+}
+
+hd_hdin.2002 = {
+    type = character_event
+    title = hd_hdin.2002.t
+    desc = hd_hdin.2002.desc
+    override_background = { reference = docks }
+    left_portrait = root
+    right_portrait = scope:hdin_guest
+    trigger = { scope:hdin_guest ?= { hd_hdin_pending = yes } }
+    immediate = { hd_hdin_pick = yes }
+    option = {
+        name = hd_hdin.2002.a
+        custom_tooltip = hd_hdin.2002.source
+        trigger = { exists = scope:hdin_land hd_hdin_room = yes } hd_hdin_install = yes
+        ai_chance = { base = 20 }
+    }
+    option = {
+        name = hd_hdin.2002.b
+        custom_tooltip = hd_hdin.2002.source
+        trigger = { any_held_title = { hd_hdin_grantable = yes NOT = { this = scope:hdin_land } } }
+        custom_tooltip = hd_hdin_next
+        scope:hdin_land = { add_to_list = hdin_browsed }
+        clear_saved_scope = hdin_land
+        trigger_event = hd_hdin.2002
+        ai_chance = { base = 0 }
+    }
+    option = {
+        name = hd_hdin.2002.c
+        custom_tooltip = hd_hdin.2002.source
+        trigger = { exists = scope:hdin_land hd_hdin_room = yes }
+        custom_tooltip = hd_hdin_rank
+        clear_saved_scope = hdin_land
+        ordered_held_title = { limit = { hd_hdin_grantable = yes } order_by = prosperity_level save_scope_as = hdin_land }
+        hd_hdin_install = yes
+        if = { limit = { scope:hdin_land.holder = scope:hdin_guest } scope:hdin_guest = { add_opinion = { target = root modifier = hd_hdin_choice } } }
+        ai_chance = { base = 65 }
+    }
+    option = {
+        name = hd_hdin.2002.d
+        custom_tooltip = hd_hdin.2002.source
+        custom_tooltip = hd_hdin_due
+        scope:hdin_guest = {
+            if = {
+                limit = { NOT = { has_variable = hd_hdin_reminded } }
+                set_variable = { name = hd_hdin_reminded days = 1100 }
+                scope:hdin_host = {
+                    trigger_event = { on_action = hd_hdin_offer months = 12 }
+                    trigger_event = { on_action = hd_hdin_offer months = 24 }
+                    trigger_event = { on_action = hd_hdin_offer months = 35 }
+                }
+            }
+        }
+        ai_chance = { base = 10 }
+    }
+}
+
+hd_hdin.2003 = {
+    type = character_event
+    title = hd_hdin.2003.t
+    desc = hd_hdin.2003.desc
+    override_background = { reference = docks }
+    left_portrait = root
+    right_portrait = scope:hdin_guest
+    trigger = { scope:hdin_land.holder ?= scope:hdin_guest }
+    immediate = { save_scope_as = hdin_host }
+    option = {
+        name = hd_hdin.2003.a
+        custom_tooltip = hd_hdin.2003.source
+        scope:hdin_land = { hd_hdin_settle = { TERM = 20 } }
+        ai_chance = { base = 60 }
+    }
+    option = {
+        name = hd_hdin.2003.b
+        custom_tooltip = hd_hdin.2003.source
+        custom_tooltip = hd_hdin_split scope:hdin_land = { hd_hdin_settle = { TERM = 10 } } capital_county = { hd_hdin_settle = { TERM = 10 } }
+        ai_chance = { base = 40 }
+    }
+}
+
+hd_hdin.2004 = {
+    type = character_event
+    title = hd_hdin.2004.t
+    desc = hd_hdin.2004.desc
+    override_background = { reference = docks }
+    left_portrait = root
+    right_portrait = scope:hdin_guest
+    trigger = { scope:hdin_home ?= { is_alive = yes is_landed = yes NOT = { is_at_war_with = root } }
+        scope:hdin_land.holder ?= scope:hdin_guest
+        scope:hdin_guest ?= {
+            is_alive = yes liege = root var:hd_hd_patron ?= root
+            NOT = { any_held_title = { tier >= tier_county NOT = { this = scope:hdin_land } } }
+        } }
+    immediate = { save_scope_as = hdin_host }
+    option = {
+        name = hd_hdin.2004.a
+        custom_tooltip = hd_hdin.2004.source
+        scope:hdin_home = { add_opinion = { target = root modifier = hd_hdin_insult } }
+        ai_chance = { base = 55 }
+    }
+    option = {
+        name = hd_hdin.2004.b
+        custom_tooltip = hd_hdin.2004.source
+        if = { limit = { scope:hdin_guest = { opinion = { target = scope:hdin_home value > 20 } } } hd_hdin_recall = yes }
+        else = { scope:hdin_guest = { add_opinion = { target = root modifier = hd_hdin_choice } } }
+        ai_chance = { base = 30 }
+    }
+    option = {
+        name = hd_hdin.2004.c
+        custom_tooltip = hd_hdin.2004.source
+        custom_tooltip = hd_hdin_returning hd_hdin_recall = yes create_alliance = { target = scope:hdin_home allied_through_owner = root allied_through_target = scope:hdin_home }
+        ai_chance = { base = 15 }
+    }
+}
+
+hd_hdin.2005 = {
+    type = character_event
+    title = hd_hdin.2005.t
+    desc = hd_hdin.2005.desc
+    override_background = { reference = docks }
+    left_portrait = root
+    right_portrait = scope:hdin_guest
+    trigger = { scope:hdin_guest ?= { is_alive = yes liege = root has_claim_on = scope:title } }
+    immediate = { save_scope_as = hdin_host }
+    option = {
+        name = hd_hdin.2005.a
+        custom_tooltip = hd_hdin.2005.source
+        set_variable = { name = hd_hdes_preferred value = scope:hdin_guest years = 5 }
+        ai_chance = { base = 55 }
+    }
+    option = {
+        name = hd_hdin.2005.b
+        custom_tooltip = hd_hdin.2005.source
+        scope:hdin_guest = { add_opinion = { target = root modifier = hd_hdin_choice } }
+        ai_chance = { base = 45 }
+    }
+}

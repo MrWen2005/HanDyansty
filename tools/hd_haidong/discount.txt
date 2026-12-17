@@ -1,0 +1,14 @@
+
+	# HD121: target is determined by the defender's capital.
+	if = {
+		limit = {
+			scope:attacker ?= { hd_hdse_discount_trigger = yes }
+			scope:defender ?= {
+				OR = {
+					hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_bianhan }
+					hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chenhan_bianchen }
+				}
+			}
+		}
+		multiply = { value = 0.8 desc = hd_hdse_campaign }
+	}

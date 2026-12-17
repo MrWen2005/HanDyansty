@@ -1,0 +1,19 @@
+﻿hd_hdin_loyalty = {
+    value = 0
+    if = {
+        limit = { exists = court_owner }
+        value = "opinion(court_owner)"
+        multiply = -0.25
+        round = yes
+    }
+}
+
+hd_hdin_ai_score = {
+    value = 35
+    add = hd_hdin_loyalty
+    if = { limit = { hd_hdin_officer = yes } subtract = 40 }
+    if = {
+        limit = { court_owner ?= { OR = { has_opinion_modifier = { modifier = hd_hdin_war target = scope:hdin_host } is_at_war_with = scope:hdin_host } } }
+        subtract = 20
+    }
+}

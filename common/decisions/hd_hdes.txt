@@ -1,0 +1,54 @@
+﻿hd_hdes_decision = {
+ picture = { reference = "gfx/interface/illustrations/decisions/hd_escort.dds" }
+ title = hd_hdes_decision
+ desc = hd_hdes_decision_desc
+ selection_tooltip = hd_hdes_decision_tooltip
+ confirm_text = hd_hdes_decision_confirm
+ decision_group_type = major
+ is_shown = { hd_hd_wa_trigger = yes }
+ is_valid = {
+  is_imprisoned = no
+  gold >= tiny_gold_value
+  custom_description = { text = hd_hdes_ready hd_hdes_idle = yes }
+  custom_description = {
+   text = hd_hdes_pool
+   OR = {
+    any_courtier = { hd_hdes_claimant = yes }
+    any_warden_hostage = { hd_hdes_claimant = yes }
+    any_vassal = { hd_hdes_claimant = yes }
+   }
+  }
+ }
+ effect = {
+  custom_tooltip = hd_hdes_plan
+  hidden_effect = {
+   every_courtier = { limit = { hd_hdes_claimant = yes } add_to_list = hd_hdes_candidates }
+   every_warden_hostage = { limit = { hd_hdes_claimant = yes NOT = { is_in_list = hd_hdes_candidates } } add_to_list = hd_hdes_candidates }
+   every_vassal = { limit = { hd_hdes_claimant = yes } add_to_list = hd_hdes_candidates }
+   ordered_in_list = {
+    list = hd_hdes_candidates
+    order_by = {
+     value = diplomacy
+     if = { limit = { is_hostage_of = root } add = 50 }
+     if = { limit = { var:hd_hdho_host ?= root } add = 50 }
+     if = { limit = { root.var:hd_hdes_preferred ?= this } add = 200 }
+    }
+    max = 1
+    save_scope_as = hd_hdes_guest
+    ordered_claim = {
+     limit = { hd_hdes_target = yes }
+     order_by = tier
+     max = 1
+     save_scope_as = hd_hdes_title
+     holder.top_liege = { save_scope_as = hd_hdes_enemy }
+    }
+   }
+   trigger_event = hd_hdes.2001
+  }
+ }
+ ai_check_interval = 60
+ ai_will_do = {
+  base = 15
+  modifier = { factor = 0 gold < medium_gold_value }
+ }
+}

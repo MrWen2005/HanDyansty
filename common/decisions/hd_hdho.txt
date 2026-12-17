@@ -1,0 +1,84 @@
+﻿hd_hdho_send_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_hostage.dds" }
+	title = hd_hdho_send_decision
+	desc = hd_hdho_send_decision_desc
+	decision_group_type = realm
+	selection_tooltip = hd_hdho_send_decision_tooltip
+	confirm_text = hd_hdho_send_decision_confirm
+	ai_check_interval = 60
+	is_shown = {
+		is_independent_ruler = yes
+		hd_hd_south_trigger = yes
+	}
+	is_valid = {
+		custom_tooltip = { text = hd_hdho_risk_tt hd_hdho_at_risk_trigger = yes }
+		custom_tooltip = { text = hd_hdho_kin_tt any_courtier = { hd_hdho_kin_trigger = { KING = root } } }
+		custom_tooltip = { text = hd_hdho_host_tt any_independent_ruler = { hd_hdho_host_trigger = yes } }
+	}
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+		setup_items = {
+			scope:actor = {
+				every_courtier = {
+					limit = { hd_hdho_kin_trigger = { KING = scope:actor } }
+					add_to_list = item_list
+				}
+			}
+		}
+		default_item = {
+			scope:actor = {
+				ordered_courtier = {
+					limit = { hd_hdho_kin_trigger = { KING = scope:actor } }
+					order_by = { value = age if = { limit = { is_primary_heir_of = scope:actor } add = 200 } }
+					max = 1
+					save_scope_as = selected_item
+				}
+			}
+		}
+		is_item_valid = {}
+		ai_select_item = {
+			scope:actor = {
+				ordered_courtier = {
+					limit = { hd_hdho_kin_trigger = { KING = scope:actor } }
+					order_by = { value = age if = { limit = { is_primary_heir_of = scope:actor } add = 200 } }
+					max = 1
+					save_scope_as = selected_item
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = hd_hdho_send_tt
+		hidden_effect = {
+			save_scope_as = hd_sender
+			scope:selected_item ?= { save_scope_as = hd_ward }
+			ordered_independent_ruler = {
+				limit = { exists = scope:hd_ward hd_hdho_host_trigger = yes }
+				order_by = {
+					value = current_military_strength
+					if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10000000 }
+				}
+				max = 1
+				save_scope_as = hd_host
+				trigger_event = hd_hdho.2001
+			}
+		}
+	}
+	ai_potential = { is_independent_ruler = yes hd_hd_south_trigger = yes }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 20
+			OR = {
+				any_character_war = { is_defender = root }
+				any_neighboring_top_liege_realm_owner = {
+					hd_hdho_neighbor_trigger = yes
+					OR = { opinion = { target = root value < 0 } has_relation_rival = root }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,111 @@
+﻿namespace = hd_hdho
+
+hd_hdho.2001 = {
+	type = character_event
+	title = hd_hdho.2001.t
+	desc = hd_hdho.2001.desc
+	override_background = { reference = docks }
+	left_portrait = root
+	right_portrait = scope:hd_ward
+	trigger = {
+		hd_hd_wa_trigger = yes
+		scope:hd_sender ?= { is_alive = yes is_independent_ruler = yes }
+		scope:hd_ward ?= { hd_hdho_kin_trigger = { KING = scope:hd_sender } }
+		NOR = { is_at_war_with = scope:hd_sender is_allied_to = scope:hd_sender }
+	}
+	option = {
+		name = hd_hdho.2001.a
+		custom_tooltip = hd_hdho.2001.src
+		hd_hdho_receive_effect = yes
+		scope:hd_ward = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = hd_hdho.2001.b
+		trigger = {
+			any_child = { is_alive = yes is_adult = no is_courtier_of = root }
+			scope:hd_ward = { is_adult = no }
+			NOT = { any_relation = { type = ward count >= 2 } }
+		}
+		custom_tooltip = hd_hdho.2001.src
+		hd_hdho_receive_effect = yes
+		scope:hd_ward = {
+			if = {
+				limit = { NOT = { any_relation = { type = guardian } } }
+				set_relation_guardian = root
+				set_variable = { name = hd_hdho_tutor value = yes }
+			}
+			add_learning_skill = 1
+		}
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = hd_hdho.2001.c
+		custom_tooltip = hd_hdho.2001.src
+		scope:hd_sender = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = hd_hdho_refused
+				left_icon = scope:hd_host
+				right_icon = scope:hd_ward
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+}
+
+hd_hdho.2002 = {
+	type = character_event
+	title = hd_hdho.2002.t
+	desc = hd_hdho.2002.desc
+	override_background = { reference = docks }
+	left_portrait = root
+	right_portrait = scope:hd_ward
+	trigger = {
+		scope:hd_ward ?= {
+			hd_hdho_still_there_trigger = yes
+			var:hd_hdho_home.holder ?= root
+		}
+	}
+	immediate = {
+		ordered_courtier = {
+			limit = { is_adult = yes is_imprisoned = no is_hostage = no is_ruler = no NOT = { this = root.diarch } }
+			order_by = { value = intrigue if = { limit = { is_councillor = yes } add = 100 } }
+			max = 1
+			save_scope_as = hd_rescuer
+		}
+	}
+	option = {
+		name = hd_hdho.2002.a
+		trigger = { exists = scope:hd_rescuer }
+		custom_tooltip = hd_hdho.2002.src
+		random_list = {
+			65 = {
+				hd_hdho_return_effect = yes
+				random = {
+					chance = 75
+					scope:hd_host = { imprison = { target = scope:hd_rescuer type = dungeon } }
+				}
+			}
+			35 = {
+				scope:hd_host = { imprison = { target = scope:hd_rescuer type = dungeon } }
+				scope:hd_ward = { add_stress = 20 }
+			}
+		}
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = hd_hdho.2002.b
+		trigger = { gold >= medium_gold_value }
+		custom_tooltip = hd_hdho.2002.src
+		pay_short_term_gold = { target = scope:hd_host gold = medium_gold_value }
+		hd_hdho_return_effect = yes
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = hd_hdho.2002.c
+		custom_tooltip = hd_hdho.2002.src
+		scope:hd_host = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+		ai_chance = { base = 40 }
+	}
+}

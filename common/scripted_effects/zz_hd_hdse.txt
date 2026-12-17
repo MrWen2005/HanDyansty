@@ -1,0 +1,100 @@
+﻿# 旧印留为无效旧物，避免在第三方手里凭空消失。
+hd_hdse_retire_effect = {
+    global_var:hd_hdse_active ?= {
+        remove_variable = artifact_succession_title
+        if = { limit = { has_artifact_modifier = hd_hdse_full } remove_artifact_modifier = hd_hdse_full }
+        if = { limit = { has_artifact_modifier = hd_hdse_half } remove_artifact_modifier = hd_hdse_half }
+        if = { limit = { has_artifact_modifier = hd_hdse_command } remove_artifact_modifier = hd_hdse_command }
+        remove_variable = hd_hdse_first_decade
+    }
+    global_var:hd_hdse_throne ?= {
+        remove_variable = hd_hdse_bearer
+        remove_variable = hd_hdse_line
+        remove_variable = hd_hdse_pending
+        remove_variable = hd_hdse_court
+    }
+    if = { limit = { has_global_variable = hd_hdse_active } remove_global_variable = hd_hdse_active }
+    remove_global_variable = hd_hdse_throne
+}
+hd_hdse_return_effect = {
+    if = {
+        limit = { hd_hdse_renew_trigger = yes }
+        save_scope_as = hd_hdse_sender
+        primary_title.var:hd_hdse_court.holder ?= {
+            save_scope_as = hd_hdse_old_lord
+            add_opinion = { target = scope:hd_hdse_sender modifier = hd_hdse_renounced_opinion }
+            global_var:hd_hdse_active ?= {
+                if = {
+                    limit = { artifact_owner ?= scope:hd_hdse_sender }
+                    set_owner = {
+                        target = scope:hd_hdse_old_lord
+                        history = { type = given actor = scope:hd_hdse_sender recipient = scope:hd_hdse_old_lord location = scope:hd_hdse_sender.location }
+                    }
+                }
+            }
+        }
+        hd_hdse_retire_effect = yes
+    }
+}
+hd_hdse_grant_effect = {
+    save_scope_as = hd_hdse_king
+    $EMPEROR$.primary_title = { save_scope_as = hd_hdse_issuer }
+    # 同朝袭封沿用原物与原名；失印、换朝或另授他国时重铸。
+    if = {
+        limit = {
+            hd_hdse_renew_trigger = yes
+            primary_title.var:hd_hdse_court ?= scope:hd_hdse_issuer
+            global_var:hd_hdse_active.artifact_owner ?= scope:hd_hdse_king
+        }
+        global_var:hd_hdse_active = {
+            save_scope_as = hd_hdse_seal
+            if = { limit = { has_artifact_modifier = hd_hdse_half } remove_artifact_modifier = hd_hdse_half }
+            add_artifact_modifier = hd_hdse_full
+        }
+    }
+    else = {
+        if = { limit = { has_global_variable = hd_hdse_throne } hd_hdse_retire_effect = yes }
+        if = {
+            limit = { current_year < 304 }
+            hd_hdse_mint_effect = { NAME = hd_hdse_early CREATOR = $EMPEROR$ }
+        }
+        else = { hd_hdse_mint_effect = { NAME = hd_hdse_late CREATOR = $EMPEROR$ } }
+    }
+    set_global_variable = { name = hd_hdse_active value = scope:hd_hdse_seal }
+    set_global_variable = { name = hd_hdse_throne value = primary_title }
+    primary_title = {
+        set_variable = hd_hdse_sealed
+        set_variable = { name = hd_hdse_court value = scope:hd_hdse_issuer }
+        set_variable = { name = hd_hdse_bearer value = scope:hd_hdse_king }
+        if = { limit = { scope:hd_hdse_king = { has_dynasty = yes } } set_variable = { name = hd_hdse_line value = scope:hd_hdse_king.dynasty } }
+        remove_variable = hd_hdse_pending
+    }
+    scope:hd_hdse_seal = {
+        set_variable = { name = artifact_succession_title value = scope:hd_hdse_king.primary_title }
+        set_variable = { name = hd_hdse_first_decade value = yes years = 10 }
+        if = {
+            limit = { is_equipped = no artifact_owner = { can_equip_artifact = prev } }
+            equip_artifact_to_owner = yes
+        }
+    }
+}
+hd_hdse_mint_effect = {
+    create_artifact = {
+        name = $NAME$
+        description = hd_hdse_desc
+        creator = $CREATOR$
+        visuals = hd_hdse_visual
+        template = hd_hdse_template
+        type = seal_of_investiture
+        wealth = 75
+        quality = 75
+        modifier = hd_hdse_full
+        save_scope_as = hd_hdse_seal
+    }
+}
+hd_hdse_commander_effect = {
+    if = {
+        limit = { hd_hdse_commander_trigger = yes }
+        global_var:hd_hdse_active = { add_artifact_modifier = hd_hdse_command }
+    }
+}

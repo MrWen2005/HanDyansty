@@ -1,0 +1,97 @@
+﻿hd_hdin_begin = {
+    set_variable = { name = hd_hdin_used years = 5 }
+    if = {
+        limit = { is_ai = yes }
+        set_global_variable = { name = hd_hdin_world years = 10 value = yes }
+    }
+    scope:hdin_guest.court_owner ?= { save_scope_as = hdin_home }
+    scope:hdin_guest = { set_variable = { name = hd_hdin_reserved value = scope:hdin_host days = 180 } }
+    if = {
+        limit = {
+            exists = scope:hdin_home
+            scope:hdin_guest = { OR = { hd_hdin_officer = yes is_child_of = scope:hdin_home is_sibling_of = scope:hdin_home } }
+        }
+        scope:hdin_home = { trigger_event = hd_hdin.2001 }
+    }
+    else = {
+        scope:hdin_home ?= { add_opinion = { target = scope:hdin_host modifier = hd_hdin_insult } }
+        trigger_event = { on_action = hd_hdin_landfall days = 45 }
+    }
+}
+hd_hdin_arrive_effect = {
+    $HOST$ = { save_scope_as = hdin_host }
+    save_scope_as = hdin_guest
+    if = { limit = { exists = scope:hdin_home } set_variable = { name = hd_hdin_origin value = scope:hdin_home days = 1100 } }
+    set_variable = { name = hd_hdin_wait value = scope:hdin_host days = 1100 }
+    trigger_event = { on_action = hd_hdin_expire years = 3 }
+    scope:hdin_host = { trigger_event = hd_hdin.2002 }
+}
+hd_hdin_pick = {
+    if = { limit = { exists = scope:hdin_land } clear_saved_scope = hdin_land }
+    if = { limit = { NOT = { any_held_title = { hd_hdin_grantable = yes NOT = { is_in_list = hdin_browsed } } } } every_in_list = { list = hdin_browsed remove_from_list = hdin_browsed } }
+    ordered_held_title = {
+        limit = { hd_hdin_grantable = yes NOT = { is_in_list = hdin_browsed } }
+        order_by = prosperity_level
+        save_scope_as = hdin_land
+    }
+}
+hd_hdin_install = {
+    if = {
+        limit = {
+            scope:hdin_guest = { hd_hdin_pending = yes }
+            scope:hdin_land ?= { hd_hdin_grantable = yes }
+            hd_hdin_room = yes
+        }
+        create_title_and_vassal_change = { type = granted save_scope_as = hdin_change add_claim_on_loss = no }
+        scope:hdin_land = { change_title_holder_include_vassals = { holder = scope:hdin_guest change = scope:hdin_change } }
+        scope:hdin_guest = { change_liege = { liege = scope:hdin_host change = scope:hdin_change } }
+        resolve_title_and_vassal_change = scope:hdin_change
+        if = {
+            limit = { scope:hdin_land.holder = scope:hdin_guest }
+            scope:hdin_guest = {
+                if = { limit = { has_variable = hd_hdin_wait } remove_variable = hd_hdin_wait }
+                if = { limit = { has_variable = hd_hdin_reminded } remove_variable = hd_hdin_reminded }
+                if = { limit = { has_variable = hd_hdin_origin } remove_variable = hd_hdin_origin }
+                set_variable = { name = hd_hd_patron value = scope:hdin_host }
+                set_variable = { name = hd_hdin_estate value = scope:hdin_land }
+            }
+            if = {
+                limit = { NOT = { culture = scope:hdin_guest.culture } }
+                culture = { change_cultural_acceptance = { target = scope:hdin_guest.culture value = 1 desc = hd_hdin_exchange } }
+            }
+            if = {
+                limit = { scope:hdin_home ?= { is_alive = yes is_landed = yes } }
+                trigger_event = { id = hd_hdin.2004 years = 4 }
+            }
+            trigger_event = hd_hdin.2003
+        }
+    }
+}
+hd_hdin_settle = {
+    if = { limit = { scope:hdin_guest = { stewardship >= scope:hdin_guest.learning stewardship >= scope:hdin_guest.martial stewardship >= scope:hdin_guest.diplomacy stewardship >= scope:hdin_guest.intrigue stewardship >= scope:hdin_guest.prowess } }
+        add_county_modifier = { modifier = hd_hdin_silk years = $TERM$ }
+    }
+    else_if = { limit = { scope:hdin_guest = { learning >= scope:hdin_guest.stewardship learning >= scope:hdin_guest.martial learning >= scope:hdin_guest.diplomacy learning >= scope:hdin_guest.intrigue learning >= scope:hdin_guest.prowess } }
+        add_county_modifier = { modifier = hd_hdin_scroll years = $TERM$ } holder = { add_character_modifier = { modifier = hd_hdin_letters years = $TERM$ } culture = { add_fascination_progress = 5 } }
+    }
+    else_if = { limit = { scope:hdin_guest = { martial >= scope:hdin_guest.stewardship martial >= scope:hdin_guest.learning martial >= scope:hdin_guest.diplomacy martial >= scope:hdin_guest.intrigue martial >= scope:hdin_guest.prowess } }
+        add_county_modifier = { modifier = hd_hdin_horse years = $TERM$ }
+    }
+    else = {
+        add_county_modifier = { modifier = hd_hdin_clay years = $TERM$ }
+    }
+
+}
+hd_hdin_recall = {
+    if = {
+        limit = { scope:hdin_guest = { is_landed = yes } }
+        create_title_and_vassal_change = { type = granted save_scope_as = hdin_return add_claim_on_loss = no }
+        scope:hdin_land = { change_title_holder_include_vassals = { holder = scope:hdin_host change = scope:hdin_return } }
+        resolve_title_and_vassal_change = scope:hdin_return
+    }
+    scope:hdin_guest = {
+        remove_variable = hd_hd_patron
+        remove_variable = hd_hdin_estate
+        every_traveling_family_member = { scope:hdin_home = { add_courtier = prev } return_to_court = yes }
+    }
+}

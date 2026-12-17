@@ -1,0 +1,481 @@
+﻿# Scenario overlay after zzzzz_hd_county5_titles. Next day restores baseline for other bookmarks only.
+k_uuii_yamatai_region = {
+    190.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = 0 government = tribal_government }
+    190.1.2 = { holder = 0 liege = 0 }
+    218.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = 0 government = tribal_government }
+    218.1.2 = { holder = 0 liege = 0 }
+    253.3.1 = { holder = xie_ma_tai_tai_yu liege = 0 government = tribal_government }
+    253.3.2 = { holder = 0 liege = 0 }
+    263.9.20 = { holder = xie_ma_tai_tai_yu liege = 0 government = tribal_government }
+    263.9.21 = { holder = 0 liege = 0 }
+    404.3.24 = { holder = hd_hdhi_zan liege = 0 government = tribal_government }
+    404.3.25 = { holder = 0 liege = 0 }
+    466.1.9 = { holder = hd_hdhi_xing liege = 0 government = tribal_government }
+    466.1.10 = { holder = 0 liege = 0 }
+    528.5.18 = { holder = hd_hdhi_keitai liege = 0 government = tribal_government }
+    528.5.19 = { holder = 0 liege = 0 }
+    550.2.2 = { holder = hd_hdhi_kinmei liege = 0 government = tribal_government }
+    550.2.3 = { holder = 0 liege = 0 }
+    580.6.23 = { holder = hd_hdhi_bidatsu liege = 0 government = tribal_government }
+    580.6.24 = { holder = 0 liege = 0 }
+    617.6.23 = { holder = hd_hdhi_suiko liege = 0 government = tribal_government }
+    617.6.24 = { holder = 0 liege = 0 }
+}
+d_jingji = {
+    190.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = k_uuii_yamatai_region government = tribal_government }
+    190.1.2 = { holder = 0 liege = 0 }
+    218.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = k_uuii_yamatai_region government = tribal_government }
+    218.1.2 = { holder = 0 liege = 0 }
+    253.3.1 = { holder = xie_ma_tai_tai_yu liege = k_uuii_yamatai_region government = tribal_government }
+    253.3.2 = { holder = 0 liege = 0 }
+    263.9.20 = { holder = xie_ma_tai_tai_yu liege = k_uuii_yamatai_region government = tribal_government }
+    263.9.21 = { holder = 0 liege = 0 }
+    404.3.24 = { holder = hd_hdhi_zan liege = k_uuii_yamatai_region government = tribal_government }
+    404.3.25 = { holder = hd_nbc404_chief_jingji liege = 0 }
+    466.1.9 = { holder = hd_hdhi_xing liege = k_uuii_yamatai_region government = tribal_government }
+    466.1.10 = { holder = hd_nbc404_chief_jingji liege = 0 }
+    528.5.18 = { holder = hd_hdhi_keitai liege = k_uuii_yamatai_region government = tribal_government }
+    528.5.19 = { holder = hd_528_chief_jingji liege = 0 }
+    550.2.2 = { holder = hd_hdhi_kinmei liege = k_uuii_yamatai_region government = tribal_government }
+    550.2.3 = { holder = hd_528_chief_jingji liege = 0 }
+    580.6.23 = { holder = hd_hdhi_bidatsu liege = k_uuii_yamatai_region government = tribal_government }
+    580.6.24 = { holder = hd_528_chief_jingji liege = 0 }
+    617.6.23 = { holder = hd_hdhi_suiko liege = k_uuii_yamatai_region government = tribal_government }
+    617.6.24 = { holder = hd_617_chief_jingji liege = 0 }
+}
+d_xiematai = {
+    404.3.24 = { holder = hd_nbc404_chief_xiematai liege = k_uuii_yamatai_region }
+    404.3.25 = { holder = hd_nbc404_chief_xiematai liege = 0 }
+    466.1.9 = { holder = hd_466_chief_xiematai liege = k_uuii_yamatai_region }
+    466.1.10 = { holder = hd_nbc404_chief_xiematai liege = 0 }
+    528.5.18 = { holder = hd_528_chief_xiematai liege = k_uuii_yamatai_region }
+    528.5.19 = { holder = hd_528_chief_xiematai liege = 0 }
+    550.2.2 = { holder = hd_528_chief_xiematai liege = k_uuii_yamatai_region }
+    550.2.3 = { holder = hd_528_chief_xiematai liege = 0 }
+    580.6.23 = { holder = hd_580_chief_xiematai liege = k_uuii_yamatai_region }
+    580.6.24 = { holder = hd_528_chief_xiematai liege = 0 }
+    617.6.23 = { holder = hd_617_chief_xiematai liege = k_uuii_yamatai_region }
+    617.6.24 = { holder = hd_617_chief_xiematai liege = 0 }
+}
+d_chuyun_xiematai = {
+    404.3.24 = { holder = hd_nbc404_chief_chuyun_xiematai liege = k_uuii_yamatai_region }
+    404.3.25 = { holder = hd_nbc404_chief_chuyun_xiematai liege = 0 }
+    466.1.9 = { holder = hd_466_chief_chuyun_xiematai liege = k_uuii_yamatai_region }
+    466.1.10 = { holder = hd_nbc404_chief_chuyun_xiematai liege = 0 }
+    528.5.18 = { holder = hd_528_chief_chuyun_xiematai liege = k_uuii_yamatai_region }
+    528.5.19 = { holder = hd_528_chief_chuyun_xiematai liege = 0 }
+    550.2.2 = { holder = hd_528_chief_chuyun_xiematai liege = k_uuii_yamatai_region }
+    550.2.3 = { holder = hd_528_chief_chuyun_xiematai liege = 0 }
+    580.6.23 = { holder = hd_580_chief_chuyun_xiematai liege = k_uuii_yamatai_region }
+    580.6.24 = { holder = hd_528_chief_chuyun_xiematai liege = 0 }
+    617.6.23 = { holder = hd_617_chief_chuyun_xiematai liege = k_uuii_yamatai_region }
+    617.6.24 = { holder = hd_617_chief_chuyun_xiematai liege = 0 }
+}
+d_duima = {
+    404.3.24 = { holder = hd_nbc404_chief_duima liege = k_uuii_yamatai_region }
+    404.3.25 = { holder = hd_nbc404_chief_duima liege = 0 }
+    466.1.9 = { holder = hd_466_chief_duima liege = k_uuii_yamatai_region }
+    466.1.10 = { holder = hd_nbc404_chief_duima liege = 0 }
+    528.5.18 = { holder = hd_528_chief_duima liege = k_uuii_yamatai_region }
+    528.5.19 = { holder = hd_528_chief_duima liege = 0 }
+    550.2.2 = { holder = hd_528_chief_duima liege = k_uuii_yamatai_region }
+    550.2.3 = { holder = hd_528_chief_duima liege = 0 }
+    580.6.23 = { holder = hd_580_chief_duima liege = k_uuii_yamatai_region }
+    580.6.24 = { holder = hd_528_chief_duima liege = 0 }
+    617.6.23 = { holder = hd_617_chief_duima liege = k_uuii_yamatai_region }
+    617.6.24 = { holder = hd_617_chief_duima liege = 0 }
+}
+c_yamashiro = {
+    190.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = d_jingji government = tribal_government }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4273 liege = 0 government = tribal_government }
+    218.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = d_jingji government = tribal_government }
+    218.1.2 = { holder = hd_fill_184_c_uuii_p_4273 liege = 0 government = tribal_government }
+    253.3.1 = { holder = xie_ma_tai_tai_yu liege = d_jingji government = tribal_government }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4273 liege = 0 government = tribal_government }
+    263.9.20 = { holder = xie_ma_tai_tai_yu liege = d_jingji government = tribal_government }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4273 liege = 0 government = tribal_government }
+    404.3.24 = { holder = hd_hdhi_zan liege = d_jingji government = tribal_government }
+    404.3.25 = { holder = hd_nbc404_chief_jingji liege = d_jingji government = tribal_government }
+    466.1.9 = { holder = hd_hdhi_xing liege = d_jingji government = tribal_government }
+    466.1.10 = { holder = hd_nbc404_chief_jingji liege = d_jingji government = tribal_government }
+    528.5.18 = { holder = hd_hdhi_keitai liege = d_jingji government = tribal_government }
+    528.5.19 = { holder = hd_528_chief_jingji liege = d_jingji government = tribal_government }
+    550.2.2 = { holder = hd_hdhi_kinmei liege = d_jingji government = tribal_government }
+    550.2.3 = { holder = hd_528_chief_jingji liege = d_jingji government = tribal_government }
+    580.6.23 = { holder = hd_hdhi_bidatsu liege = d_jingji government = tribal_government }
+    580.6.24 = { holder = hd_528_chief_jingji liege = d_jingji government = tribal_government }
+    617.6.23 = { holder = hd_hdhi_suiko liege = d_jingji government = tribal_government }
+    617.6.24 = { holder = hd_617_chief_jingji liege = d_jingji government = tribal_government }
+}
+c_settsu = {
+    190.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = d_jingji government = tribal_government }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4147 liege = 0 government = tribal_government }
+    218.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = d_jingji government = tribal_government }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4147 liege = 0 government = tribal_government }
+    253.3.1 = { holder = xie_ma_tai_tai_yu liege = d_jingji government = tribal_government }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 government = tribal_government }
+    263.9.20 = { holder = xie_ma_tai_tai_yu liege = d_jingji government = tribal_government }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 government = tribal_government }
+    404.3.24 = { holder = hd_hdhi_zan liege = d_jingji government = tribal_government }
+    404.3.25 = { holder = hd_nbc404_chief_duima liege = d_duima government = tribal_government }
+    466.1.9 = { holder = hd_hdhi_xing liege = d_jingji government = tribal_government }
+    466.1.10 = { holder = hd_nbc404_chief_duima liege = d_duima government = tribal_government }
+    528.5.18 = { holder = hd_hdhi_keitai liege = d_jingji government = tribal_government }
+    528.5.19 = { holder = hd_528_chief_duima liege = d_duima government = tribal_government }
+    550.2.2 = { holder = hd_hdhi_kinmei liege = d_jingji government = tribal_government }
+    550.2.3 = { holder = hd_528_chief_duima liege = d_duima government = tribal_government }
+    580.6.23 = { holder = hd_hdhi_bidatsu liege = d_jingji government = tribal_government }
+    580.6.24 = { holder = hd_528_chief_duima liege = d_duima government = tribal_government }
+    617.6.23 = { holder = hd_hdhi_suiko liege = d_jingji government = tribal_government }
+    617.6.24 = { holder = hd_617_chief_duima liege = d_duima government = tribal_government }
+}
+c_uuii_p_4237 = {
+    190.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = d_jingji government = tribal_government }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4237 liege = 0 government = tribal_government }
+    218.1.1 = { holder = xie_ma_tai_bei_mi_hu liege = d_jingji government = tribal_government }
+    218.1.2 = { holder = hd_fill_184_c_uuii_p_4237 liege = 0 government = tribal_government }
+    253.3.1 = { holder = xie_ma_tai_tai_yu liege = d_jingji government = tribal_government }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4237 liege = 0 government = tribal_government }
+    263.9.20 = { holder = xie_ma_tai_tai_yu liege = d_jingji government = tribal_government }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4237 liege = 0 government = tribal_government }
+    404.3.24 = { holder = hd_hdhi_zan liege = d_jingji government = tribal_government }
+    404.3.25 = { holder = hd_nbc404_chief_jingji liege = d_jingji government = tribal_government }
+    466.1.9 = { holder = hd_hdhi_xing liege = d_jingji government = tribal_government }
+    466.1.10 = { holder = hd_nbc404_chief_jingji liege = d_jingji government = tribal_government }
+    528.5.18 = { holder = hd_hdhi_keitai liege = d_jingji government = tribal_government }
+    528.5.19 = { holder = hd_528_chief_jingji liege = d_jingji government = tribal_government }
+    550.2.2 = { holder = hd_hdhi_kinmei liege = d_jingji government = tribal_government }
+    550.2.3 = { holder = hd_528_chief_jingji liege = d_jingji government = tribal_government }
+    580.6.23 = { holder = hd_hdhi_bidatsu liege = d_jingji government = tribal_government }
+    580.6.24 = { holder = hd_528_chief_jingji liege = d_jingji government = tribal_government }
+    617.6.23 = { holder = hd_hdhi_suiko liege = d_jingji government = tribal_government }
+    617.6.24 = { holder = hd_617_chief_jingji liege = d_jingji government = tribal_government }
+}
+c_uuii_p_4227 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4227 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4227 liege = 0 }
+    218.1.1 = { holder = hd_fill_184_c_uuii_p_4227 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_184_c_uuii_p_4227 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4227 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4227 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4227 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4227 liege = 0 }
+    404.3.24 = { holder = hd_nbc404_chief_dadao liege = k_uuii_yamatai_region }
+    404.3.25 = { holder = hd_nbc404_chief_dadao liege = 0 }
+    466.1.9 = { holder = hd_466_chief_dadao liege = k_uuii_yamatai_region }
+    466.1.10 = { holder = hd_nbc404_chief_dadao liege = 0 }
+    528.5.18 = { holder = hd_528_chief_dadao liege = k_uuii_yamatai_region }
+    528.5.19 = { holder = hd_528_chief_dadao liege = 0 }
+    550.2.2 = { holder = hd_528_chief_dadao liege = k_uuii_yamatai_region }
+    550.2.3 = { holder = hd_528_chief_dadao liege = 0 }
+    580.6.23 = { holder = hd_580_chief_dadao liege = k_uuii_yamatai_region }
+    580.6.24 = { holder = hd_528_chief_dadao liege = 0 }
+    617.6.23 = { holder = hd_617_chief_dadao liege = k_uuii_yamatai_region }
+    617.6.24 = { holder = hd_617_chief_dadao liege = 0 }
+}
+c_uuii_p_4028 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4028 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4028 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4028 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4028 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4028 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4028 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4028 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4028 liege = 0 }
+}
+c_uuii_p_4039 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4039 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4039 liege = 0 }
+    218.1.1 = { holder = hd_fill_184_c_uuii_p_4039 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_184_c_uuii_p_4039 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4039 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4039 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4039 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4039 liege = 0 }
+}
+c_uuii_p_4053 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4053 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4053 liege = 0 }
+    218.1.1 = { holder = hd_fill_184_c_uuii_p_4053 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_184_c_uuii_p_4053 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4053 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4053 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4053 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4053 liege = 0 }
+}
+c_uuii_p_3527 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_3527 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_3527 liege = 0 }
+    218.1.1 = { holder = hd_fill_184_c_uuii_p_3527 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_184_c_uuii_p_3527 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_3527 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_3527 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_3527 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_3527 liege = 0 }
+}
+c_uuii_p_4257 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4257 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4257 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4257 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4257 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4257 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4257 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4257 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4257 liege = 0 }
+    404.3.24 = { holder = hd_nbc404_chief_dadao liege = k_uuii_yamatai_region }
+    404.3.25 = { holder = hd_nbc404_chief_dadao liege = 0 }
+    466.1.9 = { holder = hd_466_chief_dadao liege = k_uuii_yamatai_region }
+    466.1.10 = { holder = hd_nbc404_chief_dadao liege = 0 }
+    528.5.18 = { holder = hd_528_chief_dadao liege = k_uuii_yamatai_region }
+    528.5.19 = { holder = hd_528_chief_dadao liege = 0 }
+    550.2.2 = { holder = hd_528_chief_dadao liege = k_uuii_yamatai_region }
+    550.2.3 = { holder = hd_528_chief_dadao liege = 0 }
+    580.6.23 = { holder = hd_580_chief_dadao liege = k_uuii_yamatai_region }
+    580.6.24 = { holder = hd_528_chief_dadao liege = 0 }
+    617.6.23 = { holder = hd_617_chief_dadao liege = k_uuii_yamatai_region }
+    617.6.24 = { holder = hd_617_chief_dadao liege = 0 }
+}
+c_uuii_p_4044 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4044 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4044 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4044 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4044 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4044 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4044 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4044 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4044 liege = 0 }
+}
+c_uuii_p_4207 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4207 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4207 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4207 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4207 liege = 0 }
+}
+c_uuii_p_4197 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4197 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4197 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4197 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4197 liege = 0 }
+}
+c_inaba = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4197 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4197 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4197 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4197 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4197 liege = 0 }
+}
+c_tango = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4207 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4207 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4207 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4207 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4207 liege = 0 }
+}
+c_uuii_p_4093 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4093 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4093 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4093 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4093 liege = 0 }
+}
+c_uuii_p_4058 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4058 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4058 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4058 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4058 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4058 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4058 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4058 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4058 liege = 0 }
+}
+c_hoki = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4093 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4093 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4093 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4093 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4093 liege = 0 }
+}
+c_uuii_p_4084 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4084 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4084 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4084 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4084 liege = 0 }
+    253.3.1 = { holder = hd_fill_218_c_uuii_p_4084 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_218_c_uuii_p_4084 liege = 0 }
+    263.9.20 = { holder = hd_fill_263_c_uuii_p_4084 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_263_c_uuii_p_4084 liege = 0 }
+}
+c_uuii_p_4119 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4119 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4119 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4119 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4119 liege = 0 }
+}
+c_uuii_p_2932 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_2932 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_2932 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_2932 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_2932 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_2932 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_2932 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_2932 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_2932 liege = 0 }
+}
+c_uuii_p_4064 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4064 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4064 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4064 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4064 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4064 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4064 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4064 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4064 liege = 0 }
+}
+c_harima = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4147 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4147 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 }
+}
+c_bitchu = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4119 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4119 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4119 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4119 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4119 liege = 0 }
+}
+c_uuii_p_4147 = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4147 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4147 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 }
+}
+c_mimasaka = {
+    190.1.1 = { holder = hd_fill_184_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    190.1.2 = { holder = hd_fill_184_c_uuii_p_4147 liege = 0 }
+    218.1.1 = { holder = hd_fill_218_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    218.1.2 = { holder = hd_fill_218_c_uuii_p_4147 liege = 0 }
+    253.3.1 = { holder = hd_fill_253_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    253.3.2 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 }
+    263.9.20 = { holder = hd_fill_253_c_uuii_p_4147 liege = k_uuii_yamatai_region }
+    263.9.21 = { holder = hd_fill_253_c_uuii_p_4147 liege = 0 }
+}
+c_uuii_p_4262 = {
+    404.3.24 = { holder = hd_nbc404_chief_jingji liege = 0 }
+    404.3.25 = { holder = hd_nbc404_chief_jingji liege = d_jingji }
+    466.1.9 = { holder = hd_466_chief_jingji liege = 0 }
+    466.1.10 = { holder = hd_nbc404_chief_jingji liege = d_jingji }
+    528.5.18 = { holder = hd_528_chief_jingji liege = 0 }
+    528.5.19 = { holder = hd_528_chief_jingji liege = d_jingji }
+    550.2.2 = { holder = hd_528_chief_jingji liege = 0 }
+    550.2.3 = { holder = hd_528_chief_jingji liege = d_jingji }
+    580.6.23 = { holder = hd_580_chief_jingji liege = 0 }
+    580.6.24 = { holder = hd_528_chief_jingji liege = d_jingji }
+    617.6.23 = { holder = hd_617_chief_jingji liege = 0 }
+    617.6.24 = { holder = hd_617_chief_jingji liege = d_jingji }
+}
+c_uuii_p_4336 = {
+    404.3.24 = { holder = hd_nbc404_chief_jingji liege = 0 }
+    404.3.25 = { holder = hd_nbc404_chief_jingji liege = d_jingji }
+    466.1.9 = { holder = hd_466_chief_jingji liege = 0 }
+    466.1.10 = { holder = hd_nbc404_chief_jingji liege = d_jingji }
+    528.5.18 = { holder = hd_528_chief_jingji liege = 0 }
+    528.5.19 = { holder = hd_528_chief_jingji liege = d_jingji }
+    550.2.2 = { holder = hd_528_chief_jingji liege = 0 }
+    550.2.3 = { holder = hd_528_chief_jingji liege = d_jingji }
+    580.6.23 = { holder = hd_580_chief_jingji liege = 0 }
+    580.6.24 = { holder = hd_528_chief_jingji liege = d_jingji }
+    617.6.23 = { holder = hd_617_chief_jingji liege = 0 }
+    617.6.24 = { holder = hd_617_chief_jingji liege = d_jingji }
+}
+c_uuii_p_4273 = {
+    404.3.24 = { holder = hd_nbc404_chief_jingji liege = 0 }
+    404.3.25 = { holder = hd_nbc404_chief_jingji liege = d_jingji }
+    466.1.9 = { holder = hd_466_chief_jingji liege = 0 }
+    466.1.10 = { holder = hd_nbc404_chief_jingji liege = d_jingji }
+    528.5.18 = { holder = hd_528_chief_jingji liege = 0 }
+    528.5.19 = { holder = hd_528_chief_jingji liege = d_jingji }
+    550.2.2 = { holder = hd_528_chief_jingji liege = 0 }
+    550.2.3 = { holder = hd_528_chief_jingji liege = d_jingji }
+    580.6.23 = { holder = hd_580_chief_jingji liege = 0 }
+    580.6.24 = { holder = hd_528_chief_jingji liege = d_jingji }
+    617.6.23 = { holder = hd_617_chief_jingji liege = 0 }
+    617.6.24 = { holder = hd_617_chief_jingji liege = d_jingji }
+}
+c_echizen = {
+    404.3.24 = { holder = hd_fill_c5_s404_c_kaga liege = 0 }
+    404.3.25 = { holder = hd_nbc404_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    466.1.9 = { holder = hd_fill_c5_s466_c_kaga liege = 0 }
+    466.1.10 = { holder = hd_nbc404_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    528.5.18 = { holder = hd_fill_c5_s528_c_kaga liege = 0 }
+    528.5.19 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    550.2.2 = { holder = hd_fill_c5_s550_c_kaga liege = 0 }
+    550.2.3 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    580.6.23 = { holder = hd_fill_c5_s580_c_kaga liege = 0 }
+    580.6.24 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    617.6.23 = { holder = hd_fill_c5_s617_c_kaga liege = 0 }
+    617.6.24 = { holder = hd_617_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+}
+c_uuii_p_2880 = {
+    404.3.24 = { holder = hd_fill_c5_s404_c_kaga liege = 0 }
+    404.3.25 = { holder = hd_nbc404_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    466.1.9 = { holder = hd_fill_c5_s466_c_kaga liege = 0 }
+    466.1.10 = { holder = hd_nbc404_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    528.5.18 = { holder = hd_fill_c5_s528_c_kaga liege = 0 }
+    528.5.19 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    550.2.2 = { holder = hd_fill_c5_s550_c_kaga liege = 0 }
+    550.2.3 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    580.6.23 = { holder = hd_fill_c5_s580_c_kaga liege = 0 }
+    580.6.24 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    617.6.23 = { holder = hd_fill_c5_s617_c_kaga liege = 0 }
+    617.6.24 = { holder = hd_617_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+}
+c_kaga = {
+    404.3.24 = { holder = hd_fill_c5_s404_c_kaga liege = 0 }
+    404.3.25 = { holder = hd_nbc404_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    466.1.9 = { holder = hd_fill_c5_s466_c_kaga liege = 0 }
+    466.1.10 = { holder = hd_nbc404_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    528.5.18 = { holder = hd_fill_c5_s528_c_kaga liege = 0 }
+    528.5.19 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    550.2.2 = { holder = hd_fill_c5_s550_c_kaga liege = 0 }
+    550.2.3 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    580.6.23 = { holder = hd_fill_c5_s580_c_kaga liege = 0 }
+    580.6.24 = { holder = hd_528_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+    617.6.23 = { holder = hd_fill_c5_s617_c_kaga liege = 0 }
+    617.6.24 = { holder = hd_617_chief_chuyun_xiematai liege = d_chuyun_xiematai }
+}

@@ -1,0 +1,17 @@
+﻿hd_hden_small = { value = minor_gold_value if = { limit = { hd_hdse_renew_trigger = yes } multiply = 0.5 } min = 1 }
+hd_hden_mid = { value = medium_gold_value if = { limit = { hd_hdse_renew_trigger = yes } multiply = 0.5 } min = 1 }
+hd_hden_big = { value = major_gold_value if = { limit = { hd_hdse_renew_trigger = yes } multiply = 0.5 } min = 1 }
+hd_hden_budget = { value = hd_hden_big multiply = 2 }
+hd_hden_refund = { value = scope:hd_hden_wa.var:hd_hden_paid multiply = 0.5 }
+hd_hden_dip = { value = scope:hd_hden_wa.var:hd_hden_man.diplomacy max = 15 }
+hd_hden_score = {
+	value = 40
+	add = scope:hd_hden_wa.var:hd_hden_gift
+	add = hd_hden_dip
+	if = { limit = { scope:hd_hden_wa = { has_variable = hd_hdse_sealed } } add = 20 }
+	if = { limit = { is_in_civil_war = yes } subtract = 15 }
+	if = { limit = { OR = {
+				title:d_baiji.holder.top_liege ?= { is_tributary_of = scope:hd_hden_emp.holder hd_hden_foe_trigger = yes }
+				title:d_gaojuli.holder.top_liege ?= { is_tributary_of = scope:hd_hden_emp.holder hd_hden_foe_trigger = yes }
+			} } subtract = 15 }
+}

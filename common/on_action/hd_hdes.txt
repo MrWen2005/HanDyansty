@@ -1,0 +1,30 @@
+﻿on_title_gain = { on_actions = { hd_hdes_check } }
+on_death = { on_actions = { hd_hdes_loss } }
+hd_hdes_loss = {
+ trigger = { var:hd_hdes_backer.var:hd_hdes_away ?= root }
+ effect = {
+  save_scope_as = hd_hdes_guest
+  var:hd_hdes_backer = {
+   save_scope_as = hd_hdes_wa
+   hd_hdes_close_visit = yes
+  }
+ }
+}
+hd_hdes_check = {
+ trigger = {
+  var:hd_hdes_home ?= scope:title
+  var:hd_hdes_backer.var:hd_hdes_away ?= root
+ }
+ effect = {
+  save_scope_as = hd_hdes_guest
+  scope:title = { save_scope_as = hd_hdes_title }
+  var:hd_hdes_backer = {
+   save_scope_as = hd_hdes_wa
+   hd_hdes_close_visit = yes
+  }
+ }
+}
+hd_hdes_deadline = {
+ trigger = { var:hd_hdes_away ?= scope:hd_hdes_guest }
+ effect = { hd_hdes_close_visit = yes }
+}

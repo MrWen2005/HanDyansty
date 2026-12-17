@@ -1,0 +1,30 @@
+﻿# 实物的继承由内测 title_on_actions.txt 的 artifact_succession_title 处理。
+# 新持有人必须从上一授权者手中正常继承，征服、篡夺与异姓易代均不受益。
+on_title_gain_inheritance = { on_actions = { hd_hdse_inherit } }
+hd_hdse_inherit = {
+    trigger = {
+        scope:title = {
+            has_variable = hd_hdse_bearer
+            global_var:hd_hdse_throne ?= this
+            var:hd_hdse_bearer ?= scope:previous_holder
+            OR = { var:hd_hdse_line ?= root.dynasty AND = { NOT = { has_variable = hd_hdse_line } root = { has_dynasty = no } } }
+        }
+    }
+    effect = {
+        scope:title = {
+            set_variable = { name = hd_hdse_bearer value = root }
+            set_variable = hd_hdse_pending
+        }
+        global_var:hd_hdse_active ?= {
+            if = {
+                limit = { has_artifact_modifier = hd_hdse_full }
+                remove_artifact_modifier = hd_hdse_full
+                add_artifact_modifier = hd_hdse_half
+            }
+            if = {
+                limit = { has_artifact_modifier = hd_hdse_command }
+                remove_artifact_modifier = hd_hdse_command
+            }
+        }
+    }
+}

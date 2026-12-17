@@ -1,0 +1,49 @@
+﻿hd_hdes_target = {
+ tier >= tier_duchy
+ hd_hd_korea_title_trigger = yes
+ exists = holder
+ NOT = { holder.top_liege = root }
+ OR = {
+  holder = { is_at_war = yes }
+  AND = { exists = previous_holder title_held_years < 5 }
+ }
+}
+hd_hdes_claimant = {
+ is_alive = yes
+ is_imprisoned = no
+ any_claim = { hd_hdes_target = yes }
+}
+hd_hdes_idle = {
+ NOT = { exists = var:hd_hdes_war }
+ NOT = { has_variable = hd_hdes_away }
+}
+hd_hdes_valid = {
+ hd_hdes_idle = yes
+ hd_hd_wa_trigger = yes
+ scope:hd_hdes_guest ?= {
+  hd_hdes_claimant = yes
+  has_claim_on = scope:hd_hdes_title
+  OR = {
+   is_vassal_of = root
+   is_courtier_of = root
+   is_hostage_of = root
+   var:hd_hdho_host ?= root
+  }
+ }
+ scope:hd_hdes_title ?= {
+  hd_hdes_target = yes
+  holder.top_liege = scope:hd_hdes_enemy
+ }
+}
+# 海船由沿海县征发，军粮由当地控制度和钱粮支出体现
+hd_hdes_supplied = {
+ gold >= major_gold_value
+ any_sub_realm_county = {
+  county_control >= 50
+  any_county_province = { is_coastal = yes }
+ }
+ NOR = {
+  is_at_war_with = scope:hd_hdes_enemy
+  is_allied_to = scope:hd_hdes_enemy
+ }
+}

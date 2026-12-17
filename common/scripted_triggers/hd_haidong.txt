@@ -1,0 +1,55 @@
+﻿hd_hd_wa_trigger = {
+ is_adult = yes
+ is_independent_ruler = yes
+ culture = { has_cultural_pillar = heritage_wa }
+ hd_haidong_fw_wa_trigger = yes
+ any_realm_county = { is_coastal_county = yes }
+}
+hd_hd_south_trigger = {
+ OR = {
+  hd_haidong_fw_ma_trigger = yes
+  hd_haidong_fw_bian_trigger = yes
+  hd_haidong_fw_chen_trigger = yes
+ }
+}
+hd_hd_korea_title_trigger = {
+ OR = {
+  this = title:e_uuii_chaoxian
+  this = title:e_gaogouli
+  empire ?= title:e_uuii_chaoxian
+  empire ?= title:e_gaogouli
+ }
+}
+hd_hd_peninsula_trigger = { capital_county ?= { hd_hd_korea_title_trigger = yes } }
+hd_haidong_fw_wa_trigger = {
+ OR = {
+  hd_hanfl_capital_in_kingdom_trigger = { KINGDOM = k_uuii_kunu_region }
+  hd_hanfl_capital_in_kingdom_trigger = { KINGDOM = k_uuii_yamatai_region }
+  hd_hanfl_capital_in_kingdom_trigger = { KINGDOM = k_azuma }
+ }
+}
+hd_haidong_tsukushi_trigger = {
+ any_held_title = {
+  OR = { this = title:d_zhuzi this = title:d_zhuzi_gounu duchy ?= title:d_zhuzi duchy ?= title:d_zhuzi_gounu }
+ }
+}
+hd_haidong_fw_ma_trigger = {
+ OR = {
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_mahan }
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_mahan_mahan }
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baiji_mahan }
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baiji }
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_baiji_lelang }
+ }
+}
+hd_haidong_fw_bian_trigger = {
+ OR = {
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_bianhan }
+ }
+}
+hd_haidong_fw_chen_trigger = {
+ OR = {
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chenhan }
+  hd_hanfl_capital_in_duchy_trigger = { DUCHY = d_chenhan_bianchen }
+ }
+}

@@ -1,0 +1,10 @@
+﻿quarterly_playable_pulse = { on_actions = { hd_hden_tick } }
+hd_hden_tick = {
+	trigger = { highest_held_title_tier >= tier_kingdom any_held_title = { has_variable = hd_hden_stage } }
+	effect = { every_held_title = { limit = { has_variable = hd_hden_stage } save_scope_as = hd_hden_wa hd_hden_check_effect = yes } }
+}
+on_title_destroyed = { on_actions = { hd_hden_disband } }
+hd_hden_disband = {
+	trigger = { scope:landed_title ?= { has_variable = hd_hden_paid } }
+	effect = { scope:landed_title = { save_scope_as = hd_hden_wa } add_gold = hd_hden_refund add_character_flag = { flag = hd_hden_wait years = 5 } scope:hd_hden_wa = { hd_hden_clear_effect = yes } }
+}

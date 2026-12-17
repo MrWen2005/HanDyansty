@@ -1,0 +1,24 @@
+﻿hd_hden_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/hd_envoy.dds" }
+	decision_group_type = realm
+	is_shown = { hd_hd_wa_trigger = yes }
+	is_valid = {
+		primary_title.tier >= tier_kingdom
+		custom_description = { text = hd_hden_ready hd_hden_ready_trigger = yes }
+		custom_description = { text = hd_hden_audience OR = { hd_hden_china_trigger = yes hd_hden_wu_trigger = yes } }
+		custom_description = { text = hd_hden_court any_courtier = { hd_hden_officer_trigger = yes } }
+		gold >= hd_hden_small
+	}
+	effect = {
+		primary_title = { save_scope_as = hd_hden_wa }
+		ordered_courtier = { limit = { hd_hden_officer_trigger = yes } order_by = diplomacy save_scope_as = hd_hden_first }
+		ordered_courtier = { limit = { hd_hden_officer_trigger = yes this != scope:hd_hden_first } order_by = diplomacy check_range_bounds = no save_scope_as = hd_hden_second }
+		trigger_event = hd_hden.2001
+	}
+	ai_check_interval = 60
+	ai_potential = { primary_title.tier >= tier_kingdom }
+	ai_will_do = {
+		base = 15
+		modifier = { factor = 0 OR = { is_at_war = yes primary_title.title_held_years < 3 gold < hd_hden_budget } }
+	}
+}

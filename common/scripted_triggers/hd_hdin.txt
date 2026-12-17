@@ -1,0 +1,63 @@
+﻿hd_hdin_room = {
+    NOT = { any_vassal = { count >= 3 has_variable = hd_hd_patron } }
+}
+hd_hdin_ready = {
+    hd_hd_wa_trigger = yes
+    highest_held_title_tier >= tier_duchy
+    hd_hdin_room = yes
+    NOT = { has_variable = hd_hdin_used }
+}
+hd_hdin_claim = {
+    any_claim = { hd_hd_korea_title_trigger = yes exists = holder }
+}
+hd_hdin_fallen = {
+    OR = {
+        court_owner ?= {
+            any_character_war = {
+                OR = {
+                    AND = { primary_attacker = prev attacker_war_score < 0 }
+                    AND = { primary_defender = prev defender_war_score < 0 }
+                }
+            }
+        }
+        house ?= { NOT = { any_house_member = { is_alive = yes is_landed = yes } } }
+    }
+}
+hd_hdin_officer = { OR = { is_councillor = yes has_any_court_position = yes } }
+hd_hdin_subject = {
+    is_adult = yes
+    is_landed = no
+    is_imprisoned = no
+    is_hostage = no
+    NOR = { has_variable = hd_hdin_wait has_variable = hd_hdin_reserved }
+    OR = { hd_hdin_claim = yes is_lowborn = no }
+    OR = {
+        court_owner ?= { hd_hd_peninsula_trigger = yes }
+        AND = {
+            is_courtier = no
+            OR = {
+                culture = culture:silla culture = culture:baekje culture = culture:goguryeo
+                culture = culture:byeonhan culture = culture:jinhan culture = culture:mahan
+            }
+        }
+    }
+}
+hd_hdin_eligible = {
+    hd_hdin_subject = yes
+    NOT = { court_owner ?= $HOST$ }
+    NAND = {
+        exists = court_owner
+        is_heir_of = court_owner
+        court_owner = { is_at_war_with = $HOST$ }
+    }
+}
+hd_hdin_grantable = {
+    tier = tier_county
+    holder = scope:hdin_host
+    NOT = { this = scope:hdin_host.capital_county }
+}
+hd_hdin_pending = {
+    is_alive = yes is_landed = no is_imprisoned = no
+    is_courtier_of = scope:hdin_host
+    var:hd_hdin_wait ?= scope:hdin_host
+}

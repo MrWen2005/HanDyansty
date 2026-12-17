@@ -1,0 +1,116 @@
+﻿on_alliance_removed = { on_actions = { hd_hdho_removed } }
+hd_hdho_removed = {
+	effect = {
+		scope:first = { hd_hdho_break_effect = { OTHER = scope:second } }
+		scope:second = { hd_hdho_break_effect = { OTHER = scope:first } }
+	}
+}
+
+hd_hdho_term = {
+	trigger = {
+		is_alive = yes
+		exists = scope:hd_hdho_partner
+		is_target_in_variable_list = { name = hd_hdho_owned target = scope:hd_hdho_partner }
+	}
+	effect = {
+		if = {
+			limit = { is_target_in_variable_list = { name = hd_hdho_live target = scope:hd_hdho_partner } }
+			trigger_event = { on_action = hd_hdho_term days = 7 }
+		}
+		else = {
+			remove_list_variable = { name = hd_hdho_owned target = scope:hd_hdho_partner }
+			if = {
+				limit = {
+					is_allied_to = scope:hd_hdho_partner
+					NOR = {
+						is_spouse_of = scope:hd_hdho_partner
+						is_close_family_of = scope:hd_hdho_partner
+						has_relation_blood_brother = scope:hd_hdho_partner
+						scope:hd_hdho_partner = {
+							OR = {
+								has_opinion_modifier = { target = root modifier = event_negotiated_alliance_opinion }
+								has_opinion_modifier = { target = root modifier = perk_negotiated_alliance_opinion }
+							}
+						}
+					}
+				}
+				break_alliance = scope:hd_hdho_partner
+			}
+		}
+	}
+}
+
+hd_hdho_watch = {
+	trigger = { has_variable = hd_hdho_home var:hd_hdho_host ?= scope:hd_host }
+	effect = {
+		if = {
+			limit = {
+				is_alive = yes
+				is_ruler = no
+				is_imprisoned = no
+				scope:hd_host = { is_alive = yes is_landed = yes }
+				hd_hdho_lost_trigger = yes
+				OR = {
+					hd_hdho_still_there_trigger = yes
+					AND = { has_variable = hd_hdho_native is_hostage = no NOT = { exists = liege } }
+				}
+			}
+			hd_hdho_refuge_effect = yes
+		}
+		else_if = {
+			limit = { hd_hdho_still_there_trigger = no }
+			hd_hdho_release_effect = yes
+		}
+		else = { trigger_event = { on_action = hd_hdho_watch months = 3 } }
+	}
+}
+
+# Catch a native home-court dissolution before the displaced ward chooses another court.
+on_hostage_invalidated = { on_actions = { hd_hdho_displaced } }
+hd_hdho_displaced = {
+	trigger = {
+		has_variable = hd_hdho_native
+		scope:reason = flag:home_court
+		var:hd_hdho_host ?= scope:warden
+	}
+	effect = {
+		scope:warden = { save_scope_as = hd_host }
+		trigger_event = { on_action = hd_hdho_exile days = 1 }
+	}
+}
+hd_hdho_exile = {
+	trigger = {
+		has_variable = hd_hdho_native
+		var:hd_hdho_host ?= scope:hd_host
+		scope:hd_host = { is_alive = yes is_landed = yes }
+		is_alive = yes is_ruler = no is_imprisoned = no is_hostage = no
+	}
+	effect = { hd_hdho_refuge_effect = yes }
+}
+
+hd_hdho_of_age = {
+	trigger = {
+		is_alive = yes is_ruler = no is_imprisoned = no is_hostage = no
+		scope:hd_refuge_host ?= { is_alive = yes is_landed = yes }
+		is_courtier_of = scope:hd_refuge_host
+	}
+	effect = {
+		if = {
+			limit = { is_adult = yes }
+			hd_hdin_arrive_effect = { HOST = scope:hd_refuge_host }
+		}
+		else = { trigger_event = { on_action = hd_hdho_of_age months = 3 } }
+	}
+}
+
+hd_hdho_boat = {
+	trigger = {
+		var:hd_hdho_host ?= scope:hd_host
+		hd_hdho_still_there_trigger = yes
+		hd_hdho_lost_trigger = no
+	}
+	effect = {
+		save_scope_as = hd_ward
+		var:hd_hdho_home.holder = { trigger_event = hd_hdho.2002 }
+	}
+}
