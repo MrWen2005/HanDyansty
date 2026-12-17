@@ -1,0 +1,51 @@
+﻿hd_hden_clear_effect = {
+	if = { limit = { has_variable = hd_hden_sender } remove_variable = hd_hden_sender }
+	if = { limit = { has_variable = hd_hden_initial } remove_variable = hd_hden_initial }
+	if = { limit = { has_variable = hd_hden_destination } remove_variable = hd_hden_destination }
+	if = { limit = { has_variable = hd_hden_mode } remove_variable = hd_hden_mode }
+	if = { limit = { has_variable = hd_hden_man } remove_variable = hd_hden_man }
+	if = { limit = { has_variable = hd_hden_stage } remove_variable = hd_hden_stage }
+	if = { limit = { has_variable = hd_hden_paid } remove_variable = hd_hden_paid }
+	if = { limit = { has_variable = hd_hden_gift } remove_variable = hd_hden_gift }
+	if = { limit = { has_variable = hd_hden_reward } remove_variable = hd_hden_reward }
+	if = { limit = { has_variable = hd_hden_result } remove_variable = hd_hden_result }
+}
+hd_hden_failed_effect = {
+	scope:hd_hden_wa = {
+		holder ?= { add_character_flag = { flag = hd_hden_wait years = 5 } send_interface_toast = { type = event_toast_effect_bad title = hd_hden_failed } }
+		set_variable = { name = hd_hden_cool years = 5 }
+		hd_hden_clear_effect = yes
+	}
+}
+hd_hden_cancel_effect = {
+	scope:hd_hden_wa = { holder ?= { add_gold = hd_hden_refund } }
+	hd_hden_failed_effect = yes
+}
+hd_hden_go_effect = {
+	if = { limit = { scope:hd_hden_wa.var:hd_hden_mode = 2 } title:d_baiji.holder.top_liege ?= { add_opinion = { target = scope:hd_hden_wa.holder modifier = angry_opinion opinion = -15 } } }
+	if = { limit = { scope:hd_hden_wa.var:hd_hden_mode = 0 hd_hdse_renew_trigger = yes NOT = { scope:hd_hden_wa.var:hd_hdse_court ?= scope:hd_hden_emp } } hd_hdse_return_effect = yes }
+	scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 1 years = 4 } }
+}
+hd_hden_mirrors_effect = { every_vassal = { add_opinion = { target = scope:hd_hden_wa.holder modifier = hd_hden_mirror } } }
+hd_hden_check_effect = {
+	scope:hd_hden_wa = {
+		var:hd_hden_destination ?= { save_scope_as = hd_hden_emp }
+		if = { limit = { NOT = { hd_hden_valid_trigger = yes } } hd_hden_cancel_effect = yes }
+		else = {
+			if = { limit = { NOT = { var:hd_hden_man ?= { is_alive = yes } } }
+				holder = {
+					ordered_courtier = { limit = { hd_hden_officer_trigger = yes } order_by = diplomacy check_range_bounds = no save_scope_as = hd_hden_replacement }
+				}
+				if = { limit = { exists = scope:hd_hden_replacement } set_variable = { name = hd_hden_man value = scope:hd_hden_replacement years = 4 } }
+				else = { hd_hden_cancel_effect = yes }
+			}
+			if = { limit = { var:hd_hden_stage ?= 1 } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 2 years = 4 } } }
+			else_if = { limit = { var:hd_hden_stage ?= 2 } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 0 years = 4 } } holder = { trigger_event = hd_hden.2002 } }
+			else_if = { limit = { var:hd_hden_stage ?= 3 } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 0 years = 4 } } holder = { trigger_event = hd_hden.2003 } }
+			else_if = { limit = { var:hd_hden_stage ?= 4 } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 0 years = 4 } } scope:hd_hden_emp.holder = { trigger_event = hd_hden.2004 } }
+			else_if = { limit = { var:hd_hden_stage ?= 5 } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 6 years = 4 } } }
+			else_if = { limit = { var:hd_hden_stage ?= 6 } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 0 years = 4 } } holder = { trigger_event = hd_hden.2005 } }
+			else_if = { limit = { var:hd_hden_stage ?= 0 } hd_hden_cancel_effect = yes }
+		}
+	}
+}

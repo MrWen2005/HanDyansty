@@ -1,0 +1,103 @@
+﻿namespace = hd_haidong
+
+hd_haidong.1001 = {
+ type = character_event
+ title = hd_haidong.1001.t
+ desc = hd_haidong.1001.desc
+ theme = stewardship
+ override_background = { reference = tgp_japan_throne_room }
+ left_portrait = { character = root animation = interested }
+	trigger = {
+  hd_fengwu_unseen_trigger = { ID = hd_haidong_1001 }
+  hd_haidong_fw_wa_trigger = yes
+  current_year >= 304
+ }
+ immediate = { hd_fengwu_mark_effect = { ID = hd_haidong_1001 } }
+ option = { name = hd_haidong.1001.a add_gold = -10 add_piety = 40 custom_tooltip = hd_haidong.1001.src }
+ option = { name = hd_haidong.1001.b add_prestige = 35 add_stress = 12 custom_tooltip = hd_haidong.1001.src }
+}
+
+hd_haidong.1002 = {
+ type = character_event
+ title = hd_haidong.1002.t
+ desc = hd_haidong.1002.desc
+ theme = stewardship
+ override_background = { reference = tgp_village_sea }
+ left_portrait = { character = root animation = interested }
+	trigger = {
+  hd_fengwu_unseen_trigger = { ID = hd_haidong_1002 }
+  hd_haidong_fw_wa_trigger = yes
+  current_year >= 466
+ }
+ immediate = { hd_fengwu_mark_effect = { ID = hd_haidong_1002 } }
+ option = { name = hd_haidong.1002.a add_gold = -15 capital_county = { add_county_modifier = { modifier = hd_haidong_kiln years = 5 } } custom_tooltip = hd_haidong.1002.src }
+ option = { name = hd_haidong.1002.b add_gold = -5 add_prestige = 30 custom_tooltip = hd_haidong.1002.src }
+}
+
+hd_haidong.1003 = {
+ type = character_event
+ title = hd_haidong.1003.t
+ desc = hd_haidong.1003.desc
+ theme = stewardship
+ override_background = { reference = tgp_docks_asia }
+ left_portrait = { character = root animation = interested }
+	trigger = {
+  hd_fengwu_unseen_trigger = { ID = hd_haidong_1003 }
+  hd_haidong_fw_wa_trigger = yes
+  current_year >= 528
+  OR = { any_vassal = { hd_haidong_tsukushi_trigger = yes } any_neighboring_top_liege_realm_owner = { hd_haidong_tsukushi_trigger = yes } }
+ }
+ immediate = { hd_fengwu_mark_effect = { ID = hd_haidong_1003 } }
+ option = { name = hd_haidong.1003.a add_gold = -10 add_prestige = 45 custom_tooltip = hd_haidong.1003.src }
+ option = { name = hd_haidong.1003.b add_stress = -12 add_prestige = -10 custom_tooltip = hd_haidong.1003.src }
+}
+
+hd_haidong.1004 = {
+ type = character_event
+ title = hd_haidong.1004.t
+ desc = hd_haidong.1004.desc
+ theme = stewardship
+ override_background = { reference = tgp_docks_asia }
+ left_portrait = { character = root animation = interested }
+	trigger = {
+  hd_fengwu_unseen_trigger = { ID = hd_haidong_1004 }
+  OR = { hd_haidong_fw_bian_trigger = yes hd_haidong_fw_chen_trigger = yes }
+ }
+ immediate = { hd_fengwu_mark_effect = { ID = hd_haidong_1004 } }
+ option = { name = hd_haidong.1004.a capital_county = { add_county_modifier = { modifier = hd_haidong_market years = 5 } } custom_tooltip = hd_haidong.1004.src }
+ option = { name = hd_haidong.1004.b add_gold = 15 add_prestige = -10 custom_tooltip = hd_haidong.1004.src }
+}
+
+hd_haidong.1005 = {
+ type = character_event
+ title = hd_haidong.1005.t
+ desc = hd_haidong.1005.desc
+ theme = stewardship
+ override_background = { reference = tgp_village_sea }
+ left_portrait = { character = root animation = interested }
+	trigger = {
+  hd_fengwu_unseen_trigger = { ID = hd_haidong_1005 }
+  OR = { hd_haidong_fw_ma_trigger = yes hd_haidong_fw_bian_trigger = yes }
+ }
+ immediate = { hd_fengwu_mark_effect = { ID = hd_haidong_1005 } }
+ option = { name = hd_haidong.1005.a add_gold = -10 add_piety = 45 custom_tooltip = hd_haidong.1005.src }
+ option = { name = hd_haidong.1005.b add_piety = -20 add_prestige = 35 custom_tooltip = hd_haidong.1005.src }
+}
+
+hd_haidong.1006 = {
+ type = character_event
+ title = hd_haidong.1006.t
+ desc = hd_haidong.1006.desc
+ theme = stewardship
+ override_background = { reference = tgp_asia_throne_room }
+ left_portrait = { character = root animation = interested }
+	trigger = {
+  hd_fengwu_unseen_trigger = { ID = hd_haidong_1006 }
+  hd_haidong_fw_chen_trigger = yes
+  current_year >= 304
+  any_character_war = { is_defender = root primary_attacker = { culture = { has_cultural_pillar = heritage_wa } capital_county.empire ?= title:e_uuii_fusang } }
+ }
+ immediate = { hd_fengwu_mark_effect = { ID = hd_haidong_1006 } }
+ option = { name = hd_haidong.1006.a random_list = { 65 = { add_prestige = 55 } 35 = { add_prestige = -30 } } custom_tooltip = hd_haidong.1006.src }
+ option = { name = hd_haidong.1006.b add_gold = -10 capital_county = { add_county_modifier = { modifier = hd_haidong_wall years = 5 } } custom_tooltip = hd_haidong.1006.src }
+}

@@ -1,0 +1,53 @@
+﻿hd_hden_officer_trigger = { is_available_adult = yes is_ruler = no is_ai = yes }
+hd_hden_ready_trigger = {
+	NOT = { any_held_title = { has_variable = hd_hden_stage } }
+	NOT = { primary_title = { has_variable = hd_hden_cool } }
+	NOT = { has_character_flag = hd_hden_wait }
+	NOT = { has_character_flag = hd_hden_equal_done }
+	OR = { NOT = { has_character_flag = hd_hden_received } hd_hdse_commander_trigger = yes }
+}
+hd_hden_china_trigger = {
+	exists = title:h_china.holder
+	this != title:h_china.holder
+	NOT = { is_at_war_with = title:h_china.holder }
+	OR = { NOT = { has_character_flag = hd_hden_received } primary_title.var:hd_hdse_court ?= title:h_china }
+}
+hd_hden_wu_trigger = {
+	title:e_jiangdong.holder ?= { is_independent_ruler = yes primary_title.tier >= tier_empire }
+	NOT = { title:h_china.holder ?= title:e_jiangdong.holder }
+	this != title:e_jiangdong.holder
+	NOT = { is_at_war_with = title:e_jiangdong.holder }
+	OR = { NOT = { has_character_flag = hd_hden_received } primary_title.var:hd_hdse_court ?= title:e_jiangdong }
+}
+hd_hden_daifang_trigger = {
+	title:d_daifang.holder ?= {
+		NOT = { top_liege ?= title:k_uuii_goguryeo_region.holder }
+		OR = { top_liege ?= title:h_china.holder top_liege ?= title:e_jiangdong.holder
+			AND = { culture = { has_cultural_pillar = heritage_chinese } top_liege.culture = { has_cultural_pillar = heritage_chinese } } }
+	}
+}
+hd_hden_foe_trigger = { OR = { is_at_war_with = scope:hd_hden_wa.holder has_relation_rival = scope:hd_hden_wa.holder opinion = { target = scope:hd_hden_wa.holder value <= -25 } } }
+hd_hden_baiji_trigger = {
+	exists = title:d_baiji.holder.top_liege
+	NOT = { is_at_war_with = title:d_baiji.holder.top_liege }
+	OR = {
+		is_allied_to = title:d_baiji.holder.top_liege
+		title:d_baiji.holder.top_liege = { opinion = { target = scope:hd_hden_wa.holder value >= 25 } }
+		any_courtier = { var:hd_hdho_home ?= title:d_baiji.holder.top_liege.primary_title }
+  any_warden_hostage = { home_court ?= title:d_baiji.holder.top_liege }
+	}
+}
+hd_hden_valid_trigger = {
+	holder ?= { OR = { this = scope:hd_hden_wa.var:hd_hden_sender house ?= scope:hd_hden_wa.var:hd_hden_sender.house } }
+	var:hd_hden_destination.holder ?= { OR = { this = scope:hd_hden_wa.var:hd_hden_initial house ?= scope:hd_hden_wa.var:hd_hden_initial.house } }
+	exists = scope:hd_hden_emp.holder
+	holder ?= {
+		primary_title = scope:hd_hden_wa is_independent_ruler = yes
+		NOT = { is_at_war_with = scope:hd_hden_emp.holder }
+		NOT = { has_character_flag = hd_hden_equal_done }
+		OR = {
+			AND = { OR = { scope:hd_hden_wa.var:hd_hden_mode = 0 scope:hd_hden_wa.var:hd_hden_mode = 3 } NOT = { has_character_flag = hd_hden_received } }
+			AND = { OR = { scope:hd_hden_wa.var:hd_hden_mode = 1 scope:hd_hden_wa.var:hd_hden_mode = 2 } hd_hdse_commander_trigger = yes }
+		}
+	}
+}

@@ -1,0 +1,37 @@
+﻿# 未成年可继承。受封家系、王位、本人及实物分别核验。
+hd_hdse_authorized_trigger = {
+    is_independent_ruler = yes
+    primary_title ?= {
+        tier >= tier_kingdom
+        var:hd_hdse_bearer ?= prev
+        OR = { var:hd_hdse_line ?= prev.dynasty AND = { NOT = { has_variable = hd_hdse_line } prev = { has_dynasty = no } } }
+        global_var:hd_hdse_throne ?= this
+    }
+    exists = global_var:hd_hdse_active
+}
+hd_hdse_renew_trigger = {
+    primary_title ?= {
+        var:hd_hdse_bearer ?= prev
+        OR = { var:hd_hdse_line ?= prev.dynasty AND = { NOT = { has_variable = hd_hdse_line } prev = { has_dynasty = no } } }
+        has_variable = hd_hdse_pending
+        global_var:hd_hdse_throne ?= this
+    }
+}
+hd_hdse_commander_trigger = {
+    current_year >= 304
+    hd_hdse_authorized_trigger = yes
+    global_var:hd_hdse_active ?= {
+        artifact_owner ?= prev
+        has_artifact_modifier = hd_hdse_full
+        NOT = { has_artifact_modifier = hd_hdse_command }
+        NOT = { has_variable = hd_hdse_first_decade }
+    }
+}
+hd_hdse_discount_trigger = {
+    hd_hdse_authorized_trigger = yes
+    global_var:hd_hdse_active ?= {
+        artifact_owner ?= prev
+        is_equipped = yes
+        has_artifact_modifier = hd_hdse_command
+    }
+}

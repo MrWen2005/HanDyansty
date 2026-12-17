@@ -1,0 +1,14 @@
+﻿hd_hdse_template = {
+    unique = yes
+    can_reforge = { always = no }
+    can_equip = {
+        hd_hdse_authorized_trigger = yes
+        global_var:hd_hdse_active ?= scope:artifact
+    }
+    can_benefit = {
+        hd_hdse_authorized_trigger = yes
+        global_var:hd_hdse_active ?= scope:artifact
+    }
+    fallback = { monthly_prestige = 0 }
+    ai_score = { value = 150 }
+}

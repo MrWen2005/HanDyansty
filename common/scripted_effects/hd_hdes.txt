@@ -1,0 +1,164 @@
+﻿hd_hdes_release = {
+ if = {
+  limit = { var:hd_hdes_preferred ?= scope:hd_hdes_guest }
+  remove_variable = hd_hdes_preferred
+ }
+ scope:hd_hdes_guest = {
+  if = {
+   limit = { OR = { has_variable = hd_hdho_host is_hostage_of = scope:hd_hdes_wa } }
+   hd_hdho_release_effect = yes
+   if = { limit = { is_hostage_of = scope:hd_hdes_wa } return_hostage = yes }
+  }
+ }
+}
+# 仅交割倭地封县，先找留在倭国的近亲。其他头衔不作收回。
+hd_hdes_estate = {
+ scope:hd_hdes_wa = {
+  save_scope_as = hd_hdes_successor
+  ordered_courtier = {
+   limit = {
+    this != scope:hd_hdes_guest
+    is_close_or_extended_family_of = scope:hd_hdes_guest
+    is_imprisoned = no
+    is_hostage = no
+    is_landed = no
+   }
+   order_by = { value = age if = { limit = { is_child_of = scope:hd_hdes_guest } add = 200 } }
+   max = 1
+   save_scope_as = hd_hdes_successor
+  }
+ }
+ scope:hd_hdes_guest = {
+  if = {
+   limit = { any_held_title = { tier = tier_county this = scope:hd_hdes_guest.var:hd_hdin_estate empire ?= title:e_uuii_fusang } }
+   ordered_courtier = {
+    limit = {
+     is_close_or_extended_family_of = scope:hd_hdes_guest
+     is_imprisoned = no
+     is_hostage = no
+     is_landed = no
+     location.county.empire ?= title:e_uuii_fusang
+    }
+    order_by = { value = age if = { limit = { is_child_of = scope:hd_hdes_guest } add = 200 } }
+    max = 1
+    save_scope_as = hd_hdes_successor
+   }
+   create_title_and_vassal_change = { type = granted save_scope_as = hd_hdes_change add_claim_on_loss = no }
+   every_held_title = {
+    limit = { tier = tier_county this = scope:hd_hdes_guest.var:hd_hdin_estate empire ?= title:e_uuii_fusang }
+    change_title_holder = { holder = scope:hd_hdes_successor change = scope:hd_hdes_change }
+   }
+   resolve_title_and_vassal_change = scope:hd_hdes_change
+   if = {
+    limit = { scope:hd_hdes_successor != scope:hd_hdes_wa scope:hd_hdes_successor = { is_landed = yes NOT = { is_vassal_of = scope:hd_hdes_wa } } }
+    create_title_and_vassal_change = { type = granted save_scope_as = hd_hdes_liege add_claim_on_loss = no }
+    scope:hd_hdes_successor = { change_liege = { liege = scope:hd_hdes_wa change = scope:hd_hdes_liege } }
+    resolve_title_and_vassal_change = scope:hd_hdes_liege
+   }
+  }
+  if = { limit = { has_variable = hd_hd_patron } remove_variable = hd_hd_patron }
+  if = { limit = { has_variable = hd_hdin_estate } remove_variable = hd_hdin_estate }
+  if = { limit = { has_variable = hd_hdin_wait } remove_variable = hd_hdin_wait }
+  if = { limit = { has_variable = hd_hdin_reminded } remove_variable = hd_hdin_reminded }
+  if = { limit = { has_variable = hd_hdin_origin } remove_variable = hd_hdin_origin }
+ }
+}
+hd_hdes_settle = {
+ if = {
+  limit = { scope:hd_hdes_guest ?= { is_alive = yes } scope:hd_hdes_title.holder ?= scope:hd_hdes_guest }
+  hd_hdes_estate = yes
+  scope:hd_hdes_guest = {
+   if = {
+    limit = { is_independent_ruler = no }
+    create_title_and_vassal_change = { type = independency save_scope_as = hd_hdes_free add_claim_on_loss = no }
+    becomes_independent = { change = scope:hd_hdes_free }
+    resolve_title_and_vassal_change = scope:hd_hdes_free
+   }
+   hd_hdho_pact_effect = { HOST = scope:hd_hdes_wa YEARS = 20 }
+  }
+  add_prestige = major_prestige_gain
+  save_scope_value_as = { name = hd_hdes_won value = yes }
+ }
+ trigger_event = hd_hdes.2002
+}
+hd_hdes_send = {
+ save_scope_as = hd_hdes_wa
+ hd_hdes_release = yes
+ hd_hdes_estate = yes
+ scope:hd_hdes_title.holder = { add_courtier = scope:hd_hdes_guest }
+ set_variable = { name = hd_hdes_away value = scope:hd_hdes_guest days = 1100 }
+ scope:hd_hdes_guest = {
+  set_variable = { name = hd_hdes_home value = scope:hd_hdes_title days = 1100 }
+  set_variable = { name = hd_hdes_backer value = scope:hd_hdes_wa days = 1100 }
+ }
+ trigger_event = { on_action = hd_hdes_deadline years = 3 }
+}
+hd_hdes_close_visit = {
+ remove_variable = hd_hdes_away
+ scope:hd_hdes_guest ?= {
+  remove_variable = hd_hdes_home
+  remove_variable = hd_hdes_backer
+ }
+ if = { limit = { is_alive = yes is_landed = yes } hd_hdes_settle = yes }
+}
+hd_hdes_fight = {
+ save_scope_as = hd_hdes_wa
+ $LEADER$ = {
+  start_war = {
+   cb = hd_hdes_cb
+   target = scope:hd_hdes_enemy
+   claimant = scope:hd_hdes_guest
+   target_title = scope:hd_hdes_title
+  }
+  random_character_war = {
+   limit = {
+    using_cb = hd_hdes_cb
+    primary_attacker = $LEADER$
+    primary_defender = scope:hd_hdes_enemy
+    NOT = { has_variable = hd_hdes_backer }
+   }
+   save_scope_as = hd_hdes_battle
+   set_variable = { name = hd_peace_scripted_war value = yes }
+   set_variable = { name = hd_hdes_backer value = scope:hd_hdes_wa }
+   set_variable = { name = hd_hdes_chosen value = scope:hd_hdes_guest }
+   set_variable = { name = hd_hdes_goal value = scope:hd_hdes_title }
+  }
+ }
+ if = {
+  limit = { exists = scope:hd_hdes_battle }
+  hd_hdes_release = yes
+  if = {
+   limit = { scope:hd_hdes_guest = { is_landed = no NOT = { is_courtier_of = scope:hd_hdes_wa } } }
+   add_courtier = scope:hd_hdes_guest
+  }
+  set_variable = { name = hd_hdes_war value = scope:hd_hdes_battle }
+  remove_short_term_gold = $COST$
+  $LEADER$ = {
+   spawn_army = {
+    name = hd_hdes_guards
+    location = scope:hd_hdes_wa.capital_province
+    levies = { value = $MEN$ }
+    uses_supply = yes
+    inheritable = no
+    war = scope:hd_hdes_battle
+   }
+  }
+ }
+ else = {
+  send_interface_toast = { type = event_toast_effect_bad title = hd_hdes_failed left_icon = scope:hd_hdes_guest }
+ }
+}
+hd_hdes_end = {
+ root.war ?= {
+  var:hd_hdes_chosen ?= { save_scope_as = hd_hdes_guest }
+  var:hd_hdes_goal ?= { save_scope_as = hd_hdes_title }
+  var:hd_hdes_backer ?= {
+   save_scope_as = hd_hdes_wa
+   if = {
+    limit = { var:hd_hdes_war ?= root.war }
+    remove_variable = hd_hdes_war
+    if = { limit = { is_alive = yes is_landed = yes } hd_hdes_settle = yes }
+   }
+  }
+ }
+}

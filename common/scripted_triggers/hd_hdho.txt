@@ -1,0 +1,58 @@
+﻿hd_hdho_kin_trigger = {
+	is_alive = yes
+	is_male = yes
+	is_imprisoned = no
+	is_courtier_of = $KING$
+	NOT = { has_variable = hd_hdho_home }
+	OR = {
+		is_child_of = $KING$
+		AND = { is_sibling_of = $KING$ age < $KING$.age }
+	}
+	bp2_valid_to_offer_as_hostage_trigger = { SENDER = $KING$ }
+}
+
+hd_hdho_neighbor_trigger = {
+	current_military_strength > 0
+	current_military_strength >= { value = root.current_military_strength multiply = 1.5 }
+	NOT = { is_allied_to = root }
+}
+
+hd_hdho_at_risk_trigger = {
+	OR = {
+		any_character_war = { is_defender = root }
+		any_neighboring_top_liege_realm_owner = { hd_hdho_neighbor_trigger = yes }
+	}
+}
+
+hd_hdho_host_trigger = {
+	hd_hd_wa_trigger = yes
+	NOR = {
+		is_at_war_with = root
+		is_allied_to = root
+	}
+}
+
+hd_hdho_still_there_trigger = {
+	is_alive = yes
+	is_ruler = no
+	is_imprisoned = no
+	var:hd_hdho_host ?= { is_alive = yes is_landed = yes }
+	OR = {
+		AND = { is_hostage = yes warden ?= var:hd_hdho_host }
+		AND = {
+			NOT = { has_variable = hd_hdho_native }
+			is_courtier_of = var:hd_hdho_host
+		}
+	}
+}
+
+hd_hdho_lost_trigger = {
+	OR = {
+		NOT = { exists = var:hd_hdho_home.holder }
+		var:hd_hdho_home.holder ?= { is_independent_ruler = no }
+		AND = {
+			exists = var:hd_hdho_house
+			NOT = { var:hd_hdho_home.holder.house ?= var:hd_hdho_house }
+		}
+	}
+}

@@ -1,0 +1,132 @@
+﻿three_year_playable_pulse = { on_actions = { hd_hdin_search hd_hdin_exchange_pulse } }
+hd_hdin_exchange_pulse = {
+    trigger = { has_variable = hd_hd_patron }
+    effect = {
+        if = {
+            limit = { liege ?= var:hd_hd_patron var:hd_hdin_estate.holder ?= root }
+            if = {
+                limit = { NOT = { culture = liege.culture } }
+                culture = { change_cultural_acceptance = { target = root.liege.culture value = 0.25 desc = hd_hdin_exchange } }
+            }
+        }
+        else = { remove_variable = hd_hd_patron remove_variable = hd_hdin_estate }
+    }
+}
+hd_hdin_search = {
+    trigger = {
+        hd_hd_peninsula_trigger = yes
+        NOT = { has_global_variable = hd_hdin_world }
+    }
+    effect = {
+        random = {
+            chance = 5
+            random_independent_ruler = {
+                limit = { is_ai = yes hd_hdin_ready = yes }
+                save_scope_as = hdin_host
+            }
+            if = {
+                limit = { exists = scope:hdin_host }
+                random_courtier = {
+                    limit = {
+                        is_ai = yes
+                        hd_hdin_eligible = { HOST = scope:hdin_host }
+                        hd_hdin_claim = yes hd_hdin_fallen = yes
+                        NOR = { father ?= { is_ai = no } mother ?= { is_ai = no } }
+                        # AI considers only positive net offers (no gift).
+                        hd_hdin_ai_score > 0
+                    }
+                    save_scope_as = hdin_guest
+                    scope:hdin_host = { hd_hdin_begin = yes }
+                }
+            }
+        }
+    }
+}
+on_war_won_attacker = { on_actions = { hd_hdin_peace } }
+on_war_won_defender = { on_actions = { hd_hdin_peace } }
+on_war_white_peace = { on_actions = { hd_hdin_peace } }
+hd_hdin_peace = {
+    trigger = { OR = { scope:attacker ?= { hd_hd_wa_trigger = yes } scope:defender ?= { hd_hd_wa_trigger = yes } } }
+    effect = {
+        scope:attacker = { add_opinion = { target = scope:defender modifier = hd_hdin_war } }
+        scope:defender = { add_opinion = { target = scope:attacker modifier = hd_hdin_war } }
+    }
+}
+hd_hdin_landfall = {
+    trigger = {
+        hd_hdin_room = yes
+        hd_hd_wa_trigger = yes
+        highest_held_title_tier >= tier_duchy
+        scope:hdin_guest ?= { var:hd_hdin_reserved ?= root is_alive = yes is_landed = no is_imprisoned = no is_hostage = no NOT = { has_variable = hd_hdin_wait } }
+    }
+    effect = {
+        scope:hdin_guest = {
+            remove_variable = hd_hdin_reserved
+            every_traveling_family_member = {
+                scope:hdin_host = { add_courtier = prev }
+                return_to_court = yes
+            }
+            hd_hdin_arrive_effect = { HOST = scope:hdin_host }
+        }
+    }
+}
+hd_hdin_offer = {
+    trigger = {
+        scope:hdin_guest ?= { hd_hdin_pending = yes }
+        hd_hdin_room = yes
+        any_held_title = { hd_hdin_grantable = yes }
+    }
+    effect = { trigger_event = hd_hdin.2002 }
+}
+hd_hdin_expire = {
+    trigger = { has_variable = hd_hdin_wait }
+    effect = {
+        if = {
+            limit = { scope:hdin_host ?= { is_alive = yes } hd_hdin_pending = yes }
+            scope:hdin_host = { add_prestige = -150 remove_courtier_or_guest = scope:hdin_guest }
+        }
+        remove_variable = hd_hdin_wait
+                if = { limit = { has_variable = hd_hdin_reminded } remove_variable = hd_hdin_reminded }
+                if = { limit = { has_variable = hd_hdin_origin } remove_variable = hd_hdin_origin }
+    }
+}
+on_title_gain = { on_actions = { hd_hdin_news hd_hdin_review hd_hdin_new_land } }
+hd_hdin_new_land = {
+    trigger = { scope:title.tier = tier_county hd_hd_wa_trigger = yes any_courtier = { var:hd_hdin_wait ?= root } }
+    effect = {
+        save_scope_as = hdin_host
+        every_courtier = {
+            limit = { var:hd_hdin_wait ?= root }
+            save_scope_as = hdin_guest
+            if = { limit = { exists = scope:hdin_home } clear_saved_scope = hdin_home }
+            var:hd_hdin_origin ?= { save_scope_as = hdin_home }
+            scope:hdin_host = { trigger_event = { on_action = hd_hdin_offer days = 1 } }
+        }
+    }
+}
+hd_hdin_review = {
+    trigger = { OR = { has_variable = hd_hdin_wait has_variable = hd_hdin_reserved } scope:title.tier >= tier_county }
+    effect = { if = { limit = { has_variable = hd_hdin_reserved } remove_variable = hd_hdin_reserved } if = { limit = { has_variable = hd_hdin_wait } remove_variable = hd_hdin_wait }
+                if = { limit = { has_variable = hd_hdin_reminded } remove_variable = hd_hdin_reminded }
+                if = { limit = { has_variable = hd_hdin_origin } remove_variable = hd_hdin_origin } }
+}
+hd_hdin_news = {
+    trigger = {
+        exists = scope:previous_holder
+        scope:title = { tier >= tier_duchy hd_hd_korea_title_trigger = yes }
+    }
+    effect = {
+        scope:title = {
+            every_claimant = {
+                limit = {
+                    OR = { has_variable = hd_hdin_wait has_variable = hd_hd_patron }
+                    NOT = { has_variable = hd_hdin_reported }
+                    liege ?= { hd_hd_wa_trigger = yes }
+                }
+                set_variable = { name = hd_hdin_reported days = 30 }
+                save_scope_as = hdin_guest
+                liege = { trigger_event = { id = hd_hdin.2005 days = 1 } }
+            }
+        }
+    }
+}

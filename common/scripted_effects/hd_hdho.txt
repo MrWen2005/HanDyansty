@@ -1,0 +1,135 @@
+﻿# Sender -> Wa ruler. Never claim an existing alliance. A second, expiring list
+# protects a newer term against an old delayed callback after an early break.
+hd_hdho_pact_effect = {
+	if = {
+		limit = { NOT = { is_allied_to = $HOST$ } }
+		$HOST$ = { save_scope_as = hd_hdho_partner }
+		# 1.21 scripted_rules/is_alliance_valid requires a recognized negotiated
+		# opinion on scope:second for unrelated alliance partners.
+		save_scope_as = hd_hdho_signer
+		if = {
+			limit = { NOT = { has_opinion_modifier = { target = scope:hd_hdho_partner modifier = event_negotiated_alliance_opinion } } }
+			add_opinion = { target = scope:hd_hdho_partner modifier = event_negotiated_alliance_opinion years = $YEARS$ }
+		}
+		scope:hd_hdho_partner = {
+			if = {
+				limit = { NOT = { has_opinion_modifier = { target = scope:hd_hdho_signer modifier = event_negotiated_alliance_opinion } } }
+				add_opinion = { target = scope:hd_hdho_signer modifier = event_negotiated_alliance_opinion years = $YEARS$ }
+			}
+		}
+		create_alliance = {
+			target = scope:hd_hdho_partner
+			allied_through_owner = this
+			allied_through_target = scope:hd_hdho_partner
+		}
+		add_to_variable_list = { name = hd_hdho_owned target = scope:hd_hdho_partner }
+		add_to_variable_list = { name = hd_hdho_live target = scope:hd_hdho_partner years = $YEARS$ }
+		trigger_event = { on_action = hd_hdho_term years = $YEARS$ }
+	}
+}
+
+hd_hdho_receive_effect = {
+	scope:hd_ward = {
+		set_variable = { name = hd_hdho_home value = scope:hd_sender.primary_title }
+		set_variable = { name = hd_hdho_host value = scope:hd_host }
+		if = {
+			limit = { exists = scope:hd_sender.house }
+			set_variable = { name = hd_hdho_house value = scope:hd_sender.house }
+		}
+	}
+	scope:hd_sender = {
+		if = {
+			limit = { scope:hd_ward = { is_primary_heir_of = scope:hd_sender } }
+			hd_hdho_pact_effect = { HOST = scope:hd_host YEARS = 20 }
+		}
+		else = { hd_hdho_pact_effect = { HOST = scope:hd_host YEARS = 10 } }
+	}
+	if = {
+		limit = {
+			has_bp2_dlc_trigger = yes
+			scope:hd_ward = { bp2_valid_to_offer_as_hostage_trigger = { SENDER = scope:hd_sender } }
+		}
+		take_hostage = scope:hd_ward
+	}
+	if = {
+		limit = { scope:hd_ward = { is_hostage = yes } }
+		scope:hd_ward = { set_variable = { name = hd_hdho_native value = yes } }
+	}
+	else = { add_courtier = scope:hd_ward }
+	scope:hd_ward = {
+		trigger_event = { on_action = hd_hdho_watch months = 3 }
+		trigger_event = { on_action = hd_hdho_boat years = 8 }
+	}
+}
+
+hd_hdho_release_effect = {
+	if = {
+		limit = { has_variable = hd_hdho_native is_hostage = yes warden ?= var:hd_hdho_host }
+		return_hostage = yes
+	}
+	if = {
+		limit = { has_variable = hd_hdho_tutor has_relation_guardian = var:hd_hdho_host }
+		remove_relation_guardian = var:hd_hdho_host
+	}
+	remove_variable = hd_hdho_tutor
+	remove_variable = hd_hdho_native
+	remove_variable = hd_hdho_home
+	remove_variable = hd_hdho_host
+	remove_variable = hd_hdho_house
+}
+
+hd_hdho_return_effect = {
+	scope:hd_ward = { hd_hdho_release_effect = yes }
+	if = {
+		limit = { scope:hd_ward = { NOT = { is_courtier_of = root } } }
+		add_courtier = scope:hd_ward
+	}
+}
+
+hd_hdho_refuge_effect = {
+	var:hd_hdho_host = { save_scope_as = hd_refuge_host }
+	save_scope_as = hd_refugee
+	hd_hdho_release_effect = yes
+	scope:hd_refuge_host = {
+		if = {
+			limit = { scope:hd_refugee = { NOT = { is_courtier_of = scope:hd_refuge_host } } }
+			add_courtier = scope:hd_refugee
+		}
+	}
+	if = {
+		limit = { is_adult = yes }
+		hd_hdin_arrive_effect = { HOST = scope:hd_refuge_host }
+	}
+	else = { trigger_event = { on_action = hd_hdho_of_age months = 3 } }
+}
+
+hd_hdho_break_effect = {
+	if = {
+		limit = { is_target_in_variable_list = { name = hd_hdho_owned target = $OTHER$ } }
+		remove_list_variable = { name = hd_hdho_owned target = $OTHER$ }
+		if = {
+			limit = { is_target_in_variable_list = { name = hd_hdho_live target = $OTHER$ } }
+			remove_list_variable = { name = hd_hdho_live target = $OTHER$ }
+			if = {
+				limit = { is_alive = yes exists = primary_title $OTHER$ = { is_alive = yes } }
+				primary_title = { save_scope_as = hd_hdho_broken_home }
+				$OTHER$ = {
+					every_courtier = {
+						limit = {
+							var:hd_hdho_home ?= scope:hd_hdho_broken_home
+							var:hd_hdho_host ?= $OTHER$
+							is_imprisoned = no
+							hd_hdho_lost_trigger = no
+						}
+						random = {
+							chance = 30
+							save_scope_as = hd_seized
+							hd_hdho_release_effect = yes
+							$OTHER$ = { imprison = { target = scope:hd_seized type = dungeon } }
+						}
+					}
+				}
+			}
+		}
+	}
+}

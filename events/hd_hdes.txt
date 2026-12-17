@@ -1,0 +1,84 @@
+﻿namespace = hd_hdes
+
+hd_hdes.2001 = {
+ type = character_event
+ title = hd_hdes.2001.t
+ desc = hd_hdes.2001.desc
+ override_background = { reference = tgp_docks_asia }
+ left_portrait = { character = root animation = personality_rational }
+ right_portrait = { character = scope:hd_hdes_guest animation = sadness }
+ trigger = { hd_hdes_valid = yes }
+ option = {
+  name = hd_hdes.2001.a
+  trigger = { hd_hdes_valid = yes gold >= tiny_gold_value }
+  custom_tooltip = hd_hdes_source
+  custom_tooltip = hd_hdes_alone
+  remove_short_term_gold = tiny_gold_value
+  hidden_effect = { hd_hdes_send = yes }
+  ai_chance = { base = 0 }
+ }
+ option = {
+  name = hd_hdes.2001.b
+  trigger = { hd_hdes_valid = yes gold >= medium_gold_value }
+  custom_tooltip = hd_hdes_source
+  custom_tooltip = hd_hdes_hundred
+  hidden_effect = { hd_hdes_fight = { LEADER = scope:hd_hdes_guest COST = medium_gold_value MEN = 100 } }
+  ai_chance = {
+   base = 100
+   modifier = { factor = 0 hd_hdes_supplied = yes current_military_strength >= scope:hd_hdes_enemy.current_military_strength }
+  }
+ }
+ option = {
+  name = hd_hdes.2001.c
+  trigger = { hd_hdes_valid = yes hd_hdes_supplied = yes }
+  custom_tooltip = hd_hdes_source2
+  custom_tooltip = hd_hdes_five
+  hidden_effect = { hd_hdes_fight = { LEADER = root COST = major_gold_value MEN = 500 } }
+  ai_chance = {
+   base = 100
+   modifier = { factor = 0 current_military_strength < scope:hd_hdes_enemy.current_military_strength }
+  }
+ }
+ option = {
+  name = hd_hdes.2001.d
+  custom_tooltip = hd_hdes_source
+  ai_chance = { base = 0 }
+ }
+}
+hd_hdes.2002 = {
+ type = character_event
+ title = hd_hdes.2002.t
+ desc = {
+  first_valid = {
+   triggered_desc = { trigger = { exists = scope:hd_hdes_won } desc = hd_hdes.2002.win }
+   desc = hd_hdes.2002.loss
+  }
+ }
+ override_background = { reference = tgp_japan_throne_room }
+ left_portrait = { character = root animation = personality_rational }
+ option = {
+  name = hd_hdes.2002.a
+  trigger = { exists = scope:hd_hdes_won }
+  custom_tooltip = hd_hdes_source
+  scope:hd_hdes_guest = { add_opinion = { target = root modifier = hd_hdes_friend years = 10 } }
+ }
+ option = {
+  name = hd_hdes.2002.b
+  trigger = { exists = scope:hd_hdes_won scope:hd_hdes_guest ?= { is_alive = yes gold >= minor_gold_value } }
+  custom_tooltip = hd_hdes_source2
+  scope:hd_hdes_guest = {
+   pay_short_term_gold = { target = root gold = minor_gold_value }
+   add_opinion = { target = root modifier = hd_hdes_debt years = 5 }
+  }
+ }
+ option = {
+  name = hd_hdes.2002.c
+  trigger = { NOT = { exists = scope:hd_hdes_won } }
+  custom_tooltip = hd_hdes_source
+  if = {
+   limit = { scope:hd_hdes_guest ?= { is_alive = yes is_ruler = no is_imprisoned = no is_hostage = no NOT = { is_courtier_of = root } } }
+   add_courtier = scope:hd_hdes_guest
+  }
+  add_prestige = minor_prestige_gain
+ }
+}

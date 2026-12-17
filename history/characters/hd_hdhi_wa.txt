@@ -1,0 +1,59 @@
+﻿# Estimated dates for scenario placement. No identification of Zan or Xing with Yamato rulers.
+hd_hdhi_zan = {
+    name = "hd_hdhi_zan_name"
+    dynasty_house = hd_hdhi_wa_house
+    culture = yamatai
+    rite = fusang_pagan
+    trait = historical_character
+    380.1.1 = { birth = yes }
+    435.1.1 = { death = yes }
+}
+hd_hdhi_xing = {
+    name = "hd_hdhi_xing_name"
+    dynasty_house = hd_hdhi_wa_house
+    culture = yamatai
+    rite = fusang_pagan
+    trait = historical_character
+    438.1.1 = { birth = yes }
+    477.1.1 = { death = yes }
+}
+hd_hdhi_keitai = {
+    name = "hd_hdhi_keitai_name"
+    dynasty_house = house_121010001001013
+    culture = yamatai
+    rite = fusang_pagan
+    trait = historical_character
+    450.1.1 = { birth = yes }
+    531.1.1 = { death = yes }
+}
+hd_hdhi_kinmei = {
+    name = "hd_hdhi_kinmei_name"
+    dynasty_house = house_121010001001013
+    culture = yamatai
+    rite = fusang_pagan
+    trait = historical_character
+    father = hd_hdhi_keitai
+    509.1.1 = { birth = yes }
+    571.1.1 = { death = yes }
+}
+hd_hdhi_bidatsu = {
+    name = "hd_hdhi_bidatsu_name"
+    dynasty_house = house_121010001001013
+    culture = yamatai
+    rite = fusang_pagan
+    trait = historical_character
+    father = hd_hdhi_kinmei
+    538.1.1 = { birth = yes }
+    585.1.1 = { death = yes }
+}
+hd_hdhi_suiko = {
+    name = "hd_hdhi_suiko_name"
+    dynasty_house = house_121010001001013
+    culture = yamatai
+    rite = fusang_pagan
+    trait = historical_character
+    father = hd_hdhi_kinmei
+    female = yes
+    554.1.1 = { birth = yes }
+    628.1.1 = { death = yes }
+}

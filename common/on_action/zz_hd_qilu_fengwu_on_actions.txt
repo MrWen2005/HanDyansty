@@ -1,7 +1,7 @@
 ﻿# 齐鲁风味：风物事件池（2026-12-15）
 # 各地风物共用低频入口下的无空项池，见 common/on_action/zz_hd_fengwu_shared_on_actions.txt：
 #   …… → hd_zhongyuan_fengwu_pool → hd_lianghuai_fengwu_pool → 本池 → hd_fengwu_repeat
-# 本池是整条链的最后一环，fallback 必须是 hd_fengwu_repeat，否则“当地都见过才重复”的回合不会发生
+# 本池接海东，海东再接 hd_fengwu_repeat，否则“当地都见过才重复”的回合不会发生
 # 都是分区事件，权重一律 200；本池不另设 trigger、不另掷骰
 
 hd_qilu_fengwu_pool = {
@@ -34,5 +34,5 @@ hd_qilu_fengwu_pool = {
 		# 旧州郡风物（events/zz_hd_hanfl_regional_events.txt）
 		200 = hd_hanfl.2011 # 琅琊与齐国·海上方士
 	}
-	fallback = hd_fengwu_repeat
+	fallback = hd_haidong_fengwu_pool
 }

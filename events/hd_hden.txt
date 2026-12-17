@@ -1,0 +1,289 @@
+﻿namespace = hd_hden
+hd_hden.2001 = {
+	type = character_event
+	title = hd_hden.2001.t
+	desc = hd_hden.2001.desc
+	override_background = { reference = tgp_japan_throne_room }
+	option = {
+		name = hd_hden.2001.a
+		trigger = { NOT = { exists = scope:hd_hden_emp } hd_hden_china_trigger = yes }
+		custom_tooltip = hd_hden.2001.src
+		title:h_china = { save_scope_as = hd_hden_emp } trigger_event = hd_hden.2001
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = hd_hden.2001.b
+		trigger = { NOT = { exists = scope:hd_hden_emp } hd_hden_wu_trigger = yes }
+		custom_tooltip = hd_hden.2001.src
+		title:e_jiangdong = { save_scope_as = hd_hden_emp } trigger_event = hd_hden.2001
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2001.c
+		trigger = { exists = scope:hd_hden_emp NOT = { exists = scope:hd_hden_mode } NOT = { has_character_flag = hd_hden_received } }
+		custom_tooltip = hd_hden.2001.src
+		save_scope_value_as = { name = hd_hden_mode value = 0 } trigger_event = hd_hden.2001
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = hd_hden.2001.d
+		trigger = { exists = scope:hd_hden_emp NOT = { exists = scope:hd_hden_mode } current_year >= 580 NOT = { has_character_flag = hd_hden_received } }
+		custom_tooltip = hd_hden.2001.src
+		save_scope_value_as = { name = hd_hden_mode value = 3 } trigger_event = hd_hden.2001
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = hd_hden.2001.e
+		trigger = { exists = scope:hd_hden_emp NOT = { exists = scope:hd_hden_mode } hd_hdse_commander_trigger = yes }
+		custom_tooltip = hd_hden.2001.src
+		save_scope_value_as = { name = hd_hden_mode value = 1 } trigger_event = hd_hden.2001
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = hd_hden.2001.f
+		trigger = { exists = scope:hd_hden_emp NOT = { exists = scope:hd_hden_mode } hd_hdse_commander_trigger = yes exists = title:d_baiji.holder.top_liege }
+		custom_tooltip = hd_hden.2001.src
+		save_scope_value_as = { name = hd_hden_mode value = 2 } trigger_event = hd_hden.2001
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = hd_hden.2001.g
+		trigger = { exists = scope:hd_hden_mode NOT = { exists = scope:hd_hden_delegate } scope:hd_hden_first ?= { hd_hden_officer_trigger = yes } }
+		custom_tooltip = hd_hden.2001.src
+		scope:hd_hden_first = { save_scope_as = hd_hden_delegate } trigger_event = hd_hden.2001
+		ai_chance = { base = 90 }
+	}
+	option = {
+		name = hd_hden.2001.h
+		trigger = { exists = scope:hd_hden_mode NOT = { exists = scope:hd_hden_delegate } scope:hd_hden_second ?= { hd_hden_officer_trigger = yes } }
+		custom_tooltip = hd_hden.2001.src
+		scope:hd_hden_second = { save_scope_as = hd_hden_delegate } trigger_event = hd_hden.2001
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2001.i
+		trigger = { scope:hd_hden_delegate ?= { hd_hden_officer_trigger = yes } primary_title = scope:hd_hden_wa gold >= hd_hden_small exists = scope:hd_hden_emp.holder NOT = { is_at_war_with = scope:hd_hden_emp.holder } hd_hden_ready_trigger = yes }
+		custom_tooltip = hd_hden.2001.src
+		scope:hd_hden_wa = {
+			set_variable = { name = hd_hden_mode value = scope:hd_hden_mode years = 4 }
+			set_variable = { name = hd_hden_man value = scope:hd_hden_delegate years = 4 }
+			set_variable = { name = hd_hden_sender value = root years = 4 }
+			set_variable = { name = hd_hden_destination value = scope:hd_hden_emp years = 4 }
+			set_variable = { name = hd_hden_initial value = scope:hd_hden_emp.holder years = 4 }
+			set_variable = { name = hd_hden_gift value = 5 years = 4 }
+		}
+		save_scope_value_as = { name = hd_hden_fare value = hd_hden_small }
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_paid value = scope:hd_hden_fare years = 4 } }
+		remove_short_term_gold = scope:hd_hden_fare
+		hd_hden_go_effect = yes
+		ai_chance = { base = 5 }
+	}
+	option = {
+		name = hd_hden.2001.j
+		trigger = { scope:hd_hden_delegate ?= { hd_hden_officer_trigger = yes } primary_title = scope:hd_hden_wa gold >= hd_hden_mid exists = scope:hd_hden_emp.holder NOT = { is_at_war_with = scope:hd_hden_emp.holder } hd_hden_ready_trigger = yes }
+		custom_tooltip = hd_hden.2001.src
+		scope:hd_hden_wa = {
+			set_variable = { name = hd_hden_mode value = scope:hd_hden_mode years = 4 }
+			set_variable = { name = hd_hden_man value = scope:hd_hden_delegate years = 4 }
+			set_variable = { name = hd_hden_sender value = root years = 4 }
+			set_variable = { name = hd_hden_destination value = scope:hd_hden_emp years = 4 }
+			set_variable = { name = hd_hden_initial value = scope:hd_hden_emp.holder years = 4 }
+			set_variable = { name = hd_hden_gift value = 15 years = 4 }
+		}
+		save_scope_value_as = { name = hd_hden_fare value = hd_hden_mid }
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_paid value = scope:hd_hden_fare years = 4 } }
+		remove_short_term_gold = scope:hd_hden_fare
+		hd_hden_go_effect = yes
+		ai_chance = { base = 15 }
+	}
+	option = {
+		name = hd_hden.2001.k
+		trigger = { scope:hd_hden_delegate ?= { hd_hden_officer_trigger = yes } primary_title = scope:hd_hden_wa gold >= hd_hden_big exists = scope:hd_hden_emp.holder NOT = { is_at_war_with = scope:hd_hden_emp.holder } hd_hden_ready_trigger = yes }
+		custom_tooltip = hd_hden.2001.src
+		scope:hd_hden_wa = {
+			set_variable = { name = hd_hden_mode value = scope:hd_hden_mode years = 4 }
+			set_variable = { name = hd_hden_man value = scope:hd_hden_delegate years = 4 }
+			set_variable = { name = hd_hden_sender value = root years = 4 }
+			set_variable = { name = hd_hden_destination value = scope:hd_hden_emp years = 4 }
+			set_variable = { name = hd_hden_initial value = scope:hd_hden_emp.holder years = 4 }
+			set_variable = { name = hd_hden_gift value = 25 years = 4 }
+		}
+		save_scope_value_as = { name = hd_hden_fare value = hd_hden_big }
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_paid value = scope:hd_hden_fare years = 4 } }
+		remove_short_term_gold = scope:hd_hden_fare
+		hd_hden_go_effect = yes
+		ai_chance = { base = 25 }
+	}
+	option = {
+		name = hd_hden.2001.l
+		custom_tooltip = hd_hden.2001.src
+		ai_chance = { base = 0 }
+	}
+}
+hd_hden.2002 = {
+	type = character_event
+	title = hd_hden.2002.t
+	desc = hd_hden.2002.desc
+	override_background = { reference = docks }
+	option = {
+		name = hd_hden.2002.a
+		custom_tooltip = hd_hden.2002.src
+		add_piety = 35 add_stress = 20 scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 3 years = 4 } }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2002.b
+		custom_tooltip = hd_hden.2002.src
+		add_piety = -25 add_prestige = 25 scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 3 years = 4 } }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2002.c
+		custom_tooltip = hd_hden.2002.src
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_reward value = 1 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 3 years = 4 } }
+		ai_chance = { base = 10 }
+	}
+}
+hd_hden.2003 = {
+	type = character_event
+	title = hd_hden.2003.t
+	desc = hd_hden.2003.desc
+	override_background = { reference = docks }
+	option = {
+		name = hd_hden.2003.a
+		trigger = { hd_hden_daifang_trigger = yes }
+		custom_tooltip = hd_hden.2003.src
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 4 years = 4 } }
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = hd_hden.2003.b
+		trigger = { hd_hden_baiji_trigger = yes }
+		custom_tooltip = hd_hden.2003.src
+		if = { limit = { title:d_gaojuli.holder.top_liege ?= { hd_hden_foe_trigger = yes } } random_list = { 20 = { hd_hden_failed_effect = yes } 80 = { scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 4 years = 4 } } } } } else = { scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 4 years = 4 } } }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = hd_hden.2003.c
+		custom_tooltip = hd_hden.2003.src
+		random_list = { 30 = { hd_hden_failed_effect = yes } 70 = { scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 4 years = 4 } } } }
+		ai_chance = { base = 3 }
+	}
+}
+hd_hden.2004 = {
+	type = character_event
+	title = hd_hden.2004.t
+	desc = {
+		desc = hd_hden.2004.desc
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_mode = 0 } desc = hd_hden.2004.m0 }
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_mode = 1 } desc = hd_hden.2004.m1 }
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_mode = 2 } desc = hd_hden.2004.m2 }
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_mode = 3 } desc = hd_hden.2004.m3 }
+	}
+	override_background = { reference = tgp_asia_throne_room }
+	immediate = { scope:hd_hden_wa.holder = { save_scope_as = hd_hden_king } }
+	left_portrait = scope:hd_hden_king
+	option = {
+		name = hd_hden.2004.grant0
+		trigger = { scope:hd_hden_wa.var:hd_hden_mode = 0 }
+		custom_tooltip = hd_hden.2004.src
+		if = { limit = { NOT = { has_character_flag = hd_hden_gracious } } add_character_flag = { flag = hd_hden_gracious years = 10 } add_prestige = 150 add_legitimacy = minor_legitimacy_gain } scope:hd_hden_wa = { set_variable = { name = hd_hden_result value = 1 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 5 years = 4 } }
+		ai_chance = { base = 100 modifier = { factor = 0 hd_hden_score < 60 } }
+	}
+	option = {
+		name = hd_hden.2004.grant1
+		trigger = { scope:hd_hden_wa.var:hd_hden_mode = 1 }
+		custom_tooltip = hd_hden.2004.src
+		if = { limit = { NOT = { has_character_flag = hd_hden_gracious } } add_character_flag = { flag = hd_hden_gracious years = 10 } add_prestige = 150 add_legitimacy = minor_legitimacy_gain } scope:hd_hden_wa = { set_variable = { name = hd_hden_result value = 1 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 5 years = 4 } }
+		ai_chance = { base = 100 modifier = { factor = 0 hd_hden_score < 60 } }
+	}
+	option = {
+		name = hd_hden.2004.grant2
+		trigger = { scope:hd_hden_wa.var:hd_hden_mode = 2 }
+		custom_tooltip = hd_hden.2004.src
+		if = { limit = { NOT = { has_character_flag = hd_hden_gracious } } add_character_flag = { flag = hd_hden_gracious years = 10 } add_prestige = 150 add_legitimacy = minor_legitimacy_gain } scope:hd_hden_wa = { set_variable = { name = hd_hden_result value = 1 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 5 years = 4 } }
+		ai_chance = { base = 10 modifier = { factor = 0 hd_hden_score < 60 } }
+	}
+	option = {
+		name = hd_hden.2004.grant3
+		trigger = { scope:hd_hden_wa.var:hd_hden_mode = 3 }
+		custom_tooltip = hd_hden.2004.src
+		if = { limit = { NOT = { has_character_flag = hd_hden_gracious } } add_character_flag = { flag = hd_hden_gracious years = 10 } add_prestige = 150 add_legitimacy = minor_legitimacy_gain } scope:hd_hden_wa = { set_variable = { name = hd_hden_result value = 1 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 5 years = 4 } }
+		ai_chance = { base = 100 modifier = { factor = 0 hd_hden_score < 60 } }
+	}
+	option = {
+		name = hd_hden.2004.b
+		custom_tooltip = hd_hden.2004.src
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_result value = 2 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 5 years = 4 } }
+		ai_chance = { base = 100 modifier = { factor = 0 OR = { hd_hden_score < 30 AND = { hd_hden_score >= 60 NOT = { scope:hd_hden_wa.var:hd_hden_mode = 2 } } } } }
+	}
+	option = {
+		name = hd_hden.2004.c
+		custom_tooltip = hd_hden.2004.src
+		scope:hd_hden_wa = { set_variable = { name = hd_hden_result value = 3 years = 4 } } scope:hd_hden_wa = { set_variable = { name = hd_hden_stage value = 5 years = 4 } }
+		ai_chance = { base = 100 modifier = { factor = 0 hd_hden_score >= 30 } }
+	}
+}
+hd_hden.2005 = {
+	type = character_event
+	title = hd_hden.2005.t
+	desc = {
+		desc = hd_hden.2005.desc
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_result = 1 } desc = hd_hden.2005.r1 }
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_result = 2 } desc = hd_hden.2005.r2 }
+		triggered_desc = { trigger = { scope:hd_hden_wa.var:hd_hden_result = 3 } desc = hd_hden.2005.r3 }
+	}
+	override_background = { reference = tgp_japan_throne_room }
+	immediate = {
+		if = { limit = { scope:hd_hden_wa = { has_variable = hd_hden_reward } NOT = { scope:hd_hden_wa.var:hd_hden_result = 3 } } remove_short_term_gold = 20 add_piety = 50 }
+		if = { limit = { scope:hd_hden_wa.var:hd_hden_result = 1 }
+			if = { limit = { scope:hd_hden_wa.var:hd_hden_mode = 3 }
+				if = { limit = { hd_hdse_renew_trigger = yes } hd_hdse_retire_effect = yes }
+				add_character_flag = hd_hden_equal_done
+				add_prestige = 1500
+				scope:hd_hden_emp.holder = { add_opinion = { target = root modifier = insult_opinion opinion = -30 } }
+			}
+			else_if = { limit = { scope:hd_hden_wa.var:hd_hden_mode = 0 NOT = { has_character_flag = hd_hden_received } }
+				hd_hdse_grant_effect = { EMPEROR = scope:hd_hden_emp.holder }
+				add_character_flag = hd_hden_received
+				add_prestige = 1000
+				add_legitimacy = major_legitimacy_gain
+				hd_hden_mirrors_effect = yes
+			}
+			else_if = { limit = { hd_hdse_commander_trigger = yes } hd_hdse_commander_effect = yes }
+		}
+		else_if = { limit = { scope:hd_hden_wa.var:hd_hden_result = 2 NOT = { has_character_flag = hd_hden_mirror_once } }
+			add_character_flag = hd_hden_mirror_once
+			add_prestige = 300
+			add_legitimacy = medium_legitimacy_gain
+		}
+	}
+	option = {
+		name = hd_hden.2005.a
+		trigger = { scope:hd_hden_wa.var:hd_hden_result = 1 }
+		custom_tooltip = hd_hden.2005.src
+		add_piety = 30
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2005.b
+		trigger = { OR = { scope:hd_hden_wa.var:hd_hden_result = 2 AND = { scope:hd_hden_wa.var:hd_hden_result = 1 scope:hd_hden_wa.var:hd_hden_mode = 0 } } }
+		custom_tooltip = hd_hden.2005.src
+		hd_hden_mirrors_effect = yes
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2005.c
+		trigger = { scope:hd_hden_wa.var:hd_hden_result = 1 scope:hd_hden_wa.var:hd_hden_mode = 0 }
+		custom_tooltip = hd_hden.2005.src
+		scope:hd_hden_wa.var:hd_hden_man ?= { add_prestige = 150 add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+		ai_chance = { base = 10 }
+	}
+	option = {
+		name = hd_hden.2005.d
+		trigger = { NOT = { scope:hd_hden_wa.var:hd_hden_result = 1 } }
+		custom_tooltip = hd_hden.2005.src
+		ai_chance = { base = 10 }
+	}
+	after = { if = { limit = { scope:hd_hden_wa.var:hd_hden_result = 1 } scope:hd_hden_wa = { hd_hden_clear_effect = yes } } else = { hd_hden_failed_effect = yes } }
+}

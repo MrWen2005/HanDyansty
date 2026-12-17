@@ -1,0 +1,44 @@
+﻿hd_hdin_interaction = {
+    category = interaction_category_vassal
+    icon = guest
+    desc = hd_hdin_interaction_desc
+    use_diplomatic_range = no
+    is_shown = {
+        scope:actor = { hd_hd_wa_trigger = yes highest_held_title_tier >= tier_duchy }
+        scope:recipient = { hd_hdin_subject = yes NOT = { court_owner ?= scope:actor } }
+    }
+    is_valid_showing_failures_only = {
+        scope:actor = {
+            custom_tooltip = { text = hd_hdin_slots hd_hdin_room = yes }
+            custom_tooltip = { text = hd_hdin_cool NOT = { has_variable = hd_hdin_used } }
+        }
+        custom_tooltip = { text = hd_hdin_enemy scope:recipient = { hd_hdin_eligible = { HOST = scope:actor } } }
+    }
+    send_option = {
+        flag = hdin_gift
+        localization = hd_hdin_pay
+        is_valid = { scope:actor = { gold >= 30 } }
+    }
+    on_accept = {
+        scope:actor = { save_scope_as = hdin_host }
+        scope:recipient = { save_scope_as = hdin_guest }
+        if = {
+            limit = { always = scope:hdin_gift }
+            scope:actor = { pay_short_term_gold = { target = scope:recipient gold = 30 } }
+        }
+        scope:actor = { hd_hdin_begin = yes }
+    }
+    ai_accept = {
+        base = -50
+        modifier = { desc = hd_hdin_pledge add = 40 always = yes }
+        modifier = { desc = hd_hdin_claim add = 25 scope:recipient = { hd_hdin_claim = yes } }
+        modifier = { desc = hd_hdin_loyal add = scope:recipient.hd_hdin_loyalty exists = scope:recipient.court_owner }
+        modifier = { desc = hd_hdin_defeat add = 20 scope:recipient = { hd_hdin_fallen = yes } }
+        modifier = { desc = hd_hdin_gift add = 15 always = scope:hdin_gift }
+        modifier = { desc = hd_hdin_seat add = -40 scope:recipient = { hd_hdin_officer = yes } }
+        modifier = { desc = hd_hdin_feud add = -20 scope:recipient.court_owner ?= { OR = { has_opinion_modifier = { modifier = hd_hdin_war target = scope:actor } is_at_war_with = scope:actor } } }
+
+    }
+    # AI scans displaced claimants at their own court in hd_hdin_search.
+    ai_will_do = { base = 0 }
+}

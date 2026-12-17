@@ -1,0 +1,108 @@
+﻿# Only run on the three historical guests' exact bookmarks.
+# Kashihara is the existing Yamatai royal capital. Resolve its current lord
+# rather than hard-coding a ruler from the approved royal history table.
+on_game_start_after_lobby = {
+    on_actions = { hd_hdhi_404_jeonji hd_hdhi_404_misaheun hd_hdhi_466_gonji }
+}
+
+hd_hdhi_404_jeonji = {
+    trigger = {
+        game_start_date = 404.3.24
+        exists = title:c_uuii_p_4237.holder
+        exists = title:d_baiji.holder
+        exists = character:korean_buyeo_39
+        character:korean_buyeo_39 = {
+            is_alive = yes
+            is_landed = no
+            is_imprisoned = no
+        }
+    }
+    effect = {
+        character:korean_buyeo_39 = {
+            save_scope_as = hd_ward
+            if = {
+                limit = { NOT = { has_claim_on = title:d_baiji } }
+                add_unpressed_claim = title:d_baiji
+            }
+        }
+        title:d_baiji.holder = {
+            save_scope_as = hd_sender
+            if = {
+                limit = { NOT = { scope:hd_ward = { is_courtier_of = scope:hd_sender } } }
+                add_courtier = scope:hd_ward
+            }
+        }
+        title:c_uuii_p_4237.holder = {
+            save_scope_as = hd_host
+            hd_hdho_receive_effect = yes
+        }
+    }
+}
+
+hd_hdhi_404_misaheun = {
+    trigger = {
+        game_start_date = 404.3.24
+        exists = title:c_uuii_p_4237.holder
+        exists = title:d_chenhan_bianchen.holder
+        exists = character:1900215
+        character:1900215 = {
+            is_alive = yes
+            is_landed = no
+            is_imprisoned = no
+        }
+    }
+    effect = {
+        character:1900215 = {
+            save_scope_as = hd_ward
+            if = {
+                limit = { NOT = { has_claim_on = title:d_chenhan_bianchen } }
+                add_unpressed_claim = title:d_chenhan_bianchen
+            }
+        }
+        title:d_chenhan_bianchen.holder = {
+            save_scope_as = hd_sender
+            if = {
+                limit = { NOT = { scope:hd_ward = { is_courtier_of = scope:hd_sender } } }
+                add_courtier = scope:hd_ward
+            }
+        }
+        title:c_uuii_p_4237.holder = {
+            save_scope_as = hd_host
+            hd_hdho_receive_effect = yes
+        }
+    }
+}
+
+hd_hdhi_466_gonji = {
+    trigger = {
+        game_start_date = 466.1.9
+        exists = title:c_uuii_p_4237.holder
+        exists = title:k_uuii_mahan_region.holder
+        exists = character:korean_buyeo_24
+        character:korean_buyeo_24 = {
+            is_alive = yes
+            is_landed = no
+            is_imprisoned = no
+        }
+    }
+    effect = {
+        character:korean_buyeo_24 = {
+            save_scope_as = hd_ward
+            if = {
+                limit = { NOT = { has_claim_on = title:k_uuii_mahan_region } }
+                add_unpressed_claim = title:k_uuii_mahan_region
+            }
+        }
+        title:k_uuii_mahan_region.holder = {
+            save_scope_as = hd_sender
+            if = {
+                limit = { NOT = { scope:hd_ward = { is_courtier_of = scope:hd_sender } } }
+                add_courtier = scope:hd_ward
+            }
+        }
+        title:c_uuii_p_4237.holder = {
+            save_scope_as = hd_host
+            hd_hdho_receive_effect = yes
+        }
+    }
+}
