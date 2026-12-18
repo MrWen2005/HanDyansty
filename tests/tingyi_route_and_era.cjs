@@ -398,6 +398,8 @@ const auspicious = definitions('events/zz_hd_hanfl_tianren_events.txt')['hd_hanf
 const changeForOmen = auspicious.children.find(node => node.key === 'option' && one(node,'name').value === 'hd_hanfl.1104.b');
 const omenAvailable = () => engine.check(one(changeForOmen,'trigger').children, child);
 assert(!omenAvailable(),'AI cannot bypass its prior cooldown through an omen');
+child.flags=['wj_ty_era_filed'];
+assert(!ready()&&!omenAvailable(),'the same ruler cannot bypass court filing by decision or omen');
 child.is_ai=false;
 assert(ready(),'the same ruler can change the era immediately under player control');
 assert(omenAvailable(),'the omen option also ignores AI cooldown under player control');

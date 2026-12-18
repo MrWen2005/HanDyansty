@@ -469,10 +469,7 @@ WJ_gs_file = {
   WJ_gs_roster = yes
   WJ_gs_filing_cost = yes
   if = { limit = { var:wj_ty_topic = 24 }
-   var:wj_ty_emperor = {
-    remove_character_flag = wj_ty_era_filed
-    add_character_flag = { flag = wj_ty_era_filed years = 3 }
-   }
+   var:wj_ty_emperor = { WJ_era_restart_ai_interval = yes }
   }
   title:h_china = {
    # The GUI sends a number. Resolve it only against this court's live docket.
