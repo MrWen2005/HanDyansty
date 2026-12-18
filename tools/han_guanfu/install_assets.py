@@ -1,7 +1,7 @@
 # Copy official_robe_01 -> han_guanfu_01 (geometry unchanged), new mask, new variation + palette.
 import shutil, sys
 from pathlib import Path
-CLO = Path(r"E:\documents\Paradox Interactive\Crusader Kings III\mod\HanJIn_Clothes")
+CLO = Path(__file__).resolve().parents[2]
 STAGE = Path(sys.argv[1])
 OLD, NEW = "hd_eastern_han_official_robe_01", "hd_han_guanfu_01"
 src = CLO / "gfx/models/portraits/m_clothes/hd_eastern_han/official_robe_01"

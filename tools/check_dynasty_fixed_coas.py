@@ -2,12 +2,11 @@
 """自检 zz_hd_dynasty_fixed_coas.txt：覆盖、重名、贴图、颜色、括号。"""
 import os, re, struct, collections
 MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLOTHES = os.path.join(os.path.dirname(MOD), "HanJIn_Clothes")
 VAN = "D:/SteamLibrary/steamapps/common/Crusader Kings III/game"
 NEW = os.path.join(MOD, "common/coat_of_arms/coat_of_arms/zz_hd_dynasty_fixed_coas.txt")
 rd = lambda p: open(p, encoding="utf-8-sig", errors="ignore").read()
 tex = {}
-for r in (VAN, MOD, CLOTHES):
+for r in (VAN, MOD):
     for k in ("colored_emblems", "patterns", "textured_emblems"):
         d = os.path.join(r, "gfx/coat_of_arms", k)
         if os.path.isdir(d):
@@ -17,13 +16,13 @@ for r in (VAN, MOD, CLOTHES):
                     hh, ww = struct.unpack("<II", b[12:20]) if b[:4] == b"DDS " else (0, 1)
                     tex[f.lower()] = (ww, hh)
 colors = set()
-for r in (VAN, MOD, CLOTHES):
+for r in (VAN, MOD):
     d = os.path.join(r, "common/named_colors")
     if os.path.isdir(d):
         for f in os.listdir(d):
             colors |= set(re.findall(r"^\s*([A-Za-z0-9_]+)\s*=", re.sub(r"#[^\n]*", "", rd(os.path.join(d, f))), re.M))
 others = collections.Counter()
-for r in (VAN, MOD, CLOTHES):
+for r in (VAN, MOD):
     d = os.path.join(r, "common/coat_of_arms/coat_of_arms")
     if os.path.isdir(d):
         for f in os.listdir(d):

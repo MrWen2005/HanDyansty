@@ -1,6 +1,6 @@
 import numpy as np, os, pickle
 from PIL import Image, ImageDraw
-C="E:/documents/Paradox Interactive/Crusader Kings III/mod/HanJIn_Clothes/gfx/interface/"
+C="E:/documents/Paradox Interactive/Crusader Kings III/mod/HanDyansty/gfx/interface/"
 P="E:/documents/Paradox Interactive/Crusader Kings III/mod/HanDyansty/docs/160剧本_书签图预览/"
 os.makedirs(P,exist_ok=True)
 KS=[("zhang_jiao","张角"),("liu_zhi","汉桓帝"),("tan_shi_huai","檀石槐"),("duan_jiong","段颎")]
