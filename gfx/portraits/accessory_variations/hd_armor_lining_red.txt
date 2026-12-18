@@ -1,0 +1,14 @@
+﻿# 东汉甲02 内衬（袖子/下摆）朱红系染色（2026-11-28 红黑白盔甲重绘）：结构同 hd_armor_lining_dye_01，只换调色板。
+# 调色板 12 行均为朱红深浅（第 1 列被采样，其余列同色）；内衬漫反射已改成干净浅灰 0.86，最终色约等于 0.86 x 调色板色。
+# 使用者：eastern_han_armor_02（男女上装）。其余 6 套甲仍用 hd_armor_lining_dye_01。
+variation = {
+	name = "hd_armor_lining_red_01"
+	pattern = {
+		weight = 1
+		r = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+		g = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+		b = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+		a = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+	}
+	color_palette = { weight = 1 texture = "gfx/portraits/accessory_variations/textures/hd_armor_lining_red_palette.dds" }
+}

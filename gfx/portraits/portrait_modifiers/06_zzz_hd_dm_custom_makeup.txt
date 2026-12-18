@@ -1,0 +1,28 @@
+﻿# 2026-12-16 更多华夏服饰：新增面妆的理发店分类。原版 special_makeup 组（06_makeup，含花钿妆、日本引眉妆、无化妆）不覆盖、自动妆容照旧；
+# 这里另立 customization 组，只放原版没有的三项和一个「不额外化妆」空项（选了别的再撤销用）。priority 7 晚于原版与本 mod 的自动妆容组。
+hd_dm_custom_makeup = {
+	usage = customization
+	interface_position = 16
+	priority = 7
+	hd_dm_makeup_keep = {
+		dna_modifiers = { }
+		weight = { base = 0 }
+	}
+	dm_zhanguo_dianchun = {
+		is_valid_custom = { is_female = yes }
+		dna_modifiers = { morph = { mode = add gene = gene_makeup template = dm_zhanguo_dianchun value = 1.0 } }
+		weight = { base = 0 }
+	}
+	dm_wuyue_snake = {
+		dna_modifiers = { morph = { mode = add gene = gene_makeup template = dm_wuyue_snake value = 1.0 } }
+		weight = { base = 0 }
+	}
+	japanese_makeup_all = {
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = japanese_01 range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+}

@@ -1,0 +1,72 @@
+﻿# 汉晋持盾道具组：仅供 animations.modifierpack 按条目名引用（usage = none，不参与常规肖像随机）。
+# 结构仿照原版 00_animation_props.txt 的 tgp_chinese_shield_01 / tgp_chinese_shield_01_right。
+# range = { 0 1 } 在模板内按 07_genes 中 hd_han_shield_* 的权重抽取一个盾牌变体。
+hd_shield_props = {
+	usage = none
+
+	hd_han_shield_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_shield_low
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_shield_mid = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_shield_mid
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_shield_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_shield_high
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_shield_low_right = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_shield_low_right
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_shield_mid_right = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_shield_mid_right
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_shield_high_right = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_shield_high_right
+				range = { 0 1 }
+			}
+		}
+	}
+}

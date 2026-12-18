@@ -1,0 +1,35 @@
+﻿pdxmesh = {
+	name = "m_headgear_hd_pingjinze_01_mesh"
+	file = "m_headgear_hd_pingjinze_01.mesh"
+	blend_shape = { id = "m_headgear_hd_pingjinze_01_bs_fat" type = "m_headgear_hd_pingjinze_01_bs_fat.mesh" }
+	meshsettings = {
+		name = "m_headgear_hd_pingjinze_01_headclothShape"
+		index = 0
+		texture_diffuse = "hd_ze_pingjinze_01_diffuse.dds"
+		texture_normal = "tex_62a810e4a1c23777_normal.dds"
+		texture_specular = "tex_62a810e4a1c23777_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" "SECOND_COLOR_MASK" }
+	}
+	meshsettings = {
+		name = "m_headgear_hd_pingjinze_01_headclothShape"
+		index = 1
+		texture_diffuse = "m_hair_tgp_japanese_01_diffuse.dds"
+		texture_normal = "m_hair_tgp_japanese_01_normal.dds"
+		texture_specular = "m_hair_tgp_japanese_01_properties.dds"
+		texture = { file = "black_ssao_color.dds" index = 3 }
+		shader = "portrait_hair"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+entity = {
+	name = "m_headgear_hd_pingjinze_01_entity"
+	pdxmesh = "m_headgear_hd_pingjinze_01_mesh"
+	attribute = { name = "bs_fat_1" blend_shape = "m_headgear_hd_pingjinze_01_bs_fat" }
+	game_data = { portrait_entity_user_data = { color_mask_remap_interval = { interval = { 0.0 1.0 } } portrait_accessory = {
+		pattern_mask = "gfx/models/portraits/m_headgear/hd_belka_guan_yu_01/m_headgear_hd_belka_guan_yu_01_pattern_masks.dds"
+		variation = "hd_ze_rbw_01"
+	} } }
+}

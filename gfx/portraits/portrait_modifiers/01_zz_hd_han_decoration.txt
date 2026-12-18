@@ -1,0 +1,34 @@
+﻿# 2026-12-16 汉家成年贵族日常配饰（更多华夏服饰：七璜联珠组玉佩、楚式青玉项链）：约 30% 佩戴、两款各半，其余写「不佩戴」。
+# 人群见 hd_han_decoration_trigger：男性只给无官职贵族（直裾人群），女性给新女装池人群；官服/冕服/盔甲/特殊服装/孝服/祭司不戴。
+# 引擎不能读取别组抽中的衣服，故本组放在 priority 2 且文件名排在 02_ 与 05_/06_ 衣服组之前先应用；
+# 自带玉佩/项链的衣服条目（楚服凤纹双佩四色、青玉项链款、女楚服珠袍）在各自条目里再写「不佩戴」覆盖本组，避免叠戴穿模。
+# 理发店手选在 dm_custom_decoration（priority 7）最后生效。
+hd_han_decoration = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 2
+
+	hd_han_decoration_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_decoration_none = {
+		dna_modifiers = {
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 70 hd_han_decoration_trigger = yes } }
+	}
+	hd_han_decoration_qihuang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_qihuang value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 15 hd_han_decoration_trigger = yes } }
+	}
+	hd_han_decoration_chu_qingyu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_chu_qingyu value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 15 hd_han_decoration_trigger = yes } }
+	}
+}

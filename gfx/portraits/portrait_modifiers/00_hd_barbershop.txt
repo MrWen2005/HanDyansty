@@ -1,0 +1,1559 @@
+﻿hd_barber_daily = {
+	usage = customization
+	interface_position = 9
+
+	# 汉晋常服
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_commoner_clothes
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			culture = { has_cultural_pillar = heritage_chinese }
+			current_year >= 1
+			current_year < 601
+		}
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_low_nobility_clothes
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			culture = { has_cultural_pillar = heritage_chinese }
+			current_year >= 1
+			current_year < 601
+		}
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_high_nobility_clothes
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			culture = { has_cultural_pillar = heritage_chinese }
+			current_year >= 1
+			current_year < 601
+		}
+	}
+	m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_nob_daily_zhiju_01
+				accessory = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01_sujin = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_nob_daily_zhiju_01
+				accessory = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01_sujin
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_hd_handai_pao_02 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_tw3k_strategist_general accessory = m_clothes_hd_handai_pao_02 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_official_clothes
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	m_clothes_sec_hd_eastern_han_official_robe_01 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_official_robe_01
+				accessory = m_clothes_sec_hd_eastern_han_official_robe_01
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_sec_hd_han_guanfu_01 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_han_guanfu_01
+				accessory = m_clothes_sec_hd_han_guanfu_01
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_sec_hd_weijin_daxiu_01 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_weijin_daxiu_01
+				accessory = m_clothes_sec_hd_weijin_daxiu_01
+				type = male
+			}
+			accessory = { mode = add gene = legwear template = hd_weijin_xiazhuang_01 accessory = m_legwear_hd_weijin_xiazhuang_01 type = male }	# 必配魏晋下装
+		}
+		is_valid_custom = {
+			culture = { has_cultural_pillar = heritage_chinese }
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_sec_hd_liangdang_01 = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_liangdang_01
+				accessory = m_clothes_sec_hd_liangdang_01
+				type = male
+			}
+			accessory = { mode = add gene = legwear template = hd_weijin_xiazhuang_01 accessory = m_legwear_hd_weijin_xiazhuang_01 type = male }	# 必配魏晋下装
+		}
+		is_valid_custom = {
+			culture = { has_cultural_pillar = heritage_chinese }
+			is_male = yes
+			is_adult = yes
+		}
+	}
+
+	# 先秦汉服、楚服与褐布衣
+	m_clothes_dmcq_jianghua_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_jianghua_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_qingpan_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_qingpan_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_qiuhuang_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_qiuhuang_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_zijin_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_zijin_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_plain_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_plain_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_brown_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_brown_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_black_jiaoling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_black_jiaoling accessory = m_clothes_dmcq_black_jiaoling type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_hebu_zuoren = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_hebu_zuoren type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_hebu_youren = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_hebu_youren type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu accessory = m_clothes_dmcq_chufu type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_one_qian = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_qian type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_one_cang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_cang type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_one_he = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_he type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_shuangpei = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei accessory = m_clothes_dmcq_chufu_shuangpei type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_shuangpei_jiang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_jiang accessory = m_clothes_dmcq_chufu_shuangpei_jiang type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_shuangpei_cha = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_cha accessory = m_clothes_dmcq_chufu_shuangpei_cha type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_shuangpei_dai = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_dai accessory = m_clothes_dmcq_chufu_shuangpei_dai type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	m_clothes_dmcq_chufu_qingyu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_qingyu accessory = m_clothes_dmcq_chufu_qingyu type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+
+	# 华夏女装（DM_huaxia_clothes，已获作者授权），保留各款胸型修正
+	f_clothes_dmcq_fangling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_fangling accessory = f_clothes_dmcq_fangling type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_03 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_03 accessory = female_clothes_dmcq_chinese_03 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_04 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_04 accessory = female_clothes_dmcq_chinese_04 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_05 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_05 accessory = female_clothes_dmcq_chinese_05 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_08 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_08 accessory = female_clothes_dmcq_chinese_08 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_11 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_08 accessory = female_clothes_dmcq_chinese_11 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_09 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_09 accessory = female_clothes_dmcq_chinese_09 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dm_qiyao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dm_qiyao_robe accessory = female_clothes_dm_qiyao type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 1.00 }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dm_qiyao_sha = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dm_qiyao_sha_robe accessory = female_clothes_dm_qiyao_sha type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 1.00 }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dm_qixiong = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dm_qixiong_robe accessory = female_clothes_dm_qixiong type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.80 }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	f_clothes_dmcq_tang_nvshi_rose = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_tang_nvshi_rose accessory = f_clothes_dmcq_tang_nvshi_rose type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.80 }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	f_clothes_dmcq_xuanyi_zuo = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_xuanyi_zuo accessory = f_clothes_dmcq_xuanyi_zuo type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	f_clothes_dmcq_xuanyi_you = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_xuanyi_you accessory = f_clothes_dmcq_xuanyi_you type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_06 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_06 accessory = female_clothes_dmcq_chinese_06 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_07 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_07 accessory = female_clothes_dmcq_chinese_07 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_10 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 accessory = female_clothes_dmcq_chinese_10 type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_10_su = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 accessory = female_clothes_dmcq_chinese_10_su type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_10_ou = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 accessory = female_clothes_dmcq_chinese_10_ou type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_10_liu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 accessory = female_clothes_dmcq_chinese_10_liu type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_10_xuan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 accessory = female_clothes_dmcq_chinese_10_xuan type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	female_clothes_dmcq_chinese_10_lan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 accessory = female_clothes_dmcq_chinese_10_lan type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+
+	# 礼服与祭服
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_xiaofu_clothes
+		is_valid_custom = { has_tgp_dlc_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_zhang_jiao_yellow_clothes
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_fangxiang_xuanyi_clothes
+	}
+}
+
+hd_barber_armor = {
+	usage = customization
+	interface_position = 10
+
+	# 整套甲，联动头饰与下装。张飞套装无头饰
+	m_clothes_hd_eastern_han_armor_01_full_set = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_armor_01
+				accessory = m_clothes_hd_eastern_han_armor_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_eastern_han_armor_headgear
+				accessory = m_headgear_hd_eastern_han_armor_01
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = hd_eastern_han_armor_01
+				accessory = m_legwear_hd_eastern_han_armor_01
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	f_clothes_hd_eastern_han_armor_01_full_set = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_armor_01
+				accessory = f_clothes_hd_eastern_han_armor_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_eastern_han_armor_headgear
+				accessory = f_headgear_hd_eastern_han_armor_01
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = hd_eastern_han_armor_01
+				accessory = f_legwear_hd_eastern_han_armor_01
+				type = female
+			}
+		}
+		is_valid_custom = {
+			is_female = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_hd_eastern_han_armor_02_full_set = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_armor_02
+				accessory = m_clothes_hd_eastern_han_armor_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_eastern_han_armor_headgear
+				accessory = m_headgear_hd_eastern_han_armor_02
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = hd_eastern_han_armor_02
+				accessory = m_legwear_hd_eastern_han_armor_02
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	f_clothes_hd_eastern_han_armor_02_full_set = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_armor_02
+				accessory = f_clothes_hd_eastern_han_armor_02
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_eastern_han_armor_headgear
+				accessory = f_headgear_hd_eastern_han_armor_02
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = hd_eastern_han_armor_02
+				accessory = f_legwear_hd_eastern_han_armor_02
+				type = female
+			}
+		}
+		is_valid_custom = {
+			is_female = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_hd_eastern_han_armor_03_full_set = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_armor_03
+				accessory = m_clothes_hd_eastern_han_armor_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_eastern_han_armor_headgear
+				accessory = m_headgear_hd_eastern_han_armor_03
+				type = male
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = hd_eastern_han_armor_03
+				accessory = m_legwear_hd_eastern_han_armor_03
+				type = male
+			}
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	f_clothes_hd_eastern_han_armor_03_full_set = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = hd_eastern_han_armor_03
+				accessory = f_clothes_hd_eastern_han_armor_03
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_eastern_han_armor_headgear
+				accessory = f_headgear_hd_eastern_han_armor_03
+				type = female
+			}
+			accessory = {
+				mode = add
+				gene = legwear
+				template = hd_eastern_han_armor_03
+				accessory = f_legwear_hd_eastern_han_armor_03
+				type = female
+			}
+		}
+		is_valid_custom = {
+			is_female = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_hd_nbc_liangdang_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_liangdang_armor_01 accessory = m_clothes_hd_liangdang_armor_01 type = male }
+			accessory = { mode = add gene = headgear template = hd_han_chongjiao_helmet accessory = m_headgear_hd_han_chongjiao_helmet type = male }
+			accessory = { mode = add gene = legwear template = hd_frontier_equipment accessory = m_legwear_hd_frontier_xianbei_rider type = male }
+		}
+		is_valid_custom = {
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	f_clothes_hd_nbc_liangdang_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_liangdang_armor_01 accessory = f_clothes_hd_liangdang_armor_01 type = female }
+			accessory = { mode = add gene = headgear template = hd_han_chongjiao_helmet accessory = f_headgear_hd_han_chongjiao_helmet type = female }
+			accessory = { mode = add gene = legwear template = hd_frontier_equipment accessory = f_legwear_hd_frontier_xianbei_rider type = female }
+		}
+		is_valid_custom = {
+			is_female = yes
+			is_adult = yes
+		}
+	}
+	m_clothes_hd_tw3k_lu_bu_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_lu_bu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_lu_bu type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_lu_bu type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_guan_yu_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_guan_yu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_guan_yu type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_guan_yu type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_zhang_fei_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhang_fei type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhang_fei type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_sun_jian_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_sun_jian type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_sun_jian type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_sun_jian type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_xiahou_dun_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_xiahou_dun type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_xiahou_dun type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_xiahou_dun type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_ma_chao_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_ma_chao type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_ma_chao type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_ma_chao type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_zhao_yun_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhao_yun type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhao_yun type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhao_yun type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_zhang_liao_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhang_liao type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhang_liao type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhang_liao type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_clothes_hd_tw3k_zhou_yu_full_set = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhou_yu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhou_yu type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhou_yu type = male }
+		}
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+
+	# 汉普通甲、精甲、高级甲
+	m_clothes_hd_frontier_yellow_shoulders = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_yellow_shoulders type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_yellow_shoulders = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_yellow_shoulders type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_historic_axe_band_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_historic_sabre_light_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_historic_sabre_infantry_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_crossbow_scale = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_crossbow_scale type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_crossbow_scale = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_crossbow_scale type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_historic_jian_guards_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = m_clothes_hd_historic_jian_guards_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_historic_jian_guards_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = f_clothes_hd_historic_jian_guards_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_historic_spear_guards_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = m_clothes_hd_historic_spear_guards_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_historic_spear_guards_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = f_clothes_hd_historic_spear_guards_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_jiangjun_jingjia = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_tw3k_strategist_general accessory = m_clothes_hd_jiangjun_jingjia type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_yulin_chest_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	m_clothes_hd_historic_formation_breakers_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = m_clothes_hd_historic_formation_breakers_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_historic_formation_breakers_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = f_clothes_hd_historic_formation_breakers_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_historic_heaven_guards_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = m_clothes_hd_historic_heaven_guards_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_historic_heaven_guards_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = f_clothes_hd_historic_heaven_guards_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_armor_01
+		is_valid_custom = { is_adult = yes }
+	}
+	m_clothes_hd_belka_lu_bu_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = m_clothes_hd_belka_lu_bu_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_belka_lu_bu_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = f_clothes_hd_belka_lu_bu_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_belka_guan_yu_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = m_clothes_hd_belka_guan_yu_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_belka_guan_yu_01 = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_ten_equipment accessory = f_clothes_hd_belka_guan_yu_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_armor_02
+		is_valid_custom = { is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_eastern_han_armor_03
+		is_valid_custom = { is_adult = yes }
+	}
+
+	# 两当铠、漆皮甲与殷甲
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_liangdang_armor_01
+		is_valid_custom = { is_adult = yes }
+	}
+	f_clothes_dmcq_chinese_qipijia = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_qipijia accessory = f_clothes_dmcq_chinese_qipijia type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	f_clothes_dmcq_yinjia = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_yinjia accessory = f_clothes_dmcq_yinjia type = female }
+		}
+		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+
+	# 匈奴、鲜卑与南中
+	m_clothes_hd_frontier_xiongnu_coat = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xiongnu_coat type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xiongnu_coat = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xiongnu_coat type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_xiongnu_coat_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xiongnu_coat_shoulder type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xiongnu_coat_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xiongnu_coat_shoulder type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_xiongnu_heavy_dark = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xiongnu_heavy_dark type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xiongnu_heavy_dark = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xiongnu_heavy_dark type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_xiongnu_noble = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xiongnu_noble type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xiongnu_noble = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xiongnu_noble type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_xianbei_archer_panel_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xianbei_archer_panel_shoulder type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xianbei_archer_panel_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xianbei_archer_panel_shoulder type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_xianbei_archer_lamellar_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xianbei_archer_lamellar_shoulder type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xianbei_archer_lamellar_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xianbei_archer_lamellar_shoulder type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_xianbei_rider_disc = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_xianbei_rider_disc type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_xianbei_rider_disc = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_xianbei_rider_disc type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_nanman_wrap = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_nanman_wrap type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_nanman_wrap = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_nanman_wrap type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_clothes_hd_frontier_nanman_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = m_clothes_hd_frontier_nanman_shoulder type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_clothes_hd_frontier_nanman_shoulder = {
+		dna_modifiers = { accessory = { mode = add gene = clothes template = hd_frontier_equipment accessory = f_clothes_hd_frontier_nanman_shoulder type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+
+	# 武将甲胄单件
+	add_accessory_modifiers = {
+		gene = clothes
+		template = hd_tw3k_heroes
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+}
+
+hd_barber_headwear = {
+	usage = customization
+	interface_position = 11
+
+	# 冠冕、巾帻、幞头
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_emperor_mianliu
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_tongtian_guan
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_prince_mianliu
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_prince_yuanyou_guan
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_yuanyou_guan
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_jinxian_guan
+		is_valid_custom = { NOT = { hd_han_low_court_no_jinxian_trigger = yes } }
+	}
+	m_headgear_hd_liu_shi_crown_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_liu_shi_crown_01 type = male }
+			accessory = { mode = add gene = hairstyles template = hd_liu_shi_crown_hair accessory = m_hair_hd_liu_shi_crown_hair type = male }	# 长冠自带发型（汉式01无秃顶分支），同衣着池
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_pingjinze_wuguan
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_wubian_guan
+	}
+	m_headgear_hd_pingjinze_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_pingjinze_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_pingshangze_01
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_zibu_guan_black
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_zibu_guan_red
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_knotted_futou
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_soft_wing_futou
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_flat_wing_futou
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_raised_wing_futou
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_lotus_crown
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_xiao_guan
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes }
+	}
+
+	# 簪梳与面具
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_gold_hairpin_comb
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_flower_buyao
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_buyao_comb
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_huaxia_fangxiang_mask
+	}
+
+	# 头巾、额带和斗笠
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_zhang_jiao_yellow_headgear
+		is_valid_custom = {
+			has_cp7_dlc_trigger = yes
+			is_male = yes
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_yellow_turban_headgear
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_taiping_fabric_02_auto = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_taiping_male_headgear accessory = m_headgear_hd_taiping_fabric_02_auto type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_yellow_turban = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_taiping_yellow_turban accessory = m_headgear_hd_yellow_turban type = male } }
+		is_valid_custom = { has_cp7_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_yellow_turban = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_taiping_yellow_turban accessory = f_headgear_hd_yellow_turban type = female } }
+		is_valid_custom = { has_cp7_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_frontier_yellow_headwrap_01 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_yellow_headwrap_01 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_yellow_headwrap_01 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_yellow_headwrap_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_yellow_headwrap_04 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_yellow_headwrap_04 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_yellow_headwrap_04 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_yellow_headwrap_04 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xianbei_braid_band = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xianbei_braid_band type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xianbei_braid_band = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xianbei_braid_band type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_nanman_knot = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_nanman_knot type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_nanman_knot = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_nanman_knot type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_nanman_straw = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_nanman_straw type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_nanman_straw = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_nanman_straw type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+
+	# 匈奴冠帽
+	m_headgear_hd_frontier_xiongnu_pointed = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xiongnu_pointed type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_pointed = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_pointed type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xiongnu_noble_cap = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xiongnu_noble_cap type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_noble_cap = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_noble_cap type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	male_headgear_dmcq_xiongnu_jinguan_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_jinguan accessory = male_headgear_dmcq_xiongnu_jinguan_01 type = male }
+		}
+		is_valid_custom = { is_female = no has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	female_headgear_dmcq_xiongnu_jinguan_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_jinguan accessory = female_headgear_dmcq_xiongnu_jinguan_01 type = female }
+		}
+		is_valid_custom = { is_female = yes has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	male_headgear_dmcq_xiongnu_jinguan_short_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_jinguan_short accessory = male_headgear_dmcq_xiongnu_jinguan_short_01 type = male }
+		}
+		is_valid_custom = { is_female = no has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	female_headgear_dmcq_xiongnu_jinguan_short_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_jinguan_short accessory = female_headgear_dmcq_xiongnu_jinguan_short_01 type = female }
+		}
+		is_valid_custom = { is_female = yes has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	male_headgear_dmcq_xiongnu_short_loose_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_short_loose accessory = male_headgear_dmcq_xiongnu_short_loose_01 type = male }
+		}
+		is_valid_custom = { is_female = no }
+		weight = { base = 0 }
+	}
+	male_headgear_dmcq_xiongnu_mao_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_mao accessory = male_headgear_dmcq_xiongnu_mao_01 type = male }
+		}
+		is_valid_custom = { is_female = no has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	female_headgear_dmcq_xiongnu_mao_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = dmcq_xiongnu_mao accessory = female_headgear_dmcq_xiongnu_mao_01 type = female }
+		}
+		is_valid_custom = { is_female = yes has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+
+	# 随甲佩戴的巾帻与冠饰
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_historic_sabre_militia_wrap_01
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			is_adult = yes
+		}
+	}
+	m_headgear_hd_historic_spear_guards_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_historic_spear_guards_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_historic_spear_guards_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_historic_spear_guards_01 type = female }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_belka_lu_bu_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_belka_lu_bu_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_belka_lu_bu_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_belka_lu_bu_01 type = female }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_belka_guan_yu_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_belka_guan_yu_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_belka_guan_yu_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_belka_guan_yu_01 type = female }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_eastern_han_armor_02 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_eastern_han_armor_headgear accessory = m_headgear_hd_eastern_han_armor_02 type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_eastern_han_armor_02 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_eastern_han_armor_headgear accessory = f_headgear_hd_eastern_han_armor_02 type = female } }
+		is_valid_custom = { is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_lu_bu = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_lu_bu type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_guan_yu = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_guan_yu type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_sun_jian = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_sun_jian type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_zhao_yun = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhao_yun type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+}
+
+hd_barber_helmets = {
+	usage = customization
+	interface_position = 12
+
+	# 汉军兜鍪
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_historic_sabre_light_01
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			is_adult = yes
+		}
+	}
+	m_headgear_hd_frontier_crossbow_cap = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_crossbow_cap type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_crossbow_cap = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_crossbow_cap type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_historic_jian_guards_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_historic_jian_guards_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_historic_jian_guards_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_historic_jian_guards_01 type = female }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_yulin_helmet_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	m_headgear_hd_historic_formation_breakers_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_historic_formation_breakers_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_historic_formation_breakers_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_historic_formation_breakers_01 type = female }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_historic_heaven_guards_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_historic_heaven_guards_01 type = male }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_historic_heaven_guards_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_historic_heaven_guards_01 type = female }
+		}
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_eastern_han_armor_01 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_eastern_han_armor_headgear accessory = m_headgear_hd_eastern_han_armor_01 type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_eastern_han_armor_01 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_eastern_han_armor_headgear accessory = f_headgear_hd_eastern_han_armor_01 type = female } }
+		is_valid_custom = { is_female = yes is_adult = yes }
+	}
+	m_headgear_hd_eastern_han_armor_03 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_eastern_han_armor_headgear accessory = m_headgear_hd_eastern_han_armor_03 type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	f_headgear_hd_eastern_han_armor_03 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_eastern_han_armor_headgear accessory = f_headgear_hd_eastern_han_armor_03 type = female } }
+		is_valid_custom = { is_female = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_historic_yulin_crossbow_helmet_01
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_xianzhen_helmet
+		is_valid_custom = { is_adult = yes }
+		weight = { base = 0 }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = hd_han_chongjiao_helmet
+		is_valid_custom = { is_adult = yes }
+		weight = { base = 0 }
+	}
+
+	# 匈奴与鲜卑兜鍪
+	f_headgear_hd_frontier_xiongnu_leather_01 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_leather_01 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_leather_02 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_leather_02 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xiongnu_leather_03 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xiongnu_leather_03 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_leather_03 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_leather_03 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xiongnu_iron = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xiongnu_iron type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_iron = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_iron type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_bronze = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_bronze type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xiongnu_crown = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xiongnu_crown type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_crown = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_crown type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xiongnu_segmented_1 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xiongnu_segmented_1 type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_segmented_1 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_segmented_1 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xiongnu_segmented_2 = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xiongnu_segmented_2 type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xianbei_cone = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xianbei_cone type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xianbei_cone = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xianbei_cone type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xianbei_iron = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xianbei_iron type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xianbei_iron = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xianbei_iron type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xianbei_pattern = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xianbei_pattern type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xianbei_pattern = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xianbei_pattern type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	m_headgear_hd_frontier_xianbei_long = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_xianbei_long type = male } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	f_headgear_hd_frontier_xianbei_long = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = f_headgear_hd_frontier_xianbei_long type = female } }
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_female = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+
+	# 武将头盔
+	m_headgear_hd_tw3k_xiahou_dun = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_xiahou_dun type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_ma_chao = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_ma_chao type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_zhang_liao = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhang_liao type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+	m_headgear_hd_tw3k_zhou_yu = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhou_yu type = male } }
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+}
+
+hd_barber_legwear = {
+	usage = customization
+	interface_position = 13
+
+	# 常服与军装下装
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_tw3k_strategist_general
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_weijin_xiazhuang_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_eastern_han_legwear_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_male = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_historic_axe_band_01
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_historic_sabre_light_01
+		is_valid_custom = {
+			has_tgp_dlc_trigger = yes
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_historic_sabre_infantry_01
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_ten_equipment
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_eastern_han_armor_01
+		is_valid_custom = {
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_eastern_han_armor_02
+		is_valid_custom = {
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_eastern_han_armor_03
+		is_valid_custom = {
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_eastern_han_armor_04
+		is_valid_custom = {
+			is_adult = yes
+		}
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_frontier_equipment
+		is_valid_custom = { has_tgp_dlc_trigger = yes is_adult = yes }
+		weight = { base = 0 }
+	}
+	add_accessory_modifiers = {
+		gene = legwear
+		template = hd_tw3k_heroes
+		is_valid_custom = { is_male = yes is_adult = yes }
+	}
+}

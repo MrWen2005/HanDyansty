@@ -1,0 +1,158 @@
+pdxmesh = {
+	name = "m_clothes_hd_jiangjun_jingjia_mesh"
+	file = "m_clothes_hd_jiangjun_jingjia.mesh"
+	blend_shape = { id = "m_clothes_hd_jiangjun_jingjia_bs_fat" type = "m_clothes_hd_jiangjun_jingjia_bs_fat.mesh" }
+	blend_shape = { id = "m_clothes_hd_jiangjun_jingjia_bs_gaunt" type = "m_clothes_hd_jiangjun_jingjia_bs_gaunt.mesh" }
+	blend_shape = { id = "m_clothes_hd_jiangjun_jingjia_bs_musc" type = "m_clothes_hd_jiangjun_jingjia_bs_musc.mesh" }
+	blend_shape = { id = "m_clothes_hd_jiangjun_jingjia_bs_old" type = "m_clothes_hd_jiangjun_jingjia_bs_old.mesh" }
+	blend_shape = { id = "m_clothes_hd_jiangjun_jingjia_bs_dwarf" type = "m_clothes_hd_jiangjun_jingjia_bs_dwarf.mesh" }
+	# armour lining (tunic top, tunic skirt, collar cloth): dyeable (pattern mask R, same palette column as other armour linings)
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_tunic_topShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_tunic_bottomShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_yilingShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	# armour pieces: source colours
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_chestShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_chest_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_chest_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_chest_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_chest_collarShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_chest_collar_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_chest_collar_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_chest_collar_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_collarShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_collar_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_collar_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_collar_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_shoulderShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_shoulder_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_shoulder_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_shoulder_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_vambracesShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_vambraces_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_vambraces_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_vambraces_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_skirtShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_skirt_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_skirt_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_skirt_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	# fabric sash: dyeable (pattern mask B); leather strap keeps source colour
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_belt_sashShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_belt_leatherShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_belt_leather_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_belt_leather_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_belt_leather_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	# cape: dyeable (pattern mask G)
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_capeShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+entity = {
+	name = "m_clothes_hd_jiangjun_jingjia_entity"
+	pdxmesh = "m_clothes_hd_jiangjun_jingjia_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "m_clothes_hd_jiangjun_jingjia_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "m_clothes_hd_jiangjun_jingjia_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "m_clothes_hd_jiangjun_jingjia_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "m_clothes_hd_jiangjun_jingjia_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "m_clothes_hd_jiangjun_jingjia_bs_dwarf" }
+	game_data = { portrait_entity_user_data = { portrait_accessory = {
+		pattern_mask = "gfx/models/portraits/m_clothes/hd_jiangjun_jingjia/m_clothes_hd_jiangjun_jingjia_pattern_masks.dds"
+		variation = "hd_jiangjun_jingjia"
+	} } }
+}

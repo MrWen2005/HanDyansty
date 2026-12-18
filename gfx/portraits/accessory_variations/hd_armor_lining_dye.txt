@@ -1,0 +1,13 @@
+﻿# 汉军盔甲内衬（袖子/下摆）随机染色：pattern_mask 的 R 通道标出内衬，tgp_hemp_01 的 colormask 为 R 全白，颜色取调色板第 1 列（16 色宽、无 SECOND_COLOR_MASK）。
+# 使用者：sabre_light_01 / spear_guards_01 / jian_guards_01 / formation_breakers_01 / sabre_infantry_01 / frontier_crossbow_scale（男女上装）。eastern_han_armor_02 自 2026-11-28 改用 hd_armor_lining_red.txt 的朱红变体。
+variation = {
+	name = "hd_armor_lining_dye_01"
+	pattern = {
+		weight = 1
+		r = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+		g = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+		b = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+		a = { textures = "tgp_hemp_01" layout = "plain_fabric_layout" }
+	}
+	color_palette = { weight = 1 texture = "gfx/portraits/accessory_variations/textures/color_palette_tgp_korean_commoner_01.dds" }
+}

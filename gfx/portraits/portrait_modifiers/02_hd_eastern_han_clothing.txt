@@ -1,0 +1,387 @@
+﻿hd_eastern_han_clothes = {
+	usage = game
+	selection_behavior = max
+	priority = 2
+
+	# 旧男性分支仅保留男童；女性分支与旧日期不变。
+	hd_eastern_han_m_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_commoner_clothes
+				range = { 0 1 }
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				hd_eastern_han_clothing_base_trigger = yes
+				is_male = yes
+				is_adult = no
+				NOT = { hd_eastern_han_male_official_clothing_trigger = yes }
+				OR = {
+					portrait_commoner_clothing_trigger = { CULTURE_INPUT = chinese }
+					hd_eastern_han_unlanded_shizu_trigger = yes
+				}
+			}
+		}
+	}
+
+	hd_eastern_han_m_low_noble = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_era1_nobility_clothes
+				range = { 0 1 }
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				hd_eastern_han_clothing_base_trigger = yes
+				is_male = yes
+				is_adult = no
+				portrait_low_nobles_trigger = { CULTURE_INPUT = chinese }
+				NOT = { hd_eastern_han_unlanded_shizu_trigger = yes }
+				NOT = { hd_eastern_han_male_official_clothing_trigger = yes }
+			}
+		}
+	}
+
+	hd_eastern_han_m_high_noble = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_high_nobility_clothes
+				range = { 0 1 }
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				hd_eastern_han_clothing_base_trigger = yes
+				is_male = yes
+				is_adult = no
+				portrait_high_nobles_trigger = { CULTURE_INPUT = chinese }
+				NOT = { hd_eastern_han_unlanded_shizu_trigger = yes }
+				NOT = { hd_eastern_han_male_official_clothing_trigger = yes }
+			}
+		}
+	}
+
+	hd_eastern_han_f_commoner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_commoner_clothes
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				hd_eastern_han_clothing_base_trigger = yes
+				is_female = yes
+				OR = {
+					portrait_commoner_clothing_trigger = { CULTURE_INPUT = chinese }
+					hd_eastern_han_unlanded_shizu_trigger = yes
+				}
+			}
+		}
+	}
+
+	hd_eastern_han_f_low_noble = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_era1_nobility_clothes
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				hd_eastern_han_clothing_base_trigger = yes
+				is_female = yes
+				portrait_low_nobles_trigger = { CULTURE_INPUT = chinese }
+				NOT = { hd_eastern_han_unlanded_shizu_trigger = yes }
+			}
+		}
+	}
+
+	hd_eastern_han_f_high_noble = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = tgp_korean_high_nobility_clothes
+				range = { 0 1 }
+				type = female
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				hd_eastern_han_clothing_base_trigger = yes
+				is_female = yes
+				portrait_high_nobles_trigger = { CULTURE_INPUT = chinese }
+				NOT = { hd_eastern_han_unlanded_shizu_trigger = yes }
+			}
+		}
+	}
+}
+
+hd_eastern_han_headgear = {
+
+	# 事件强制服饰时只让位，不写入任何基因；零权重被标签激活也不会跨文化分配。
+	hd_early_era_official_preserve_event_outfit = {
+		dna_modifiers = { }
+		outfit_tags = { bishop_outfit monk_outfit priest_outfit religious_zoroastrian_high_clothes rank_headgear beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	usage = game
+	selection_behavior = max
+	priority = 2
+
+	hd_eastern_han_m_official_military_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_huaxia_wubian_guan
+				accessory = m_headgear_hd_huaxia_wubian_guan
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				hd_early_era_chinese_trigger = yes
+				hd_early_era_daily_official_trigger = yes
+				hd_early_era_daily_headgear_trigger = yes
+				OR = {
+					has_council_position = minister_grand_marshal
+					has_title = title:e_minister_grand_marshal
+				}
+			}
+		}
+	}
+
+	hd_eastern_han_m_official_civil_headgear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headgear
+				template = hd_huaxia_jinxian_guan
+				accessory = m_headgear_hd_huaxia_jinxian_guan
+				type = male
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				hd_early_era_chinese_trigger = yes
+				hd_early_era_daily_official_trigger = yes
+				hd_early_era_daily_headgear_trigger = yes
+				NOR = {
+					has_council_position = minister_grand_marshal
+					has_title = title:e_minister_grand_marshal
+				}
+			}
+			modifier = { factor = 0 hd_han_low_court_no_jinxian_trigger = yes }
+		}
+	}
+}
+
+# 成年中华男性的日常整套池；不添加会使范围外角色强制入池的 outfit_tags。
+hd_early_era_daily_clothes = {
+
+	# 事件强制服饰时只让位，不写入任何基因；零权重被标签激活也不会跨文化分配。
+	hd_early_era_daily_preserve_event_outfit = {
+		dna_modifiers = { }
+		outfit_tags = { bishop_outfit monk_outfit priest_outfit religious_zoroastrian_high_clothes rank_headgear beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	usage = game
+	selection_behavior = weighted_random
+	priority = 2
+
+	hd_daily_chinese_official = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_eastern_han_official_robe_01 accessory = m_clothes_sec_hd_eastern_han_official_robe_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 50 hd_early_era_chinese_trigger = yes hd_early_era_daily_official_trigger = yes } }
+	}
+	# 贵族直裾：云气纹 3.5 : 素锦（原高丽暗纹锦）6.5。本组只在 hd_han_pool_daily_trigger = no 时生效，实际即 600—700 年的汉家成年男性。
+	# 2026-12-16 同步 05 号池比例：直裾合计 30（10.5+19.5）、先秦汉服 10、楚服 10（贵族共 50）；平民现有服装 35、褐布 15（共 50）
+	hd_daily_chinese_noble = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_eastern_han_nob_daily_zhiju_01 accessory = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 10.5 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_sujin = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_eastern_han_nob_daily_zhiju_01 accessory = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01_sujin type = male }
+		}
+		weight = { base = 0 modifier = { add = 19.5 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_axe_band = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_historic_axe_band_01 accessory = m_clothes_hd_historic_axe_band_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_historic_axe_band_01 accessory = m_legwear_hd_historic_axe_band_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 35 hd_early_era_chinese_trigger = yes hd_early_era_daily_commoner_trigger = yes } }
+	}
+
+	# 2026-12-16 更多华夏服饰：贵族汉服（先秦）七色合计 10、楚服九款合计 10；平民褐布无袖合计 15
+	hd_daily_chinese_noble_xianqin_jianghua = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_jianghua_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_xianqin_qingpan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_qingpan_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_xianqin_qiuhuang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_qiuhuang_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_xianqin_zijin = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_zijin_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_xianqin_plain = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_plain_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_xianqin_brown = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_brown_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_xianqin_black = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_black_jiaoling accessory = m_clothes_dmcq_black_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.4286 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_one_yuan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu accessory = m_clothes_dmcq_chufu type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_one_qian = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_qian type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_one_cang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_cang type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_one_he = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_he type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_shuangpei_xuan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei accessory = m_clothes_dmcq_chufu_shuangpei type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_shuangpei_jiang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_jiang accessory = m_clothes_dmcq_chufu_shuangpei_jiang type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_shuangpei_cha = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_cha accessory = m_clothes_dmcq_chufu_shuangpei_cha type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_shuangpei_dai = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_dai accessory = m_clothes_dmcq_chufu_shuangpei_dai type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_noble_chufu_qingyu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_qingyu accessory = m_clothes_dmcq_chufu_qingyu type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 1.1111 hd_early_era_chinese_trigger = yes hd_early_era_daily_noble_trigger = yes } }
+	}
+	hd_daily_chinese_hebu_zuoren = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_hebu_zuoren type = male }
+			accessory = { mode = add gene = legwear template = hd_historic_axe_band_01 accessory = m_legwear_hd_historic_axe_band_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 7.5 hd_early_era_chinese_trigger = yes hd_early_era_daily_commoner_trigger = yes } }
+	}
+	hd_daily_chinese_hebu_youren = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_hebu_youren type = male }
+			accessory = { mode = add gene = legwear template = hd_historic_axe_band_01 accessory = m_legwear_hd_historic_axe_band_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 7.5 hd_early_era_chinese_trigger = yes hd_early_era_daily_commoner_trigger = yes } }
+	}
+}

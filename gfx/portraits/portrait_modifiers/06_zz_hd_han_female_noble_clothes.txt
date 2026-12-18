@@ -1,0 +1,111 @@
+﻿# 2026-12-16 汉家贵族成年女性日常新女装池（更多华夏服饰，已获作者授权）。
+# 人群：hd_han_female_noble_pool_trigger（汉传承、贵族、成年、701 年前、非特殊服装/盔甲/宗教人员、需 TGP）。
+#   500 年前贵族不再穿直裾素袍（06_zz_hd_han_female_zhiju 改为只给平民），500—700 年也用本池；平民 500 年后照旧。
+# 权重（基础合计 100）：朱缘玄袍 12、金缘绛袍 12、朱领素袍 12、素罗单衣 10、玄罗朱绦 10、朱云金绦曲裾 12、矩领衣 8、
+#   楚服青玉珠袍 5、龙凤虎纹绣罗单衣 5、珠袍六色合计 6（同一条目随机取色）、齐腰襦裙 4、齐腰襦裙·轻纱 4；
+#   220 年起两款齐腰各 +8；420 年起加齐胸襦裙 16；618 年起加女史服 12。
+# 齐腰两款(1.00)、齐胸(0.80)、女史服(0.80)沿用来源理发店条目的胸型修正 gene_bs_bust。
+# 珠袍、青玉珠袍自带珠饰，同条目写「不佩戴」覆盖日常配饰组（01_zz_hd_han_decoration）。
+# priority 3：压过 02_hd_eastern_han_clothing 的女装三档(2)；盔甲(4)、黄巾(7)、张角(8)、孝服(9) 仍优先；不戴冠见 06_zz_hd_han_female_no_headgear。
+hd_han_female_noble_clothes = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+
+	hd_han_female_noble_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_female_noble_zhuyuan_xuanpao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_03 accessory = female_clothes_dmcq_chinese_03 type = female }
+		}
+		weight = { base = 0 modifier = { add = 12 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_jinyuan_jiangpao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_04 accessory = female_clothes_dmcq_chinese_04 type = female }
+		}
+		weight = { base = 0 modifier = { add = 12 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_zhuling_supao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_05 accessory = female_clothes_dmcq_chinese_05 type = female }
+		}
+		weight = { base = 0 modifier = { add = 12 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_suluo_danyi = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_08 accessory = female_clothes_dmcq_chinese_08 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_xuanluo_zhutao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_08 accessory = female_clothes_dmcq_chinese_11 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_zhuyun_jintao_quju = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_09 accessory = female_clothes_dmcq_chinese_09 type = female }
+		}
+		weight = { base = 0 modifier = { add = 12 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_fangling = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_fangling accessory = f_clothes_dmcq_fangling type = female }
+		}
+		weight = { base = 0 modifier = { add = 8 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_chu_qingyu_zhupao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_06 accessory = female_clothes_dmcq_chinese_06 type = female }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_chu_longfeng_luoyi = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_07 accessory = female_clothes_dmcq_chinese_07 type = female }
+		}
+		weight = { base = 0 modifier = { add = 5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	# 楚服珠袍六色：一个条目、模板内六色等概率
+	hd_han_female_noble_chu_zhupao_liuse = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_10 range = { 0 1 } type = female }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 6 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_qiyao = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dm_qiyao_robe accessory = female_clothes_dm_qiyao type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 1.00 }
+		}
+		weight = { base = 0 modifier = { add = 4 hd_han_female_noble_pool_trigger = yes } modifier = { add = 8 hd_han_female_noble_pool_trigger = yes current_date >= 220.1.1 } }
+	}
+	hd_han_female_noble_qiyao_sha = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dm_qiyao_sha_robe accessory = female_clothes_dm_qiyao_sha type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 1.00 }
+		}
+		weight = { base = 0 modifier = { add = 4 hd_han_female_noble_pool_trigger = yes } modifier = { add = 8 hd_han_female_noble_pool_trigger = yes current_date >= 220.1.1 } }
+	}
+	hd_han_female_noble_qixiong = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dm_qixiong_robe accessory = female_clothes_dm_qixiong type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.80 }
+		}
+		weight = { base = 0 modifier = { add = 16 hd_han_female_noble_pool_trigger = yes current_date >= 420.1.1 } }
+	}
+	hd_han_female_noble_nvshi = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_tang_nvshi_rose accessory = f_clothes_dmcq_tang_nvshi_rose type = female }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.80 }
+		}
+		weight = { base = 0 modifier = { add = 12 hd_han_female_noble_pool_trigger = yes current_date >= 618.1.1 } }
+	}
+}

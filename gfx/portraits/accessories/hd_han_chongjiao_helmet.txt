@@ -1,0 +1,12 @@
+﻿# 冲角盔（汉式，2026-11-28）：网格取自鲜卑冲角盔 hd_frontier_xianbei_iron，贴图另存为 hd_hcj_tex_* 并改红黑配色
+m_headgear_hd_han_chongjiao_helmet = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_han_chongjiao_helmet_entity }
+}
+
+f_headgear_hd_han_chongjiao_helmet = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = f_headgear_hd_han_chongjiao_helmet_entity }
+}

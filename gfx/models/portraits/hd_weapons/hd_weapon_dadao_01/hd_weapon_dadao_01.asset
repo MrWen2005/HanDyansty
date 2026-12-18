@@ -1,0 +1,25 @@
+# 大刀（红缠柄环首）— TW3K bjmy Handao03（set_melee_chinese_unit_1h_sword_single_edge_1_elite）
+pdxmesh = {
+	name = "hd_weapon_dadao_01_mesh"
+	file = "hd_weapon_dadao_01.mesh"
+
+	meshsettings = {
+		name = "hd_weapon_dadao_01Shape"
+		index = 0
+		texture_diffuse = "hd_weapon_dadao_01_diffuse.dds"
+		texture_normal = "hd_weapon_dadao_01_normal.dds"
+		texture_specular = "hd_weapon_dadao_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_weapon_dadao_01_entity"
+	pdxmesh = "hd_weapon_dadao_01_mesh"
+}
+
+entity = {
+	name = "hd_weapon_dadao_01_left_entity"
+	pdxmesh = "hd_weapon_dadao_01_mesh"
+}

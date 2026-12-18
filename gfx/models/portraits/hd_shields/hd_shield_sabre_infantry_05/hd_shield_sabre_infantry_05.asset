@@ -1,0 +1,25 @@
+# 持刀步兵(通用)盾·红格纹 — TW3K bjmy Handun050a（unit_metal_sabre_infantry）
+pdxmesh = {
+	name = "hd_shield_sabre_infantry_05_mesh"
+	file = "hd_shield_sabre_infantry_05.mesh"
+
+	meshsettings = {
+		name = "hd_shield_sabre_infantry_05Shape"
+		index = 0
+		texture_diffuse = "hd_shield_sabre_infantry_05_diffuse.dds"
+		texture_normal = "hd_shield_sabre_infantry_05_normal.dds"
+		texture_specular = "hd_shield_sabre_infantry_05_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_shield_sabre_infantry_05_entity"
+	pdxmesh = "hd_shield_sabre_infantry_05_mesh"
+}
+
+entity = {
+	name = "hd_shield_sabre_infantry_05_right_entity"
+	pdxmesh = "hd_shield_sabre_infantry_05_mesh"
+}

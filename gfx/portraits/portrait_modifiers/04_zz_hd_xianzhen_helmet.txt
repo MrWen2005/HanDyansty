@@ -1,0 +1,32 @@
+﻿# 陷阵盔：早期军装池（hd_early_era_armor，priority 4）的高级档/武将档之上再抽一次头盔。
+# 中华文化、戴盔、勇武>20 的高级档或武将档男性：30% 换陷阵盔（面甲版 25、露面版 5），70% 保留原套头盔。
+# 只写头饰基因，身甲/腿甲仍是原套。注意：450 年后两当铠套的冲角盔同样会被这 30% 替换。
+hd_xianzhen_helmet = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 5
+
+	# 事件强制服饰时只让位（照抄早期军装池护栏）
+	hd_xianzhen_helmet_preserve_event_outfit = {
+		dna_modifiers = { }
+		outfit_tags = { bishop_outfit monk_outfit priest_outfit religious_zoroastrian_high_clothes rank_headgear beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+
+	hd_xianzhen_helmet_mask = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_xianzhen_helmet accessory = m_headgear_hd_xianzhen_mask type = male }
+		}
+		weight = { base = 0 modifier = { add = 25 hd_xianzhen_helmet_candidate_trigger = yes } }
+	}
+	hd_xianzhen_helmet_open = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_xianzhen_helmet accessory = m_headgear_hd_xianzhen_open type = male }
+		}
+		weight = { base = 0 modifier = { add = 5 hd_xianzhen_helmet_candidate_trigger = yes } }
+	}
+	hd_xianzhen_helmet_keep = {
+		dna_modifiers = { }
+		weight = { base = 0 modifier = { add = 70 hd_xianzhen_helmet_candidate_trigger = yes } }
+	}
+}

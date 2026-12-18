@@ -1,0 +1,12 @@
+﻿# 2026-11-25 方相氏玄衣：原版中华道袍的花纹布局不变，调色板 16 列全部换成玄色 (44, 24, 26)。
+variation = {
+	name = "hd_fangxiang_xuanyi"
+	pattern = {
+		weight = 1
+		r = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "tgp_hemp_01" layout = "small_trim_layout" }
+		a = { textures = "tgp_hemp_01" layout = "small_trim_layout" }
+	}
+	color_palette = { weight = 1 texture = "gfx/portraits/accessory_variations/hd_fangxiang/hd_fangxiang_xuanyi_palette.dds" }
+}

@@ -1,0 +1,154 @@
+pdxmesh = {
+	name = "m_clothes_hd_eastern_han_armor_02_mesh"
+	file = "m_clothes_hd_eastern_han_armor_02.mesh"
+	blend_shape = { id = "m_clothes_hd_eastern_han_armor_02_bs_fat" type = "m_clothes_hd_eastern_han_armor_02_bs_fat.mesh" }
+	blend_shape = { id = "m_clothes_hd_eastern_han_armor_02_bs_gaunt" type = "m_clothes_hd_eastern_han_armor_02_bs_gaunt.mesh" }
+	blend_shape = { id = "m_clothes_hd_eastern_han_armor_02_bs_musc" type = "m_clothes_hd_eastern_han_armor_02_bs_musc.mesh" }
+	blend_shape = { id = "m_clothes_hd_eastern_han_armor_02_bs_old" type = "m_clothes_hd_eastern_han_armor_02_bs_old.mesh" }
+	blend_shape = { id = "m_clothes_hd_eastern_han_armor_02_bs_dwarf" type = "m_clothes_hd_eastern_han_armor_02_bs_dwarf.mesh" }
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_sleevesShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_fb0ac4205c811de2_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_fb0ac4205c811de2_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_fb0ac4205c811de2_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_collarShape"
+		index = 0
+		texture_diffuse = "tex_e73f9c512c6e97e9_diffuse.dds"
+		texture_normal = "tex_e73f9c512c6e97e9_normal.dds"
+		texture_specular = "tex_e73f9c512c6e97e9_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_hemShape"
+		index = 0
+		texture_diffuse = "tex_056cade787e1df55_diffuse.dds"
+		texture_normal = "tex_056cade787e1df55_normal.dds"
+		texture_specular = "tex_056cade787e1df55_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_chestShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_3d9824da77ddcaf0_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_3d9824da77ddcaf0_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_3d9824da77ddcaf0_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_shoulderShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_7703c7ca38f520f9_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_7703c7ca38f520f9_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_7703c7ca38f520f9_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_shoulder_2Shape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_e56a4e8345f6dbbe_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_e56a4e8345f6dbbe_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_e56a4e8345f6dbbe_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_collar_armorShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_30067b438050b70c_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_30067b438050b70c_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_30067b438050b70c_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_skirtShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_ffd6123011f4d023_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_ffd6123011f4d023_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_ffd6123011f4d023_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_skirt_2Shape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_02__tex_fbc3b551f140f660_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_02__tex_fbc3b551f140f660_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_02__tex_fbc3b551f140f660_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_beltShape"
+		index = 0
+		texture_diffuse = "tex_42a6838647845435_diffuse.dds"
+		texture_normal = "tex_42a6838647845435_normal.dds"
+		texture_specular = "tex_42a6838647845435_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_belt_2Shape"
+		index = 0
+		texture_diffuse = "tex_c3c0682afa7d86ad_diffuse.dds"
+		texture_normal = "tex_c3c0682afa7d86ad_normal.dds"
+		texture_specular = "tex_c3c0682afa7d86ad_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_eastern_han_armor_02_ornamentShape"
+		index = 0
+		texture_diffuse = "tex_95d4edea0b3dbb39_diffuse.dds"
+		texture_normal = "tex_95d4edea0b3dbb39_normal.dds"
+		texture_specular = "tex_95d4edea0b3dbb39_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+entity = {
+	name = "m_clothes_hd_eastern_han_armor_02_entity"
+	pdxmesh = "m_clothes_hd_eastern_han_armor_02_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "m_clothes_hd_eastern_han_armor_02_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "m_clothes_hd_eastern_han_armor_02_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "m_clothes_hd_eastern_han_armor_02_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "m_clothes_hd_eastern_han_armor_02_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "m_clothes_hd_eastern_han_armor_02_bs_dwarf" }
+	game_data = { portrait_entity_user_data = { portrait_accessory = {
+		pattern_mask = "gfx/models/portraits/m_clothes/hd_eastern_han_armor_02/m_clothes_hd_eastern_han_armor_02_pattern_masks.dds"
+		variation = "hd_armor_lining_red_01"
+	} } }
+}

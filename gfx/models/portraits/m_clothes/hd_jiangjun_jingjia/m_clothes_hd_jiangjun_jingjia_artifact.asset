@@ -1,0 +1,151 @@
+# 将军甲宝物静态网格：由 m_clothes_hd_jiangjun_jingjia.mesh 去骨骼生成（mod/tools/hd_strip_skin_mesh.py），
+# 仿原版 *_artifact.asset，供宝物窗口显示；染色区用 portrait_artifact_pattern，其余用不染色的 portrait_artifact_alpha_to_coverage（贴图 alpha 全 255）。
+pdxmesh = {
+	name = "m_clothes_hd_jiangjun_jingjia_artifact_mesh"
+	file = "m_clothes_hd_jiangjun_jingjia_artifact.mesh"
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_tunic_topShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_artifact_pattern"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_tunic_bottomShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_artifact_pattern"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_yilingShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_artifact_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_chestShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_chest_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_chest_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_chest_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_chest_collarShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_chest_collar_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_chest_collar_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_chest_collar_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_collarShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_collar_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_collar_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_collar_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_shoulderShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_shoulder_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_shoulder_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_shoulder_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_vambracesShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_vambraces_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_vambraces_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_vambraces_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_skirtShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_skirt_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_skirt_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_skirt_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_belt_sashShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_artifact_pattern"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_belt_leatherShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_belt_leather_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_belt_leather_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_belt_leather_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_jiangjun_jingjia_capeShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_jiangjun_jingjia_dye_diffuse.dds"
+		texture_normal = "m_clothes_hd_jiangjun_jingjia_dye_normal.dds"
+		texture_specular = "m_clothes_hd_jiangjun_jingjia_dye_properties.dds"
+		shader = "portrait_artifact_pattern"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+
+entity = {
+	name = "m_clothes_hd_jiangjun_jingjia_artifact_entity"
+	pdxmesh = "m_clothes_hd_jiangjun_jingjia_artifact_mesh"
+	game_data = {
+		portrait_entity_user_data = {
+			portrait_accessory = {
+				pattern_mask = "gfx/models/portraits/m_clothes/hd_jiangjun_jingjia/m_clothes_hd_jiangjun_jingjia_pattern_masks.dds"
+				variation = "hd_jiangjun_jingjia"
+			}
+		}
+	}
+}

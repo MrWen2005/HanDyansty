@@ -1,0 +1,19 @@
+﻿# 2026-12-16 更多华夏服饰（DM_huaxia_clothes，已获作者授权）：中式装饰（玉佩/项链）理发店分类，照来源。
+# priority 7：晚于日常配饰组（01_zz_hd_han_decoration，priority 2）与自带佩饰的衣服条目（priority 3 写不佩戴），理发店手选最后生效。
+chinese_decoration = {
+	usage = customization
+	interface_position = 15
+	priority = 7
+	dmcq_decoration_none = {
+		dna_modifiers = { accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 } }
+		weight = { base = 0 }
+	}
+	dmcq_decoration_qihuang = {
+		dna_modifiers = { accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_qihuang value = 1 } }
+		weight = { base = 0 }
+	}
+	dmcq_decoration_chu_qingyu = {
+		dna_modifiers = { accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_chu_qingyu value = 1 } }
+		weight = { base = 0 }
+	}
+}

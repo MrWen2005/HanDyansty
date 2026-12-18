@@ -1,0 +1,464 @@
+﻿# Adult male Han daily pools; base pools total100, eligible civil jinxian adds50.
+# Priority 3 replaces base daily groups, while armor (4), faction (7) and Zhang Jiao (8) retain precedence.
+hd_han_identity_headgear = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+	hd_han_preserve_event_headgear = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_emperor_mianliu = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = tgp_chinese_imperial accessory = m_headgear_sec_tgp_chinese_imp_02 type = male } }
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_headgear_trigger = yes hd_han_pool_emperor_trigger = yes } }
+	}
+	hd_han_crown_prince_daily = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_huaxia_prince_yuanyou_guan accessory = m_headgear_hd_huaxia_prince_yuanyou_guan type = male } }
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_headgear_trigger = yes hd_han_pool_prince_trigger = yes hd_han_prince_ceremony_trigger = no } }
+	}
+	hd_han_crown_prince_ceremony = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = tgp_chinese_imperial accessory = m_headgear_sec_tgp_chinese_imp_02 type = male } }
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_headgear_trigger = yes hd_han_prince_ceremony_trigger = yes } }
+	}
+	hd_han_taichang_ceremony_liu_shi = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_liu_shi_crown_01 type = male } accessory = { mode = add gene = hairstyles template = hd_liu_shi_crown_hair accessory = m_hair_hd_liu_shi_crown_hair type = male } }	# 长冠自带发型（汉式01无秃顶分支）
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_headgear_trigger = yes hd_han_taichang_ceremony_trigger = yes } modifier = { factor = 0 exists = this scope:age >= 25 NOT = { morph_gene_value:gene_baldness > { value = age multiply = 0.01 } } } }	# 已谢顶者不戴长冠（长冠盖不住头顶，秃顶会露出）；判定同原版 hair_situational 秃顶一期
+	}
+	hd_han_peer_king_daily = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_huaxia_yuanyou_guan accessory = m_headgear_hd_huaxia_yuanyou_guan type = male } }
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_headgear_trigger = yes hd_han_pool_king_trigger = yes } }
+	}
+	# Against the existing100 civil pool: any civil office 50 (~33%), zhong erqian+ 250 (~71%).
+	hd_han_high_luzhi_civil_jinxian = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_huaxia_jinxian_guan accessory = m_headgear_hd_huaxia_jinxian_guan type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 50 hd_han_civil_jinxian_trigger = yes }
+			modifier = { add = 200 hd_han_high_luzhi_civil_jinxian_trigger = yes }
+		}
+	}
+	hd_han_shufa = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = no_headgear value = 0 }
+			accessory = { mode = add gene = hairstyles template = dmcq_crown_base_hair accessory = male_hair_dmcq_shufa_01 type = male }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 20 hd_han_pool_headgear_trigger = yes hd_han_pool_low_court_trigger = yes }
+			modifier = { add = 85 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_commoner_trigger = yes }
+			modifier = { add = 30 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guest_trigger = yes }
+			modifier = { add = 10 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+		}
+	}
+	hd_han_tied_headwrap = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_frontier_equipment accessory = m_headgear_hd_frontier_yellow_headwrap_01 type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 5 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_commoner_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guest_trigger = yes }
+			modifier = { add = 10 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_houseguard_trigger = yes }
+			modifier = { factor = 0 hd_han_taipingdao_believer_trigger = no }	# 黄色包头巾：仅太平道信众
+		}
+	}
+	hd_han_liu_shi = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_liu_shi_crown_01 type = male } accessory = { mode = add gene = hairstyles template = hd_liu_shi_crown_hair accessory = m_hair_hd_liu_shi_crown_hair type = male } }	# 长冠自带发型（汉式01无秃顶分支）
+		weight = {
+			base = 0
+			modifier = { add = 20 hd_han_pool_headgear_trigger = yes hd_han_pool_low_court_trigger = yes }
+			modifier = { add = 4 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_commoner_trigger = yes }
+			modifier = { add = 10 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guest_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+			modifier = { add = 10 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_civil_trigger = yes }
+			modifier = { add = 70 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_taichang_trigger = yes }
+			modifier = { factor = 0 exists = this scope:age >= 25 NOT = { morph_gene_value:gene_baldness > { value = age multiply = 0.01 } } }	# 已谢顶者不戴长冠（长冠盖不住头顶，秃顶会露出）；判定同原版 hair_situational 秃顶一期
+		}
+	}
+	# Historic spear-guard headgear is pingshangze; its stable accessory ID remains.
+	hd_han_pingshangze = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_historic_spear_guards_01 type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 20 hd_han_pool_headgear_trigger = yes hd_han_pool_low_court_trigger = yes }
+			modifier = { add = 3 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_commoner_trigger = yes }
+			modifier = { add = 25 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guest_trigger = yes }
+			modifier = { add = 40 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_civil_trigger = yes }
+			modifier = { add = 25 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_general_military_trigger = yes }
+			modifier = { add = 60 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guard_trigger = yes }
+			modifier = { add = 30 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_attendant_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_houseguard_trigger = yes }
+		}
+	}
+	hd_han_pingjinze = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = m_headgear_hd_pingjinze_01 type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 20 hd_han_pool_headgear_trigger = yes hd_han_pool_low_court_trigger = yes }
+			modifier = { add = 2 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_commoner_trigger = yes }
+			modifier = { add = 15 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guest_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+			modifier = { add = 10 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_civil_trigger = yes }
+			modifier = { add = 25 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guard_trigger = yes }
+		}
+	}
+	# The directory called hd_pingshangze_01 actually contains jieze.
+	hd_han_jieze = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_pingshangze_01 accessory = m_headgear_hd_pingshangze_01 type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 20 hd_han_pool_headgear_trigger = yes hd_han_pool_low_court_trigger = yes }
+			modifier = { add = 60 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_civil_trigger = yes }
+			modifier = { add = 20 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_attendant_trigger = yes }
+			modifier = { add = 30 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_taichang_trigger = yes }
+		}
+	}
+	hd_han_wrapped_wubian = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_historic_sabre_militia_wrap_01 accessory = m_headgear_hd_historic_sabre_militia_wrap_01 type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 1 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_commoner_trigger = yes }
+			modifier = { add = 15 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_guard_trigger = yes }
+			modifier = { add = 60 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_houseguard_trigger = yes }
+		}
+	}
+	hd_han_pingjinze_wuguan = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_huaxia_pingjinze_wuguan accessory = m_headgear_hd_huaxia_pingjinze_wuguan type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 70 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_high_military_trigger = yes }
+			modifier = { add = 15 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_general_military_trigger = yes }
+			modifier = { add = 50 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_attendant_trigger = yes }
+		}
+	}
+	hd_han_wubian = {
+		dna_modifiers = { accessory = { mode = add gene = headgear template = hd_huaxia_wubian_guan accessory = m_headgear_hd_huaxia_wubian_guan type = male } }
+		weight = {
+			base = 0
+			modifier = { add = 30 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_high_military_trigger = yes }
+			modifier = { add = 60 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_general_military_trigger = yes }
+		}
+	}
+	# 2026-11-04 缁布束发冠：各版在所入人群约占一成（文职总权重100→加11；朝臣黑红各加12/124；一般武官100→加11）。
+	# 冠用 hat 标签压发，戴冠时发型换原版汉式04（压发后不露髻、不露头皮）。
+	hd_han_zibu_guan_black = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_huaxia_zibu_guan_black accessory = m_headgear_hd_huaxia_zibu_guan_black type = male }
+			accessory = { mode = add gene = hairstyles template = hd_han_daily_hairstyles accessory = m_hair_tgp_chinese_04 type = male }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 11 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_civil_trigger = yes }
+			modifier = { add = 12 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+		}
+	}
+	hd_han_zibu_guan_red = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_huaxia_zibu_guan_red accessory = m_headgear_hd_huaxia_zibu_guan_red type = male }
+			accessory = { mode = add gene = hairstyles template = hd_han_daily_hairstyles accessory = m_hair_tgp_chinese_04 type = male }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 12 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_courtier_trigger = yes }
+			modifier = { add = 11 hd_han_pool_ordinary_headgear_trigger = yes hd_han_pool_general_military_trigger = yes }
+		}
+	}
+}
+# 2026-12-16 改为 weighted_random：原 max 在多条正权重时只取最大一项（直裾云气 35 : 素锦 65 实际恒为素锦），
+# 现在直裾两款按比例随机。冕服/官服/家兵（各 100）分属互斥人群，权重≥100 时引擎直接取第一个，行为不变。
+# 无官职贵族（朝臣/客卿）：直裾合计 60（云气 21 : 素锦 39，比例仍为 3.5:6.5）、汉服（先秦）七色合计 20、楚服九款合计 20，不分地域；
+# 平民：现有服装 70、褐布无袖左右衽各 15。凤纹双佩四色与青玉项链款自带佩饰，同条目写「不佩戴」覆盖日常配饰组。
+hd_han_identity_clothes = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+	hd_han_preserve_event_clothes = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	# Emperor's Mianfu is an explicit exception; do not reopen Tongtianguanfu.
+	hd_han_emperor_mianfu = {
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = tgp_chinese_imperial_clothes accessory = m_clothes_sec_tgp_chinese_imp_02 type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_daily_trigger = yes hd_han_pool_emperor_trigger = yes } }
+	}
+	hd_han_official_robe = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_eastern_han_official_robe_01 accessory = m_clothes_sec_hd_eastern_han_official_robe_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_han_pool_daily_trigger = yes hd_han_pool_unassigned_trigger = no hd_han_pool_houseguard_trigger = no hd_han_pool_emperor_trigger = no } }
+	}
+	# 贵族直裾：云气纹 3.5 : 素锦（原高丽暗纹锦）6.5；2026-12-16 起两块合计 60（21+39），另 40 给先秦汉服与楚服
+	hd_han_noble_zhiju = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_eastern_han_nob_daily_zhiju_01 accessory = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 21 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_zhiju_sujin = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_eastern_han_nob_daily_zhiju_01 accessory = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01_sujin type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 39 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	# 魏晋大袖襦裙 / 南北朝两裆 见文件末尾的 hd_han_weijin_outfit（整套：上衣 + 魏晋下装 + 80% 平巾帻武冠）。
+	hd_han_commoner_clothes = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_historic_axe_band_01 accessory = m_clothes_hd_historic_axe_band_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_historic_axe_band_01 accessory = m_legwear_hd_historic_axe_band_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 70 hd_han_pool_daily_trigger = yes hd_han_pool_commoner_trigger = yes } modifier = { add = 100 hd_han_pool_daily_trigger = yes hd_han_pool_houseguard_trigger = yes } }	# 2026-12-16 平民 70（另 30 给褐布无袖），家兵保持 100
+	}
+	# 2026-12-16 更多华夏服饰：无官职贵族的汉服（先秦）七色（合计 20）与楚服九款（合计 20），下装配东汉下装（与直裾同）
+	hd_han_noble_xianqin_jianghua = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_jianghua_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_xianqin_qingpan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_qingpan_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_xianqin_qiuhuang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_qiuhuang_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_xianqin_zijin = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_zijin_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_xianqin_plain = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_plain_jiaoling accessory = m_clothes_dmcq_plain_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_xianqin_brown = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_brown_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_xianqin_black = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_black_jiaoling accessory = m_clothes_dmcq_black_jiaoling type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.857 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_one_yuan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu accessory = m_clothes_dmcq_chufu type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_one_qian = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_qian type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_one_cang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_cang type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_one_he = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_one_colors accessory = m_clothes_dmcq_chufu_one_he type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_shuangpei_xuan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei accessory = m_clothes_dmcq_chufu_shuangpei type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_shuangpei_jiang = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_jiang accessory = m_clothes_dmcq_chufu_shuangpei_jiang type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_shuangpei_cha = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_cha accessory = m_clothes_dmcq_chufu_shuangpei_cha type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_shuangpei_dai = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_shuangpei_dai accessory = m_clothes_dmcq_chufu_shuangpei_dai type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_noble_chufu_qingyu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_chufu_qingyu accessory = m_clothes_dmcq_chufu_qingyu type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = dmcq_chinese_decoration template = dmcq_decoration_none value = 1 }
+		}
+		weight = { base = 0 modifier = { add = 2.222 hd_han_pool_daily_trigger = yes OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	# 2026-12-16 平民褐布无袖（左右衽各 15）：短裙摆露腿，下装配平民下装（与平民服同一套）
+	hd_han_commoner_hebu_zuoren = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_hebu_zuoren type = male }
+			accessory = { mode = add gene = legwear template = hd_historic_axe_band_01 accessory = m_legwear_hd_historic_axe_band_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 15 hd_han_pool_daily_trigger = yes hd_han_pool_commoner_trigger = yes } }
+	}
+	hd_han_commoner_hebu_youren = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_brown_jiaoling accessory = m_clothes_dmcq_hebu_youren type = male }
+			accessory = { mode = add gene = legwear template = hd_historic_axe_band_01 accessory = m_legwear_hd_historic_axe_band_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 15 hd_han_pool_daily_trigger = yes hd_han_pool_commoner_trigger = yes } }
+	}
+}
+# The old child pool ends in 499. Keep its Korean robe pattern available up to
+# the exact 600 boundary, without assigning any new adult crown to children.
+hd_han_child_clothes = {
+	usage = game
+	selection_behavior = max
+	priority = 3
+	hd_han_child_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_child_noble = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = tgp_korean_era1_nobility_clothes type = male range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_han_child_clothing_trigger = yes hd_early_era_noble_trigger = yes } }
+	}
+	hd_han_child_commoner = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = tgp_korean_commoner_clothes type = male range = { 0 1 } }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_han_child_clothing_trigger = yes hd_early_era_noble_trigger = no } }
+	}
+}
+
+# 魏晋 / 南北朝整套（400 年起，与贵族直裾同人群；日常池止于 600 年）。
+# 规则：穿魏晋大袖襦裙或南北朝两裆时必穿魏晋下装；其中 80% 戴平巾帻武冠，20% 保留身份池头饰。
+# 引擎无法读取其他组选中的衣服，故以整套条目实现。同 priority 3 且位于本文件末尾，覆盖上面两组身份池；
+# 一半合格者保留身份池结果（直裾等）。甲胄(4)、太平道黄巾(7)、张角(8) 仍优先。
+hd_han_weijin_outfit = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+	hd_han_weijin_outfit_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_weijin_outfit_keep_pool = {
+		dna_modifiers = { }
+		weight = { base = 0 modifier = { add = 50 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } } }
+	}
+	hd_han_weijin_daxiu_wuguan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_weijin_daxiu_01 accessory = m_clothes_sec_hd_weijin_daxiu_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_weijin_xiazhuang_01 accessory = m_legwear_hd_weijin_xiazhuang_01 type = male }
+			accessory = { mode = add gene = headgear template = hd_huaxia_pingjinze_wuguan accessory = m_headgear_hd_huaxia_pingjinze_wuguan type = male }
+		}
+		weight = { base = 0 modifier = { add = 20 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } hd_han_pool_ordinary_headgear_trigger = yes } }
+	}
+	hd_han_weijin_daxiu_bare = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_weijin_daxiu_01 accessory = m_clothes_sec_hd_weijin_daxiu_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_weijin_xiazhuang_01 accessory = m_legwear_hd_weijin_xiazhuang_01 type = male }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 5 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } hd_han_pool_ordinary_headgear_trigger = yes }
+			modifier = { add = 25 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } hd_han_pool_ordinary_headgear_trigger = no }
+		}
+	}
+	hd_han_liangdang_wuguan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_liangdang_01 accessory = m_clothes_sec_hd_liangdang_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_weijin_xiazhuang_01 accessory = m_legwear_hd_weijin_xiazhuang_01 type = male }
+			accessory = { mode = add gene = headgear template = hd_huaxia_pingjinze_wuguan accessory = m_headgear_hd_huaxia_pingjinze_wuguan type = male }
+		}
+		weight = { base = 0 modifier = { add = 20 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } hd_han_pool_ordinary_headgear_trigger = yes } }
+	}
+	hd_han_liangdang_bare = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_liangdang_01 accessory = m_clothes_sec_hd_liangdang_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_weijin_xiazhuang_01 accessory = m_legwear_hd_weijin_xiazhuang_01 type = male }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 5 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } hd_han_pool_ordinary_headgear_trigger = yes }
+			modifier = { add = 25 hd_han_pool_daily_trigger = yes current_date >= 400.1.1 OR = { hd_han_pool_courtier_trigger = yes hd_han_pool_guest_trigger = yes } hd_han_pool_ordinary_headgear_trigger = no }
+		}
+	}
+}
+# 2026-11-25 汉代官服（玄衣朱缘）：皇帝/霸权朝中合格者（见 hd_han_guanfu_eligible_trigger）。
+# 人在皇帝首府县必穿；不在首都则与身份池结果（旧直裾等）各半。位于本文件末尾、同 priority 3，
+# 覆盖上面的身份池与魏晋整套（魏晋组若已给武冠，头饰保留）；甲胄(4)、黄巾(7)、张角(8)、孝服(9) 仍优先。
+hd_han_guanfu_outfit = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+	hd_han_guanfu_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_guanfu_keep_pool = {
+		dna_modifiers = { }
+		weight = { base = 0 modifier = { add = 50 hd_han_guanfu_eligible_trigger = yes hd_han_guanfu_at_capital_trigger = no } }
+	}
+	hd_han_guanfu = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_han_guanfu_01 accessory = m_clothes_sec_hd_han_guanfu_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+		}
+		weight = {
+			base = 0
+			modifier = { add = 100 hd_han_guanfu_eligible_trigger = yes hd_han_guanfu_at_capital_trigger = yes }
+			modifier = { add = 50 hd_han_guanfu_eligible_trigger = yes hd_han_guanfu_at_capital_trigger = no }
+		}
+	}
+}

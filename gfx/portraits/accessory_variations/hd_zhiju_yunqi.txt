@@ -1,0 +1,129 @@
+﻿# 东汉直裾云气纹（参照东汉群像插画绘制，生成器 mod/tools/hd_zhiju_yunqi/gen.py）
+# 遮罩槽（借用高丽 com_01 遮罩）：R = 衣身；G = 交领领缘 + 袖缘 + 腰带；B = 内领、袖里。
+# 花纹遮罩：R 地色，G 主纹，B 副纹，A 点缀。调色板 16×8：第 1-4 列衣身，第 5 列领缘，第 9 列内领。
+# 纹样与调色板行各自随机，8 种纹样 × 8 套配色。法线/属性沿用原版素绸，花纹为印绘平涂质感。
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_01"	# 红地 S 形卷云
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_01_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_02"	# 青地小涡云
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_02_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_03"	# 橙地逗点云
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_03_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_04"	# 紫地回纹
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_04_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_05"	# 灰蓝地黄白涡云
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_05_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_06"	# 浅绿地水滴叶纹
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_06_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_07"	# 墨地红灰大云气
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_07_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+pattern_textures = {
+	name = "hd_zhiju_yunqi_08"	# 米白地金色卷云
+	colormask	= "gfx/portraits/accessory_variations/textures/patterns/hd_zhiju/hd_zhiju_yunqi_08_masks.dds"
+	normal		= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_normal.dds"
+	properties	= "gfx/portraits/accessory_variations/textures/patterns/western/western_silk_plain_01_properties.dds"
+}
+
+# 花纹单元 0.25（约 37 厘米一个四方连续单元）
+pattern_layout = {
+	name = "hd_zhiju_yunqi_layout"
+	scale 		= { min = 0.25	max = 0.25 }
+	rotation 	= { min = 0	max = 0 }
+	offset 		= { x = { min = 0	max = 1 }    y = { min = 0	max = 1 } }
+}
+
+variation = {
+	name = "hd_zhiju_yunqi"
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_01" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_02" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_03" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_04" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_05" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_06" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_07" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	pattern = {
+		weight = 1
+		r = { textures = "hd_zhiju_yunqi_08" layout = "hd_zhiju_yunqi_layout" }
+		g = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		b = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+		a = { textures = "western_silk_plain_01" layout = "plain_fabric_layout" }
+	}
+	color_palette = { weight = 1 texture = "gfx/portraits/accessory_variations/hd_eastern_han/hd_zhiju_yunqi_palette.dds" }
+}
