@@ -9148,13 +9148,13 @@ xi_yin = {#郗愔
 # 来源1 history\characters\dong_jin_shiliuguo_buyi.txt:1193
 
 # 来源1 history\characters\dong_jin_shiliuguo_buyi.txt:1207
-songzi_chen_guang = {
-	dynasty_house = hd_s2_songzi_chen # 来源2明确同族，来源1与主均无家族字段时补充。#陈广 平昌太守 # 陈广｜松滋陈氏
+songzi_chen_guang = { #陈广，平昌太守
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
 	name = "Guang_5E7F"
 	trait = historical_character
+	father = songzi_chen_005
 	culture = han
 	rite = zhengyi
-	#birth and death dates unknown
 	315.1.1 = { birth = yes }
 	372.1.1 = { death = yes }
 }

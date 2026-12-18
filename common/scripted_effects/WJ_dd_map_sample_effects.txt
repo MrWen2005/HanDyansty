@@ -1,0 +1,56 @@
+﻿# 都督区地图小样。Scope：看界面的玩家；须先有 wj_dd_ui_cores（打开都督区页签时建立）。
+WJ_dd_map_sample_start_effect = {
+ if = {
+  limit = { NOT = { exists = situation:wj_dd_map_sample } }
+  start_situation = { type = wj_dd_map_sample start_phase = wj_dd_map_shown }
+ }
+ WJ_dd_map_sample_fill_effect = yes
+}
+# 先清空各槽再重填，撤区、易手之后不留旧色。超过 12 个都督区的部分不上色。
+WJ_dd_map_sample_fill_effect = {
+ save_scope_as = wj_dd_map_viewer
+ situation:wj_dd_map_sample = {
+  every_situation_sub_region = {
+   save_scope_as = wj_dd_map_region
+   every_situation_sub_region_county = { add_to_list = wj_dd_map_old_counties }
+   every_in_list = {
+    list = wj_dd_map_old_counties
+    save_scope_as = wj_dd_map_county
+    scope:wj_dd_map_region = { remove_dejure_title_from_sub_region = scope:wj_dd_map_county }
+   }
+   every_in_list = { list = wj_dd_map_old_counties remove_from_list = wj_dd_map_old_counties }
+  }
+ }
+ set_variable = { name = wj_dd_map_next value = 0 }
+ every_in_list = {
+  variable = wj_dd_ui_cores
+  scope:wj_dd_map_viewer = { change_variable = { name = wj_dd_map_next add = 1 } }
+  set_variable = { name = wj_dd_map_slot value = scope:wj_dd_map_viewer.var:wj_dd_map_next }
+ }
+ remove_variable = wj_dd_map_next
+ WJ_dd_map_sample_slot_effect = { N = 1 }
+ WJ_dd_map_sample_slot_effect = { N = 2 }
+ WJ_dd_map_sample_slot_effect = { N = 3 }
+ WJ_dd_map_sample_slot_effect = { N = 4 }
+ WJ_dd_map_sample_slot_effect = { N = 5 }
+ WJ_dd_map_sample_slot_effect = { N = 6 }
+ WJ_dd_map_sample_slot_effect = { N = 7 }
+ WJ_dd_map_sample_slot_effect = { N = 8 }
+ WJ_dd_map_sample_slot_effect = { N = 9 }
+ WJ_dd_map_sample_slot_effect = { N = 10 }
+ WJ_dd_map_sample_slot_effect = { N = 11 }
+ WJ_dd_map_sample_slot_effect = { N = 12 }
+ every_in_list = { variable = wj_dd_ui_cores remove_variable = wj_dd_map_slot }
+}
+WJ_dd_map_sample_slot_effect = {
+ every_in_list = {
+  variable = wj_dd_ui_cores
+  limit = { has_variable = wj_dd_map_slot var:wj_dd_map_slot = $N$ }
+  every_in_list = {
+   variable = wj_dd_members
+   limit = { exists = holder holder.primary_title = this }
+   holder = { save_scope_as = wj_dd_map_holder }
+   situation:wj_dd_map_sample.situation_sub_region:wj_dd_slot_$N$ = { add_character_realm_to_sub_region = scope:wj_dd_map_holder }
+  }
+ }
+}

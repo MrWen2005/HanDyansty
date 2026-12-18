@@ -5698,6 +5698,7 @@ fufeng_ma_liao={#马廖字敬平
 	culture = "hd_han_state"
 	rite="jingxue"
 	father="ma_yuan"
+	mother = shujun_lin_002 #蔺夫人
 	26.7.1={
 		birth=yes
 	}
@@ -5707,7 +5708,7 @@ fufeng_ma_liao={#马廖字敬平
 }
 #及窦宪诛，光坐与厚善，复免就封。后宪奴诬光与宪逆，自杀，家属归本郡。
 ma_fang={#马防字江平 黄门侍郎(69)中郎将(75)城门校尉（76）行车骑将军事（77）光禄勋（80）
-	name="防" #防
+	name="Fang_9632" #防
 	trait = historical_character
 	trait = education_martial_3 # 原版 han_fufeng_ma_3
 	trait = greedy # 原版 han_fufeng_ma_3
@@ -5715,6 +5716,7 @@ ma_fang={#马防字江平 黄门侍郎(69)中郎将(75)城门校尉（76）行�
 	trait = arrogant # 原版 han_fufeng_ma_3
 	dynasty_house="fufeng_ma" #扶风马氏
 	father="ma_yuan"
+	mother = shujun_lin_002 #蔺夫人
 	culture = "hd_han_state"
 	rite="jingxue"
 	diplomacy="4"
@@ -5769,6 +5771,7 @@ fufeng_ma_guang={#马光
 	culture = "hd_han_state"
 	rite="jingxue"
 	father="ma_yuan"
+	mother = shujun_lin_002 #蔺夫人
 	32.7.1={
 		birth=yes
 	}
@@ -5802,11 +5805,12 @@ fufeng_ma_keqing={#马客卿
 	culture = "hd_han_state"
 	rite="jingxue"
 	father="ma_yuan"
+	mother = shujun_lin_002 #蔺夫人
 	35.7.1={
 		birth=yes
 	}
 	49.7.1={
-		death=yes 
+		death=yes
 	}
 }
 fufeng_ma_mingde={#明德皇后
@@ -5816,6 +5820,7 @@ fufeng_ma_mingde={#明德皇后
 	culture = "hd_han_state"
 	rite="jingxue"
 	father="ma_yuan"
+	mother = shujun_lin_002 #蔺夫人
 	#spouse = 刘庄
 	female = yes
 	40.7.1={
@@ -5831,13 +5836,14 @@ fufeng_ma_jiang={#马姜 《马姜墓记》
 	culture = "hd_han_state"
 	rite="jingxue"
 	father="ma_yuan"
+	mother = shujun_lin_002 #蔺夫人
 	#spouse = 贾武仲
 	female = yes
 	34.7.1={
 		birth=yes
 	}
 	106.8.20={
-		death=yes 
+		death=yes
 	}
 }
 fufeng_ma_yu_1={#马豫
@@ -15455,5 +15461,1040 @@ xingyang_yang_008 = {#杨经，字卿武
 	}
 	299.6.24={
 		death=yes
+	}
+}
+
+fufeng_dou_043 = { #窦?，虚构补名；窦广国祖父
+	name="Kuan_5BBD"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	culture = hd_han_state
+	rite = jingxue
+	-290.1.1 = { birth = yes }
+	-220.1.1 = { death = yes }
+}
+
+fufeng_dou_044 = { #窦?，虚构补名；安成侯，窦广国父
+	name="Bo_535A"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_043
+	culture = hd_han_state
+	rite = jingxue
+	-260.1.1 = { birth = yes }
+	-180.1.1 = { death = yes }
+}
+
+fufeng_dou_045 = { #窦建，字长君，窦广国兄，南皮侯
+	name="Jian_5EFA"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_044
+	culture = hd_han_state
+	rite = jingxue
+	-245.1.1 = { birth = yes }
+	-170.1.1 = { death = yes }
+}
+
+fufeng_dou_046 = { #窦彭祖，窦建子，南皮侯
+	name="Pengzu_5F6D_7956"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_045
+	culture = hd_han_state
+	rite = jingxue
+	-210.1.1 = { birth = yes }
+	-135.1.1 = { death = yes }
+}
+
+fufeng_dou_047 = { #窦良，窦彭祖子，南皮侯
+	name="Liang_826F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_046
+	culture = hd_han_state
+	rite = jingxue
+	-180.1.1 = { birth = yes }
+	-125.1.1 = { death = yes }
+}
+
+fufeng_dou_048 = { #窦桑林，窦良子，南皮侯
+	name="Sanglin_6851_6797"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_047
+	culture = hd_han_state
+	rite = jingxue
+	-150.1.1 = { birth = yes }
+	-112.1.1 = { death = yes }
+}
+
+fufeng_dou_049 = { #窦猗房，窦广国姊，孝文皇后；汉景帝刘启母
+	name="Yifang_7317_623F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_044
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	-220.1.1 = { birth = yes }
+	-135.1.1 = {
+		give_nickname = shihao_xiaowenhuanghou
+		death = yes
+	}
+}
+
+fufeng_dou_050 = { #窦完，窦广国子，章武恭侯
+	name="Wan_5B8C"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_001
+	culture = hd_han_state
+	rite = jingxue
+	-205.1.1 = { birth = yes }
+	-150.1.1 = { death = yes }
+}
+
+fufeng_dou_051 = { #窦常坐，窦完子，章武侯
+	name="Changzuo_5E38_5750"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_050
+	culture = hd_han_state
+	rite = jingxue
+	-175.1.1 = { birth = yes }
+	-120.1.1 = { death = yes }
+}
+
+fufeng_dou_052 = { #窦?，虚构补名；窦广国叔父
+	name="Hui_5FBD"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_043
+	culture = hd_han_state
+	rite = jingxue
+	-255.1.1 = { birth = yes }
+	-180.1.1 = { death = yes }
+}
+
+fufeng_dou_053 = { #窦?，虚构补名；窦婴父
+	name="Yao_66DC"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_052
+	culture = hd_han_state
+	rite = jingxue
+	-225.1.1 = { birth = yes }
+	-155.1.1 = { death = yes }
+}
+
+fufeng_dou_054 = { #窦婴，字王孙，窦广国从兄子，魏其侯、丞相、大将军
+	name="Ying_5A74"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_053
+	culture = hd_han_state
+	rite = jingxue
+	-200.1.1 = { birth = yes }
+	-131.1.1 = { death = yes }
+}
+
+fufeng_dou_055 = { #窦?，虚构补名；窦和兄弟，护羌校尉父
+	name="Heng_6052"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_005
+	culture = hd_han_state
+	rite = jingxue
+	-85.1.1 = { birth = yes }
+	-20.1.1 = { death = yes }
+}
+
+fufeng_dou_056 = { #窦?，虚构补名；窦融父窦泰之兄，窦林从兄父
+	name="Shun_987A"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_006
+	culture = hd_han_state
+	rite = jingxue
+	## 人物包原值 -45.1.1，按亲属年代推定为 -49.1.1。
+	-49.1.1 = { birth = yes }
+	20.1.1 = { death = yes }
+}
+
+fufeng_dou_001 = { #窦广国，字少君，章武景侯
+	name="Guangguo_5E7F_56FD"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_044
+	culture = hd_han_state
+	rite = jingxue
+	-230.1.1 = { birth = yes }
+	-160.1.1 = { death = yes }
+}
+
+fufeng_dou_002 = { #窦?，虚构补名
+	name="Yu_88D5"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_001
+	culture = hd_han_state
+	rite = jingxue
+	-205.1.1 = { birth = yes }
+	-140.1.1 = { death = yes }
+}
+
+fufeng_dou_003 = { #窦?，虚构补名
+	name="An_5B89"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_002
+	culture = hd_han_state
+	rite = jingxue
+	-175.1.1 = { birth = yes }
+	-110.1.1 = { death = yes }
+}
+
+fufeng_dou_004 = { #窦?，虚构补名；张掖太守
+	name="Chang_660C"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_003
+	culture = hd_han_state
+	rite = jingxue
+	-145.1.1 = { birth = yes }
+	-80.1.1 = { death = yes }
+}
+
+fufeng_dou_005 = { #窦?，虚构补名
+	name="Xin_4FE1"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_004
+	culture = hd_han_state
+	rite = jingxue
+	-115.1.1 = { birth = yes }
+	-50.1.1 = { death = yes }
+}
+
+fufeng_dou_006 = { #窦?，虚构补名
+	name="He_548C"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_005
+	culture = hd_han_state
+	rite = jingxue
+	-85.1.1 = { birth = yes }
+	-20.1.1 = { death = yes }
+}
+
+fufeng_dou_007 = { #窦?，虚构补名；窦融、窦友、窦氏父
+	name="Tai_6CF0"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_006
+	culture = hd_han_state
+	rite = jingxue
+	-40.1.1 = { birth = yes }
+	25.1.1 = { death = yes }
+}
+
+fufeng_dou_008 = { #窦?，虚构补名；窦融兄
+	name="Yu_7389"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_007
+	culture = hd_han_state
+	rite = jingxue
+	-20.1.1 = { birth = yes }
+	45.1.1 = { death = yes }
+}
+
+fufeng_dou_009 = { #窦?，虚构补名；窦融从祖父，护羌校尉
+	name="Yi_4E49"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_055
+	culture = hd_han_state
+	rite = jingxue
+	-65.1.1 = { birth = yes }
+	5.1.1 = { death = yes }
+}
+
+fufeng_dou_010 = { #窦?，虚构补名；窦融从兄，窦林父
+	name="Kai_607A"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_056
+	culture = hd_han_state
+	rite = jingxue
+	-35.1.1 = { birth = yes }
+	30.1.1 = { death = yes }
+}
+
+fufeng_dou_011 = { #窦林，护羌校尉，窦融从兄子
+	name="Lin_6797"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_010
+	culture = hd_han_state
+	rite = jingxue
+	3.1.1 = { birth = yes }
+	75.1.1 = { death = yes }
+}
+
+fufeng_dou_012 = { #窦?，虚构补名；窦士父
+	name="Qing_5E86"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_006
+	culture = hd_han_state
+	rite = jingxue
+	-25.1.1 = { birth = yes }
+	40.1.1 = { death = yes }
+}
+
+fufeng_dou_013 = { #窦士，太中大夫，窦融从弟
+	name="Shi_58EB"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_012
+	culture = hd_han_state
+	rite = jingxue
+	10.1.1 = { birth = yes }
+	80.1.1 = { death = yes }
+}
+
+fufeng_dou_014 = { #窦?，虚构补名；武威太守父
+	name="De_5FB7"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_006
+	culture = hd_han_state
+	rite = jingxue
+	-20.1.1 = { birth = yes }
+	45.1.1 = { death = yes }
+}
+
+fufeng_dou_015 = { #窦?，虚构补名；武威太守
+	name="Ming_660E"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_014
+	culture = hd_han_state
+	rite = jingxue
+	15.1.1 = { birth = yes }
+	85.1.1 = { death = yes }
+}
+
+fufeng_dou_016 = { #窦穆，窦融长子；妻刘氏，内黄公主
+	name="Mu_7A46"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = hd_22_dou_rong
+	#spouse = 刘氏 内黄公主
+	culture = hd_han_state
+	rite = jingxue
+	5.1.1 = { birth = yes }
+	70.1.1 = { death = yes }
+}
+
+fufeng_dou_017 = { #窦宣，窦穆子
+	name="Xuan_5BA3"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_016
+	culture = hd_han_state
+	rite = jingxue
+	34.1.1 = { birth = yes }
+	70.1.1 = { death = yes }
+}
+
+fufeng_dou_018 = { #窦霸，城门校尉
+	name="Ba_9738"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_016
+	culture = hd_han_state
+	rite = jingxue
+	37.1.1 = { birth = yes }
+	85.1.1 = { death = yes }
+}
+
+fufeng_dou_019 = { #窦褒，将作大匠
+	name="Bao_8912"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_016
+	culture = hd_han_state
+	rite = jingxue
+	40.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+
+fufeng_dou_020 = { #窦嘉，窦穆子，安丰侯、少府
+	name="Jia_5609"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_016
+	culture = hd_han_state
+	rite = jingxue
+	43.1.1 = { birth = yes }
+	105.1.1 = { death = yes }
+}
+
+fufeng_dou_021 = { #窦氏，窦穆女，刘盱妻
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_016
+	#spouse = 刘盱 六安侯
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	50.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+
+fufeng_dou_022 = { #窦友，窦融弟，显亲侯、城门校尉
+	name="You_53CB"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_007
+	culture = hd_han_state
+	rite = jingxue
+	-10.1.1 = { birth = yes }
+	65.1.1 = { death = yes }
+}
+
+fufeng_dou_023 = { #窦氏，窦融女弟，王邑小妻
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_007
+	#spouse = 王邑 新朝大司空
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	-5.1.1 = { birth = yes }
+	60.1.1 = { death = yes }
+}
+
+fufeng_dou_024 = { #窦固，字孟孙，显亲文侯、光禄勋、卫尉
+	name="Gu_56FA"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_022
+	culture = hd_han_state
+	rite = jingxue
+	20.1.1 = { birth = yes }
+	44.1.1 = { add_spouse = peifengyi_liu_021 } ## 刘中礼，按窦彪生年前一年推定婚期
+	88.1.1 = { death = yes }
+}
+
+fufeng_dou_025 = { #窦彪，窦固子，射声校尉
+	name="Biao_5F6A"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_024
+	mother = peifengyi_liu_021 #刘中礼，涅阳公主
+	culture = hd_han_state
+	rite = jingxue
+	45.1.1 = { birth = yes }
+	70.1.1 = { death = yes }
+}
+
+fufeng_dou_026 = { #窦氏，窦勋女，汉章帝贵人
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = hd_89_dou_xun
+	mother = tanxian_liu_001 #沘阳公主
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	62.1.1 = { birth = yes }
+	92.1.1 = { death = yes }
+}
+
+fufeng_dou_027 = { #窦氏，窦宪女
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = hd_89_dou_xian
+	#spouse = 郭举
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	75.1.1 = { birth = yes }
+	110.1.1 = { death = yes }
+}
+
+fufeng_dou_028 = { #窦万全，窦嘉子，安丰侯
+	name="Wanquan_4E07_5168"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_020
+	culture = hd_han_state
+	rite = jingxue
+	70.1.1 = { birth = yes }
+	115.1.1 = { death = yes }
+}
+
+fufeng_dou_029 = { #窦会宗，窦万全子，安丰侯
+	name="Huizong_4F1A_5B97"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_028
+	culture = hd_han_state
+	rite = jingxue
+	96.1.1 = { birth = yes }
+	130.1.1 = { death = yes }
+}
+
+fufeng_dou_030 = { #窦章，字伯向，大鸿胪
+	name="Zhang_7AE0"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_028
+	culture = hd_han_state
+	rite = jingxue
+	85.1.1 = { birth = yes }
+	150.1.1 = { death = yes }
+}
+
+fufeng_dou_031 = { #窦氏，窦章女，汉顺帝贵人
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_030
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	112.1.1 = { birth = yes }
+	145.1.1 = { death = yes }
+}
+
+fufeng_dou_032 = { #窦唐，窦章子，虎贲中郎将
+	name="Tang_5510"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_030
+	culture = hd_han_state
+	rite = jingxue
+	115.1.1 = { birth = yes }
+	155.1.1 = { death = yes }
+}
+
+fufeng_dou_033 = { #窦奉字伯向，窦嘉子，定襄太守
+	name="Feng_5949"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_020
+	culture = hd_han_state
+	rite = jingxue
+	75.1.1 = { birth = yes }
+	125.1.1 = { death = yes }
+}
+
+fufeng_dou_034 = { #窦?，虚构补名；窦武兄
+	name="Jun_4FCA"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_033
+	culture = hd_han_state
+	rite = jingxue
+	100.1.1 = { birth = yes }
+	150.1.1 = { death = yes }
+}
+
+fufeng_dou_036 = { #窦绍，窦武兄子，鄳侯、步兵校尉
+	name="Shao_7ECD"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_034
+	culture = hd_han_state
+	rite = jingxue
+	122.1.1 = { birth = yes }
+	168.9.7 = {
+		death = { death_reason = death_execution }
+	}
+}
+
+fufeng_dou_037 = { #窦靖，西乡侯、侍中、监羽林左骑
+	name="Jing_9756"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_034
+	culture = hd_han_state
+	rite = jingxue
+	126.1.1 = { birth = yes }
+	168.9.7 = {
+		death = { death_reason = death_execution }
+	}
+}
+
+fufeng_dou_039 = { #窦机，渭阳侯、侍中，窦武子
+	name="Ji_673A"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = hd_ff_dou_wu
+	culture = hd_han_state
+	rite = jingxue
+	140.1.1 = { birth = yes }
+	168.9.7 = {
+		death = { death_reason = death_execution }
+	}
+}
+
+fufeng_dou_041 = { #窦辅，窦武孙，荆州牧从事
+	name="Fu_8F85"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_039
+	culture = hd_han_state
+	rite = jingxue
+	167.1.1 = { birth = yes }
+	210.1.1 = { death = yes }
+}
+
+fufeng_dou_042 = { #窦琼英，窦武妹
+	name="Qiongying_743C_82F1"
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_033
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	120.1.1 = { birth = yes }
+	160.1.1 = { death = yes }
+}
+
+fufeng_song_001 = { #宋义，楚国令尹
+	name="Yi_4E49"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	culture = han
+	rite = jingxue
+	-260.1.1 = { birth = yes }
+	-208.1.1 = { death = yes }
+}
+
+fufeng_song_002 = { #宋襄，宋义子
+	name="Xiang_8944"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_001
+	culture = han
+	rite = jingxue
+	-235.1.1 = { birth = yes }
+	-207.1.1 = { death = yes }
+}
+
+fufeng_song_003 = { #宋?，虚构补名；宋昌父
+	name="Qi_542F"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_001
+	culture = han
+	rite = jingxue
+	-226.1.1 = { birth = yes }
+	-180.1.1 = { death = yes }
+}
+
+fufeng_song_004 = { #宋昌，壮武侯、卫将军
+	name="Chang_660C"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_003
+	culture = han
+	rite = jingxue
+	-202.1.1 = { birth = yes }
+	-140.1.1 = { death = yes }
+}
+
+fufeng_song_005 = { #宋?，虚构补名
+	name="Zhao_662D"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_004
+	culture = han
+	rite = jingxue
+	-170.1.1 = { birth = yes }
+	-111.1.1 = { death = yes }
+}
+
+fufeng_song_006 = { #宋?，虚构补名
+	name="You_4F51"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_005
+	culture = han
+	rite = jingxue
+	-140.1.1 = { birth = yes }
+	-75.1.1 = { death = yes }
+}
+
+fufeng_song_007 = { #宋?，虚构补名
+	name="Xuan_5BA3"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_006
+	culture = han
+	rite = jingxue
+	-110.1.1 = { birth = yes }
+	-48.1.1 = { death = yes }
+}
+
+fufeng_song_008 = { #宋?，虚构补名
+	name="Kang_5EB7"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_007
+	culture = han
+	rite = jingxue
+	-80.1.1 = { birth = yes }
+	-15.1.1 = { death = yes }
+}
+
+fufeng_song_009 = { #宋宁，虚构补名
+	name="Ning_5B81"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_008
+	culture = han
+	rite = jingxue
+	-55.1.1 = { birth = yes }
+	10.1.1 = { death = yes }
+}
+
+fufeng_song_010 = { #宋氏，宋杨姑，蔺氏妻
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_009
+	culture = han
+	rite = jingxue
+	female = yes
+	-30.1.1 = { birth = yes }
+	-10.1.1 = { add_spouse = shujun_lin_001 }
+	33.1.1 = { death = yes }
+}
+
+fufeng_song_020 = { #宋?，虚构补名；宋酆父
+	name="Yao_66DC"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = guangping_song_015
+	culture = han
+	rite = jingxue
+	95.1.1 = { birth = yes }
+	150.1.1 = { death = yes }
+}
+
+fufeng_song_023 = { #宋奇，瀼强侯；妻曹氏，曹操从妹
+	name="Qi_5947"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = song_feng
+	#spouse = 曹氏 曹操从妹
+	culture = han
+	rite = jingxue
+	145.1.1 = { birth = yes }
+	178.1.1 = {
+		death = { death_reason = death_execution }
+	}
+}
+
+fufeng_song_024 = { #宋氏，渤海王妃
+	name="Shi_6C0F"
+	trait = historical_character
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = guangping_song_015
+	#spouse = peifengyi_liu_054 #刘悝 渤海王
+	culture = han
+	rite = jingxue
+	female = yes
+	## 人物包原值 135.1.1，按亲属年代推定为 117.1.1。
+	117.1.1 = { birth = yes }
+	150.1.1 = { add_spouse = peifengyi_liu_054 }
+	172.1.1 = { death = yes }
+}
+
+fufeng_ban_001 = { #班壹
+	name="Yi_58F9"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 6
+	martial = 5
+	stewardship = 8
+	intrigue = 7
+	learning = 6
+	prowess = 5
+	health = 5.5
+	-220.1.1 = { birth = yes }
+	-150.1.1 = { death = yes }
+}
+
+fufeng_ban_002 = { #班孺，班壹子，任侠
+	name="Ru_5B7A"
+	trait = historical_character
+	trait = brave
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_001
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	health = 5.5
+	-190.1.1 = { birth = yes }
+	-125.1.1 = { death = yes }
+}
+
+fufeng_ban_003 = { #班长，班孺子，上谷守
+	name="Chang_957F"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_002
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	-160.1.1 = { birth = yes }
+	-100.1.1 = { death = yes }
+}
+
+fufeng_ban_004 = { #班回，班长子，长子令
+	name="Hui_56DE"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_003
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	-125.1.1 = { birth = yes }
+	-65.1.1 = { death = yes }
+}
+
+fufeng_ban_005 = { #班况，班回子，越骑都尉；妻金氏，匈奴金敞女
+	name="Kuang_51B5"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_004
+	#spouse = 金氏 匈奴金敞女
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 8
+	martial = 7
+	stewardship = 8
+	intrigue = 7
+	learning = 7
+	prowess = 7
+	health = 5.5
+	-80.1.1 = { birth = yes }
+	-20.1.1 = { death = yes }
+}
+
+fufeng_ban_006 = { #班伯，班况子，侍中、光禄大夫
+	name="Bo_4F2F"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_005
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 8
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 7
+	prowess = 5
+	health = 5.5
+	-55.1.1 = { birth = yes }
+	-5.1.1 = { death = yes }
+}
+
+fufeng_ban_007 = { #班斿，班况子，谏大夫、右曹中郎将
+	name="You_65BF"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_005
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 8
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 7
+	prowess = 5
+	health = 5.5
+	-53.1.1 = { birth = yes }
+	-10.1.1 = { death = yes }
+}
+
+fufeng_ban_008 = { #班嗣，班斿子
+	name="Si_55E3"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_007
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 7
+	martial = 5
+	stewardship = 6
+	intrigue = 6
+	learning = 8
+	prowess = 5
+	health = 5.5
+	-28.1.1 = { birth = yes }
+	25.1.1 = { death = yes }
+}
+
+fufeng_ban_009 = { #班稚，班况子，西河属国都尉、广平相
+	name="Zhi_7A1A"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_005
+	#spouse = 京兆金氏，祖伦，父敞
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 8
+	intrigue = 7
+	learning = 7
+	prowess = 6
+	health = 5.5
+	-50.1.1 = { birth = yes }
+	20.1.1 = { death = yes }
+}
+
+fufeng_ban_010 = { #班氏，班况女，汉成帝婕妤
+	name="Shi_6C0F"
+	trait = historical_character
+	trait = beauty_good_3
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_005
+	culture = hd_han_state
+	rite = jingxue
+	female = yes
+	diplomacy = 8
+	martial = 4
+	stewardship = 7
+	intrigue = 6
+	learning = 7
+	prowess = 4
+	health = 5.5
+	-53.1.1 = { birth = yes }
+	-5.1.1 = { death = yes }
+}
+
+fufeng_ban_011 = { #班彪，字叔皮，班稚子，望都长
+	name="Biao_5F6A"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_009
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 8
+	martial = 6
+	stewardship = 8
+	intrigue = 7
+	learning = 9
+	prowess = 6
+	health = 5.5
+	3.1.1 = { birth = yes }
+	54.1.1 = { death = yes }
+}
+
+fufeng_ban_012 = { #班雄，班超长子，定远侯、屯骑校尉、京兆尹
+	name="Xiong_96C4"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = hd_89_ban_chao
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 8
+	martial = 10
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 10
+	health = 5.5
+	57.1.1 = { birth = yes }
+	120.1.1 = { death = yes }
+}
+
+fufeng_ban_013 = { #班?，虚构补名；班超次子
+	name="Lang_6717"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = hd_89_ban_chao
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 7
+	martial = 8
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	health = 5.5
+	65.1.1 = { birth = yes }
+	130.1.1 = { death = yes }
+}
+
+fufeng_ban_014 = { #班勇，字宜僚，班超子，西域长史
+	name="Yong_52C7"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = hd_89_ban_chao
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 8
+	martial = 10
+	stewardship = 7
+	intrigue = 7
+	learning = 7
+	prowess = 9
+	health = 5.5
+	72.1.1 = { birth = yes }
+	130.1.1 = { death = yes }
+}
+
+fufeng_ban_015 = { #班始，班雄子，定远侯
+	name="Shi_59CB"
+	trait = historical_character
+	dynasty_house = hd_89_fufeng_ban #扶风平陵班氏
+	father = fufeng_ban_012
+	#spouse = peifengyi_liu_yincheng #刘坚得 阴城公主
+	culture = hd_han_state
+	rite = jingxue
+	diplomacy = 6
+	martial = 8
+	stewardship = 5
+	intrigue = 6
+	learning = 5
+	prowess = 8
+	health = 5.5
+	94.1.1 = { birth = yes }
+	116.1.1 = { add_spouse = peifengyi_liu_yincheng } ## 人物包原值 115.1.1，顺延至阴城公主满十六岁
+	130.1.1 = {
+		death = { death_reason = death_execution }
 	}
 }

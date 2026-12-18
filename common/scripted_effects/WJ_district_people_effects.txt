@@ -71,6 +71,7 @@ WJ_dd_refresh_district_people_effect = {
   scope:wj_dd_people_head.primary_title = { add_to_variable_list = { name = wj_dd_ui_defenders target = prev } }
  }
  every_in_list = { list = wj_dd_warring_people remove_from_list = wj_dd_warring_people }
+ primary_title = { WJ_dd_refresh_sums_effect = yes }
 }
 
 # Viewer scope; execution-local lists/scopes, no persistent eligibility cache.
@@ -88,5 +89,6 @@ WJ_dd_refresh_visible_people_from_snapshot_effect = {
   limit = { exists = holder holder = { WJ_dd_head_trigger = yes } }
   holder = { WJ_dd_refresh_district_people_effect = yes }
  }
+ WJ_dd_refresh_viewer_sums_effect = yes
  every_in_list = { list = wj_dd_people_candidates remove_from_list = wj_dd_people_candidates }
 }

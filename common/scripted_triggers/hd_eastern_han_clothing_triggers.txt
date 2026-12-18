@@ -338,6 +338,37 @@ hd_early_era_helmet_trigger = {
 	portrait_wear_no_headgear_trigger = no
 }
 
+hd_mhc_early_helmet_trigger = {
+	hd_early_era_helmet_trigger = yes
+	hd_early_era_chinese_trigger = yes
+	OR = {
+		hd_early_era_armor_base_trigger = yes
+		hd_early_era_female_armor_base_trigger = yes
+	}
+}
+
+# 651 年起沿用早期战甲的身份分档，单独判断年代，701 年后继续生效。
+hd_mhc_armor_trigger = {
+	hd_mhc_adult_chinese_trigger = yes
+	is_male = yes
+	current_date >= 651.1.1
+	hd_early_era_special_outfit_trigger = no
+	hd_early_era_wear_armor_trigger = yes
+}
+hd_mhc_burenjia_trigger = {
+	hd_mhc_armor_trigger = yes
+	hd_early_era_hero_armor_rank_trigger = no
+	hd_early_era_mid_armor_rank_trigger = yes
+}
+hd_mhc_yunshi_trigger = {
+	hd_mhc_armor_trigger = yes
+	has_tgp_dlc_trigger = yes
+	OR = {
+		hd_early_era_hero_armor_rank_trigger = yes
+		hd_early_era_high_armor_rank_trigger = yes
+	}
+}
+
 hd_early_era_daily_headgear_trigger = {
 	portrait_wear_no_headgear_trigger = no
 	NOR = {

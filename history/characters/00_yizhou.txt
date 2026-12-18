@@ -1095,7 +1095,7 @@ zhang_ren={
 zhang_jian_3={
 	name="uuii_book_zhang_jian_3_name" #简
 	trait = historical_character
-	dynasty_house="house_111010024041013"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
 	father="zhang_li"
 	culture="yizhou"
 	rite="jingxue"
@@ -1106,8 +1106,8 @@ zhang_jian_3={
 	learning="6"
 	prowess="9"
 	health=5.5
-	
-	 
+
+
 	165.7.1={
 		birth=yes
 	}
@@ -1120,8 +1120,8 @@ zhang_jian_3={
 zhang_yi_4={
 	name="uuii_book_zhang_yi_4_name" #翼
 	trait = historical_character
-	dynasty_house="house_111010024041013"
-	father="zhang_jian_3"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
+	father="qianwei_zhang_002"
 	culture="yizhou"
 	rite="jingxue"
 	diplomacy="14"
@@ -1131,16 +1131,16 @@ zhang_yi_4={
 	learning="7"
 	prowess="15"
 	health=5.5
-	
+
 	trait=education_intrigue_3
-	 
+
 	trait=brave
 	trait=honest
 	trait=wrathful
-	188.7.1={
+	196.1.1={
 		birth=yes
 	}
-	264.7.1={
+	264.1.1={
 		death=yes
 	}
 }
@@ -1178,7 +1178,7 @@ gan_ning={
 zhang_gang={
 	name="uuii_book_zhang_gang_name" #纲
 	trait = historical_character
-	dynasty_house="house_111010024041013"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
 	culture="yizhou"
 	rite="jingxue"
 	diplomacy="6"
@@ -1188,8 +1188,8 @@ zhang_gang={
 	learning="7"
 	prowess="6"
 	health=5.5
-	
-	 
+
+
 	98.1.1={
 		birth=yes
 	}
@@ -1203,7 +1203,7 @@ zhang_gang={
 zhang_li={
 	name="uuii_book_zhang_li_name" #礼
 	trait = historical_character
-	dynasty_house="house_111010024041013"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
 	father="zhang_gang"
 	culture="yizhou"
 	rite="jingxue"
@@ -1214,8 +1214,8 @@ zhang_li={
 	learning="7"
 	prowess="7"
 	health=5.5
-	
-	 
+
+
 	138.7.1={
 		birth=yes
 	}
@@ -1403,4 +1403,188 @@ guanghan_li_002 = {#李邈，字汉南
 		## killer = 刘禅 # 源资料缺失，保留原值且不激活；来源2 history\characters\huayangzhuxing.txt:2990
 		 }#后主怒，下狱诛之
 	}
+}
+
+shujun_lin_001 = { #蔺某，蔺夫人父
+	name="Shu_6504" #随机
+	trait = historical_character
+	dynasty_house = shujun_lin #蜀郡蔺氏
+	#spouse = fufeng_song_010
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	health = 5.5
+	-33.1.1 = { birth = yes }
+	35.1.1 = { death = yes }
+}
+
+shujun_lin_002 = { #蔺夫人，蔺某与宋杨姑之女，马援妻，明德马皇后母
+	name="Furen_592B_4EBA"
+	trait = historical_character
+	dynasty_house = shujun_lin #蜀郡蔺氏
+	father = shujun_lin_001
+	mother = fufeng_song_010
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 7
+	martial = 4
+	stewardship = 7
+	intrigue = 6
+	learning = 7
+	prowess = 4
+	health = 5.5
+	-10.1.1 = { birth = yes }
+	6.1.1 = { add_spouse = ma_yuan }
+	## 人物包原值 35.1.1，改用本次人物包修订日期。
+	45.1.1 = { death = yes }
+}
+
+qianwei_zhang_001 = { #张某
+	name = "Yi_7FCA"
+	dynasty_house = house_qianwei_zhang #犍为武阳张氏
+	culture = yizhou
+	rite = jingxue
+	father = hanguo_zhang_018
+	trait = historical_character
+	146.1.1 = { birth = yes }
+	190.1.1 = { death = yes }
+}
+
+qianwei_zhang_002 = { #张某
+	name = "Cheng_6F84"
+	dynasty_house = house_qianwei_zhang #犍为武阳张氏
+	culture = yizhou
+	rite = jingxue
+	father = qianwei_zhang_001
+	trait = historical_character
+	170.1.1 = { birth = yes }
+	207.1.1 = { death = yes }
+}
+
+baxi_ma_001={#马修
+	name="Xiu_4FEE"
+	trait = historical_character
+	dynasty_house = baxi_ma #巴西阆中马氏
+	father = ma_zhong_2
+	culture = yizhou
+	rite = jingxue
+	206.1.1={ birth=yes }
+	258.1.1={ death=yes }
+}
+
+baxi_ma_002={#马恢
+	name="Hui_6062"
+	trait = historical_character
+	dynasty_house = baxi_ma #巴西阆中马氏
+	father = ma_zhong_2
+	culture = yizhou
+	rite = jingxue
+	220.1.1={ birth=yes }
+	278.1.1={ death=yes }
+}
+
+baxi_ma_003={#马义 建宁太守
+	name="Yi_4E49"
+	trait = historical_character
+	dynasty_house = baxi_ma #巴西阆中马氏
+	father = baxi_ma_002
+	culture = yizhou
+	rite = jingxue
+	250.1.1={ birth=yes }
+	306.1.1={ death=yes }
+}
+
+shujun_liu_001={#柳傕
+	name="Jue_5095"
+	trait = historical_character
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = liu_fen
+	culture = yizhou
+	rite = jingxue
+	157.1.1={ birth=yes }
+	## 人物包原值 190.1.1，按亲属年代推定为 199.1.1。
+	199.1.1={ death=yes }
+}
+
+shujun_liu_004={#柳纯，字伟叔 巴郡、宜都、建平太守，西夷、长水校尉，巴东监军
+	name="Chun_7EAF"
+	trait = historical_character
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = liu_shen
+	culture = yizhou
+	rite = jingxue
+	267.1.1={ birth=yes }
+	325.5.22={ death=yes }#夏四月...巴东监军柳纯为敦所害
+}
+
+shujun_liu_002={#柳琮，字伯骞 阳夏太守
+	name="Cong_742E"
+	trait = historical_character
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = liu_fen
+	culture = yizhou
+	rite = jingxue
+	161.1.1={ birth=yes }
+	210.1.1={ death=yes }
+}
+
+shujun_liu_003={#柳逑
+	name="Qiu_9011"
+	trait = historical_character
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = shujun_liu_002
+	culture = yizhou
+	rite = jingxue
+	190.1.1={ birth=yes }
+	223.1.1={ death=yes }
+}
+
+shujun_liu_005={#柳充 连道令
+	name="Chong_5145"
+	trait = historical_character
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = liu_yin_2
+	culture = yizhou
+	rite = jingxue
+	233.1.1={ birth=yes }
+	290.1.1={ death=yes }
+}
+
+shujun_liu_006={#柳初
+	name="Chu_521D"
+	trait = historical_character
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = liu_yin_2
+	culture = yizhou
+	rite = jingxue
+	240.1.1={ birth=yes }
+	271.1.1={ death=yes }
+}
+
+baxi_nanchong_zhang_001={#张瑛 蜀汉西乡侯
+	name="Ying_745B"
+	trait = historical_character
+	dynasty_house = baxi_nanchong_zhang #巴西南充张氏
+	father = zhang_yi_10
+	culture = yizhou
+	rite = jingxue
+	216.1.1={ birth=yes }
+	260.1.1={ death=yes }
+}
+
+baxi_nanchong_zhang_002={#张护雄 蜀汉关内侯
+	name="Huxiong_62A4_96C4"
+	trait = historical_character
+	dynasty_house = baxi_nanchong_zhang #巴西南充张氏
+	father = zhang_yi_10
+	culture = yizhou
+	rite = jingxue
+	219.1.1={ birth=yes }
+	286.1.1={ death=yes }
 }

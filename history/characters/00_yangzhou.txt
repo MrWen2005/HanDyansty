@@ -7134,10 +7134,10 @@ sun_ce_nu_lu={
 
 #吴郡朱氏
 ##### 【朱厉】
-zhu_li={
-	name="uuii_book_zhu_li_name" #厉
+zhu_li={#朱厉
+	name="Li_5389" #厉
 	trait = historical_character
-	dynasty_house="wujun_zhu"
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
 	culture="yangzhou"
 	rite="jingxue"
 	diplomacy="9"
@@ -7147,8 +7147,8 @@ zhu_li={
 	learning="5"
 	prowess="6"
 	health=5.5
-	
-	 
+
+
 	132.7.1={
 		birth=yes
 	}
@@ -7158,10 +7158,10 @@ zhu_li={
 }
 
 ##### 【朱干】
-zhu_gan={
-	name="uuii_book_zhu_gan_name" #干
+zhu_gan={#朱干
+	name="Gan_5E72" #干
 	trait = historical_character
-	dynasty_house="wujun_zhu"
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
 	father="zhu_li"
 	culture="yangzhou"
 	rite="jingxue"
@@ -7172,8 +7172,6 @@ zhu_gan={
 	learning="8"
 	prowess="5"
 	health=5.5
-	
-	 
 	152.7.1={
 		birth=yes
 	}
@@ -7183,10 +7181,10 @@ zhu_gan={
 }
 
 ##### 【朱回】
-zhu_hui={
-	name="uuii_book_zhu_hui_name" #回
+zhu_hui={#朱回
+	name="Hui_56DE" #回
 	trait = historical_character
-	dynasty_house="wujun_zhu"
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
 	father="zhu_li"
 	culture="yangzhou"
 	rite="jingxue"
@@ -7197,8 +7195,6 @@ zhu_hui={
 	learning="7"
 	prowess="5"
 	health=5.5
-	
-	 
 	168.7.1={
 		birth=yes
 	}
@@ -7208,7 +7204,12 @@ zhu_hui={
 }
 
 ##### 【朱桓】
-zhu_huan={
+zhu_huan={#朱桓，字休穆，前将军、领青州牧、假节
+	name="Huan_6853" #桓
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father="zhu_gan"
+	culture="yangzhou"
+	rite="jingxue"
 	health = 5.5
 	diplomacy = 11
 	martial = 22
@@ -7223,24 +7224,19 @@ zhu_huan={
 	trait = generous
 	trait = unyielding_defender
 	trait = historical_character
-	name="uuii_book_zhu_huan_name" #桓
-	dynasty_house="wujun_zhu"
-	father="zhu_gan"
-	culture="yangzhou"
-	rite="jingxue"
-	177.7.1={
+	177.1.1={
 		birth=yes
 	}
-	238.7.1={
+	238.1.1={
 		death=yes
 	}
 }
 
 ##### 【朱据】
-zhu_ju={
+zhu_ju={#朱据，字子范，骠骑将军、丞相
 	name="uuii_book_zhu_ju_name" #据
 	trait = historical_character
-	dynasty_house="wujun_zhu"
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
 	father="zhu_hui"
 	culture="yangzhou"
 	rite="jingxue"
@@ -7251,16 +7247,16 @@ zhu_ju={
 	learning="7"
 	prowess="11"
 	health=5.5
-	
+
 	trait=education_stewardship_4
-	 
+
 	trait=diligent
 	trait=honest
 	trait=just
-	190.7.1={
+	194.1.1={
 		birth=yes
 	}
-	246.7.1={
+	250.1.1={
 		death=yes
 	}
 }
@@ -7498,4 +7494,248 @@ yangxian_xu_009 ={#许世
 	100.1.1={
 		death=yes
 	}
+}
+
+wuxian_zhu_001 = { #朱宣，骠骑将军
+	name = "Xuan_5BA3"
+	trait = historical_character
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father = zhu_xiong
+	culture = yangzhou
+	rite = jingxue
+	240.1.1 = { birth = yes }
+	289.1.1 = { death = yes }
+}
+
+wuxian_zhu_002 = { #朱氏，景皇后
+	name = "Shi_6C0F"
+	trait = historical_character
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father = zhu_ju
+	mother = 1407915
+	#spouse = 孙休
+	female = yes
+	culture = yangzhou
+	rite = jingxue
+	232.1.1 = { birth = yes }
+	265.1.1 = { death = yes }
+}
+
+kuaiji_ding_001={#丁弥，字钦远 晋梁州刺史
+	name="Mi_5F25"
+	trait = historical_character
+	dynasty_house = kuaiji_ding #会稽山阴丁氏
+	father = ding_mi_2
+	culture = yangzhou
+	rite = jingxue
+	230.1.1={ birth=yes }
+	297.1.1={ death=yes }
+}
+
+kuaiji_ding_002={#丁潭，字世康 晋光禄大夫
+	name="Tan_6F6D"
+	trait = historical_character
+	dynasty_house = kuaiji_ding #会稽山阴丁氏
+	father = kuaiji_ding_001
+	culture = yangzhou
+	rite = jingxue
+	267.1.1={ birth=yes }
+	346.1.1={ death=yes }
+}
+
+kuaiji_ding_003={#丁话 晋散骑侍郎（生卒年未载，暂估）
+	name="Hua_8BDD"
+	trait = historical_character
+	dynasty_house = kuaiji_ding #会稽山阴丁氏
+	father = kuaiji_ding_002
+	culture = yangzhou
+	rite = jingxue
+	300.1.1={ birth=yes }
+	355.1.1={ death=yes }
+}
+
+shanyin_zhongli_001 = { #钟离康，图中佚名，随机拟名
+	name = "Kang_5EB7"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = zhong_li_yi
+	culture = yangzhou
+	rite = jingxue
+	40.1.1 = { birth = yes }
+	90.1.1 = { death = yes }
+}
+
+shanyin_zhongli_002 = { #钟离泰，图中佚名，随机拟名
+	name = "Tai_6CF0"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = shanyin_zhongli_001
+	culture = yangzhou
+	rite = jingxue
+	70.1.1 = { birth = yes }
+	117.1.1 = { death = yes }
+}
+
+shanyin_zhongli_003 = { #钟离敏，图中佚名，随机拟名
+	name = "Min_654F"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = shanyin_zhongli_002
+	culture = yangzhou
+	rite = jingxue
+	100.1.1 = { birth = yes }
+	144.1.1 = { death = yes }
+}
+
+shanyin_zhongli_004 = { #钟离昭，图中佚名，随机拟名
+	name = "Zhao_662D"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = shanyin_zhongli_003
+	culture = yangzhou
+	rite = jingxue
+	130.1.1 = { birth = yes }
+	189.1.1 = { death = yes }
+}
+
+shanyin_zhongli_005 = { #钟离祎
+	name = "Yi_794E"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = zhong_li_mu
+	culture = yangzhou
+	rite = jingxue
+	236.1.1 = { birth = yes }
+	290.1.1 = { death = yes }
+}
+
+shanyin_zhongli_006 = { #钟离盛
+	name = "Sheng_76DB"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = zhong_li_mu
+	culture = yangzhou
+	rite = jingxue
+	240.1.1 = { birth = yes }
+	286.1.1 = { death = yes }
+}
+
+shanyin_zhongli_007 = { #钟离徇，晋军平吴时领水军督
+	name = "Xun_5F87"
+	trait = historical_character
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = zhong_li_mu
+	culture = yangzhou
+	rite = jingxue
+	244.1.1 = { birth = yes }
+	280.1.1 = { death = { death_reason = death_battle } }
+}
+
+songzi_chen_001 = { #陈修，解烦督
+	name = "Xiu_4FEE"
+	trait = historical_character
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = chen_wu
+	culture = yangzhou
+	rite = jingxue
+	197.1.1 = { birth = yes }
+	229.1.1 = { death = yes }
+}
+
+songzi_chen_002 = { #陈永
+	name = "Yong_6C38"
+	trait = historical_character
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = songzi_chen_001
+	culture = yangzhou
+	rite = jingxue
+	224.1.1 = { birth = yes }
+	270.1.1 = { death = yes }
+}
+
+songzi_chen_003 = { #陈敖
+	name = "Ao_6556" #随机
+	trait = historical_character
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = songzi_chen_001
+	culture = yangzhou
+	rite = jingxue
+	222.1.1 = { birth = yes }
+	253.1.1 = { death = yes }
+}
+
+songzi_chen_004 = { #陈某
+	name = "Yu_88D5" #随机
+	trait = historical_character
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = songzi_chen_002
+	culture = yangzhou
+	rite = jingxue
+	254.1.1 = { birth = yes }
+	304.1.1 = { death = yes }
+}
+
+songzi_chen_005 = { #陈某
+	name = "Hui_6656" #随机
+	trait = historical_character
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = songzi_chen_004
+	culture = yangzhou
+	rite = jingxue
+	284.1.1 = { birth = yes }
+	334.1.1 = { death = yes }
+}
+
+xiong_qiao = { #熊翘
+	dynasty_house = yuzhang_xiong #豫章南昌熊氏
+	name = "Qiao_7FD8"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	225.1.1 = { birth = yes }
+	306.1.1 = { death = yes }
+}
+
+xiong_an = { #熊安，熊翘子，熊远、熊缙父；随机补名
+	dynasty_house = yuzhang_xiong #豫章南昌熊氏
+	name = "An_5B89"
+	trait = historical_character
+	father = xiong_qiao
+	culture = han
+	rite = jingxue
+	250.1.1 = { birth = yes }
+	318.1.1 = { death = yes }
+}
+
+xiong_yuan = { #熊远，字孝文，晋太常卿、加散骑常侍
+	dynasty_house = yuzhang_xiong #豫章南昌熊氏
+	name = "Yuan_8FDC"
+	trait = historical_character
+	father = xiong_an
+	culture = han
+	rite = jingxue
+	276.1.1 = { birth = yes }
+	322.1.1 = { death = yes }
+}
+
+xiong_jin = { #熊缙，鄱阳太守，熊远弟
+	dynasty_house = yuzhang_xiong #豫章南昌熊氏
+	name = "Jin_7F19"
+	trait = historical_character
+	father = xiong_an
+	culture = han
+	rite = jingxue
+	282.1.1 = { birth = yes }
+	332.1.1 = { death = yes }
+}
+
+xiong_ming_hu = { #熊鸣鹄，武昌太守，熊缙子
+	dynasty_house = yuzhang_xiong #豫章南昌熊氏
+	name = "Minghu_9E23_9E44"
+	trait = historical_character
+	father = xiong_jin
+	culture = han
+	rite = jingxue
+	310.1.1 = { birth = yes }
+	375.1.1 = { death = yes }
 }

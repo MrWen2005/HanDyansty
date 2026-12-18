@@ -230,14 +230,14 @@ du_yu={
 }
 
 ##### 【马忠】
-ma_zhong_2={
-	name="uuii_book_ma_zhong_2_name" #忠
+ma_zhong_2={#马忠 镇南大将军
+	name="Zhong_5FE0" #忠
 	trait = historical_character
 	trait = brave
 	trait = generous
 	trait = calm
-	dynasty_house="uuii_book_house_609fbf481dca"
-	culture="han"
+	dynasty_house = baxi_ma #巴西阆中马氏
+	culture = yizhou
 	rite="shamanism"
 	diplomacy="1"
 	martial="2"
@@ -246,14 +246,8 @@ ma_zhong_2={
 	learning="5"
 	prowess="2"
 	health=5.5
-	
-	 
-	210.7.1={
-		birth=yes
-	}
-	275.7.1={
-		death=yes
-	}
+	185.1.1={ birth=yes }
+	249.1.1={ death=yes }
 }
 
 ##### 【孙盛】
@@ -1388,11 +1382,12 @@ wen_li={
 
 
 ##### 【蒋斌】
-jiang_bin={
-	name="uuii_book_jiang_bin_name" #斌
+jiang_bin={#蒋斌，蒋琬之子
+	name="Bin_658C" #斌
 	trait = historical_character
-	dynasty_house="uuii_book_house_bfb16a820995"
-	culture="han"
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
+	father="jiang_wan"
+	culture = jingzhou
 	rite="jingxue"
 	diplomacy="15"
 	martial="5"
@@ -1401,20 +1396,20 @@ jiang_bin={
 	learning="6"
 	prowess="5"
 	health=5.5
-	
+
 	trait=education_martial_2
-	 
+
 	trait=honest
 	trait=generous
 	trait=humble
-	216.7.1={
-		birth=yes
-	}
 	253.3.1 = { employer = jiang_wei }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
 	253.3.2 = { employer = 0 }	# 253 开局入廷只到该开局，次日撤销
 	263.9.20 = { employer = jiang_wei }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
-	264.3.3={
-		death=yes
+	207.1.1={
+		birth=yes
+	}
+	264.1.1={
+		death = { death_reason = death_battle } #随会至成都，为乱兵所杀
 	}
 }
 

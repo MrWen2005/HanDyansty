@@ -1,0 +1,60 @@
+﻿hd_sanjian_liangrendao_to_court = {
+	in_type = spear
+	in_visuals = hd_sanjian_liangrendao
+	out_type = pedestal
+	out_visuals = hd_sanjian_liangrendao_court
+	template = hd_legendary_weapon_template
+	disallowed_modifiers = {
+		prowess
+		martial
+		knight_effectiveness_mult
+	}
+	replacement_modifiers = {
+		illustrious = { hd_qinglong_yanyuedao_court_modifier }
+	}
+}
+
+hd_sanjian_liangrendao_to_weapon = {
+	in_type = pedestal
+	in_visuals = hd_sanjian_liangrendao_court
+	out_type = spear
+	out_visuals = hd_sanjian_liangrendao
+	template = hd_legendary_weapon_template
+	disallowed_modifiers = {
+		court_grandeur_baseline_add
+		monthly_dynasty_prestige
+	}
+	replacement_modifiers = {
+		illustrious = { hd_sanjian_liangrendao_weapon_modifier }
+	}
+}
+
+hd_jingubang_to_court = {
+	in_type = spear
+	in_visuals = hd_jingubang
+	out_type = pedestal
+	out_visuals = hd_jingubang_court
+	template = hd_legendary_weapon_template
+	disallowed_modifiers = {
+		prowess
+		enemy_hard_casualty_modifier
+	}
+	replacement_modifiers = {
+		illustrious = { hd_qinglong_yanyuedao_court_modifier }
+	}
+}
+
+hd_jingubang_to_weapon = {
+	in_type = pedestal
+	in_visuals = hd_jingubang_court
+	out_type = spear
+	out_visuals = hd_jingubang
+	template = hd_legendary_weapon_template
+	disallowed_modifiers = {
+		court_grandeur_baseline_add
+		monthly_dynasty_prestige
+	}
+	replacement_modifiers = {
+		illustrious = { hd_jingubang_weapon_modifier }
+	}
+}

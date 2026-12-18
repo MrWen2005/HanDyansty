@@ -1,0 +1,239 @@
+pdxmesh = {
+    name = "mhc_qj_qin_01_mesh"
+    file = "f_clothes_qj_shenyi.mesh"
+    meshsettings = {
+        name = "f_clothes_qj_shenyiShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_01_diffuse.dds"
+        texture_normal = "f_clothes_qj_shenyi_normal.dds"
+        texture_specular = "f_clothes_qj_shenyi_properties.dds"
+        shader = "portrait_attachment_pattern"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+    meshsettings = {
+        name = "mhc_qj_hongshengShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_01_cord_diffuse.dds"
+        texture_normal = "mhc_qj_hongsheng_normal.dds"
+        texture_specular = "mhc_qj_hongsheng_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+
+entity = {
+    name = "mhc_qj_qin_01_entity"
+    pdxmesh = "mhc_qj_qin_01_mesh"
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/f_clothes/quju_shenyi/f_clothes_qj_shenyi_masks.dds"
+                variation = "mhc_qj_woven_cloth"
+            }
+        }
+    }
+}
+
+pdxmesh = {
+    name = "mhc_qj_qin_02_mesh"
+    file = "f_clothes_qj_shenyi.mesh"
+    meshsettings = {
+        name = "f_clothes_qj_shenyiShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_02_diffuse.dds"
+        texture_normal = "f_clothes_qj_shenyi_normal.dds"
+        texture_specular = "f_clothes_qj_shenyi_properties.dds"
+        shader = "portrait_attachment_pattern"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+    meshsettings = {
+        name = "mhc_qj_hongshengShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_02_cord_diffuse.dds"
+        texture_normal = "mhc_qj_hongsheng_normal.dds"
+        texture_specular = "mhc_qj_hongsheng_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+
+entity = {
+    name = "mhc_qj_qin_02_entity"
+    pdxmesh = "mhc_qj_qin_02_mesh"
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/f_clothes/quju_shenyi/f_clothes_qj_shenyi_masks.dds"
+                variation = "mhc_qj_woven_cloth"
+            }
+        }
+    }
+}
+
+pdxmesh = {
+    name = "mhc_qj_qin_03_mesh"
+    file = "f_clothes_qj_shenyi.mesh"
+    meshsettings = {
+        name = "f_clothes_qj_shenyiShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_03_diffuse.dds"
+        texture_normal = "f_clothes_qj_shenyi_normal.dds"
+        texture_specular = "f_clothes_qj_shenyi_properties.dds"
+        shader = "portrait_attachment_pattern"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+    meshsettings = {
+        name = "mhc_qj_hongshengShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_03_cord_diffuse.dds"
+        texture_normal = "mhc_qj_hongsheng_normal.dds"
+        texture_specular = "mhc_qj_hongsheng_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+
+entity = {
+    name = "mhc_qj_qin_03_entity"
+    pdxmesh = "mhc_qj_qin_03_mesh"
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/f_clothes/quju_shenyi/f_clothes_qj_shenyi_masks.dds"
+                variation = "mhc_qj_woven_cloth"
+            }
+        }
+    }
+}
+
+pdxmesh = {
+    name = "mhc_qj_qin_04_mesh"
+    file = "f_clothes_qj_shenyi.mesh"
+    meshsettings = {
+        name = "f_clothes_qj_shenyiShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_04_diffuse.dds"
+        texture_normal = "f_clothes_qj_shenyi_normal.dds"
+        texture_specular = "f_clothes_qj_shenyi_properties.dds"
+        shader = "portrait_attachment_pattern"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+    meshsettings = {
+        name = "mhc_qj_hongshengShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_04_cord_diffuse.dds"
+        texture_normal = "mhc_qj_hongsheng_normal.dds"
+        texture_specular = "mhc_qj_hongsheng_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+
+entity = {
+    name = "mhc_qj_qin_04_entity"
+    pdxmesh = "mhc_qj_qin_04_mesh"
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/f_clothes/quju_shenyi/f_clothes_qj_shenyi_masks.dds"
+                variation = "mhc_qj_woven_cloth"
+            }
+        }
+    }
+}
+
+pdxmesh = {
+    name = "mhc_qj_qin_05_mesh"
+    file = "f_clothes_qj_shenyi.mesh"
+    meshsettings = {
+        name = "f_clothes_qj_shenyiShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_05_diffuse.dds"
+        texture_normal = "f_clothes_qj_shenyi_normal.dds"
+        texture_specular = "f_clothes_qj_shenyi_properties.dds"
+        shader = "portrait_attachment_pattern"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+    meshsettings = {
+        name = "mhc_qj_hongshengShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_05_cord_diffuse.dds"
+        texture_normal = "mhc_qj_hongsheng_normal.dds"
+        texture_specular = "mhc_qj_hongsheng_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+
+entity = {
+    name = "mhc_qj_qin_05_entity"
+    pdxmesh = "mhc_qj_qin_05_mesh"
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/f_clothes/quju_shenyi/f_clothes_qj_shenyi_masks.dds"
+                variation = "mhc_qj_woven_cloth"
+            }
+        }
+    }
+}
+
+pdxmesh = {
+    name = "mhc_qj_qin_06_mesh"
+    file = "f_clothes_qj_shenyi.mesh"
+    meshsettings = {
+        name = "f_clothes_qj_shenyiShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_06_diffuse.dds"
+        texture_normal = "f_clothes_qj_shenyi_normal.dds"
+        texture_specular = "f_clothes_qj_shenyi_properties.dds"
+        shader = "portrait_attachment_pattern"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+    meshsettings = {
+        name = "mhc_qj_hongshengShape"
+        index = 0
+        texture_diffuse = "mhc_qj_qin_06_cord_diffuse.dds"
+        texture_normal = "mhc_qj_hongsheng_normal.dds"
+        texture_specular = "mhc_qj_hongsheng_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+
+entity = {
+    name = "mhc_qj_qin_06_entity"
+    pdxmesh = "mhc_qj_qin_06_mesh"
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/f_clothes/quju_shenyi/f_clothes_qj_shenyi_masks.dds"
+                variation = "mhc_qj_woven_cloth"
+            }
+        }
+    }
+}

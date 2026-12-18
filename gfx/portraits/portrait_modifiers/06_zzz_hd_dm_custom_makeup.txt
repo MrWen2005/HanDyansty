@@ -1,5 +1,4 @@
-﻿# 2026-12-16 更多华夏服饰：新增面妆的理发店分类。原版 special_makeup 组（06_makeup，含花钿妆、日本引眉妆、无化妆）不覆盖、自动妆容照旧；
-# 这里另立 customization 组，只放原版没有的三项和一个「不额外化妆」空项（选了别的再撤销用）。priority 7 晚于原版与本 mod 的自动妆容组。
+﻿# 华夏面妆手选组，优先于原版和日常面妆。新增十七款供各文化成年女性选择。
 hd_dm_custom_makeup = {
 	usage = customization
 	interface_position = 16
@@ -20,6 +19,159 @@ hd_dm_custom_makeup = {
 	japanese_makeup_all = {
 		dna_modifiers = {
 			morph = { mode = add gene = gene_makeup template = japanese_01 range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_weijin_yuanshan = { # 魏晋妆·远山黛眉（额黄）
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_weijin_yuanshan value = 0.72 }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_fenshao = { # 唐代妆·分梢眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_fenshao range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_daoyun = { # 唐代妆·倒晕眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_daoyun range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_xiaoshan = { # 唐代妆·小山重叠眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_xiaoshan range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_douqi = { # 唐代妆·斗泣眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_douqi range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_chujian = { # 唐代妆·出茧眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_chujian range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_chuizhu = { # 唐代妆·垂珠眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_chuizhu range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_echi = { # 唐代妆·蛾翅眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_echi range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_emei = { # 唐代妆·蛾眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_emei range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_yizi = { # 唐代妆·一字眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_yizi range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_yueleng = { # 唐代妆·月棱眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_yueleng range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_taihe_xianzhuang = { # 唐代妆·太和险妆
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_taihe_xianzhuang value = 0.96 }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_zhenyuan_tizhuang = { # 唐代妆·贞元啼妆
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_zhenyuan_tizhuang range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_tang_hanyan = { # 唐代妆·涵烟眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_tang_hanyan range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_song_xiaoshan = { # 宋代妆·小山眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_song_xiaoshan range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_song_yuanyang = { # 宋代妆·鸳鸯眉
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_song_yuanyang range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_gufeng_01 = { # 古风妆造 1
+		is_valid_custom = { is_female = yes is_adult = yes }
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = mhc_gufeng_01 range = { 0.4 0.7 } }
 			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
 			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
 		}

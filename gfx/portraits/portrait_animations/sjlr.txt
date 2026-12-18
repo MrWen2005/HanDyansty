@@ -1,0 +1,63 @@
+﻿sjlr_throne_room_two_handed_passive_1 = {
+	default = {
+		default = { head = "throneRoom_twoHandedPassive1_entry" torso = "throneRoom_twoHandedPassive1_entry" }
+		throneRoom_two_handed_passive_1_basic = {
+			animation = { head = "throneRoom_twoHandedPassive1_entry" torso = "throneRoom_twoHandedPassive1_entry" }
+			portrait_modifier_pack = sjlr_left_pack
+		}
+	}
+
+}
+
+sjlr_grand_marshal = {
+	barbershop = yes
+	default = {
+		default = { head = "marshal_asia" torso = "marshal_asia" }
+
+		grand_marshal_war = {
+			animation = { head = "twoHandedAggressive1_entry" torso = "twoHandedAggressive1_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_at_war = yes
+				}
+			}
+			portrait_modifier_pack = sjlr_right_pack
+		}
+
+		grand_marshal_task = {
+			animation = { head = "celebrateTwoHanded1_entry" torso = "celebrateTwoHanded1_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					is_performing_council_task = task_train_commanders_grand_marshal
+				}
+			}
+			portrait_modifier_pack = sjlr_right_pack
+		}
+
+		grand_marshal_asia = {
+			animation = { head = "marshal_asia" torso = "marshal_asia" }
+			weight = {
+				base = 0
+				modifier = {
+					add = 100
+					OR = { asian_variants = yes AND = { is_at_war = no NOT = { is_performing_council_task = task_train_commanders_grand_marshal } } }
+				}
+			}
+			portrait_modifier_pack = sjlr_left_pack
+		}
+	}
+}
+
+sjlr_relaxed_spear = {
+	default = {
+		default = { head = "idle_spear" torso = "idle_spear" }
+		idle_spear = {
+			animation = { head = "idle_spear" torso = "idle_spear" }
+			portrait_modifier_pack = sjlr_right_pack
+		}
+	}
+}

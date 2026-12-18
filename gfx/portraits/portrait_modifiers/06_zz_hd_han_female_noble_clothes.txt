@@ -1,7 +1,7 @@
 ﻿# 2026-12-16 汉家贵族成年女性日常新女装池（更多华夏服饰，已获作者授权）。
 # 人群：hd_han_female_noble_pool_trigger（汉传承、贵族、成年、701 年前、非特殊服装/盔甲/宗教人员、需 TGP）。
 #   500 年前贵族不再穿直裾素袍（06_zz_hd_han_female_zhiju 改为只给平民），500—700 年也用本池；平民 500 年后照旧。
-# 权重（基础合计 100）：朱缘玄袍 12、金缘绛袍 12、朱领素袍 12、素罗单衣 10、玄罗朱绦 10、朱云金绦曲裾 12、矩领衣 8、
+# 权重（基础合计 100）：朱缘玄袍 12、金缘绛袍 12、朱领素袍 12、素罗单衣 10、玄罗朱绦 10、八款曲裾各 1.5、矩领衣 8、
 #   楚服青玉珠袍 5、龙凤虎纹绣罗单衣 5、珠袍六色合计 6（同一条目随机取色）、齐腰襦裙 4、齐腰襦裙·轻纱 4；
 #   220 年起两款齐腰各 +8；420 年起加齐胸襦裙 16；618 年起加女史服 12。
 # 齐腰两款(1.00)、齐胸(0.80)、女史服(0.80)沿用来源理发店条目的胸型修正 gene_bs_bust。
@@ -51,7 +51,70 @@ hd_han_female_noble_clothes = {
 		dna_modifiers = {
 			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_09 accessory = female_clothes_dmcq_chinese_09 type = female }
 		}
-		weight = { base = 0 modifier = { add = 12 hd_han_female_noble_pool_trigger = yes } }
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju = { # 曲裾深衣
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju_1 = { # 曲裾深衣·松青云雷
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_1 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju_2 = { # 曲裾深衣·胭脂凤鸟
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_2 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju_3 = { # 曲裾深衣·月白波曲
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_3 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju_4 = { # 曲裾深衣·杏黄菱纹锦
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_4 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju_5 = { # 曲裾深衣·靛蓝兽面
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_5 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
+	}
+	hd_han_female_noble_quju_6 = { # 曲裾深衣·藕荷蟠螭
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_6 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 modifier = { add = 1.5 hd_han_female_noble_pool_trigger = yes } }
 	}
 	hd_han_female_noble_fangling = {
 		dna_modifiers = {

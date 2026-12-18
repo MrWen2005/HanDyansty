@@ -256,10 +256,10 @@ wu_fen={
 }
 
 ##### 【陈武】
-chen_wu={
-	name="uuii_book_chen_wu_name" #武
+chen_wu = { #陈武，字子烈；建安二十年从击合肥
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	name="Wu_6B66" #武
 	trait = historical_character
-	dynasty_house="house_111010010011013"
 	culture="yangzhou"
 	rite="jingxue"
 	diplomacy="12"
@@ -269,18 +269,18 @@ chen_wu={
 	learning="4"
 	prowess="17"
 	health=5.5
-	
+
 	trait=education_stewardship_3
-	 
+
 	disallow_random_traits = yes
 	trait=diligent
 	trait=wrathful
 	trait=sadistic
-	176.7.1={
+	174.1.1={
 		birth=yes
 	}
-	215.7.1={
-		death=yes
+	215.1.1={
+		death = { death_reason = death_battle }
 	}
 }
 
@@ -1028,10 +1028,11 @@ liu_xun={
 
 
 ##### 【钟离绪】
-zhong_li_xu={
-	name="uuii_book_zhong_li_xu_name" #绪
+zhong_li_xu = { #钟离绪，楼船都尉
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = shanyin_zhongli_004
+	name="Xu_7EEA" #绪
 	trait = historical_character
-	dynasty_house="house_111010882001013"
 	culture="yangzhou"
 	rite="jingxue"
 	diplomacy="7"
@@ -1041,21 +1042,21 @@ zhong_li_xu={
 	learning="6"
 	prowess="6"
 	health=5.5
-	
-	165.7.1={
+
+	168.1.1={
 		birth=yes
 	}
-	213.7.1={
+	216.1.1={
 		death=yes
 	}
 }
 
 ##### 【钟离骃】
-zhong_li_yin={
-	name="uuii_book_zhong_li_yin_name" #骃
+zhong_li_yin = { #钟离骃，上计吏
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = zhong_li_xu
+	name="Yin_9A83" #骃
 	trait = historical_character
-	dynasty_house="house_111010882001013"
-	father="zhong_li_xu"
 	culture="yangzhou"
 	rite="jingxue"
 	diplomacy="5"
@@ -1065,21 +1066,21 @@ zhong_li_yin={
 	learning="5"
 	prowess="9"
 	health=5.5
-	
-	185.7.1={
+
+	201.1.1={
 		birth=yes
 	}
-	239.7.1={
+	246.1.1={
 		death=yes
 	}
 }
 
 ##### 【钟离牧】
-zhong_li_mu={
-	name="uuii_book_zhong_li_mu_name" #牧
+zhong_li_mu = { #钟离牧，吴中书令，字子干
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	father = zhong_li_xu
+	name="Mu_7267" #牧
 	trait = historical_character
-	dynasty_house="house_111010882001013"
-	father="zhong_li_xu"
 	culture="yangzhou"
 	rite="jingxue"
 	diplomacy="14"
@@ -1089,16 +1090,16 @@ zhong_li_mu={
 	learning="7"
 	prowess="14"
 	health=5.5
-	
+
 	trait=education_martial_4
-	 
+
 	trait=wrathful
 	trait=gregarious
 	trait=greedy
-	214.7.1={
+	210.1.1={
 		birth=yes
 	}
-	269.7.1={
+	267.1.1={
 		death=yes
 	}
 }

@@ -1,0 +1,91 @@
+﻿# ============================================================
+# 汉家特质获得条件：智迟 / 飞将 / 毒士 / 执法者 / 战略大师
+# 计数变量由 hd_trait_gain_on_actions.txt 维护
+# ============================================================
+
+hd_tg_var_at_least_trigger = {
+	has_variable = $VAR$
+	var:$VAR$ >= $VALUE$
+}
+
+# 智迟：谋略出身、多疑且耐心，谋深而发迟
+hd_tg_zhichi_trigger = {
+	is_alive = yes
+	NOT = { has_trait = hd_zhichi }
+	NOT = { has_trait = hd_dushi }
+	age >= 25
+	age <= 60
+	intrigue >= 14
+	OR = {
+		has_trait = education_intrigue_3
+		has_trait = education_intrigue_4
+		has_trait = education_intrigue_5
+	}
+	has_trait = paranoid
+	has_trait = patient
+}
+
+# 毒士：阴谋大成、心狠手辣、身负两桩以上谋杀秘密；智迟者谋略门槛降低
+hd_tg_dushi_trigger = {
+	is_alive = yes
+	NOT = { has_trait = hd_dushi }
+	age >= 30
+	OR = {
+		intrigue >= 22
+		AND = {
+			has_trait = hd_zhichi
+			intrigue >= 20
+		}
+	}
+	has_trait = schemer
+	OR = {
+		has_trait = deceitful
+		has_trait = callous
+	}
+	any_secret = {
+		count >= 2
+		secret_type = secret_murder
+	}
+}
+
+# 飞将：勇冠三军，屡次全歼敌军且以寡击众
+hd_tg_feijiang_trigger = {
+	is_alive = yes
+	NOT = { has_trait = hd_feijiang }
+	age <= 50
+	prowess >= 18
+	martial >= 12
+	has_trait = brave
+	hd_tg_var_at_least_trigger = { VAR = hd_tg_battle_wins VALUE = 10 }
+	hd_tg_var_at_least_trigger = { VAR = hd_tg_wipe_wins VALUE = 3 }
+	hd_tg_var_at_least_trigger = { VAR = hd_tg_underdog_wins VALUE = 2 }
+}
+
+# 战略大师：顶级军事教育 + 统帅特质，身经百战且多次以寡胜众
+hd_tg_zhanlue_dashi_trigger = {
+	is_alive = yes
+	NOT = { has_trait = hd_zhanlue_dashi }
+	martial >= 20
+	OR = {
+		has_trait = education_martial_4
+		has_trait = education_martial_5
+	}
+	has_trait = strategist
+	hd_tg_var_at_least_trigger = { VAR = hd_tg_battle_wins VALUE = 15 }
+	hd_tg_var_at_least_trigger = { VAR = hd_tg_underdog_wins VALUE = 5 }
+}
+
+# 执法者：公正且善治者连续任大臣满 6 年，主君首府控制力达到基准
+hd_tg_zhifazhe_trigger = {
+	is_alive = yes
+	NOT = { has_trait = hd_zhifazhe }
+	is_councillor = yes
+	stewardship >= 18
+	has_trait = just
+	hd_tg_var_at_least_trigger = { VAR = hd_tg_zhifa_years VALUE = 6 }
+	liege ?= {
+		capital_county ?= {
+			county_control >= county_control_baseline
+		}
+	}
+}

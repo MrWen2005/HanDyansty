@@ -2198,10 +2198,10 @@ zheng_xing={
 }
 
 ##### 【钟离意】
-zhong_li_yi={
-	name="uuii_book_zhong_li_yi_name" #意
+zhong_li_yi = { #钟离意
+	dynasty_house = shanyin_zhongli #会稽山阴钟离氏
+	name="Yi_610F" #意
 	trait = historical_character
-	dynasty_house="uuii_book_house_b1d44d3eaaa6"
 	culture="han"
 	rite="jingxue"
 	diplomacy="5"
@@ -2210,13 +2210,11 @@ zhong_li_yi={
 	intrigue="8"
 	learning="7"
 	prowess="6"
-	health=5.5
-	
-	 
-	26.7.1={
+	health=5
+	10.1.1={
 		birth=yes
 	}
-	91.7.1={
+	74.1.1={
 		death=yes
 	}
 }
@@ -3187,26 +3185,25 @@ jia_lan={
 }
 
 ##### 【阴就】
-yin_jiu={
-	name="uuii_book_yin_jiu_name" #就
+yin_jiu = { #阴就，新阳侯、少府、特进
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Jiu_5C31"
 	trait = historical_character
-	dynasty_house="uuii_book_house_f223e34a9ae4"
-	culture="han"
-	rite="jingxue"
-	diplomacy="6"
-	martial="7"
-	stewardship="7"
-	intrigue="7"
-	learning="7"
-	prowess="6"
-	health=5.5
-	
-	 
-	42.7.1={
-		birth=yes
-	}
-	107.7.1={
-		death=yes
+	trait = education_intrigue_3
+	trait = arrogant
+	father = xinye_yin_004
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 8
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	health = 5.5
+	12.1.1 = { birth = yes }
+	59.1.1 = {
+		death = { death_reason = death_suicide }
 	}
 }
 
@@ -7135,10 +7132,11 @@ guo_ji={
 }
 
 ##### 【郭璜】
-guo_huang={
+guo_huang = { #郭璜，阳安侯、长乐少府
+	dynasty_house = zhending_guo #真定郭氏
 	name="uuii_book_guo_huang_name" #璜
 	trait = historical_character
-	dynasty_house="uuii_book_house_85046ae58704"
+	father = guo_kuang
 	culture="han"
 	rite="jingxue"
 	diplomacy="6"
@@ -7148,14 +7146,13 @@ guo_huang={
 	learning="5"
 	prowess="5"
 	health=5.5
-	
-	 
 	29.7.1={
 		birth=yes
 	}
+	55.1.1 = { add_spouse = peifengyi_liu_023 }
 	89.1.30 = { employer = liu_zhao }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
-	92.8.14={
-		death=yes
+	92.8.14 = {
+		death = { death_reason = death_execution killer = liu_zhao } #与窦氏同诛
 	}
 }
 
@@ -9526,10 +9523,11 @@ zheng_gong_ye={
 }
 
 ##### 【郭昌】
-guo_chang={
+guo_chang = { #郭昌，郡功曹、阳安思侯
+	dynasty_house = zhending_guo #真定郭氏
 	name="uuii_book_guo_chang_name" #昌
 	trait = historical_character
-	dynasty_house="uuii_book_house_1441026108de"
+	father = zhending_guo_001
 	culture="han"
 	rite="jingxue"
 	diplomacy="6"
@@ -9539,12 +9537,10 @@ guo_chang={
 	learning="7"
 	prowess="7"
 	health=5.5
-	
-	 
-	13.7.1={
+	-20.1.1={
 		birth=yes
 	}
-	78.7.1={
+	15.1.1={
 		death=yes
 	}
 }
@@ -9598,51 +9594,48 @@ yan_xian_3={
 }
 
 ##### 【阴兴】
-yin_xing={
-	name="uuii_book_yin_xing_name" #兴
+yin_xing = { #阴兴，字君陵，关内侯、侍中、卫尉
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Xing_5174"
 	trait = historical_character
-	dynasty_house="uuii_book_house_61138060d8bb"
-	culture="han"
-	rite="jingxue"
-	diplomacy="9"
-	martial="4"
-	stewardship="9"
-	intrigue="9"
-	learning="5"
-	prowess="4"
-	health=5.5
-	
-	 
-	9.7.1={
-		birth=yes
-	}
-	74.7.1={
-		death=yes
-	}
+	trait = education_diplomacy_4
+	trait = honest
+	trait = brave
+	father = xinye_yin_004
+	culture = han
+	rite = jingxue
+	diplomacy = 9
+	martial = 6
+	stewardship = 9
+	intrigue = 8
+	learning = 6
+	prowess = 7
+	health = 5.5
+	9.1.1 = { birth = yes }
+	47.1.1 = { death = yes }
 }
 
 ##### 【阴识】
-yin_shi={
-	name="uuii_book_yin_shi_name" #识
+yin_shi = { #阴识，字次伯，原鹿贞侯、执金吾、特进，光烈皇后前母兄
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shi_8BC6"
 	trait = historical_character
-	dynasty_house="uuii_book_house_8b8262eafc15"
-	culture="han"
-	rite="jingxue"
-	diplomacy="8"
-	martial="8"
-	stewardship="8"
-	intrigue="8"
-	learning="4"
-	prowess="4"
-	health=5.5
-	
-	 
-	29.7.1={
-		birth=yes
-	}
-	59.7.1={
-		death=yes
-	}
+	trait = education_martial_4
+	trait = brave
+	trait = honest
+	father = xinye_yin_004
+	culture = han
+	rite = jingxue
+	diplomacy = 8
+	martial = 9
+	stewardship = 8
+	intrigue = 6
+	learning = 5
+	prowess = 8
+	health = 5.5
+	## 人物包原值 -15.1.1，按亲属年代推定为 -11.1.1。
+	-11.1.1 = { birth = yes }
+	59.1.1 = { death = yes }
 }
 
 ##### 【陶敦】
@@ -11964,12 +11957,11 @@ yang_cen={
 
 
 ##### 【樊准】
-fan_zhun={
-	name="uuii_book_fan_zhun_name" #准
+#悉推财物二千余万与孤兄子，官至大鸿胪
+fan_zhun = { #樊准，字幼陵，光禄勋
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Zhun_51C6"
 	trait = historical_character
-	dynasty_house="uuii_book_house_7a9d568070a3"
-	culture="han"
-	rite="jingxue"
 	diplomacy="6"
 	martial="8"
 	stewardship="8"
@@ -11977,14 +11969,11 @@ fan_zhun={
 	learning="7"
 	prowess="6"
 	health=5.5
-	
-	 
-	110.7.1={
-		birth=yes
-	}
-	175.7.1={
-		death=yes
-	}
+	culture = han
+	rite = jingxue
+	father = huyang_fan_023
+	52.1.1 = { birth = yes }
+	111.1.1 = { death = yes }
 }
 
 ##### 【武勃】
@@ -13777,10 +13766,12 @@ guo_dan={
 }
 
 ##### 【郭主】
-guo_zhu={
-	name="uuii_book_guo_zhu_name" #主
+guo_zhu={#郭主
+	name="Zhu_4E3B" #主
 	trait = historical_character
-	dynasty_house="uuii_book_house_19325dc3bd3c"
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	father = zhendingwang_liu_pu
+	female = yes
 	culture="han"
 	rite="jingxue"
 	diplomacy="8"
@@ -13790,21 +13781,24 @@ guo_zhu={
 	learning="8"
 	prowess="8"
 	health=5.5
-	
-	 
-	1.7.1={
+
+
+	-15.1.1={
 		birth=yes
 	}
-	59.7.1={
+	1.1.1 = { add_spouse = guo_chang }
+	50.1.1={
 		death=yes
 	}
 }
 
 ##### 【郭举】
-guo_ju={
+guo_ju = { #郭举，侍中、射声校尉
+	dynasty_house = zhending_guo #真定郭氏
 	name="uuii_book_guo_ju_name" #举
 	trait = historical_character
-	dynasty_house="uuii_book_house_83a540c7387a"
+	father = guo_huang
+	mother = peifengyi_liu_023
 	culture="han"
 	rite="jingxue"
 	diplomacy="5"
@@ -13814,22 +13808,23 @@ guo_ju={
 	learning="7"
 	prowess="4"
 	health=5.5
-	
-	 
 	60.1.1={
 		birth=yes
 	}
 	89.1.30 = { employer = hd_89_dou_xian }	# 原 hd_89_courtier_effect 开局入廷，搬入 history
-	92.8.14={
-		death=yes
+	91.1.1 = { add_spouse = fufeng_dou_027 }
+	92.8.14 = {
+		death = { death_reason = death_execution killer = liu_zhao } #与窦氏同诛
 	}
 }
 
 ##### 【郭况】
-guo_kuang={
+guo_kuang = { #郭况，阳安节侯、大鸿胪、特进
+	dynasty_house = zhending_guo #真定郭氏
 	name="uuii_book_guo_kuang_name" #况
 	trait = historical_character
-	dynasty_house="uuii_book_house_bca7574e0544"
+	father = guo_chang
+	mother = guo_zhu
 	culture="han"
 	rite="jingxue"
 	diplomacy="7"
@@ -13839,8 +13834,6 @@ guo_kuang={
 	learning="6"
 	prowess="6"
 	health=5.5
-	
-	 
 	10.7.1={
 		birth=yes
 	}
@@ -19442,12 +19435,12 @@ yang_zan={
 }
 
 ##### 【柳分】
-liu_fen={
-	name="uuii_book_liu_fen_name" #分
+liu_fen={#柳分 尚书
+	name="Fen_5206" #分
 	trait = historical_character
-	dynasty_house="uuii_book_house_9f589fcfd249"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	culture = yizhou
+	rite = jingxue
 	diplomacy="9"
 	martial="8"
 	stewardship="4"
@@ -19455,14 +19448,8 @@ liu_fen={
 	learning="6"
 	prowess="5"
 	health=5.5
-	
-	 
-	110.7.1={
-		birth=yes
-	}
-	175.7.1={
-		death=yes
-	}
+	128.1.1={ birth=yes }
+	161.1.1={ death=yes }
 }
 
 ##### 【柳貌】
@@ -19663,12 +19650,11 @@ fan_zhi_zhang={
 }
 
 ##### 【樊调】
-fan_diao={
-	name="uuii_book_fan_diao_name" #调
+#调，光禄大夫宏兄曾孙也
+fan_diao = { #樊调，羽林左监
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Diao_8C03"
 	trait = historical_character
-	dynasty_house="uuii_book_house_27f6f1602b73"
-	culture="han"
-	rite="jingxue"
 	diplomacy="5"
 	martial="6"
 	stewardship="8"
@@ -19676,23 +19662,19 @@ fan_diao={
 	learning="7"
 	prowess="6"
 	health=5.5
-	
-	 
-	110.7.1={
-		birth=yes
-	}
-	175.7.1={
-		death=yes
-	}
+	culture = han
+	rite = jingxue
+	father = huyang_fan_010
+	48.1.1 = { birth = yes }
+	75.1.1 = { add_spouse = anding_liang_013 } #梁嫕
+	108.1.1 = { death = yes }
 }
 
 ##### 【樊鯈】
-fan_tiao={
-	name="uuii_book_fan_tiao_name" #鯈
+fan_tiao = { #樊鯈，字长鱼，燕哀侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Tiao_9BC8"
 	trait = historical_character
-	dynasty_house="uuii_book_house_7bfd5f070df4"
-	culture="han"
-	rite="jingxue"
 	diplomacy="5"
 	martial="5"
 	stewardship="8"
@@ -19700,14 +19682,12 @@ fan_tiao={
 	learning="9"
 	prowess="8"
 	health=5.5
-	
-	 
-	110.7.1={
-		birth=yes
-	}
-	175.7.1={
-		death=yes
-	}
+	culture = han
+	rite = jingxue
+	father = fan_hong
+	## 人物包原生年 0.1.1，避开公元零年。
+	1.1.1 = { birth = yes }
+	65.1.1 = { death = yes }
 }
 
 ##### 【欧阳参】
@@ -23717,27 +23697,23 @@ yang_huang_wu={
 }
 
 ##### 【阴嵩】
-yin_song_2={
-	name="uuii_book_yin_song_2_name" #嵩
+yin_song_2 = { #阴嵩，执金吾，阴兴从兄
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Song_5D69"
 	trait = historical_character
-	dynasty_house="uuii_book_house_a80c6cd96daa"
-	culture="han"
-	rite="jingxue"
-	diplomacy="5"
-	martial="5"
-	stewardship="9"
-	intrigue="8"
-	learning="5"
-	prowess="8"
-	health=5.5
-	
-	 
-	39.7.1={
-		birth=yes
-	}
-	104.7.1={
-		death=yes
-	}
+	trait = education_martial_3
+	father = xinye_yin_035
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 7
+	stewardship = 9
+	intrigue = 8
+	learning = 6
+	prowess = 8
+	health = 5.5
+	-1.1.1 = { birth = yes }
+	65.1.1 = { death = yes }
 }
 
 ##### 【阴循】
@@ -34135,27 +34111,22 @@ song_zhong_2={
 }
 
 ##### 【宋酆】
-song_feng={
-	name="uuii_book_song_feng_name" #酆
+song_feng = { #宋酆，字伯遇，不其乡侯、执金吾
+	name="Feng_9146"
 	trait = historical_character
-	dynasty_house="uuii_book_house_2e0893e600a7"
-	culture="han"
-	rite="jingxue"
-	diplomacy="5"
-	martial="8"
-	stewardship="8"
-	intrigue="7"
-	learning="6"
-	prowess="6"
-	health=5.5
-	
-	 
-	110.7.1={
-		birth=yes
-	}
-	175.7.1={
-		death=yes
-	}
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_020
+	culture = han
+	rite = jingxue
+	diplomacy = 5
+	martial = 8
+	stewardship = 8
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	health = 5.5
+	110.7.1 = { birth = yes }
+	175.7.1 = { death = yes }
 }
 
 ##### 【宋闰】
@@ -54991,53 +54962,52 @@ yin_6={
 }
 
 ##### 【阴丰】
-yin_feng_2={
-	name="uuii_book_yin_feng_2_name" #丰
+yin_feng_2 = { #阴丰，尚郦邑公主刘绥，后杀公主被诛
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Feng_4E30"
 	trait = historical_character
-	dynasty_house="uuii_book_house_a5ecb7e2b987"
-	culture="han"
-	rite="jingxue"
-	diplomacy="5"
-	martial="7"
-	stewardship="5"
-	intrigue="9"
-	learning="6"
-	prowess="8"
-	health=5.5
-	
-	 
-	29.7.1={
-		birth=yes
-	}
-	94.7.1={
-		death=yes
+	trait = arrogant
+	trait = brave
+	father = yin_jiu
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 9
+	stewardship = 5
+	intrigue = 7
+	learning = 5
+	prowess = 9
+	health = 5.5
+	## 人物包原值 25.1.1，按亲属年代推定为 26.1.1。
+	26.1.1 = { birth = yes }
+	54.1.1 = { add_spouse = peifengyi_liu_024 }
+	59.1.1 = {
+		death = { death_reason = death_execution killer = liu_yang }
 	}
 }
 
 ##### 【阴丽华】
-yin_li_hua={
-	trait = beauty_good_3 # 2026-10-25 史载美貌
-	name="uuii_book_yin_li_hua_name" #丽华
-	female = yes # 2026-10-24：原缺，会生成为男性（刘秀「娶妻当得阴丽华」野望要娶她）
+yin_li_hua = { #阴丽华，光烈皇后
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Lihua_4E3D_534E"
 	trait = historical_character
-	dynasty_house="uuii_book_house_5a225e3b1542"
-	culture="han"
-	rite="jingxue"
-	diplomacy="7"
-	martial="7"
-	stewardship="8"
-	intrigue="4"
-	learning="7"
-	prowess="7"
-	health=5.5
-	
-	 
-	5.7.1={
-		birth=yes
-	}
-	64.7.1={
-		death=yes
-	}
+	trait = beauty_good_3
+	trait = compassionate
+	trait = honest
+	father = xinye_yin_004
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 8
+	martial = 5
+	stewardship = 9
+	intrigue = 7
+	learning = 8
+	prowess = 5
+	health = 5.5
+	5.1.1 = { birth = yes }
+	23.6.1 = { add_spouse = liu_xiu }
+	64.2.1 = { death = yes }
 }
 
 ##### 【阴博】
@@ -55184,27 +55154,22 @@ yin_cheng={
 }
 
 ##### 【阴棠】
-yin_tang={
-	name="uuii_book_yin_tang_name" #棠
+yin_tang = { #阴棠，西陵侯，梁节王刘畅舅
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Tang_68E0"
 	trait = historical_character
-	dynasty_house="uuii_book_house_06ffdd6b89f8"
-	culture="han"
-	rite="jingxue"
-	diplomacy="5"
-	martial="8"
-	stewardship="7"
-	intrigue="6"
-	learning="5"
-	prowess="9"
-	health=5.5
-	
-	 
-	42.7.1={
-		birth=yes
-	}
-	107.7.1={
-		death=yes
-	}
+	father = xinye_yin_038
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	health = 5.5
+	30.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
 }
 
 ##### 【阴氏】

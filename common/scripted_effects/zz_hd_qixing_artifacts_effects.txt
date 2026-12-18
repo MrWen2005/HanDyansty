@@ -1,5 +1,5 @@
 ﻿# 仅由原版 fund_inspiration.1051 寻宝完成事件调用；每次只生成一件奖励。
-# 每件未出世的宝物占 5/100，已出世的权重归还原版奖励。
+# 奇形甲、奇形刀各占 5%，三尖两刃刀、金箍棒各占 1%，已出世的权重归还原版奖励。
 hd_qixing_adventure_reward_effect = {
 	$OWNER$ = { save_scope_as = owner }
 	$CREATOR$ = { save_scope_as = adventurer }
@@ -12,7 +12,15 @@ hd_qixing_adventure_reward_effect = {
 			trigger = { NOT = { exists = global_var:hd_qixing_dao_created } }
 			scope:owner = { hd_create_qixing_dao_effect = yes }
 		}
-		90 = {
+		1 = {
+			trigger = { NOT = { exists = global_var:hd_sanjian_liangrendao_created } }
+			scope:owner = { hd_discover_mythic_weapon_effect = { WEAPON = hd_sanjian_liangrendao } }
+		}
+		1 = {
+			trigger = { NOT = { exists = global_var:hd_jingubang_created } }
+			scope:owner = { hd_discover_mythic_weapon_effect = { WEAPON = hd_jingubang } }
+		}
+		88 = {
 			modifier = {
 				add = 5
 				exists = global_var:hd_qixing_jia_created
@@ -21,12 +29,50 @@ hd_qixing_adventure_reward_effect = {
 				add = 5
 				exists = global_var:hd_qixing_dao_created
 			}
+			modifier = {
+				add = 1
+				exists = global_var:hd_sanjian_liangrendao_created
+			}
+			modifier = {
+				add = 1
+				exists = global_var:hd_jingubang_created
+			}
 			inspiration_adventure_create_artifact_effect = {
 				OWNER = scope:owner
 				CREATOR = scope:adventurer
 			}
 		}
 	}
+}
+
+hd_discover_mythic_weapon_effect = {
+	set_artifact_rarity_illustrious = yes
+	create_artifact = {
+		name = $WEAPON$_name
+		description = $WEAPON$_description
+		rarity = illustrious
+		type = spear
+		template = hd_legendary_weapon_template
+		visuals = $WEAPON$
+		wealth = scope:wealth
+		quality = scope:quality
+		max_durability = 100
+		decaying = no
+		modifier = $WEAPON$_weapon_modifier
+		save_scope_as = newly_created_artifact
+		history = {
+			type = discovered
+			actor = scope:adventurer
+			recipient = scope:owner
+			location = scope:adventurer.location
+		}
+	}
+	scope:newly_created_artifact = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = $WEAPON$
+		set_global_variable = $WEAPON$_created
+	}
+	save_scope_value_as = { name = weapon_artifact value = yes }
 }
 
 hd_create_qixing_jia_effect = {

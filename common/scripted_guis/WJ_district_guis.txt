@@ -88,3 +88,46 @@ WJ_dd_ui_conquest = {
  scope = character
  is_shown = { scope:actor != scope:recipient scope:actor = { OR = { WJ_zw_central_viewer = yes WJ_conquest_commander_trigger = yes } } scope:recipient = { WJ_dd_head_trigger = yes top_liege = scope:actor.top_liege } }
 }
+# One-entry list on the viewer: the district shown in the detail window.
+WJ_dd_ui_detail_select = {
+ scope = character
+ effect = {
+  if = {
+   limit = { exists = scope:head scope:head = { WJ_dd_head_trigger = yes } }
+   clear_variable_list = wj_dd_ui_detail
+   scope:head.primary_title = { save_scope_as = wj_dd_ui_detail_core }
+   add_to_variable_list = { name = wj_dd_ui_detail target = scope:wj_dd_ui_detail_core }
+  }
+ }
+}
+WJ_dd_ui_detail_visible = {
+ scope = character
+ saved_scopes = { hd_gui_player }
+ is_shown = {
+  trigger_if = {
+   limit = { exists = scope:hd_gui_player }
+   scope:hd_gui_player = { any_in_list = { variable = wj_dd_ui_detail exists = holder } }
+  }
+  trigger_else = { always = no }
+ }
+}
+WJ_dd_ui_detail_selected = {
+ scope = character
+ is_shown = {
+  exists = scope:head
+  is_target_in_variable_list = { name = wj_dd_ui_detail target = scope:head.primary_title }
+ }
+}
+# Sample only: colours the world map by district through a participant-free situation.
+WJ_dd_ui_map_sample_active = {
+ scope = character
+ is_shown = { exists = situation:wj_dd_map_sample }
+}
+WJ_dd_ui_map_sample_on = {
+ scope = character
+ effect = { WJ_dd_map_sample_start_effect = yes }
+}
+WJ_dd_ui_map_sample_off = {
+ scope = character
+ effect = { situation:wj_dd_map_sample ?= { end_situation = yes } }
+}

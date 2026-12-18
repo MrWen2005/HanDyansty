@@ -2,13 +2,15 @@
 ############## 黄河局势窗口 window_hd_huanghe ##############
 ######################################################
 # 由局势 hd_huanghe 的 gui_window_name = window_hd_huanghe 打开（根控件须同名，_situations.info:23-29）。
-# 本文件 = 原版 1.21 gui/window_situation.gui 的 window 块（第 4–734 行）原样复制，只改以下几处：
-#   1 根控件名 window_situation → window_hd_huanghe
-#   2 "所有集团"框下新增"hd_hh_participants"：全部参与者人物框（portrait_head_small，每行 6 个，固定两行高可滚动）
-#   3 当前阶段结束日期改为说明文字（本局势阶段无 max_duration，原版会显示成公元 2 年 1 月 1 日）
-#   4 打开时切到局势地图模式、关闭时回到疆域；窗口左下加地图模式按钮排（疆域 / 参与者 / 文化 / 繁荣度），类型 hd_hh_mini_map_mode 见文件末尾
-# 原版该文件末尾的 types 块不复制，继续用原版定义。原版更新 window_situation.gui 时须对照同步。
-# 设计见 docs/黄河局势_设计.md。
+# 2026-12-18 重制（方案与功能对照见 docs/黄河局势界面重制_方案_2026-12-18.md）：
+#   固定区：标题 → 河防图（阶段插画 + 黄河下游地图） → 三相河势条
+#   分页区：河势（我的河段、河政要目、治河之策）／诱因／沿河统治者，页签存界面变量 hd_hh_tab，默认河势
+# 本窗口属通用局势窗（window = situation），只能用 SituationWindow.*，不能用 SilkRoadWindow.* 等专用接口。
+# 原版来源：window_situation.gui（数据链、诱因列表、名单窗）、window_tgp_natural_disaster.gui（题头插画、定位按钮、
+#   读局势变量）、window_gdp_guelph_ghibelline.gui（局势决议列表）、window_silk_road.gui（三相横条底纹）、
+#   window_the_great_steppe.gui（地图模式按钮排）。
+# 数值都读局势变量或 common/script_values/hd_hh_gui_values.txt；地图贴图由 tools/hd_hh/gen_hd_hh_window_map.py 生成，
+# 改裁切范围须同步改下面地名与段牌的 position。
 
 window = {
 	name = "window_hd_huanghe"
@@ -46,738 +48,1243 @@ window = {
 
 		widget = {
 			size = { 100% 100% }
+			datacontext = "[Situation.GetTopSubRegion]"
+			datacontext = "[SituationSubRegion.GetCurrentPhase]"
 
 			vbox = {
 				using = Window_Margins
-
 				layoutpolicy_vertical = expanding
 				layoutpolicy_horizontal = expanding
+				spacing = 4
 
-				vbox = {
+				header_pattern = {
 					layoutpolicy_horizontal = expanding
-					spacing = 6
 
-					header_pattern = {
-						layoutpolicy_horizontal = expanding
+					blockoverride "header_text"
+					{
+						text = "[Situation.GetNameNoTooltip]"
+						tooltip = "[Situation.GetDesc]"
+					}
 
-						blockoverride "header_text"
-						{
-							text = "[Situation.GetNameNoTooltip]"
-						}
+					blockoverride "button_back"
+					{
+						onclick = "[OpenGameView( 'situations' )]"
+					}
 
-						blockoverride "button_back"
-						{
-							onclick = "[OpenGameView( 'situations' )]"
-						}
+					blockoverride "button_close"
+					{
+						onclick = "[SituationWindow.Close]"
+					}
 
-						blockoverride "button_close"
-						{
-							onclick = "[SituationWindow.Close]"
+					blockoverride "extra_buttons"
+					{
+						button_go_to_my_location = {
+							datacontext = "[GetTitleByKey( 'c_uuii_p_458' ).GetPreferredCapital.GetProvince]"
+							visible = "[Province.IsValid]"
+							onclick = "[DefaultOnCoatOfArmsRightClick( Province.GetTitle.GetID )]"
+							tooltip = "GOTO_PROVINCE_TT"
 						}
 					}
 				}
 
+				### 河防图：左阶段、右地图 ###
+				widget = {
+					name = "hd_hh_river_map"
+					size = { 562 356 }
+
+					icon = {
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_base.dds"
+						using = Mask_Rough_Edges
+					}
+
+					# 受灾段涂红；海晏河清全区泛绿（用三段并集一张，免得交界县重叠变深）；河道按阶段染色
+					icon = {
+						visible = "[Situation.MakeScope.Var( 'hd_hh_hit_north' ).IsSet]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_north.dds"
+						color = { 1 0.33 0.22 1 }
+						using = Mask_Rough_Edges
+					}
+
+					icon = {
+						visible = "[Situation.MakeScope.Var( 'hd_hh_hit_mid' ).IsSet]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_mid.dds"
+						color = { 1 0.33 0.22 1 }
+						using = Mask_Rough_Edges
+					}
+
+					icon = {
+						visible = "[Situation.MakeScope.Var( 'hd_hh_hit_south' ).IsSet]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_south.dds"
+						color = { 1 0.33 0.22 1 }
+						using = Mask_Rough_Edges
+					}
+
+					icon = {
+						visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' )]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_area.dds"
+						color = { 0.42 0.86 0.6 1 }
+						using = Mask_Rough_Edges
+					}
+
+					icon = {
+						visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' )]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_river.dds"
+						color = { 0.94 0.59 0.24 1 }
+						using = Mask_Rough_Edges
+					}
+
+					icon = {
+						visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' )]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_river.dds"
+						color = { 0.94 0.74 0.33 1 }
+						using = Mask_Rough_Edges
+					}
+
+					icon = {
+						visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' )]"
+						size = { 100% 100% }
+						texture = "gfx/interface/window_hd_huanghe/hd_hh_map_river.dds"
+						color = { 0.51 0.82 0.89 1 }
+						using = Mask_Rough_Edges
+					}
+
+					# 当前阶段插画，向右渐隐，上压一层暗底保证文字清楚
+					# fittype 只能写在 background 里，直接写在 icon 上引擎不认
+					widget = {
+						size = { 300 100% }
+
+						background = {
+							texture = "[SituationPhase.GetType.GetIllustration]"
+							fittype = centercrop
+							using = Mask_Rough_Edges
+
+							modify_texture = {
+								texture = "gfx/interface/component_masks/mask_fade_horizontal_extended.dds"
+								blend_mode = alphamultiply
+							}
+						}
+					}
+
+					icon = {
+						size = { 330 100% }
+						texture = "gfx/interface/component_masks/mask_fade_horizontal_extended.dds"
+						color = { 0 0 0 0.75 }
+						using = Mask_Rough_Edges
+					}
+
+					hd_hh_place_name = {
+						position = { 215 232 }
+						widgetanchor = right|vcenter
+						text = "hd_hh_win_place_luoyang"
+					}
+
+					hd_hh_place_name = {
+						position = { 256 241 }
+						widgetanchor = left|vcenter
+						text = "hd_hh_win_place_xingyang"
+					}
+
+					hd_hh_place_name = {
+						position = { 317 190 }
+						widgetanchor = left|vcenter
+						text = "hd_hh_win_place_puyang"
+					}
+
+					hd_hh_place_name = {
+						position = { 371 130 }
+						widgetanchor = left|vcenter
+						text = "hd_hh_win_place_pingyuan"
+					}
+
+					hd_hh_place_name = {
+						position = { 393 254 }
+						widgetanchor = left|vcenter
+						text = "hd_hh_win_place_pengcheng"
+					}
+
+					hd_hh_segment_plate = {
+						position = { 346 47 }
+						blockoverride "segment_button"
+						{
+							onclick = "[DefaultOnCoatOfArmsRightClick( GetTitleByKey( 'c_uuii_p_66' ).GetID )]"
+							tooltip = "hd_hh_win_segment_north_tt"
+						}
+						blockoverride "segment_hit" { visible = "[Situation.MakeScope.Var( 'hd_hh_hit_north' ).IsSet]" }
+						blockoverride "segment_name" { text = "hd_hh_win_segment_north" }
+						blockoverride "segment_floods_visible" { visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_floods_north' ), '(CFixedPoint)0' )]" }
+						blockoverride "segment_floods" { text = "hd_hh_win_segment_north_floods" }
+					}
+
+					hd_hh_segment_plate = {
+						position = { 413 272 }
+						blockoverride "segment_button"
+						{
+							onclick = "[DefaultOnCoatOfArmsRightClick( GetTitleByKey( 'c_uuii_p_460' ).GetID )]"
+							tooltip = "hd_hh_win_segment_mid_tt"
+						}
+						blockoverride "segment_hit" { visible = "[Situation.MakeScope.Var( 'hd_hh_hit_mid' ).IsSet]" }
+						blockoverride "segment_name" { text = "hd_hh_win_segment_mid" }
+						blockoverride "segment_floods_visible" { visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_floods_mid' ), '(CFixedPoint)0' )]" }
+						blockoverride "segment_floods" { text = "hd_hh_win_segment_mid_floods" }
+					}
+
+					hd_hh_segment_plate = {
+						position = { 296 293 }
+						blockoverride "segment_button"
+						{
+							onclick = "[DefaultOnCoatOfArmsRightClick( GetTitleByKey( 'c_uuii_p_601' ).GetID )]"
+							tooltip = "hd_hh_win_segment_south_tt"
+						}
+						blockoverride "segment_hit" { visible = "[Situation.MakeScope.Var( 'hd_hh_hit_south' ).IsSet]" }
+						blockoverride "segment_name" { text = "hd_hh_win_segment_south" }
+						blockoverride "segment_floods_visible" { visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_floods_south' ), '(CFixedPoint)0' )]" }
+						blockoverride "segment_floods" { text = "hd_hh_win_segment_south_floods" }
+					}
+
+					flowcontainer = {
+						name = "hd_hh_phase_summary"
+						direction = vertical
+						ignoreinvisible = yes
+						position = { 16 14 }
+						spacing = 6
+
+						flowcontainer = {
+							spacing = 8
+
+							icon = {
+								size = { 52 52 }
+								texture = "[SituationPhase.GetType.GetIcon]"
+							}
+
+							flowcontainer = {
+								direction = vertical
+								parentanchor = vcenter
+								datacontext = "[SituationPhase.GetType]"
+								alwaystransparent = no
+								tooltipwidget = {
+									using = situation_phase_type_tooltip
+								}
+
+								text_single = {
+									text = "[SituationPhaseType.GetNameNoTooltip]"
+									using = Font_Type_Flavor
+									using = Font_Size_Big
+									default_format = "#high"
+									align = nobaseline
+									max_width = 190
+									alwaystransparent = yes
+								}
+
+								text_single = {
+									text = "hd_hh_win_phase_start"
+									default_format = "#high"
+									align = nobaseline
+									alwaystransparent = yes
+								}
+							}
+						}
+
+						text_multi = {
+							autoresize = yes
+							max_width = 205
+							text = "[SituationPhase.GetType.GetShortDesc]"
+							default_format = "#high"
+							tooltip = "hd_hh_window_phase_no_end"
+						}
+
+						text_multi = {
+							visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' )]"
+							autoresize = yes
+							max_width = 230
+							text = "hd_hh_win_effects_disaster"
+							default_format = "#high"
+						}
+
+						text_multi = {
+							visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' )]"
+							autoresize = yes
+							max_width = 215
+							text = "hd_hh_win_effects_stable"
+							default_format = "#high"
+						}
+
+						text_multi = {
+							visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' )]"
+							autoresize = yes
+							max_width = 230
+							text = "hd_hh_win_effects_clear"
+							default_format = "#high"
+						}
+					}
+
+					# 眼下趋向：领先去向与估算年数
+					flowcontainer = {
+						name = "hd_hh_trend"
+						parentanchor = bottom|left
+						position = { 12 -14 }
+						ignoreinvisible = yes
+						margin = { 10 6 }
+						datamodel = "[SituationPhase.GetFuturePhases]"
+						visible = "[SituationPhase.GetLeadingPhaseType.IsValid]"
+						alwaystransparent = no
+						tooltip = "hd_hh_win_rate_tt"
+
+						background = {
+							using = Background_Area_Dark
+						}
+
+						item = {
+							flowcontainer = {
+								visible = "[ObjectsEqual( FutureSituationPhase.GetType.Self, SituationPhase.GetLeadingPhaseType.Self )]"
+								ignoreinvisible = yes
+								spacing = 8
+
+								text_single = {
+									text = "hd_hh_win_trend"
+									align = nobaseline
+								}
+
+								text_single = {
+									visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_disaster' ), Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+									text = "hd_hh_win_about_disaster"
+									default_format = "#high"
+									align = nobaseline
+								}
+
+								text_single = {
+									visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ), Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+									text = "hd_hh_win_about_stable"
+									default_format = "#high"
+									align = nobaseline
+								}
+
+								text_single = {
+									visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_clear' ), GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_rate_clear' ), '(CFixedPoint)0' ) )]"
+									text = "hd_hh_win_about_clear"
+									default_format = "#high"
+									align = nobaseline
+								}
+							}
+						}
+					}
+				}
+
+				### 三相河势条：河决 — 安流 — 海晏河清，从当前阶段向去向推进，点两端切换诱因去向 ###
+				widget = {
+					name = "hd_hh_phase_bar"
+					size = { 562 98 }
+
+					background = {
+						using = Background_Area_Dark
+					}
+
+					icon = {
+						position = { 30 11 }
+						size = { 502 30 }
+						texture = "gfx/interface/window_situations/silk_road_phases_bg.dds"
+					}
+
+					# 两段空槽常在；有去向时由下面的进度条盖上
+					icon = {
+						position = { 68 20 }
+						size = { 189 12 }
+						texture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+					}
+
+					icon = {
+						position = { 305 20 }
+						size = { 189 12 }
+						texture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+					}
+
+					# 从去向列表里挑对应的一条，不直接按名取去向，免得取到空对象
+					flowcontainer = {
+						position = { 68 20 }
+						ignoreinvisible = yes
+						datamodel = "[SituationPhase.GetFuturePhases]"
+
+						item = {
+							widget = {
+								visible = "[Or( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_disaster' ), And( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' ), EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ) ) )]"
+								size = { 189 12 }
+
+								progressbar = {
+									# 从右往左推进：空槽与色条对调，值取反
+									visible = "[EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_disaster' )]"
+									size = { 100% 100% }
+									min = 0
+									max = 100
+									value = "[Subtract_int32( '(int32)100', FutureSituationPhase.GetRelativeProgressPercent )]"
+									progresstexture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+									noprogresstexture = "gfx/interface/progressbars/war_progress_red.dds"
+									alwaystransparent = yes
+								}
+
+								progressbar = {
+									visible = "[And( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' ), EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ) )]"
+									size = { 100% 100% }
+									min = 0
+									max = 100
+									value = "[FutureSituationPhase.GetRelativeProgressPercent]"
+									progresstexture = "gfx/interface/progressbars/war_progress_blue.dds"
+									noprogresstexture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+									alwaystransparent = yes
+								}
+							}
+						}
+					}
+
+					flowcontainer = {
+						position = { 305 20 }
+						ignoreinvisible = yes
+						datamodel = "[SituationPhase.GetFuturePhases]"
+
+						item = {
+							widget = {
+								visible = "[Or( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_clear' ), And( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ), EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ) ) )]"
+								size = { 189 12 }
+
+								progressbar = {
+									visible = "[EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_clear' )]"
+									size = { 100% 100% }
+									min = 0
+									max = 100
+									value = "[FutureSituationPhase.GetRelativeProgressPercent]"
+									progresstexture = "gfx/interface/progressbars/war_progress_blue.dds"
+									noprogresstexture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+									alwaystransparent = yes
+								}
+
+								progressbar = {
+									# 从右往左推进：空槽与色条对调，值取反
+									visible = "[And( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ), EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ) )]"
+									size = { 100% 100% }
+									min = 0
+									max = 100
+									value = "[Subtract_int32( '(int32)100', FutureSituationPhase.GetRelativeProgressPercent )]"
+									progresstexture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+									noprogresstexture = "gfx/interface/progressbars/war_progress_red.dds"
+									alwaystransparent = yes
+								}
+							}
+						}
+					}
+
+					hd_hh_phase_node = {
+						position = { 44 26 }
+						widgetanchor = center
+						datacontext = "[GetSituationType( 'hd_huanghe' ).GetPhaseType( 'hh_disaster' )]"
+					}
+
+					hd_hh_phase_node = {
+						position = { 281 26 }
+						widgetanchor = center
+						datacontext = "[GetSituationType( 'hd_huanghe' ).GetPhaseType( 'hh_stable' )]"
+					}
+
+					hd_hh_phase_node = {
+						position = { 518 26 }
+						widgetanchor = center
+						datacontext = "[GetSituationType( 'hd_huanghe' ).GetPhaseType( 'hh_clear' )]"
+					}
+
+					hd_hh_phase_caption = {
+						parentanchor = top|left
+						position = { 12 52 }
+						datacontext = "[GetSituationType( 'hd_huanghe' ).GetPhaseType( 'hh_disaster' )]"
+						blockoverride "caption_align" { align = left|nobaseline }
+					}
+
+					hd_hh_phase_caption = {
+						parentanchor = top|hcenter
+						position = { 0 52 }
+						datacontext = "[GetSituationType( 'hd_huanghe' ).GetPhaseType( 'hh_stable' )]"
+						blockoverride "caption_align" { align = center|nobaseline }
+					}
+
+					hd_hh_phase_caption = {
+						parentanchor = top|right
+						position = { -12 52 }
+						datacontext = "[GetSituationType( 'hd_huanghe' ).GetPhaseType( 'hh_clear' )]"
+						blockoverride "caption_align" { align = right|nobaseline }
+					}
+				}
+
+				### 页签 ###
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 4
+
+					button_tab = {
+						name = "tab_river"
+						size = { -1 36 }
+						down = "[Not( Or( GetVariableSystem.HasValue( 'hd_hh_tab', 'catalysts' ), GetVariableSystem.HasValue( 'hd_hh_tab', 'rulers' ) ) )]"
+						onclick = "[GetVariableSystem.Set( 'hd_hh_tab', 'river' )]"
+
+						blockoverride "tab_label"
+						{
+							text = "hd_hh_win_tab_river"
+							max_width = 175
+						}
+					}
+
+					button_tab = {
+						name = "tab_catalysts"
+						size = { -1 36 }
+						down = "[GetVariableSystem.HasValue( 'hd_hh_tab', 'catalysts' )]"
+						onclick = "[GetVariableSystem.Set( 'hd_hh_tab', 'catalysts' )]"
+
+						blockoverride "tab_label"
+						{
+							text = "hd_hh_win_tab_catalysts"
+							max_width = 175
+						}
+					}
+
+					button_tab = {
+						name = "tab_rulers"
+						size = { -1 36 }
+						datacontext = "[Situation.GetTopParticipantGroupByKey( 'hh_river_ruler' )]"
+						down = "[GetVariableSystem.HasValue( 'hd_hh_tab', 'rulers' )]"
+						onclick = "[GetVariableSystem.Set( 'hd_hh_tab', 'rulers' )]"
+
+						blockoverride "tab_label"
+						{
+							text = "hd_hh_win_tab_rulers"
+							max_width = 175
+						}
+					}
+				}
+
+				### 河势 ###
 				scrollbox = {
-					name = "sub_region_scrollbox"
-
-					visible = "[Situation.HasMultipleSubRegions]"
-
+					name = "hd_hh_tab_river"
+					visible = "[Not( Or( GetVariableSystem.HasValue( 'hd_hh_tab', 'catalysts' ), GetVariableSystem.HasValue( 'hd_hh_tab', 'rulers' ) ) )]"
 					using = Animation_Tab_Switch
-
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 
-					min_height = 185
-					max_height = 185
+					blockoverride "scrollbox_background" {}
+					blockoverride "scrollbox_background_fade" {}
+					blockoverride "scrollbox_margins" {}
 
 					blockoverride "scrollbox_content"
 					{
-						layoutpolicy_horizontal = expanding
-						layoutpolicy_vertical = expanding
-
 						vbox = {
-							name = "sub_regions"
 							layoutpolicy_horizontal = expanding
-							spacing = 2
+							spacing = 4
 
-							datamodel = "[Situation.GetSubRegions]"
+							# 我的河段
+							widget = {
+								layoutpolicy_horizontal = expanding
+								size = { 0 66 }
+								datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
 
-							item = {
-								button_situation_subregion = { }
+								background = {
+									using = Background_Area_Dark
+								}
+
+								text_single = {
+									position = { 12 6 }
+									max_width = 390
+									text = "hd_hh_win_reach"
+									tooltip = "hd_hh_win_reach_tt"
+									align = nobaseline
+								}
+
+								text_single = {
+									visible = "[SituationParticipantGroup.IsValid]"
+									parentanchor = top|right
+									position = { -12 6 }
+									text = "hd_hh_win_participant"
+									tooltip = "hd_huanghe_participant_group_hh_river_ruler_desc"
+									default_format = "#medium"
+									align = nobaseline
+								}
+
+								text_single = {
+									visible = "[Not( SituationParticipantGroup.IsValid )]"
+									parentanchor = top|right
+									position = { -12 6 }
+									text = "hd_hh_win_not_participant"
+									tooltip = "hd_huanghe_participant_group_hh_river_ruler_desc"
+									default_format = "#medium"
+									align = nobaseline
+								}
+
+								widget = {
+									position = { 12 32 }
+									size = { 95% 10 }
+
+									progressbar = {
+										size = { 100% 100% }
+										min = 0
+										max = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue( 'hd_hh_river_counties_total_value' ) )]"
+										value = "[FixedPointToFloat( GetPlayer.MakeScope.ScriptValue( 'hd_hh_gui_realm_river' ) )]"
+										progresstexture = "gfx/interface/progressbars/progress_standard.dds"
+										noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+									}
+
+									# 门槛刻度：hd_hh_shangce_river_percent = 70、hd_hh_great_project_river_percent = 80（向上取整到县，故略偏右）
+									hd_hh_threshold_mark = {
+										position = { 71.2% -3 }
+										blockoverride "mark_text"
+										{
+											widgetanchor = top|right
+											position = { 0 15 }
+											text = "hd_hh_win_mark_shangce"
+										}
+									}
+
+									hd_hh_threshold_mark = {
+										position = { 81.4% -3 }
+										blockoverride "mark_text"
+										{
+											widgetanchor = top|left
+											position = { 2 15 }
+											text = "hd_hh_win_mark_project"
+										}
+									}
+								}
 							}
-						}
 
-						blockoverride "scrollbox_expand" {
-							expand = {}
+							# 河政要目
+							text_label_center = {
+								layoutpolicy_horizontal = expanding
+								text = "hd_hh_win_affairs_header"
+								tooltip = "hd_hh_win_affairs_header_tt"
+							}
+
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+
+								hd_hh_affair_cell = {
+									tooltip = "hd_hh_win_affair_flood_tt"
+									blockoverride "affair_icon"
+									{
+										texture = "gfx/interface/icons/situation_types/natural_disaster_flood.dds"
+									}
+									blockoverride "affair_name" { text = "hd_hh_win_affair_flood" }
+									blockoverride "affair_status"
+									{
+										text_single = {
+											visible = "[Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet]"
+											text = "hd_hh_win_affair_flood_status"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[Not( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+											text = "hd_hh_win_affair_pending"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+									}
+									blockoverride "affair_points"
+									{
+										text_single = {
+											visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_flood' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_flood_bad"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_flood' ), '(CFixedPoint)0' ), EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_none"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_flood' ), '(CFixedPoint)0' ), Not( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' ) ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_not_counted"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+									}
+								}
+
+								hd_hh_affair_cell = {
+									tooltip = "hd_hh_win_affair_size_tt"
+									blockoverride "affair_icon"
+									{
+										texture = "gfx/interface/icons/flat_icons/production.dds"
+										color = { 0.87 0.75 0.47 1 }
+									}
+									blockoverride "affair_name" { text = "hd_hh_win_affair_size" }
+									blockoverride "affair_status"
+									{
+										text_single = {
+											visible = "[And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, Not( Situation.MakeScope.Var( 'hd_hh_shangce_active' ).IsSet ) )]"
+											text = "hd_hh_win_affair_size_status"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, Situation.MakeScope.Var( 'hd_hh_shangce_active' ).IsSet )]"
+											text = "hd_hh_win_affair_size_exempt"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[Not( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+											text = "hd_hh_win_affair_pending"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+									}
+									blockoverride "affair_points"
+									{
+										text_single = {
+											visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_size' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_size_bad"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_size' ), '(CFixedPoint)0' ), Not( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' ) ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_none"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_size' ), '(CFixedPoint)0' ), EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_not_counted"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+									}
+								}
+
+								hd_hh_affair_cell = {
+									tooltip = "hd_hh_win_affair_division_tt"
+									blockoverride "affair_icon"
+									{
+										texture = "gfx/interface/icons/flat_icons/house.dds"
+										color = { 0.87 0.75 0.47 1 }
+									}
+									blockoverride "affair_name" { text = "hd_hh_win_affair_division" }
+									blockoverride "affair_status"
+									{
+										text_single = {
+											visible = "[Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet]"
+											text = "hd_hh_win_affair_division_status"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[Not( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+											text = "hd_hh_win_affair_pending"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+									}
+									blockoverride "affair_points"
+									{
+										text_single = {
+											visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_division' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_division_bad"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_division' ), '(CFixedPoint)0' ), EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_none"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_division' ), '(CFixedPoint)0' ), Not( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' ) ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_not_counted"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+									}
+								}
+							}
+
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+
+								hd_hh_affair_cell = {
+									tooltip = "hd_hh_win_affair_unity_tt"
+									blockoverride "affair_icon"
+									{
+										texture = "gfx/interface/icons/flat_icons/government.dds"
+										color = { 0.87 0.75 0.47 1 }
+									}
+									blockoverride "affair_name" { text = "hd_hh_win_affair_unity" }
+									blockoverride "affair_status"
+									{
+										text_single = {
+											visible = "[Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet]"
+											text = "hd_hh_win_affair_unity_status"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[Not( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+											text = "hd_hh_win_affair_pending"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+									}
+									blockoverride "affair_points"
+									{
+										text_single = {
+											visible = "[LessThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_unity' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_unity_good"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_unity' ), '(CFixedPoint)0' ), Not( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ) ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_unity_need"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_unity' ), '(CFixedPoint)0' ), EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ) )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_not_counted"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+									}
+								}
+
+								hd_hh_affair_cell = {
+									tooltip = "hd_hh_win_affair_loess_tt"
+									blockoverride "affair_icon"
+									{
+										texture = "gfx/interface/icons/flat_icons/terrain.dds"
+										color = { 0.87 0.75 0.47 1 }
+									}
+									blockoverride "affair_name" { text = "hd_hh_win_affair_loess" }
+									blockoverride "affair_status"
+									{
+										text_single = {
+											visible = "[And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, Situation.MakeScope.Var( 'hd_hh_loess_farming' ).IsSet )]"
+											text = "hd_hh_win_affair_loess_farming"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, And( Situation.MakeScope.Var( 'hd_hh_loess_pasture' ).IsSet, Not( Situation.MakeScope.Var( 'hd_hh_loess_farming' ).IsSet ) ) )]"
+											text = "hd_hh_win_affair_loess_pasture"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, Not( Or( Situation.MakeScope.Var( 'hd_hh_loess_pasture' ).IsSet, Situation.MakeScope.Var( 'hd_hh_loess_farming' ).IsSet ) ) )]"
+											text = "hd_hh_win_affair_loess_even"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[Not( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+											text = "hd_hh_win_affair_pending"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+									}
+									blockoverride "affair_points"
+									{
+										text_single = {
+											visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_loess' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_loess_bad"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[LessThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_loess' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_loess_good"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[EqualTo_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_loess' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_none"
+											default_format = "#medium"
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+									}
+								}
+
+								hd_hh_affair_cell = {
+									tooltip = "hd_hh_win_affair_years_tt"
+									blockoverride "affair_icon"
+									{
+										texture = "gfx/interface/icons/flat_icons/time.dds"
+										color = { 0.87 0.75 0.47 1 }
+									}
+									blockoverride "affair_name" { text = "hd_hh_win_affair_years" }
+									blockoverride "affair_status"
+									{
+										text_single = {
+											visible = "[EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' )]"
+											text = "hd_hh_win_affair_years_disaster"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[Not( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' ) )]"
+											text = "hd_hh_win_affair_years_decay"
+											max_width = 100
+											default_format = "#high"
+											align = nobaseline
+											alwaystransparent = yes
+										}
+									}
+									blockoverride "affair_points"
+									{
+										text_single = {
+											visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_years' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_years_bad"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[LessThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_pts_years' ), '(CFixedPoint)0' )]"
+											parentanchor = right|vcenter
+											text = "hd_hh_win_affair_years_good"
+											using = Font_Size_Medium
+											align = right|nobaseline
+											alwaystransparent = yes
+										}
+									}
+								}
+							}
+
+							# 治河之策：局势决议（hd_huanghe_situation.txt 的 situation_decisions）与大工程
+							text_label_center = {
+								layoutpolicy_horizontal = expanding
+								text = "hd_hh_win_measures_header"
+							}
+
+							text_single = {
+								visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue( 'hd_hh_gui_realm_river' ), '(CFixedPoint)0' )]"
+								layoutpolicy_horizontal = expanding
+								text = "hd_hh_win_measures_none"
+								default_format = "#medium"
+								align = center|nobaseline
+							}
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 2
+								datamodel = "[SituationWindow.GetSituationDecisions]"
+
+								item = {
+									button_decision_entry = {
+										visible = "[Decision.IsShownForPlayer]"
+										onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
+
+										blockoverride "button_size"
+										{
+											layoutpolicy_horizontal = expanding
+											size = { 0 47 }
+										}
+
+										blockoverride "text"
+										{
+											text_single = {
+												visible = "[Decision.IsPossibleForPlayer]"
+												position = { 14 3 }
+												max_width = 400
+												text = "[Decision.GetTitleForPlayer]"
+												default_format = "#clickable"
+												align = nobaseline
+												alwaystransparent = yes
+											}
+
+											text_single = {
+												visible = "[Not( Decision.IsPossibleForPlayer )]"
+												position = { 14 3 }
+												max_width = 400
+												text = "[Decision.GetTitleForPlayer]"
+												default_format = "#medium"
+												align = nobaseline
+												alwaystransparent = yes
+											}
+
+											text_single = {
+												position = { 14 22 }
+												max_width = 430
+												text = "[Localize( Concatenate( 'hd_hh_win_act_', Decision.GetKey ) )]"
+												default_format = "#medium"
+												align = nobaseline
+												alwaystransparent = yes
+											}
+
+											hd_hh_state_tag = {
+												visible = "[Decision.IsPossibleForPlayer]"
+												text = "hd_hh_win_act_ready"
+											}
+
+											hd_hh_state_tag = {
+												visible = "[Not( Decision.IsPossibleForPlayer )]"
+												text = "hd_hh_win_act_not_ready"
+											}
+										}
+									}
+								}
+							}
+
+							# 驯服黄河。在建工程没有按类型取对象的接口，只显示“兴工中”，点击打开决议窗（内有工程列表）
+							hd_hh_project_entry = {
+								visible = "[And( GetScriptedGui( 'hd_hh_gui_project' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui( 'hd_hh_gui_project_active' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+								onclick = "[OpenGameViewData( 'plan_great_project', GreatProjectType.Self )]"
+
+								hd_hh_state_tag = {
+									visible = "[GetScriptedGui( 'hd_hh_gui_project' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									text = "hd_hh_win_act_ready"
+								}
+
+								hd_hh_state_tag = {
+									visible = "[Not( GetScriptedGui( 'hd_hh_gui_project' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+									text = "hd_hh_win_act_not_ready"
+								}
+							}
+
+							hd_hh_project_entry = {
+								visible = "[GetScriptedGui( 'hd_hh_gui_project_active' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[ToggleGameView( 'decisions' )]"
+
+								hd_hh_state_tag = {
+									text = "hd_hh_win_act_building"
+								}
+							}
 						}
 					}
 				}
 
-
+				### 诱因 ###
 				vbox = {
-					name = "current_sub_region"
-					margin_top = 2
+					name = "hd_hh_tab_catalysts"
+					visible = "[GetVariableSystem.HasValue( 'hd_hh_tab', 'catalysts' )]"
+					using = Animation_Tab_Switch
 					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					spacing = 4
 
-					datacontext = "[SituationWindow.GetSelectedSubRegion]"
-					datacontext = "[SituationSubRegion.GetCurrentPhase]"
-
-					visible = "[SituationSubRegion.IsValid]"
-
-					text_label_center = {
+					hbox = {
 						layoutpolicy_horizontal = expanding
-						margin = { 10 5 }
-						using = Background_Area_Dark
-						visible = "[Situation.HasMultipleSubRegions]"
-
-						text = "[SituationSubRegion.GetNameNoTooltip]"
-						using = Font_Size_Medium
-						align = nobaseline
-					}
-
-					vbox = {
-						layoutpolicy_horizontal = expanding
-						layoutpolicy_vertical = expanding
-
-						min_height = 75
-
-						margin = { 15 15 }
-
-						datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
+						margin = { 12 4 }
+						spacing = 6
 
 						background = {
-							using = Background_Area
+							using = Background_Area_Dark
+						}
+
+						text_single = {
+							text = "hd_hh_win_direction"
+							default_format = "#medium"
+							align = nobaseline
 						}
 
 						hbox = {
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
+							spacing = 6
+							datamodel = "[SituationPhase.GetFuturePhases]"
 
-							text_multi = {
-								visible = "[Not( SituationParticipantGroup.IsValid )]"
-								layoutpolicy_horizontal = expanding
-
-								text = "SITUATION_WINDOW_NO_REGION_PARTICIPANT_GROUP"
-								default_format = "#low"
-								align = nobaseline
-							}
-
-							icon = {
-								visible = "[SituationParticipantGroup.IsValid]"
-
-								size = { 40 40 }
-								texture = "[SituationParticipantGroup.GetType.GetIcon]"
-
-								background = {
-									texture = "gfx/interface/buttons/button_lifestyles_base.dds"
-									margin = { 5 5 }
+							item = {
+								button_standard_small = {
+									size = { 130 26 }
+									down = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self )]"
+									onclick = "[SituationWindow.SetSelectedFuturePhaseType( FutureSituationPhase.GetType.Self )]"
+									text = "hd_hh_win_direction_button"
+									tooltip = "hd_hh_win_direction_button_tt"
 								}
 							}
+						}
 
-							vbox = {
-								visible = "[SituationParticipantGroup.IsValid]"
+						expand = {}
 
-								margin_left = 10
-								text_single = {
-									layoutpolicy_horizontal = expanding
-									text = "[SituationParticipantGroup.GetName]"
-									align = nobaseline
-								}
+						text_single = {
+							visible = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, SituationPhase.GetLeadingPhaseType.Self )]"
+							text = "SITUATION_WINDOW_LEADING_PHASE"
+							default_format = "#medium"
+							align = nobaseline
+							max_width = 160
+						}
 
-								text_single = {
-									layoutpolicy_horizontal = expanding
-
-									text = "[SelectLocalization( Situation.HasMultipleSubRegions, 'SITUATION_WINDOW_YOUR_PARTICIPANT_GROUP_MULTI_SUBREGION', 'SITUATION_WINDOW_YOUR_PARTICIPANT_GROUP' ) ]"
-
-									align = nobaseline
-									default_format = "#Weak"
-								}
-							}
-
-							expand = {}
-
-							button_standard_small = {
-								onclick = "[SituationWindow.AccessParticipantCharacterList.Toggle]"
-								text = "SITUATION_WINDOW_VIEW_PARTICIPANT_GROUPS"
-							}
+						text_single = {
+							visible = "[Not( ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, SituationPhase.GetLeadingPhaseType.Self ) )]"
+							text = "SITUATION_WINDOW_NOT_LEADING_PHASE"
+							default_format = "#medium"
+							align = nobaseline
+							max_width = 160
 						}
 					}
 
-					### 黄河局势：全部参与者（人物框），放在"所有集团"框下 ###
-					vbox = {
-						name = "hd_hh_participants"
+					scrollbox = {
 						layoutpolicy_horizontal = expanding
-						margin = { 15 10 }
-						spacing = 6
+						layoutpolicy_vertical = expanding
 
-						datacontext = "[Situation.GetTopParticipantGroupByKey( 'hh_river_ruler' )]"
-						visible = "[SituationParticipantGroup.IsValid]"
+						blockoverride "scrollbox_background" {}
+						blockoverride "scrollbox_background_fade" {}
+						blockoverride "scrollbox_margins" {}
+
+						blockoverride "scrollbox_content"
+						{
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]"
+
+								item = {
+									hd_hh_catalyst_entry = {}
+								}
+							}
+						}
+					}
+				}
+
+				### 沿河统治者 ###
+				vbox = {
+					name = "hd_hh_tab_rulers"
+					visible = "[GetVariableSystem.HasValue( 'hd_hh_tab', 'rulers' )]"
+					using = Animation_Tab_Switch
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					spacing = 4
+					datacontext = "[Situation.GetTopParticipantGroupByKey( 'hh_river_ruler' )]"
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 12 4 }
 
 						background = {
-							using = Background_Area
+							using = Background_Area_Dark
 						}
 
-						text_label_center = {
-							layoutpolicy_horizontal = expanding
+						text_single = {
 							text = "hd_hh_window_participants_header"
 							tooltip = "hd_hh_window_participants_header_tt"
 							align = nobaseline
 						}
 
-						text_single = {
-							visible = "[IsDataModelEmpty( SituationParticipantGroup.GetCharacters )]"
-							layoutpolicy_horizontal = expanding
-							text = "hd_hh_window_participants_none"
-							default_format = "#weak"
-							align = center|nobaseline
-						}
-
-						scrollbox = {
-							name = "hd_hh_participants_scrollbox"
-							visible = "[Not( IsDataModelEmpty( SituationParticipantGroup.GetCharacters ) )]"
-							layoutpolicy_horizontal = expanding
-							min_height = 196
-							max_height = 196
-
-							blockoverride "scrollbox_content"
-							{
-								flowcontainer = {
-									datamodel = "[SituationParticipantGroup.GetCharacters]"
-									ignoreinvisible = yes
-									wrap_count = 6
-									spacing = 2
-
-									item = {
-										portrait_head_small = {}
-									}
-								}
-							}
-						}
-					}
-
-					vbox = {
-						layoutpolicy_horizontal = expanding
-
-						margin = { 15 15 }
-
-						background = {
-							using = Background_Area
-						}
-
-						hbox = {
-							layoutpolicy_horizontal = expanding
-							margin_bottom = 10
-							spacing = 40
-
-							text_label_center = {
-								min_width = 240
-								layoutpolicy_horizontal = expanding
-								text = "SITUATION_WINDOW_CURRENT_HEADER"
-							}
-
-							text_label_center = {
-								min_width = 240
-								layoutpolicy_horizontal = expanding
-								visible = "[Not( SituationWindow.GetSelectedFuturePhaseType.IsValid )]"
-
-								text = "SITUATION_WINDOW_FUTURE_HEADER"
-							}
-
-							text_label_center = {
-								min_width = 240
-								layoutpolicy_horizontal = expanding
-								visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]"
-
-								text = "SITUATION_WINDOW_SELECTED_HEADER"
-							}
-						}
-
-						### LOCATION CURRENT PHASE & END ###
-						hbox = {
-							layoutpolicy_horizontal = expanding
-
-							vbox = {
-								layoutpolicy_horizontal = expanding
-
-								text_single = {
-									layoutpolicy_horizontal = expanding
-
-									text = "SITUATION_CURRENT_PHASE_NAME"
-									align = nobaseline
-								}
-
-								text_single = {
-									layoutpolicy_horizontal = expanding
-
-									text = "hd_hh_window_phase_no_end"	# 原版 SITUATION_CURRENT_PHASE_ENDS：本局势阶段无 max_duration，结束日期会显示成公元 2 年
-									default_format = "#Weak"
-									align = nobaseline
-								}
-							}
-
-							vbox = {
-								layoutpolicy_horizontal = expanding
-								layoutpolicy_vertical = expanding
-
-								datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
-
-								text_single = {
-									layoutpolicy_horizontal = expanding
-
-									text = "[SituationPhaseType.GetName]"
-									align = nobaseline|right
-								}
-
-								text_single = {
-									layoutpolicy_horizontal = expanding
-									visible = "[ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetLeadingPhaseType.Self )]"
-
-									text = "SITUATION_WINDOW_LEADING_PHASE"
-									default_format = "#Weak"
-									align = nobaseline|right
-								}
-
-								text_single = {
-									layoutpolicy_horizontal = expanding
-									visible = "[Not( ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetLeadingPhaseType.Self ) )]"
-
-									text = "SITUATION_WINDOW_NOT_LEADING_PHASE"
-									default_format = "#Weak"
-									align = nobaseline|right
-								}
-
-								expand = {}
-							}
-						}
-
-						### CURRENT PHASE PROGRESS BAR ###
-						vbox  = {
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
-							margin_top = 15
-
-							widget = {
-								allow_outside = yes
-								layoutpolicy_horizontal = expanding
-								size = { 515 40 }
-
-
-								widget = {
-									datacontext = "[SituationWindow.GetPhaseProgressComplexBar( SituationSubRegion.Self )]"
-									parentanchor = left|vcenter
-									position = { 23 0 }
-									size = { 485 16 }
-									allow_outside = yes
-
-									icon = {
-										parentanchor = center
-										size = { 507 26 }
-										texture = "gfx/interface/window_scheme/scheme_success_progressbar_bg.dds"
-									}
-
-									hbox_complex_bar_progress_next = {
-										blockoverride "texture_decrease" {
-											texture = "gfx/interface/progressbars/progress_standard.dds"
-										}
-
-										blockoverride "texture_filled" {
-											texture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
-										}
-									}
-
-									hbox_complex_bar_levels = {
-										layoutpolicy_horizontal = expanding
-
-										blockoverride "marker" {
-											widget_level_marker = {
-												allow_outside = yes
-
-												visible = "[Or( NotEqualTo_int32( ComplexBarItem.GetIndex, '(int32)1' ), NotEqualTo_CFixedPoint( ComplexBarItem.GetValue, '(CFixedPoint)0' ) )]"
-
-												icon = {
-													name = "current_phase_icon"
-													visible = "[EqualTo_int32( ComplexBarItem.GetIndex, '(int32)0' )]"
-													size = { 40 40 }
-													texture = "[SituationSubRegion.GetCurrentPhase.GetType.GetIcon]"
-													parentanchor = center
-												}
-
-												blockoverride "visible_active" {
-													visible = "[NotEqualTo_int32( ComplexBarItem.GetIndex, '(int32)1' )]"
-												}
-
-												blockoverride "highlight_addon" {
-													visible = "[EqualTo_int32( ComplexBarItem.GetIndex, '(int32)0' )]"
-												}
-
-												icon = {
-													name = "selected_or_leading_phase_icon"
-													visible = "[EqualTo_int32( ComplexBarItem.GetIndex, '(int32)2' )]"
-													size = { 40 40 }
-													texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
-													parentanchor = center
-												}
-
-
-												text_single = {
-													parentanchor = center
-													visible = "[EqualTo_int32( ComplexBarItem.GetIndex, '(int32)1' )]"
-
-													text = "[ComplexBarItem.GetValue|0%/]"
-													tooltip = "[SchemeItem.GetProgressLevelTooltips( PdxGuiWidget.GetIndexInDataModel )]"
-													align = nobaseline
-												}
-											}
-										}
-									}
-								}
-							}
-
-							expand = {}
-						}
-
-
-
 						expand = {}
 
-						### LOCATION EFFECTS & PREDICITON ###
-						text_single = {
-							margin_top = 10
-							layoutpolicy_horizontal = expanding
-
-							text = "SITUATION_WINDOW_PHASE_EFFECTS"
-							align = nobaseline
-						}
-
-						hbox = {
-							layoutpolicy_horizontal = expanding
-
-							fixedgridbox = {
-								name = "named_effect_sets"
-								layoutpolicy_horizontal = expanding
-
-								addcolumn = 48
-								addrow = 48
-								setitemsizefromcell = yes
-								datamodel_wrap = 6
-								maxhorizontalslots = 6
-								maxverticalslots = 2
-								flipdirection = yes
-								layoutanchor = topleft
-
-								datamodel = "[SituationSubRegion.GetCurrentPhase.GetType.GetModifierNamedSets]"
-								item = {
-									button_phase_named_set_item = {}
-								}
-							}
-
-							expand = {}
-
-							fixedgridbox = {
-								name = "leading_named_effect_sets"
-
-								addcolumn = 48
-								addrow = 48
-								setitemsizefromcell = yes
-								datamodel_wrap = 6
-								maxhorizontalslots = 6
-								maxverticalslots = 1
-								flipdirection = yes
-								layoutanchor = topleft
-
-								datamodel = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetModifierNamedSets]"
-								item = {
-									button_phase_named_set_item = {
-										enabled = yes
-									}
-								}
-							}
+						button_standard_small = {
+							onclick = "[SituationWindow.AccessParticipantCharacterList.Toggle]"
+							text = "SITUATION_WINDOW_VIEW_PARTICIPANT_GROUPS"
 						}
 					}
 
-					vbox = {
+					text_single = {
+						visible = "[IsDataModelEmpty( SituationParticipantGroup.GetCharacters )]"
+						layoutpolicy_horizontal = expanding
+						text = "hd_hh_window_participants_none"
+						default_format = "#medium"
+						align = center|nobaseline
+					}
+
+					scrollbox = {
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
 
-						margin = { 15 15 }
-						margin_top = 10
+						blockoverride "scrollbox_content"
+						{
+							flowcontainer = {
+								datamodel = "[SituationParticipantGroup.GetCharacters]"
+								ignoreinvisible = yes
+								wrap_count = 6
+								spacing = 2
 
-						background = {
-							using = Background_Area
-						}
-
-						vbox = {
-							name = "current_phase_widget"
-							datacontext = "[SituationSubRegion.GetCurrentPhase]"
-							datacontext = "[GetPlayer]"
-							layoutpolicy_horizontal = expanding
-
-							text_label_center = {
-								layoutpolicy_horizontal = expanding
-								text = "SITUATION_WINDOW_FUTURE_PHASES_HEADER"
-							}
-
-							vbox = {
-								layoutpolicy_horizontal = expanding
-
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									datamodel = "[SituationPhase.GetFuturePhases]"
-
-									item = {
-										vbox = {
-											layoutpolicy_horizontal = expanding
-											min_height = 40
-
-											hbox = {
-												layoutpolicy_horizontal = expanding
-												layoutpolicy_vertical = expanding
-
-												icon = {
-													size = { 30 30 }
-													texture = "[FutureSituationPhase.GetType.GetIcon]"
-
-													background = {
-														texture = "gfx/interface/window_regency/regency_level_bg.dds"
-														margin = { 5 5 }
-													}
-												}
-
-												text_single = {
-													layoutpolicy_horizontal = expanding
-													layoutpolicy_vertical = expanding
-
-													margin_left = 10
-
-													text = "[FutureSituationPhase.GetType.GetName]"
-													max_width = 230
-													align = nobaseline
-												}
-
-												expand = {}
-
-												hbox = {
-													layoutpolicy_horizontal = preferred
-													layoutpolicy_vertical = expanding
-													margin_right = 10
-
-													expand = {}
-
-													text_single = {
-														layoutpolicy_horizontal = preferred
-														layoutpolicy_vertical = expanding
-
-														visible = "[FutureSituationPhase.HasPointsTakeoverType]"
-
-														text = "SITUATION_WINDOW_PHASE_TAKEOVER_POINTS"
-														align = nobaseline
-													}
-
-													widget = {
-														size = { 80 25 }
-														visible = "[FutureSituationPhase.HasPointsTakeoverType]"
-
-														progressbar_standard = {
-															parentanchor = center
-															size = { 80 12 }
-															position = { 0 -7 }
-															value = "[FutureSituationPhase.GetRelativeProgressPercent]"
-															progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
-														}
-
-														text_single = {
-															parentanchor = center
-															position = { 0 0 }
-															text = "SITUATION_PHASE_POINT_TAKEOVER_VALUE"
-														}
-													}
-												}
-
-												text_single = {
-													layoutpolicy_horizontal = expanding
-													layoutpolicy_vertical = expanding
-
-													visible = "[FutureSituationPhase.HasDurationTakeoverType]"
-
-													autoresize = no
-
-													text = "SITUATION_WINDOW_PHASE_TAKEOVER_DURATION"
-													align = nobaseline|right
-													margin_right = 10
-												}
-
-												button_standard_small = {
-													size = { 60 25 }
-
-													down = "[ObjectsEqual( SituationWindow.GetSelectedFuturePhaseType().Self, FutureSituationPhase.GetType.Self )]"
-													onclick = "[SituationWindow.ToggleSelectedFuturePhaseType( FutureSituationPhase.GetType.Self )]"
-													text = "SITUATION_WINDOW_VIEW_PHASE"
-												}
-											}
-										}
-									}
+								item = {
+									portrait_head_small = {}
 								}
 							}
 						}
 					}
-				}
-
-
-				vbox = {
-					layoutpolicy_horizontal = expanding
-					layoutpolicy_vertical = expanding
-
-					datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
-
-					visible = "[Not( IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase ) )]"
-
-					vbox = {
-						layoutpolicy_horizontal = expanding
-						layoutpolicy_vertical = expanding
-
-						margin = { 15 15 }
-						margin_top = 10
-
-						background = {
-							using = Background_Area
-						}
-
-						vbox = {
-							name = "catalyst_information_area"
-
-							layoutpolicy_horizontal = expanding
-							layoutpolicy_vertical = expanding
-
-							text_label_center = {
-								layoutpolicy_horizontal = expanding
-								text = "SITUATION_WINDOW_FUTURE_CATALYSTS_HEADER"
-							}
-
-							scrollbox = {
-								layoutpolicy_vertical = expanding
-								layoutpolicy_horizontal = expanding
-
-								blockoverride "scrollbox_background" {}
-								blockoverride "scrollbox_background_fade" {}
-								blockoverride "scrollbox_margins" {}
-
-								blockoverride "scrollbox_content"
-								{
-									vbox = {
-										name = "catalyst_entries"
-										datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]"
-
-										datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase]"
-
-										layoutpolicy_vertical = expanding
-										layoutpolicy_horizontal = expanding
-
-										maximumsize = { 1000 50 }
-
-										item = {
-											hbox = {
-												layoutpolicy_vertical = expanding
-												layoutpolicy_horizontal = expanding
-
-												hbox = {
-													layoutpolicy_vertical = expanding
-
-													background = {
-														using = Background_Area_Dark
-														using = Color_Green
-														alpha = 0.1
-														margin_left = 4
-														margin_right = 6
-
-													}
-
-													background = {
-														using = Background_Frame
-														using = Color_Green
-														alpha = 0.3
-														margin_left = 4
-														margin_right = 6
-
-													}
-
-													hbox = {
-														layoutpolicy_horizontal = expanding
-														icon = {
-															size = { 25 25 }
-															texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
-														}
-														text_single = {
-															text = "[SituationCatalystEntry.GetPoints|+=]"
-															align = nobaseline
-														}
-													}
-												}
-
-												text_multi = {
-													layoutpolicy_horizontal = expanding
-													layoutpolicy_vertical = expanding
-													text = "[SituationCatalystEntry.GetCatalystDescription]"
-													autoresize = no
-													align = left|nobaseline
-													max_width = 400
-													margin = { 10 5 }
-												}
-
-												background = {
-													using = Background_Area_Dark
-												}
-
-												hbox = {
-													layoutpolicy_vertical = expanding
-													min_width = 70
-
-													background = {
-														visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-														using = Background_Frame
-														color = { 0.4 0.603 0.298 1 }
-														alpha = 0.6
-													}
-
-													background = {
-														visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-														using = Background_Area
-														color = { 0.4 0.603 0.298 1 }
-														alpha = 0.1
-													}
-
-													background = {
-														visible = "[EqualTo_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-														using = Background_Frame
-														using = Color_Grey
-														alpha = 0.4
-													}
-
-													background = {
-														visible = "[EqualTo_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-														using = Background_Area
-														using = Color_Grey
-														alpha = 0.1
-													}
-
-													text_single = {
-														min_width = 70
-														layoutpolicy_vertical = expanding
-
-														align = nobaseline|center
-														raw_text = "[Select_CString(GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0'), '#COLOR_GREEN ', '#COLOR_GRAY ')]x[SituationPhase.GetNumCompletionsOfCatalystForPhase(SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst)]#!"
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-
-				expand = {
-					visible = "[IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase )]"
 				}
 			}
 		}
@@ -884,6 +1391,477 @@ types HdHuangheTypes
 					datacontext = "[GetMapMode( 'county_prosperity' )]"
 				}
 			}
+		}
+	}
+
+	# 河防图上的地名（位置圆点已画在底图里）
+	type hd_hh_place_name = text_single {
+		default_format = "#high"
+		fontsize = 13
+		align = nobaseline
+		alwaystransparent = yes
+	}
+
+	# 河防图段牌：点击移镜头，受灾时底色转红，右侧标现存洪水场数
+	type hd_hh_segment_plate = flowcontainer {
+		ignoreinvisible = yes
+		spacing = 2
+
+		button_standard = {
+			size = { 60 25 }
+
+			block "segment_button" {}
+
+			icon = {
+				block "segment_hit" {}
+				size = { 100% 100% }
+				texture = "gfx/interface/colors/white.dds"
+				color = { 0.75 0.12 0.06 0.55 }
+				alwaystransparent = yes
+			}
+
+			text_single = {
+				parentanchor = center
+				max_width = 56
+				align = nobaseline
+				default_format = "#high"
+				alwaystransparent = yes
+				block "segment_name" {}
+			}
+		}
+
+		flowcontainer = {
+			block "segment_floods_visible" {}
+			parentanchor = vcenter
+			margin = { 4 1 }
+			spacing = 2
+
+			background = {
+				using = Background_Area_Dark
+			}
+
+			icon = {
+				size = { 20 20 }
+				parentanchor = vcenter
+				texture = "gfx/interface/icons/situation_types/natural_disaster_flood.dds"
+			}
+
+			text_single = {
+				parentanchor = vcenter
+				align = nobaseline
+				block "segment_floods" {}
+			}
+		}
+	}
+
+	# 三相河势条的节点（数据上下文 SituationPhaseType = 本节点阶段，SituationPhase = 当前阶段）
+	# 安流可去两端，两端只能回安流；能去的节点可点，点击选中该去向并翻到诱因页
+	type hd_hh_phase_node = widget {
+		size = { 50 50 }
+		alwaystransparent = no
+		tooltipwidget = {
+			using = situation_phase_type_tooltip
+		}
+
+		# 当前阶段：金色光圈、放大
+		widget = {
+			visible = "[ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetType.Self )]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+
+			icon = {
+				parentanchor = center
+				size = { 72 72 }
+				texture = "gfx/interface/component_masks/mask_glow.dds"
+				color = { 0.95 0.75 0.4 0.8 }
+				alwaystransparent = yes
+			}
+
+			icon = {
+				parentanchor = center
+				size = { 50 50 }
+				texture = "gfx/interface/window_regency/regency_level_bg.dds"
+				alwaystransparent = yes
+			}
+
+			icon = {
+				parentanchor = center
+				size = { 36 36 }
+				texture = "[SituationPhaseType.GetIcon]"
+				alwaystransparent = yes
+			}
+		}
+
+		# 其余阶段：缩小、减淡
+		widget = {
+			visible = "[Not( ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetType.Self ) )]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+
+			icon = {
+				parentanchor = center
+				size = { 40 40 }
+				texture = "gfx/interface/window_regency/regency_level_bg.dds"
+				alwaystransparent = yes
+			}
+
+			icon = {
+				parentanchor = center
+				size = { 27 27 }
+				texture = "[SituationPhaseType.GetIcon]"
+				alpha = 0.65
+				alwaystransparent = yes
+			}
+		}
+
+		button_normal = {
+			visible = "[And( Not( ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetType.Self ) ), Or( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' ), EqualTo_string( SituationPhaseType.GetKey, 'hh_stable' ) ) )]"
+			parentanchor = center
+			size = { 40 40 }
+			onclick = "[SituationWindow.SetSelectedFuturePhaseType( SituationPhaseType.Self )]"
+			onclick = "[GetVariableSystem.Set( 'hd_hh_tab', 'catalysts' )]"
+			tooltipwidget = {
+				using = situation_phase_type_tooltip
+			}
+
+			# 诱因页正在看的去向
+			icon = {
+				visible = "[And( GetVariableSystem.HasValue( 'hd_hh_tab', 'catalysts' ), ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, SituationPhaseType.Self ) )]"
+				parentanchor = center
+				size = { 58 58 }
+				texture = "gfx/interface/component_masks/mask_glow.dds"
+				color = { 0.6 0.75 0.95 0.45 }
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	# 节点下的两行字：阶段名与积分、每年增量与估算年数
+	type hd_hh_phase_caption = widget {
+		size = { 180 42 }
+
+		text_single = {
+			visible = "[ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetType.Self )]"
+			size = { 180 20 }
+			autoresize = no
+			text = "[SituationPhaseType.GetNameNoTooltip]"
+			default_format = "#high"
+			block "caption_align" { align = left|nobaseline }
+		}
+
+		text_single = {
+			visible = "[ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetType.Self )]"
+			position = { 0 20 }
+			size = { 180 20 }
+			autoresize = no
+			text = "hd_hh_win_caption_current"
+			default_format = "#medium"
+			block "caption_align" { align = left|nobaseline }
+		}
+
+		# 不能直达的一端
+		widget = {
+			visible = "[And( Not( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_stable' ) ), And( Not( ObjectsEqual( SituationPhaseType.Self, SituationPhase.GetType.Self ) ), Not( EqualTo_string( SituationPhaseType.GetKey, 'hh_stable' ) ) ) )]"
+			size = { 100% 100% }
+
+			text_single = {
+				size = { 180 20 }
+				autoresize = no
+				text = "[SituationPhaseType.GetNameNoTooltip]"
+				default_format = "#medium"
+				block "caption_align" { align = left|nobaseline }
+			}
+
+			text_single = {
+				position = { 0 20 }
+				size = { 180 20 }
+				autoresize = no
+				text = "hd_hh_win_caption_unreachable"
+				default_format = "#medium"
+				block "caption_align" { align = left|nobaseline }
+			}
+		}
+
+		# 可直达：从去向列表里取出本节点对应的那一条
+		flowcontainer = {
+			ignoreinvisible = yes
+			datamodel = "[SituationPhase.GetFuturePhases]"
+
+			item = {
+				widget = {
+					visible = "[ObjectsEqual( FutureSituationPhase.GetType.Self, SituationPhaseType.Self )]"
+					size = { 180 42 }
+
+					text_single = {
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_caption_progress"
+						block "caption_align" { align = left|nobaseline }
+					}
+
+					text_single = {
+						visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_disaster' ), Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+						position = { 0 20 }
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_rate_disaster"
+						tooltip = "hd_hh_win_rate_tt"
+						default_format = "#medium"
+						block "caption_align" { align = left|nobaseline }
+					}
+
+					text_single = {
+						visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ), And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, EqualTo_string( SituationPhase.GetType.GetKey, 'hh_disaster' ) ) )]"
+						position = { 0 20 }
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_rate_recover"
+						tooltip = "hd_hh_win_rate_tt"
+						default_format = "#medium"
+						block "caption_align" { align = left|nobaseline }
+					}
+
+					text_single = {
+						visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_stable' ), And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ) ) )]"
+						position = { 0 20 }
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_rate_decay"
+						tooltip = "hd_hh_win_rate_tt"
+						default_format = "#medium"
+						block "caption_align" { align = left|nobaseline }
+					}
+
+					text_single = {
+						visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_clear' ), And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_rate_clear' ), '(CFixedPoint)0' ) ) )]"
+						position = { 0 20 }
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_rate_clear"
+						tooltip = "hd_hh_win_rate_tt"
+						default_format = "#medium"
+						block "caption_align" { align = left|nobaseline }
+					}
+
+					text_single = {
+						visible = "[And( EqualTo_string( FutureSituationPhase.GetType.GetKey, 'hh_clear' ), And( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet, Not( GreaterThan_CFixedPoint( Situation.MakeScope.ScriptValue( 'hd_hh_gui_rate_clear' ), '(CFixedPoint)0' ) ) ) )]"
+						position = { 0 20 }
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_rate_none"
+						tooltip = "hd_hh_win_rate_tt"
+						default_format = "#medium"
+						block "caption_align" { align = left|nobaseline }
+					}
+
+					text_single = {
+						visible = "[Not( Situation.MakeScope.Var( 'hd_hh_n_size' ).IsSet )]"
+						position = { 0 20 }
+						size = { 180 20 }
+						autoresize = no
+						text = "hd_hh_win_rate_pending"
+						default_format = "#medium"
+						block "caption_align" { align = left|nobaseline }
+					}
+				}
+			}
+		}
+	}
+
+	# 沿河县门槛刻度
+	type hd_hh_threshold_mark = widget {
+		size = { 2 16 }
+		allow_outside = yes
+
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.9 0.75 0.42 1 }
+		}
+
+		text_single = {
+			fontsize = 13
+			default_format = "#medium"
+			align = nobaseline
+			block "mark_text" {}
+		}
+	}
+
+	# 河政要目一格：图标、名目、现状，右侧为今年给哪个方向加几分
+	type hd_hh_affair_cell = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 176 50 }
+		alwaystransparent = no
+
+		background = {
+			using = Background_Area_Dark
+		}
+
+		icon = {
+			parentanchor = left|vcenter
+			position = { 8 0 }
+			size = { 28 28 }
+			alwaystransparent = yes
+			block "affair_icon" {}
+		}
+
+		text_single = {
+			position = { 42 5 }
+			max_width = 100
+			default_format = "#medium"
+			align = nobaseline
+			alwaystransparent = yes
+			block "affair_name" {}
+		}
+
+		flowcontainer = {
+			position = { 42 25 }
+			ignoreinvisible = yes
+			alwaystransparent = yes
+			block "affair_status" {}
+		}
+
+		widget = {
+			parentanchor = right|vcenter
+			position = { -8 0 }
+			size = { 60 26 }
+			alwaystransparent = yes
+			block "affair_points" {}
+		}
+	}
+
+	# 治河之策行尾的状态字
+	type hd_hh_state_tag = text_single {
+		parentanchor = right|vcenter
+		position = { -12 0 }
+		align = right|nobaseline
+		alwaystransparent = yes
+	}
+
+	# 治河之策：大工程“驯服黄河”，外观仿 button_decision_entry
+	type hd_hh_project_entry = button_standard {
+		layoutpolicy_horizontal = expanding
+		size = { 0 47 }
+		datacontext = "[GetGreatProjectType( 'hd_hh_wangjing_project' )]"
+		tooltip = "[GreatProjectType.GetGreatProjectItemDescriptionTooltip( GetPlayer.Self )]"
+		using = tooltip_ws
+
+		margin_widget = {
+			size = { 100% 100% }
+			margin = { 2 2 }
+			scissor = yes
+
+			proportional_icon = {
+				parentanchor = right|top
+				size = { 45% 100% }
+				texture = "[GreatProjectType.GetIllustration( GetPlayer.Self )]"
+				alpha = 0.6
+				mirror = horizontal
+
+				modify_texture = {
+					texture = "gfx/interface/component_masks/mask_fade_horizontal_extended.dds"
+					blend_mode = alphamultiply
+				}
+			}
+		}
+
+		text_single = {
+			position = { 14 3 }
+			max_width = 400
+			text = "hd_hh_win_act_project_name"
+			default_format = "#clickable"
+			align = nobaseline
+			alwaystransparent = yes
+		}
+
+		text_single = {
+			position = { 14 22 }
+			max_width = 430
+			text = "hd_hh_win_act_project"
+			default_format = "#medium"
+			align = nobaseline
+			alwaystransparent = yes
+		}
+	}
+
+	# 诱因一条：点数、名目与说明、已发生次数。去河决或从海晏河清退回为坏（红底），否则为好（绿底）
+	type hd_hh_catalyst_entry = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 0 64 }
+
+		background = {
+			using = Background_Area_Dark
+		}
+
+		widget = {
+			position = { 8 12 }
+			size = { 62 40 }
+
+			background = {
+				visible = "[Or( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ), EqualTo_string( SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetKey, 'hh_disaster' ) )]"
+				texture = "gfx/interface/component_masks/mask_rough_edges.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 20 20 }
+				texture_density = 2
+				color = { 0.35 0.14 0.1 0.8 }
+			}
+
+			background = {
+				visible = "[Not( Or( EqualTo_string( SituationPhase.GetType.GetKey, 'hh_clear' ), EqualTo_string( SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetKey, 'hh_disaster' ) ) )]"
+				texture = "gfx/interface/component_masks/mask_rough_edges.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 20 20 }
+				texture_density = 2
+				color = { 0.18 0.3 0.14 0.8 }
+			}
+
+			text_single = {
+				parentanchor = center
+				text = "hd_hh_win_catalyst_points"
+				using = Font_Size_Medium
+				default_format = "#high"
+				align = nobaseline
+			}
+		}
+
+		text_single = {
+			position = { 82 4 }
+			max_width = 390
+			text = "[SituationCatalystEntry.GetCatalyst.GetNameNoTooltip]"
+			default_format = "#high"
+			align = nobaseline
+		}
+
+		text_multi = {
+			position = { 82 26 }
+			size = { 400 36 }
+			autoresize = no
+			text = "[SituationCatalystEntry.GetCatalystDescription]"
+			default_format = "#medium"
+			fontsize = 13
+			align = top|left
+		}
+
+		text_single = {
+			visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
+			parentanchor = right|vcenter
+			position = { -14 0 }
+			text = "hd_hh_win_catalyst_count"
+			tooltip = "hd_hh_win_catalyst_count_tt"
+			using = Font_Size_Medium
+			default_format = "#high"
+			align = right|nobaseline
+		}
+
+		text_single = {
+			visible = "[EqualTo_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
+			parentanchor = right|vcenter
+			position = { -14 0 }
+			text = "hd_hh_win_catalyst_count"
+			tooltip = "hd_hh_win_catalyst_count_tt"
+			using = Font_Size_Medium
+			default_format = "#medium"
+			align = right|nobaseline
 		}
 	}
 }

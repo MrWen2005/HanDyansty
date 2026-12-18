@@ -1,0 +1,226 @@
+﻿# 黄河局势窗口（gui/window_hd_huanghe.gui）专用的只读数值，不参与任何结算。
+# 诱因点数一律引用 hd_hh_values.txt 的 hd_hh_cv_*，不另抄数字。
+# 变量由 hd_hh_yearly_counts_effect 每年写一次，首次年度结算之前不存在，所以都先查 has_variable。
+
+############################
+# root = 局势。每年固定会来的诱因合计（劫掠、修堤、决河等一次性的不算），供估算"约几年"
+############################
+
+# 安流 → 河决
+hd_hh_gui_rate_disaster = {
+	value = hd_hh_cv_yearly_decay
+	add = hd_hh_cv_size_disaster
+	add = hd_hh_cv_flood_yearly
+	add = hd_hh_cv_division
+	if = {
+		limit = { has_variable = hd_hh_loess_farming }
+		add = hd_hh_cv_loess_farming_disaster
+	}
+}
+
+# 安流 → 海晏河清。没有"岁月流逝"一项，可以为 0
+hd_hh_gui_rate_clear = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_hh_unity_ruler }
+		add = hd_hh_cv_unity
+	}
+	if = {
+		limit = { has_variable = hd_hh_loess_pasture }
+		add = hd_hh_cv_loess_pasture
+	}
+}
+
+# 河决 → 安流，或海晏河清 → 安流
+hd_hh_gui_rate_stable = {
+	value = 0
+	if = {
+		limit = { situation_current_phase = hh_disaster }
+		add = hd_hh_cv_yearly_recover
+		add = hd_hh_gui_rate_clear
+	}
+	else = {
+		add = hd_hh_cv_yearly_decay
+		add = hd_hh_cv_size_stable
+		if = {
+			limit = { has_variable = hd_hh_loess_farming }
+			add = hd_hh_cv_loess_farming_stable
+		}
+	}
+}
+
+############################
+# root = 局势。河政要目六格：正数 = 今年向坏的点数，负数 = 向好的点数，0 = 没有
+############################
+hd_hh_gui_pts_flood = {
+	value = 0
+	if = {
+		limit = { situation_current_phase = hh_stable }
+		add = hd_hh_cv_flood_yearly
+	}
+}
+hd_hh_gui_pts_size = {
+	value = 0
+	if = {
+		limit = { situation_current_phase = hh_stable }
+		add = hd_hh_cv_size_disaster
+	}
+	else_if = {
+		limit = { situation_current_phase = hh_clear }
+		add = hd_hh_cv_size_stable
+	}
+}
+hd_hh_gui_pts_division = {
+	value = 0
+	if = {
+		limit = { situation_current_phase = hh_stable }
+		add = hd_hh_cv_division
+	}
+}
+hd_hh_gui_pts_unity = {
+	value = 0
+	if = {
+		limit = {
+			NOT = { situation_current_phase = hh_clear }
+			has_variable = hd_hh_unity_ruler
+		}
+		subtract = hd_hh_cv_unity
+	}
+}
+hd_hh_gui_pts_loess = {
+	value = 0
+	if = {
+		limit = {
+			NOT = { situation_current_phase = hh_clear }
+			has_variable = hd_hh_loess_pasture
+		}
+		subtract = hd_hh_cv_loess_pasture
+	}
+	if = {
+		limit = { has_variable = hd_hh_loess_farming }
+		if = {
+			limit = { situation_current_phase = hh_stable }
+			add = hd_hh_cv_loess_farming_disaster
+		}
+		else_if = {
+			limit = { situation_current_phase = hh_clear }
+			add = hd_hh_cv_loess_farming_stable
+		}
+	}
+}
+hd_hh_gui_pts_years = {
+	value = 0
+	if = {
+		limit = { situation_current_phase = hh_disaster }
+		subtract = hd_hh_cv_yearly_recover
+	}
+	else = {
+		add = hd_hh_cv_yearly_decay
+	}
+}
+
+############################
+# root = 局势。现状
+############################
+hd_hh_gui_n_floods = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_hh_n_floods }
+		add = var:hd_hh_n_floods
+	}
+}
+hd_hh_gui_n_size = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_hh_n_size }
+		add = var:hd_hh_n_size
+	}
+}
+hd_hh_gui_n_indep = {
+	value = 0
+	if = {
+		limit = { has_variable = hd_hh_n_indep }
+		add = var:hd_hh_n_indep
+	}
+}
+# 占黄泛区县最多的统治者占几成（百分数，向下取整，免得 69.6 显示成 70 却未达标）
+hd_hh_gui_best_percent = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = hd_hh_best_count
+			has_variable = hd_hh_n_area
+			var:hd_hh_n_area > 0
+		}
+		add = hd_hh_best_x100_value
+		divide = var:hd_hh_n_area
+		floor = yes
+	}
+}
+# 距下次发水还有几次年度结算（hd_hh_yearly_effect：hd_hh_dis_years 满 3 发水）
+hd_hh_gui_next_flood = {
+	value = 3
+	if = {
+		limit = { has_variable = hd_hh_dis_years }
+		subtract = var:hd_hh_dis_years
+	}
+	min = 1
+}
+
+# 各段现存洪水。直接数全局列表，不等年度结算；北、中两段有重叠县，重叠处两段各算一场
+hd_hh_gui_floods_north = {
+	value = 0
+	every_in_global_list = {
+		variable = ongoing_floods
+		limit = { var:epicenter_county ?= { title_province = { geographical_region = yellow_influence_north } } }
+		add = 1
+	}
+}
+hd_hh_gui_floods_mid = {
+	value = 0
+	every_in_global_list = {
+		variable = ongoing_floods
+		limit = { var:epicenter_county ?= { title_province = { geographical_region = yellow_influence_mid } } }
+		add = 1
+	}
+}
+hd_hh_gui_floods_south = {
+	value = 0
+	every_in_global_list = {
+		variable = ongoing_floods
+		limit = { var:epicenter_county ?= { title_province = { geographical_region = yellow_influence_south } } }
+		add = 1
+	}
+}
+
+############################
+# root = 角色
+############################
+
+# 境内（含封臣）沿河县数。与 hd_hh_realm_river_counties_value 结果相同，只是改为遍历 59 个沿河县，
+# 不扫全境：窗口开着时界面会反复求值
+hd_hh_gui_realm_river = {
+	value = 0
+	every_county_in_region = {
+		region = yellow_river_region
+		limit = {
+			holder ?= {
+				OR = {
+					this = root
+					is_vassal_or_below_of = root
+				}
+			}
+		}
+		add = 1
+	}
+}
+
+# 直辖沿河县里已有"缮完故堤"的
+hd_hh_gui_diked = {
+	value = 0
+	every_held_title = {
+		title_tier = county
+		limit = { has_county_modifier = hd_hh_dike_county_modifier }
+		add = 1
+	}
+}

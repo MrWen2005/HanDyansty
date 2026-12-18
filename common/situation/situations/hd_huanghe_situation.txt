@@ -7,7 +7,7 @@
 
 hd_huanghe = {
 	window = situation
-	gui_window_name = window_hd_huanghe	# gui/window_hd_huanghe.gui：原版局势窗口 + 全部参与者人物框
+	gui_window_name = window_hd_huanghe	# gui/window_hd_huanghe.gui：河防图 + 三相河势条 + 三个分页
 	gui_tooltip_group_focused = yes
 	situation_group_type = major
 	sort_order = 4
@@ -91,7 +91,7 @@ hd_huanghe = {
 			}
 		}
 		hh_stable = {	# 稳定
-			icon = "gfx/interface/icons/icon_great_project.dds"
+			icon = "gfx/interface/icons/situation_types/hd_huanghe.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/bp3_riverside.dds"
 			texture = "gfx/interface/illustrations/event_scenes/bp3_riverside.dds"
 			on_start = {
@@ -134,8 +134,8 @@ hd_huanghe = {
 		}
 		hh_clear = {	# 海晏河清
 			icon = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/tgp_chinese_city.dds"
-			texture = "gfx/interface/illustrations/event_scenes/tgp_chinese_city.dds"
+			illustration = "gfx/interface/illustrations/terrain_types/floodplains.dds"
+			texture = "gfx/interface/illustrations/terrain_types/floodplains.dds"
 			on_start = {
 				hd_hh_phase_start_effect = { PHASE = clear }
 			}
@@ -157,5 +157,15 @@ hd_huanghe = {
 				}
 			}
 		}
+	}
+
+	##################################################
+	# 窗口里列出的决议（[SituationWindow.GetSituationDecisions]；不能用的由决议自己的 is_shown 隐藏）
+	##################################################
+	situation_decisions = {
+		hd_hh_decision_dike
+		hd_hh_decision_zhongce
+		hd_hh_decision_shangce
+		hd_hh_decision_flood_weapon
 	}
 }

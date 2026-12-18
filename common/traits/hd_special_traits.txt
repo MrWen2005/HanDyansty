@@ -33,3 +33,92 @@ hd_laodang_yizhuang = {
 	ruler_designer_cost = 0
 	shown_in_ruler_designer = no
 }
+
+# ============================================================
+# 汉家特质：智迟 / 飞将 / 毒士
+# 阴谋阶段时长单位为“天”，以原版 00_scheme_values 档位近似百分比
+# ============================================================
+
+hd_zhichi = {
+	category = fame
+	icon = hd_zhichi.dds
+	desc = trait_hd_zhichi_desc
+
+	intrigue = 2
+	enemy_hostile_scheme_success_chance_add = 5 # 阴谋保护 -5%
+	hostile_scheme_phase_duration_add = minor_scheme_phase_duration_malus_value # 阴谋长度约 +15%（+10 天）
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}
+
+hd_feijiang = {
+	category = fame
+	icon = hd_feijiang.dds
+	desc = trait_hd_feijiang_desc
+
+	prowess = 3
+	dread_baseline_add = 10
+	movement_speed = 0.15
+	knight_effectiveness_mult = 0.05
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}
+
+hd_dushi = {
+	category = fame
+	icon = hd_dushi.dds
+	desc = trait_hd_dushi_desc
+
+	intrigue = 3
+	diplomacy = 1
+	enemy_hostile_scheme_success_chance_add = -50 # 阴谋保护 +50%
+	owned_hostile_scheme_success_chance_add = 10
+	hostile_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value # 阴谋长度约 -8%（-5 天）
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}
+
+# ============================================================
+# 汉家特质：执法者 / 战略大师
+# ============================================================
+
+hd_zhifazhe = {
+	category = fame
+	icon = hd_zhifazhe.dds
+	desc = trait_hd_zhifazhe_desc
+
+	stewardship = 2
+	governor_efficiency_add = 0.08
+	popular_opinion_add = 5
+	monthly_control_change_when_below_baseline_mult = 0.15 # 1.21 已无 monthly_county_control_growth_*，同 zz_hdn_sj_modifiers 迁移
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}
+
+hd_zhanlue_dashi = {
+	category = fame
+	icon = hd_zhanlue_dashi.dds
+	desc = trait_hd_zhanlue_dashi_desc
+
+	martial = 2
+	advantage = 2
+	max_combat_roll = 4
+	counter_efficiency = 0.1
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}

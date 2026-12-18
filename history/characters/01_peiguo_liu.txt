@@ -39,14 +39,15 @@ peifengyi_liu_003={ #刘恒 汉文帝
 	rite=jingxue
 	father = peifengyi_liu_002
 	#mother = 薄姬
-	#spouses = 代王王后, 窦漪
+	#spouse = fufeng_dou_049 #扶风窦漪
 	#consorts = 慎夫人, 尹姬
 	-203.1.1 = { birth = yes }
+	-179.1.1 = { add_spouse = fufeng_dou_049 }
 	-157.7.6 = {
 		trait = SanGong_miaohao_27 #太宗
 		trait = SanGong_XiongZhu #圣明治世
 		give_nickname = Han_XiaoWen_history #汉太宗 孝文皇帝
-		death = yes	
+		death = yes
 	}
 }
 peifengyi_liu_004={ #刘启 汉景帝
@@ -55,17 +56,17 @@ peifengyi_liu_004={ #刘启 汉景帝
 	culture=han
 	rite=jingxue
 	father = peifengyi_liu_003
-	#mother = 窦漪
+	mother = fufeng_dou_049 #扶风窦漪
 	#spouses = 薄皇后, 王娡
 	#consorts = 栗姬, 程姬, 贾夫人, 唐姬, 王儿姁
 	-188.1.1 = { birth = yes }
 	-141.3.9 = {
 		trait = SanGong_XiongZhu #圣明治世
 		give_nickname = Han_XiaoJing_history #汉孝景皇帝
-		death = yes	
+		death = yes
 	}
 }
-peifengyi_liu_005={ #刘发 长沙定王 
+peifengyi_liu_005={ #刘发 长沙定王
 	dynasty_house = peiguo_liu  #沛丰邑中阳里刘氏
 	name="Fa_767C" #"发"
 	culture=han
@@ -74,7 +75,7 @@ peifengyi_liu_005={ #刘发 长沙定王
 	#mother = 唐姬
 	#birth date unknown
 	-167.1.1 = { birth = yes }
-	-129.1.1 = {
+	-127.1.1 = {
 		death = yes
 		give_nickname = shihao_changshadingwang
 	}
@@ -2342,7 +2343,7 @@ liu_qin={#刘钦 南顿令
 liu_yan={#刘縯，字伯升 齐武王
 	name="Yan_7E2F_HD"
 	father="liu_qin"
-	#mother = 南阳樊娴都 
+	mother = huyang_fan_020 #樊娴都
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	culture="jingzhou"
@@ -3320,7 +3321,7 @@ liu_xiu={
 	}
 	name="uuii_book_liu_xiu_name" #秀
 	father="liu_qin"
-	#mother = 南阳樊娴都 
+	mother = huyang_fan_020 #樊娴都
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	culture="jingzhou"
@@ -3354,6 +3355,7 @@ liu_fu_2={#刘辅 沛献王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = zhending_guo_004
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="8"
@@ -3588,6 +3590,7 @@ liu_yang={
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = yin_li_hua
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="7"
@@ -3597,8 +3600,8 @@ liu_yang={
 	learning="5"
 	prowess="7"
 	health=5.5
-	
-	 
+
+
 	28.7.1={
 		birth=yes
 	}
@@ -3611,6 +3614,7 @@ liu_kang={#刘康 济南安王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = zhending_guo_004
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="4"
@@ -3635,6 +3639,7 @@ liu_cang={#刘苍 东平宪王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = yin_li_hua
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="5"
@@ -3644,8 +3649,8 @@ liu_cang={#刘苍 东平宪王
 	learning="5"
 	prowess="6"
 	health=5.5
-	
-	 
+
+
 	30.7.1={
 		birth=yes
 	}
@@ -3659,6 +3664,7 @@ liu_jing={#刘荆 广陵思王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = yin_li_hua
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="5"
@@ -3682,6 +3688,7 @@ liu_heng={#刘衡 临淮怀公
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = yin_li_hua
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="5"
@@ -3691,8 +3698,8 @@ liu_heng={#刘衡 临淮怀公
 	learning="8"
 	prowess="6"
 	health=5.5
-	
-	 
+
+
 	33.7.1={
 		birth=yes
 	}
@@ -3706,6 +3713,7 @@ liu_yan_3={#刘焉 中山简王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = zhending_guo_004
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="7"
@@ -3715,9 +3723,9 @@ liu_yan_3={#刘焉 中山简王
 	learning="8"
 	prowess="8"
 	health=5.5
-	
+
 	trait=education_intrigue_4
-	 
+
 	trait=brave
 	trait=honest
 	trait=generous
@@ -3736,6 +3744,7 @@ liu_jing_2={#刘京 琅邪孝王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = yin_li_hua
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="6"
@@ -3745,8 +3754,8 @@ liu_jing_2={#刘京 琅邪孝王
 	learning="5"
 	prowess="9"
 	health=5.5
-	
-	 
+
+
 	35.7.1={
 		birth=yes
 	}
@@ -4011,7 +4020,7 @@ liu_chang={#刘畅 梁节王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_yang"
-	#mother = 阴贵人
+	mother = xinye_yin_029 #阴贵人
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="5"
@@ -4217,7 +4226,7 @@ liu_qing={#刘庆 清河孝王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_da"
-	#mother = 宋贵人
+	mother = guangping_song_010 #敬隐皇后
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="8"
@@ -5804,9 +5813,9 @@ peifengyi_liu_015={ #刘仲 鲁哀王
 	culture=han
 	rite=jingxue
 	father = liu_qin
-	#mother = 樊娴都 daughter of 樊重
+	mother = huyang_fan_020 #樊娴都
 	#birth date unknown
-	-36.1.1={ 
+	-14.1.1={ ## 原值 -36.1.1，按兄刘縯、弟刘秀生年推定
 		birth=yes
 	}
 	22.1.1={
@@ -6575,13 +6584,13 @@ chengwuhou_liu_yan = {#刘弇
 }
 #初，顺叔父弘娶于樊氏，皇妣之从妹也
 #东观记曰：“弘字孺孙，先起义兵，卒。
-peifengyi_liu_076={ #刘庆字翁敖
+peifengyi_liu_076={ #刘弘字孺孙
 	dynasty_house = nanyang_liu #南阳章陵刘氏
-	name="Qing_5E86"
+	name="Hong_5F18"
 	culture=han
 	rite=jingxue
 	father = peifengyi_liu_009
-	#spouse = 南阳樊氏，樊娴都从妹
+	#spouse = huyang_fan_027 #南阳樊氏，樊娴都从妹
 	#birth and death dates unknown
 	-40.1.1 = { birth = yes }
 	8.1.1 = {
@@ -6594,10 +6603,10 @@ peifengyi_liu_077={ #刘敏 越骑校尉
 	name="Min_654F"
 	culture=han
 	rite=jingxue
-	father = peifengyi_liu_009
-	#spouse = 南阳樊氏，樊娴都从妹
+	father = peifengyi_liu_076 #刘弘
+	mother = huyang_fan_027 #樊氏
 	#birth and death dates unknown
-	-6.1 = { birth = yes }
+	-6.1.1 = { birth = yes }
 	60.1.1 = {
 		death = yes
 	}
@@ -6607,10 +6616,10 @@ peifengyi_liu_078={ #刘国
 	name="Guo_56FD"
 	culture=han
 	rite=jingxue
-	father = peifengyi_liu_009
-	#spouse = 南阳樊氏，樊娴都从妹
+	father = peifengyi_liu_076 #刘弘
+	mother = huyang_fan_027 #樊氏
 	#birth and death dates unknown
-	-2.1 = { birth = yes }
+	-2.1.1 = { birth = yes }
 	58.1.1 = {
 		death = yes
 	}
@@ -6844,6 +6853,7 @@ liu_jiang={#刘强/刘疆 东海恭王
 	trait = historical_character
 	dynasty_house= tanxian_liu #东海郯县刘氏
 	father="liu_xiu"
+	mother = zhending_guo_004
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="8"
@@ -7908,6 +7918,7 @@ liu_yan_2={#刘延 阜陵质王
 	trait = historical_character
 	dynasty_house = nanyang_liu #南阳章陵刘氏
 	father="liu_xiu"
+	mother = zhending_guo_004
 	culture="jingzhou"
 	rite="jingxue"
 	diplomacy="7"
@@ -8379,9 +8390,9 @@ liangwang_liu_wu = {#刘武 梁孝王
 	culture=han
 	rite=jingxue
 	father = peifengyi_liu_003
-	#mother = 窦漪
+	mother = fufeng_dou_049 #扶风窦漪
 	-186.1.1 = { birth = yes }
-	-144.7.6 = { 
+	-144.7.6 = {
 		death = yes
 		give_nickname = shihao_liangxiaowang
 	}
@@ -8517,4 +8528,621 @@ liangwang_liu_yu = {#刘纡
 	29.1.1 = { 
 		death = { death_reason = death_execution }
 	}
+}
+
+changshanwang_liu_shun = { #刘舜，常山宪王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Shun_821C"
+	culture = han
+	rite = jingxue
+	father = peifengyi_liu_004
+	#mother = 王儿姁
+	trait = historical_character
+	-152.1.1 = { birth = yes }
+	-113.1.1 = {
+		give_nickname = shihao_changshanxianwang
+		death = yes
+	}
+}
+
+changshan_liu_zhuo = { #刘棁，刘舜子
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Zhuo_68C1"
+	culture = han
+	rite = jingxue
+	father = changshanwang_liu_shun
+	trait = historical_character
+	-135.1.1 = { birth = yes }
+	-100.1.1 = { death = yes }
+}
+
+changshan_liu_bo = { #刘勃，刘舜子，常山王（后废）
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Bo_52C3"
+	culture = han
+	rite = jingxue
+	father = changshanwang_liu_shun
+	trait = historical_character
+	-132.1.1 = { birth = yes }
+	-95.1.1 = { death = yes }
+}
+
+zhendingwang_liu_ping = { #刘平，真定顷王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Ping_5E73"
+	culture = han
+	rite = jingxue
+	father = changshanwang_liu_shun
+	trait = historical_character
+	-130.1.1 = { birth = yes }
+	-88.1.1 = {
+		give_nickname = shihao_zhendingqingwang
+		death = yes
+	}
+}
+
+changshan_liu_shang = { #刘商，泗水思王，刘舜子
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Shang_5546"
+	culture = han
+	rite = jingxue
+	father = changshanwang_liu_shun
+	trait = historical_character
+	-127.1.1 = { birth = yes }
+	-101.1.1 = {
+		give_nickname = shihao_sishuisiwang
+		death = yes
+	}
+}
+
+sishuiwang_liu_anshi = { #刘安世，泗水哀王，刘商子
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Anshi_5B89_4E16"
+	culture = han
+	rite = jingxue
+	father = changshan_liu_shang
+	trait = historical_character
+	-105.1.1 = { birth = yes }
+	-100.1.1 = {
+		give_nickname = shihao_sishuiaiwang
+		death = yes
+	}
+}
+
+sishuiwang_liu_he = { #刘贺，泗水戴王，刘安世弟
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "He_8D3A"
+	culture = han
+	rite = jingxue
+	father = changshan_liu_shang
+	trait = historical_character
+	-102.1.1 = { birth = yes }
+	-78.1.1 = {
+		give_nickname = shihao_sishuidaiwang
+		death = yes
+	}
+}
+
+sishuiwang_liu_nuan = { #刘暖，泗水勤王，刘贺遗腹子
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Xuan_6696"
+	culture = han
+	rite = jingxue
+	father = sishuiwang_liu_he
+	trait = historical_character
+	-78.1.1 = { birth = yes }
+	-39.1.1 = {
+		give_nickname = shihao_sishuiqinwang
+		death = yes
+	}
+}
+
+sishuiwang_liu_jun = { #刘骏，泗水戾王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Jun_9A8F"
+	culture = han
+	rite = jingxue
+	father = sishuiwang_liu_nuan
+	trait = historical_character
+	-58.1.1 = { birth = yes }
+	-8.1.1 = {
+		give_nickname = shihao_sishuiliwang
+		death = yes
+	}
+}
+
+sishuiwang_liu_jing = { #刘靖，泗水王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Jing_9756"
+	culture = han
+	rite = jingxue
+	father = sishuiwang_liu_jun
+	trait = historical_character
+	-33.1.1 = { birth = yes }
+	19.1.1 = {
+		death = yes #王莽时绝
+	}
+}
+
+zhendingwang_liu_yan = { #刘偃，真定烈王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Yan_5043"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_ping
+	trait = historical_character
+	-110.1.1 = { birth = yes }
+	-70.1.1 = {
+		give_nickname = shihao_zhendingliewang
+		death = yes
+	}
+}
+
+zhendingwang_liu_you = { #刘由，真定孝王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "You_7531"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_yan
+	trait = historical_character
+	-88.1.1 = { birth = yes }
+	-48.1.1 = {
+		give_nickname = shihao_zhendingxiaowang
+		death = yes
+	}
+}
+
+zhendingwang_liu_yong = { #刘雍，真定安王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Yong_96CD"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_you
+	trait = historical_character
+	-67.1.1 = { birth = yes }
+	-22.1.1 = {
+		give_nickname = shihao_zhendinganwang
+		death = yes
+	}
+}
+
+zhendingwang_liu_pu = { #刘普，真定共王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Pu_666E"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_yong
+	trait = historical_character
+	-45.1.1 = { birth = yes }
+	-7.1.1 = {
+		give_nickname = shihao_zhendinggongwang
+		death = yes
+	}
+}
+
+zhendingwang_liu_yang = { #刘杨
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Yang_6768"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_pu
+	trait = historical_character
+	-22.1.1 = { birth = yes }
+	26.1.1 = {
+		death = { death_reason = death_execution killer = geng_chun_2 } #与弟刘让谋反，遣前将军耿纯诛之
+	}
+}
+
+linyihou_liu_rang = { #刘让，临邑侯，真定王杨弟
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "Rang_8BA9"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_pu
+	trait = historical_character
+	-20.1.1 = { birth = yes }
+	26.1.1 = {
+		death = { death_reason = death_execution killer = geng_chun_2 } #与兄刘杨谋反，遣前将军耿纯诛之
+	}
+}
+
+zhendingwang_liu_de = { #刘得，真定王，刘杨子
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name = "De_5F97"
+	culture = han
+	rite = jingxue
+	father = zhendingwang_liu_yang
+	trait = historical_character
+	-2.1.1 = { birth = yes }
+	50.1.1 = { death = yes }
+}
+
+peifengyi_liu_yincheng = { # 刘坚得 阴城公主
+	father = liu_qing
+	name = "Jiande_575A_5F97"
+	female = yes
+	dynasty_house = nanyang_liu #南阳章陵刘氏
+	culture = han
+	rite = jingxue
+	trait = historical_character
+	100.1.1 = { birth = yes }
+	130.1.1 = {
+		death = { death_reason = death_execution killer = fufeng_ban_015 } #始积怒，永建五年，遂拔刃杀主
+	}
+}
+
+guanglingwang_liu_xu = {#刘胥 广陵厉王
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Xu_80E5"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = WesternHan4
+	#birth and death dates unknown
+	-119.1.1 = { birth = yes }
+	-54.1.1 = {
+		death = { death_reason = death_suicide }
+		give_nickname = shihao_guanglingliwang
+	}
+}
+
+guanglingwang_liu_ba = {#刘霸 广陵孝王
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Ba_9738"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_xu
+	#birth and death dates unknown
+	-87.1.1 = { birth = yes }
+	-35.1.1 = {
+		death = yes
+		give_nickname = shihao_guanglingxiaowang
+	}
+}
+
+guanglingwang_liu_yi = {#刘意 广陵共王
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Yi_610F"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_ba
+	-57.1.1 = { birth = yes }
+	-32.1.1 = {
+		death = yes
+		give_nickname = shihao_guanglinggongwang
+	}
+}
+
+guanglingwang_liu_hu = {#刘护 广陵哀王
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Hu_62A4"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_yi
+	## 人物包原值 -30.1.1，按亲属年代推定为 -33.1.1。
+	-33.1.1 = { birth = yes }
+	-17.1.1 = {
+		death = yes
+		give_nickname = shihao_guanglingaiwang
+	}
+}
+
+guanglingwang_liu_shou = {#刘守 广陵靖王
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Shou_5B88"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_ba
+	-40.1.1 = { birth = yes }
+	7.1.1 = {
+		death = yes
+		give_nickname = shihao_guanglingjingwang
+	}
+}
+
+guanglingwang_liu_hong = {#刘宏
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Hong_5B8F"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_shou
+	-6.1.1 = { birth = yes }
+	33.1.1 = {
+		death = yes
+	}
+}
+
+guanglingwang_liu_dongzi = {#董訾 广陵厉王刘胥之女
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Dongzi_8463_8A3E"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_ba
+	female = yes
+	-66.1.1 = { birth = yes }
+	-28.1.1 = { death = yes }
+}
+
+guanglingwang_liu_husheng = {#胡生 广陵厉王刘胥之女
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Husheng_80E1_751F"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_ba
+	female = yes
+	-61.1.1 = { birth = yes }
+	-25.1.1 = { death = yes }
+}
+
+guangling_liu_001 = {#刘某
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Bo_999B" #随机
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guanglingwang_liu_hong
+	31.1.1 = { birth = yes }
+	88.1.1 = {
+		death = yes
+	}
+}
+
+guangling_liu_002 = {#刘辩（祥），清河太守
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Bian_8FA9"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guangling_liu_001
+	70.1.1 = { birth = yes }
+	131.1.1 = {
+		death = yes
+	}
+}
+
+guangling_liu_003 = {#刘瑜字季节 侍中
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Yu_745C"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guangling_liu_002
+	100.1.1 = { birth = yes }
+	168.9.7 = {
+		death = { death_reason = death_execution }#及武败，瑜、勋并被诛
+	}
+}
+
+guangling_liu_004 = {#刘琬
+	dynasty_house = guangling_liu #广陵刘氏
+	name="Wan_742C"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = guangling_liu_003
+	133.1.1 = { birth = yes }
+	198.1.1 = {
+		death = yes
+	}
+}
+
+changshawang_liu_yong = {#刘庸 长沙戴王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name="Yong_5EB8"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = peifengyi_liu_005
+	-145.1.1 = { birth = yes }
+	-100.1.1 = {
+		death = yes
+		give_nickname = shihao_changshadaiwang
+	}
+}
+
+changshawang_liu_fuyou = {#刘鲋𬶋 长沙顷王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name="Fuyou_9C8B_2CD8B"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = changshawang_liu_yong
+	-121.1.1 = { birth = yes }
+	-83.1.1 = {
+		death = yes
+		give_nickname = shihao_changshaqingwang
+	}
+}
+
+changshawang_liu_jiande = {#刘建德 长沙剌王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name="Jiande_5EFA_5FB7"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = changshawang_liu_fuyou
+	-101.1.1 = { birth = yes }
+	-49.1.1 = {
+		death = yes
+		give_nickname = shihao_changshalawang
+	}
+}
+
+changshawang_liu_dan = {#刘旦 长沙炀王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name="Dan_65E6"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = changshawang_liu_jiande
+	-78.1.1 = { birth = yes }
+	-47.1.1 = {
+		death = yes
+		give_nickname = shihao_changshayangwang
+	}
+}
+
+changshawang_liu_zong = {#刘宗 长沙孝王
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name="Zong_5B97"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = changshawang_liu_jiande
+	-73.1.1 = { birth = yes }
+	-41.1.1 = {
+		death = yes #元帝初元三年复立，五年薨
+		give_nickname = shihao_changshaxiaowang
+	}
+}
+
+changshawang_liu_luru = {#刘鲁入
+	dynasty_house = peiguo_liu #沛丰邑中阳里刘氏
+	name="Luru_9C81_5165"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = changshawang_liu_zong
+	-48.1.1 = { birth = yes }
+	9.1.1 = {
+		death = yes #王莽时绝
+	}
+}
+
+quanlinghou_liu_xian = {#刘贤 泉陵节侯
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Xian_8D24"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = peifengyi_liu_005
+	-129.1.1 = { birth = yes }
+	-70.1.1 = {
+		death = yes #本始四年谥节
+		give_nickname = shihao_quanlingjiehou
+	}
+}
+
+quanlinghou_liu_zhending = {#刘真定 泉陵戴侯
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Zhending_771F_5B9A"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanlinghou_liu_xian
+	-97.1.1 = { birth = yes }
+	-49.1.1 = {
+		death = yes #孝宣黄龙元年谥戴
+		give_nickname = shihao_quanlingdaihou
+	}
+}
+
+quanlinghou_liu_qing = {#刘庆 泉陵顷侯
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Qing_5E86"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanlinghou_liu_zhending
+	-65.1.1 = { birth = yes }
+	5.1.1 = {
+		death = yes
+		give_nickname = shihao_quanlingqinghou
+	}
+}
+
+quanling_liu_gu = {#刘骨
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Gu_9AA8"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanlinghou_liu_qing
+	-26.1.1 = { birth = yes }
+	29.1.1 = { death = yes }
+}
+
+quanling_liu_qun = {#刘逡
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Qun_9021"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_gu
+	20.1.1 = { birth = yes }
+	75.1.1 = { death = yes }
+}
+
+quanling_liu_xuan = {#刘铉
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Xuan_94C9"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_qun
+	50.1.1 = { birth = yes }
+	99.1.1 = { death = yes }
+}
+
+quanling_liu_yi = {#刘翼
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Yi_7FFC"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_xuan
+	82.1.1 = { birth = yes }
+	147.1.1 = { death = yes }
+}
+
+quanling_liu_you = {#刘优
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="You_4F18"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_yi
+	114.1.1 = { birth = yes }
+	166.1.1 = { death = yes }
+}
+
+quanling_liu_shi = {#刘氏，刘优之女
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Shi_6C0F"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_you
+	female = yes
+	155.1.1 = { birth = yes }
+	197.1.1 = { death = yes }
+}
+
+quanling_liu_shao = {#刘绍
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Shao_7ECD"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_you
+	150.1.1 = { birth = yes }
+	196.1.1 = { death = yes }
+}
+
+quanling_liu_min = {#刘敏 蜀汉左护军、扬威将军
+	dynasty_house = quanling_liu #零陵泉陵刘氏
+	name="Min_654F"
+	trait = historical_character
+	culture=han
+	rite=jingxue
+	father = quanling_liu_shao
+	185.1.1 = { birth = yes }
+	240.1.1 = { death = yes }
 }

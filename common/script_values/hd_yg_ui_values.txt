@@ -1,0 +1,9 @@
+﻿# 衣冠南渡界面挑左右两人时比大小用。Scope：角色
+# 挟天子的权臣代表朝廷，按天子的疆域规模算
+hd_yg_ui_power_value = {
+	value = realm_size
+	if = {
+		limit = { hd_court_is_regent_trigger = yes }
+		value = title:h_china.holder.realm_size
+	}
+}

@@ -839,12 +839,12 @@ bian_ru={
 }
 
 ##### 【和洽】
-he_qia={
+he_qia={#和洽，字阳士 魏司徒
 	name="uuii_book_he_qia_name" #洽
 	trait = historical_character
-	dynasty_house="house_111010095001013"
-	culture="yuzhou"
-	rite="jingxue"
+	dynasty_house = xiping_he #汝南西平和氏
+	culture = yuzhou
+	rite = jingxue
 	diplomacy="5"
 	martial="7"
 	stewardship="7"
@@ -852,21 +852,15 @@ he_qia={
 	learning="7"
 	prowess="7"
 	health=5.5
-	
-	 
-	147.7.1={
-		birth=yes
-	}
-	230.7.1={
-		death=yes
-	}
+	167.1.1={ birth=yes }
+	235.1.1={ death=yes }
 }
 
 ##### 【和离】
-he_li={
+he_li={#和离
 	name="uuii_book_he_li_name" #离
 	trait = historical_character
-	dynasty_house="house_111010095001013"
+	dynasty_house = xiping_he #汝南西平和氏
 	father="he_qia"
 	culture="yuzhou"
 	rite="jingxue"
@@ -877,21 +871,15 @@ he_li={
 	learning="7"
 	prowess="6"
 	health=5.5
-	
-	 
-	183.7.1={
-		birth=yes
-	}
-	245.7.1={
-		death=yes
-	}
+	183.7.1={ birth=yes }
+	245.7.1={ death=yes }
 }
 
 ##### 【和适】
-he_shi={
+he_shi={#和适
 	name="uuii_book_he_shi_name" #适
 	trait = historical_character
-	dynasty_house="house_111010095001013"
+	dynasty_house = xiping_he #汝南西平和氏
 	father="he_qia"
 	culture="yuzhou"
 	rite="jingxue"
@@ -902,14 +890,8 @@ he_shi={
 	learning="9"
 	prowess="5"
 	health=5.5
-	
-	 
-	185.7.1={
-		birth=yes
-	}
-	257.7.1={
-		death=yes
-	}
+	185.7.1={ birth=yes }
+	257.7.1={ death=yes }
 }
 
 ##### 【郭江】

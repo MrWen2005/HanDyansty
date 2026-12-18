@@ -3,16 +3,18 @@
 ######################################################
 # 由局势 hd_yiguan_nandu 的 gui_window_name = window_hd_yiguan 打开（_situations.info:23-29：根控件须同名）。
 # 骨架：原版 window_tgp_natural_disaster.gui:4-30（单分区 + 自定义窗口），主页签尺寸 Window_Size_MainTab。
-# 版式：2026-11-27 改为逐块仿原版 window_struggle.gui（伊朗间奏曲等斗争窗口），大段说明一律收进悬停提示。
-# 自上而下：标题栏（参与者 / 地图模式 / 返回 / 关闭）→ 可滚动正文：
-#   1 阶段插图区：「你是衣冠南渡中的X一方」（悬停=组说明）+「查看各方参与情况」按钮
-#     → 当前阶段旗标（悬停=阶段说明、本阶段开放事项、已历年数、二百年兜底）+ 右侧「各方境况」五组图标（悬停=该组本阶段效果，仿原版「阶段效果」）
-#   2 两枚主按钮（仿原版 ending_decision_button）：「本组决议」「查看结局」，各自切换一个面板；面板开着时隐藏 3、4（同原版 showing_ending_decisions）
-#   3 「天下去向」标题（悬停=去向说明）+ 去向卡片（x/1000）
-#   4 选中（或领先）去向的诱因（标题悬停=诱因说明），右侧 ×N
-#   5 面板：本组可用决议（写死 9 个决议键）  6 面板：结局卡片（写死 3 个结局决议键）
-# 界面变量：hd_yiguan_show_decisions / hd_yiguan_show_endings（面板开关），打开窗口时清空。
-# 只复用 mod 未覆盖的原版文件里的类型；新类型一律 hd_yiguan_ 前缀。
+# 2026-12-18 重排（方案 docs/衣冠南渡界面重排_方案_2026-12-18.md，示意稿同目录 png）：
+#   标题栏（名录 / 地图模式 / 返回 / 关闭）→ A 阶段大图（滚动区上方，随屏幕长高 324～500）→ 可滚动正文 B～E（最矮 300）→ 滚动区外固定在底部的 F、G
+#   A 阶段大图（高 324）：阶段插画铺底；顶部你的立场；左右下角为北方一侧、南方一侧势力最大者的半身像；中央阶段名、短句、起始年与已历年数
+#   B 北方八州归属：洛阳、长安的实际宗主（小纹章 + 国名）；胡人、汉化、汉人三色条（三层进度条叠放）
+#   C 五方旗（高 104）：五个参与者组的底色旗，数字为组内人数；点旗＝在名录里选中该组并打开名录；悬停＝该组本阶段效果
+#   D 天下去向：两张去向卡（插画、阶段名、x/1000）；金框＝下方诱因正在列的那一个；点击切换
+#   E 诱因：选中（或领先）去向的诱因，右侧 ×N；触发过的淡绿底
+#   F 你可行之事：九个决议键写死，能看到的排两列，没有可用决议时整栏不显示
+#   G 三种结局：三张常显卡，图下一行状态（可以宣布 / 进度 / 须待某期 / 无资格），状态行单独挂提示
+# 界面读的数由 hd_yg_ui_refresh（common/scripted_guis/hd_yg_ui_guis.txt）在 _show 时算一次，存在玩家身上，见 hd_yg_ui_effects.txt。
+# 宽度：滚动区正文约 545（滚动条另占 16），底部固定区同样留出 16，两者对齐；卡片一律随宽度均分，不写死 274。
+# 只复用 mod 未覆盖的原版文件里的类型；新类型一律 hd_yg_ 前缀（旧 hd_yiguan_ 提示类型保留）。
 
 window = {
 	name = "window_hd_yiguan"
@@ -36,9 +38,9 @@ window = {
 
 		# 写法同原版 window_tgp_dynastic_cycle.gui:26-28、window_struggle.gui:25
 		on_start = "[SituationWindow.ClearSelectedFuturePhaseType]"
-		on_start = "[GetVariableSystem.Clear( 'hd_yiguan_show_decisions' )]"
-		on_start = "[GetVariableSystem.Clear( 'hd_yiguan_show_endings' )]"
 		on_start = "[SituationWindow.AccessParticipantCharacterList.SetSelectedParticipantGroup( Situation.GetTopCharacterParticipantGroup( GetPlayer.Self ) )]"
+		# 界面读的数开窗时算一次（写法同 window_tgp_dynastic_cycle.gui 的 hd_dc_ui_refresh）
+		on_start = "[GetScriptedGui('hd_yg_ui_refresh').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 	}
 
 	state = {
@@ -61,6 +63,8 @@ window = {
 
 				layoutpolicy_vertical = expanding
 				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				spacing = 6
 
 				### 标题栏 ###
 				header_pattern = {
@@ -118,11 +122,236 @@ window = {
 					}
 				}
 
-				### 正文（可滚动）###
+				### A 阶段大图：放在滚动区上方，随屏幕长高（最矮 324，最高 500）；右边留 16，与滚动区正文、底部固定区对齐
+				# 注意：vbox／hbox 直接放进普通 widget 会撑满父控件、parentanchor 失效，所以本段凡要锚定的文字一律是单个控件，
+				#   需要成组的（半身像列表、中央文字）都外套定死尺寸的 widget，再由外层 widget 锚定
+				hbox = {
+					name = "hd_yg_hero_row"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					minimumsize = { 0 324 }
+					maximumsize = { -1 500 }
+
+					visible = "[SituationSubRegion.IsValid]"
+					datacontext = "[SituationSubRegion.GetCurrentPhase]"
+
+					widget = {
+						name = "hd_yg_hero"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						datacontext = "[SituationPhase.GetType]"
+
+						# 阶段插画，centercrop；不整体压暗、不在画上做渐隐（写法见 ck3-ui-design 踩坑 §2，fittype 只写在 background 里）
+						background = {
+							texture = "[SituationPhaseType.GetIllustration]"
+							fittype = centercrop
+							using = Mask_Rough_Edges
+						}
+
+						# 只占下半的黑色渐变（贴底、全宽、固定 190 高，不随大图拉长）；绘制次序在立绘和文字之下
+						icon = {
+							parentanchor = bottom
+							size = { 100% 190 }
+							texture = "gfx/interface/colors/black.dds"
+							alpha = 0.8
+							alwaystransparent = yes
+
+							modify_texture = {
+								texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+								blend_mode = alphamultiply
+							}
+						}
+
+						# 下半中央的黑色柔化底，保证阶段名与短句清楚
+						icon = {
+							parentanchor = bottom|hcenter
+							size = { 420 250 }
+							texture = "gfx/interface/colors/black.dds"
+							alpha = 0.45
+							alwaystransparent = yes
+
+							modify_texture = {
+								texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+								blend_mode = alphamultiply
+							}
+						}
+
+						### 顶部居中：你的立场（两条互斥文字各自直接锚在 top|hcenter）
+						# 在组内：悬停显示「你的立场」与组说明
+						text_single = {
+							name = "hd_yiguan_my_group"
+							datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
+							visible = "[SituationParticipantGroup.IsValid]"
+							parentanchor = top|hcenter
+							position = { 0 8 }
+							max_width = 430
+							text = "hd_yiguan_gui_involved"
+							default_format = "#high"
+							using = Font_Size_Medium
+							fontsize_min = 13
+							align = nobaseline
+
+							background = {
+								using = Background_Area_Dark
+								alpha = 0.8
+								margin = { 10 3 }
+							}
+
+							tooltipwidget = {
+								hd_yiguan_my_group_tt = {}
+							}
+							using = tooltip_ws
+						}
+
+						# 不在组内：悬停显示卷入条件
+						text_single = {
+							datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
+							visible = "[Not( SituationParticipantGroup.IsValid )]"
+							parentanchor = top|hcenter
+							position = { 0 8 }
+							max_width = 430
+							text = "hd_yiguan_gui_not_involved"
+							default_format = "#high"
+							tooltip = "hd_yiguan_gui_no_group"
+							using = tooltip_ws
+							using = Font_Size_Medium
+							fontsize_min = 13
+							align = nobaseline
+
+							background = {
+								using = Background_Area_Dark
+								alpha = 0.8
+								margin = { 10 3 }
+							}
+						}
+
+						### 左下角：北方一侧（胡人、汉化两组里县数最多者）；外套 150×200 的定尺寸 widget
+						widget = {
+							name = "hd_yg_side_left"
+							parentanchor = bottom|left
+							position = { 4 0 }
+							size = { 150 200 }
+
+							hbox = {
+								datamodel = "[GetPlayer.MakeScope.GetList('hd_yg_ui_left')]"
+
+								item = {
+									hd_yg_side_portrait = {
+										datacontext = "[Scope.Char]"
+
+										blockoverride "side_text"
+										{
+											text = "hd_yg_ui_side_left"
+										}
+									}
+								}
+							}
+
+							hd_yg_side_empty = {
+								visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hd_yg_ui_left') )]"
+							}
+						}
+
+						### 右下角：南方一侧（南方政权里县数最多者；南方无人时取北方汉人）
+						widget = {
+							name = "hd_yg_side_right"
+							parentanchor = bottom|right
+							position = { -4 0 }
+							size = { 150 200 }
+
+							hbox = {
+								datamodel = "[GetPlayer.MakeScope.GetList('hd_yg_ui_right')]"
+
+								item = {
+									hd_yg_side_portrait = {
+										datacontext = "[Scope.Char]"
+
+										blockoverride "side_text"
+										{
+											text = "hd_yg_ui_side_right"
+										}
+									}
+								}
+							}
+
+							hd_yg_side_empty = {
+								visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hd_yg_ui_right') )]"
+							}
+						}
+
+						### 中央下方：阶段名、短句、起始年、已历年数；外套 262×170 的定尺寸 widget，整块挂阶段提示
+						widget = {
+							name = "hd_yg_hero_center"
+							parentanchor = bottom|hcenter
+							position = { 0 -10 }
+							size = { 262 170 }
+
+							tooltipwidget = {
+								hd_yiguan_phase_tt = {}
+							}
+							using = tooltip_ws
+
+							vbox = {
+								spacing = 2
+
+								# 第一个子项 expand，把内容压到底部
+								expand = {}
+
+								text_single = {
+									max_width = 240
+									fontsize = 44
+									fontsize_min = 28
+									text = "[SituationPhaseType.GetNameNoTooltip]"
+									default_format = "#high"
+								}
+
+								text_multi = {
+									min_width = 262
+									max_width = 262
+									autoresize = yes
+									align = center|nobaseline
+									fontsize = 14
+									fontsize_min = 12
+									text = "[Localize( Concatenate( SituationPhaseType.GetKey, '_desc_short' ) )]"
+									default_format = "#high"
+								}
+
+								text_single = {
+									max_width = 240
+									text = "hd_yg_ui_phase_started"
+									using = Font_Size_Small
+									fontsize_min = 12
+									default_format = "#high"
+								}
+
+								# 已历年数：hd_yiguan_years 已设且大于 0 才显示（先判 IsSet，再在内层判大于 0）
+								vbox = {
+									visible = "[Situation.MakeScope.Var( 'hd_yiguan_years' ).IsSet]"
+
+									text_single = {
+										visible = "[GreaterThan_CFixedPoint( Situation.MakeScope.Var( 'hd_yiguan_years' ).GetValue, '(CFixedPoint)0' )]"
+										max_width = 240
+										text = "hd_yg_ui_years"
+										using = Font_Size_Small
+										fontsize_min = 12
+										default_format = "#high"
+									}
+								}
+							}
+						}
+					}
+
+					spacer = {
+						size = { 16 0 }
+					}
+				}
+
+				### 正文（可滚动）：与大图均分多余高度（竖向 expanding），最矮 300 ###
 				scrollbox = {
 					name = "hd_yiguan_body"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
+					minimumsize = { 0 300 }
 
 					blockoverride "scrollbox_background" {}
 					blockoverride "scrollbox_background_fade" {}
@@ -144,678 +373,750 @@ window = {
 							datacontext = "[SituationSubRegion.GetCurrentPhase]"
 
 							############################
-							# 1 阶段插图区（仿原版 window_struggle.gui:44-65 decorative_background + 211-530）
+							# B 北方八州归属
 							############################
 							vbox = {
-								name = "hd_yiguan_phase_banner"
+								name = "hd_yg_north"
 								layoutpolicy_horizontal = expanding
-								datacontext = "[SituationPhase.GetType]"
-								margin_bottom = 10
+								spacing = 4
 
-								# 阶段插图（局势阶段 illustration；写法同原版 window_pam_christian_church.gui:98-102；本次不换图）
-								background = {
-									texture = "[SituationPhaseType.GetIllustration]"
-									using = Mask_Rough_Edges
-									fittype = centercrop
-									alpha = 0.95
-
-									modify_texture = {
-										texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-										blend_mode = alphamultiply
-									}
-								}
-
-								### 1a 你的立场（仿原版 window_struggle.gui:245-261：参与描述 + 参与情况按钮）
-								vbox = {
-									name = "hd_yiguan_my_group"
-									datacontext = "[SituationSubRegion.GetCharacterParticipantGroup( GetPlayer )]"
-									margin_top = 6
-									spacing = 5
-
-									# 在组内：悬停显示「你的立场」与组说明
-									text_single = {
-										visible = "[SituationParticipantGroup.IsValid]"
-										max_width = 520
-										text = "hd_yiguan_gui_involved"
-										align = nobaseline
-
-										background = {
-											using = Background_Area_Dark
-											alpha = 0.6
-											margin = { 10 3 }
-										}
-
-										tooltipwidget = {
-											hd_yiguan_my_group_tt = {}
-										}
-										using = tooltip_ws
-									}
-
-									# 不在组内：悬停显示卷入条件
-									text_single = {
-										visible = "[Not( SituationParticipantGroup.IsValid )]"
-										max_width = 520
-										text = "hd_yiguan_gui_not_involved"
-										tooltip = "hd_yiguan_gui_no_group"
-										using = tooltip_ws
-										align = nobaseline
-
-										background = {
-											using = Background_Area_Dark
-											alpha = 0.6
-											margin = { 10 3 }
-										}
-									}
-
-									# 参与者名录开关（原版 STRUGGLE_INVOLVEMENT_BUTTON 的位置；写法同原版 window_tgp_natural_disaster.gui:423、470-475）
-									button_standard = {
-										size = { 230 32 }
-										datacontext = "[SituationWindow.AccessParticipantCharacterList]"
-										onclick = "[SituationParticipantCharacterList.Toggle]"
-										down = "[SituationParticipantCharacterList.IsVisible]"
-										text = "hd_yiguan_gui_view_participants"
-									}
-								}
-
-								spacer = {
-									size = { 10 60 }
-								}
-
-								### 1b 当前阶段旗标 + 各方境况（仿原版 window_struggle.gui:294-530）
 								hbox = {
-									name = "hd_yiguan_phase_row"
 									layoutpolicy_horizontal = expanding
-									margin = { 10 8 }
+									spacing = 4
 
-									background = {
-										texture = "gfx/interface/window_struggle/point_based_phase_panel_involved.dds"
-										alpha = 0.9
+									text_single = {
+										max_width = 200
+										text = "hd_yg_ui_north_title"
+										tooltip = "hd_yg_ui_north_tt"
+										using = tooltip_ws
+										using = Font_Size_Medium
+										fontsize_min = 13
+										default_format = "#high"
+										align = left|nobaseline
 									}
 
 									expand = {}
 
-									# 阶段旗标：悬停显示阶段说明等
-									hbox = {
-										name = "hd_yiguan_phase_header"
-										maximumsize = { 250 114 }
-
-										tooltipwidget = {
-											hd_yiguan_phase_tt = {}
-										}
-										using = tooltip_ws
-
-										container = {
-											icon = {
-												size = { 74 74 }
-												texture = "gfx/interface/icons/struggle_banners/icon_background_02.dds"
-											}
-
-											icon = {
-												parentanchor = center
-												position = { 0 -2 }
-												size = { 54 54 }
-												texture = "[SituationPhaseType.GetIcon]"
-											}
+									hd_yg_capital_slot = {
+										blockoverride "slot_label"
+										{
+											text = "hd_yg_ui_luoyang"
 										}
 
-										spacer = {
-											size = { 5 10 }
+										blockoverride "slot_list"
+										{
+											datamodel = "[GetPlayer.MakeScope.GetList('hd_yg_ui_luoyang')]"
 										}
 
-										vbox = {
-											margin_bottom = 8
-											margin_left = 10
-											minimumsize = { 120 1 }
-
-											text_single = {
-												layoutpolicy_horizontal = expanding
-												text = "hd_yiguan_gui_current_phase"
-												max_width = 150
-												using = Font_Size_Medium
-												margin_bottom = -6
-											}
-
-											text_single = {
-												layoutpolicy_horizontal = expanding
-												text = "[SituationPhaseType.GetNameNoTooltip]"
-												max_width = 150
-												using = Font_Size_Big
-												default_format = "#high"
-											}
+										blockoverride "slot_empty"
+										{
+											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hd_yg_ui_luoyang') )]"
 										}
 									}
 
 									spacer = {
-										size = { 20 10 }
+										size = { 8 0 }
 									}
 
-									# 各方境况：五组图标，悬停显示该组本阶段效果（仿原版 current_phase_effects「阶段效果」）
-									vbox = {
-										name = "hd_yiguan_effects"
-
-										text_label_center = {
-											text = "hd_yiguan_gui_phase_effects"
-											default_format = "#high"
-											tooltip = "hd_yiguan_gui_phase_effects_tt"
-											using = tooltip_ws
+									hd_yg_capital_slot = {
+										blockoverride "slot_label"
+										{
+											text = "hd_yg_ui_changan"
 										}
 
-										# 按局势定义顺序列出五组（数据模型先例 cooltip.gui:8485、window_pam_christian_church.gui:1275）
-										hbox = {
-											name = "hd_yiguan_group_icons"
-											spacing = 4
-											datamodel = "[Situation.GetType.GetParticipantGroupTypes]"
+										blockoverride "slot_list"
+										{
+											datamodel = "[GetPlayer.MakeScope.GetList('hd_yg_ui_changan')]"
+										}
 
-											item = {
-												hd_yiguan_group_effect_icon = {}
-											}
+										blockoverride "slot_empty"
+										{
+											visible = "[IsDataModelEmpty( GetPlayer.MakeScope.GetList('hd_yg_ui_changan') )]"
 										}
 									}
+								}
 
-									expand = {}
+								# 三色条：同位置叠三层，由底到顶 汉人（蓝，胡＋汉化＋汉）→ 汉化（紫，胡＋汉化）→ 胡人（红，胡）；只最底层有底框
+								widget = {
+									name = "hd_yg_north_bar"
+									layoutpolicy_horizontal = expanding
+									size = { 0 24 }
+									tooltip = "hd_yg_ui_north_tt"
+									using = tooltip_ws
+
+									hd_yg_bar_layer = {
+										value = "[FixedPointToFloat( GetPlayer.MakeScope.Var('hd_yg_ui_hu_sin_han').GetValue )]"
+										progresstexture = "gfx/interface/progressbars/war_progress_blue.dds"
+										noprogresstexture = "gfx/interface/progressbars/war_progress_noprogress.dds"
+									}
+
+									hd_yg_bar_layer = {
+										value = "[FixedPointToFloat( GetPlayer.MakeScope.Var('hd_yg_ui_hu_sin').GetValue )]"
+										progresstexture = "gfx/interface/progressbars/progress_purple.dds"
+										spriteType = Corneredtiled
+										spriteborder = { 6 6 }
+										noprogresstexture = "gfx/interface/progressbars/blank.dds"
+									}
+
+									hd_yg_bar_layer = {
+										value = "[FixedPointToFloat( GetPlayer.MakeScope.Var('hd_yg_ui_hu').GetValue )]"
+										progresstexture = "gfx/interface/progressbars/war_progress_red.dds"
+										noprogresstexture = "gfx/interface/progressbars/blank.dds"
+									}
+
+									icon = {
+										size = { 100% 100% }
+										texture = "gfx/interface/progressbars/progress_overlay.dds"
+										spriteType = Corneredstretched
+										spriteborder = { 2 2 }
+										alwaystransparent = yes
+									}
+
+									text_single = {
+										parentanchor = left|vcenter
+										position = { 8 0 }
+										max_width = 150
+										text = "hd_yg_ui_bar_hu"
+										using = Font_Size_Small
+										fontsize_min = 12
+										default_format = "#high"
+										alwaystransparent = yes
+									}
+
+									text_single = {
+										visible = "[GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('hd_yg_ui_sin').GetValue, '(CFixedPoint)0' )]"
+										parentanchor = center
+										max_width = 120
+										text = "hd_yg_ui_bar_sin"
+										using = Font_Size_Small
+										fontsize_min = 12
+										default_format = "#high"
+										alwaystransparent = yes
+									}
+
+									text_single = {
+										parentanchor = right|vcenter
+										position = { -8 0 }
+										max_width = 150
+										text = "hd_yg_ui_bar_han"
+										using = Font_Size_Small
+										fontsize_min = 12
+										default_format = "#high"
+										alwaystransparent = yes
+									}
 								}
 							}
 
 							############################
-							# 2 主按钮：本组决议 / 查看结局（仿原版 window_struggle.gui:532-563、ending_decision_button）
+							# C 五方旗：按局势定义顺序列出五组（数据模型先例 window_pam_christian_church.gui:1275）
 							############################
 							hbox = {
-								name = "hd_yiguan_main_buttons"
+								name = "hd_yg_groups"
 								layoutpolicy_horizontal = expanding
-								spacing = 10
+								spacing = 4
+								datacontext = "[SituationPhase.GetType]"
+								datamodel = "[SituationSubRegion.GetParticipantGroups]"
 
-								expand = {}
-
-								hd_yiguan_view_button = {
-									name = "hd_yiguan_decisions_button"
-									onclick = "[GetVariableSystem.Toggle( 'hd_yiguan_show_decisions' )]"
-									onclick = "[GetVariableSystem.Clear( 'hd_yiguan_show_endings' )]"
-									down = "[GetVariableSystem.Exists( 'hd_yiguan_show_decisions' )]"
-									tooltip = "hd_yiguan_gui_decisions_hint"
-
-									blockoverride "label"
-									{
-										text = "hd_yiguan_gui_open_decisions"
-									}
-
-									blockoverride "sub_label"
-									{
-										text = "hd_yiguan_gui_open_decisions_sub"
-									}
-								}
-
-								hd_yiguan_view_button = {
-									name = "hd_yiguan_endings_button"
-									onclick = "[GetVariableSystem.Toggle( 'hd_yiguan_show_endings' )]"
-									onclick = "[GetVariableSystem.Clear( 'hd_yiguan_show_decisions' )]"
-									down = "[GetVariableSystem.Exists( 'hd_yiguan_show_endings' )]"
-									tooltip = "hd_yiguan_gui_endings_hint"
-
-									blockoverride "label"
-									{
-										text = "hd_yiguan_gui_open_endings"
-									}
-
-									blockoverride "sub_label"
-									{
-										text = "hd_yiguan_gui_open_endings_sub"
-									}
-								}
-
-								expand = {}
-							}
-
-							# "有结局可以宣布"：先判 IsShownForPlayer，再嵌套判 IsPossibleForPlayer（原版只对已显示的决议判可否，见 window_struggle.gui:1017-1019）。
-							# 三个结局的 is_shown 分别要求汉人政权 / 汉化政权 / 胡人政权，互斥，故至多一行可见、只有一个决议真正求 is_valid
-							vbox = {
-								name = "hd_yiguan_endings_ready"
-								layoutpolicy_horizontal = expanding
-								ignoreinvisible = yes
-
-								hd_yiguan_ending_ready_line = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_guangfu_decision' )]"
-								}
-
-								hd_yiguan_ending_ready_line = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_heliu_decision' )]"
-								}
-
-								hd_yiguan_ending_ready_line = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_lunsang_decision' )]"
+								item = {
+									hd_yg_group_card = {}
 								}
 							}
 
 							############################
-							# 3 天下去向（仿原版 window_struggle.gui:565-649：「下一阶段进度」+ 阶段卡）
+							# D 天下去向
 							############################
 							vbox = {
 								name = "hd_yiguan_future"
 								layoutpolicy_horizontal = expanding
 								spacing = 4
 
-								visible = "[And( DataModelHasItems( SituationPhase.GetFuturePhases ), And( Not( GetVariableSystem.Exists( 'hd_yiguan_show_decisions' ) ), Not( GetVariableSystem.Exists( 'hd_yiguan_show_endings' ) ) ) )]"
+								visible = "[DataModelHasItems( SituationPhase.GetFuturePhases )]"
 
-								# 标题：悬停显示去向说明
+								# 小标题：悬停显示去向说明
+								text_label_center = {
+									layoutpolicy_horizontal = expanding
+									text = "hd_yiguan_gui_future_header"
+									tooltip = "hd_yiguan_gui_future_hint"
+									using = tooltip_ws
+									using = Font_Size_Medium
+									default_format = "#high"
+									align = center
+								}
+
+								hbox = {
+									name = "hd_yiguan_future_cards"
+									layoutpolicy_horizontal = expanding
+									spacing = 8
+									datamodel = "[SituationPhase.GetFuturePhases]"
+
+									item = {
+										hd_yg_future_card = {}
+									}
+								}
+							}
+
+							############################
+							# E 诱因（双重数据上下文同原版 window_tgp_dynastic_cycle.gui:3027-3030）
+							############################
+							vbox = {
+								name = "hd_yiguan_catalysts"
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+
+								datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase]"
+								datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
+								visible = "[SituationPhaseType.IsValid]"
+
+								# 标题行：悬停显示诱因计数规则（原“达成以下诱因”副标题并入此提示）
 								hbox = {
 									layoutpolicy_horizontal = expanding
+									spacing = 6
 
-									vbox = {
-										margin = { 20 10 }
-										spacing = 5
-										tooltip = "hd_yiguan_gui_future_hint"
+									expand = {}
+
+									text_label_center = {
+										text = "hd_yiguan_gui_catalyst_header"
+										max_width = 380
+										using = Font_Size_Medium
+										default_format = "#high"
+										tooltip = "hd_yg_ui_catalyst_hint"
 										using = tooltip_ws
-
-										text_single = {
-											text = "hd_yiguan_gui_future_header"
-											max_width = 500
-											using = Font_Size_Medium
-										}
-
-										text_single = {
-											text = "hd_yiguan_gui_future_sub"
-											max_width = 500
-											default_format = "#low;italic"
-											using = Font_Size_Small
-										}
 									}
 
 									expand = {}
 
-									background = {
-										using = Background_Area_Dark
+									# 取消选择（同原版 window_tgp_dynastic_cycle.gui 的 return_current_era_button）
+									button_standard_small = {
+										visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]"
+										size = { 70 25 }
+										onclick = "[SituationWindow.ClearSelectedFuturePhaseType]"
+										text = "hd_yiguan_gui_catalyst_back"
+										tooltip = "hd_yiguan_gui_catalyst_back_tt"
 									}
 								}
 
-								# 去向卡片（列表同原版 window_situation.gui:460-553）
-								hbox = {
-									layoutpolicy_horizontal = expanding
-
-									expand = {}
-
-									hbox = {
-										name = "hd_yiguan_future_cards"
-										spacing = 40
-										datamodel = "[SituationPhase.GetFuturePhases]"
-
-										item = {
-											hd_yiguan_future_phase_card = {}
-										}
-									}
-
-									expand = {}
+								text_single = {
+									visible = "[IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase )]"
+									text = "hd_yiguan_gui_catalyst_none"
+									default_format = "#medium"
+									align = nobaseline
 								}
 
-								############################
-								# 4 诱因（仿原版 window_struggle.gui:651-881；双重数据上下文同原版 window_tgp_dynastic_cycle.gui:3027-3030）
-								############################
 								vbox = {
-									name = "hd_yiguan_catalysts"
+									name = "hd_yiguan_catalyst_entries"
 									layoutpolicy_horizontal = expanding
-									margin = { 0 10 }
-									spacing = 4
+									spacing = 2
+									datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]"
 
-									datacontext = "[SituationWindow.GetSelectedSubRegion.GetCurrentPhase]"
-									datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
-									visible = "[SituationPhaseType.IsValid]"
-
-									background = {
-										using = Background_Area_Dark
-										alpha = 0.5
+									item = {
+										hd_yg_catalyst_entry = {}
 									}
+								}
+							}
+						}
+					}
+				}
 
-									# 标题：悬停显示诱因计数规则
-									hbox = {
-										layoutpolicy_horizontal = expanding
-										margin = { 10 0 }
-										spacing = 6
+				############################
+				# 滚动区外固定在底部：F 你可行之事、G 三种结局
+				############################
+				vbox = {
+					name = "hd_yg_fixed"
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 6
+					margin_right = 16
 
-										expand = {}
+					visible = "[SituationSubRegion.IsValid]"
 
-										text_label_center = {
-											text = "hd_yiguan_gui_catalyst_header"
-											max_width = 400
-											fontsize = 18
-											tooltip = "hd_yiguan_gui_catalyst_hint"
-											using = tooltip_ws
+					### F 你可行之事：没有可用决议时整栏不显示；九个决议键写死，能看到的排两列（隐藏项不占位）
+					vbox = {
+						name = "hd_yiguan_decisions"
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						spacing = 5
+
+						visible = "[Or3( Or4( GetDecisionWithKey( 'hd_yiguan_qizu_nanqian_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_jubing_qiyi_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_qibing_beihuan_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_zhaoji_liumin_decision' ).IsShownForPlayer ), Or4( GetDecisionWithKey( 'hd_yiguan_guifu_nanchao_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_sinicization_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_huhua_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_return_capital_decision' ).IsShownForPlayer ), GetDecisionWithKey( 'hd_yiguan_celestial_decision' ).IsShownForPlayer )]"
+
+						text_label_center = {
+							layoutpolicy_horizontal = expanding
+							text = "hd_yg_ui_decisions_title"
+							tooltip = "hd_yiguan_gui_decisions_hint"
+							using = tooltip_ws
+							using = Font_Size_Medium
+							default_format = "#high"
+							align = center
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							ignoreinvisible = yes
+							spacing = 5
+							visible = "[Or( GetDecisionWithKey( 'hd_yiguan_qizu_nanqian_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_jubing_qiyi_decision' ).IsShownForPlayer )]"
+
+							expand = {}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_qizu_nanqian_decision' )]"
+							}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_jubing_qiyi_decision' )]"
+							}
+
+							expand = {}
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							ignoreinvisible = yes
+							spacing = 5
+							visible = "[Or( GetDecisionWithKey( 'hd_yiguan_zhaoji_liumin_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_guifu_nanchao_decision' ).IsShownForPlayer )]"
+
+							expand = {}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_zhaoji_liumin_decision' )]"
+							}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_guifu_nanchao_decision' )]"
+							}
+
+							expand = {}
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							ignoreinvisible = yes
+							spacing = 5
+							visible = "[Or( GetDecisionWithKey( 'hd_yiguan_sinicization_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_huhua_decision' ).IsShownForPlayer )]"
+
+							expand = {}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_sinicization_decision' )]"
+							}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_huhua_decision' )]"
+							}
+
+							expand = {}
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							ignoreinvisible = yes
+							spacing = 5
+							visible = "[Or( GetDecisionWithKey( 'hd_yiguan_qibing_beihuan_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_return_capital_decision' ).IsShownForPlayer )]"
+
+							expand = {}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_qibing_beihuan_decision' )]"
+							}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_return_capital_decision' )]"
+							}
+
+							expand = {}
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							ignoreinvisible = yes
+							spacing = 5
+							visible = "[GetDecisionWithKey( 'hd_yiguan_celestial_decision' ).IsShownForPlayer]"
+
+							expand = {}
+
+							hd_yg_decision_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_celestial_decision' )]"
+							}
+
+							expand = {}
+						}
+					}
+
+					### G 三种结局
+					vbox = {
+						name = "hd_yiguan_endings"
+						layoutpolicy_horizontal = expanding
+						spacing = 4
+
+						# "有结局可以宣布"：先判 IsShownForPlayer，再嵌套判 IsPossibleForPlayer（原版只对已显示的决议判可否，见 window_struggle.gui:1017-1019）。
+						# 三个结局的 is_shown 分别要求汉人政权 / 汉化政权 / 胡人政权，互斥，故至多一行可见、只有一个决议真正求 is_valid
+						vbox = {
+							name = "hd_yiguan_endings_ready"
+							layoutpolicy_horizontal = expanding
+							ignoreinvisible = yes
+
+							hd_yiguan_ending_ready_line = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_guangfu_decision' )]"
+							}
+
+							hd_yiguan_ending_ready_line = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_heliu_decision' )]"
+							}
+
+							hd_yiguan_ending_ready_line = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_lunsang_decision' )]"
+							}
+						}
+
+						text_label_center = {
+							layoutpolicy_horizontal = expanding
+							text = "hd_yg_ui_endings_title"
+							tooltip = "hd_yiguan_gui_endings_hint"
+							using = tooltip_ws
+							using = Font_Size_Medium
+							default_format = "#high"
+							align = center
+						}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 5
+
+							# 光复中原：冲突期 / 胡汉合流：停滞期 / 衣冠沦丧：逃亡期
+							hd_yg_end_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_guangfu_decision' )]"
+
+								blockoverride "status_tt"
+								{
+									tooltipwidget = {
+										hd_yg_end_status_tt = {
+											blockoverride "main_description"
+											{
+												vbox = {
+													layoutpolicy_horizontal = expanding
+													spacing = 4
+
+													textbox = {
+														layoutpolicy_horizontal = expanding
+														max_width = 400
+														margin = { 0 5 }
+														using = DefaultTooltipText
+														multiline = yes
+														text = "hd_yiguan_gui_end_cond_guangfu"
+														fonttintcolor = "[TooltipInfo.GetTintColor]"
+													}
+
+													# 旧进度详情：只在有资格且正值该阶段时显示
+													textbox = {
+														visible = "[And( Decision.IsShownForPlayer, EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' ) )]"
+														layoutpolicy_horizontal = expanding
+														max_width = 400
+														margin = { 0 5 }
+														using = DefaultTooltipText
+														multiline = yes
+														text = "hd_yiguan_gui_end_prog_guangfu"
+														fonttintcolor = "[TooltipInfo.GetTintColor]"
+													}
+												}
+											}
+										}
+									}
+								}
+
+								blockoverride "status_lines"
+								{
+									# 有资格：先判可否宣布，再看是否正值该阶段（IsPossibleForPlayer 只在 IsShownForPlayer 为真的控件里求值）
+									widget = {
+										visible = "[Decision.IsShownForPlayer]"
+										size = { 100% 100% }
+										alwaystransparent = yes
+
+										text_single = {
+											visible = "[Decision.IsPossibleForPlayer]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_possible"
+											default_format = "#P"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 
-										expand = {}
+										text_single = {
+											visible = "[And( Not( Decision.IsPossibleForPlayer ), EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yg_ui_end_prog_guangfu"
+											default_format = "#N"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
 
-										# 取消选择（同原版 window_tgp_dynastic_cycle.gui 的 return_current_era_button）
-										button_standard_small = {
-											visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]"
-											size = { 70 25 }
-											onclick = "[SituationWindow.ClearSelectedFuturePhaseType]"
-											text = "hd_yiguan_gui_catalyst_back"
-											tooltip = "hd_yiguan_gui_catalyst_back_tt"
+										text_single = {
+											visible = "[And( Not( Decision.IsPossibleForPlayer ), Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' ) ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_phase_chongtu_bad"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 									}
 
-									text_single = {
-										text = "hd_yiguan_gui_catalyst_sub"
-										max_width = 500
-										align = nobaseline
-									}
+									# 无资格：不是该阶段写“须待某期”，正值该阶段写“你无宣布资格”
+									widget = {
+										visible = "[Not( Decision.IsShownForPlayer )]"
+										size = { 100% 100% }
+										alwaystransparent = yes
 
-									spacer = {
-										size = { 0 8 }
-									}
+										text_single = {
+											visible = "[Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_phase_chongtu_bad"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
 
-									text_single = {
-										visible = "[IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase )]"
-										text = "hd_yiguan_gui_catalyst_none"
-										default_format = "#low"
-										align = nobaseline
-									}
-
-									vbox = {
-										name = "hd_yiguan_catalyst_entries"
-										layoutpolicy_horizontal = expanding
-										margin_left = 10
-										margin_right = 10
-										spacing = 3
-										datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]"
-
-										item = {
-											hd_yiguan_catalyst_entry = {}
+										text_single = {
+											visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_not_eligible"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 									}
 								}
 							}
 
-							############################
-							# 5 面板：本组可用决议（写死决议键；写法同原版 window_pam_christian_church.gui:433-447；面板外观仿原版 window_struggle.gui:899-942）
-							############################
-							vbox = {
-								name = "hd_yiguan_decisions"
-								visible = "[GetVariableSystem.Exists( 'hd_yiguan_show_decisions' )]"
-								layoutpolicy_horizontal = expanding
-								margin = { 15 15 }
-								spacing = 3
+							hd_yg_end_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_heliu_decision' )]"
 
-								state = {
-									name = _show
-									using = Animation_FadeIn_Quick
+								blockoverride "status_tt"
+								{
+									tooltipwidget = {
+										hd_yg_end_status_tt = {
+											blockoverride "main_description"
+											{
+												vbox = {
+													layoutpolicy_horizontal = expanding
+													spacing = 4
+
+													textbox = {
+														layoutpolicy_horizontal = expanding
+														max_width = 400
+														margin = { 0 5 }
+														using = DefaultTooltipText
+														multiline = yes
+														text = "hd_yiguan_gui_end_cond_heliu"
+														fonttintcolor = "[TooltipInfo.GetTintColor]"
+													}
+
+													# 旧进度详情：只在有资格且正值该阶段时显示
+													textbox = {
+														visible = "[And( Decision.IsShownForPlayer, EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' ) )]"
+														layoutpolicy_horizontal = expanding
+														max_width = 400
+														margin = { 0 5 }
+														using = DefaultTooltipText
+														multiline = yes
+														text = "hd_yiguan_gui_end_prog_heliu"
+														fonttintcolor = "[TooltipInfo.GetTintColor]"
+													}
+												}
+											}
+										}
+									}
 								}
 
-								background = {
-									using = Background_Area
-								}
+								blockoverride "status_lines"
+								{
+									# 有资格：先判可否宣布，再看是否正值该阶段（IsPossibleForPlayer 只在 IsShownForPlayer 为真的控件里求值）
+									widget = {
+										visible = "[Decision.IsShownForPlayer]"
+										size = { 100% 100% }
+										alwaystransparent = yes
 
-								hbox = {
-									layoutpolicy_horizontal = expanding
-									margin_bottom = 8
+										text_single = {
+											visible = "[Decision.IsPossibleForPlayer]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_possible"
+											default_format = "#P"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
 
-									text_label_center = {
-										layoutpolicy_horizontal = expanding
-										text = "hd_yiguan_gui_decisions_header"
-										tooltip = "hd_yiguan_gui_decisions_hint"
-										using = tooltip_ws
-										using = Font_Size_Medium
-										align = center
+										text_single = {
+											visible = "[And( Not( Decision.IsPossibleForPlayer ), EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yg_ui_end_prog_heliu"
+											default_format = "#N"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[And( Not( Decision.IsPossibleForPlayer ), Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' ) ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_phase_tingzhi_bad"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
 									}
 
-									button_close = {
-										onclick = "[GetVariableSystem.Clear( 'hd_yiguan_show_decisions' )]"
+									# 无资格：不是该阶段写“须待某期”，正值该阶段写“你无宣布资格”
+									widget = {
+										visible = "[Not( Decision.IsShownForPlayer )]"
+										size = { 100% 100% }
+										alwaystransparent = yes
+
+										text_single = {
+											visible = "[Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_phase_tingzhi_bad"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
+
+										text_single = {
+											visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_not_eligible"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
+										}
 									}
-								}
-
-								text_multi = {
-									visible = "[Not( Or3( Or4( GetDecisionWithKey( 'hd_yiguan_qizu_nanqian_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_jubing_qiyi_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_qibing_beihuan_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_zhaoji_liumin_decision' ).IsShownForPlayer ), Or4( GetDecisionWithKey( 'hd_yiguan_guifu_nanchao_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_sinicization_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_huhua_decision' ).IsShownForPlayer, GetDecisionWithKey( 'hd_yiguan_return_capital_decision' ).IsShownForPlayer ), GetDecisionWithKey( 'hd_yiguan_celestial_decision' ).IsShownForPlayer ) )]"
-									min_width = 500
-									max_width = 500
-									autoresize = yes
-									text = "hd_yiguan_gui_decisions_none"
-									default_format = "#low"
-								}
-
-								# 沦陷区汉人：举族南迁、举兵起义
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_qizu_nanqian_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_jubing_qiyi_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								# 侨姓流亡者：起兵北还
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_qibing_beihuan_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								# 北方汉人：招集流民、归附南朝
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_zhaoji_liumin_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_guifu_nanchao_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								# 胡人政权：推行汉化、推行胡化
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_sinicization_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_huhua_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								# 还都旧京、建天朝制
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_return_capital_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
-								}
-
-								button_decision_entry = {
-									datacontext = "[GetDecisionWithKey( 'hd_yiguan_celestial_decision' )]"
-									visible = "[Decision.IsShownForPlayer]"
-									layoutpolicy_horizontal = expanding
-									onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-									using = tooltip_se
 								}
 							}
 
-							############################
-							# 6 面板：结局卡片（写死三个结局决议键；面板仿原版 window_struggle.gui:899-1113）
-							############################
-							vbox = {
-								name = "hd_yiguan_endings"
-								visible = "[GetVariableSystem.Exists( 'hd_yiguan_show_endings' )]"
-								layoutpolicy_horizontal = expanding
-								margin = { 8 15 }
-								spacing = 10
+							hd_yg_end_card = {
+								datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_lunsang_decision' )]"
 
-								state = {
-									name = _show
-									using = Animation_FadeIn_Quick
+								blockoverride "status_tt"
+								{
+									tooltipwidget = {
+										hd_yg_end_status_tt = {
+											blockoverride "main_description"
+											{
+												vbox = {
+													layoutpolicy_horizontal = expanding
+													spacing = 4
+
+													textbox = {
+														layoutpolicy_horizontal = expanding
+														max_width = 400
+														margin = { 0 5 }
+														using = DefaultTooltipText
+														multiline = yes
+														text = "hd_yiguan_gui_end_cond_lunsang"
+														fonttintcolor = "[TooltipInfo.GetTintColor]"
+													}
+
+													# 旧进度详情：只在有资格且正值该阶段时显示
+													textbox = {
+														visible = "[And( Decision.IsShownForPlayer, EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' ) )]"
+														layoutpolicy_horizontal = expanding
+														max_width = 400
+														margin = { 0 5 }
+														using = DefaultTooltipText
+														multiline = yes
+														text = "hd_yiguan_gui_end_prog_lunsang"
+														fonttintcolor = "[TooltipInfo.GetTintColor]"
+													}
+												}
+											}
+										}
+									}
 								}
 
-								background = {
-									using = Background_Area
-								}
+								blockoverride "status_lines"
+								{
+									# 有资格：先判可否宣布，再看是否正值该阶段（IsPossibleForPlayer 只在 IsShownForPlayer 为真的控件里求值）
+									widget = {
+										visible = "[Decision.IsShownForPlayer]"
+										size = { 100% 100% }
+										alwaystransparent = yes
 
-								hbox = {
-									layoutpolicy_horizontal = expanding
-
-									text_label_center = {
-										layoutpolicy_horizontal = expanding
-										text = "hd_yiguan_gui_endings_header"
-										tooltip = "hd_yiguan_gui_endings_hint"
-										using = tooltip_ws
-										using = Font_Size_Medium
-										align = center
-									}
-
-									button_close = {
-										onclick = "[GetVariableSystem.Clear( 'hd_yiguan_show_endings' )]"
-									}
-								}
-
-								hbox = {
-									layoutpolicy_horizontal = expanding
-									spacing = 10
-
-									expand = {}
-
-									# 光复中原：冲突期
-									hd_yiguan_ending_card = {
-										datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_guangfu_decision' )]"
-
-										blockoverride "phase_lines"
-										{
-											text_single = {
-												visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' )]"
-												max_width = 160
-												text = "hd_yiguan_gui_end_phase_chongtu_ok"
-												default_format = "#P"
-												align = nobaseline
-											}
-
-											text_single = {
-												visible = "[Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' ) )]"
-												max_width = 160
-												text = "hd_yiguan_gui_end_phase_chongtu_bad"
-												default_format = "#N"
-												align = nobaseline
-											}
+										text_single = {
+											visible = "[Decision.IsPossibleForPlayer]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_possible"
+											default_format = "#P"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 
-										# 实时进度：只在有资格（卡片类型里已套 IsShownForPlayer）且正值冲突期时求值，免得平时每帧遍历北方诸县
-										blockoverride "progress_lines"
-										{
-											text_multi = {
-												visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_chongtu' )]"
-												min_width = 160
-												max_width = 160
-												autoresize = yes
-												using = Font_Size_Small
-												text = "hd_yiguan_gui_end_prog_guangfu"
-											}
+										text_single = {
+											visible = "[And( Not( Decision.IsPossibleForPlayer ), EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yg_ui_end_prog_lunsang"
+											default_format = "#N"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 
-										blockoverride "condition_tt"
-										{
-											tooltip = "hd_yiguan_gui_end_cond_guangfu"
+										text_single = {
+											visible = "[And( Not( Decision.IsPossibleForPlayer ), Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' ) ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_phase_taowang_bad"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 									}
 
-									# 胡汉合流：停滞期
-									hd_yiguan_ending_card = {
-										datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_heliu_decision' )]"
+									# 无资格：不是该阶段写“须待某期”，正值该阶段写“你无宣布资格”
+									widget = {
+										visible = "[Not( Decision.IsShownForPlayer )]"
+										size = { 100% 100% }
+										alwaystransparent = yes
 
-										blockoverride "phase_lines"
-										{
-											text_single = {
-												visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' )]"
-												max_width = 160
-												text = "hd_yiguan_gui_end_phase_tingzhi_ok"
-												default_format = "#P"
-												align = nobaseline
-											}
-
-											text_single = {
-												visible = "[Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' ) )]"
-												max_width = 160
-												text = "hd_yiguan_gui_end_phase_tingzhi_bad"
-												default_format = "#N"
-												align = nobaseline
-											}
+										text_single = {
+											visible = "[Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' ) )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_phase_taowang_bad"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 
-										# 实时进度：只在有资格且正值停滞期时求值
-										blockoverride "progress_lines"
-										{
-											text_multi = {
-												visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_tingzhi' )]"
-												min_width = 160
-												max_width = 160
-												autoresize = yes
-												using = Font_Size_Small
-												text = "hd_yiguan_gui_end_prog_heliu"
-											}
-										}
-
-										blockoverride "condition_tt"
-										{
-											tooltip = "hd_yiguan_gui_end_cond_heliu"
+										text_single = {
+											visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' )]"
+											parentanchor = center
+											max_width = 170
+											text = "hd_yiguan_gui_end_not_eligible"
+											default_format = "#medium"
+											using = Font_Size_Small
+											fontsize_min = 12
+											alwaystransparent = yes
 										}
 									}
-
-									# 衣冠沦丧：逃亡期
-									hd_yiguan_ending_card = {
-										datacontext = "[GetDecisionWithKey( 'hd_yiguan_ending_lunsang_decision' )]"
-
-										blockoverride "phase_lines"
-										{
-											text_single = {
-												visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' )]"
-												max_width = 160
-												text = "hd_yiguan_gui_end_phase_taowang_ok"
-												default_format = "#P"
-												align = nobaseline
-											}
-
-											text_single = {
-												visible = "[Not( EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' ) )]"
-												max_width = 160
-												text = "hd_yiguan_gui_end_phase_taowang_bad"
-												default_format = "#N"
-												align = nobaseline
-											}
-										}
-
-										# 实时进度：只在有资格且正值逃亡期时求值
-										blockoverride "progress_lines"
-										{
-											text_multi = {
-												visible = "[EqualTo_string( Situation.GetTopCurrentPhase.GetType.GetKey, 'hd_yiguan_phase_taowang' )]"
-												min_width = 160
-												max_width = 160
-												autoresize = yes
-												using = Font_Size_Small
-												text = "hd_yiguan_gui_end_prog_lunsang"
-											}
-										}
-
-										blockoverride "condition_tt"
-										{
-											tooltip = "hd_yiguan_gui_end_cond_lunsang"
-										}
-									}
-
-									expand = {}
 								}
 							}
 						}
@@ -844,395 +1145,74 @@ window = {
 
 types HdYiguanWindow
 {
-	### 去向卡片（视觉仿原版 window_struggle.gui:1133-1232 next_phase_banner；数据换成 FutureSituationPhase）
-	type hd_yiguan_future_phase_card = widget {
-		size = { 150 186 }
+	### 阶段大图左右下角的半身像卡（数据上下文为 Character；半身像写法同原版 portrait_torso、本 mod window_tgp_dynastic_cycle.gui 的 hd_dc_ui_lord_card）
+	# 点击、悬停保持立绘按钮原有行为（portrait_base 自带 DefaultOnCharacterClick 与人物提示）
+	type hd_yg_side_portrait = widget {
+		size = { 150 200 }
 
-		button = {
+		portrait_button = {
 			parentanchor = bottom|hcenter
-			size = { 148 160 }
-			onclick = "[SituationWindow.ToggleSelectedFuturePhaseType( FutureSituationPhase.GetType.Self )]"
+			size = { 170 196 }
+			using = portrait_base
 
-			tooltipwidget = {
-				cooltip_situation_phase_type = {
-					datacontext = "[FutureSituationPhase.GetType]"
-				}
-			}
+			portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+			mask = "gfx/portraits/portrait_mask_torso.dds"
+			effectname = "NoHighlight"
+		}
 
-			# 卡顶暗色挂耳与选中底色（同原版 window_struggle.gui:1148-1169）
-			widget = {
-				size = { 46 60 }
-				position = { 0 -27 }
-				parentanchor = hcenter|top
-				alwaystransparent = yes
-
-				background = {
-					using = Background_Area_Dark
-				}
-			}
+		# 像下渐隐黑底 + 两行字（姓名、组名·县数）；不挡立绘点击
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 100% 50 }
+			alwaystransparent = yes
 
 			background = {
-				visible = "[ObjectsEqual( SituationWindow.GetSelectedFuturePhaseType().Self, FutureSituationPhase.GetType.Self )]"
-				using = Background_Area_Dark
-				alpha = 0.6
+				texture = "gfx/interface/colors/black.dds"
+				alpha = 0.85
 
 				modify_texture = {
 					texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
 					blend_mode = alphamultiply
-					alpha = 1
 				}
 			}
 
-			icon = {
-				size = { 100% 100% }
-				texture = "gfx/interface/window_struggle/current_phase_point_based_phase.dds"
-				alwaystransparent = yes
-
-				# 选中时提亮（同原版 window_struggle.gui:1405-1411）
-				modify_texture = {
-					visible = "[ObjectsEqual( SituationWindow.GetSelectedFuturePhaseType().Self, FutureSituationPhase.GetType.Self )]"
-					texture = "gfx/interface/colors/white.dds"
-					alpha = 0.4
-					blend_mode = overlay
-				}
-			}
-
-			icon = {
-				parentanchor = top|hcenter
-				position = { 0 7 }
-				size = { 21 21 }
-				texture = "gfx/interface/icons/struggle_types/point_based_phase_icon.dds"
-				alwaystransparent = yes
-			}
-
+			# 两行字各自绝对摆放（不用 vbox：vbox 直接放进 widget 会撑满，parentanchor 不起作用）
 			text_single = {
-				parentanchor = center
-				position = { 0 -46 }
-				max_width = 140
-				text = "[FutureSituationPhase.GetType.GetNameNoTooltip]"
+				parentanchor = bottom|hcenter
+				position = { 0 -22 }
+				max_width = 138
+				text = "[Character.GetFirstNameNoTooltip]"
+				using = Font_Size_Medium
+				fontsize_min = 13
 				default_format = "#high"
 				alwaystransparent = yes
 			}
 
-			container = {
-				parentanchor = center
-				position = { 0 -6 }
-				alwaystransparent = yes
-
-				icon = {
-					size = { 60 60 }
-					texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds"
-				}
-
-				icon = {
-					parentanchor = center
-					position = { 0 -1 }
-					size = { 42 42 }
-					texture = "[FutureSituationPhase.GetType.GetIcon]"
-				}
-			}
-
-			# 进度条：领先者橙色，其余金色（同原版 window_struggle.gui:1449-1463）
-			progressbar_standard = {
-				visible = "[ObjectsEqual( SituationPhase.GetLeadingPhaseType.Self, FutureSituationPhase.GetType.Self )]"
-				parentanchor = center
-				position = { 0 38 }
-				size = { 96 12 }
-				value = "[FutureSituationPhase.GetRelativeProgressPercent]"
-				progresstexture = "gfx/interface/progressbars/progress_orange.dds"
-				alwaystransparent = yes
-			}
-
-			progressbar_standard = {
-				visible = "[Not( ObjectsEqual( SituationPhase.GetLeadingPhaseType.Self, FutureSituationPhase.GetType.Self ) )]"
-				parentanchor = center
-				position = { 0 38 }
-				size = { 96 12 }
-				value = "[FutureSituationPhase.GetRelativeProgressPercent]"
-				progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
-				alwaystransparent = yes
-			}
-
 			text_single = {
-				parentanchor = center
-				position = { 0 56 }
-				text = "hd_yiguan_gui_phase_points"
+				parentanchor = bottom|hcenter
+				position = { 0 -4 }
+				max_width = 138
+				using = Font_Size_Small
+				fontsize_min = 12
 				default_format = "#high"
 				alwaystransparent = yes
-			}
-		}
-
-		# 领先去向的箭头（放在卡片之后绘制，免得被挂耳遮住）
-		icon = {
-			name = "hd_yiguan_leading_arrow"
-			visible = "[ObjectsEqual( SituationPhase.GetLeadingPhaseType.Self, FutureSituationPhase.GetType.Self )]"
-			parentanchor = top|hcenter
-			size = { 30 18 }
-			texture = "gfx/interface/window_struggle/arrow.dds"
-			tooltip = "hd_yiguan_gui_leading_tt"
-		}
-	}
-
-	### 诱因条目（照原版 window_tgp_dynastic_cycle.gui:3036-3146，去掉纵向撑满的滚动布局）
-	type hd_yiguan_catalyst_entry = hbox {
-		layoutpolicy_horizontal = expanding
-		min_height = 44
-
-		background = {
-			using = Background_Area_Dark
-		}
-
-		hbox = {
-			layoutpolicy_vertical = expanding
-			min_width = 76
-			spacing = 2
-
-			background = {
-				using = Background_Area_Dark
-				using = Color_Green
-				alpha = 0.1
-				margin_left = 4
-				margin_right = 6
-			}
-
-			background = {
-				using = Background_Frame
-				using = Color_Green
-				alpha = 0.3
-				margin_left = 4
-				margin_right = 6
-			}
-
-			icon = {
-				size = { 25 25 }
-				texture = "[SituationPhaseType.GetIcon]"
-			}
-
-			text_single = {
-				text = "[SituationCatalystEntry.GetPoints|+=]"
-				align = nobaseline
-			}
-		}
-
-		text_multi = {
-			min_width = 350
-			max_width = 350
-			autoresize = yes
-			margin = { 10 5 }
-			align = left|nobaseline
-			text = "[SituationCatalystEntry.GetCatalystDescription]"
-		}
-
-		expand = {}
-
-		hbox = {
-			layoutpolicy_vertical = expanding
-			min_width = 60
-
-			background = {
-				visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationPhaseType.Self, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-				using = Background_Frame
-				color = { 0.4 0.603 0.298 1 }
-				alpha = 0.6
-			}
-
-			background = {
-				visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationPhaseType.Self, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-				using = Background_Area
-				color = { 0.4 0.603 0.298 1 }
-				alpha = 0.1
-			}
-
-			background = {
-				visible = "[EqualTo_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationPhaseType.Self, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-				using = Background_Frame
-				using = Color_Grey
-				alpha = 0.4
-			}
-
-			background = {
-				visible = "[EqualTo_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationPhaseType.Self, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
-				using = Background_Area
-				using = Color_Grey
-				alpha = 0.1
-			}
-
-			text_single = {
-				min_width = 60
-				align = nobaseline|center
-				text = "hd_yiguan_gui_catalyst_count"
+				block "side_text" {}
 			}
 		}
 	}
 
-	### 结局卡片（仿原版 window_struggle.gui:1017-1111；图片改用 Decision.GetPicture，不依赖 extra_picture）
-	# 设计 §1 第 10 轮要求三张卡常显（可用亮起可点，否则灰显）；原版整张卡挂 visible = IsShownForPlayer，这里改为卡内分两支：
-	#   有资格（IsShownForPlayer）：按 IsPossibleForPlayer 亮/暗，可点开决议详情；
-	#   无资格：固定灰显、按钮禁用，不求 IsPossibleForPlayer（原版从不对未显示的决议开详情页：hud.gui:4016-4019、window_struggle.gui:1017-1019）。
-	# IsPossibleForPlayer 一律嵌在 IsShownForPlayer 之下，不靠 And() 短路；三结局 is_shown 互斥，每帧至多一张卡真正求 is_valid
-	# 2026-11-27：条件摘要不再常显，改为卡下状态区的悬停提示（实例里 blockoverride "condition_tt" { tooltip = ... }）；卡面本身仍是决议提示
-	type hd_yiguan_ending_card = vbox {
-		spacing = 3
-		block "condition_tt" {}
-		using = tooltip_ws
+	### 没有人时：暗底加一行“尚无”
+	type hd_yg_side_empty = widget {
+		size = { 150 200 }
+		alwaystransparent = yes
 
-		button_standard_clean = {
-			size = { 160 210 }
-			enabled = "[Decision.IsShownForPlayer]"
-			onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-
-			tooltipwidget = {
-				decision_tooltip = {}
-			}
-
-			# 有资格
-			widget = {
-				size = { 100% 100% }
-				visible = "[Decision.IsShownForPlayer]"
-
-				# 可以宣布：亮图、#clickable 标题
-				hd_yiguan_ending_face = {
-					visible = "[Decision.IsPossibleForPlayer]"
-				}
-
-				# 条件未满足：暗图、警告条、#low 标题
-				hd_yiguan_ending_face = {
-					visible = "[Not( Decision.IsPossibleForPlayer )]"
-
-					blockoverride "picture_alpha"
-					{
-						alpha = 0.4
-					}
-
-					blockoverride "warning_visible" {}
-
-					blockoverride "title_format"
-					{
-						default_format = "#low"
-					}
-				}
-			}
-
-			# 无资格：固定灰显
-			hd_yiguan_ending_face = {
-				visible = "[Not( Decision.IsShownForPlayer )]"
-
-				blockoverride "picture_alpha"
-				{
-					alpha = 0.4
-				}
-
-				blockoverride "warning_visible" {}
-
-				blockoverride "title_format"
-				{
-					default_format = "#low"
-				}
-			}
-		}
-
-		# 有资格：可否宣布
-		vbox = {
-			visible = "[Decision.IsShownForPlayer]"
-
-			text_single = {
-				visible = "[Decision.IsPossibleForPlayer]"
-				max_width = 160
-				text = "hd_yiguan_gui_end_possible"
-				default_format = "#P"
-				align = nobaseline
-			}
-
-			text_single = {
-				visible = "[Not( Decision.IsPossibleForPlayer )]"
-				max_width = 160
-				text = "hd_yiguan_gui_end_blocked"
-				default_format = "#N"
-				align = nobaseline
-			}
-		}
-
-		text_single = {
-			visible = "[Not( Decision.IsShownForPlayer )]"
-			max_width = 160
-			text = "hd_yiguan_gui_end_not_eligible"
-			default_format = "#low"
-			align = nobaseline
-		}
-
-		# 阶段要求（实例里按结局分别填写）
-		block "phase_lines" {}
-
-		# 有资格：实时进度（实例里按结局填写，并自行再套阶段判断）
-		vbox = {
-			visible = "[Decision.IsShownForPlayer]"
-
-			block "progress_lines" {}
-		}
-	}
-
-	### 结局卡片画面（图、警告条、标题）；默认是"可宣布"样式，暗样式由实例覆盖 picture_alpha / warning_visible / title_format
-	# 显式铺满按钮（size 100%），不依赖 layoutpolicy 在非布局父控件里的表现
-	type hd_yiguan_ending_face = vbox {
-		size = { 100% 100% }
-
-		background = {
-			name = "hd_yiguan_ending_picture"
-			texture = "[Decision.GetPicture( GetPlayer.Self )]"
-			using = Mask_Rough_Edges
-			fittype = centercrop
-			margin = { -1 -1 }
-
-			block "picture_alpha"
-			{
-				alpha = 1
-			}
-
-			modify_texture = {
-				texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-				blend_mode = alphamultiply
-				translate_uv = { 0 -0.1 }
-			}
-		}
-
-		hbox = {
-			block "warning_visible"
-			{
-				visible = no
-			}
-			layoutpolicy_horizontal = expanding
-			margin = { 0 5 }
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 100% 50 }
+			alwaystransparent = yes
 
 			background = {
-				using = Background_Area_Dark
-			}
-
-			warning_icon = {
-				name = "not_possible"
-				size = { 30 30 }
-			}
-		}
-
-		expand = {}
-
-		hbox = {
-			layoutpolicy_horizontal = growing
-
-			background = {
-				using = Background_Area_Dark
-
-				modify_texture = {
-					texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
-					blend_mode = alphamultiply
-					mirror = vertical
-				}
-			}
-
-			background = {
-				texture = "gfx/interface/skinned/mask_pattern.dds"
-				texture_density = 3
-				spriteType = Corneredtiled
-				color = { 0.6 0.7 0.65 0.2 }
+				texture = "gfx/interface/colors/black.dds"
 				alpha = 0.7
 
 				modify_texture = {
@@ -1242,17 +1222,683 @@ types HdYiguanWindow
 			}
 
 			text_single = {
-				max_width = 150
-				margin = { 0 12 }
-				text = "[Decision.GetTitleForPlayer]"
-				align = center
+				parentanchor = bottom|hcenter
+				position = { 0 -8 }
+				max_width = 130
+				text = "hd_yg_ui_none"
+				using = Font_Size_Medium
+				fontsize_min = 13
+				default_format = "#medium"
+				alwaystransparent = yes
+			}
+		}
+	}
 
-				block "title_format"
-				{
-					default_format = "#clickable"
+	### B 标题行右侧：洛阳／长安——标签 + 实际宗主（小纹章 + 国名）；无主时写“无主”
+	type hd_yg_capital_slot = hbox {
+		spacing = 2
+
+		text_single = {
+			using = Font_Size_Small
+			fontsize_min = 12
+			default_format = "#medium"
+			align = nobaseline
+			block "slot_label" {}
+		}
+
+		hbox = {
+			spacing = 3
+			ignoreinvisible = yes
+			block "slot_list" {}
+
+			item = {
+				hd_yg_overlord_chip = {
+					datacontext = "[Scope.Char]"
 				}
 			}
 		}
+
+		text_single = {
+			max_width = 60
+			text = "hd_yg_ui_unowned"
+			using = Font_Size_Small
+			fontsize_min = 12
+			default_format = "#medium"
+			align = nobaseline
+			block "slot_empty" {}
+		}
+	}
+
+	# 数据上下文为 Character；小纹章可点，行为同原版（coa_realm_tiny 自带）
+	type hd_yg_overlord_chip = hbox {
+		spacing = 2
+
+		widget = {
+			size = { 30 30 }
+			allow_outside = yes
+
+			coa_realm_tiny = {
+				parentanchor = center
+			}
+		}
+
+		text_single = {
+			max_width = 70
+			text = "[Character.GetPrimaryTitle.GetNameNoTooltip]"
+			using = Font_Size_Small
+			fontsize_min = 12
+			default_format = "#high"
+			align = nobaseline
+		}
+	}
+
+	### 三色条的一层（裸 progressbar，不用 progressbar_standard，免得三层各画一遍 overlay；上两层 noprogresstexture 写 blank.dds，先例 window_court_amenities.gui:286；红、蓝层用 war_progress_* 且不写 spriteType，用法同 window_barter.gui:201-217；紫层无亮版，保留 progress_purple 并自带 Corneredtiled）
+	type hd_yg_bar_layer = progressbar {
+		size = { 100% 100% }
+		min = 0
+		max = 100
+		value = 0
+		direction = horizontal
+		alwaystransparent = yes
+	}
+
+	### C 五方旗：数据上下文为 SituationParticipantGroup（datamodel 项）、SituationPhaseType（外层 hbox）
+	# 外形用 window_struggle/ending_button_background.dds 的透明通道当遮罩，底色按组键分五种（取局势 map_color 提亮后再压暗一层纹）
+	type hd_yg_group_card = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 0 104 }
+
+		### 名录已开：只切组
+		button_normal = {
+			visible = "[SituationParticipantCharacterList.IsVisible]"
+			size = { 100% 100% }
+			datacontext = "[SituationWindow.AccessParticipantCharacterList]"
+			onclick = "[SituationParticipantCharacterList.SetSelectedParticipantGroup( SituationParticipantGroup.Self )]"
+
+			tooltipwidget = {
+				hd_yiguan_group_effect_tt = {
+					datacontext = "[SituationParticipantGroup.GetType]"
+				}
+			}
+			using = tooltip_ws
+		}
+
+		### 名录未开：切组并打开名录
+		button_normal = {
+			visible = "[Not( SituationParticipantCharacterList.IsVisible )]"
+			size = { 100% 100% }
+			datacontext = "[SituationWindow.AccessParticipantCharacterList]"
+			onclick = "[SituationParticipantCharacterList.SetSelectedParticipantGroup( SituationParticipantGroup.Self )]"
+			onclick = "[SituationParticipantCharacterList.Toggle]"
+
+			tooltipwidget = {
+				hd_yiguan_group_effect_tt = {
+					datacontext = "[SituationParticipantGroup.GetType]"
+				}
+			}
+			using = tooltip_ws
+		}
+
+		### 底色（五种静态颜色，按组键显示）
+		icon = {
+			visible = "[EqualTo_string( SituationParticipantGroup.GetType.GetKey, 'hd_yiguan_grp_hu' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.58 0.26 0.22 1 }
+			alwaystransparent = yes
+
+			modify_texture = {
+				texture = "gfx/interface/window_struggle/ending_button_background.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		icon = {
+			visible = "[EqualTo_string( SituationParticipantGroup.GetType.GetKey, 'hd_yiguan_grp_sinicized' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.46 0.36 0.58 1 }
+			alwaystransparent = yes
+
+			modify_texture = {
+				texture = "gfx/interface/window_struggle/ending_button_background.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		icon = {
+			visible = "[EqualTo_string( SituationParticipantGroup.GetType.GetKey, 'hd_yiguan_grp_south' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.26 0.42 0.64 1 }
+			alwaystransparent = yes
+
+			modify_texture = {
+				texture = "gfx/interface/window_struggle/ending_button_background.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		icon = {
+			visible = "[EqualTo_string( SituationParticipantGroup.GetType.GetKey, 'hd_yiguan_grp_north_han' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.68 0.57 0.28 1 }
+			alwaystransparent = yes
+
+			modify_texture = {
+				texture = "gfx/interface/window_struggle/ending_button_background.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		icon = {
+			visible = "[EqualTo_string( SituationParticipantGroup.GetType.GetKey, 'hd_yiguan_grp_occupied' )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/white.dds"
+			color = { 0.64 0.45 0.40 1 }
+			alwaystransparent = yes
+
+			modify_texture = {
+				texture = "gfx/interface/window_struggle/ending_button_background.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		### 暗纹
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/window_struggle/ending_button_background.dds"
+			alpha = 0.5
+			alwaystransparent = yes
+		}
+
+		### 金框：玩家所在组用亮框，其余暗框
+		icon = {
+			visible = "[ObjectsEqual( SituationSubRegion.GetCharacterParticipantGroup( GetPlayer ).GetName, SituationParticipantGroup.GetName )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/window_struggle/ending_button_frame.dds"
+			alwaystransparent = yes
+		}
+
+		icon = {
+			visible = "[Not( ObjectsEqual( SituationSubRegion.GetCharacterParticipantGroup( GetPlayer ).GetName, SituationParticipantGroup.GetName ) )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/window_struggle/ending_button_frame.dds"
+			alpha = 0.3
+			alwaystransparent = yes
+		}
+
+		# 图标、组名、家数三行各自绝对摆放（不用 vbox）：图标 28 在 y 6，组名 y 36，家数 y 54；家数下沿不超过旗高 72%
+		# 平面图标本身是黑的，icon_flat_standard_gold 用加色染成金色，master_color_frame 取 2（亮金）
+		icon_flat_standard_gold = {
+			parentanchor = top|hcenter
+			position = { 0 6 }
+			size = { 28 28 }
+			texture = "[SituationParticipantGroup.GetType.GetIcon]"
+			alwaystransparent = yes
+
+			blockoverride "master_color_frame"
+			{
+				frame = 2
+			}
+		}
+
+		text_single = {
+			parentanchor = top|hcenter
+			position = { 0 36 }
+			max_width = 94
+			text = "[SituationParticipantGroup.GetNameNoTooltip]"
+			using = Font_Size_Small
+			fontsize_min = 12
+			default_format = "#high"
+			alwaystransparent = yes
+		}
+
+		text_single = {
+			visible = "[GreaterThan_int32( GetDataModelSize( SituationParticipantGroup.GetCharacters ), '(int32)0' )]"
+			parentanchor = top|hcenter
+			position = { 0 54 }
+			max_width = 94
+			text = "hd_yg_ui_group_count"
+			using = Font_Size_Small
+			fontsize_min = 12
+			default_format = "#high"
+			alwaystransparent = yes
+		}
+
+		text_single = {
+			visible = "[EqualTo_int32( GetDataModelSize( SituationParticipantGroup.GetCharacters ), '(int32)0' )]"
+			parentanchor = top|hcenter
+			position = { 0 54 }
+			max_width = 94
+			text = "hd_yg_ui_none"
+			using = Font_Size_Small
+			fontsize_min = 12
+			default_format = "#medium"
+			alwaystransparent = yes
+		}
+
+		### 玩家所在组：右上角“你”
+		widget = {
+			visible = "[ObjectsEqual( SituationSubRegion.GetCharacterParticipantGroup( GetPlayer ).GetName, SituationParticipantGroup.GetName )]"
+			parentanchor = top|right
+			position = { -4 3 }
+			size = { 22 22 }
+			alwaystransparent = yes
+
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/icons/struggle_banners/icon_background_02.dds"
+				alwaystransparent = yes
+			}
+
+			text_single = {
+				parentanchor = center
+				text = "hd_yg_ui_you"
+				using = Font_Size_Tiny
+				default_format = "#high"
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	### D 去向卡（数据上下文 FutureSituationPhase；点击与悬停照旧，视觉按方案：插画底、阶段名大字、进度条、领先小签、下方诱因所列者加金框）
+	type hd_yg_future_card = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 0 138 }
+
+		button_standard_clean = {
+			size = { 100% 100% }
+			onclick = "[SituationWindow.ToggleSelectedFuturePhaseType( FutureSituationPhase.GetType.Self )]"
+
+			tooltipwidget = {
+				cooltip_situation_phase_type = {
+					datacontext = "[FutureSituationPhase.GetType]"
+				}
+			}
+			using = tooltip_ws
+
+			margin_widget = {
+				size = { 100% 100% }
+				margin = { 2 2 }
+				alwaystransparent = yes
+
+				widget = {
+					size = { 100% 100% }
+					alwaystransparent = yes
+
+					background = {
+						texture = "[FutureSituationPhase.GetType.GetIllustration]"
+						fittype = centercrop
+						using = Mask_Rough_Edges
+					}
+
+					# 下部压暗
+					background = {
+						texture = "gfx/interface/colors/black.dds"
+						alpha = 0.7
+
+						modify_texture = {
+							texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+							blend_mode = alphamultiply
+						}
+					}
+
+					text_single = {
+						parentanchor = center
+						position = { 0 -18 }
+						max_width = 220
+						fontsize = 30
+						fontsize_min = 20
+						text = "[FutureSituationPhase.GetType.GetNameNoTooltip]"
+						default_format = "#high"
+						alwaystransparent = yes
+					}
+
+					# 进度条：领先者橙色，其余金色（同原版 window_struggle.gui:1449-1463）
+					progressbar_standard = {
+						visible = "[ObjectsEqual( SituationPhase.GetLeadingPhaseType.Self, FutureSituationPhase.GetType.Self )]"
+						parentanchor = bottom|hcenter
+						position = { 0 -12 }
+						size = { 88% 20 }
+						value = "[FutureSituationPhase.GetRelativeProgressPercent]"
+						progresstexture = "gfx/interface/progressbars/progress_orange.dds"
+						noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+						alwaystransparent = yes
+					}
+
+					progressbar_standard = {
+						visible = "[Not( ObjectsEqual( SituationPhase.GetLeadingPhaseType.Self, FutureSituationPhase.GetType.Self ) )]"
+						parentanchor = bottom|hcenter
+						position = { 0 -12 }
+						size = { 88% 20 }
+						value = "[FutureSituationPhase.GetRelativeProgressPercent]"
+						progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+						noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+						alwaystransparent = yes
+					}
+
+					text_single = {
+						parentanchor = bottom|hcenter
+						position = { 0 -13 }
+						text = "hd_yiguan_gui_phase_points"
+						using = Font_Size_Small
+						fontsize_min = 12
+						default_format = "#high"
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+
+		### 金框：标的是下面诱因正在列的那一个（选中者，没选中时为领先者）
+		icon = {
+			visible = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self )]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+			using = Background_Frame_Gold
+			color = { 1 0.82 0.45 1 }
+		}
+
+		### 没选中的再叠一层黑，选中者一眼可辨
+		icon = {
+			visible = "[Not( ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self ) )]"
+			size = { 100% 100% }
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.35
+			alwaystransparent = yes
+		}
+
+		### 领先小签：点数为 0 时不显示（都是 0 点时引擎仍会判出一个领先者）
+		widget = {
+			visible = "[And( ObjectsEqual( SituationPhase.GetLeadingPhaseType.Self, FutureSituationPhase.GetType.Self ), GreaterThan_int32( FutureSituationPhase.GetProgress, '(int32)0' ) )]"
+			parentanchor = top|right
+			position = { -8 8 }
+			size = { 52 22 }
+			tooltip = "hd_yiguan_gui_leading_tt"
+			using = tooltip_ws
+
+			background = {
+				using = Background_Area
+				color = { 0.85 0.45 0.12 0.95 }
+			}
+
+			text_single = {
+				parentanchor = center
+				max_width = 48
+				text = "hd_yg_ui_leading"
+				using = Font_Size_Tiny
+				default_format = "#high"
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	### E 诱因条目（照原版 window_tgp_dynastic_cycle.gui:3036-3146，去掉纵向撑满的滚动布局；不再画框和阶段图标）
+	# 左点数（正绿负红）、中说明（宽约 400，太长折行，行高随之增加）、右 ×N；触发过的整行淡绿底、没触发过的深色底
+	type hd_yg_catalyst_entry = hbox {
+		layoutpolicy_horizontal = expanding
+		min_height = 36
+
+		background = {
+			visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationPhaseType.Self, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
+			using = Background_Area
+			using = Color_Green
+			alpha = 0.22
+		}
+
+		background = {
+			visible = "[EqualTo_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationPhaseType.Self, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]"
+			using = Background_Area_Dark
+			alpha = 0.7
+		}
+
+		text_single = {
+			min_width = 64
+			max_width = 64
+			text = "[SituationCatalystEntry.GetPoints|+=]"
+			align = center|nobaseline
+			using = Font_Size_Medium
+			fontsize_min = 13
+		}
+
+		text_multi = {
+			min_width = 400
+			max_width = 400
+			autoresize = yes
+			margin = { 6 5 }
+			align = left|nobaseline
+			text = "[SituationCatalystEntry.GetCatalystDescription]"
+			default_format = "#high"
+		}
+
+		expand = {}
+
+		text_single = {
+			min_width = 56
+			max_width = 56
+			align = center|nobaseline
+			text = "hd_yiguan_gui_catalyst_count"
+		}
+	}
+
+	### F 决议小卡（数据上下文为 Decision）：整张卡先挂 IsShownForPlayer，IsPossibleForPlayer 只在它之内求值（保持旧写法的嵌套）
+	type hd_yg_decision_card = widget {
+		size = { 268 48 }
+		visible = "[Decision.IsShownForPlayer]"
+
+		button_standard_clean = {
+			size = { 100% 100% }
+			onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+
+			tooltipwidget = {
+				decision_tooltip = {}
+			}
+			using = tooltip_ws
+
+			margin_widget = {
+				size = { 100% 100% }
+				margin = { 2 2 }
+				alwaystransparent = yes
+
+				# 能执行：亮图、#clickable 名
+				hd_yg_decision_face = {
+					visible = "[Decision.IsPossibleForPlayer]"
+				}
+
+				# 条件不足：图更暗、名字 #medium
+				hd_yg_decision_face = {
+					visible = "[Not( Decision.IsPossibleForPlayer )]"
+
+					blockoverride "picture_alpha"
+					{
+						alpha = 0.45
+					}
+
+					blockoverride "title_format"
+					{
+						default_format = "#medium"
+					}
+				}
+			}
+		}
+	}
+
+	type hd_yg_decision_face = widget {
+		size = { 100% 100% }
+		alwaystransparent = yes
+
+		background = {
+			texture = "[Decision.GetPicture( GetPlayer.Self )]"
+			fittype = centercrop
+			using = Mask_Rough_Edges
+
+			block "picture_alpha"
+			{
+				alpha = 0.9
+			}
+		}
+
+		# 左侧渐黑，字压在上面
+		background = {
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.85
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 12 0 }
+			max_width = 236
+			text = "[Decision.GetTitleForPlayer]"
+			using = Font_Size_Medium
+			fontsize_min = 13
+			alwaystransparent = yes
+
+			block "title_format"
+			{
+				default_format = "#clickable"
+			}
+		}
+	}
+
+	### G 结局卡（数据上下文为 Decision）：图卡 + 下沿状态行，状态行单独挂提示（图面仍是 decision_tooltip，没资格不能点）
+	# 三结局 is_shown 互斥，每帧至多一张卡真正求 is_valid；没资格的图稍暗但 alpha 不低于 0.6
+	type hd_yg_end_card = vbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 2
+
+		button_standard_clean = {
+			layoutpolicy_horizontal = expanding
+			size = { 0 76 }
+			enabled = "[Decision.IsShownForPlayer]"
+			onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+
+			tooltipwidget = {
+				decision_tooltip = {}
+			}
+			using = tooltip_ws
+
+			margin_widget = {
+				size = { 100% 100% }
+				margin = { 2 2 }
+				alwaystransparent = yes
+
+				widget = {
+					visible = "[Decision.IsShownForPlayer]"
+					size = { 100% 100% }
+					alwaystransparent = yes
+
+					hd_yg_end_face = {
+						visible = "[Decision.IsPossibleForPlayer]"
+					}
+
+					hd_yg_end_face = {
+						visible = "[Not( Decision.IsPossibleForPlayer )]"
+
+						blockoverride "title_format"
+						{
+							default_format = "#high"
+						}
+					}
+				}
+
+				hd_yg_end_face = {
+					visible = "[Not( Decision.IsShownForPlayer )]"
+
+					blockoverride "picture_alpha"
+					{
+						alpha = 0.65
+					}
+
+					blockoverride "title_format"
+					{
+						default_format = "#high"
+					}
+				}
+			}
+		}
+
+		# 状态行
+		widget = {
+			layoutpolicy_horizontal = expanding
+			size = { 0 22 }
+
+			background = {
+				using = Background_Area_Dark
+				alpha = 0.7
+			}
+
+			block "status_tt" {}
+			using = tooltip_ws
+
+			block "status_lines" {}
+		}
+	}
+
+	type hd_yg_end_face = widget {
+		size = { 100% 100% }
+		alwaystransparent = yes
+
+		background = {
+			texture = "[Decision.GetPicture( GetPlayer.Self )]"
+			fittype = centercrop
+			using = Mask_Rough_Edges
+
+			block "picture_alpha"
+			{
+				alpha = 1
+			}
+		}
+
+		# 压暗一层，字清楚
+		background = {
+			texture = "gfx/interface/colors/black.dds"
+			alpha = 0.35
+		}
+
+		text_single = {
+			parentanchor = center
+			max_width = 150
+			fontsize = 24
+			fontsize_min = 14
+			text = "[Decision.GetTitleForPlayer]"
+			alwaystransparent = yes
+
+			block "title_format"
+			{
+				default_format = "#clickable"
+			}
+		}
+	}
+
+	### 结局状态行提示：标题 + 条件（旧 hd_yiguan_gui_end_cond_*）+ 进度详情（旧 hd_yiguan_gui_end_prog_*，实例里按有资格且正值该阶段显示）
+	# 正文由实例用 blockoverride "main_description" 给出
+	type hd_yg_end_status_tt = object_tooltip_pop_out {
+		blockoverride "header_additions"
+		{
+			header_icon = {
+				blockoverride "header_texture"
+				{
+					size = { 48 48 }
+					texture = "gfx/interface/icons/situation_types/hd_yiguan_nandu.dds"
+				}
+			}
+		}
+
+		blockoverride "title_text" {
+			margin = { 0 5 }
+			text = "[Decision.GetTitleForPlayer]"
+			align = nobaseline
+			default_format = "#T"
+		}
+
+		blockoverride "concept_link" {}
 	}
 
 	### "有结局可以宣布"一行：先判 IsShownForPlayer，子控件再判 IsPossibleForPlayer
@@ -1266,33 +1912,7 @@ types HdYiguanWindow
 			text = "hd_yiguan_gui_endings_ready"
 			default_format = "#P"
 			using = Font_Size_Medium
-			align = nobaseline
-		}
-	}
-
-	### 主按钮（外观照原版 window_struggle.gui:1498-1536 ending_decision_button：button_primary、两行文字；数据不依赖 StruggleWindow）
-	type hd_yiguan_view_button = button_primary {
-		size = { 230 60 }
-		using = tooltip_ws
-
-		text_single = {
-			parentanchor = center
-			position = { 0 -11 }
-			max_width = 210
-			using = Font_Size_Medium
-			default_format = "#clickable"
-			alwaystransparent = yes
-			block "label" {}
-		}
-
-		text_single = {
-			parentanchor = center
-			position = { 0 12 }
-			max_width = 210
-			using = Font_Size_Small
-			default_format = "#weak"
-			alwaystransparent = yes
-			block "sub_label" {}
+			align = center|nobaseline
 		}
 	}
 
@@ -1371,7 +1991,7 @@ types HdYiguanWindow
 					using = DefaultTooltipText
 					multiline = yes
 					text = "hd_yiguan_gui_years"
-					default_format = "#weak"
+					default_format = "#medium"
 					fonttintcolor = "[TooltipInfo.GetTintColor]"
 				}
 
@@ -1382,7 +2002,7 @@ types HdYiguanWindow
 					using = DefaultTooltipText
 					multiline = yes
 					text = "hd_yiguan_gui_years_new"
-					default_format = "#weak"
+					default_format = "#medium"
 					fonttintcolor = "[TooltipInfo.GetTintColor]"
 				}
 
@@ -1392,7 +2012,7 @@ types HdYiguanWindow
 					using = DefaultTooltipText
 					multiline = yes
 					text = "hd_yiguan_gui_fallback_note"
-					default_format = "#weak"
+					default_format = "#medium"
 					fonttintcolor = "[TooltipInfo.GetTintColor]"
 				}
 
@@ -1477,33 +2097,6 @@ types HdYiguanWindow
 		}
 	}
 
-	### 各方境况的单个组图标（仿原版 window_struggle.gui:407-435「阶段效果」圆形图标；玩家所在组用亮底 icon_background_02，其余暗底）
-	# 数据上下文：SituationParticipantGroupType（datamodel 项）、SituationPhaseType（阶段插图区 vbox）
-	type hd_yiguan_group_effect_icon = container {
-		tooltipwidget = {
-			hd_yiguan_group_effect_tt = {}
-		}
-
-		icon = {
-			visible = "[ObjectsEqual( SituationSubRegion.GetCharacterParticipantGroup( GetPlayer ).GetName, SituationParticipantGroupType.GetName )]"
-			size = { 48 48 }
-			texture = "gfx/interface/icons/struggle_banners/icon_background_02.dds"
-		}
-
-		icon = {
-			visible = "[Not( ObjectsEqual( SituationSubRegion.GetCharacterParticipantGroup( GetPlayer ).GetName, SituationParticipantGroupType.GetName ) )]"
-			size = { 48 48 }
-			texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds"
-		}
-
-		icon = {
-			parentanchor = center
-			position = { 0 -2 }
-			size = { 32 32 }
-			texture = "[SituationParticipantGroupType.GetIcon]"
-		}
-	}
-
 	### 组效果悬停提示：组名（组标签）+ 是否你所在的组 + 本阶段对该组的效果（GetParticipantGroupEffectTooltipBreakdown 先例 cooltip.gui:8687-8705）
 	type hd_yiguan_group_effect_tt = object_tooltip_pop_out {
 		blockoverride "header_additions"
@@ -1541,7 +2134,7 @@ types HdYiguanWindow
 					max_width = 400
 					using = DefaultTooltipText
 					text = "hd_yiguan_gui_group_effect_tt_head"
-					default_format = "#weak"
+					default_format = "#medium"
 					fonttintcolor = "[TooltipInfo.GetTintColor]"
 				}
 
@@ -1565,7 +2158,7 @@ types HdYiguanWindow
 					using = DefaultTooltipText
 					multiline = yes
 					text = "hd_yiguan_gui_effects_none"
-					default_format = "#low"
+					default_format = "#medium"
 					fonttintcolor = "[TooltipInfo.GetTintColor]"
 				}
 			}

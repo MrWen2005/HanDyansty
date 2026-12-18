@@ -3017,33 +3017,6 @@ chen_sheng={
 	}
 }
 
-##### 【陈应】
-chen_ying_2={
-	name="uuii_book_chen_ying_2_name" #应
-	trait = historical_character
-	dynasty_house="house_111010010020013"
-	culture="han"
-	rite="jingxue"
-	diplomacy="5"
-	martial="7"
-	stewardship="7"
-	intrigue="7"
-	learning="7"
-	prowess="7"
-	health=5.5
-	
-	trait=education_intrigue_2
-	 
-	trait=brave
-	trait=deceitful
-	trait=wrathful
-	169.7.1={
-		birth=yes
-	}
-	208.7.1={
-		death=yes
-	}
-}
 
 ##### 【陈超】
 chen_chao={
@@ -5485,10 +5458,10 @@ zhang_ying={
 }
 
 ##### 【张纮】
-zhang_hong={
-	name="uuii_book_zhang_hong_name" #纮
+zhang_hong = { #张纮，字子纲
+	dynasty_house = guangling_zhang #广陵张氏
+	name="Hong_7EAE" #纮
 	trait = historical_character
-	dynasty_house="house_111010024017013"
 	culture="han"
 	rite="jingxue"
 	diplomacy="16"
@@ -5498,26 +5471,26 @@ zhang_hong={
 	learning="9"
 	prowess="4"
 	health=5.5
-	
+
 	trait=education_stewardship_5
-	 
+
 	trait=brave
 	trait=wrathful
 	trait=fickle
-	153.7.1={
+	154.1.1={
 		birth=yes
 	}
-	212.7.1={
+	213.1.1={
 		death=yes
 	}
 }
 
 ##### 【张玄】
-zhang_xuan_2={
-	name="uuii_book_zhang_xuan_2_name" #玄
+zhang_xuan_2 = { #张玄，吴南郡太守、尚书
+	dynasty_house = guangling_zhang #广陵张氏
+	father = zhang_hong
+	name="Xuan_7384" #玄
 	trait = historical_character
-	dynasty_house="house_111010024017013"
-	father="zhang_hong"
 	culture="han"
 	rite="jingxue"
 	diplomacy="8"
@@ -5527,12 +5500,12 @@ zhang_xuan_2={
 	learning="7"
 	prowess="4"
 	health=5.5
-	
-	 
-	171.7.1={
+
+
+	180.1.1={
 		birth=yes
 	}
-	224.7.1={
+	246.1.1={
 		death=yes
 	}
 }
@@ -16885,10 +16858,11 @@ liu_yu_zhou={
 }
 
 ##### 【朱异】
-zhu_yi={
+zhu_yi = { #朱异，字季文 假节、大都督
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father = zhu_huan
 	name="uuii_book_zhu_yi_name" #异
 	trait = historical_character
-	dynasty_house="uuii_book_house_3a6afb3778cf"
 	culture="han"
 	rite="jingxue"
 	diplomacy="11"
@@ -16898,18 +16872,18 @@ zhu_yi={
 	learning="6"
 	prowess="14"
 	health=5.5
-	
+
 	trait=education_intrigue_3
-	 
+
 	trait=brave
 	trait=generous
 	trait=ambitious
-	201.7.1={
+	203.1.1={
 		birth=yes
 	}
 	253.3.1 = { employer = zhu_ge_ke }	# 原 hd253_employer_check_effect 开局入廷，搬入 history
-	257.7.1={
-		death=yes
+	257.1.1={
+		death = { death_reason = death_execution }
 	}
 }
 
@@ -17157,33 +17131,6 @@ tian_rong={
 	}
 }
 
-##### 【陈珪】
-chen_gui_2={
-	name="uuii_book_chen_gui_2_name" #珪
-	trait = historical_character
-	dynasty_house="uuii_book_house_45f5778d0fd6"
-	culture="han"
-	rite="jingxue"
-	diplomacy="15"
-	martial="3"
-	stewardship="15"
-	intrigue="13"
-	learning="8"
-	prowess="1"
-	health=5.5
-	
-	trait=education_martial_1
-	 
-	trait=brave
-	trait=honest
-	trait=wrathful
-	132.7.1={
-		birth=yes
-	}
-	206.7.1={
-		death=yes
-	}
-}
 
 ##### 【吴主】
 wu_zhu={
@@ -19959,6 +19906,7 @@ wu_lu={
 he_fa_zheng={
 	name="uuii_book_he_fa_zheng_name" #法正
 	trait = historical_character
+	trait = hd_zhifazhe
 	dynasty_house="uuii_book_house_4f1f89a410ac"
 	culture="han"
 	rite="jingxue"
@@ -20236,26 +20184,23 @@ fan_kuai={
 }
 
 ##### 【樊陵】
-fan_ling={
-	name="uuii_book_fan_ling_name" #陵
+fan_ling = { #樊陵 河南尹（182）永乐少府 太尉（188）司隶校尉
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Ling_9675"
 	trait = historical_character
-	dynasty_house="uuii_book_house_bec5d2c73327"
-	culture="han"
-	rite="jingxue"
-	diplomacy="4"
-	martial="8"
-	stewardship="7"
-	intrigue="7"
-	learning="7"
-	prowess="7"
-	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
+	culture = han
+	rite = jingxue
+	father = huyang_fan_044
+	diplomacy = 5
+	martial = 7
+	stewardship = 7
+	intrigue = 8
+	learning = 7
+	prowess = 7
+	health = 5.5
+	120.1.1 = { birth = yes }
+	189.7.1 = {
+		death = { death_reason = death_execution killer = yuan_shao }
 	}
 }
 
@@ -25460,10 +25405,11 @@ chen_she={
 }
 
 ##### 【陈表】
-chen_biao={
-	name="uuii_book_chen_biao_name" #表
+chen_biao = { #陈表，字文奥，新安都尉
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = chen_wu
+	name="Biao_8868" #表
 	trait = historical_character
-	dynasty_house="uuii_book_house_47103a49de5a"
 	culture="han"
 	rite="jingxue"
 	diplomacy="14"
@@ -25473,17 +25419,17 @@ chen_biao={
 	learning="7"
 	prowess="8"
 	health=5.5
-	
+
 	trait=education_martial_4
-	 
+
 	trait=honest
 	trait=wrathful
 	trait=gregarious
 	disallow_random_traits = yes
-	204.7.1={
+	205.1.1={
 		birth=yes
 	}
-	237.7.1={
+	238.2.1={
 		death=yes
 	}
 }
@@ -25694,12 +25640,13 @@ ding_gong={
 }
 
 ##### 【丁密】
-ding_mi_2={
-	name="uuii_book_ding_mi_2_name" #密
+ding_mi_2={#丁密，字子贱 东吴司徒
+	name="Mi_5BC6" #密
 	trait = historical_character
-	dynasty_house="uuii_book_house_652236aa1ca0"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = kuaiji_ding #会稽山阴丁氏
+	father = ding_lan
+	culture = yangzhou
+	rite = jingxue
 	diplomacy="7"
 	martial="8"
 	stewardship="7"
@@ -25707,14 +25654,8 @@ ding_mi_2={
 	learning="4"
 	prowess="7"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	198.1.1={ birth=yes }
+	273.1.1={ death=yes }
 }
 
 ##### 【万政】
@@ -27566,11 +27507,12 @@ mo_xie={
 }
 
 ##### 【蒋显】
-jiang_xian_2={
-	name="uuii_book_jiang_xian_2_name" #显
+jiang_xian_2={#蒋显，蒋琬之子
+	name="Xian_663E" #显
 	trait = historical_character
-	dynasty_house="uuii_book_house_d3ca39ea4c14"
-	culture="han"
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
+	father="jiang_wan"
+	culture = jingzhou
 	rite="jingxue"
 	diplomacy="8"
 	martial="8"
@@ -27579,13 +27521,11 @@ jiang_xian_2={
 	learning="5"
 	prowess="4"
 	health=5.5
-	
-	 
-	195.7.1={
+	211.1.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
+	264.1.1={
+		death = { death_reason = death_battle } #与斌同时死
 	}
 }
 
@@ -28679,13 +28619,13 @@ zhou_kan={
 }
 
 ##### 【和峤】
-he_jiao={
+he_jiao={#和峤，字长舆 晋少保，加散骑常侍
 	name="uuii_book_he_jiao_name" #峤
 	trait = historical_character
-	dynasty_house="house_111010095001013"
+	dynasty_house = xiping_he #汝南西平和氏
 	father="he_you"
-	culture="han"
-	rite="jingxue"
+	culture = yuzhou
+	rite = jingxue
 	diplomacy="7"
 	martial="7"
 	stewardship="7"
@@ -28693,13 +28633,9 @@ he_jiao={
 	learning="7"
 	prowess="6"
 	health=5.5
-	
-	 
-	235.1.1={
-		birth=yes
-	}
+	235.1.1={ birth=yes }
 	262.1.1={ add_spouse = taiyuan_wang_041 }
-	292.1.1 = { death = yes }
+	292.1.1={ death=yes }
 }
 
 ##### 【唐妃】
@@ -29102,11 +29038,12 @@ zhang_jun_2={
 }
 
 ##### 【张微】
-zhang_wei_3={
-	name="uuii_book_zhang_wei_3_name" #微
+zhang_wei_3={#张微，字建兴 晋广汉太守
+	name="Wei_5FAE" #微
 	trait = historical_character
-	dynasty_house="uuii_book_house_caade79dccf5"
-	culture="han"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
+	father="zhang_yi_4"
+	culture="yizhou"
 	rite="jingxue"
 	diplomacy="4"
 	martial="8"
@@ -29115,14 +29052,8 @@ zhang_wei_3={
 	learning="8"
 	prowess="8"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	233.1.1={ birth=yes }
+	289.1.1={ death=yes }
 }
 
 ##### 【张普】
@@ -29942,12 +29873,13 @@ yang_ji_3={
 }
 
 ##### 【柳伸】
-liu_shen={
-	name="uuii_book_liu_shen_name" #伸
+liu_shen={#柳伸，字雅厚 晋汉嘉、巴东太守
+	name="Shen_4F38" #伸
 	trait = historical_character
-	dynasty_house="uuii_book_house_b5ae3cf19b47"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = liu_zhu_5
+	culture = yizhou
+	rite = jingxue
 	diplomacy="7"
 	martial="4"
 	stewardship="9"
@@ -29955,26 +29887,21 @@ liu_shen={
 	learning="8"
 	prowess="8"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	228.1.1={ birth=yes }
+	280.1.1={ death=yes }
 }
 
 ##### 【柳隐】
-liu_yin_2={
-	name="uuii_book_liu_yin_2_name" #隐
+liu_yin_2={#柳隐，字休然 晋西河太守
+	name="Yin_9690" #隐
 	trait = historical_character
 	trait = chaste
 	trait = brave
 	trait = patient
-	dynasty_house="uuii_book_house_bff1037dff26"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = shujun_liu_003
+	culture = yizhou
+	rite = jingxue
 	diplomacy="7"
 	martial="5"
 	stewardship="9"
@@ -29982,15 +29909,9 @@ liu_yin_2={
 	learning="9"
 	prowess="5"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
 	263.9.20 = { employer = jiang_wei }	# 原 hd263_employer_check_effect 开局入廷，搬入 history
-	270.7.1={
-		death=yes
-	}
+	216.1.1={ birth=yes }
+	271.1.1={ death=yes }
 }
 
 
@@ -33887,12 +33808,13 @@ zhang_xian_5={
 }
 
 ##### 【张奕】
-zhang_yi_8={
-	name="uuii_book_zhang_yi_8_name" #奕
+zhang_yi_8={#张奕 晋梁州刺史
+	name="Yi_5955" #奕
 	trait = historical_character
-	dynasty_house="uuii_book_house_134a1883033e"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = baxi_nanchong_zhang #巴西南充张氏
+	father = baxi_nanchong_zhang_001
+	culture = yizhou
+	rite = jingxue
 	diplomacy="6"
 	martial="9"
 	stewardship="9"
@@ -33900,14 +33822,8 @@ zhang_yi_8={
 	learning="5"
 	prowess="7"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	238.1.1={ birth=yes }
+	299.1.1={ death=yes }
 }
 
 ##### 【张子房】
@@ -38496,12 +38412,12 @@ ding_yan={
 }
 
 ##### 【丁览】
-ding_lan={
-	name="uuii_book_ding_lan_name" #览
+ding_lan={#丁览，字孝连 始平长
+	name="Lan_89C8" #览
 	trait = historical_character
-	dynasty_house="uuii_book_house_7aff4f6d8751"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = kuaiji_ding #会稽山阴丁氏
+	culture = yangzhou
+	rite = jingxue
 	diplomacy="4"
 	martial="8"
 	stewardship="7"
@@ -38509,14 +38425,8 @@ ding_lan={
 	learning="7"
 	prowess="7"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	173.1.1={ birth=yes }
+	207.1.1={ death=yes }
 }
 
 ##### 【丁谞】
@@ -43634,11 +43544,12 @@ zhang_ming={
 }
 
 ##### 【张昕】
-zhang_xin_2={
-	name="uuii_book_zhang_xin_2_name" #昕
+zhang_xin_2={#张昕，字钦明 郫令
+	name="Xin_6615" #昕
 	trait = historical_character
-	dynasty_house="uuii_book_house_44f09070348f"
-	culture="han"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
+	father="zhang_wei_3"
+	culture="yizhou"
 	rite="jingxue"
 	diplomacy="6"
 	martial="8"
@@ -43647,13 +43558,9 @@ zhang_xin_2={
 	learning="6"
 	prowess="6"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
+	270.1.1={ birth=yes }
+	307.1.1={
+		death = { death_reason = death_murder } #救助不能并心，为雄所杀
 	}
 }
 
@@ -44848,10 +44755,11 @@ zhu_hu={
 }
 
 ##### 【朱诞】
-zhu_dan={
-	name="uuii_book_zhu_dan_name" #诞
+zhu_dan = { #朱诞，字永长 吴建安太守、晋淮南内史
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father = zhu_yi
+	name="Dan_8BDE" #诞
 	trait = historical_character
-	dynasty_house="uuii_book_house_e8845dc9b656"
 	culture="han"
 	rite="jingxue"
 	diplomacy="6"
@@ -44861,12 +44769,10 @@ zhu_dan={
 	learning="7"
 	prowess="5"
 	health=5.5
-	
-	 
-	195.7.1={
+	230.1.1={
 		birth=yes
 	}
-	260.7.1={
+	294.1.1={
 		death=yes
 	}
 }
@@ -63528,13 +63434,13 @@ he_min={
 }
 
 ##### 【和逌】
-he_you={
+he_you={#和逌 魏吏部尚书
 	name="uuii_book_he_you_name" #逌
 	trait = historical_character
-	dynasty_house="house_111010095001013"
+	dynasty_house = xiping_he #汝南西平和氏
 	father="he_qia"
-	culture="han"
-	rite="jingxue"
+	culture = yuzhou
+	rite = jingxue
 	diplomacy="4"
 	martial="9"
 	stewardship="8"
@@ -63542,12 +63448,9 @@ he_you={
 	learning="6"
 	prowess="5"
 	health=5.5
-	
-	 
-	205.1.1={
-		birth=yes
-	}
-	265.1.1 = { death = yes }
+	210.1.1={ birth=yes }
+	232.1.1={ add_spouse = qiaojun_xiahou_048 }
+	264.1.1={ death=yes }
 }
 
 ##### 【唐公房】
@@ -70885,11 +70788,12 @@ zhang_ji_8={
 }
 
 ##### 【张启】
-zhang_qi_2={
-	name="uuii_book_zhang_qi_2_name" #启
+zhang_qi_2={#张启，字进明 江阳太守
+	name="Qi_542F" #启
 	trait = historical_character
-	dynasty_house="uuii_book_house_e2ade2046ce3"
-	culture="han"
+	dynasty_house="house_qianwei_zhang" #犍为武阳张氏
+	father="zhang_wei_3"
+	culture="yizhou"
 	rite="jingxue"
 	diplomacy="5"
 	martial="8"
@@ -70898,14 +70802,8 @@ zhang_qi_2={
 	learning="6"
 	prowess="5"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	260.1.1={ birth=yes }
+	312.7.1={ death=yes }
 }
 
 ##### 【张咏】
@@ -71296,10 +71194,11 @@ zhang_shou={
 }
 
 ##### 【张尚】
-zhang_shang={
-	name="uuii_book_zhang_shang_name" #尚
+zhang_shang = { #张尚，吴侍中、中书令
+	dynasty_house = guangling_zhang #广陵张氏
+	father = zhang_xuan_2
+	name="Shang_5C1A" #尚
 	trait = historical_character
-	dynasty_house="uuii_book_house_11ed8ba6870e"
 	culture="han"
 	rite="jingxue"
 	diplomacy="8"
@@ -71309,16 +71208,14 @@ zhang_shang={
 	learning="5"
 	prowess="7"
 	health=5.5
-	
-	 
-	209.1.1={
+
+
+	215.1.1={
 		birth=yes
 	}
 	269.1.1={
-		death=yes
+		death = { death_reason = death_execution }
 	}
-	# 2026-11-26 并入同人 guangling_zhang_003
-	father = zhang_xuan_2
 }
 
 ##### 【张属】
@@ -76130,10 +76027,11 @@ zhu_fu_7={
 }
 
 ##### 【朱损】
-zhu_sun={
-	name="uuii_book_zhu_sun_name" #损
+zhu_sun = { #朱损，为全公主所谮
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father = zhu_ju
+	name="Sun_635F" #损
 	trait = historical_character
-	dynasty_house="uuii_book_house_9c78a39568db"
 	culture="han"
 	rite="jingxue"
 	diplomacy="5"
@@ -76143,13 +76041,11 @@ zhu_sun={
 	learning="6"
 	prowess="4"
 	health=5.5
-	
-	 
-	195.7.1={
+	219.1.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
+	258.1.1={
+		death = { death_reason = death_execution }#为全公主所谮
 	}
 }
 
@@ -76395,10 +76291,11 @@ zhu_dao={
 }
 
 ##### 【朱熊】
-zhu_xiong={
-	name="uuii_book_zhu_xiong_name" #熊
+zhu_xiong = { #朱熊
+	dynasty_house = wujun_zhu #吴郡吴县朱氏
+	father = zhu_ju
+	name="Xiong_718A" #熊
 	trait = historical_character
-	dynasty_house="uuii_book_house_ec2df948d3ba"
 	culture="han"
 	rite="jingxue"
 	diplomacy="7"
@@ -76408,13 +76305,11 @@ zhu_xiong={
 	learning="4"
 	prowess="6"
 	health=5.5
-	
-	 
-	195.7.1={
+	217.1.1={
 		birth=yes
 	}
-	260.7.1={
-		death=yes
+	258.1.1={
+		death = { death_reason = death_execution }#为全公主所谮
 	}
 }
 
@@ -80518,12 +80413,13 @@ liu_fu_7={
 }
 
 ##### 【柳竺】
-liu_zhu_5={
-	name="uuii_book_liu_zhu_5_name" #竺
+liu_zhu_5={#柳竺 益州别驾
+	name="Zhu_7AFA" #竺
 	trait = historical_character
-	dynasty_house="uuii_book_house_5b1292a17274"
-	culture="han"
-	rite="jingxue"
+	dynasty_house = shujun_liu #蜀郡成都柳氏
+	father = shujun_liu_001
+	culture = yizhou
+	rite = jingxue
 	diplomacy="6"
 	martial="6"
 	stewardship="9"
@@ -80531,14 +80427,8 @@ liu_zhu_5={
 	learning="9"
 	prowess="5"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	199.1.1={ birth=yes }
+	236.1.1={ death=yes }
 }
 
 ##### 【柳荣】
@@ -99245,10 +99135,11 @@ chen_liao={
 }
 
 ##### 【陈延】
-chen_yan={
-	name="uuii_book_chen_yan_name" #延
+chen_yan = { #陈延
+	dynasty_house = hd_s2_songzi_chen #庐江松滋陈氏
+	father = songzi_chen_001
+	name="Yan_5EF6" #延
 	trait = historical_character
-	dynasty_house="uuii_book_house_f07fd707d126"
 	culture="han"
 	rite="jingxue"
 	diplomacy="8"
@@ -99258,12 +99149,12 @@ chen_yan={
 	learning="4"
 	prowess="7"
 	health=5.5
-	
-	 
-	195.7.1={
+
+
+	218.1.1={
 		birth=yes
 	}
-	260.7.1={
+	268.1.1={
 		death=yes
 	}
 }
@@ -100133,11 +100024,12 @@ chen_shun_qian={
 }
 
 ##### 【陈颃】
-chen_hang={
+chen_hang={#陈颃 魏司律中郎将
 	name="uuii_book_chen_hang_name" #颃
 	trait = historical_character
-	dynasty_house="uuii_book_house_1324a1e7a437"
-	culture="han"
+	dynasty_house="xiapi_chen" #下邳淮浦陈氏
+	father="chen_gui"
+	culture="xuzhou"
 	rite="jingxue"
 	diplomacy="5"
 	martial="6"
@@ -100146,14 +100038,8 @@ chen_hang={
 	learning="8"
 	prowess="5"
 	health=5.5
-	
-	 
-	195.7.1={
-		birth=yes
-	}
-	260.7.1={
-		death=yes
-	}
+	177.1.1={ birth=yes }
+	230.1.1={ death=yes }
 }
 
 ##### 【陈鸿胪】

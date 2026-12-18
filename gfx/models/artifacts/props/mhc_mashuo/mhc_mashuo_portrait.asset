@@ -1,0 +1,33 @@
+﻿pdxmesh = {
+	name = "mhc_mashuo_portrait_mesh"
+	file = "mhc_mashuo_portrait.mesh"
+
+	meshsettings = {
+		name = "mhc_mashuo_portraitShape"
+		index = 0
+		texture_diffuse = "tgp_chinese_polearm_02_diffuse.dds"
+		texture_normal = "tgp_chinese_polearm_01_normal.dds"
+		texture_specular = "tgp_chinese_polearm_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "mhc_mashuo_portraitShape"
+		index = 1
+		texture_diffuse = "mhc_mashuo_portrait_diffuse.dds"
+		texture_normal = "mhc_mashuo_portrait_normal.dds"
+		texture_specular = "mhc_mashuo_portrait_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "mhc_mashuo_portrait_left_entity"
+	pdxmesh = "mhc_mashuo_portrait_mesh"
+}
+
+entity = {
+	name = "mhc_mashuo_portrait_right_entity"
+	pdxmesh = "mhc_mashuo_portrait_mesh"
+}

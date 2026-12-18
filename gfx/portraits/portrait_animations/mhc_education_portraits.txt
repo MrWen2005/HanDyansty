@@ -1,0 +1,432 @@
+﻿# 原库权重统一除以 50，避免先达到 100 的动作直接胜出。
+mhc_martial_idle = {
+	barbershop = no
+	default = {
+		default = { head = "idle_entry" torso = "idle_entry" }
+		mhc_martial_marshal_asia = {
+			animation = { head = "marshal_asia" torso = "marshal_asia" }
+			portrait_modifier_pack = throneRoom_two_handed_passive_1
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = generous add = 3 }
+				modifier = { has_trait = diligent add = 3 }
+				modifier = { NOT = { is_at_war = yes } has_trait = wrathful add = 3 }
+				modifier = { NOT = { is_at_war = yes } has_trait = impatient add = 3 }
+				modifier = { has_trait = arrogant add = 3 }
+				modifier = { NOT = { is_at_war = yes } has_trait = brave add = 3 }
+				modifier = { has_trait = ambitious add = 3 }
+				modifier = { has_trait = zealous add = 3 }
+				modifier = { NOT = { is_at_war = yes } has_trait = sadistic add = 3 }
+				modifier = { NOT = { is_at_war = yes } has_trait = vengeful add = 3 }
+			}
+		}
+		mhc_martial_council_marshal = {
+			animation = { head = "council_marshal" torso = "council_marshal" }
+			portrait_modifier_pack = one_handed_sword
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = lustful add = 3 }
+				modifier = { has_trait = greedy add = 3 }
+				modifier = { has_trait = deceitful add = 3 }
+				modifier = { has_trait = honest add = 3 }
+				modifier = { has_trait = gregarious add = 3 }
+				modifier = { has_trait = arbitrary add = 3 }
+				modifier = { has_trait = just add = 3 }
+				modifier = { has_trait = cynical add = 3 }
+				modifier = { has_trait = trusting add = 3 }
+				modifier = { has_trait = callous add = 3 }
+				modifier = { has_trait = stubborn add = 3 }
+				modifier = { has_trait = fickle add = 3 }
+				modifier = { has_trait = eccentric add = 3 }
+			}
+		}
+		mhc_martial_throneRoom_twoHandedPassive1_entry = {
+			animation = { head = "throneRoom_twoHandedPassive1_entry" torso = "throneRoom_twoHandedPassive1_entry" }
+			portrait_modifier_pack = throneRoom_two_handed_passive_1
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = gluttonous add = 3 }
+				modifier = { has_trait = chaste add = 3 }
+				modifier = { has_trait = temperate add = 3 }
+				modifier = { has_trait = lazy add = 3 }
+				modifier = { has_trait = calm add = 3 }
+				modifier = { has_trait = patient add = 3 }
+				modifier = { has_trait = humble add = 3 }
+				modifier = { has_trait = craven add = 3 }
+				modifier = { has_trait = shy add = 3 }
+				modifier = { has_trait = content add = 3 }
+				modifier = { has_trait = paranoid add = 3 }
+				modifier = { has_trait = compassionate add = 3 }
+				modifier = { has_trait = forgiving add = 3 }
+			}
+		}
+		mhc_martial_twoHandedAggressive1_entry = {
+			animation = { head = "twoHandedAggressive1_entry" torso = "twoHandedAggressive1_entry" }
+			portrait_modifier_pack = two_handed_spear
+			weight = {
+				base = 0
+				modifier = {
+					is_at_war = yes
+					add = { 0.5 2.5 }
+				}
+				modifier = { is_at_war = yes has_trait = wrathful add = 3 }
+				modifier = { is_at_war = yes has_trait = impatient add = 3 }
+				modifier = { is_at_war = yes has_trait = brave add = 3 }
+				modifier = { is_at_war = yes has_trait = sadistic add = 3 }
+				modifier = { is_at_war = yes has_trait = vengeful add = 3 }
+			}
+		}
+	}
+}
+
+mhc_diplomacy_idle = {
+	barbershop = no
+	default = {
+		default = { head = "idle_entry" torso = "idle_entry" }
+		mhc_diplomacy_holding_hu_1 = {
+			animation = { head = "holding_hu_1" torso = "holding_hu_1" }
+			portrait_modifier_pack = hu
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = chaste add = 3 }
+				modifier = { has_trait = temperate add = 3 }
+				modifier = { has_trait = diligent add = 3 }
+				modifier = { has_trait = calm add = 3 }
+				modifier = { has_trait = patient add = 3 }
+				modifier = { has_trait = humble add = 3 }
+				modifier = { has_trait = honest add = 3 }
+				modifier = { has_trait = craven add = 3 }
+				modifier = { has_trait = shy add = 3 }
+				modifier = { has_trait = just add = 3 }
+				modifier = { NOT = { is_ruler = yes } has_trait = zealous add = 3 }
+				modifier = { has_trait = paranoid add = 3 }
+				modifier = { has_trait = callous add = 3 }
+				modifier = { NOT = { is_ruler = yes } has_trait = stubborn add = 3 }
+				modifier = { has_trait = vengeful add = 3 }
+			}
+		}
+		mhc_diplomacy_throneRoom_chancellor_entry = {
+			animation = { head = "throneRoom_chancellor_entry" torso = "throneRoom_chancellor_entry" }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = generous add = 3 }
+				modifier = { has_trait = wrathful add = 3 }
+				modifier = { has_trait = impatient add = 3 }
+				modifier = { has_trait = brave add = 3 }
+				modifier = { has_trait = gregarious add = 3 }
+				modifier = { NOT = { is_ruler = yes } has_trait = ambitious add = 3 }
+				modifier = { has_trait = trusting add = 3 }
+				modifier = { has_trait = compassionate add = 3 }
+				modifier = { has_trait = forgiving add = 3 }
+			}
+		}
+		mhc_diplomacy_fanning = {
+			animation = { head = "fanning" torso = "fanning" }
+			portrait_modifier = { animations_props = tgp_fan_01 animations = female_prop_fix_additive animations = dwarf_additive }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = lustful add = 3 }
+				modifier = { has_trait = gluttonous add = 3 }
+				modifier = { has_trait = greedy add = 3 }
+				modifier = { has_trait = lazy add = 3 }
+				modifier = { NOT = { is_ruler = yes } has_trait = arrogant add = 3 }
+				modifier = { has_trait = deceitful add = 3 }
+				modifier = { has_trait = content add = 3 }
+				modifier = { has_trait = arbitrary add = 3 }
+				modifier = { has_trait = cynical add = 3 }
+				modifier = { has_trait = sadistic add = 3 }
+				modifier = { has_trait = fickle add = 3 }
+				modifier = { has_trait = eccentric add = 3 }
+			}
+		}
+		mhc_diplomacy_holding_hu_3 = {
+			animation = { head = "holding_hu_3" torso = "holding_hu_3" }
+			portrait_modifier_pack = hu
+			weight = {
+				base = 0
+				modifier = {
+					is_ruler = yes
+					add = { 0.5 2.5 }
+				}
+				modifier = { is_ruler = yes has_trait = arrogant add = 3 }
+				modifier = { is_ruler = yes has_trait = ambitious add = 3 }
+				modifier = { is_ruler = yes has_trait = zealous add = 3 }
+				modifier = { is_ruler = yes has_trait = stubborn add = 3 }
+			}
+		}
+	}
+}
+
+mhc_stewardship_idle = {
+	barbershop = no
+	default = {
+		default = { head = "idle_entry" torso = "idle_entry" }
+		mhc_stewardship_holding_scrolls = {
+			animation = { head = "holding_scrolls" torso = "holding_scrolls" }
+			portrait_modifier = { animations_props = tgp_scrolls_bundle }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = chaste add = 3 }
+				modifier = { has_trait = temperate add = 3 }
+				modifier = { has_trait = calm add = 3 }
+				modifier = { has_trait = patient add = 3 }
+				modifier = { has_trait = humble add = 3 }
+				modifier = { has_trait = shy add = 3 }
+				modifier = { has_trait = stubborn add = 3 }
+			}
+		}
+		mhc_stewardship_holding_hu_2 = {
+			animation = { head = "holding_hu_2" torso = "holding_hu_2" }
+			portrait_modifier_pack = hu
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = generous add = 3 }
+				modifier = { has_trait = wrathful add = 3 }
+				modifier = { has_trait = arrogant add = 3 }
+				modifier = { has_trait = honest add = 3 }
+				modifier = { has_trait = brave add = 3 }
+				modifier = { has_trait = gregarious add = 3 }
+				modifier = { has_trait = content add = 3 }
+				modifier = { has_trait = just add = 3 }
+				modifier = { has_trait = zealous add = 3 }
+				modifier = { has_trait = trusting add = 3 }
+				modifier = { has_trait = compassionate add = 3 }
+				modifier = { has_trait = forgiving add = 3 }
+			}
+		}
+		mhc_stewardship_holding_tally_stick = {
+			animation = { head = "holding_tally_stick" torso = "holding_tally_stick" }
+			portrait_modifier = { animations_props = gdp_tally_stick_left }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = lustful add = 3 }
+				modifier = { has_trait = gluttonous add = 3 }
+				modifier = { has_trait = greedy add = 3 }
+				modifier = { has_trait = lazy add = 3 }
+				modifier = { has_trait = impatient add = 3 }
+				modifier = { has_trait = deceitful add = 3 }
+				modifier = { has_trait = craven add = 3 }
+				modifier = { has_trait = ambitious add = 3 }
+				modifier = { has_trait = arbitrary add = 3 }
+				modifier = { has_trait = cynical add = 3 }
+				modifier = { has_trait = paranoid add = 3 }
+				modifier = { has_trait = callous add = 3 }
+				modifier = { has_trait = sadistic add = 3 }
+				modifier = { has_trait = fickle add = 3 }
+				modifier = { has_trait = eccentric add = 3 }
+				modifier = { has_trait = vengeful add = 3 }
+			}
+		}
+		mhc_stewardship_writing = {
+			animation = { head = "writing" torso = "writing" }
+			portrait_modifier_pack = open_book_w_writing_tool_left
+			weight = {
+				base = 0
+				modifier = {
+					has_trait = diligent
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = diligent add = 3 }
+			}
+		}
+	}
+}
+
+mhc_intrigue_idle = {
+	barbershop = no
+	default = {
+		default = { head = "idle_entry" torso = "idle_entry" }
+		mhc_intrigue_pondering_start = {
+			animation = { head = "pondering_start" torso = "pondering_start" }
+			portrait_modifier = { animations = female_prop_fix_additive }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = wrathful add = 3 }
+				modifier = { has_trait = patient add = 3 }
+				modifier = { has_trait = craven add = 3 }
+				modifier = { has_trait = shy add = 3 }
+				modifier = { has_trait = arbitrary add = 3 }
+				modifier = { has_trait = cynical add = 3 }
+				modifier = { has_trait = paranoid add = 3 }
+				modifier = { has_trait = sadistic add = 3 }
+				modifier = { has_trait = stubborn add = 3 }
+				modifier = { has_trait = fickle add = 3 }
+				modifier = { has_trait = eccentric add = 3 }
+				modifier = { has_trait = vengeful add = 3 }
+			}
+		}
+		mhc_intrigue_deliberation = {
+			animation = { head = "deliberation" torso = "deliberation" }
+			portrait_modifier = { animations = AI_rational_decal }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = lustful add = 3 }
+				modifier = { has_trait = greedy add = 3 }
+				modifier = { has_trait = diligent add = 3 }
+				modifier = { has_trait = impatient add = 3 }
+				modifier = { has_trait = arrogant add = 3 }
+				modifier = { has_trait = brave add = 3 }
+				modifier = { has_trait = gregarious add = 3 }
+				modifier = { has_trait = ambitious add = 3 }
+				modifier = { has_trait = just add = 3 }
+				modifier = { has_trait = callous add = 3 }
+			}
+		}
+		mhc_intrigue_contemplating = {
+			animation = { head = "contemplating" torso = "contemplating" }
+			portrait_modifier = { animations = AI_rational_decal }
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = gluttonous add = 3 }
+				modifier = { has_trait = chaste add = 3 }
+				modifier = { has_trait = temperate add = 3 }
+				modifier = { has_trait = generous add = 3 }
+				modifier = { has_trait = lazy add = 3 }
+				modifier = { has_trait = calm add = 3 }
+				modifier = { has_trait = humble add = 3 }
+				modifier = { has_trait = honest add = 3 }
+				modifier = { has_trait = content add = 3 }
+				modifier = { has_trait = zealous add = 3 }
+				modifier = { has_trait = trusting add = 3 }
+				modifier = { has_trait = compassionate add = 3 }
+				modifier = { has_trait = forgiving add = 3 }
+			}
+		}
+		mhc_intrigue_emotion_scheme_entry = {
+			animation = { head = "emotion_scheme_entry" torso = "emotion_scheme_entry" }
+			portrait_modifier = { animations = emotion_paranoia_decal }
+			weight = {
+				base = 0
+				modifier = {
+					has_trait = deceitful
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = deceitful add = 3 }
+			}
+		}
+	}
+}
+
+mhc_learning_idle = {
+	barbershop = no
+	default = {
+		default = { head = "idle_entry" torso = "idle_entry" }
+		mhc_learning_reading_loop = {
+			animation = { head = "reading_loop" torso = "reading_loop" }
+			portrait_modifier_pack = open_book
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = chaste add = 3 }
+				modifier = { has_trait = temperate add = 3 }
+				modifier = { has_trait = calm add = 3 }
+				modifier = { has_trait = patient add = 3 }
+				modifier = { has_trait = humble add = 3 }
+				modifier = { has_trait = craven add = 3 }
+				modifier = { has_trait = shy add = 3 }
+				modifier = { has_trait = content add = 3 }
+				modifier = { NOT = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } } has_trait = zealous add = 3 }
+				modifier = { has_trait = paranoid add = 3 }
+				modifier = { has_trait = trusting add = 3 }
+				modifier = { has_trait = compassionate add = 3 }
+				modifier = { has_trait = forgiving add = 3 }
+			}
+		}
+		mhc_learning_page_flipping = {
+			animation = { head = "page_flipping" torso = "page_flipping" }
+			portrait_modifier_pack = paged_book
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = gluttonous add = 3 }
+				modifier = { has_trait = greedy add = 3 }
+				modifier = { has_trait = lazy add = 3 }
+				modifier = { has_trait = wrathful add = 3 }
+				modifier = { has_trait = impatient add = 3 }
+				modifier = { has_trait = deceitful add = 3 }
+				modifier = { has_trait = gregarious add = 3 }
+				modifier = { has_trait = arbitrary add = 3 }
+				modifier = { has_trait = cynical add = 3 }
+				modifier = { has_trait = callous add = 3 }
+				modifier = { has_trait = sadistic add = 3 }
+				modifier = { has_trait = fickle add = 3 }
+			}
+		}
+		mhc_learning_writing = {
+			animation = { head = "writing" torso = "writing" }
+			portrait_modifier_pack = open_book_w_writing_tool_left
+			weight = {
+				base = 0
+				modifier = {
+					add = { 0.5 2.5 }
+				}
+				modifier = { has_trait = lustful add = 3 }
+				modifier = { has_trait = generous add = 3 }
+				modifier = { has_trait = diligent add = 3 }
+				modifier = { NOT = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } } has_trait = arrogant add = 3 }
+				modifier = { has_trait = honest add = 3 }
+				modifier = { has_trait = brave add = 3 }
+				modifier = { NOT = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } } has_trait = ambitious add = 3 }
+				modifier = { NOT = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } } has_trait = just add = 3 }
+				modifier = { has_trait = stubborn add = 3 }
+				modifier = { has_trait = eccentric add = 3 }
+				modifier = { has_trait = vengeful add = 3 }
+			}
+		}
+		mhc_learning_holding_scrolls = {
+			animation = { head = "holding_scrolls" torso = "holding_scrolls" }
+			portrait_modifier = { animations_props = tgp_scrolls_bundle }
+			weight = {
+				base = 0
+				modifier = {
+					OR = { has_trait = education_learning_4 has_trait = education_learning_5 }
+					add = { 0.5 2.5 }
+				}
+				modifier = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } has_trait = arrogant add = 3 }
+				modifier = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } has_trait = ambitious add = 3 }
+				modifier = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } has_trait = just add = 3 }
+				modifier = { OR = { has_trait = education_learning_4 has_trait = education_learning_5 } has_trait = zealous add = 3 }
+			}
+		}
+	}
+}

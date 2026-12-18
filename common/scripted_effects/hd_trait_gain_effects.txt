@@ -1,0 +1,63 @@
+﻿# ============================================================
+# 汉家特质获得：计数与年度判定效果
+# ============================================================
+
+hd_tg_inc_var_effect = {
+	if = {
+		limit = { has_variable = $VAR$ }
+		change_variable = {
+			name = $VAR$
+			add = 1
+		}
+	}
+	else = {
+		set_variable = {
+			name = $VAR$
+			value = 1
+		}
+	}
+}
+
+# 执法者任期计数：条件中断即清零（须“连续”任职）
+hd_tg_zhifa_count_effect = {
+	if = {
+		limit = {
+			is_councillor = yes
+			stewardship >= 18
+			has_trait = just
+		}
+		hd_tg_inc_var_effect = { VAR = hd_tg_zhifa_years }
+		if = {
+			limit = { hd_tg_zhifazhe_trigger = yes }
+			random = {
+				chance = 15
+				trigger_event = hd_trait_gain.4
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = hd_tg_zhifa_years }
+		remove_variable = hd_tg_zhifa_years
+	}
+}
+
+hd_tg_yearly_character_effect = {
+	if = {
+		limit = { hd_tg_zhichi_trigger = yes }
+		random = {
+			chance = 3
+			trigger_event = hd_trait_gain.1
+		}
+	}
+	if = {
+		limit = { hd_tg_dushi_trigger = yes }
+		random = {
+			chance = 10
+			modifier = {
+				add = 20
+				has_trait = hd_zhichi
+			}
+			trigger_event = hd_trait_gain.3
+		}
+	}
+}

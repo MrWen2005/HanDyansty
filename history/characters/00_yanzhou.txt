@@ -5259,3 +5259,45 @@ gao_gan={#高干
 	}
 }
 
+handan_yi = { #邯郸义，后汉廷尉
+	dynasty_house = chenliu_handan #陈留邯郸氏
+	name = "Yi_4E49"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	110.1.1 = { birth = yes }
+	161.1.1 = { death = yes }
+}
+
+handan_shang = { #邯郸商，秦州刺史
+	dynasty_house = chenliu_handan #陈留邯郸氏
+	name = "Shang_5546"
+	trait = historical_character
+	father = handan_yi
+	culture = han
+	rite = jingxue
+	142.1.1 = { birth = yes }
+	209.1.1 = { death = yes }
+}
+
+handan_xi = { #邯郸熙，邯郸商子，邯郸淳父；随机补名
+	dynasty_house = chenliu_handan #陈留邯郸氏
+	name = "Xi_7199"
+	trait = historical_character
+	father = handan_shang
+	culture = han
+	rite = jingxue
+	160.1.1 = { birth = yes }
+	225.1.1 = { death = yes }
+}
+
+handan_chun = { #邯郸淳，一名竺，字子叔
+	dynasty_house = chenliu_handan #陈留邯郸氏
+	name = "Chun_6DF3"
+	trait = historical_character
+	father = handan_xi
+	culture = han
+	rite = jingxue
+	185.1.1 = { birth = yes }
+	235.1.1 = { death = yes }
+}

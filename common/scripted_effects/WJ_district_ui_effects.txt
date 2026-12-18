@@ -1,7 +1,6 @@
 ﻿WJ_dd_refresh_view_effect = {
 
   clear_variable_list = wj_dd_ui_cores
-  clear_variable_list = wj_dd_ui_candidates
   save_scope_as = wj_dd_viewer
   every_in_list = { list = wj_dd_people_candidates remove_from_list = wj_dd_people_candidates }
   if = {
@@ -19,21 +18,13 @@
       }
       scope:wj_dd_viewer = { add_to_variable_list = { name = wj_dd_ui_cores target = scope:wj_dd_ui_core } }
      }
-     else_if = {
-      limit = {
-       WJ_dd_head_candidate_trigger = yes
-       NOT = { primary_title = { has_variable = wj_dd_core } }
-       scope:wj_dd_viewer = { WJ_zw_central_viewer = yes }
-      }
-      save_scope_as = wj_dd_ui_candidate
-      scope:wj_dd_viewer = { add_to_variable_list = { name = wj_dd_ui_candidates target = scope:wj_dd_ui_candidate } }
-     }
     }
    }
   }
   WJ_dd_refresh_visible_people_from_snapshot_effect = yes
   # Remove only the retired display experiment from older saves; never recreate it.
   WJ_dd_map_end_prototype_effect = yes
+  if = { limit = { exists = situation:wj_dd_map_sample } WJ_dd_map_sample_fill_effect = yes }
 }
 
 # Title-scope cache for disabled buttons only. The committing transaction runs
@@ -64,5 +55,48 @@ WJ_dd_refresh_removal_preview_effect = {
    clear_variable_list = wj_dd_unreachable
   }
   }
+ }
+}
+
+# Core title scope. Display sums for the list card and the detail window; a GUI
+# datamodel can be counted but not added up, so the totals are stored here.
+WJ_dd_refresh_sums_effect = {
+ set_variable = {
+  name = wj_dd_ui_troops
+  value = { value = 0 every_in_list = { variable = wj_dd_members limit = { exists = holder holder.primary_title = this } add = holder.current_military_strength } }
+ }
+ set_variable = {
+  name = wj_dd_ui_counties
+  value = { value = 0 every_in_list = { variable = wj_dd_members limit = { exists = holder holder.primary_title = this } add = holder.sub_realm_size } }
+ }
+ set_variable = {
+  name = wj_dd_ui_member_count
+  value = { value = 0 every_in_list = { variable = wj_dd_members add = 1 } }
+ }
+}
+# Viewer scope, after every district on the page has been refreshed.
+WJ_dd_refresh_viewer_sums_effect = {
+ set_variable = {
+  name = wj_dd_ui_all_troops
+  value = { value = 0 every_in_list = { variable = wj_dd_ui_cores limit = { has_variable = wj_dd_ui_troops } add = var:wj_dd_ui_troops } }
+ }
+ set_variable = {
+  name = wj_dd_ui_all_members
+  value = { value = 0 every_in_list = { variable = wj_dd_ui_cores limit = { has_variable = wj_dd_ui_member_count } add = var:wj_dd_ui_member_count } }
+ }
+ set_variable = {
+  name = wj_dd_ui_all_warring
+  value = { value = 0 every_in_list = { variable = wj_dd_ui_cores limit = { any_in_list = { variable = wj_dd_ui_defenders exists = this } } add = 1 } }
+ }
+ # The detail window follows this one-entry list; drop it once the district is gone.
+ if = {
+  limit = {
+   any_in_list = {
+    variable = wj_dd_ui_detail
+    trigger_if = { limit = { exists = holder } NOT = { holder = { WJ_dd_head_trigger = yes } } }
+    trigger_else = { always = yes }
+   }
+  }
+  clear_variable_list = wj_dd_ui_detail
  }
 }

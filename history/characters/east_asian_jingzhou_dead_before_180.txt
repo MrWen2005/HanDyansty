@@ -54,12 +54,10 @@ liang_jian={
 }
 
 ##### 【樊重】
-fan_zhong={
-	name="uuii_book_fan_zhong_name" #重
+fan_zhong = { #樊重，字君云，乡三老、寿张敬侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Zhong_91CD"
 	trait = historical_character
-	dynasty_house="uuii_book_house_13f29eb639ee"
-	culture="jingzhou"
-	rite="jingxue"
 	diplomacy="7"
 	martial="4"
 	stewardship="8"
@@ -67,25 +65,20 @@ fan_zhong={
 	learning="6"
 	prowess="7"
 	health=5.5
-	
-	 
-	1.7.1={
-		birth=yes
-	}
-	61.7.1={
-		death=yes
-	}
+	culture = jingzhou
+	rite = jingxue
+	father = huyang_fan_015
+	-60.1.1 = { birth = yes }
+	25.1.1 = { death = yes }
 }
 
 
 ##### 【樊宏】
-fan_hong={
+fan_hong = { #樊宏，字靡卿，寿张恭侯、光禄大夫
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Hong_5B8F"
 	trait = lifestyle_merchant # 2026-11-27 22 开局持樊氏商会
-	name="uuii_book_fan_hong_name" #宏
 	trait = historical_character
-	dynasty_house="uuii_book_house_0c835c5be682"
-	culture="jingzhou"
-	rite="jingxue"
 	diplomacy="5"
 	martial="7"
 	stewardship="8"
@@ -93,14 +86,12 @@ fan_hong={
 	learning="8"
 	prowess="8"
 	health=5.5
-	
-	 
-	1.7.1={
-		birth=yes
-	}
-	51.7.1={
-		death=yes
-	}
+	culture = jingzhou
+	rite = jingxue
+	father = fan_zhong
+	#spouse = 刘氏，安成孝侯妹
+	-28.1.1 = { birth = yes }
+	51.1.1 = { death = yes }
 }
 
 
@@ -349,27 +340,24 @@ fan_ye_2={
 }
 
 ##### 【樊英】
-fan_ying_2={
-	name="uuii_book_fan_ying_2_name" #英
+fan_ying_2 = { #樊英，字季齐
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Ying_82F1"
 	trait = historical_character
-	dynasty_house="uuii_book_house_7e820fbeb55d"
-	culture="jingzhou"
-	rite="jingxue"
-	diplomacy="8"
-	martial="8"
-	stewardship="5"
-	intrigue="4"
-	learning="8"
-	prowess="7"
-	health=5.5
-	
-	 
-	110.7.1={
-		birth=yes
-	}
-	175.7.1={
-		death=yes
-	}
+	trait = education_learning_5
+	trait = theologian
+	culture = han
+	rite = jingxue
+	father = huyang_fan_042
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 26
+	prowess = 4
+	health = 5.5
+	56.1.1 = { birth = yes }
+	135.1.1 = { death = yes }
 }
 
 
