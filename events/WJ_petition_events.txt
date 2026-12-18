@@ -1,0 +1,42 @@
+﻿namespace = WJ_petition
+WJ_petition.1 = {
+ type = character_event
+ title = WJ_pq_request_title desc = WJ_pq_request_desc theme = realm
+ left_portrait = { character = scope:wj_pq.var:wj_ty_pq_author animation = personality_rational }
+ trigger = { exists = scope:wj_pq scope:wj_pq = { WJ_pq_live = yes has_variable = wj_pq_waiting var:wj_ty_proposer = root } }
+ option = {
+  name = WJ_pq_accept_text
+  trigger = { exists = scope:wj_pq scope:wj_pq = { WJ_pq_live = yes has_variable = wj_pq_waiting var:wj_ty_proposer = root var:wj_ty_pq_author = { NOT = { has_variable = wj_pq_used } } } }
+  hidden_effect = { scope:wj_pq ?= { WJ_pq_accept = yes } }
+  ai_chance = { base = 100 modifier = { factor = 0 WJ_pq_will < 0 } }
+ }
+ option = {
+  name = WJ_pq_refuse
+  hidden_effect = { scope:wj_pq ?= { if = { limit = { has_variable = wj_pq_waiting var:wj_ty_proposer = root } WJ_pq_void = { WHY = WJ_pq_refused } } } }
+  ai_chance = { base = 1 }
+ }
+}
+WJ_petition.2 = {
+ type = character_event
+ title = WJ_pq_invited_title desc = WJ_pq_invited_desc theme = realm
+ left_portrait = { character = scope:wj_pq.var:wj_ty_proposer animation = personality_rational }
+ trigger = { is_ai = no exists = scope:wj_pq scope:wj_pq = { WJ_pq_active = yes } }
+ option = {
+  name = WJ_pq_sign_group trigger = { exists = scope:wj_pq_group hd_fb_is_leader_trigger = yes house.house_confederation = scope:wj_pq_group }
+  hidden_effect = { WJ_pq_answer = yes }
+ }
+ option = {
+  name = WJ_pq_sign_self trigger = { NOT = { exists = scope:wj_pq_group } }
+  hidden_effect = { WJ_pq_answer = yes }
+ }
+ option = { name = WJ_pq_refuse }
+}
+
+WJ_petition.3 = {
+ type = character_event hidden = yes
+ immediate = {
+  if = { limit = { exists = scope:wj_pq scope:wj_pq = { WJ_pq_active = yes var:wj_ty_proposer = root } }
+   WJ_pq_check = yes
+  }
+ }
+}
