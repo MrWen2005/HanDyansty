@@ -1,0 +1,23 @@
+﻿# 天水（上邽）：按蓝图装配的单级完整模型（LOD0），城墙、城门、角楼同用 chinese_walls_04 套件等比缩放；渭水穿城、木栈道桥与栈桥、毡帐营、贴城山岩（墙端埋入山体）；渭水、南堡路与门外车辙画在地表底面贴花（decal_local）里，不含实心地面网格。
+# Shape 与材质绑定由 41_validate_roundtrip.py 按导出回读清单逐一生成。
+pdxmesh = {
+	name = "hd_building_special_shanggui_city_mesh"
+	file = "hd_shanggui_city.mesh"
+	cull_distance = 300.0
+
+	meshsettings = { name = "hd_shanggui_camp_atlas_00_LOD0Shape" index = 0 texture_diffuse = "ep2_activity_western_atlas_diffuse.dds" texture_normal = "building_western_atlas_normal.dds" texture_specular = "building_western_atlas_properties.dds" texture = { file = "building_western_hunt_01_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_gate_00_LOD0Shape" index = 0 texture_diffuse = "east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_walls_04_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_gate_01_LOD0Shape" index = 0 texture_diffuse = "east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_walls_04_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_ground_decal_00_LOD0Shape" index = 0 texture_diffuse = "hd_shanggui_ground_decal_diffuse.dds" texture_normal = "hd_shanggui_ground_decal_normal.dds" texture_specular = "hd_shanggui_ground_decal_properties.dds" shader = "decal_local" shader_file = "gfx/FX/pdxmesh_decal.shader" subpass = "LocalDecals" }
+	meshsettings = { name = "hd_shanggui_herder_00_LOD0Shape" index = 0 texture_diffuse = "building_mongol_atlas_diffuse.dds" texture_normal = "building_mongol_atlas_normal.dds" texture_specular = "building_mongol_atlas_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_palace01_00_LOD0Shape" index = 0 texture_diffuse = "hd_handai_gongdian_01_diffuse.dds" texture_normal = "hd_handai_gongdian_01_normal.dds" texture_specular = "hd_handai_gongdian_01_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_pier_00_LOD0Shape" index = 0 texture_diffuse = "building_mediterranean_atlas_diffuse.dds" texture_normal = "building_mediterranean_atlas_normal.dds" texture_specular = "building_mediterranean_atlas_properties.dds" texture = { file = "gpd_docks_01_a_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_rock_00_LOD0Shape" index = 0 texture_diffuse = "hd_mountain_01_vertical_diffuse_6a175b93.dds" texture_normal = "mountain_01_vertical_normal.dds" texture_specular = "mountain_01_vertical_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_vanilla_city01_00_LOD0Shape" index = 0 texture_diffuse = "building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" texture = { file = "tgp_building_chinese_city_01_a_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_shanggui_vanilla_city02_00_LOD0Shape" index = 0 texture_diffuse = "building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+}
+
+entity = {
+	name = "hd_building_special_shanggui_city_entity"
+	pdxmesh = "hd_building_special_shanggui_city_mesh"
+}

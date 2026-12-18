@@ -1,0 +1,350 @@
+# Imperial palace (huanggong) architecture: hall structure, columns, roof, drapes, lattice windows (alpha cards).
+pdxmesh = {
+	name = "hd_court_huanggong_shell_mesh"
+	file = "hd_court_huanggong_shell.mesh"
+
+	# Baked alpha cards (lattice windows, drape valances)
+	meshsettings = {
+		name = "hd_court_huanggong_shell_00"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_000_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_01"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_001_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_02"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_002_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_03"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_003_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_04"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_004_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_05"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_005_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_06"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_006_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_07"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_007_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_08"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_card_008_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+	# Opaque architecture
+	meshsettings = {
+		name = "hd_court_huanggong_shell_09"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_screen_painting_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_10"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_11"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm002_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_12"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm003_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_13"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm004_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_14"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm005_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_15"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm006_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_16"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm007_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_17"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm008_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_18"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm009_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_19"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm010_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_20"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm014_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_21"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm022_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_22"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm023_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_23"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm024_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_24"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm025_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_25"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm026_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_26"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm027_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_27"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm028_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+	# Drapes (vanilla Chinese court drape material, source V-Ray material not recoverable)
+	meshsettings = {
+		name = "hd_court_huanggong_shell_28"
+		index = 0
+		texture_diffuse = "ep4_chinese_court_drapes_01_diffuse.dds"
+		texture_normal = "ep3_court_byzantine_drapes_01_normal.dds"
+		texture_specular = "ep3_court_byzantine_drapes_01_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_29"
+		index = 0
+		texture_diffuse = "ep4_chinese_court_drapes_01_diffuse.dds"
+		texture_normal = "ep3_court_byzantine_drapes_01_normal.dds"
+		texture_specular = "ep3_court_byzantine_drapes_01_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_30"
+		index = 0
+		texture_diffuse = "ep4_chinese_court_drapes_01_diffuse.dds"
+		texture_normal = "ep3_court_byzantine_drapes_01_normal.dds"
+		texture_specular = "ep3_court_byzantine_drapes_01_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_31"
+		index = 0
+		texture_diffuse = "ep4_chinese_court_drapes_01_diffuse.dds"
+		texture_normal = "ep3_court_byzantine_drapes_01_normal.dds"
+		texture_specular = "ep3_court_byzantine_drapes_01_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+	meshsettings = {
+		name = "hd_court_huanggong_shell_32"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm031_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_33"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm031_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_34"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm032_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_35"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm048_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_shell_36"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm049_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_huanggong_shell_entity"
+	pdxmesh = "hd_court_huanggong_shell_mesh"
+}

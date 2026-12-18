@@ -1,0 +1,24 @@
+﻿# 彭城（pengcheng2）：沿用旧彭城分区蓝图整体缩 0.7 的单级完整模型（LOD0）：十边外城、长方形子城（楚王宫正殿、彭城府衙）、东南军营、南门外营地；城墙城门同用 chinese_walls_04 套件等比缩放；路与子城铺地画在地表底面贴花（decal_local）里；不含实心地面网格。
+# Shape 与材质绑定由 validate_pengcheng2_roundtrip.py 按导出回读清单逐一生成。
+pdxmesh = {
+	name = "hd_building_special_pengcheng_city_mesh"
+	file = "hd_pengcheng_city.mesh"
+	cull_distance = 300.0
+
+	meshsettings = { name = "hd_pengcheng_barracks_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "barracks_chinese_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_camp_atlas_00_LOD0Shape" index = 0 texture_diffuse = "ep2_activity_western_atlas_diffuse.dds" texture_normal = "building_western_atlas_normal.dds" texture_specular = "building_western_atlas_properties.dds" texture = { file = "building_western_hunt_01_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_camp_decal_00_LOD0Shape" index = 0 texture_diffuse = "western_city_01_decal_diffuse.dds" texture_normal = "western_city_01_decal_normal.dds" texture_specular = "western_city_01_decal_properties.dds" shader = "decal_local" shader_file = "gfx/FX/pdxmesh_decal.shader" subpass = "LocalDecals" }
+	meshsettings = { name = "hd_pengcheng_camp_hide_00_LOD0Shape" index = 0 texture_diffuse = "event_hunting_hide_diffuse.dds" texture_normal = "event_hunting_hide_normal.dds" texture_specular = "event_hunting_hide_properties.dds" shader = "snap_to_terrain_alpha_to_coverage" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_castle_02_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_castle_02_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_gate_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_walls_04_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_ground_decal_00_LOD0Shape" index = 0 texture_diffuse = "hd_pengcheng_ground_decal_diffuse.dds" texture_normal = "hd_pengcheng_ground_decal_normal.dds" texture_specular = "hd_pengcheng_ground_decal_properties.dds" shader = "decal_local" shader_file = "gfx/FX/pdxmesh_decal.shader" subpass = "LocalDecals" }
+	meshsettings = { name = "hd_pengcheng_herder_00_LOD0Shape" index = 0 texture_diffuse = "building_mongol_atlas_diffuse.dds" texture_normal = "building_mongol_atlas_normal.dds" texture_specular = "building_mongol_atlas_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_palace01_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_gongdian_01_diffuse.dds" texture_normal = "hd_handai_gongdian_01_normal.dds" texture_specular = "hd_handai_gongdian_01_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_vanilla_city01_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" texture = { file = "tgp_building_chinese_city_01_a_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_pengcheng_vanilla_city02_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+}
+
+entity = {
+	name = "hd_building_special_pengcheng_city_entity"
+	pdxmesh = "hd_building_special_pengcheng_city_mesh"
+}

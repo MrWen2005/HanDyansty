@@ -1,0 +1,24 @@
+﻿# 冀县城：按蓝图装配的单级完整模型（LOD0），城墙、城门、角楼、墩台同用 chinese_walls_04 套件等比缩放；含贴城山岩（墙端埋入山体）、南营城毡帐、河池与桥；不含地面。
+# Shape 与材质绑定由 41_validate_roundtrip.py 按导出回读清单逐一生成。
+pdxmesh = {
+	name = "hd_building_special_jixian_city_mesh"
+	file = "hd_jixian_city.mesh"
+	cull_distance = 300.0
+
+	meshsettings = { name = "hd_jixian_bridge_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_1_a_diffuse.dds" texture_normal = "building_asia_atlas_1_a_normal.dds" texture_specular = "building_asia_atlas_1_a_properties.dds" texture = { file = "hd_tgp_chinese_bridge_01_unique_b3667a64.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_camp_atlas_00_LOD0Shape" index = 0 texture_diffuse = "ep2_activity_western_atlas_diffuse.dds" texture_normal = "building_western_atlas_normal.dds" texture_specular = "building_western_atlas_properties.dds" texture = { file = "building_western_hunt_01_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_gate_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_walls_04_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_gate_01_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_walls_04_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_herder_00_LOD0Shape" index = 0 texture_diffuse = "building_mongol_atlas_diffuse.dds" texture_normal = "building_mongol_atlas_normal.dds" texture_specular = "building_mongol_atlas_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_palace01_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_gongdian_01_diffuse.dds" texture_normal = "hd_handai_gongdian_01_normal.dds" texture_specular = "hd_handai_gongdian_01_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_road_00_LOD0Shape" index = 0 texture_diffuse = "hd_jixian_road_diffuse.dds" texture_normal = "beach_02_normal.dds" texture_specular = "beach_02_properties.dds" shader = "snap_to_terrain_alpha_to_coverage" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_rock_00_LOD0Shape" index = 0 texture_diffuse = "hd_mountain_01_vertical_diffuse_6a175b93.dds" texture_normal = "mountain_01_vertical_normal.dds" texture_specular = "mountain_01_vertical_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_vanilla_city01_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" texture = { file = "tgp_building_chinese_city_01_a_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_vanilla_city02_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_jixian_water_00_LOD0Shape" index = 0 texture_diffuse = "hd_jixian_water_diffuse.dds" texture_normal = "hd_jixian_water_normal.dds" texture_specular = "hd_jixian_water_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+}
+
+entity = {
+	name = "hd_building_special_jixian_city_entity"
+	pdxmesh = "hd_building_special_jixian_city_mesh"
+}

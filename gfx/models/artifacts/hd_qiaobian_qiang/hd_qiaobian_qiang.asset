@@ -1,0 +1,38 @@
+# 张郃「巧变枪」（TW3K 3k_dlc07_spear_zhang_he.rigid_model_v2 LOD0，1460 三角形）：立绘持握 / 宫廷兵器架；tw3k_weapons_select_20261128/work/scripts 生成
+pdxmesh = {
+	name = "hd_qiaobian_qiang_portrait_mesh"
+	file = "hd_qiaobian_qiang_portrait.mesh"
+	meshsettings = {
+		name = "hd_qiaobian_qiang_portrait_mainShape"
+		index = 0
+		texture_diffuse = "hd_qiaobian_qiang_main_diffuse.dds"
+		texture_normal = "hd_qiaobian_qiang_main_normal.dds"
+		texture_specular = "hd_qiaobian_qiang_main_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_qiaobian_qiang_portrait_entity"
+	pdxmesh = "hd_qiaobian_qiang_portrait_mesh"
+}
+
+pdxmesh = {
+	name = "hd_qiaobian_qiang_court_mesh"
+	file = "hd_qiaobian_qiang_court.mesh"
+	meshsettings = {
+		name = "hd_qiaobian_qiang_court_mainShape"
+		index = 0
+		texture_diffuse = "hd_qiaobian_qiang_main_diffuse.dds"
+		texture_normal = "hd_qiaobian_qiang_main_normal.dds"
+		texture_specular = "hd_qiaobian_qiang_main_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_qiaobian_qiang_court_entity"
+	pdxmesh = "hd_qiaobian_qiang_court_mesh"
+}

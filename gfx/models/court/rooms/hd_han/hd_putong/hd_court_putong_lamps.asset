@@ -1,0 +1,83 @@
+# Common palace (putong) lamps and lamp stands; emissive_normal (blue channel = 1) enables the court shader EMISSIVE mask.
+pdxmesh = {
+	name = "hd_court_putong_lamps_mesh"
+	file = "hd_court_putong_lamps.mesh"
+
+	meshsettings = {
+		name = "hd_court_putong_lamps_00"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm029_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_01"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm029_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_02"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm029_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_03"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm029_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_04"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm030_diffuse.dds"
+		texture_normal = "hd_court_putong_emissive_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_05"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm040_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_06"
+		index = 0
+		texture_diffuse = "ep1_materials_indian_stone_01_b_diffuse.dds"
+		texture_normal = "ep1_materials_indian_stone_01_a_normal.dds"
+		texture_specular = "ep1_materials_indian_stone_01_a_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_lamps_07"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm049_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_putong_lamps_entity"
+	pdxmesh = "hd_court_putong_lamps_mesh"
+}

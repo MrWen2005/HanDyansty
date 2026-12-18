@@ -1,0 +1,66 @@
+﻿# 长城重制（2026-11-25）：东汉—三国长城地图物件用的三种标准段。
+# 取自原版 tgp_great_wall_05 的 12 单位直段：tower = 带敌台 12 单位（敌台在局部 -x 端，端面已封口）；b9 / b45 = 9 / 4.5 单位素墙。
+# 摆放见 gfx/map/map_object_data/great_wall_china.txt；生成脚本与路线数据在 D:/codex_checks/hd_han_great_wall/。
+
+pdxmesh = {
+	name = "hd_han_great_wall_tower_mesh"
+	file = "hd_han_great_wall_tower.mesh"
+
+	meshsettings = {
+		name = "hd_han_great_wall_tower_LOD0"
+		index = 0
+		texture_diffuse = "building_asia_atlas_1_a_diffuse.dds"
+		texture_normal = "building_asia_atlas_1_a_normal.dds"
+		texture_specular = "building_asia_atlas_1_a_properties.dds"
+		texture = { file = "universal_ao.dds" index = 5 }
+		shader = "snap_to_terrain_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_han_great_wall_tower_entity"
+	pdxmesh = "hd_han_great_wall_tower_mesh"
+}
+
+pdxmesh = {
+	name = "hd_han_great_wall_b9_mesh"
+	file = "hd_han_great_wall_b9.mesh"
+
+	meshsettings = {
+		name = "hd_han_great_wall_b9_LOD0"
+		index = 0
+		texture_diffuse = "building_asia_atlas_1_a_diffuse.dds"
+		texture_normal = "building_asia_atlas_1_a_normal.dds"
+		texture_specular = "building_asia_atlas_1_a_properties.dds"
+		texture = { file = "universal_ao.dds" index = 5 }
+		shader = "snap_to_terrain_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_han_great_wall_b9_entity"
+	pdxmesh = "hd_han_great_wall_b9_mesh"
+}
+
+pdxmesh = {
+	name = "hd_han_great_wall_b45_mesh"
+	file = "hd_han_great_wall_b45.mesh"
+
+	meshsettings = {
+		name = "hd_han_great_wall_b45_LOD0"
+		index = 0
+		texture_diffuse = "building_asia_atlas_1_a_diffuse.dds"
+		texture_normal = "building_asia_atlas_1_a_normal.dds"
+		texture_specular = "building_asia_atlas_1_a_properties.dds"
+		texture = { file = "universal_ao.dds" index = 5 }
+		shader = "snap_to_terrain_atlas"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_han_great_wall_b45_entity"
+	pdxmesh = "hd_han_great_wall_b45_mesh"
+}

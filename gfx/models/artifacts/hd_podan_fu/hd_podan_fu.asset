@@ -1,0 +1,38 @@
+# 徐晃「破胆斧」（TW3K 2h_axe_unique.rigid_model_v2 LOD0，1306 三角形）：立绘持握 / 宫廷兵器架；tw3k_weapons_select_20261128/work/scripts 生成
+pdxmesh = {
+	name = "hd_podan_fu_portrait_mesh"
+	file = "hd_podan_fu_portrait.mesh"
+	meshsettings = {
+		name = "hd_podan_fu_portrait_mainShape"
+		index = 0
+		texture_diffuse = "hd_podan_fu_main_diffuse.dds"
+		texture_normal = "hd_podan_fu_main_normal.dds"
+		texture_specular = "hd_podan_fu_main_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_podan_fu_portrait_entity"
+	pdxmesh = "hd_podan_fu_portrait_mesh"
+}
+
+pdxmesh = {
+	name = "hd_podan_fu_court_mesh"
+	file = "hd_podan_fu_court.mesh"
+	meshsettings = {
+		name = "hd_podan_fu_court_mainShape"
+		index = 0
+		texture_diffuse = "hd_podan_fu_main_diffuse.dds"
+		texture_normal = "hd_podan_fu_main_normal.dds"
+		texture_specular = "hd_podan_fu_main_properties.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_podan_fu_court_entity"
+	pdxmesh = "hd_podan_fu_court_mesh"
+}

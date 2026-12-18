@@ -1,0 +1,65 @@
+# Common palace (putong) low tables (an ji).
+pdxmesh = {
+	name = "hd_court_putong_tables_mesh"
+	file = "hd_court_putong_tables.mesh"
+
+	meshsettings = {
+		name = "hd_court_putong_tables_00"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm013_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_tables_01"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm015_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_tables_02"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm015_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_tables_03"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm032_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_tables_04"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm036_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_tables_05"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm038_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_putong_tables_entity"
+	pdxmesh = "hd_court_putong_tables_mesh"
+}

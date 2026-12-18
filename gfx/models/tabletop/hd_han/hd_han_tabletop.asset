@@ -1,0 +1,136 @@
+# 汉晋漆案地图桌：漆案、红漆盘、耳杯、博山炉（素材 3d66 #18349387）
+pdxmesh = {
+	name = "hd_han_tabletop_mesh"
+	file = "hd_han_tabletop.mesh"
+
+	cull_distance = 50000.0
+
+	meshsettings = {
+		name = "hd_han_table_top"
+		index = 0
+		texture_diffuse = "hd_han_table_top_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "standard_map_decoration"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "hd_han_table_side"
+		index = 0
+		texture_diffuse = "hd_han_table_side_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "standard_map_decoration"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "hd_han_plate_top"
+		index = 0
+		texture_diffuse = "hd_han_plate_top_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "hd_han_plate_rim"
+		index = 0
+		texture_diffuse = "hd_han_plate_rim_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "hd_han_cup"
+		index = 0
+		texture_diffuse = "hd_han_cup_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "hd_han_cup_ears"
+		index = 0
+		texture_diffuse = "hd_han_cup_ears_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "hd_han_censer"
+		index = 0
+		texture_diffuse = "hd_han_censer_diffuse.dds"
+		texture_normal = "null_normal.dds"
+		texture_specular = "null_gloss.dds"
+		shader = "tabletop_standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_han_tabletop_entity"
+	pdxmesh = "hd_han_tabletop_mesh"
+}
+
+# 桌上汉刀：取自 hd_weapon_handao_02，单独物件走 Map 通道，才能压在地图西缘之上
+# 压在纸面地图上的物件按 _table_styles.info 用 standard 系着色器
+pdxmesh = {
+	name = "hd_han_tabletop_sword_mesh"
+	file = "hd_han_tabletop_sword.mesh"
+
+	cull_distance = 50000.0
+
+	meshsettings = {
+		name = "hd_han_sword"
+		index = 0
+		texture_diffuse = "hd_han_sword_diffuse.dds"
+		texture_normal = "hd_han_sword_normal.dds"
+		texture_specular = "hd_han_sword_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_han_tabletop_sword_entity"
+	pdxmesh = "hd_han_tabletop_sword_mesh"
+}
+
+# 地面：原版天下风格深色地砖 + 按本桌轮廓重烘的光照贴图
+pdxmesh = {
+	name = "hd_han_tabletop_floor_mesh"
+	file = "hd_han_tabletop_floor.mesh"
+
+	cull_distance = 50000.0
+
+	meshsettings = {
+		name = "hd_han_floor"
+		index = 0
+		texture_diffuse = "hd_han_floor_diffuse.dds"
+		texture_normal = "hd_han_floor_normal.dds"
+		texture_specular = "hd_han_floor_properties.dds"
+		shader = "map_floor"
+		shader_file = "gfx/FX/pdxmesh.shader"
+
+		texture = { file = "hd_han_floor_lighting.dds" index = 7 }
+		additional_shader_defines = {
+			"BAKED_LIGHTING"
+			"LIGHTING_DECAL"
+			"TILING float4 (2.72, 2.72, 1, 1)"
+		}
+	}
+}
+
+entity = {
+	name = "hd_han_tabletop_floor_entity"
+	pdxmesh = "hd_han_tabletop_floor_mesh"
+}

@@ -1,0 +1,30 @@
+# Han kneeling seat (floor mat) used as the spouse_throne asset of the hd_huanggong and hd_putong courts.
+# Mesh bottom at y=0, top at y<1. The character kneels on it with the vanilla "seiza" portrait animation:
+# ruler_locator y = mat top + 2 cm, z = -17 so the kneeling body (knees toward -z, heels toward +z) is centred on the mat.
+pdxmesh = {
+	name = "hd_court_spouse_seat_mesh"
+	file = "hd_court_spouse_seat.mesh"
+
+	meshsettings = {
+		name = "hd_court_spouse_seat_00"
+		index = 0
+		texture_diffuse = "hd_court_seat_diffuse.dds"
+		texture_normal = "hd_court_seat_flat_normal.dds"
+		texture_specular = "hd_court_seat_props_fabric.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_spouse_seat_entity"
+	pdxmesh = "hd_court_spouse_seat_mesh"
+	locator = { name = ruler_locator position = { 0 3 -17 } }
+
+	game_data = {
+		throne_entity_user_data = {
+			animation = seiza
+			use_throne_transform = yes
+		}
+	}
+}

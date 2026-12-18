@@ -1,0 +1,38 @@
+# 太史慈「神亭戟」（TW3K 2h_halberd_exceptional.rigid_model_v2 LOD0，749 三角形）：立绘持握 / 宫廷兵器架；tw3k_weapons_select_20261128/work/scripts 生成
+pdxmesh = {
+	name = "hd_shenting_ji_portrait_mesh"
+	file = "hd_shenting_ji_portrait.mesh"
+	meshsettings = {
+		name = "hd_shenting_ji_portrait_mainShape"
+		index = 0
+		texture_diffuse = "hd_shenting_ji_main_diffuse.dds"
+		texture_normal = "hd_shenting_ji_main_normal.dds"
+		texture_specular = "hd_shenting_ji_main_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_shenting_ji_portrait_entity"
+	pdxmesh = "hd_shenting_ji_portrait_mesh"
+}
+
+pdxmesh = {
+	name = "hd_shenting_ji_court_mesh"
+	file = "hd_shenting_ji_court.mesh"
+	meshsettings = {
+		name = "hd_shenting_ji_court_mainShape"
+		index = 0
+		texture_diffuse = "hd_shenting_ji_main_diffuse.dds"
+		texture_normal = "hd_shenting_ji_main_normal.dds"
+		texture_specular = "hd_shenting_ji_main_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_shenting_ji_court_entity"
+	pdxmesh = "hd_shenting_ji_court_mesh"
+}
