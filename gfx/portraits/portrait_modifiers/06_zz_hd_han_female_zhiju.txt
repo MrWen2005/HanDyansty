@@ -1,0 +1,25 @@
+﻿# 2026-12-09 500 年以前汉传承成年女性日常穿东汉直裾素袍（素锦暗纹）。
+# 2026-12-16 起只给平民：贵族女性改穿新女装池（06_zz_hd_han_female_noble_clothes），条件见 hd_han_pre500_female_zhiju_trigger。
+# 直裾只有男体模型，女版借原版高丽平民袍女体（f_clothes_sec_tgp_korean_nob_03_lo：
+# 与男版直裾同一 korean com_01 遮罩，套高丽贵族暗纹锦配色，即素锦），不新增模型和基因。
+# 不戴头饰见 06_zz_hd_han_female_no_headgear；不化妆见 HanDyansty 00_clothing_triggers 的 portrait_shared_makeup_trigger。
+# priority 3：压过 02_hd_eastern_han_clothing 的女装三档（2）；甲胄(4)、太平道(7/8)、孝服(9) 仍优先。
+hd_han_pre500_female_zhiju = {
+	usage = game
+	selection_behavior = max
+	priority = 3
+
+	# 事件强制服饰时只让位，不写入任何基因。
+	hd_han_pre500_female_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+
+	hd_han_pre500_female_zhiju_sujin = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = tgp_korean_era1_nobility_clothes accessory = f_clothes_sec_tgp_korean_nob_03_lo type = female }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_han_pre500_female_zhiju_trigger = yes } }
+	}
+}

@@ -1,0 +1,141 @@
+# 全战三国 DLC 地图虎牢关（3k_dlc06_hulao_pass）；地图静态道具，五个关隘等级外观相同；离线转换；用于 HanDyansty 特殊建筑 hd_pass_p_3642_01~04（上庸）。
+pdxmesh = {
+	name = "hd_tw3k_hulao_pass_mesh"
+	file = "hd_tw3k_hulao_pass.mesh"
+	scale = 8.0
+	lod_percentages = {
+		lod = { index = 1 percent = 20.0 }
+		lod = { index = 2 percent = 5.0 }
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD0Shape"
+		index = 0
+		texture_diffuse = "hd_tw3k_settlement_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_normal.dds"
+		texture_specular = "hd_tw3k_settlement_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD0Shape"
+		index = 1
+		texture_diffuse = "hd_tw3k_settlement_wall_wood_plank_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_wood_plank_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_wood_plank_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD0Shape"
+		index = 2
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD0Shape"
+		index = 3
+		texture_diffuse = "hd_tw3k_settlement_wall_stone_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_stone_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_stone_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD0Shape"
+		index = 4
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_messy_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_messy_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_messy_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD1Shape"
+		index = 0
+		texture_diffuse = "hd_tw3k_settlement_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_normal.dds"
+		texture_specular = "hd_tw3k_settlement_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD1Shape"
+		index = 1
+		texture_diffuse = "hd_tw3k_settlement_wall_wood_plank_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_wood_plank_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_wood_plank_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD1Shape"
+		index = 2
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD1Shape"
+		index = 3
+		texture_diffuse = "hd_tw3k_settlement_wall_stone_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_stone_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_stone_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD1Shape"
+		index = 4
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_messy_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_messy_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_messy_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD2Shape"
+		index = 0
+		texture_diffuse = "hd_tw3k_settlement_wall_wood_plank_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_wood_plank_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_wood_plank_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD2Shape"
+		index = 1
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD2Shape"
+		index = 2
+		texture_diffuse = "hd_tw3k_settlement_wall_stone_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_stone_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_stone_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_hulao_pass_LOD2Shape"
+		index = 3
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_messy_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_messy_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_messy_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_tw3k_hulao_pass_entity"
+	pdxmesh = "hd_tw3k_hulao_pass_mesh"
+}

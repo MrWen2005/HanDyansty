@@ -1,0 +1,30 @@
+﻿# 2026-12-16 北方胡人（hd_early_era_northern_trigger）成年女性日常胡服·玄衣白领（更多华夏服饰），1—700 年。
+# 约一半穿：左衽 40、右衽 10；其余 50 保持现有服装。模型不依赖 TGP。
+# priority 3；盔甲(4)、宗教人员、特殊服装、事件强制服装让位。
+hd_northern_female_hufu = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+
+	hd_northern_female_hufu_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_northern_female_hufu_zuo = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_xuanyi_zuo accessory = f_clothes_dmcq_xuanyi_zuo type = female }
+		}
+		weight = { base = 0 modifier = { add = 40 hd_northern_female_hufu_trigger = yes } }
+	}
+	hd_northern_female_hufu_you = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = dmcq_xuanyi_you accessory = f_clothes_dmcq_xuanyi_you type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_northern_female_hufu_trigger = yes } }
+	}
+	hd_northern_female_hufu_keep = {
+		dna_modifiers = { }
+		weight = { base = 0 modifier = { add = 50 hd_northern_female_hufu_trigger = yes } }
+	}
+}

@@ -1,0 +1,39 @@
+# 公孙瓒「白马银槊」（TW3K 2h_gongsun_zan_spear，LOD0 1930 三角形）：立绘持握 / 宫廷兵器架
+pdxmesh = {
+	name = "hd_baima_yinshuo_portrait_mesh"
+	file = "hd_baima_yinshuo_portrait.mesh"
+	meshsettings = {
+		name = "hd_baima_yinshuo_portrait_mainShape"
+		index = 0
+		texture_diffuse = "hd_baima_yinshuo_main_diffuse.dds"
+		texture_normal = "hd_baima_yinshuo_main_normal.dds"
+		texture_specular = "hd_baima_yinshuo_main_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_baima_yinshuo_portrait_entity"
+	pdxmesh = "hd_baima_yinshuo_portrait_mesh"
+}
+
+pdxmesh = {
+	name = "hd_baima_yinshuo_court_mesh"
+	file = "hd_baima_yinshuo_court.mesh"
+	meshsettings = {
+		name = "hd_baima_yinshuo_court_mainShape"
+		index = 0
+		texture_diffuse = "hd_baima_yinshuo_main_diffuse.dds"
+		texture_normal = "hd_baima_yinshuo_main_normal.dds"
+		texture_specular = "hd_baima_yinshuo_main_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_baima_yinshuo_court_entity"
+	pdxmesh = "hd_baima_yinshuo_court_mesh"
+}
+

@@ -2,9 +2,9 @@
 
 主模组的交互、决议、事件、宝物、历史及简体中文已放入各自目录。剧本补王按书签日期设定，次日恢复历史基线以隔离其他开局。赞与兴的生卒为剧本估值，不与后世大和世系强行对应。
 
-## 两项配套改动
+## 配套资源与改动
 
-- 将本目录 HanJIn_Clothes 下的 gfx 树合入同名美术包。三张决议插图为 1100×440，印绶为透明底 240×240。四图为生成式美术，蛇钮参考汉委奴国王金印，紫绶为设计取材。
+- 主模组的 `gfx/interface/illustrations/decisions/` 下有三张 1100×440 的决议插图，`gfx/interface/icons/artifact/hd_wa_seal.dds` 是透明底 240×240 的印绶图标。四图为生成式美术，蛇钮参考汉委奴国王金印，紫绶为设计取材。
 - 将 discount.txt 的条件段并入 common/script_values/99_casus_belli_values.txt 的 common_cb_cost_multiplier_core，在初始 value = 1 后插入。适用的原版文件 SHA-256 为 1dc18b3b3fd617fc9b9e0653bf84d4a3195ba9589c46a5a3ae478366a12d1437。未附整份原版文件。此段仅对满足都督佩印条件、目标首府在弁韩或辰韩且使用该计算值的宣战理由打八折。
 
 ## 核验范围

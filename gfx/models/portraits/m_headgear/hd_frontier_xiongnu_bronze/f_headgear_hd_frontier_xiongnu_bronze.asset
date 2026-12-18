@@ -1,0 +1,21 @@
+pdxmesh = {
+	name = "f_headgear_hd_frontier_xiongnu_bronze_mesh"
+	file = "f_headgear_hd_frontier_xiongnu_bronze.mesh"
+	blend_shape = { id = "f_headgear_hd_frontier_xiongnu_bronze_bs_fat" type = "f_headgear_hd_frontier_xiongnu_bronze_bs_fat.mesh" }
+	meshsettings = {
+		name = "ff_h_xiongnu_bronze_helmet_1_df254196Shape"
+		index = 0
+		texture_diffuse = "tex_b74e4411a46a4a57_diffuse.dds"
+		texture_normal = "tex_b74e4411a46a4a57_normal.dds"
+		texture_specular = "tex_b74e4411a46a4a57_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+entity = {
+	name = "f_headgear_hd_frontier_xiongnu_bronze_entity"
+	pdxmesh = "f_headgear_hd_frontier_xiongnu_bronze_mesh"
+	attribute = { name = "bs_fat_1" blend_shape = "f_headgear_hd_frontier_xiongnu_bronze_bs_fat" }
+}

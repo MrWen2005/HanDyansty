@@ -1,13 +1,13 @@
 # 方相氏整套服装：原版「中华道袍」(TGP m/f_clothes_rel_tgp_taoist_priest_01) 换玄色调色板 + 原版「大皮草斗篷」
 # (FP1 male/female_furs_secular_fp1_nobility_03，原版毛色)。不拷贝任何原版文件：新实体按名字引用原版网格。
-# 写入：HanJIn_Clothes（调色板、变体、实体、配饰、编辑器条目、旗标规则）；HanDyansty + HanJin（服装基因 252、本地化）。
+# 写入主模组的调色板、变体、实体、配饰、编辑器条目、旗标规则、服装基因和中文名称。
 # 可重复运行：已有的部分跳过；基因与编辑器文件每次读当前内容后按字节插入，不改原有换行。
 # Usage: python -P install_clothes.py <mods_root> <texconv.exe>
 import sys, os, re, subprocess, tempfile
 import numpy as np
 from PIL import Image
 ROOT, TEXCONV = sys.argv[1], sys.argv[2]
-C = os.path.join(ROOT, "HanJIn_Clothes")
+C = os.path.join(ROOT, "HanDyansty")
 TPL = "hd_fangxiang_xuanyi_clothes"
 ACC_M, ACC_F = "m_clothes_hd_fangxiang_xuanyi", "f_clothes_hd_fangxiang_xuanyi"
 VAR = "hd_fangxiang_xuanyi"
@@ -98,17 +98,16 @@ write_new(os.path.join(C, "gfx/portraits/accessories/hd_fangxiang_clothes.txt"),
 }}
 """)
 
-# ------------------------------------------------------------------ clothes gene template 252 (both mods), after hd_xiaofu_clothes
+# ------------------------------------------------------------------ clothes gene template 252, after hd_xiaofu_clothes
 GENE = (f"\n\t\t\t# 2026-11-25 方相氏玄衣（原版中华道袍换玄色）\n\t\t\t{TPL} = {{\n\t\t\t\tindex = 252\n"
         f"\t\t\t\tmale = {{ 1 = {ACC_M} }}\n\t\t\t\tfemale = {{ 1 = {ACC_F} }}\n\t\t\t\tboy = male\n\t\t\t\tgirl = female\n\t\t\t}}\n")
-for mod in ("HanDyansty", "HanJin"):
-    p = os.path.join(ROOT, mod, "common/genes/05_genes_special_accessories_clothes.txt")
-    if re.search(rb"index = 252\b", open(p, "rb").read()) and TPL.encode() not in open(p, "rb").read():
-        raise SystemExit(mod + ": clothes index 252 already used")
-    insert_after_bytes(p, rb"\t\t\thd_xiaofu_clothes = \{.*?\n\t\t\t\}\r?\n", GENE, TPL + " = {")
+p = os.path.join(C, "common/genes/05_genes_special_accessories_clothes.txt")
+if re.search(rb"index = 252\b", open(p, "rb").read()) and TPL.encode() not in open(p, "rb").read():
+    raise SystemExit("HanDyansty: clothes index 252 already used")
+insert_after_bytes(p, rb"\t\t\thd_xiaofu_clothes = \{.*?\n\t\t\t\}\r?\n", GENE, TPL + " = {")
 
-# ------------------------------------------------------------------ editor entry (dm_custom_clothes, after the Zhang Jiao robe)
-p = os.path.join(C, "gfx/portraits/portrait_modifiers/dm_custom_clothes.txt")
+# ------------------------------------------------------------------ editor entry (00_hd_barbershop, after the Zhang Jiao robe)
+p = os.path.join(C, "gfx/portraits/portrait_modifiers/00_hd_barbershop.txt")
 insert_after_bytes(p, rb"\tadd_accessory_modifiers = \{\r?\n\t\tgene = clothes\r?\n\t\ttemplate = hd_zhang_jiao_yellow_clothes\r?\n.*?\r?\n\t\}\r?\n",
                    f"\n\tadd_accessory_modifiers = {{\n\t\tgene = clothes\n\t\ttemplate = {TPL}\n\t}}\n", "template = " + TPL)
 
@@ -172,10 +171,7 @@ if b"hd_fangxiangshi_clothes = {" not in t:
     open(p, "wb").write(t.rstrip(b"\r\n") + nl + RULE.encode("utf-8").replace(b"\n", nl))
     log.append("flag rule extended")
 
-# ------------------------------------------------------------------ localization (editor name), both mods, 4 languages
-LOC = {"simp_chinese": "方相氏玄衣", "english": "Fangxiangshi Black Robe", "japanese": "方相氏の玄衣", "korean": "방상시 현의"}
-for mod in ("HanDyansty", "HanJin"):
-    for lang, text in LOC.items():
-        write_new(os.path.join(ROOT, mod, "localization", lang, f"hd_fangxiang_clothes_l_{lang}.yml"),
-                  f"l_{lang}:\n" + "".join(f' PORTRAIT_MODIFIER_chinese_clothes_{a}:0 "{text}"\n' for a in (ACC_M, ACC_F)))
+# ------------------------------------------------------------------ 中文理发店名称
+write_new(os.path.join(C, "localization/simp_chinese/hd_fangxiang_clothes_l_simp_chinese.yml"),
+          "l_simp_chinese:\n" + "".join(f' PORTRAIT_MODIFIER_hd_barber_daily_{a}:0 "方相氏玄衣"\n' for a in (ACC_M, ACC_F)))
 print("\n".join(log)); print("INSTALL_CLOTHES_DONE")

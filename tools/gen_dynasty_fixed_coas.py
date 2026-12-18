@@ -13,8 +13,6 @@
 import os, re, sys, zlib, struct, collections
 
 MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = os.path.dirname(MOD)
-CLOTHES = os.path.join(MODS, "HanJIn_Clothes")
 VAN = "D:/SteamLibrary/steamapps/common/Crusader Kings III/game"
 OUT_NAME = "zz_hd_dynasty_fixed_coas.txt"
 OUT = os.path.join(MOD, "common/coat_of_arms/coat_of_arms", OUT_NAME)
@@ -84,7 +82,7 @@ def dds_ok(p):
 
 # ---------- 贴图 ----------
 tex_ok = {}
-for root in (VAN, MOD, CLOTHES):
+for root in (VAN, MOD):
     for k in ("colored_emblems", "patterns", "textured_emblems"):
         d = os.path.join(root, "gfx/coat_of_arms", k)
         if os.path.isdir(d):
@@ -102,7 +100,7 @@ def textures_fine(body):
 
 # ---------- 已有纹章键 ----------
 coa_keys = set()
-for root in (VAN, MOD, CLOTHES):
+for root in (VAN, MOD):
     d = os.path.join(root, "common/coat_of_arms/coat_of_arms")
     if not os.path.isdir(d): continue
     for f in os.listdir(d):
@@ -111,9 +109,8 @@ for root in (VAN, MOD, CLOTHES):
 
 # mod 纹章块（供照抄家族）
 mod_coa_body = {}
-for root in (MOD, CLOTHES):
-    d = os.path.join(root, "common/coat_of_arms/coat_of_arms")
-    if not os.path.isdir(d): continue
+d = os.path.join(MOD, "common/coat_of_arms/coat_of_arms")
+if os.path.isdir(d):
     for f in sorted(os.listdir(d)):
         if f.endswith(".txt") and f != OUT_NAME:
             for k, b in top_blocks(read(os.path.join(d, f))):

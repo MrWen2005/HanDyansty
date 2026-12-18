@@ -8,7 +8,7 @@ from scipy import ndimage
 
 MOD = Path(r"E:\documents\Paradox Interactive\Crusader Kings III\mod")
 TEXCONV = MOD / "tools/third_party/DirectXTex/may2026/bin/texconv.exe"
-SRC_MASK = MOD / "HanJIn_Clothes/gfx/models/portraits/m_clothes/hd_eastern_han/official_robe_01/m_clothes_sec_hd_eastern_han_official_robe_01_masks.dds"
+SRC_MASK = Path(__file__).resolve().parents[2] / "gfx/models/portraits/m_clothes/hd_eastern_han/official_robe_01/m_clothes_sec_hd_eastern_han_official_robe_01_masks.dds"
 STAGE = Path(sys.argv[1]); STAGE.mkdir(parents=True, exist_ok=True)
 HEM = 6.0  # 白色中衣下摆露边高度（袍长约 155）
 

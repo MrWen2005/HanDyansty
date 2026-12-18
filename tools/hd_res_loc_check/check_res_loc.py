@@ -10,8 +10,8 @@
   python tools/hd_res_loc_check/check_res_loc.py            # 汇总 + 列出问题，有问题时退出码 1
   python tools/hd_res_loc_check/check_res_loc.py --json OUT  # 另存明细 JSON（贴图分组含哈希与 .asset 引用）
 
-加载顺序按本 playset：原版 → HanDyansty → HanJIn_Clothes → 营造法式(3680914955) → 3842999833。
-同相对路径的文件后加载者覆盖先加载者（不算重名）；只报告至少涉及本组两个 mod 之一的项目。
+检查合并后的加载顺序为原版 → 营造法式(3680914955) → HanDyansty → 兼容检查用的 3842999833。
+同相对路径的文件后加载者覆盖先加载者（不算重名），只报告涉及主模组的项目。
 """
 import hashlib
 import json
@@ -23,7 +23,6 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MOD = os.path.normpath(os.path.join(HERE, '..', '..'))
-MODDIR = os.path.dirname(MOD)
 # --mod-root DIR：用别处的 HanDyansty 副本（如 git archive HEAD 解出的基线）代替本目录
 if '--mod-root' in sys.argv:
     MOD = sys.argv[sys.argv.index('--mod-root') + 1]
@@ -31,12 +30,11 @@ GAME = r'D:/SteamLibrary/steamapps/common/Crusader Kings III/game'
 WS = r'D:/SteamLibrary/steamapps/workshop/content/1158310'
 ROOTS = [
     ('vanilla', GAME),
-    ('HanDyansty', MOD),
-    ('HanJIn_Clothes', os.path.join(MODDIR, 'HanJIn_Clothes')),
     ('ws3680914955', os.path.join(WS, '3680914955')),
+    ('HanDyansty', MOD),
     ('ws3842999833', os.path.join(WS, '3842999833')),
 ]
-OURS = {'HanDyansty', 'HanJIn_Clothes'}
+OURS = {'HanDyansty'}
 
 
 def walk(root, sub, exts):

@@ -1,14 +1,13 @@
 # 1.21 建筑图标路径修正（2026-11-25）
 # 1.21 原版把建筑图标挪到 gfx/interface/icons/building_types/<子目录>/ 并去掉 icon_structure_/icon_building_ 前缀，
 # 本mod里指向旧文件名的 type_icon 全部找不到图。本工具按原版同名新文件改写 type_icon（只改该行，保留换行与 BOM）。
-# 找不到的图标在 原版 / 本mod / HanJIn_Clothes 的 building_types 下都不存在时才处理。
+# 找不到的图标在原版和本模组的 building_types 下都不存在时才处理。
 # 用法：python tools/fix_121_building_icons.py [--apply]
 import os, re, glob, sys
 MOD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 VANILLA = 'D:/SteamLibrary/steamapps/common/Crusader Kings III/game'
-CLOTHES = os.path.join(os.path.dirname(MOD), 'HanJIn_Clothes')
 APPLY = '--apply' in sys.argv
-ROOTS = (VANILLA, MOD, CLOTHES)
+ROOTS = (VANILLA, MOD)
 PREFER = ('special_buildings/', 'regular_buildings/', 'great_buildings/', 'resource_buildings/', 'old_buildings/')
 
 vroot = VANILLA + '/gfx/interface/icons/building_types'

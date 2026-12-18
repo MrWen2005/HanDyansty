@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 
 MOD = Path(r"E:\documents\Paradox Interactive\Crusader Kings III\mod")
-CLO = MOD / "HanJIn_Clothes"
+CLO = Path(__file__).resolve().parents[2]
 TEXCONV = MOD / "tools/third_party/DirectXTex/may2026/bin/texconv.exe"
 VAN_PAL = Path(r"D:\SteamLibrary\steamapps\common\Crusader Kings III\game\gfx\portraits\accessory_variations\textures\color_palette_tgp_korean_commoner_01.dds")
 STAGE = Path(sys.argv[1])

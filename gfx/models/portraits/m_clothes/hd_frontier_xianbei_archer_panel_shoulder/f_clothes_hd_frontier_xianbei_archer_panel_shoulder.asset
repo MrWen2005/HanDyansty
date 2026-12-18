@@ -1,0 +1,94 @@
+pdxmesh = {
+	name = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_mesh"
+	file = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder.mesh"
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_fat" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_fat.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_gaunt" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_gaunt.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_musc" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_musc.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_old" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_old.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_dwarf" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_dwarf.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_pregnant" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_pregnant.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_bust_max" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_bust_max.mesh" }
+	blend_shape = { id = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_bust_min" type = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_bust_min.mesh" }
+	meshsettings = {
+		name = "ff_c_xianbei_archer_panel_shou_chest_1_24a54917Shape"
+		index = 0
+		texture_diffuse = "tex_1d6b61fcc0242758_diffuse.dds"
+		texture_normal = "tex_1d6b61fcc0242758_normal.dds"
+		texture_specular = "tex_1d6b61fcc0242758_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "ff_c_xianbei_archer_panel_shou_sleeves_1_6f9e0129Shape"
+		index = 0
+		texture_diffuse = "hd_tex_4f58606bd59773ab_diffuse_7eac0791.dds"
+		texture_normal = "tex_4f58606bd59773ab_normal.dds"
+		texture_specular = "tex_4f58606bd59773ab_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" "SECOND_COLOR_MASK" }
+	}
+	meshsettings = {
+		name = "ff_c_xianbei_archer_panel_shou_bracer_1_b5401682Shape"
+		index = 0
+		texture_diffuse = "tex_2bfdf96bf838033e_diffuse.dds"
+		texture_normal = "tex_2bfdf96bf838033e_normal.dds"
+		texture_specular = "tex_2bfdf96bf838033e_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "ff_c_xianbei_archer_panel_shou_hem_1_9945e141Shape"
+		index = 0
+		texture_diffuse = "tex_01cfb33f3a03b05a_diffuse.dds"
+		texture_normal = "tex_01cfb33f3a03b05a_normal.dds"
+		texture_specular = "tex_01cfb33f3a03b05a_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" "SECOND_COLOR_MASK" }
+	}
+	meshsettings = {
+		name = "ff_c_xianbei_archer_panel_shou_belt_1_98edb9a2Shape"
+		index = 0
+		texture_diffuse = "tex_cd4310124c7eedc8_diffuse.dds"
+		texture_normal = "tex_cd4310124c7eedc8_normal.dds"
+		texture_specular = "tex_cd4310124c7eedc8_properties.dds"
+		shader = "portrait_attachment_pattern_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" "SECOND_COLOR_MASK" }
+	}
+	meshsettings = {
+		name = "ff_c_xianbei_archer_panel_shou_shoulder_1_cb1f2dddShape"
+		index = 0
+		texture_diffuse = "tex_0aff18daa048149f_diffuse.dds"
+		texture_normal = "tex_0aff18daa048149f_normal.dds"
+		texture_specular = "tex_0aff18daa048149f_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+entity = {
+	name = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_entity"
+	pdxmesh = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_dwarf" }
+	attribute = { name = "bs_body_pregnant_1" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_pregnant" }
+	attribute = { name = "bs_body_breast_size_max" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_bust_max" }
+	attribute = { name = "bs_body_breast_size_min" blend_shape = "f_clothes_hd_frontier_xianbei_archer_panel_shoulder_bs_bust_min" }
+	game_data = { portrait_entity_user_data = { portrait_accessory = {
+		pattern_mask = "gfx/models/portraits/m_clothes/hd_frontier_xianbei_archer_panel_shoulder/m_clothes_hd_frontier_xianbei_archer_panel_shoulder_pattern_masks.dds"
+		variation = "hd_ten_equipment_plain"
+	} } }
+}

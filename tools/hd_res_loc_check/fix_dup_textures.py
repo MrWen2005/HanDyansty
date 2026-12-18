@@ -7,7 +7,7 @@
   与基准内容相同的副本：删除（引擎按文件名全局查找，引用照旧解析到基准）。
   与基准内容不同的副本：同内容合并成一份，改名 hd_<原名主干>_<md5前8位>.dds（留在第一个副本的目录），
            同内容其余副本删除；这些副本所在目录里的 .asset 中对旧名的引用改成新名。
-只动 HanDyansty / HanJIn_Clothes 的文件；原版与创意工坊 mod 不动。
+只动 HanDyansty 的文件，原版与创意工坊 mod 不动。
 
 用法：
   python fix_dup_textures.py --log D:/Temp/hd_dup_tex.tsv            # 干跑，打印计划

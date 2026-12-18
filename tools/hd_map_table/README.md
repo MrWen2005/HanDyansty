@@ -19,7 +19,7 @@
 7. `write_text.py`：从回读结果生成 .asset、地图物件、图层、风格、环境和本地化文件。
 8. `import_installed.py`：从安装目录导入 .mesh，再配合 `mockup_render.py` 出最终预览。
 
-改布局：编辑 `cfg_layout.json` 后，从第 2 步重跑。改动只影响暂存目录，拷进 HanJIn_Clothes 前先确认游戏没在运行。
+编辑 `cfg_layout.json` 后，从第 2 步重跑。改动只影响暂存目录，完成后将资源放入主模组 `HanDyansty` 的对应目录。
 
 汉刀的两种定位方式：
 - 给了 `sword.top_cm`（刀北端坐标，单位厘米，以桌面中心为原点，东为 +X、北为 +Y）时：从北端沿 `tilt_deg` 往南摆，长度取 `length_cm`。

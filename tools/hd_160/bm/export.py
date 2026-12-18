@@ -1,6 +1,6 @@
 import numpy as np, struct, hashlib, os
 from PIL import Image
-C="E:/documents/Paradox Interactive/Crusader Kings III/mod/HanJIn_Clothes/gfx/interface/"
+C="E:/documents/Paradox Interactive/Crusader Kings III/mod/HanDyansty/gfx/interface/"
 O="D:/tmp/bm160/out/"; os.makedirs(O+"bookmarks/start_buttons",exist_ok=True); os.makedirs(O+"icons/bookmark_buttons",exist_ok=True); os.makedirs(O+"icons/bookmark_big",exist_ok=True)
 KS=["zhang_jiao","liu_zhi","tan_shi_huai","duan_jiong"]
 def save(im,rel,fmt):

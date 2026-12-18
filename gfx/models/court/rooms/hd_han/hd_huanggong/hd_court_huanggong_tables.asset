@@ -1,0 +1,28 @@
+pdxmesh = {
+	name = "hd_court_huanggong_tables_mesh"
+	file = "hd_court_huanggong_tables.mesh"
+
+	meshsettings = {
+		name = "hd_court_huanggong_tables_00"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm044_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_huanggong_tables_01"
+		index = 0
+		texture_diffuse = "hd_court_huanggong_hdm051_diffuse.dds"
+		texture_normal = "hd_court_huanggong_flat_normal.dds"
+		texture_specular = "hd_court_huanggong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_huanggong_tables_entity"
+	pdxmesh = "hd_court_huanggong_tables_mesh"
+}

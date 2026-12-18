@@ -3970,8 +3970,10 @@
 
 			hd_eastern_han_nob_daily_zhiju_01 = {
 				index = 214
-				# ponytail: enable sujin once HanJIn_Clothes ships its accessory, entity and textures.
-				male = { 1 = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01 }
+				male = {
+					1 = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01
+					1 = m_clothes_sec_hd_eastern_han_nob_daily_zhiju_01_sujin
+				}
 				female = { }
 				boy = male
 				girl = female
@@ -4004,7 +4006,7 @@
 
 			hd_eastern_han_low_nobility_clothes = {
 				index = 216
-				male = { }
+				male = { 1 = m_clothes_sec_hd_eastern_han_nob_01_lo }
 				female = { 1 = f_clothes_sec_hd_eastern_han_nob_01_lo }
 				boy = male
 				girl = female
@@ -4012,7 +4014,7 @@
 
 			hd_eastern_han_high_nobility_clothes = {
 				index = 217
-				male = { }
+				male = { 1 = m_clothes_sec_hd_eastern_han_nob_01_hi }
 				female = { 1 = f_clothes_sec_hd_eastern_han_nob_01_hi }
 				boy = male
 				girl = female
@@ -4055,7 +4057,10 @@
 
 			hd_eastern_han_official_clothes = {
 				index = 218
-				male = { }
+				male = {
+					1 = m_clothes_sec_hd_eastern_han_official_civil_01
+					1 = m_clothes_sec_hd_eastern_han_official_military_01
+				}
 				female = { }
 				boy = male
 				girl = female

@@ -1,0 +1,25 @@
+# 羽林槊（红）— TW3K bjmy Hanshuo041superlong（mh_unit_fire_imperial_lancer_cavalry / bjmy_set_melee_chinese_unit_2h_spear_2shuosuperlong），杆身截短至原版长兵包络
+pdxmesh = {
+	name = "hd_weapon_shuo_01_mesh"
+	file = "hd_weapon_shuo_01.mesh"
+
+	meshsettings = {
+		name = "hd_weapon_shuo_01Shape"
+		index = 0
+		texture_diffuse = "hd_weapon_shuo_01_diffuse.dds"
+		texture_normal = "hd_weapon_shuo_01_normal.dds"
+		texture_specular = "hd_weapon_shuo_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_weapon_shuo_01_entity"
+	pdxmesh = "hd_weapon_shuo_01_mesh"
+}
+
+entity = {
+	name = "hd_weapon_shuo_01_left_entity"
+	pdxmesh = "hd_weapon_shuo_01_mesh"
+}

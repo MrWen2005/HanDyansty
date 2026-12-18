@@ -1,0 +1,53 @@
+﻿# 2026-11-04 葬礼孝服孝帽；2026-11-27 改为所有葬礼参与者（不分文化）从等待宾客到结束全程穿孝服。
+# priority 9：压过汉服池(3)、甲胄(4)、太平道黄巾(7)、张角(8)、天子冕服；乞丐/裸体等事件服装照旧让位。
+# 成年男性戴孝帽；女性与儿童穿孝服、清掉头饰。判定见 HanDyansty hd_han_clothing_pool_triggers.txt。
+hd_funeral_mourning_clothes = {
+	usage = game
+	selection_behavior = max
+	priority = 9
+
+	hd_funeral_mourning_preserve_event_clothes = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_funeral_xiaofu_male = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_xiaofu_clothes accessory = m_clothes_sec_hd_xiao_fu_01 type = male }
+			accessory = { mode = add gene = legwear template = hd_eastern_han_legwear_01 accessory = m_legwear_hd_eastern_han_01 type = male }
+			accessory = { mode = add gene = cloaks template = no_cloak range = { 0 1 } }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_funeral_mourning_trigger = yes is_male = yes has_tgp_dlc_trigger = yes } }
+	}
+	hd_funeral_xiaofu_female = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_xiaofu_clothes accessory = f_clothes_sec_hd_xiao_fu_01 type = female }
+			accessory = { mode = add gene = cloaks template = no_cloak range = { 0 1 } }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_funeral_mourning_trigger = yes is_female = yes has_tgp_dlc_trigger = yes } }
+	}
+}
+
+hd_funeral_mourning_headgear = {
+	usage = game
+	selection_behavior = max
+	priority = 9
+
+	hd_funeral_mourning_preserve_event_headgear = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_funeral_xiao_guan = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = hd_huaxia_xiao_guan accessory = m_headgear_hd_huaxia_xiao_guan type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_funeral_mourning_hat_trigger = yes portrait_wear_no_headgear_trigger = no } }
+	}
+	hd_funeral_bare_headed = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = no_headgear range = { 0 1 } }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_funeral_mourning_trigger = yes hd_funeral_mourning_hat_trigger = no } }
+	}
+}

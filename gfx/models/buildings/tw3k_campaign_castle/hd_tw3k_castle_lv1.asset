@@ -1,0 +1,159 @@
+# 全战三国战役地图城池，最低级（settlement_level_1，木栅村落）；land_layout_a + 府邸槽 + 默认人口槽；离线转换；不绑定地图省份。
+pdxmesh = {
+	name = "hd_tw3k_castle_lv1_mesh"
+	file = "hd_tw3k_castle_lv1.mesh"
+	scale = 1.0
+	lod_percentages = {
+		lod = { index = 1 percent = 20.0 }
+		lod = { index = 2 percent = 5.0 }
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD0Shape"
+		index = 0
+		texture_diffuse = "hd_tw3k_settlement_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_normal.dds"
+		texture_specular = "hd_tw3k_settlement_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD0Shape"
+		index = 1
+		texture_diffuse = "hd_tw3k_settlement_roof_thatched_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_thatched_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_thatched_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD0Shape"
+		index = 2
+		texture_diffuse = "hd_tw3k_settlement_wall_wood_plank_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_wood_plank_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_wood_plank_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD0Shape"
+		index = 3
+		texture_diffuse = "hd_tw3k_settlement_wall_white_red_plaster_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_white_red_plaster_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_white_red_plaster_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD0Shape"
+		index = 4
+		texture_diffuse = "hd_tw3k_settlement_ground_cobble_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_ground_cobble_normal.dds"
+		texture_specular = "hd_tw3k_settlement_ground_cobble_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD0Shape"
+		index = 5
+		texture_diffuse = "hd_tw3k_settlement_roof_tile_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_tile_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_tile_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD1Shape"
+		index = 0
+		texture_diffuse = "hd_tw3k_settlement_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_normal.dds"
+		texture_specular = "hd_tw3k_settlement_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD1Shape"
+		index = 1
+		texture_diffuse = "hd_tw3k_settlement_roof_thatched_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_thatched_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_thatched_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD1Shape"
+		index = 2
+		texture_diffuse = "hd_tw3k_settlement_wall_wood_plank_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_wood_plank_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_wood_plank_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD1Shape"
+		index = 3
+		texture_diffuse = "hd_tw3k_settlement_wall_white_red_plaster_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_white_red_plaster_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_white_red_plaster_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD1Shape"
+		index = 4
+		texture_diffuse = "hd_tw3k_settlement_ground_cobble_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_ground_cobble_normal.dds"
+		texture_specular = "hd_tw3k_settlement_ground_cobble_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD2Shape"
+		index = 0
+		texture_diffuse = "hd_tw3k_settlement_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_normal.dds"
+		texture_specular = "hd_tw3k_settlement_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD2Shape"
+		index = 1
+		texture_diffuse = "hd_tw3k_settlement_roof_thatched_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_roof_thatched_normal.dds"
+		texture_specular = "hd_tw3k_settlement_roof_thatched_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD2Shape"
+		index = 2
+		texture_diffuse = "hd_tw3k_settlement_wall_wood_plank_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_wood_plank_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_wood_plank_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD2Shape"
+		index = 3
+		texture_diffuse = "hd_tw3k_settlement_wall_white_red_plaster_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_wall_white_red_plaster_normal.dds"
+		texture_specular = "hd_tw3k_settlement_wall_white_red_plaster_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+	meshsettings = {
+		name = "hd_tw3k_castle_lv1_LOD2Shape"
+		index = 4
+		texture_diffuse = "hd_tw3k_settlement_ground_cobble_diffuse.dds"
+		texture_normal = "hd_tw3k_settlement_ground_cobble_normal.dds"
+		texture_specular = "hd_tw3k_settlement_ground_cobble_properties.dds"
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "hd_tw3k_castle_lv1_entity"
+	pdxmesh = "hd_tw3k_castle_lv1_mesh"
+}

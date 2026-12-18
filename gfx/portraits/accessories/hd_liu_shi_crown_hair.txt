@@ -1,0 +1,6 @@
+﻿# 2026-11-29 长冠专用发型：照原版 m_hair_tgp_chinese_01，去掉 baldness_1/2 两条秃顶分支，谢顶者戴长冠也显示整头发髻
+m_hair_hd_liu_shi_crown_hair = {
+	entity = { required_tags = "no_hair_with_cloak"			shared_pose_entity = head }
+	entity = { required_tags = "no_hair,not(hooded_cloaks)"	shared_pose_entity = head }
+	entity = { required_tags = ""					shared_pose_entity = head	entity = "m_hair_tgp_chinese_01_entity" }
+}

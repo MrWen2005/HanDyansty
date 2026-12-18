@@ -1,0 +1,159 @@
+﻿# 全战三国七将演义专属盔甲：武将装备宝物（变量 hd_tw3k_<武将>_armor）且处于原版军装场合时整套换装。
+# priority 6：压在早期军装池（4）与陷阵盔（5）之上；戴盔场合换整套，不戴盔场合只换身甲与腿甲（头饰照旧）。
+hd_tw3k_hero_armor = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 6
+
+	# 事件强制服饰时只让位（照抄早期军装池护栏）
+	hd_tw3k_hero_armor_preserve_event_outfit = {
+		dna_modifiers = { }
+		outfit_tags = { bishop_outfit monk_outfit priest_outfit religious_zoroastrian_high_clothes rank_headgear beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+
+	# 吕布「兽面吞头连环铠」
+	hd_tw3k_lu_bu_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_lu_bu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_lu_bu type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_lu_bu type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_lu_bu_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_lu_bu_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_lu_bu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_lu_bu type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_lu_bu_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 关羽「鹦哥绿锦战袍」
+	hd_tw3k_guan_yu_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_guan_yu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_guan_yu type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_guan_yu type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_guan_yu_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_guan_yu_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_guan_yu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_guan_yu type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_guan_yu_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 张飞「乌油铠」
+	hd_tw3k_zhang_fei_armor = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhang_fei type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhang_fei type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhang_fei_armor } } }
+	}
+
+	# 孙坚「烂银铠」
+	hd_tw3k_sun_jian_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_sun_jian type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_sun_jian type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_sun_jian type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_sun_jian_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_sun_jian_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_sun_jian type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_sun_jian type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_sun_jian_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 夏侯惇「玄铁铠」
+	hd_tw3k_xiahou_dun_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_xiahou_dun type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_xiahou_dun type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_xiahou_dun type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_xiahou_dun_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_xiahou_dun_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_xiahou_dun type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_xiahou_dun type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_xiahou_dun_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 马超「狮盔银甲」
+	hd_tw3k_ma_chao_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_ma_chao type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_ma_chao type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_ma_chao type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_ma_chao_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_ma_chao_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_ma_chao type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_ma_chao type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_ma_chao_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 赵云「白袍银铠」
+	hd_tw3k_zhao_yun_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhao_yun type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhao_yun type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhao_yun type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhao_yun_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_zhao_yun_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhao_yun type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhao_yun type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhao_yun_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 张辽「昭虎铠」
+	hd_tw3k_zhang_liao_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhang_liao type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhang_liao type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhang_liao type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhang_liao_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_zhang_liao_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhang_liao type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhang_liao type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhang_liao_armor } hd_early_era_helmet_trigger = no } }
+	}
+
+	# 周瑜「江表铠」
+	hd_tw3k_zhou_yu_armor_helmet = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhou_yu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhou_yu type = male }
+			accessory = { mode = add gene = headgear template = hd_tw3k_heroes accessory = m_headgear_hd_tw3k_zhou_yu type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhou_yu_armor } hd_early_era_helmet_trigger = yes } }
+	}
+	hd_tw3k_zhou_yu_armor_keep_headgear = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = hd_tw3k_heroes accessory = m_clothes_hd_tw3k_zhou_yu type = male }
+			accessory = { mode = add gene = legwear template = hd_tw3k_heroes accessory = m_legwear_hd_tw3k_zhou_yu type = male }
+		}
+		weight = { base = 0 modifier = { add = 100 hd_tw3k_hero_armor_scene_trigger = yes any_equipped_character_artifact = { has_variable = hd_tw3k_zhou_yu_armor } hd_early_era_helmet_trigger = no } }
+	}
+}

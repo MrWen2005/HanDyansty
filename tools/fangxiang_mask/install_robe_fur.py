@@ -6,7 +6,7 @@
 # Usage: python -P install_robe_fur.py <mods_root> <built_dir> <backup_dir>
 import sys, os, re, shutil
 ROOT, BUILT, BK = sys.argv[1:4]
-C = os.path.join(ROOT, "HanJIn_Clothes")
+C = os.path.join(ROOT, "HanDyansty")
 DST = os.path.join(C, "gfx/models/portraits/m_clothes/hd_fangxiang")
 ASSET = os.path.join(DST, "hd_fangxiang_xuanyi.asset")
 RULE = os.path.join(C, "gfx/portraits/portrait_modifiers/07_zz_hd_fangxiangshi_mask.txt")

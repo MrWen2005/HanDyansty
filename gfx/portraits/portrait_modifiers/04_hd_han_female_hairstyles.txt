@@ -1,0 +1,75 @@
+﻿# 2026-12-16 汉家成年女性（贵族与平民）日常发型：更多华夏服饰女式发型一至十，等概率（各 10）。701 年前。
+# priority 2：高于原版 hairstyles(0)，低于宗教发型(3)、理发店(5)、谢顶等情境(10)。束发髻女式只放理发店。
+# 发型自带 cap/helmet/hat/hood 分支，戴盔或冠时自动换压发形态；no_hair 类头饰（匈奴帽等）照常隐藏。
+# 事件给了特殊服装标签（裸体、睡袍、配偶装等）时本组让位，此时显示原版发型。
+hd_han_female_hairstyles = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 2
+
+	hd_han_female_hair_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_female_hair_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles accessory = female_hair_dmcq_chinese_01 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_02 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_02 accessory = female_hair_dmcq_chinese_02 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_03 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_03 accessory = female_hair_dmcq_chinese_03 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_04 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_04 accessory = female_hair_dmcq_chinese_04 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_05 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_05 accessory = female_hair_dmcq_chinese_05 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_06 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_06 accessory = female_hair_dmcq_chinese_06 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_07 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_07 accessory = female_hair_dmcq_chinese_07 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_08 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_08 accessory = female_hair_dmcq_chinese_08 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_09 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_09 accessory = female_hair_dmcq_chinese_09 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_10 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_10 accessory = female_hair_dmcq_chinese_10 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+}

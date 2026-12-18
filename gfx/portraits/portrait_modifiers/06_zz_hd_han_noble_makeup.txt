@@ -1,0 +1,34 @@
+﻿# 2026-12-16 701 年前汉家贵族成年女性面妆：约 25% 化妆（花钿妆 15、双朱点唇 10），其余 75 不改（不化妆）。
+# portrait_shared_makeup_trigger 对 701 年前汉女恒为 no（原版妆不触发），本组单独给贵族上妆；平民不化妆。
+# 裸体/生病/在军中/宗教人员不化妆（hd_han_noble_makeup_trigger）。
+# priority 5：先于原版 special_makeup(6) 应用，原版组对这批女性不选任何项，不会抹掉本组；
+# 理发店在原版面妆组的手选与裸体时的 no_makeup 都在本组之后生效。
+hd_han_noble_makeup = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 5
+
+	hd_han_noble_makeup_preserve_event = {
+		dna_modifiers = { }
+		outfit_tags = { beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+	hd_han_noble_makeup_none = {
+		dna_modifiers = { }
+		weight = { base = 0 modifier = { add = 75 hd_han_noble_makeup_trigger = yes } }
+	}
+	hd_han_noble_makeup_huadian = {
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = chinese_01 range = { 0.4 0.7 } }
+			morph = { mode = modify gene = gene_eyebrows_shape template = no_eyebrows value = 0 }
+			morph = { mode = modify gene = gene_eyebrows_fullness template = no_eyebrows value = 0 }
+		}
+		weight = { base = 0 modifier = { add = 15 hd_han_noble_makeup_trigger = yes } }
+	}
+	hd_han_noble_makeup_dianchun = {
+		dna_modifiers = {
+			morph = { mode = add gene = gene_makeup template = dm_zhanguo_dianchun value = 1.0 }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_noble_makeup_trigger = yes } }
+	}
+}

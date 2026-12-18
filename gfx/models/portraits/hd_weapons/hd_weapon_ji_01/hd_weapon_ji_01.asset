@@ -1,0 +1,25 @@
+# 戟（曲援戟）— TW3K bjmy Hanji09（unit_wood_ji_infantry_historic / bjmy_set_melee_chinese_unit_2h_halberd_qvyuanji），杆身截短至原版长兵包络
+pdxmesh = {
+	name = "hd_weapon_ji_01_mesh"
+	file = "hd_weapon_ji_01.mesh"
+
+	meshsettings = {
+		name = "hd_weapon_ji_01Shape"
+		index = 0
+		texture_diffuse = "hd_weapon_ji_01_diffuse.dds"
+		texture_normal = "hd_weapon_ji_01_normal.dds"
+		texture_specular = "hd_weapon_ji_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_weapon_ji_01_entity"
+	pdxmesh = "hd_weapon_ji_01_mesh"
+}
+
+entity = {
+	name = "hd_weapon_ji_01_left_entity"
+	pdxmesh = "hd_weapon_ji_01_mesh"
+}

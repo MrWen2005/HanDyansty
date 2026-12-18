@@ -1,0 +1,171 @@
+pdxmesh = {
+	name = "f_clothes_hd_liangdang_armor_01_mesh"
+	file = "f_clothes_hd_liangdang_armor_01.mesh"
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_fat" type = "f_clothes_hd_liangdang_armor_01_bs_fat.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_gaunt" type = "f_clothes_hd_liangdang_armor_01_bs_gaunt.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_musc" type = "f_clothes_hd_liangdang_armor_01_bs_musc.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_old" type = "f_clothes_hd_liangdang_armor_01_bs_old.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_dwarf" type = "f_clothes_hd_liangdang_armor_01_bs_dwarf.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_pregnant" type = "f_clothes_hd_liangdang_armor_01_bs_pregnant.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_bust_max" type = "f_clothes_hd_liangdang_armor_01_bs_bust_max.mesh" }
+	blend_shape = { id = "f_clothes_hd_liangdang_armor_01_bs_bust_min" type = "f_clothes_hd_liangdang_armor_01_bs_bust_min.mesh" }
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_collar_armorShape"
+		index = 0
+		texture_diffuse = "hd_rbw_tex_05687ebaa3d65d93_diffuse.dds"
+		texture_normal = "tex_05687ebaa3d65d93_normal.dds"
+		texture_specular = "hd_rbw_tex_05687ebaa3d65d93_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_collar_armor_2Shape"
+		index = 0
+		texture_diffuse = "hd_rbw_tex_17e62842a2f3bc84_diffuse.dds"
+		texture_normal = "tex_17e62842a2f3bc84_normal.dds"
+		texture_specular = "hd_rbw_tex_17e62842a2f3bc84_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_beltShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_eastern_han_armor_03__tex_71451494b1d7456c_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_03__tex_71451494b1d7456c_normal.dds"
+		texture_specular = "m_clothes_hd_eastern_han_armor_03__tex_71451494b1d7456c_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_hemShape"
+		index = 0
+		texture_diffuse = "tex_420c5ee1ac380844_diffuse.dds"
+		texture_normal = "tex_420c5ee1ac380844_normal.dds"
+		texture_specular = "tex_420c5ee1ac380844_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" "SECOND_COLOR_MASK" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_skirtShape"
+		index = 0
+		texture_diffuse = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_d8cbdbbed7ee6983_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_03__tex_d8cbdbbed7ee6983_normal.dds"
+		texture_specular = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_d8cbdbbed7ee6983_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_skirt_2Shape"
+		index = 0
+		texture_diffuse = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_5661296dca8c74fa_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_03__tex_5661296dca8c74fa_normal.dds"
+		texture_specular = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_5661296dca8c74fa_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_skirt_3Shape"
+		index = 0
+		texture_diffuse = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_a194012812921e5a_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_03__tex_a194012812921e5a_normal.dds"
+		texture_specular = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_a194012812921e5a_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_skirt_4Shape"
+		index = 0
+		texture_diffuse = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_a194012812921e5a_diffuse.dds"
+		texture_normal = "m_clothes_hd_eastern_han_armor_03__tex_a194012812921e5a_normal.dds"
+		texture_specular = "hd_rbw_m_clothes_hd_eastern_han_armor_03__tex_a194012812921e5a_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_xb_chest_1Shape"
+		index = 0
+		texture_diffuse = "tex_67f7a2b0fc7a734d_diffuse.dds"
+		texture_normal = "tex_67f7a2b0fc7a734d_normal.dds"
+		texture_specular = "tex_67f7a2b0fc7a734d_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_xb_chest_2Shape"
+		index = 0
+		texture_diffuse = "tex_b377a13d2b7e7d16_diffuse.dds"
+		texture_normal = "tex_b377a13d2b7e7d16_normal.dds"
+		texture_specular = "tex_b377a13d2b7e7d16_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_xb_shoulder_1Shape"
+		index = 0
+		texture_diffuse = "hd_rbw_tex_ad70c7211f6c167e_diffuse.dds"
+		texture_normal = "tex_ad70c7211f6c167e_normal.dds"
+		texture_specular = "hd_rbw_tex_ad70c7211f6c167e_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_xb_sleeves_1Shape"
+		index = 0
+		texture_diffuse = "hd_tex_4f58606bd59773ab_diffuse_7eac0791.dds"
+		texture_normal = "tex_4f58606bd59773ab_normal.dds"
+		texture_specular = "tex_4f58606bd59773ab_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" "SECOND_COLOR_MASK" }
+	}
+	meshsettings = {
+		name = "f_clothes_hd_liangdang_armor_01_xb_bracer_1Shape"
+		index = 0
+		texture_diffuse = "hd_rbw_tex_c5498e6e8f89f6cd_diffuse.dds"
+		texture_normal = "tex_c5498e6e8f89f6cd_normal.dds"
+		texture_specular = "hd_rbw_tex_c5498e6e8f89f6cd_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+entity = {
+	name = "f_clothes_hd_liangdang_armor_01_entity"
+	pdxmesh = "f_clothes_hd_liangdang_armor_01_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_dwarf" }
+	attribute = { name = "bs_body_pregnant_1" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_pregnant" }
+	attribute = { name = "bs_body_breast_size_max" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_bust_max" }
+	attribute = { name = "bs_body_breast_size_min" blend_shape = "f_clothes_hd_liangdang_armor_01_bs_bust_min" }
+	game_data = { portrait_entity_user_data = { portrait_accessory = {
+		pattern_mask = "gfx/models/portraits/m_clothes/hd_liangdang_armor_01/m_clothes_hd_liangdang_armor_01_pattern_masks.dds"
+		variation = "hd_ten_equipment_plain"
+	} } }
+}

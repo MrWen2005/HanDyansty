@@ -1,0 +1,402 @@
+# Common palace (putong) architecture: hall structure, columns, roof, ceiling, lattice doors and windows (alpha cards).
+pdxmesh = {
+	name = "hd_court_putong_shell_mesh"
+	file = "hd_court_putong_shell.mesh"
+
+	# Lattice doors/windows (shell_00-09): baked lattice over paper; normal blue channel = glow mask (lit paper).
+	# shell_10-13 stay alpha cards (transom friezes, pierced ceiling panels).
+	meshsettings = {
+		name = "hd_court_putong_shell_00"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_000_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_000_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_01"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_001_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_001_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_02"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_002_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_002_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_03"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_003_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_003_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_04"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_004_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_004_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_05"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_005_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_005_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_06"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_006_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_006_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_07"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_007_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_007_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_08"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_008_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_008_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_09"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_009_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_card_009_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_10"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_010_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_11"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_011_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_12"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_012_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_13"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_013_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+
+	# Opaque architecture (shell_35: bamboo blinds, gaps filled with glowing paper)
+	meshsettings = {
+		name = "hd_court_putong_shell_14"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm000_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_15"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_16"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_17"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_18"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_19"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_20"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_21"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm001_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_22"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm002_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_23"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm003_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_24"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm003_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_25"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm003_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_26"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm003_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_27"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm004_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_28"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm004_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_29"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm004_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_30"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm004_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_31"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm005_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_32"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm006_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_33"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm006_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_34"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm031_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_35"
+		index = 0
+		texture_diffuse = "hd_court_putong_blinds_lit_diffuse.dds"
+		texture_normal = "hd_court_putong_blinds_lit_glow_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_36"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm050_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_37"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm042_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_38"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm043_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_39"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm050_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_40"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm051_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_41"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm052_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_shell_42"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm053_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_putong_shell_entity"
+	pdxmesh = "hd_court_putong_shell_mesh"
+}

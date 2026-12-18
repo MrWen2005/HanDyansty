@@ -1,0 +1,95 @@
+﻿# 汉晋兵器道具组：仅供 animations.modifierpack 按条目名引用（usage = none，不参与常规肖像随机）。
+# 结构仿照原版 00_animation_props.txt 的 tgp_chinese_sword_01 / tgp_chinese_polearm_01_right，以及本 mod 的 00_hd_shield_props.txt。
+# range = { 0 1 } 在模板内按 07_genes 中 hd_han_sword_* / hd_han_polearm_* 的权重抽取一个变体。
+# 低档：汉刀 / 戟；中高档与骑士：大刀 / 羽林槊。
+hd_weapon_props = {
+	usage = none
+
+	hd_han_sword_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_sword_low
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_sword_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_sword_high
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_polearm_low = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_polearm_low
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_polearm_high = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_right
+				template = hd_han_polearm_high
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_sword_low_left = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_sword_low_left
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_sword_high_left = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_sword_high_left
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_polearm_low_left = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_polearm_low_left
+				range = { 0 1 }
+			}
+		}
+	}
+
+	hd_han_polearm_high_left = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = props_left
+				template = hd_han_polearm_high_left
+				range = { 0 1 }
+			}
+		}
+	}
+}

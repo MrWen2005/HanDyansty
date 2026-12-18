@@ -1,0 +1,38 @@
+# 汉灵帝「尚方斩马剑」（TW3K 2h_lb_zhanmajian_02.rigid_model_v2 LOD0，2548 三角形）：立绘持握 / 宫廷兵器架；tw3k_weapons_select_20261128/work/scripts 生成
+pdxmesh = {
+	name = "hd_shangfang_zhanmajian_portrait_mesh"
+	file = "hd_shangfang_zhanmajian_portrait.mesh"
+	meshsettings = {
+		name = "hd_shangfang_zhanmajian_portrait_mainShape"
+		index = 0
+		texture_diffuse = "hd_shangfang_zhanmajian_main_diffuse.dds"
+		texture_normal = "hd_shangfang_zhanmajian_main_normal.dds"
+		texture_specular = "hd_shangfang_zhanmajian_main_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_shangfang_zhanmajian_portrait_entity"
+	pdxmesh = "hd_shangfang_zhanmajian_portrait_mesh"
+}
+
+pdxmesh = {
+	name = "hd_shangfang_zhanmajian_court_mesh"
+	file = "hd_shangfang_zhanmajian_court.mesh"
+	meshsettings = {
+		name = "hd_shangfang_zhanmajian_court_mainShape"
+		index = 0
+		texture_diffuse = "hd_shangfang_zhanmajian_main_diffuse.dds"
+		texture_normal = "hd_shangfang_zhanmajian_main_normal.dds"
+		texture_specular = "hd_shangfang_zhanmajian_main_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_shangfang_zhanmajian_court_entity"
+	pdxmesh = "hd_shangfang_zhanmajian_court_mesh"
+}

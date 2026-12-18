@@ -1,8 +1,8 @@
-# Install the 方相氏 mask into HanJIn_Clothes (art, accessories, editor entry, flag rule) and the headgear gene /
-# localization into HanDyansty + HanJin. Idempotent: skips any insertion that is already present.
+# 将方相氏面具、基因、理发店选项及中文名称安装到主模组，跳过已有条目。
 # Usage: python -P install.py <mods_root> <scratch_work_dir>
 import sys, os, shutil, re
 ROOT, WORK = sys.argv[1], sys.argv[2]
+C = os.path.join(ROOT, "HanDyansty")
 NAME_M = "m_headgear_hd_huaxia_fangxiang_mask"
 NAME_F = "f_headgear_hd_huaxia_fangxiang_mask"
 TPL = "hd_huaxia_fangxiang_mask"
@@ -37,7 +37,7 @@ def insert_after_bytes(p, pattern, text):
     return True
 
 # ------------------------------------------------------------------ art
-dst = os.path.join(ROOT, "HanJIn_Clothes/gfx/models/portraits/m_headgear/hd_huaxia/fangxiang_mask")
+dst = os.path.join(C, "gfx/models/portraits/m_headgear/hd_huaxia/fangxiang_mask")
 os.makedirs(dst, exist_ok=True)
 for sub, files in (("out_male", [NAME_M + ".mesh", NAME_M + "_bs_fat.mesh"]), ("out_female", [NAME_F + ".mesh", NAME_F + "_bs_fat.mesh"]),
                    ("texout", [NAME_M + "_diffuse.dds", NAME_M + "_normal.dds", NAME_M + "_properties.dds"])):
@@ -75,8 +75,8 @@ asset = ("# Fangxiangshi nuo mask (2026-11-25): purchased 3d66 #22201659, reshap
 open(os.path.join(dst, NAME_M + ".asset"), "w", encoding="utf-8", newline="\n").write(asset)
 log.append("asset written")
 
-# ------------------------------------------------------------------ accessories (HanJIn_Clothes)
-p = os.path.join(ROOT, "HanJIn_Clothes/gfx/portraits/accessories/hd_huaxia_headgear.txt")
+# ------------------------------------------------------------------ accessories (HanDyansty)
+p = os.path.join(C, "gfx/portraits/accessories/hd_huaxia_headgear.txt")
 t, bom, crlf = read(p)
 if NAME_M not in t:
     acc = "\n# 2026-11-25 方相氏面具：头饰槽，hat 压发、no_beard 去须（面具盖住下巴）\n"
@@ -87,24 +87,24 @@ if NAME_M not in t:
     t = t.rstrip("\n") + "\n" + acc
     write(p, t, bom, crlf); log.append("accessories appended")
 
-# ------------------------------------------------------------------ gene template (HanDyansty + HanJin)
+# ------------------------------------------------------------------ gene template (HanDyansty)
 GENE = (f"\n\t\t\t# 2026-11-25 方相氏面具（男女各一网格）\n\t\t\t{TPL} = {{\n\t\t\t\tindex = 294\n"
         f"\t\t\t\tmale = {{ 1 = {NAME_M} }}\n\t\t\t\tfemale = {{ 1 = {NAME_F} }}\n"
         "\t\t\t\tboy = male\n\t\t\t\tgirl = female\n\t\t\t}\n")
-for mod in ("HanDyansty", "HanJin"):
-    p = os.path.join(ROOT, mod, "common/genes/06_genes_special_accessories_headgear.txt")
-    t, bom, crlf = read(p)
-    if TPL + " = {" in t:
-        log.append(mod + " gene already present"); continue
+p = os.path.join(C, "common/genes/06_genes_special_accessories_headgear.txt")
+t, bom, crlf = read(p)
+if TPL + " = {" in t:
+    log.append("HanDyansty gene already present")
+else:
     if re.search(r"index = 294\b", t):
-        raise SystemExit(mod + ": index 294 already used")
+        raise SystemExit("HanDyansty: index 294 already used")
     # byte-level insertion: HanDyansty's gene file has mixed LF / CRLF lines that must stay untouched
     if not insert_after_bytes(p, rb"\t\t\thd_huaxia_zibu_guan_red = \{.*?\n\t\t\t\}\r?\n", GENE):
-        raise SystemExit(mod + ": anchor hd_huaxia_zibu_guan_red not found")
-    log.append(mod + " gene inserted")
+        raise SystemExit("HanDyansty: anchor hd_huaxia_zibu_guan_red not found")
+    log.append("HanDyansty gene inserted")
 
-# ------------------------------------------------------------------ editor entry (HanJIn_Clothes dm_custom_headgear)
-p = os.path.join(ROOT, "HanJIn_Clothes/gfx/portraits/portrait_modifiers/dm_custom_headgear.txt")
+# ------------------------------------------------------------------ editor entry (HanDyansty 00_hd_barbershop)
+p = os.path.join(C, "gfx/portraits/portrait_modifiers/00_hd_barbershop.txt")
 t, bom, crlf = read(p)
 if TPL not in t:
     m = re.search(r"\tadd_accessory_modifiers = \{\n\t\tgene = headgear\n\t\ttemplate = hd_huaxia_zibu_guan_red\n\t\}\n", t)
@@ -114,8 +114,8 @@ if TPL not in t:
     t = t[:m.end()] + ins + t[m.end():]
     write(p, t, bom, crlf); log.append("editor entry inserted")
 
-# ------------------------------------------------------------------ flag rule (new file in HanJIn_Clothes)
-p = os.path.join(ROOT, "HanJIn_Clothes/gfx/portraits/portrait_modifiers/07_zz_hd_fangxiangshi_mask.txt")
+# ------------------------------------------------------------------ flag rule (new file in HanDyansty)
+p = os.path.join(C, "gfx/portraits/portrait_modifiers/07_zz_hd_fangxiangshi_mask.txt")
 rule = f"""# 2026-11-25 方相氏面具：带角色旗标 {FLAG} 的角色（男女皆可）在肖像中戴方相氏面具。
 # 旗标由今后的事件/决议授予（add_character_flag = {FLAG}），本文件只负责外观。
 # 与孝帽一样受 portrait_wear_no_headgear_trigger 约束（16 岁以下、囚犯、no_hat、裸体等不戴）。
@@ -141,8 +141,8 @@ hd_fangxiangshi_mask_headgear = {{
 if not os.path.exists(p):
     open(p, "w", encoding="utf-8-sig", newline="\n").write(rule); log.append("flag rule written")
 
-# ------------------------------------------------------------------ grant / remove effects (both mods); also silences "flag never set"
-EFF = f"""# 2026-11-25 方相氏面具：授予 / 移除方相氏身份旗标。肖像规则在 HanJIn_Clothes 的
+# ------------------------------------------------------------------ grant / remove effects; also silences "flag never set"
+EFF = f"""# 2026-11-25 方相氏面具：授予 / 移除方相氏身份旗标。肖像规则在 HanDyansty 的
 # gfx/portraits/portrait_modifiers/07_zz_hd_fangxiangshi_mask.txt，带此旗标的角色在肖像中戴方相氏面具。
 # 供以后的大傩事件 / 决议调用（character scope）；有了这里的 add_character_flag，error.log 不再报旗标从未设置。
 hd_grant_fangxiangshi_effect = {{
@@ -153,21 +153,16 @@ hd_remove_fangxiangshi_effect = {{
 	remove_character_flag = {FLAG}
 }}
 """
-for mod in ("HanDyansty", "HanJin"):
-    p = os.path.join(ROOT, mod, "common/scripted_effects/zz_hd_fangxiangshi_effects.txt")
-    if not os.path.exists(p):
-        open(p, "w", encoding="utf-8-sig", newline="\n").write(EFF); log.append(mod + " effects written")
+p = os.path.join(C, "common/scripted_effects/zz_hd_fangxiangshi_effects.txt")
+if not os.path.exists(p):
+    open(p, "w", encoding="utf-8-sig", newline="\n").write(EFF); log.append("HanDyansty effects written")
 
-# ------------------------------------------------------------------ localization (editor names), both mods, 4 languages
-LOC = {"simp_chinese": "方相氏面具", "english": "Fangxiangshi Exorcist Mask", "japanese": "方相氏の仮面", "korean": "방상시 탈"}
-for mod in ("HanDyansty", "HanJin"):
-    for lang, text in LOC.items():
-        p = os.path.join(ROOT, mod, "localization", lang, f"hd_huaxia_headgear_l_{lang}.yml")
-        t, bom, crlf = read(p)
-        if NAME_M in t:
-            continue
-        add = "".join(f' PORTRAIT_MODIFIER_chinese_headgear_{n}: "{text}"\n' for n in (NAME_M, NAME_F))
-        t = t.rstrip("\n") + "\n" + add
-        write(p, t, bom, crlf); log.append(f"loc {mod} {lang}")
+# ------------------------------------------------------------------ 中文理发店名称
+p = os.path.join(C, "localization/simp_chinese/hd_huaxia_headgear_l_simp_chinese.yml")
+t, bom, crlf = read(p)
+if NAME_M not in t:
+    add = "".join(f' PORTRAIT_MODIFIER_hd_barber_headwear_{n}: "方相氏面具"\n' for n in (NAME_M, NAME_F))
+    t = t.rstrip("\n") + "\n" + add
+    write(p, t, bom, crlf); log.append("loc HanDyansty simp_chinese")
 print("\n".join(log))
 print("INSTALL_DONE")

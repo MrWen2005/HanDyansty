@@ -1,0 +1,132 @@
+﻿# 全战三国（TW3K 原版）七将演义专属盔甲：装备对应宝物、且处于原版会穿军装的场合时换装
+# （portrait_modifiers/04_zz_hd_tw3k_hero_armor.txt）。模型在 gfx/models/portraits/m_clothes/hd_tw3k_<武将>/
+
+# 吕布「兽面吞头连环铠」
+m_clothes_hd_tw3k_lu_bu = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_lu_bu_entity }
+}
+m_legwear_hd_tw3k_lu_bu = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_lu_bu_entity }
+}
+m_headgear_hd_tw3k_lu_bu = {
+	set_tags = "crown,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_lu_bu_entity }
+}
+
+# 关羽「鹦哥绿锦战袍」
+m_clothes_hd_tw3k_guan_yu = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_guan_yu_entity }
+}
+m_legwear_hd_tw3k_guan_yu = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_guan_yu_entity }
+}
+m_headgear_hd_tw3k_guan_yu = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_guan_yu_entity }
+}
+
+# 张飞「乌油铠」
+m_clothes_hd_tw3k_zhang_fei = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_zhang_fei_entity }
+}
+m_legwear_hd_tw3k_zhang_fei = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_zhang_fei_entity }
+}
+
+# 孙坚「烂银铠」
+m_clothes_hd_tw3k_sun_jian = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_sun_jian_entity }
+}
+m_legwear_hd_tw3k_sun_jian = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_sun_jian_entity }
+}
+m_headgear_hd_tw3k_sun_jian = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_sun_jian_entity }
+}
+
+# 夏侯惇「玄铁铠」
+m_clothes_hd_tw3k_xiahou_dun = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_xiahou_dun_entity }
+}
+m_legwear_hd_tw3k_xiahou_dun = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_xiahou_dun_entity }
+}
+m_headgear_hd_tw3k_xiahou_dun = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_xiahou_dun_entity }
+}
+
+# 马超「狮盔银甲」
+m_clothes_hd_tw3k_ma_chao = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_ma_chao_entity }
+}
+m_legwear_hd_tw3k_ma_chao = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_ma_chao_entity }
+}
+m_headgear_hd_tw3k_ma_chao = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_ma_chao_entity }
+}
+
+# 赵云「白袍银铠」
+m_clothes_hd_tw3k_zhao_yun = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_zhao_yun_entity }
+}
+m_legwear_hd_tw3k_zhao_yun = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_zhao_yun_entity }
+}
+m_headgear_hd_tw3k_zhao_yun = {
+	set_tags = "crown,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_zhao_yun_entity }
+}
+
+# 张辽「昭虎铠」
+m_clothes_hd_tw3k_zhang_liao = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_zhang_liao_entity }
+}
+m_legwear_hd_tw3k_zhang_liao = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_zhang_liao_entity }
+}
+m_headgear_hd_tw3k_zhang_liao = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_zhang_liao_entity }
+}
+
+# 周瑜「江表铠」
+m_clothes_hd_tw3k_zhou_yu = {
+	set_tags = "shrink_arms,shrink_chest,shrink_belly,short_skirt"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_clothes_hd_tw3k_zhou_yu_entity }
+}
+m_legwear_hd_tw3k_zhou_yu = {
+	set_tags = "shrink_legs,shrink_feet"
+	entity = { required_tags = "" shared_pose_entity = torso entity = m_legwear_hd_tw3k_zhou_yu_entity }
+}
+m_headgear_hd_tw3k_zhou_yu = {
+	set_tags = "no_hair,helmet,snug_headgear"
+	entity = { required_tags = "hood_on" shared_pose_entity = head }
+	entity = { required_tags = "" shared_pose_entity = head entity = m_headgear_hd_tw3k_zhou_yu_entity }
+}

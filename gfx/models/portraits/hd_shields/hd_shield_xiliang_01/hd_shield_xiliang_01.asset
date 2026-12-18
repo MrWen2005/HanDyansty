@@ -1,0 +1,25 @@
+# 持刀步兵(西凉)盾·葫芦铆钉皮盾 — TW3K 原版 shield_02_upgrade（set_shield_chinese_gourd_1_elite）
+pdxmesh = {
+	name = "hd_shield_xiliang_01_mesh"
+	file = "hd_shield_xiliang_01.mesh"
+
+	meshsettings = {
+		name = "hd_shield_xiliang_01Shape"
+		index = 0
+		texture_diffuse = "hd_shield_xiliang_01_diffuse.dds"
+		texture_normal = "hd_shield_xiliang_01_normal.dds"
+		texture_specular = "hd_shield_xiliang_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "hd_shield_xiliang_01_entity"
+	pdxmesh = "hd_shield_xiliang_01_mesh"
+}
+
+entity = {
+	name = "hd_shield_xiliang_01_right_entity"
+	pdxmesh = "hd_shield_xiliang_01_mesh"
+}

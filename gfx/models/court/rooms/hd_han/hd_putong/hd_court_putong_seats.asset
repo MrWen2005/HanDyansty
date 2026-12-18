@@ -1,0 +1,47 @@
+# Common palace (putong) floor seats and mats of the officials.
+pdxmesh = {
+	name = "hd_court_putong_seats_mesh"
+	file = "hd_court_putong_seats.mesh"
+
+	meshsettings = {
+		name = "hd_court_putong_seats_00"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_014_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_seats_01"
+		index = 0
+		texture_diffuse = "hd_court_putong_card_015_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_seats_02"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm007_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+	meshsettings = {
+		name = "hd_court_putong_seats_03"
+		index = 0
+		texture_diffuse = "hd_court_putong_hdm050_diffuse.dds"
+		texture_normal = "hd_court_putong_flat_normal.dds"
+		texture_specular = "hd_court_putong_props_wood.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_court_putong_seats_entity"
+	pdxmesh = "hd_court_putong_seats_mesh"
+}

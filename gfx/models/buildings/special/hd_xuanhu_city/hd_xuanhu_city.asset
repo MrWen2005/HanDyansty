@@ -1,0 +1,26 @@
+﻿# 悬瓠城（2026-11-28 新做）：汝南军事重镇，单级完整模型（LOD0）：五边形主城、墙顶敌楼 22 座、东营/南营/西营、帅府、马厩、仓廪、校场与点将台望楼；城墙城门同用 chinese_walls_04 套件等比缩放；汝水瓠柄河湾、湖塘、路与校场夯土画在地表底面贴花（decal_local）里，桥是几何；不含实心地面网格。
+# Shape 与材质绑定由 41_validate_roundtrip.py 按导出回读清单逐一生成；三张图集 diffuse 改指 hd_han_textures 汉代配色（同江陵等城）。
+pdxmesh = {
+	name = "hd_building_special_xuanhu_city_mesh"
+	file = "hd_xuanhu_city.mesh"
+	cull_distance = 300.0
+
+	meshsettings = { name = "hd_xuanhu_barracks_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "barracks_chinese_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_barracks_01_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "barracks_chinese_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_bridge_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_1_a_diffuse.dds" texture_normal = "building_asia_atlas_1_a_normal.dds" texture_specular = "building_asia_atlas_1_a_properties.dds" texture = { file = "hd_tgp_chinese_bridge_01_unique_b3667a64.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_camp_atlas_00_LOD0Shape" index = 0 texture_diffuse = "ep2_activity_western_atlas_diffuse.dds" texture_normal = "building_western_atlas_normal.dds" texture_specular = "building_western_atlas_properties.dds" texture = { file = "building_western_hunt_01_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_camp_hide_00_LOD0Shape" index = 0 texture_diffuse = "event_hunting_hide_diffuse.dds" texture_normal = "event_hunting_hide_normal.dds" texture_specular = "event_hunting_hide_properties.dds" shader = "snap_to_terrain_alpha_to_coverage" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_castle_01_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_castle_01_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_castle_01_01_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_castle_01_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_gate_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "chinese_walls_04_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_ground_decal_00_LOD0Shape" index = 0 texture_diffuse = "hd_xuanhu_ground_decal_diffuse.dds" texture_normal = "hd_xuanhu_ground_decal_normal.dds" texture_specular = "hd_xuanhu_ground_decal_properties.dds" shader = "decal_local" shader_file = "gfx/FX/pdxmesh_decal.shader" subpass = "LocalDecals" }
+	meshsettings = { name = "hd_xuanhu_outpost_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_east_asian_atlas_diffuse.dds" texture_normal = "east_asian_atlas_normal.dds" texture_specular = "east_asian_atlas_properties.dds" texture = { file = "outpost_chinese_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_vanilla_city01_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" texture = { file = "tgp_building_chinese_city_01_a_unique.dds" index = 5 } shader = "snap_to_terrain_atlas" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_vanilla_city02_00_LOD0Shape" index = 0 texture_diffuse = "hd_han_building_asia_atlas_2_a_diffuse.dds" texture_normal = "building_asia_atlas_2_a_normal.dds" texture_specular = "building_asia_atlas_2_a_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+	meshsettings = { name = "hd_xuanhu_yamen_00_LOD0Shape" index = 0 texture_diffuse = "hd_imperial_palace_placeholder_diffuse.dds" texture_normal = "hd_imperial_palace_placeholder_normal.dds" texture_specular = "hd_imperial_palace_placeholder_properties.dds" shader = "snap_to_terrain" shader_file = "gfx/FX/pdxmesh.shader" }
+}
+
+entity = {
+	name = "hd_building_special_xuanhu_city_entity"
+	pdxmesh = "hd_building_special_xuanhu_city_mesh"
+}

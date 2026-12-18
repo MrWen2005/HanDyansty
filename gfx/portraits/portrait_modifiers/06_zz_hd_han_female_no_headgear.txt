@@ -1,0 +1,32 @@
+﻿# 汉文化（heritage_chinese）女性日常不戴凤冠及任何冠冕，只显示发型。
+# priority 3：压过原版/自定义头饰（1—2），让位于盔甲（4）及更高的阵营/张角特例。
+# 战时盔甲与特殊服装（囚犯、婚礼、事件强制服饰等）整套让位，保持原样。
+hd_han_female_no_headgear = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 3
+
+	# 事件强制服饰时只让位，不写入任何基因。
+	hd_han_female_preserve_event_headgear = {
+		dna_modifiers = { }
+		outfit_tags = { bishop_outfit monk_outfit priest_outfit religious_zoroastrian_high_clothes rank_headgear beggar_rags hajj_clothes mena_stealth jester_outfit mena_stealth_hood spectacles_outfit spouse_outfit western_stealth western_stealth_hood imaginary_friend_adult imaginary_friend_child nightgown no_clothes no_headgear }
+		weight = { base = 0 }
+	}
+
+	hd_han_female_bare_headed = {
+		dna_modifiers = {
+			accessory = { mode = add gene = headgear template = no_headgear range = { 0 1 } }
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 100
+				exists = this
+				is_female = yes
+				hd_early_era_chinese_trigger = yes
+				hd_early_era_special_outfit_trigger = no
+				hd_early_era_wear_armor_trigger = no
+			}
+		}
+	}
+}

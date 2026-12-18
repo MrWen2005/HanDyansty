@@ -1,0 +1,129 @@
+# 全战三国演义武将专属盔甲（TW3K 原版 zhao_yun_01.rigid_model_v2，LOD0 未减面）；由 tw3k_heroes_yanyi_20261126/scripts/make_assets.py 按回读结果生成
+pdxmesh = {
+	name = "m_clothes_hd_tw3k_zhao_yun_mesh"
+	file = "m_clothes_hd_tw3k_zhao_yun.mesh"
+	blend_shape = { id = "m_clothes_hd_tw3k_zhao_yun_bs_fat" type = "m_clothes_hd_tw3k_zhao_yun_bs_fat.mesh" }
+	blend_shape = { id = "m_clothes_hd_tw3k_zhao_yun_bs_gaunt" type = "m_clothes_hd_tw3k_zhao_yun_bs_gaunt.mesh" }
+	blend_shape = { id = "m_clothes_hd_tw3k_zhao_yun_bs_musc" type = "m_clothes_hd_tw3k_zhao_yun_bs_musc.mesh" }
+	blend_shape = { id = "m_clothes_hd_tw3k_zhao_yun_bs_old" type = "m_clothes_hd_tw3k_zhao_yun_bs_old.mesh" }
+	blend_shape = { id = "m_clothes_hd_tw3k_zhao_yun_bs_dwarf" type = "m_clothes_hd_tw3k_zhao_yun_bs_dwarf.mesh" }
+	meshsettings = {
+		name = "m_clothes_hd_tw3k_zhao_yun_bodyShape"
+		index = 0
+		texture_diffuse = "hd_tw3k_zhao_yun_diffuse.dds"
+		texture_normal = "hd_tw3k_zhao_yun_normal.dds"
+		texture_specular = "hd_tw3k_zhao_yun_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+
+entity = {
+	name = "m_clothes_hd_tw3k_zhao_yun_entity"
+	pdxmesh = "m_clothes_hd_tw3k_zhao_yun_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "m_clothes_hd_tw3k_zhao_yun_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "m_clothes_hd_tw3k_zhao_yun_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "m_clothes_hd_tw3k_zhao_yun_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "m_clothes_hd_tw3k_zhao_yun_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "m_clothes_hd_tw3k_zhao_yun_bs_dwarf" }
+}
+
+pdxmesh = {
+	name = "m_legwear_hd_tw3k_zhao_yun_mesh"
+	file = "m_legwear_hd_tw3k_zhao_yun.mesh"
+	blend_shape = { id = "m_legwear_hd_tw3k_zhao_yun_bs_fat" type = "m_legwear_hd_tw3k_zhao_yun_bs_fat.mesh" }
+	blend_shape = { id = "m_legwear_hd_tw3k_zhao_yun_bs_gaunt" type = "m_legwear_hd_tw3k_zhao_yun_bs_gaunt.mesh" }
+	blend_shape = { id = "m_legwear_hd_tw3k_zhao_yun_bs_musc" type = "m_legwear_hd_tw3k_zhao_yun_bs_musc.mesh" }
+	blend_shape = { id = "m_legwear_hd_tw3k_zhao_yun_bs_old" type = "m_legwear_hd_tw3k_zhao_yun_bs_old.mesh" }
+	blend_shape = { id = "m_legwear_hd_tw3k_zhao_yun_bs_dwarf" type = "m_legwear_hd_tw3k_zhao_yun_bs_dwarf.mesh" }
+	meshsettings = {
+		name = "m_legwear_hd_tw3k_zhao_yun_bodyShape"
+		index = 0
+		texture_diffuse = "hd_tw3k_zhao_yun_diffuse.dds"
+		texture_normal = "hd_tw3k_zhao_yun_normal.dds"
+		texture_specular = "hd_tw3k_zhao_yun_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+
+entity = {
+	name = "m_legwear_hd_tw3k_zhao_yun_entity"
+	pdxmesh = "m_legwear_hd_tw3k_zhao_yun_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "m_legwear_hd_tw3k_zhao_yun_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "m_legwear_hd_tw3k_zhao_yun_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "m_legwear_hd_tw3k_zhao_yun_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "m_legwear_hd_tw3k_zhao_yun_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "m_legwear_hd_tw3k_zhao_yun_bs_dwarf" }
+}
+
+pdxmesh = {
+	name = "m_headgear_hd_tw3k_zhao_yun_mesh"
+	file = "m_headgear_hd_tw3k_zhao_yun.mesh"
+	blend_shape = { id = "m_headgear_hd_tw3k_zhao_yun_bs_fat" type = "m_headgear_hd_tw3k_zhao_yun_bs_fat.mesh" }
+	meshsettings = {
+		name = "m_headgear_hd_tw3k_zhao_yun_bodyShape"
+		index = 0
+		texture_diffuse = "hd_tw3k_zhao_yun_diffuse.dds"
+		texture_normal = "hd_tw3k_zhao_yun_normal.dds"
+		texture_specular = "hd_tw3k_zhao_yun_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+
+entity = {
+	name = "m_headgear_hd_tw3k_zhao_yun_entity"
+	pdxmesh = "m_headgear_hd_tw3k_zhao_yun_mesh"
+	attribute = { name = "bs_fat_1" blend_shape = "m_headgear_hd_tw3k_zhao_yun_bs_fat" }
+}
+
+# 宝物窗口 / 衣甲架静态整套（上装+下装+头饰，去骨骼，身体坐标）
+pdxmesh = {
+	name = "hd_tw3k_zhao_yun_armor_artifact_mesh"
+	file = "hd_tw3k_zhao_yun_armor_artifact.mesh"
+	meshsettings = {
+		name = "m_clothes_hd_tw3k_zhao_yun_bodyShape"
+		index = 0
+		texture_diffuse = "hd_tw3k_zhao_yun_diffuse.dds"
+		texture_normal = "hd_tw3k_zhao_yun_normal.dds"
+		texture_specular = "hd_tw3k_zhao_yun_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_legwear_hd_tw3k_zhao_yun_bodyShape"
+		index = 0
+		texture_diffuse = "hd_tw3k_zhao_yun_diffuse.dds"
+		texture_normal = "hd_tw3k_zhao_yun_normal.dds"
+		texture_specular = "hd_tw3k_zhao_yun_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_headgear_hd_tw3k_zhao_yun_bodyShape"
+		index = 0
+		texture_diffuse = "hd_tw3k_zhao_yun_diffuse.dds"
+		texture_normal = "hd_tw3k_zhao_yun_normal.dds"
+		texture_specular = "hd_tw3k_zhao_yun_properties.dds"
+		shader = "portrait_artifact_alpha_to_coverage"
+		shader_file = "gfx/FX/court_scene.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+
+entity = {
+	name = "hd_tw3k_zhao_yun_armor_artifact_entity"
+	pdxmesh = "hd_tw3k_zhao_yun_armor_artifact_mesh"
+}

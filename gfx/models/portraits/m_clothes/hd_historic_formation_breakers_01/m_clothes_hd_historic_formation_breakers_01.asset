@@ -1,0 +1,110 @@
+pdxmesh = {
+	name = "m_clothes_hd_historic_formation_breakers_01_mesh"
+	file = "m_clothes_hd_historic_formation_breakers_01.mesh"
+	blend_shape = { id = "m_clothes_hd_historic_formation_breakers_01_bs_fat" type = "m_clothes_hd_historic_formation_breakers_01_bs_fat.mesh" }
+	blend_shape = { id = "m_clothes_hd_historic_formation_breakers_01_bs_gaunt" type = "m_clothes_hd_historic_formation_breakers_01_bs_gaunt.mesh" }
+	blend_shape = { id = "m_clothes_hd_historic_formation_breakers_01_bs_musc" type = "m_clothes_hd_historic_formation_breakers_01_bs_musc.mesh" }
+	blend_shape = { id = "m_clothes_hd_historic_formation_breakers_01_bs_old" type = "m_clothes_hd_historic_formation_breakers_01_bs_old.mesh" }
+	blend_shape = { id = "m_clothes_hd_historic_formation_breakers_01_bs_dwarf" type = "m_clothes_hd_historic_formation_breakers_01_bs_dwarf.mesh" }
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_shoulderShape"
+		index = 0
+		texture_diffuse = "tex_4a35b2b84d1a000b_diffuse.dds"
+		texture_normal = "tex_4a35b2b84d1a000b_normal.dds"
+		texture_specular = "tex_4a35b2b84d1a000b_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_collar_armorShape"
+		index = 0
+		texture_diffuse = "tex_3b942f89126feb1a_diffuse.dds"
+		texture_normal = "tex_3b942f89126feb1a_normal.dds"
+		texture_specular = "tex_3b942f89126feb1a_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_chestShape"
+		index = 0
+		texture_diffuse = "tex_884b64bbdb22378d_diffuse.dds"
+		texture_normal = "tex_884b64bbdb22378d_normal.dds"
+		texture_specular = "tex_884b64bbdb22378d_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_collarShape"
+		index = 0
+		texture_diffuse = "tex_550a21e2524b7e5f_diffuse.dds"
+		texture_normal = "tex_550a21e2524b7e5f_normal.dds"
+		texture_specular = "tex_550a21e2524b7e5f_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_sleevesShape"
+		index = 0
+		texture_diffuse = "tex_14c27511639d2434_diffuse.dds"
+		texture_normal = "tex_14c27511639d2434_normal.dds"
+		texture_specular = "tex_14c27511639d2434_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_bracerShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_historic_formation_breakers_01__tex_d8bc2d09efe62c3a_diffuse.dds"
+		texture_normal = "m_clothes_hd_historic_formation_breakers_01__tex_d8bc2d09efe62c3a_normal.dds"
+		texture_specular = "m_clothes_hd_historic_formation_breakers_01__tex_d8bc2d09efe62c3a_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_hemShape"
+		index = 0
+		texture_diffuse = "m_clothes_hd_historic_formation_breakers_01__tex_f635724bae627194_diffuse.dds"
+		texture_normal = "m_clothes_hd_historic_formation_breakers_01__tex_f635724bae627194_normal.dds"
+		texture_specular = "m_clothes_hd_historic_formation_breakers_01__tex_f635724bae627194_properties.dds"
+		shader = "portrait_attachment_pattern"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+	meshsettings = {
+		name = "m_clothes_hd_historic_formation_breakers_01_skirtShape"
+		index = 0
+		texture_diffuse = "tex_3e34ce953c93adea_diffuse.dds"
+		texture_normal = "tex_3e34ce953c93adea_normal.dds"
+		texture_specular = "tex_3e34ce953c93adea_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+		rasterizerstate = "rasterizer_no_culling"
+		additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+	}
+}
+entity = {
+	name = "m_clothes_hd_historic_formation_breakers_01_entity"
+	pdxmesh = "m_clothes_hd_historic_formation_breakers_01_mesh"
+	attribute = { name = "bs_body_fat_1" blend_shape = "m_clothes_hd_historic_formation_breakers_01_bs_fat" }
+	attribute = { name = "bs_body_gaunt_1" blend_shape = "m_clothes_hd_historic_formation_breakers_01_bs_gaunt" }
+	attribute = { name = "bs_body_muscular_1" blend_shape = "m_clothes_hd_historic_formation_breakers_01_bs_musc" }
+	attribute = { name = "bs_body_old_1" blend_shape = "m_clothes_hd_historic_formation_breakers_01_bs_old" }
+	attribute = { name = "bs_body_dwarf_1" blend_shape = "m_clothes_hd_historic_formation_breakers_01_bs_dwarf" }
+	game_data = { portrait_entity_user_data = { portrait_accessory = {
+		pattern_mask = "gfx/models/portraits/m_clothes/hd_historic_formation_breakers_01/m_clothes_hd_historic_formation_breakers_01_pattern_masks.dds"
+		variation = "hd_armor_lining_dye_01"
+	} } }
+}
