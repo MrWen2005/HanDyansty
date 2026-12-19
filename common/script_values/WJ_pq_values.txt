@@ -1,10 +1,11 @@
-﻿# Distinct personnel, counted only on the character owning a regular personal regiment.
+﻿# Count personal and title regiments separately, using actual strength.
 WJ_pq_army = {
  value = 0
  every_maa_regiment = {
-  limit = { is_personal_maa_regiment = yes is_regular_maa_regiment = yes }
+  limit = { is_title_maa_regiment = no is_personal_maa_regiment = yes is_regular_maa_regiment = yes }
   add = maa_current_troops_count
  }
+ every_held_title = { every_owned_title_maa_regiment = { add = maa_current_troops_count } }
 }
 # The bar and its breakdown use the same two weighted contributions.
 WJ_pq_power_points = {
@@ -61,37 +62,56 @@ WJ_pq_bar = { value = var:wj_ty_pq_rate divide = 100 }
 WJ_pq_days = { value = var:wj_pq_until subtract = current_date min = 0 }
 WJ_pq_will = {
  value = 0
- if = { limit = { exists = scope:wj_pq_inviter_ui }
-  scope:wj_pq_inviter_ui.var:wj_pq_view ?= { save_temporary_scope_as = wj_pq }
+ if = { limit = { exists = scope:wj_pq_inviter_ui scope:wj_pq_inviter_ui = { has_variable = wj_pq_offer_lead } }
+  scope:wj_pq_inviter_ui = {
+   save_temporary_scope_as = wj_pq_plan
+   save_temporary_scope_as = wj_pq_author
+   var:wj_pq_offer_to ?= { save_temporary_scope_as = wj_pq_principal }
+  }
  }
- if = { limit = { exists = scope:wj_pq }
+ else = {
+  if = { limit = { exists = scope:wj_pq_inviter_ui }
+   scope:wj_pq_inviter_ui.var:wj_pq_view ?= { save_temporary_scope_as = wj_pq_plan }
+  }
+  else = { scope:wj_pq ?= { save_temporary_scope_as = wj_pq_plan } }
+  scope:wj_pq_plan ?= {
+   var:wj_ty_pq_author ?= { save_temporary_scope_as = wj_pq_author }
+   var:wj_ty_proposer ?= { save_temporary_scope_as = wj_pq_principal }
+  }
+ }
+ if = { limit = { exists = scope:wj_pq_author exists = scope:wj_pq_principal }
+  if = { limit = { exists = scope:wj_pq_inviter_ui exists = scope:wj_pq_inviter_ui.var:wj_pq_offer_to this = scope:wj_pq_inviter_ui.var:wj_pq_offer_to }
+   if = { limit = { scope:wj_pq_inviter_ui = { has_variable = wj_pq_chip_gold } } add = { value = 20 desc = WJ_pq_offer_gold } }
+   if = { limit = { scope:wj_pq_inviter_ui = { has_variable = wj_pq_chip_prestige } } add = { value = 20 desc = WJ_pq_offer_prestige } }
+   if = { limit = { scope:wj_pq_inviter_ui = { has_variable = wj_pq_chip_influence } } add = { value = 25 desc = WJ_pq_offer_influence } }
+   if = { limit = { scope:wj_pq_inviter_ui = { has_variable = wj_pq_chip_hook } } add = { value = 100 desc = WJ_pq_offer_hook } }
+  }
   add = { value = -10 desc = WJ_pq_will_base }
-  if = { limit = { this = scope:wj_pq.var:wj_ty_proposer } add = { value = 20 desc = WJ_pq_will_host } }
-  if = { limit = { hd_fb_allied_blocs_trigger = { A = this B = scope:wj_pq.var:wj_ty_proposer } } add = { value = 25 desc = WJ_pq_will_ally } }
-  if = { limit = { hd_fb_same_bloc_trigger = { A = this B = scope:wj_pq.var:wj_ty_pq_author } } add = { value = 15 desc = WJ_pq_will_bloc } }
-  if = { limit = { opinion = { target = scope:wj_pq.var:wj_ty_pq_author value >= 40 } } add = { value = 15 desc = WJ_pq_will_like } }
-  if = { limit = { opinion = { target = scope:wj_pq.var:wj_ty_pq_author value <= -40 } } add = { value = -30 desc = WJ_pq_will_dislike } }
-  if = { limit = { OR = { has_relation_rival = scope:wj_pq.var:wj_ty_pq_author has_relation_nemesis = scope:wj_pq.var:wj_ty_pq_author } } add = { value = -60 desc = WJ_pq_will_rival } }
-  if = { limit = { WJ_ty_close_relation = { OTHER = scope:wj_pq.var:wj_ty_pq_author } } add = { value = 25 desc = WJ_pq_will_close } }
+  if = { limit = { hd_fb_allied_blocs_trigger = { A = this B = scope:wj_pq_principal } } add = { value = 25 desc = WJ_pq_will_ally } }
+  if = { limit = { hd_fb_same_bloc_trigger = { A = this B = scope:wj_pq_author } } add = { value = 15 desc = WJ_pq_will_bloc } }
+  if = { limit = { opinion = { target = scope:wj_pq_author value >= 40 } } add = { value = 15 desc = WJ_pq_will_like } }
+  if = { limit = { opinion = { target = scope:wj_pq_author value <= -40 } } add = { value = -30 desc = WJ_pq_will_dislike } }
+  if = { limit = { OR = { has_relation_rival = scope:wj_pq_author has_relation_nemesis = scope:wj_pq_author } } add = { value = -60 desc = WJ_pq_will_rival } }
+  if = { limit = { WJ_ty_close_relation = { OTHER = scope:wj_pq_author } } add = { value = 25 desc = WJ_pq_will_close } }
   if = { limit = { has_trait = content } add = { value = -5 desc = WJ_pq_will_content } }
   if = { limit = { has_trait = ambitious } add = { value = 5 desc = WJ_pq_will_ambitious } }
-  if = { limit = { exists = dynasty dynasty = scope:wj_pq.var:wj_ty_pq_author.dynasty } add = { value = 10 desc = WJ_pq_will_dynasty } }
-  if = { limit = { is_spouse_of = scope:wj_pq.var:wj_ty_pq_author } add = { value = 20 desc = WJ_pq_will_spouse } }
-  if = { limit = { scope:wj_pq = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 3 } }
-   if = { limit = { this = scope:wj_pq.var:wj_ty_law_regent } add = { value = -160 desc = WJ_pq_will_regent_loss } }
-   else_if = { limit = { this = scope:wj_pq.var:wj_ty_law_candidate } add = { value = 65 desc = WJ_pq_will_regent_gain } }
+  if = { limit = { exists = dynasty dynasty = scope:wj_pq_author.dynasty } add = { value = 10 desc = WJ_pq_will_dynasty } }
+  if = { limit = { is_spouse_of = scope:wj_pq_author } add = { value = 20 desc = WJ_pq_will_spouse } }
+  if = { limit = { scope:wj_pq_plan = { var:wj_ty_topic = 8 var:wj_ty_law_kind = 3 } }
+   if = { limit = { this = scope:wj_pq_plan.var:wj_ty_law_regent } add = { value = -160 desc = WJ_pq_will_regent_loss } }
+   else_if = { limit = { this = scope:wj_pq_plan.var:wj_ty_law_candidate } add = { value = 65 desc = WJ_pq_will_regent_gain } }
   }
-  if = { limit = { exists = scope:wj_pq.var:wj_ty_target }
-   if = { limit = { scope:wj_pq = { OR = { var:wj_ty_topic = 4 AND = { var:wj_ty_topic = 7 var:wj_ty_tier = 2 } AND = { var:wj_ty_topic = 6 var:wj_ty_tier = 3 } AND = { var:wj_ty_topic = 13 OR = { var:wj_ty_tier = 2 var:wj_ty_tier = 4 } } } } }
-    if = { limit = { this = scope:wj_pq.var:wj_ty_target } add = { value = -160 desc = WJ_pq_will_loss } }
-    else_if = { limit = { WJ_ty_close_relation = { OTHER = scope:wj_pq.var:wj_ty_target } } add = { value = -65 desc = WJ_pq_will_close_loss } }
-    else_if = { limit = { OR = { has_relation_rival = scope:wj_pq.var:wj_ty_target opinion = { target = scope:wj_pq.var:wj_ty_target value < -20 } } } add = { value = 45 desc = WJ_pq_will_rival_loss } }
+  if = { limit = { exists = scope:wj_pq_plan.var:wj_ty_target }
+   if = { limit = { scope:wj_pq_plan = { OR = { var:wj_ty_topic = 4 AND = { var:wj_ty_topic = 7 var:wj_ty_tier = 2 } AND = { var:wj_ty_topic = 6 var:wj_ty_tier = 3 } AND = { var:wj_ty_topic = 13 OR = { var:wj_ty_tier = 2 var:wj_ty_tier = 4 } } } } }
+    if = { limit = { this = scope:wj_pq_plan.var:wj_ty_target } add = { value = -160 desc = WJ_pq_will_loss } }
+    else_if = { limit = { WJ_ty_close_relation = { OTHER = scope:wj_pq_plan.var:wj_ty_target } } add = { value = -65 desc = WJ_pq_will_close_loss } }
+    else_if = { limit = { OR = { has_relation_rival = scope:wj_pq_plan.var:wj_ty_target opinion = { target = scope:wj_pq_plan.var:wj_ty_target value < -20 } } } add = { value = 45 desc = WJ_pq_will_rival_loss } }
    }
-   else_if = { limit = { this = scope:wj_pq.var:wj_ty_target } add = { value = 65 desc = WJ_pq_will_gain } }
-   else_if = { limit = { WJ_ty_close_relation = { OTHER = scope:wj_pq.var:wj_ty_target } } add = { value = 30 desc = WJ_pq_will_close_gain } }
-   else_if = { limit = { OR = { has_relation_rival = scope:wj_pq.var:wj_ty_target opinion = { target = scope:wj_pq.var:wj_ty_target value < -20 } } } add = { value = -45 desc = WJ_pq_will_rival_gain } }
+   else_if = { limit = { this = scope:wj_pq_plan.var:wj_ty_target } add = { value = 65 desc = WJ_pq_will_gain } }
+   else_if = { limit = { WJ_ty_close_relation = { OTHER = scope:wj_pq_plan.var:wj_ty_target } } add = { value = 30 desc = WJ_pq_will_close_gain } }
+   else_if = { limit = { OR = { has_relation_rival = scope:wj_pq_plan.var:wj_ty_target opinion = { target = scope:wj_pq_plan.var:wj_ty_target value < -20 } } } add = { value = -45 desc = WJ_pq_will_rival_gain } }
   }
-  if = { limit = { exists = scope:wj_pq.var:wj_ty_incumbent this = scope:wj_pq.var:wj_ty_incumbent } add = { value = -120 desc = WJ_pq_will_office } }
+  if = { limit = { exists = scope:wj_pq_plan.var:wj_ty_incumbent this = scope:wj_pq_plan.var:wj_ty_incumbent } add = { value = -120 desc = WJ_pq_will_office } }
  }
 }
 
@@ -129,7 +149,7 @@ WJ_pq_added_army = {
  if = { limit = { hd_fb_is_leader_trigger = yes }
   house.house_confederation = {
    every_confederation_member_house = {
-    house_head ?= {
+    every_house_member = {
      if = { limit = { WJ_pq_person = yes scope:wj_pq = { NOT = { is_target_in_variable_list = { name = wj_pq_members target = prev } } } }
       add = WJ_pq_army
      }

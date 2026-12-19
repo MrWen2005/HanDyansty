@@ -37,8 +37,8 @@ WJ_pq_new_2 = {
 }
 WJ_pq_new_3 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
   WJ_pq_begin = yes
   set_variable = { name = wj_ty_topic value = 3 } set_variable = { name = wj_ty_office value = 1 } set_variable = { name = wj_ty_appointment_ty38 value = 1 } if = { limit = { exists = var:wj_ty_emperor.diarch } set_variable = { name = wj_ty_target value = var:wj_ty_emperor.diarch } WJ_ty_appointment_snapshot = yes }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -46,8 +46,8 @@ WJ_pq_new_3 = {
 }
 WJ_pq_new_4 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   set_variable = { name = wj_ty_topic value = 4 } set_variable = { name = wj_ty_dismiss_kind value = 1 } set_variable = { name = wj_ty_removal_mode value = 1 } set_variable = { name = wj_ty_office value = 0 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -55,8 +55,8 @@ WJ_pq_new_4 = {
 }
 WJ_pq_new_5 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   set_variable = { name = wj_ty_topic value = 4 } set_variable = { name = wj_ty_dismiss_kind value = 1 } set_variable = { name = wj_ty_removal_mode value = 2 } set_variable = { name = wj_ty_office value = 0 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -64,8 +64,8 @@ WJ_pq_new_5 = {
 }
 WJ_pq_new_6 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   set_variable = { name = wj_ty_topic value = 4 } set_variable = { name = wj_ty_dismiss_kind value = 2 } set_variable = { name = wj_ty_removal_mode value = 1 } set_variable = { name = wj_ty_office value = 0 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -73,8 +73,8 @@ WJ_pq_new_6 = {
 }
 WJ_pq_new_7 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog exists = title:e_WJ_minister_cheng_xiang.holder }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog exists = title:e_WJ_minister_cheng_xiang.holder }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } exists = title:e_WJ_minister_cheng_xiang.holder }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } exists = title:e_WJ_minister_cheng_xiang.holder }
   WJ_pq_begin = yes
   if = { limit = { exists = title:e_WJ_minister_cheng_xiang.holder } WJ_ty_prepare_chancellor_dismissal = yes }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -109,8 +109,8 @@ WJ_pq_new_14 = {
 }
 WJ_pq_new_16 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
   WJ_pq_begin = yes
   WJ_ty_peer_prepare = { ACTION = 4 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -118,8 +118,8 @@ WJ_pq_new_16 = {
 }
 WJ_pq_new_17 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_peer_prepare = { ACTION = 5 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -127,8 +127,8 @@ WJ_pq_new_17 = {
 }
 WJ_pq_new_18 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
   WJ_pq_begin = yes
   WJ_ty_peer_prepare = { ACTION = 6 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -136,8 +136,8 @@ WJ_pq_new_18 = {
 }
 WJ_pq_new_19 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } }
   WJ_pq_begin = yes
   WJ_ty_military_prepare = { TOPIC = 7 ACTION = 1 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -145,8 +145,8 @@ WJ_pq_new_19 = {
 }
 WJ_pq_new_20 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } }
   WJ_pq_begin = yes
   WJ_ty_military_prepare = { TOPIC = 7 ACTION = 2 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -154,8 +154,8 @@ WJ_pq_new_20 = {
 }
 WJ_pq_new_21 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_military_prepare = { TOPIC = 6 ACTION = 1 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -163,8 +163,8 @@ WJ_pq_new_21 = {
 }
 WJ_pq_new_22 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_military_prepare = { TOPIC = 6 ACTION = 2 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -172,8 +172,8 @@ WJ_pq_new_22 = {
 }
 WJ_pq_new_23 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_military_prepare = { TOPIC = 6 ACTION = 3 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -181,8 +181,8 @@ WJ_pq_new_23 = {
 }
 WJ_pq_new_24 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
   WJ_pq_begin = yes
   WJ_ty_law_prepare = { KIND = 1 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -190,8 +190,8 @@ WJ_pq_new_24 = {
 }
 WJ_pq_new_26 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
   WJ_pq_begin = yes
   WJ_ty_law_prepare = { KIND = 3 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -199,8 +199,8 @@ WJ_pq_new_26 = {
 }
 WJ_pq_new_31 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_law_prepare = { KIND = 8 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -208,8 +208,8 @@ WJ_pq_new_31 = {
 }
 WJ_pq_new_35 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_law_prepare = { KIND = 12 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -217,8 +217,8 @@ WJ_pq_new_35 = {
 }
 WJ_pq_new_0 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_law_prepare = { KIND = 14 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -226,8 +226,8 @@ WJ_pq_new_0 = {
 }
 WJ_pq_new_37 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_royal_prepare = { ACTION = 3 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -235,8 +235,8 @@ WJ_pq_new_37 = {
 }
 WJ_pq_new_38 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
   WJ_pq_begin = yes
   WJ_ty_royal_prepare = { ACTION = 4 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -244,8 +244,8 @@ WJ_pq_new_38 = {
 }
 WJ_pq_new_39 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 25 } }
   WJ_pq_begin = yes
   WJ_ty_royal_prepare = { ACTION = 1 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -253,8 +253,8 @@ WJ_pq_new_39 = {
 }
 WJ_pq_new_40 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
   WJ_pq_begin = yes
   WJ_ty_royal_prepare = { ACTION = 2 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -262,8 +262,8 @@ WJ_pq_new_40 = {
 }
 WJ_pq_new_41 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
   WJ_pq_begin = yes
   WJ_ty_nine_prepare = yes
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -271,8 +271,8 @@ WJ_pq_new_41 = {
 }
 WJ_pq_new_42 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } }
   WJ_pq_begin = yes
   WJ_ty_succession_prepare = { TOPIC = 17 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -280,8 +280,8 @@ WJ_pq_new_42 = {
 }
 WJ_pq_new_43 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 75 } }
   WJ_pq_begin = yes
   WJ_ty_succession_prepare = { TOPIC = 18 }
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -289,8 +289,8 @@ WJ_pq_new_43 = {
 }
 WJ_pq_new_44 = {
  scope = character
- is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
- effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog }
+ is_valid = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
+ effect = { if = { limit = { WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } has_variable = wj_pq_catalog WJ_pq_cohesion = { MIN = 50 } }
   WJ_pq_begin = yes
   WJ_ty_amnesty_prepare = yes
   set_variable = { name = wj_ty_role value = WJ_ty_manager_index } WJ_ty_invalidate = yes
@@ -299,16 +299,21 @@ WJ_pq_new_44 = {
 WJ_pq_switch_route = {
  scope = character
  is_shown = { WJ_pq_topic = yes NOT = { has_variable = wj_ty_memorial } NOT = { has_variable = wj_ty_pq_draft } }
- is_valid = { NOT = { has_variable = wj_ty_memorial } WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } WJ_ty_session = yes WJ_pq_topic = yes trigger_if = { limit = { WJ_pq_leader_only = yes } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } } trigger_if = { limit = { exists = var:wj_ty_target } WJ_pq_same_side = yes } }
- effect = { if = { limit = { NOT = { has_variable = wj_ty_memorial } WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } WJ_ty_session = yes WJ_pq_topic = yes trigger_if = { limit = { WJ_pq_leader_only = yes } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } } trigger_if = { limit = { exists = var:wj_ty_target } WJ_pq_same_side = yes } }
+ is_valid = { NOT = { has_variable = wj_ty_memorial } WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } WJ_ty_session = yes WJ_pq_topic = yes WJ_pq_cohesion_ok = yes trigger_if = { limit = { WJ_pq_leader_only = yes } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } } trigger_if = { limit = { exists = var:wj_ty_target } WJ_pq_same_side = yes } }
+ effect = { if = { limit = { NOT = { has_variable = wj_ty_memorial } WJ_pq_can_start = yes NOT = { has_variable = wj_ty_pq_draft } WJ_ty_session = yes WJ_pq_topic = yes WJ_pq_cohesion_ok = yes trigger_if = { limit = { WJ_pq_leader_only = yes } custom_tooltip = { text = WJ_pq_only hd_fb_is_leader_trigger = yes } } trigger_if = { limit = { exists = var:wj_ty_target } WJ_pq_same_side = yes } }
   WJ_pq_switch = yes
  } }
 }
 WJ_pq_petition = {
  scope = character
- is_valid = { has_variable = wj_ty_pq_draft WJ_pq_draft_ok = yes custom_tooltip = { text = WJ_ty_confirm_first has_variable = wj_ty_confirmed } }
- effect = { if = { limit = { has_variable = wj_ty_pq_draft WJ_pq_draft_ok = yes custom_tooltip = { text = WJ_ty_confirm_first has_variable = wj_ty_confirmed } }
-  WJ_pq_register = yes
+ is_valid = { WJ_pq_appeal_ok = yes }
+ effect = { if = { limit = { WJ_pq_appeal_ok = yes }
+  WJ_pq_clear_offer = yes
+  if = { limit = { hd_fb_is_leader_trigger = yes } WJ_pq_register = yes }
+  else = {
+   set_variable = wj_pq_offer_lead
+   set_variable = { name = wj_pq_offer_to value = house.house_confederation.leading_house.house_head }
+  }
  } }
 }
 WJ_pq_return = {
@@ -330,7 +335,7 @@ WJ_pq_review = {
  is_shown = { WJ_pq_view_leader = yes }
  is_valid = { WJ_pq_view_leader = yes custom_tooltip = { text = WJ_pq_check_needed var:wj_pq_view = { has_variable = wj_pq_can_send } } }
  effect = { if = { limit = { WJ_pq_view_leader = yes custom_tooltip = { text = WJ_pq_check_needed var:wj_pq_view = { has_variable = wj_pq_can_send } } }
-  remove_variable = wj_pq_verify WJ_pq_picker_clear = yes var:wj_pq_view = { WJ_pq_refresh = yes } if = { limit = { var:wj_pq_view = { has_variable = wj_pq_can_send } } set_variable = { name = wj_pq_verify value = var:wj_pq_view } set_variable = { name = wj_pq_band value = var:wj_pq_view.var:wj_ty_pq_bonus } set_variable = { name = wj_pq_reviewed_chair value = var:wj_pq_view.var:wj_pq_chair_person } }
+  remove_variable = wj_pq_verify WJ_pq_picker_clear = yes var:wj_pq_view = { WJ_pq_refresh = yes } if = { limit = { var:wj_pq_view = { has_variable = wj_pq_can_send } } set_variable = { name = wj_pq_verify value = var:wj_pq_view } set_variable = { name = wj_pq_band value = var:wj_pq_view.var:wj_ty_pq_bonus } }
  } }
 }
 WJ_pq_submit = {
@@ -339,7 +344,7 @@ WJ_pq_submit = {
  effect = { if = { limit = { WJ_pq_view_leader = yes var:wj_pq_verify = var:wj_pq_view }
   remove_variable = wj_pq_verify WJ_pq_picker_clear = yes
   var:wj_pq_view = { WJ_pq_refresh = yes }
-  if = { limit = { var:wj_pq_view.var:wj_ty_pq_bonus = var:wj_pq_band var:wj_pq_view.var:wj_pq_chair_person = var:wj_pq_reviewed_chair var:wj_pq_view = { has_variable = wj_pq_can_send } }
+  if = { limit = { var:wj_pq_view.var:wj_ty_pq_bonus = var:wj_pq_band var:wj_pq_view = { has_variable = wj_pq_can_send } }
    var:wj_pq_view = { save_scope_as = wj_pq save_scope_as = wj_pq_submit }
    WJ_pq_check = yes
    if = { limit = { exists = scope:wj_pq.var:wj_pq_admitted }
@@ -383,9 +388,9 @@ WJ_pq_read = {
 }
 WJ_pq_invitation_open = {
  scope = character
- is_shown = { WJ_pq_view_leader = yes }
- is_valid = { WJ_pq_view_leader = yes }
- effect = { if = { limit = { WJ_pq_view_leader = yes }
+ is_shown = { WJ_pq_can_invite = yes }
+ is_valid = { WJ_pq_can_invite = yes }
+ effect = { if = { limit = { WJ_pq_can_invite = yes }
   hd_fb_ui_close_founder_list = yes
   remove_variable = wj_pq_verify
   WJ_pq_picker_clear = yes
@@ -500,8 +505,8 @@ WJ_pq_pick_reverse = {
 }
 WJ_pq_choose_guest = {
  scope = character saved_scopes = { wj_pq_guest }
- is_valid = { has_variable = wj_pq_inviting WJ_pq_view_leader = yes exists = scope:wj_pq_guest is_target_in_variable_list = { name = wj_pq_rows target = scope:wj_pq_guest } }
- effect = { if = { limit = { has_variable = wj_pq_inviting WJ_pq_view_leader = yes exists = scope:wj_pq_guest is_target_in_variable_list = { name = wj_pq_rows target = scope:wj_pq_guest } }
+ is_valid = { has_variable = wj_pq_inviting WJ_pq_can_invite = yes exists = scope:wj_pq_guest is_target_in_variable_list = { name = wj_pq_rows target = scope:wj_pq_guest } }
+ effect = { if = { limit = { has_variable = wj_pq_inviting WJ_pq_can_invite = yes exists = scope:wj_pq_guest is_target_in_variable_list = { name = wj_pq_rows target = scope:wj_pq_guest } }
   var:wj_pq_view = { save_scope_as = wj_pq }
   if = { limit = { scope:wj_pq_guest = { WJ_pq_signer = yes } }
    save_scope_as = wj_pq_viewer
@@ -528,10 +533,82 @@ WJ_pq_choose_guest = {
 }
 WJ_pq_invite = {
  scope = character
- is_valid = { has_variable = wj_pq_inviting WJ_pq_view_leader = yes exists = var:wj_pq_choice trigger_if = { limit = { exists = var:wj_pq_invite_group } var:wj_pq_choice = { hd_fb_is_leader_trigger = yes house.house_confederation = prev.var:wj_pq_invite_group } } trigger_else = { var:wj_pq_choice = { hd_fb_is_leader_trigger = no } } }
- effect = { if = { limit = { has_variable = wj_pq_inviting WJ_pq_view_leader = yes exists = var:wj_pq_choice trigger_if = { limit = { exists = var:wj_pq_invite_group } var:wj_pq_choice = { hd_fb_is_leader_trigger = yes house.house_confederation = prev.var:wj_pq_invite_group } } trigger_else = { var:wj_pq_choice = { hd_fb_is_leader_trigger = no } } }
-  var:wj_pq_view = { save_scope_as = wj_pq } var:wj_pq_choice = { WJ_pq_ask = yes } remove_variable = wj_pq_verify WJ_pq_picker_clear = yes
+ is_valid = { WJ_pq_invitee_ok = yes }
+ effect = { if = { limit = { WJ_pq_invitee_ok = yes }
+  WJ_pq_clear_offer = yes
+  set_variable = { name = wj_pq_offer_to value = var:wj_pq_choice }
+  set_variable = { name = wj_pq_offer_case value = var:wj_pq_view }
  } }
+}
+WJ_pq_offer_cancel = {
+ scope = character
+ effect = { WJ_pq_clear_offer = yes }
+}
+WJ_pq_offer_send = {
+ scope = character
+ is_valid = { WJ_pq_offer_ok = yes }
+ effect = { WJ_pq_confirm_offer = yes }
+}
+WJ_pq_pay_gold = {
+ scope = character
+ is_valid = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_gold gold >= 50 } }
+ effect = { if = { limit = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_gold gold >= 50 } }
+  if = { limit = { has_variable = wj_pq_chip_gold } remove_variable = wj_pq_chip_gold }
+  else = { set_variable = wj_pq_chip_gold }
+ } }
+}
+WJ_pq_pay_prestige = {
+ scope = character
+ is_valid = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_prestige prestige >= 150 } }
+ effect = { if = { limit = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_prestige prestige >= 150 } }
+  if = { limit = { has_variable = wj_pq_chip_prestige } remove_variable = wj_pq_chip_prestige }
+  else = { set_variable = wj_pq_chip_prestige }
+ } }
+}
+WJ_pq_pay_influence = {
+ scope = character
+ is_valid = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_influence influence >= 100 } }
+ effect = { if = { limit = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_influence influence >= 100 } }
+  if = { limit = { has_variable = wj_pq_chip_influence } remove_variable = wj_pq_chip_influence }
+  else = { set_variable = wj_pq_chip_influence }
+ } }
+}
+WJ_pq_pay_hook = {
+ scope = character
+ is_valid = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_hook has_usable_hook = var:wj_pq_offer_to } }
+ effect = { if = { limit = { exists = var:wj_pq_offer_to OR = { has_variable = wj_pq_chip_hook has_usable_hook = var:wj_pq_offer_to } }
+  if = { limit = { has_variable = wj_pq_chip_hook } remove_variable = wj_pq_chip_hook }
+  else = { set_variable = wj_pq_chip_hook }
+ } }
+}
+WJ_pq_nudge = {
+ scope = character
+ is_shown = { WJ_pq_nudge_visible = yes }
+ is_valid = { WJ_pq_nudge_ok = yes }
+ effect = {
+  if = { limit = { WJ_pq_nudge_visible = yes }
+   var:wj_pq_view = { WJ_pq_refresh = yes }
+   if = { limit = { WJ_pq_nudge_ok = yes }
+    var:wj_pq_view = {
+     set_variable = wj_pq_urged
+     save_scope_as = wj_pq
+     if = { limit = { var:wj_ty_proposer = { is_ai = yes } }
+      save_scope_as = wj_pq_submit
+      var:wj_ty_proposer = { trigger_event = WJ_petition.3 }
+      clear_saved_scope = wj_pq_submit
+     }
+     else = { var:wj_ty_proposer = { send_interface_toast = {
+      type = event_generic_neutral title = WJ_pq_nudge_received left_icon = scope:wj_pq.var:wj_ty_pq_author
+      custom_tooltip = WJ_pq_nudge_message
+     } } }
+    }
+    if = { limit = { var:wj_pq_view = { NOT = { has_variable = wj_pq_filed } } }
+     send_interface_toast = { type = event_generic_neutral title = WJ_pq_nudge_wait }
+    }
+   }
+   else = { send_interface_toast = { type = event_generic_neutral title = WJ_pq_recheck } }
+  }
+ }
 }
 WJ_pq_ally_menu = {
  scope = character saved_scopes = { wj_pq_guest }

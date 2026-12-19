@@ -239,3 +239,50 @@ window = {
   }
  }
 }
+
+window = {
+ name = "WJ_pq_offer_window" parentanchor = center widgetanchor = center size = { 572 396 }
+ layer = top using = Window_Background using = Window_Decoration using = Window_Movable filter_mouse = all
+ visible = "[GetPlayer.MakeScope.Var('wj_pq_offer_to').IsSet]"
+ button_close = { position = { 522 9 } shortcut = close_window onclick = "[GetScriptedGui('WJ_pq_offer_cancel').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+ text_single = { position = { 40 14 } size = { 492 32 } using = Font_Size_Medium autoresize = no align = center|nobaseline text = WJ_pq_offer_title }
+ portrait_head_small = {
+  position = { 41 57 } datacontext = "[GetPlayer.MakeScope.Var('wj_pq_offer_to').Char]"
+  blockoverride "coa" {}
+ }
+ text_single = { position = { 145 59 } size = { 382 30 } using = Font_Size_Medium autoresize = no align = left|nobaseline text = "[GetPlayer.MakeScope.Var('wj_pq_offer_to').Char.GetShortUIName]" }
+ text_single = { position = { 145 94 } size = { 394 34 } using = Font_Size_Medium autoresize = no align = left|nobaseline text = WJ_pq_offer_score }
+ button = {
+  position = { 145 94 } size = { 394 34 }
+  visible = "[Not(GetPlayer.MakeScope.Var('wj_pq_offer_to').Char.IsPlayer)]"
+  datacontext = "[GuiScope.SetRoot(GetPlayer.MakeScope.Var('wj_pq_offer_to').Char.MakeScope).AddScope('wj_pq_inviter_ui',GetPlayer.MakeScope).GetScriptValueBreakdown('WJ_pq_will')]"
+  tooltipwidget = { widget_value_breakdown_tooltip = { blockoverride "header_text" { text = WJ_pq_will_details visible = yes } } }
+ }
+ button_standard = { position = { 35 147 } size = { 245 38 } text = WJ_pq_term_gold
+  down = "[GetPlayer.MakeScope.Var('wj_pq_chip_gold').IsSet]" enabled = "[GetScriptedGui('WJ_pq_pay_gold').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  onclick = "[GetScriptedGui('WJ_pq_pay_gold').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  tooltip = "[Localize('WJ_pq_term_gold')|T][AddLine(Select_CString(GetScriptedGui('WJ_pq_pay_gold').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_pq_offer_help'), GetScriptedGui('WJ_pq_pay_gold').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+ }
+ button_standard = { position = { 292 147 } size = { 245 38 } text = WJ_pq_term_prestige
+  down = "[GetPlayer.MakeScope.Var('wj_pq_chip_prestige').IsSet]" enabled = "[GetScriptedGui('WJ_pq_pay_prestige').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  onclick = "[GetScriptedGui('WJ_pq_pay_prestige').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  tooltip = "[Localize('WJ_pq_term_prestige')|T][AddLine(Select_CString(GetScriptedGui('WJ_pq_pay_prestige').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_pq_offer_help'), GetScriptedGui('WJ_pq_pay_prestige').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+ }
+ button_standard = { position = { 35 193 } size = { 245 38 } text = WJ_pq_term_influence
+  down = "[GetPlayer.MakeScope.Var('wj_pq_chip_influence').IsSet]" enabled = "[GetScriptedGui('WJ_pq_pay_influence').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  onclick = "[GetScriptedGui('WJ_pq_pay_influence').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  tooltip = "[Localize('WJ_pq_term_influence')|T][AddLine(Select_CString(GetScriptedGui('WJ_pq_pay_influence').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_pq_offer_help'), GetScriptedGui('WJ_pq_pay_influence').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+ }
+ button_standard = { position = { 292 193 } size = { 245 38 } text = WJ_pq_term_hook
+  down = "[GetPlayer.MakeScope.Var('wj_pq_chip_hook').IsSet]" enabled = "[GetScriptedGui('WJ_pq_pay_hook').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  onclick = "[GetScriptedGui('WJ_pq_pay_hook').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  tooltip = "[Localize('WJ_pq_term_hook')|T][AddLine(Select_CString(GetScriptedGui('WJ_pq_pay_hook').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_pq_offer_help'), GetScriptedGui('WJ_pq_pay_hook').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+ }
+ text_multi = { position = { 35 246 } size = { 504 76 } max_width = 504 using = Font_Size_Small autoresize = no text = WJ_pq_offer_help }
+ button_standard = { position = { 35 328 } size = { 182 37 } text = WJ_pq_back onclick = "[GetScriptedGui('WJ_pq_offer_cancel').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+ button_standard = { position = { 337 328 } size = { 200 37 } text = WJ_pq_offer_go
+  enabled = "[GetScriptedGui('WJ_pq_offer_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+  tooltip = "[Localize('WJ_pq_offer_go')|T][AddLine(Select_CString(GetScriptedGui('WJ_pq_offer_send').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_pq_offer_help'), GetScriptedGui('WJ_pq_offer_send').IsValidTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+  onclick = "[GetScriptedGui('WJ_pq_offer_send').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+ }
+}

@@ -96,7 +96,7 @@ WJ_ty_close_relation = {
 WJ_ty_manager_seat_filled = {
  custom_tooltip = {
   text = WJ_ty_manager_present_$SEAT$
-  trigger_if = { limit = { NOT = { has_variable = wj_ty_pq_draft } }
+  trigger_if = { limit = { NOR = { has_variable = wj_ty_pq_draft has_variable = wj_ty_pq_author } }
    exists = var:wj_ty_seat_$SEAT$
    var:wj_ty_seat_$SEAT$ ?= { is_alive = yes }
   }
@@ -112,7 +112,8 @@ WJ_ty_manager_seat_ready = {
  }
 }
 WJ_ty_manager_ready = {
- trigger_if = { limit = { var:wj_ty_topic = 24 } WJ_ty_manager_seat_ready = { SEAT = 0 } }
+ trigger_if = { limit = { has_variable = wj_ty_pq_author has_variable = wj_ty_pq_bonus } always = yes }
+ trigger_else_if = { limit = { var:wj_ty_topic = 24 } WJ_ty_manager_seat_ready = { SEAT = 0 } }
  trigger_else_if = { limit = { var:wj_ty_topic = 23 } WJ_ty_manager_seat_ready = { SEAT = 2 } }
  trigger_else_if = { limit = { var:wj_ty_topic = 22 } WJ_ty_manager_seat_ready = { SEAT = 4 } }
  trigger_else_if = { limit = { var:wj_ty_topic = 19 } WJ_ty_manager_seat_ready = { SEAT = 0 } }

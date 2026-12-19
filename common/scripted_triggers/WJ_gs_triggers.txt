@@ -297,7 +297,7 @@ WJ_gs_can_conclude = {
  exists = var:wj_gs_view
  var:wj_gs_view = {
   WJ_gs_active = yes exists = story_owner
-  custom_tooltip = { text = WJ_gs_quick_chair has_variable = wj_gs_permitted }
+  custom_tooltip = { text = WJ_gs_quick_chair OR = { has_variable = wj_ty_pq_bonus has_variable = wj_gs_permitted } }
   custom_tooltip = { text = WJ_gs_quick_score var:wj_gs_score >= var:wj_gs_threshold }
   custom_tooltip = { text = WJ_gs_quick_check NOT = { has_variable = wj_gs_retry } }
  }

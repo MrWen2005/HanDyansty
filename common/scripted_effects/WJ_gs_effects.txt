@@ -434,7 +434,10 @@ WJ_gs_tally = {
  remove_variable = wj_gs_controlled_chair
  set_variable = { name = wj_gs_recent value = WJ_ty_recent_penalty }
  set_variable = { name = wj_gs_score value = var:wj_gs_recent }
- if = { limit = { has_variable = wj_ty_pq_bonus } change_variable = { name = wj_gs_score add = var:wj_ty_pq_bonus } }
+ if = { limit = { has_variable = wj_ty_pq_bonus }
+  set_variable = wj_gs_permitted
+  change_variable = { name = wj_gs_score add = var:wj_ty_pq_bonus }
+ }
  WJ_gs_tally_seat = { I = 0 }
  WJ_gs_tally_seat = { I = 1 }
  WJ_gs_tally_seat = { I = 2 }

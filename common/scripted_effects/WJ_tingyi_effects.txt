@@ -1,6 +1,7 @@
 ﻿# The script GUI owns a draft; only commit pays state rewards. Lobby payments are separate.
 # Native timed target lists preserve directed support for one year, shared across offices.
 WJ_ty_invalidate = {
+ if = { limit = { has_variable = wj_pq_offer_lead } WJ_pq_clear_offer = yes }
  if = { limit = { has_variable = wj_ty_war_proxy NOT = { var:wj_ty_topic = 22 } }
   remove_variable = wj_ty_war_proxy
   if = { limit = { WJ_ty_inner = yes } set_variable = { name = wj_ty_proposer value = this } }
@@ -80,6 +81,7 @@ WJ_ty_route_clear = {
 }
 
 WJ_ty_clear_draft = {
+ if = { limit = { has_variable = wj_pq_offer_lead } WJ_pq_clear_offer = yes }
  remove_variable = wj_ty_pq_draft
  remove_variable = wj_ty_pq_author
  remove_variable = wj_ty_pq_clan

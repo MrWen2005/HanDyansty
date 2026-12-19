@@ -41,8 +41,21 @@ for(const [raw,want] of [[-75,-1],[-74,-0.5],[-25,-0.5],[-24,0],[24,0],[25,0.5],
  for(let i=0;i<3;i++){
   engine.run('WJ_gs_tally',item);
   assert.equal(item.vars.wj_gs_score,baseline+1000);
-  assert.equal(item.vars.wj_gs_permitted,undefined,'a majority cannot overrule the chair');
+  assert.equal(item.vars.wj_gs_permitted,true,'petitions have no chair veto');
  }
+ item.vars.wj_gs_stance_1=-1;
+ engine.run('WJ_gs_tally',item);
+ assert.equal(item.vars.wj_gs_score,baseline+1000-550,'chair still casts a weighted vote');
+ const viewer={vars:{wj_gs_view:item,wj_gs_lobby:regent}};
+ item.vars.wj_gs_chair_voice=viewer;
+ for(let i=0;i<5;i++)assert.equal(engine.resolve('WJ_gs_gate_after_'+i,viewer),1);
+ assert.equal(engine.resolve('WJ_gs_permission_preview',viewer),1);
+ delete item.vars.wj_ty_seat_1;
+ engine.run('WJ_gs_tally',item);
+ assert.equal(item.vars.wj_gs_permitted,true,'vacant chair');
+ delete item.vars.wj_ty_pq_bonus;
+ engine.run('WJ_gs_tally',item);
+ assert.equal(item.vars.wj_gs_permitted,undefined,'ordinary cases still require the chair');
 }
 const a=docket(), b=docket();
 {
