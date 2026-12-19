@@ -566,7 +566,7 @@ window = {
  filter_mouse = all
  using = Window_Background
  using = Window_Decoration
- visible = "[And(GetVariableSystem.Exists('wj_dd_detail_open'), And(GetVariableSystem.Exists('wj_dd_tab'), And(IsGameViewOpen('military'), GetScriptedGui('WJ_dd_ui_detail_visible').IsShown(GuiScope.AddScope('hd_gui_player', GetPlayer.MakeScope).End))))]"
+ visible = "[And(GetVariableSystem.Exists('wj_dd_detail_open'), And(Or(GetPlayer.MakeScope.Var('wj_dd_atlas').IsSet, And(GetVariableSystem.Exists('wj_dd_tab'), IsGameViewOpen('military'))), And(GetPlayer.IsValid, GetScriptedGui('WJ_dd_ui_detail_visible').IsShown(GuiScope.AddScope('hd_gui_player', GetPlayer.MakeScope).End))))]"
 
  state = {
   name = _show

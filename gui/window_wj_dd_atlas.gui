@@ -19,6 +19,7 @@ window = {
 	state = {
 		name = _hide
 		on_start = "[GetVariableSystem.Clear('wj_dd_tab')]"
+		on_start = "[GetVariableSystem.Clear('wj_dd_detail_open')]"
 		on_start = "[GetVariableSystem.Clear('wj_dd_color_picker')]"
 		on_start = "[SetMapMode(Select_CString(Or(EqualTo_string(GetCurrentMapMode.GetKey, 'wj_dd_territory'), IsMapMode('situation')), 'realms', GetCurrentMapMode.GetKey))]"
 		on_start = "[GetScriptedGui('WJ_dd_atlas_close').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
