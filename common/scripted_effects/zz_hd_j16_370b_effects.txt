@@ -60,6 +60,59 @@ hd_j16_370b_grant_duchy_effect = {
 		}
 		else = { save_scope_as = hd_j16_kgd_lg }
 	}
+	# 原持有者另持别的郡级以上实地头衔、名下的县又全在本郡内时，留一县不转（优先留郡治以外的县，郡治随郡走）：
+	#   否则他一度名下无县，另持的州、郡头衔随之销毁、其封臣上交（404 局桓石康：县全在南郡，另持荆、湘、郢三州）。
+	#   只持本郡的太守不受影响，照旧整郡交出、离任无地。
+	if = {
+		limit = { exists = scope:hd_j16_kgd_keep }
+		clear_saved_scope = hd_j16_kgd_keep
+	}
+	scope:hd_j16_kgd_from ?= {
+		if = {
+			limit = {
+				any_held_title = {
+					tier >= tier_duchy
+					is_landless_type_title = no
+					is_noble_family_title = no
+					NOT = { this = $DUCHY$ }
+				}
+				NOT = {
+					any_held_title = {
+						tier = tier_county
+						is_landless_type_title = no
+						is_noble_family_title = no
+						NOT = { duchy ?= $DUCHY$ }
+					}
+				}
+			}
+			random_held_title = {
+				limit = {
+					tier = tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+					duchy ?= $DUCHY$
+					NOT = { this = $DUCHY$.title_capital_county }
+				}
+				save_scope_as = hd_j16_kgd_keep
+			}
+			if = {
+				limit = { NOT = { exists = scope:hd_j16_kgd_keep } }
+				random_held_title = {
+					limit = {
+						tier = tier_county
+						is_landless_type_title = no
+						is_noble_family_title = no
+						duchy ?= $DUCHY$
+					}
+					save_scope_as = hd_j16_kgd_keep
+				}
+			}
+			if = {
+				limit = { exists = scope:hd_j16_kgd_keep }
+				debug_log = "HD_J16 $LOG$ FIRE grant_duchy_keep_one"
+			}
+		}
+	}
 	if = {
 		limit = {
 			exists = scope:hd_j16_kgd_from
@@ -72,7 +125,13 @@ hd_j16_370b_grant_duchy_effect = {
 		}
 		$DUCHY$ = {
 			every_de_jure_county = {
-				limit = { holder ?= scope:hd_j16_kgd_from }
+				limit = {
+					holder ?= scope:hd_j16_kgd_from
+					trigger_if = {
+						limit = { exists = scope:hd_j16_kgd_keep }
+						NOT = { this = scope:hd_j16_kgd_keep }
+					}
+				}
 				change_title_holder = {
 					holder = scope:hd_j16_kgd_to
 					change = scope:hd_j16_kgd_change

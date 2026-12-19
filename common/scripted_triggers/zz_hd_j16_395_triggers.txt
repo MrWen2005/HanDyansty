@@ -1,11 +1,21 @@
 ﻿# 两晋十六国统一史实线 395 节（06_395-421.md）南线触发器。节点在 zz_hd_j16_e5_395_effects.txt，事件在 events/zz_hd_j16_395_events.txt 与 events/zz_hd_nbc_events.txt（H 线）。
 # 写入者：6-S（10-27 汇总人定第 6 期五路并行；北线两路各自建 zz_hd_j16_395n1_triggers.txt / zz_hd_j16_395n2_triggers.txt）。
 
+# 脚本独立战所用的战争理由。Scope：战争
+# 原版 independence_war 的 allowed_for_character 排除郡国制政体（刘裕、刘毅等都是郡国制），253、263、魏延等起兵已在 2026-12-01 改用
+# 郡国制「要求独立」hd_dc_demand_independence_war（见 zz_hd_253_history_effects.txt hd253_rebel_effect 头注）；本线照改，两种都认（旧档里已开打的仍是原版那种）
+hd_j16_395_indep_war_cb_trigger = {
+	OR = {
+		using_cb = hd_dc_demand_independence_war
+		using_cb = independence_war
+	}
+}
+
 # 正以独立战争攻其主君（E5-J51 覆舟山）。Scope：角色
 hd_j16_395_indep_attacker_trigger = {
 	any_character_war = {
 		primary_attacker = prev
-		using_cb = independence_war
+		hd_j16_395_indep_war_cb_trigger = yes
 	}
 }
 

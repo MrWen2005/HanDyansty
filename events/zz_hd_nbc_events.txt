@@ -562,6 +562,13 @@ hd_nbc.0210 = {
 		scope:hd_j16_ev_liu ?= { save_scope_as = hd_news_a }
 		save_scope_as = hd_news_b
 		hd_world_news_send_skip_both_effect = { EVENT = hd_nbc.0910 }
+		# 刘裕是玩家时也收这条通报：世界新闻跳过当事双方，桓玄是 AI 时刘裕原先什么也收不到
+		scope:hd_j16_ev_liu ?= {
+			if = {
+				limit = { is_ai = no }
+				trigger_event = hd_nbc.0910
+			}
+		}
 		ai_chance = { base = 100 }
 	}
 	option = {
@@ -594,6 +601,8 @@ hd_nbc.0220 = {
 				hd_j16_370b_res_effect = { ID = si_ma_de_wen AS = hd_j16_ev_emp }
 			}
 			scope:hd_j16_ev_emp ?= { trigger_event = hd_nbc.0221 }
+			# 结算在隐藏事件 0221 里，这里补一句效果提示
+			custom_tooltip = hd_nbc.0220.a.tt
 		}
 		else_if = {
 			limit = { exists = scope:hd_j16_ev_huan }
@@ -604,6 +613,8 @@ hd_nbc.0220 = {
 	}
 	option = {
 		name = hd_nbc.0220.b
+		# 节点发事件前已设 hd_nbc_restore_done，选此项后不会再问
+		custom_tooltip = hd_nbc.0220.b.tt
 		ai_chance = { base = 0 }
 	}
 }

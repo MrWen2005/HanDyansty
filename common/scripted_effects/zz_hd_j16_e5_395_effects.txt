@@ -10,6 +10,7 @@ hd_j16_e5_395_effect = {
 	hd_j16_node_restore_effect = yes          # E5-J52 峥嵘洲复晋
 	hd_j16_node_restore_hook_effect = yes     # E5-J52 结局钩子（restore 战争打赢后奉迎晋帝，06 §2.1）
 	hd_j16_node_liuyu_regent_effect = yes     # E5-J45 刘裕秉政（兜底）
+	hd_j16_node_liuyu_regent_keep_effect = yes # E5-J45 补：权臣位出缺时补装
 	hd_j16_node_luxun_effect = yes            # E5-J60 卢循据番禺
 	hd_j16_node_daogui_jiangling_effect = yes # E5-J53 刘道规镇江陵
 	hd_j16_node_liuyi_gushu_effect = yes      # E5-J54 刘毅镇姑孰
@@ -269,9 +270,10 @@ hd_j16_node_jingkou_effect = {
 # 开战（照搬旧 hd_nbc404_jingkou_war_effect，只把事件兵、随军、覆舟山排期挪到确认开打之后）。
 # scope:hd_j16_jk_liu、scope:hd_j16_jk_huan 已存好
 hd_j16_jingkou_war_effect = {
+	# 改用郡国制「要求独立」CB（照 hd253_rebel_effect；原版 independence_war 的 allowed_for_character 排除郡国制政体，刘裕是郡国制）
 	scope:hd_j16_jk_liu = {
 		start_war = {
-			cb = independence_war
+			cb = hd_dc_demand_independence_war
 			target = liege
 		}
 	}
@@ -280,7 +282,7 @@ hd_j16_jingkou_war_effect = {
 			scope:hd_j16_jk_liu = {
 				any_character_war = {
 					primary_attacker = scope:hd_j16_jk_liu
-					using_cb = independence_war
+					hd_j16_395_indep_war_cb_trigger = yes
 				}
 			}
 		}
@@ -291,7 +293,7 @@ hd_j16_jingkou_war_effect = {
 			every_character_war = {
 				limit = {
 					primary_attacker = scope:hd_j16_jk_liu
-					using_cb = independence_war
+					hd_j16_395_indep_war_cb_trigger = yes
 				}
 				set_variable = { name = hd_peace_scripted_war value = 1 }
 			}
@@ -328,6 +330,13 @@ hd_j16_jingkou_war_effect = {
 		scope:hd_j16_jk_liu = { save_scope_as = hd_j16_ev_liu }
 		scope:hd_j16_jk_huan = { save_scope_as = hd_j16_ev_huan }
 		scope:hd_j16_jk_huan = { trigger_event = { id = hd_nbc.0210 days = 5 } }
+		# 刘裕是玩家：补一条开战通告（原先开战、覆舟山两步对玩家刘裕都没有弹窗；AI 不发）
+		scope:hd_j16_jk_liu = {
+			if = {
+				limit = { is_ai = no }
+				trigger_event = hd_j16.5250
+			}
+		}
 		debug_log = "HD_J16 e5_j50 FIRE war_started"
 	}
 	else_if = {
@@ -410,13 +419,28 @@ hd_j16_fuzhoushan_exec_effect = {
 		limit = { NOT = { exists = scope:hd_j16_fe_qian } }
 		root = { save_scope_as = hd_j16_fe_qian }
 	}
+	# 西走江陵。必须排在五郡转手之前：404 开局桓玄直辖的县全在丹阳郡内（于湖、江乘、牛渚坁、建业、丹阳），
+	#   先夺丹阳、后给江陵的话，桓玄中途一度名下无县，h_china 连同关中、荆扬、岭南、徐州当场销毁，楚的封臣全部自立，
+	#   E5-J52 的「桓玄持 h_china」从此不成立，刘裕一线到此中断。写法同 zz_hd_lbxz_shu_b_effects.txt「先给葭萌，再交荆州」
+	hd_nbc_give_county_effect = { COUNTY = title:c_uuii_p_1813 TO = root }
+	if = {
+		limit = { has_title = title:c_uuii_p_1813 }
+		set_realm_capital = title:c_uuii_p_1813
+		title:h_china = {
+			set_capital_county = title:c_uuii_p_1813
+			set_variable = { name = hd_court_capital_county value = title:c_uuii_p_1813 }
+		}
+	}
+	else = {
+		debug_log = "HD_J16 e5_j51 WARN jiangling_not_granted"
+	}
 	if = {
 		limit = { exists = scope:hd_j16_fe_liu }
 		scope:hd_j16_fe_liu = {
 			random_character_war = {
 				limit = {
 					primary_attacker = scope:hd_j16_fe_liu
-					using_cb = independence_war
+					hd_j16_395_indep_war_cb_trigger = yes
 				}
 				end_war = attacker
 			}
@@ -427,16 +451,6 @@ hd_j16_fuzhoushan_exec_effect = {
 		hd_j16_fuzhoushan_duchy_effect = { DUCHY = d_wuxing }
 		hd_j16_fuzhoushan_duchy_effect = { DUCHY = d_kuaiji }
 	}
-	# 西走江陵
-	hd_nbc_give_county_effect = { COUNTY = title:c_uuii_p_1813 TO = root }
-	if = {
-		limit = { has_title = title:c_uuii_p_1813 }
-		set_realm_capital = title:c_uuii_p_1813
-		title:h_china = {
-			set_capital_county = title:c_uuii_p_1813
-			set_variable = { name = hd_court_capital_county value = title:c_uuii_p_1813 }
-		}
-	}
 	debug_log = "HD_J16 e5_j51 FIRE fuzhoushan"
 }
 # 照抄 hd_nbc_fuzhoushan_duchy_effect；scope:hd_j16_fe_liu（刘裕）、scope:hd_j16_fe_qian（桓谦或桓玄）已存好。Root：桓玄
@@ -446,21 +460,10 @@ hd_j16_fuzhoushan_exec_effect = {
 #      郡守降为县级，下一步即可改投；玩家持有、或持有者最高头衔高于郡级 → 不夺，记 WARN；
 #   ③ 郡内其余持有者改投刘裕前逐人当场比层级（刘裕层级随五郡依次处理而变），最高头衔不低于刘裕者不改投，记 WARN。
 #   404 开局：丹阳（桓玄）、吴（桓谦）走 ② 第一支；毗陵殷氏、吴兴/会稽郡守（郡级 AI）走 ② 第二支。
+# 实际执行顺序改为 ② → ① → ③（② 的三支都不依赖 ①）：桓谦的县全在吴郡内，照 ① → ② 走，吴郡头衔会在 ② 之前随他失地而销毁。
 hd_j16_fuzhoushan_duchy_effect = {
 	title:$DUCHY$ = {
-		every_de_jure_county = {
-			limit = {
-				exists = holder
-				holder = {
-					OR = {
-						this = root
-						this = scope:hd_j16_fe_qian
-					}
-				}
-			}
-			save_scope_as = hd_j16_fe_county
-			hd_nbc_give_county_effect = { COUNTY = scope:hd_j16_fe_county TO = scope:hd_j16_fe_liu }
-		}
+		# 郡头衔排在直辖县之前转：404 开局桓谦直辖的县全在吴郡内，县先转完他名下无县，吴郡头衔会随之销毁，转不到刘裕手里
 		if = {
 			limit = {
 				holder ?= {
@@ -497,6 +500,19 @@ hd_j16_fuzhoushan_duchy_effect = {
 				}
 			}
 			debug_log = "HD_J16 e5_j51 WARN duchy_kept_$DUCHY$"
+		}
+		every_de_jure_county = {
+			limit = {
+				exists = holder
+				holder = {
+					OR = {
+						this = root
+						this = scope:hd_j16_fe_qian
+					}
+				}
+			}
+			save_scope_as = hd_j16_fe_county
+			hd_nbc_give_county_effect = { COUNTY = scope:hd_j16_fe_county TO = scope:hd_j16_fe_liu }
 		}
 		every_de_jure_county = {
 			limit = {
@@ -622,6 +638,42 @@ hd_j16_restore_exec_effect = {
 	set_global_variable = hd_hev_404_restore
 	hd_j16_370b_res_effect = { ID = longkang_huan_027 AS = hd_nbc_huan_xuan }
 	hd_j16_370b_res_effect = { ID = suiyuli_liu_013 AS = hd_nbc_liu_yu }
+	# 还都建康，排在天命交接之前：建康在刘裕本人（或其 AI 封臣）手里时先交给晋帝，h_china 的京城同时改回建康。
+	#   ① 晋帝此时只有世族头衔、名下无县，先得一县再接霸权；
+	#   ② 天命交接里「夺法理首都并迁都」随之落在建康（已归晋帝），不再去夺桓玄仅有的江陵——原先桓玄在那一步失去最后一县，
+	#      关中、荆扬、岭南、徐州四个头衔没等转给晋帝就销毁了；
+	#   ③ 晋帝以建康为都（原先晋帝直辖江陵、h_china 的京城却记在刘裕手里的建康）。
+	#   建康交不成（不在刘裕一系、持有者是玩家封臣、交出者只剩这一县）时照旧：晋帝得江陵、以江陵为居。
+	if = {
+		limit = {
+			exists = scope:hd_nbc_liu_yu
+			title:c_uuii_p_4389.holder ?= {
+				NOT = { this = root }
+				OR = {
+					this = scope:hd_nbc_liu_yu
+					AND = {
+						is_ai = yes
+						target_is_liege_or_above = scope:hd_nbc_liu_yu
+					}
+				}
+				any_held_title = {
+					count >= 2
+					tier = tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+				}
+			}
+		}
+		hd_nbc_give_county_effect = { COUNTY = title:c_uuii_p_4389 TO = root }
+		debug_log = "HD_J16 e5_j52 FIRE jiankang_to_emperor"
+	}
+	if = {
+		limit = { has_title = title:c_uuii_p_4389 }
+		title:h_china = { set_capital_county = title:c_uuii_p_4389 }
+	}
+	else = {
+		debug_log = "HD_J16 e5_j52 WARN jiankang_not_returned"
+	}
 	hd_transfer_mandate_to_claimant_effect = yes
 	scope:hd_nbc_huan_xuan ?= {
 		if = {
@@ -630,12 +682,29 @@ hd_j16_restore_exec_effect = {
 				limit = { NOT = { this = scope:hd_nbc_jin_emperor } }
 				hd_nbc_swear_fealty_effect = { LIEGE = scope:hd_nbc_jin_emperor }
 			}
+			# 分两遍：先转郡级以上，再转县。一遍转的话县若排在前面，桓玄中途名下无县，余下的高级头衔会先销毁
 			every_held_title = {
 				limit = {
 					is_noble_family_title = no
 					tgp_is_minister_title = no
-					tier >= tier_county
+					tier >= tier_duchy
 					tier <= tier_empire
+				}
+				save_scope_as = hd_nbc_restore_title
+				create_title_and_vassal_change = { type = usurped save_scope_as = hd_nbc_restore_change add_claim_on_loss = no }
+				scope:hd_nbc_restore_title = {
+					change_title_holder = {
+						holder = scope:hd_nbc_jin_emperor
+						change = scope:hd_nbc_restore_change
+					}
+				}
+				resolve_title_and_vassal_change = scope:hd_nbc_restore_change
+			}
+			every_held_title = {
+				limit = {
+					is_noble_family_title = no
+					tgp_is_minister_title = no
+					tier = tier_county
 				}
 				save_scope_as = hd_nbc_restore_title
 				create_title_and_vassal_change = { type = usurped save_scope_as = hd_nbc_restore_change add_claim_on_loss = no }
@@ -864,6 +933,85 @@ hd_j16_liuyu_regent_exec_effect = {
 }
 
 ############################################################
+# E5-J45 补：刘裕秉政的维持（权臣位出缺时补装）
+# 原先刘裕的权臣位只在 E5-J52 复晋时装一次、E5-J45 在 408.2.1–409.4.1 兜底一次；此后若被别的系统罢掉（丞相去职、改投、天子更替后记录失效等），
+#   E5-J70 灭南燕以下各节点都要求「刘裕秉政」，会全部到期落空。
+# 生效期：刘裕曾秉政之后（复晋 hd_hev_404_restore，或 E5-J45 已 fire hd_j16_liuyu_regent_result），到 420.6.1、受禅（hd_nbc_song_done）为止；最多补 3 次。
+# 条件：h_china 当前没有有效权臣（有别人在位不顶替）；天子是司马氏、AI（玩家天子自己罢的不硬装回去）；刘裕在世、有地、未被囚、在天子一系、不是天子。
+# 执行同 E5-J45：改投天子后 hd_court_install_regency_effect；已受宋公、宋王时权臣主头衔记录照 E5-J84、J88 重写。不发新闻。
+# 变量：hd_j16_liuyu_regent_redo（已补次数）、hd_j16_liuyu_regent_keep_wlog
+############################################################
+hd_j16_node_liuyu_regent_keep_effect = {
+	if = {
+		limit = {
+			current_date < 420.6.1
+			OR = {
+				has_global_variable = hd_hev_404_restore
+				has_global_variable = hd_j16_liuyu_regent_result
+			}
+			NOT = { has_global_variable = hd_nbc_song_done }
+			OR = {
+				NOT = { has_global_variable = hd_j16_liuyu_regent_redo }
+				global_var:hd_j16_liuyu_regent_redo < 3
+			}
+			NOT = { hd_court_has_regent_trigger = yes }
+			NOT = { hd_j16_dead_trigger = { ID = suiyuli_liu_013 } }
+		}
+		hd_j16_370b_res_effect = { ID = suiyuli_liu_013 AS = hd_j16_lk_liu }
+		hd_j16_395s_jin_emperor_effect = yes
+		if = {
+			limit = {
+				exists = scope:hd_j16_395_emp
+				scope:hd_j16_395_emp = { is_ai = yes }
+				scope:hd_j16_lk_liu ?= {
+					is_landed = yes
+					is_imprisoned = no
+					NOT = { this = scope:hd_j16_395_emp }
+					top_liege ?= scope:hd_j16_395_emp
+				}
+			}
+			scope:hd_j16_lk_liu = {
+				hd_nbc_swear_fealty_effect = { LIEGE = scope:hd_j16_395_emp }
+				if = {
+					limit = {
+						liege ?= scope:hd_j16_395_emp
+						hd_court_regent_eligible_trigger = yes
+					}
+					hd_court_install_regency_effect = yes
+				}
+			}
+			if = {
+				limit = { scope:hd_j16_lk_liu = { hd_court_is_regent_trigger = yes } }
+				if = {
+					limit = { NOT = { has_global_variable = hd_j16_liuyu_regent_redo } }
+					set_global_variable = { name = hd_j16_liuyu_regent_redo value = 0 }
+				}
+				change_global_variable = { name = hd_j16_liuyu_regent_redo add = 1 }
+				# 已受宋公、宋王：主头衔是宋国，权臣主头衔记录照 E5-J84、J88 重写（装权臣时会先记成丞相）
+				if = {
+					limit = {
+						exists = global_var:hd_j16_song_fief
+						scope:hd_j16_lk_liu = { has_title = global_var:hd_j16_song_fief }
+					}
+					title:h_china = { set_variable = { name = hd_court_regent_title value = scope:hd_j16_lk_liu.primary_title } }
+				}
+				debug_log = "HD_J16 e5_j45 FIRE regent_reinstalled"
+			}
+			else_if = {
+				limit = { NOT = { has_global_variable = hd_j16_liuyu_regent_keep_wlog } }
+				set_global_variable = hd_j16_liuyu_regent_keep_wlog
+				debug_log = "HD_J16 e5_j45 WAIT reinstall_failed"
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_global_variable = hd_j16_liuyu_regent_keep_wlog } }
+			set_global_variable = hd_j16_liuyu_regent_keep_wlog
+			debug_log = "HD_J16 e5_j45 WAIT reinstall_not_ready"
+		}
+	}
+}
+
+############################################################
 # E5-J60 卢循据番禺【严】（原 H3；与历史入侵 luxun 的分工见 06 §3.1）
 # 窗口 404.10.15 – 406.1.1。卢循 lu_xun_4 在世、无地、成年；番禺 c_uuii_p_6157 的持有者不是卢循。
 # 卢循收 hd_nbc.0230：a 据番禺、自立、攻南海 / b 不动。
@@ -1076,6 +1224,35 @@ hd_j16_chuzhen_exec_effect = {
 			hd_j16_370b_grantable_trigger = { DUCHY = scope:hd_j16_cz_duchy TO = scope:hd_j16_cz_who }
 		}
 		hd_j16_370b_grant_duchy_effect = { DUCHY = scope:hd_j16_cz_duchy TO = scope:hd_j16_cz_who LOG = e5_j53 }
+		# 「镇江陵」：江陵县在覆舟山时已划给桓玄、复晋后转到天子名下，不随南郡走；这里另交给出镇者。
+		#   只从晋一系的 AI 手里取，且不取其最后一县（天子已还都建康时江陵是余县）
+		if = {
+			limit = {
+				scope:hd_j16_cz_duchy = title:d_nanjun
+				scope:hd_j16_cz_who = { has_title = title:d_nanjun }
+				title:c_uuii_p_1813.holder ?= {
+					is_ai = yes
+					NOT = { this = scope:hd_j16_cz_who }
+					hd_j16_370b_in_jin_trigger = yes
+					any_held_title = {
+						count >= 2
+						tier = tier_county
+						is_landless_type_title = no
+						is_noble_family_title = no
+					}
+				}
+			}
+			create_title_and_vassal_change = { type = granted save_scope_as = hd_j16_cz_change add_claim_on_loss = no }
+			title:c_uuii_p_1813 = {
+				change_title_holder = {
+					holder = scope:hd_j16_cz_who
+					change = scope:hd_j16_cz_change
+					take_baronies = yes
+				}
+			}
+			resolve_title_and_vassal_change = scope:hd_j16_cz_change
+			debug_log = "HD_J16 e5_j53 FIRE jiangling_county"
+		}
 		if = {
 			limit = { scope:hd_j16_cz_duchy = title:d_nanjun }
 			set_global_variable = hd_j16_daogui_jiangling_result
@@ -1946,8 +2123,9 @@ hd_j16_395s_revolt_effect = {
 			is_landed = yes
 			is_independent_ruler = no
 		}
+		# 同 E5-J50：改用郡国制「要求独立」CB
 		start_war = {
-			cb = independence_war
+			cb = hd_dc_demand_independence_war
 			target = liege
 		}
 	}
@@ -1955,7 +2133,7 @@ hd_j16_395s_revolt_effect = {
 		limit = {
 			any_character_war = {
 				primary_attacker = scope:hd_j16_rv_who
-				using_cb = independence_war
+				hd_j16_395_indep_war_cb_trigger = yes
 			}
 		}
 		if = {
@@ -1969,7 +2147,7 @@ hd_j16_395s_revolt_effect = {
 			random_character_war = {
 				limit = {
 					primary_attacker = scope:hd_j16_rv_who
-					using_cb = independence_war
+					hd_j16_395_indep_war_cb_trigger = yes
 				}
 				if = {
 					limit = {
