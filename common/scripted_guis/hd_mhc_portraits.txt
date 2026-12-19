@@ -1,0 +1,184 @@
+﻿hd_mhc_role_buddhist_clergy = {
+	scope = character
+	is_shown = {
+		hd_mhc_portrait_available = yes
+		religion = religion:buddhism_religion
+		is_clergy = yes
+	}
+}
+
+mhc_show_martial = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		OR = {
+			has_trait = education_martial_3
+			has_trait = education_martial_4
+			has_trait = education_martial_5
+		}
+	}
+}
+
+mhc_show_diplomacy = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		OR = {
+			has_trait = education_diplomacy_3
+			has_trait = education_diplomacy_4
+			has_trait = education_diplomacy_5
+		}
+	}
+}
+
+mhc_show_stewardship = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		OR = {
+			has_trait = education_stewardship_3
+			has_trait = education_stewardship_4
+			has_trait = education_stewardship_5
+		}
+	}
+}
+
+mhc_show_intrigue = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		OR = {
+			has_trait = education_intrigue_3
+			has_trait = education_intrigue_4
+			has_trait = education_intrigue_5
+		}
+	}
+}
+
+mhc_show_learning = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		OR = {
+			has_trait = education_learning_3
+			has_trait = education_learning_4
+			has_trait = education_learning_5
+		}
+	}
+}
+
+# 在 GUI_portraits.gui 中先判定身份和官职，再按教育选动作。
+mhc_role_emperor = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		hd_han_pool_emperor_trigger = yes
+	}
+}
+
+mhc_role_consort = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		primary_spouse ?= { hd_han_pool_emperor_trigger = yes primary_spouse ?= root }
+	}
+}
+
+mhc_role_diarch = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		liege.diarch ?= this
+	}
+}
+
+mhc_role_minister_grand_marshal = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		OR = {
+			hd_han_central_seat_trigger = { POSITION = minister_grand_marshal TITLE = e_minister_grand_marshal }
+			WJ_dasima_retention_trigger = yes
+		}
+	}
+}
+
+hd_mhc_role_cheng_xiang = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		hd_han_central_seat_trigger = { POSITION = WJ_minister_cheng_xiang TITLE = e_WJ_minister_cheng_xiang }
+	}
+}
+
+mhc_role_minister_personnel = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = minister_personnel
+	}
+}
+
+mhc_role_minister_justice = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = minister_justice
+	}
+}
+
+mhc_role_minister_works = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = minister_works
+	}
+}
+
+mhc_role_councillor_chancellor = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = councillor_chancellor
+	}
+}
+
+mhc_role_councillor_marshal = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = councillor_marshal
+	}
+}
+
+mhc_role_councillor_steward = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = councillor_steward
+	}
+}
+
+mhc_role_councillor_spymaster = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = councillor_spymaster
+	}
+}
+
+mhc_role_councillor_court_chaplain = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		has_council_position = councillor_court_chaplain
+	}
+}
+
+mhc_role_governor = {
+	scope = character
+	is_shown = {
+		mhc_education_portrait_eligible = yes
+		east_asian_governor_trigger = yes
+	}
+}

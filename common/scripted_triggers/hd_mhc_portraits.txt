@@ -1,0 +1,16 @@
+﻿hd_mhc_portrait_available = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOR = {
+		has_trait = incapable
+		has_trait = wounded_2
+		has_trait = wounded_3
+		has_trait = maimed
+	}
+}
+
+mhc_education_portrait_eligible = {
+	hd_mhc_portrait_available = yes
+	hd_han_pool_culture_trigger = yes
+}

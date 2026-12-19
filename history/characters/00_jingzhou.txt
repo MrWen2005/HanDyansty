@@ -1,7 +1,7 @@
 ﻿##荆州
 #1.襄阳蔡氏 2.南阳张氏 3.江夏黄氏 4.南阳来氏 5.襄阳庞氏 6.长沙桓氏 7.江夏刘氏 8.南阳何氏 9.零陵蒋氏 10.南阳邓氏
 #11.长沙邓氏 12.顺阳范氏 13.江夏费氏 14.零陵黄氏 15.南阳黄氏 16.南郡霍氏 17.安众刘氏（涅阳刘氏）18.桂阳罗氏 19.南阳席氏 20.南阳乐氏 
-#21.南阳宗氏 22.襄阳蒯氏
+#21.南阳宗氏 22.襄阳蒯氏 23.南阳湖阳樊氏 24.南阳新野阴氏 25.南郡芊氏
 #襄阳蔡氏
 cai_zhao={#蔡昭
 	name="uuii_book_cai_zhao_name" #昭
@@ -1188,9 +1188,9 @@ jiangxia_liu_001 ={#刘氏
 	culture="jingzhou"
 	rite="jingxue"
 	father= liu_zhang_4
-	#spouse = 费宾伯
+	#spouse = fei_guan #江夏费观
 	female = yes
-	189.7.1={
+	192.7.1={
 		birth=yes
 	}
 	219.7.1={
@@ -1209,7 +1209,7 @@ jiangxia_liu_002 ={#刘循 蜀汉奉车中郎将
 	rite="jingxue"
 	father= liu_zhang_4
 	#spouse = 河南庞氏，父羲 巴西太守
-	185.7.1={
+	188.7.1={
 		birth=yes
 	}
 	244.7.1={
@@ -1285,9 +1285,10 @@ liu_mao_2={#刘瑁 平寇将军
 	health=5.5
 	
 	 
-	160.7.1={
+	168.7.1={
 		birth=yes
 	}
+	193.7.1 = { add_spouse = wu_xian_2 } ## 人物包原值 190.1.1，顺延至吴氏满十六岁
 	206.7.1={
 		death=yes
 	}
@@ -1321,7 +1322,7 @@ liu_zhang_4={
 	trait=content
 	trait=craven
 	trait=trusting
-	164.7.1={
+	170.7.1={
 		birth=yes
 	}
 	219.7.1={
@@ -1336,7 +1337,7 @@ jiangxia_liu_003 ={#刘阐 吴益州刺史 御史中丞
 	culture="jingzhou"
 	rite="jingxue"
 	father= liu_zhang_4
-	192.7.1={
+	194.7.1={
 		birth=yes
 	}
 	245.7.1={
@@ -1604,9 +1605,9 @@ he_yan={#何晏字平叔
 #零陵蒋氏
 ##### 【蒋端】
 jiang_duan={
-	name="uuii_book_jiang_duan_name" #端
+	name="Duan_7AEF" #端
 	trait = historical_character
-	dynasty_house="house_111010013004013" #零陵蒋氏
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
 	culture = jingzhou
 	rite="jingxue"
 	diplomacy="7"
@@ -1624,9 +1625,9 @@ jiang_duan={
 }
 ##### 【蒋爱莲】
 jiang_ai_lian={
-	name="uuii_book_jiang_ai_lian_name" #爱莲
+	name="Ailian_7231_83B2" #爱莲
 	trait = historical_character
-	dynasty_house="house_111010013004013" #零陵蒋氏
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
 	female=yes
 	father="jiang_duan"
 	culture = jingzhou
@@ -1646,9 +1647,9 @@ jiang_ai_lian={
 }
 ##### 【蒋兴】
 jiang_xing={
-	name="uuii_book_jiang_xing_name" #兴
+	name="Xing_5174" #兴
 	trait = historical_character
-	dynasty_house="house_111010013004013" #零陵蒋氏
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
 	father="jiang_duan"
 	culture = jingzhou
 	rite="jingxue"
@@ -1658,18 +1659,20 @@ jiang_xing={
 	intrigue="7"
 	learning="8"
 	prowess="5"
-	166.7.1={
+	152.7.1={
 		birth=yes
 	}
+	179.1.1 = { add_spouse = quanling_liu_shi } ## 泉陵刘氏，按蒋琬生年前一年推定婚期
+
 	208.7.1={
 		death=yes
 	}
 }
 ##### 【蒋幼君】
 jiang_you_jun={
-	name="uuii_book_jiang_you_jun_name" #幼君
+	name="Youjun_5E7C_541B" #幼君
 	trait = historical_character
-	dynasty_house="house_111010013004013" #零陵蒋氏
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
 	father="jiang_duan"
 	culture = jingzhou
 	rite="jingxue"
@@ -1687,13 +1690,14 @@ jiang_you_jun={
 		death=yes
 	}
 }
-jiang_wan={#蒋琬，字公琰，
-	name="uuii_book_jiang_wan_name" #琬
+jiang_wan={#蒋琬，字公琰
+	name="Wan_742C" #琬
 	trait = historical_character
 	trait = intellect_good_2 # 原版 han_lean_jiang_78
 	trait = loyal # 原版 han_lean_jiang_78
-	dynasty_house="house_111010013004013" #零陵蒋氏
+	dynasty_house="house_111010013004013" #零陵湘乡蒋氏
 	father="jiang_xing"
+	mother = quanling_liu_shi #泉陵刘氏
 	culture = jingzhou
 	rite="jingxue"
 	diplomacy="16"
@@ -1703,13 +1707,13 @@ jiang_wan={#蒋琬，字公琰，
 	learning="8"
 	prowess="7"
 	health=5.5
-	
+
 	trait=education_stewardship_5
-	 
+
 	trait=diligent
 	trait=honest
 	trait=generous
-	188.7.1={
+	180.7.1={
 		birth=yes
 	}
 	246.7.1={
@@ -1719,7 +1723,7 @@ jiang_wan={#蒋琬，字公琰，
 #南阳许氏
 ##### 【许攸】
 xu_you={
-	name="uuii_book_xu_you_name" #攸
+	name="You_6538" #攸
 	trait = historical_character
 	dynasty_house="house_111010020001013"
 	culture = jingzhou
@@ -3394,7 +3398,7 @@ fei_guan={#费观字宾伯
 	188.7.1={
 		birth=yes
 	}
-	206.1.1 = { add_spouse = jiangxia_liu_001 }
+	208.7.1 = { add_spouse = jiangxia_liu_001 } ## 原值 206.1.1，顺延至刘氏满十六岁
 	224.7.1={
 		death=yes #年三十七卒
 	}
@@ -6245,4 +6249,1033 @@ kuai_yi={#蒯异
 	249.7.1={
 		death=yes
 	}
+}
+
+#南阳湖阳樊氏
+huyang_fan_001 = { #樊延
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Yan_5EF6"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	-145.1.1 = { birth = yes }
+	-75.1.1 = { death = yes }
+}
+#樊忠一支
+huyang_fan_002 = { #樊振
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Zhen_632F"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_001
+	-120.1.1 = { birth = yes }
+	-55.1.1 = { death = yes }
+}
+huyang_fan_003 = { #樊昭
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Zhao_662D"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_002
+	-95.1.1 = { birth = yes }
+	-35.1.1 = { death = yes }
+}
+huyang_fan_004 = { #樊熙
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Xi_7199"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_003
+	-70.1.1 = { birth = yes }
+	-15.1.1 = { death = yes }
+}
+huyang_fan_005 = { #樊忠，更父侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Zhong_5FE0"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_004
+	-40.1.1 = { birth = yes }
+	35.1.1 = { death = yes }
+}
+#宏兄子寻
+huyang_fan_006 = { #樊隆，樊重长子、樊寻父；图中佚名，暂拟名
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Long_9686"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_zhong
+	-35.1.1 = { birth = yes }
+	40.1.1 = { death = yes }
+}
+huyang_fan_007 = { #樊寻，玄乡侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Xun_5BFB"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_006
+	15.1.1 = { birth = yes }
+	85.1.1 = { death = yes }
+}
+huyang_fan_008 = { #樊承，樊调曾祖
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Cheng_627F"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_zhong
+	-15.1.1 = { birth = yes }
+	65.1.1 = { death = yes }
+}
+huyang_fan_009 = { #樊恪，樊调祖父
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Ke_606A"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_008
+	5.1.1 = { birth = yes }
+	75.1.1 = { death = yes }
+}
+huyang_fan_010 = { #樊毅，樊调父
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Yi_6BC5"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_009
+	25.1.1 = { birth = yes }
+	90.1.1 = { death = yes }
+}
+huyang_fan_012 = { #樊松女，樊调与梁嫕之女
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Songnv_677E_5973"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	female = yes
+	father = fan_diao
+	mother = anding_liang_013 #梁嫕
+	78.1.1 = { birth = yes }
+	130.1.1 = { death = yes }
+}
+huyang_fan_013 = { #樊氏，樊重女，适何氏
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	female = yes
+	father = fan_zhong
+	#spouse = 何氏
+	-25.1.1 = { birth = yes }
+	40.1.1 = { death = yes }
+}
+
+#樊重一支
+huyang_fan_014 = { #樊峻
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Jun_5CFB"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_001
+	-120.1.1 = { birth = yes }
+	-50.1.1 = { death = yes }
+}
+huyang_fan_015 = { #樊俭，樊重父
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Jian_4FED"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_014
+	-90.1.1 = { birth = yes }
+	-20.1.1 = { death = yes }
+}
+huyang_fan_017 = { #樊穆，樊重同产弟
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Mu_7A46"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_015
+	-55.1.1 = { birth = yes }
+	10.1.1 = { death = yes }
+}
+huyang_fan_019 = { #樊丹，射阳侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Dan_4E39"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_zhong
+	-22.1.1 = { birth = yes }
+	45.1.1 = { death = yes }
+}
+huyang_fan_020 = { #樊娴都，光武帝刘秀生母
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Xiandu_5A34_90FD"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	female = yes
+	father = fan_zhong
+	## 人物包原生年 -30.1.1、婚期 -15.1.1，按长子刘縯生年 -16 及成婚年龄推定。
+	-33.1.1 = { birth = yes }
+	-17.1.1 = { add_spouse = liu_qin } #刘钦，南顿令
+	20.1.1 = { death = yes }
+}
+huyang_fan_021 = { #樊肃，樊重子、樊瑞曾祖
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Su_8083"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_zhong
+	-25.1.1 = { birth = yes }
+	60.1.1 = { death = yes }
+}
+huyang_fan_022 = { #樊靖，樊瑞祖父
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Jing_9756"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_021
+	## 人物包原生年 0.1.1，避开公元零年。
+	1.1.1 = { birth = yes }
+	75.1.1 = { death = yes }
+}
+huyang_fan_023 = { #樊瑞，樊准父
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Rui_745E"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_022
+	25.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+huyang_fan_024 = { #樊谦，樊准兄
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Qian_8C26"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_023
+	48.1.1 = { birth = yes }
+	92.1.1 = { death = yes }
+}
+huyang_fan_026 = { #樊豫，樊准兄子
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Yu_8C6B"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_024
+	80.1.1 = { birth = yes }
+	140.1.1 = { death = yes }
+}
+huyang_fan_027 = { #樊氏，刘弘字孺孙之妻，樊娴都从妹
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	female = yes
+	father = huyang_fan_017
+	#spouse = 刘弘，字孺孙；子刘敏、刘国已见01_peiguo_liu
+	-28.1.1 = { birth = yes }
+	-7.1.1 = { add_spouse = peifengyi_liu_076 } ## 按长子刘敏生年前一年推定婚期
+	45.1.1 = { death = yes }
+}
+#樊宏诸子
+huyang_fan_030 = { #樊茂，平望侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Mao_8302"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_hong
+	5.1.1 = { birth = yes }
+	70.1.1 = { death = yes }
+}
+huyang_fan_031 = { #樊鲔
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Wei_9C94"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_hong
+	10.1.1 = { birth = yes }
+	80.1.1 = { death = yes }
+}
+
+#燕侯支
+huyang_fan_032 = { #樊汜，燕侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Si_6C5C"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_tiao
+	25.1.1 = { birth = yes }
+	90.1.1 = { death = yes }
+}
+huyang_fan_033 = { #樊郴，郎官
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Chen_90F4"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_tiao
+	30.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+huyang_fan_034 = { #樊梵，字文高，大鸿胪
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Fan_68B5"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_tiao
+	35.1.1 = { birth = yes }
+	100.1.1 = { death = yes }
+}
+huyang_fan_035 = { #樊时，燕侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Shi_65F6"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_032
+	52.1.1 = { birth = yes }
+	115.1.1 = { death = yes }
+}
+huyang_fan_036 = { #樊建，燕侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Jian_5EFA"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_035
+	72.1.1 = { birth = yes }
+	135.1.1 = { death = yes }
+}
+huyang_fan_037 = { #樊盼，燕侯
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Pan_76FC"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_035
+	75.1.1 = { birth = yes }
+	140.1.1 = { death = yes }
+}
+huyang_fan_038 = { #樊尚，燕侯，樊盼子
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Shang_5C1A"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_037
+	102.1.1 = { birth = yes }
+	155.1.1 = { death = yes }
+}
+
+#平望侯、樊鲔支
+huyang_fan_039 = { #樊景，平望侯樊茂子
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Jing_666F"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_030
+	30.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+huyang_fan_040 = { #樊演，武骑都尉
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Yan_6F14"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_039
+	55.1.1 = { birth = yes }
+	120.1.1 = { death = yes }
+}
+huyang_fan_041 = { #樊赏，娶楚王女刘氏
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Shang_8D4F"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_031
+	#spouse = 刘氏，楚王女
+	40.1.1 = { birth = yes }
+	100.1.1 = { death = yes }
+}
+
+huyang_fan_042 = { #樊逸
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Yi_9038" #随机
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = huyang_fan_019
+	12.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+huyang_fan_044 = { #樊某，樊英子
+	dynasty_house = huyang_fan #南阳湖阳樊氏
+	name = "Yi_5F5D" #随机
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	father = fan_ying_2
+	95.1.1 = { birth = yes }
+	144.1.1 = { death = yes }
+}
+
+#南阳新野阴氏
+xinye_yin_001 = { #阴子公
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Zigong_5B50_516C"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 5
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	health = 5.5
+	-105.1.1 = { birth = yes }
+	-45.1.1 = { death = yes }
+}
+
+xinye_yin_002 = { #阴子方，宣帝时人
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Zifang_5B50_65B9"
+	trait = historical_character
+	father = xinye_yin_001
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 5
+	stewardship = 8
+	intrigue = 7
+	learning = 6
+	prowess = 5
+	health = 5.5
+	-70.1.1 = { birth = yes }
+	-20.1.1 = { death = yes }
+}
+
+xinye_yin_003 = { #阴幼公
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Yougong_5E7C_516C"
+	trait = historical_character
+	father = xinye_yin_002
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	-40.1.1 = { birth = yes }
+	8.1.1 = { death = yes }
+}
+
+xinye_yin_004 = { #阴陆，字君孟，宣恩哀侯，妻邓氏
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Lu_9646"
+	trait = historical_character
+	father = xinye_yin_003
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	-25.1.1 = { birth = yes }
+	20.1.1 = { death = yes }
+}
+
+xinye_yin_006 = { #阴氏，光烈皇后姊，邓让妻
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	trait = honest
+	father = xinye_yin_004
+	#spouse = deng_rang
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 4
+	health = 5.5
+	-1.1.1 = { birth = yes }
+	40.1.1 = { death = yes }
+}
+
+xinye_yin_008 = { #阴䜣，宣义恭侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Xin_4723"
+	trait = historical_character
+	father = xinye_yin_004
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	2.1.1 = { birth = yes }
+	33.1.1 = {
+		death = { death_reason = death_murder }
+	}
+}
+
+xinye_yin_011 = { #阴躬，原鹿侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Gong_8EAC"
+	trait = historical_character
+	father = yin_shi
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	health = 5.5
+	20.1.1 = { birth = yes }
+	82.1.1 = { death = yes }
+}
+
+xinye_yin_012 = { #阴璜，原鹿侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Huang_749C"
+	trait = historical_character
+	father = xinye_yin_011
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 6
+	learning = 5
+	prowess = 6
+	health = 5.5
+	45.1.1 = { birth = yes }
+	113.1.1 = {
+		death = { death_reason = death_murder }
+	}
+}
+
+xinye_yin_013 = { #阴淑，原鹿侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shu_6DD1"
+	trait = historical_character
+	trait = honest
+	father = xinye_yin_011
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 5
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	health = 5.5
+	50.1.1 = { birth = yes }
+	125.1.1 = { death = yes }
+}
+
+xinye_yin_014 = { #阴鲔，原鹿侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Wei_9C94"
+	trait = historical_character
+	father = xinye_yin_013
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 5
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	80.1.1 = { birth = yes }
+	145.1.1 = { death = yes }
+}
+
+xinye_yin_015 = { #阴纲，吴房侯，妻邓氏
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Gang_7EB2"
+	trait = historical_character
+	trait = education_intrigue_3
+	trait = ambitious
+	father = xinye_yin_036
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 8
+	learning = 6
+	prowess = 7
+	health = 5.5
+	55.1.1 = { birth = yes }
+	102.1.1 = {
+		death = { death_reason = death_suicide }
+	}
+}
+
+xinye_yin_016 = { #阴轶，黄门侍郎
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Yi_8F76"
+	trait = historical_character
+	father = xinye_yin_015
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 5
+	stewardship = 6
+	intrigue = 7
+	learning = 6
+	prowess = 5
+	health = 5.5
+	75.1.1 = { birth = yes }
+	120.1.1 = { death = yes }
+}
+
+xinye_yin_017 = { #阴辅，黄门侍郎
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Fu_8F85"
+	trait = historical_character
+	father = xinye_yin_015
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	health = 5.5
+	78.1.1 = { birth = yes }
+	102.1.1 = {
+		death = { death_reason = death_dungeon }
+	}
+}
+
+xinye_yin_018 = { #阴敞，黄门侍郎
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Chang_655E"
+	trait = historical_character
+	father = xinye_yin_015
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	health = 5.5
+	80.1.1 = { birth = yes }
+	125.1.1 = { death = yes }
+}
+
+xinye_yin_019 = { #阴氏，汉和帝阴皇后
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	trait = arrogant
+	father = xinye_yin_015
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 8
+	martial = 4
+	stewardship = 7
+	intrigue = 7
+	learning = 7
+	prowess = 4
+	health = 5.5
+	80.1.1 = { birth = yes }
+	96.2.1 = { add_spouse = liu_zhao }
+	102.1.1 = { death = yes }
+}
+
+xinye_yin_020 = { #阴庆，鲖阳侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Qing_5E86"
+	trait = historical_character
+	trait = education_stewardship_3
+	trait = honest
+	father = yin_xing
+	culture = han
+	rite = jingxue
+	diplomacy = 8
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	health = 5.5
+	## 人物包原值 15.1.1，按亲属年代推定为 23.1.1。
+	23.1.1 = { birth = yes }
+	80.1.1 = { death = yes }
+}
+
+xinye_yin_021 = { #阴琴，鲖阳侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Qin_7434"
+	trait = historical_character
+	father = xinye_yin_020
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	45.1.1 = { birth = yes }
+	105.1.1 = { death = yes }
+}
+
+xinye_yin_022 = { #阴万全，鲖阳侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Wanquan_4E07_5168"
+	trait = historical_character
+	father = xinye_yin_021
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 6
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 6
+	health = 5.5
+	70.1.1 = { birth = yes }
+	130.1.1 = { death = yes }
+}
+
+xinye_yin_023 = { #阴桂，鲖阳侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Gui_6842"
+	trait = historical_character
+	father = xinye_yin_022
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 7
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	health = 5.5
+	95.1.1 = { birth = yes }
+	160.1.1 = { death = yes }
+}
+
+xinye_yin_024 = { #阴博，㶏强侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Bo_535A"
+	trait = historical_character
+	father = yin_xing
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 8
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	prowess = 8
+	health = 5.5
+	## 人物包原值 20.1.1，按亲属年代推定为 24.1.1。
+	24.1.1 = { birth = yes }
+	85.1.1 = { death = yes }
+}
+
+xinye_yin_025 = { #阴员，郎官
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Yuan_5458"
+	trait = historical_character
+	father = yin_xing
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	health = 5.5
+	25.1.1 = { birth = yes }
+	90.1.1 = { death = yes }
+}
+
+xinye_yin_026 = { #阴丹，郎官
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Dan_4E39"
+	trait = historical_character
+	father = yin_xing
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	health = 5.5
+	28.1.1 = { birth = yes }
+	92.1.1 = { death = yes }
+}
+
+xinye_yin_029 = { #阴氏，汉明帝贵人，梁节王刘畅母
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	trait = beauty_good_3
+	father = xinye_yin_038
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 8
+	martial = 4
+	stewardship = 7
+	intrigue = 7
+	learning = 7
+	prowess = 4
+	health = 5.5
+	25.1.1 = { birth = yes }
+	52.1.1 = { add_spouse = liu_yang }
+	85.1.1 = { death = yes }
+}
+
+xinye_yin_031 = { #阴党
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Dang_515A"
+	trait = historical_character
+	father = xinye_yin_008
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 7
+	learning = 6
+	prowess = 7
+	health = 5.5
+	25.1.1 = { birth = yes }
+	80.1.1 = { death = yes }
+}
+
+xinye_yin_032 = { #阴盛，无锡侯
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Sheng_76DB"
+	trait = historical_character
+	father = yin_song_2
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 7
+	stewardship = 8
+	intrigue = 6
+	learning = 6
+	prowess = 7
+	health = 5.5
+	40.1.1 = { birth = yes }
+	105.1.1 = { death = yes }
+}
+
+xinye_yin_033 = { #阴氏，新野敬君，光烈皇后从弟女，邓训妻，和熹邓皇后母
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	trait = compassionate
+	trait = honest
+	father = xinye_yin_038
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 8
+	martial = 5
+	stewardship = 8
+	intrigue = 7
+	learning = 8
+	prowess = 4
+	health = 5.5
+	50.1.1 = { birth = yes }
+	75.1.1 = { add_spouse = xingye_deng_005 }
+	110.1.1 = { death = yes }
+}
+
+xinye_yin_034 = { #阴氏，开封君，梁商妻
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	trait = honest
+	father = yin_tang
+	culture = han
+	rite = jingxue
+	female = yes
+	diplomacy = 8
+	martial = 5
+	stewardship = 8
+	intrigue = 7
+	learning = 7
+	prowess = 4
+	health = 5.5
+	74.1.1 = { birth = yes }
+	92.1.1 = { add_spouse = anding_liang_017 }
+	150.1.1 = { death = yes }
+}
+
+xinye_yin_035 = { #阴?，阴幼公之子，阴嵩父
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Mao_8302"
+	trait = historical_character
+	father = xinye_yin_003
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	## 人物包原值 -10.1.1，按亲属年代推定为 -15.1.1。
+	-15.1.1 = { birth = yes }
+	55.1.1 = { death = yes }
+}
+
+xinye_yin_036 = { #阴?，阴识子，阴纲父
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Hui_5FBD"
+	trait = historical_character
+	father = yin_shi
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	health = 5.5
+	15.1.1 = { birth = yes }
+	75.1.1 = { death = yes }
+}
+
+xinye_yin_037 = { #阴?，新野敬君祖辈
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Yi_6BC5"
+	trait = historical_character
+	father = xinye_yin_003
+	culture = han
+	rite = jingxue
+	diplomacy = 6
+	martial = 6
+	stewardship = 6
+	intrigue = 6
+	learning = 6
+	prowess = 6
+	health = 5.5
+	## 人物包原值 10.1.1，改用本次人物包修订日期。
+	-15.1.1 = { birth = yes }
+	60.1.1 = { death = yes }
+}
+
+xinye_yin_038 = { #阴?，新野敬君父
+	dynasty_house = xinye_yin #南阳新野阴氏
+	name = "Su_8083"
+	trait = historical_character
+	father = xinye_yin_037
+	culture = han
+	rite = jingxue
+	diplomacy = 7
+	martial = 5
+	stewardship = 7
+	intrigue = 6
+	learning = 6
+	prowess = 5
+	health = 5.5
+	## 人物包原值 30.1.1，改用本次人物包修订日期。
+	7.1.1 = { birth = yes }
+	70.1.1 = { death = yes }
+}
+
+#南郡芊氏
+qian_xiong = { #芊雄，隋右卫将军
+	dynasty_house = nanjun_qian #南郡芊氏
+	name = "Xiong_96C4"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	540.1.1 = { birth = yes }
+	600.1.1 = { death = yes }
+}
+
+qian_an = { #芊安，芊雄子；随机补名
+	dynasty_house = nanjun_qian #南郡芊氏
+	name = "An_5B89"
+	trait = historical_character
+	father = qian_xiong
+	culture = han
+	rite = jingxue
+	565.1.1 = { birth = yes }
+	630.1.1 = { death = yes }
+}
+
+qian_ming = { #芊明，芊安子，芊端父；随机补名
+	dynasty_house = nanjun_qian #南郡芊氏
+	name = "Ming_660E"
+	trait = historical_character
+	father = qian_an
+	culture = han
+	rite = jingxue
+	595.1.1 = { birth = yes }
+	665.1.1 = { death = yes }
+}
+
+qian_duan = { #芊端，唐金吾将军，芊雄曾孙
+	dynasty_house = nanjun_qian #南郡芊氏
+	name = "Duan_7AEF"
+	trait = historical_character
+	father = qian_ming
+	culture = han
+	rite = jingxue
+	625.1.1 = { birth = yes }
+	690.1.1 = { death = yes }
 }

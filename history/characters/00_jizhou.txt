@@ -7969,3 +7969,187 @@ zhongshan_liu_015 = { #刘沼，字明信 梁后军（临川王萧宏）记室�
 		death = yes
 	}
 }
+
+zhending_guo_001 = { #郭宁，郭昌等父；图中佚名，暂拟名
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Ning_5B81"
+	trait = historical_character
+	culture = han
+	rite = jingxue
+	-50.1.1 = { birth = yes }
+	5.1.1 = { death = yes }
+}
+
+zhending_guo_004 = { #郭圣通，光武帝皇后、沛太后
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Shengtong_5723_901A"
+	trait = historical_character
+	father = guo_chang
+	mother = guo_zhu
+	culture = han
+	rite = jingxue
+	female = yes
+	5.1.1 = { birth = yes }
+	24.1.1 = { add_spouse = liu_xiu }
+	52.1.1 = { death = yes }
+}
+
+zhending_guo_005 = { #郭氏，郭昌女，冯氏妻
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	father = guo_chang
+	mother = guo_zhu
+	#spouse = 冯氏
+	culture = han
+	rite = jingxue
+	female = yes
+	10.1.1 = { birth = yes }
+	60.1.1 = { death = yes }
+}
+
+zhending_guo_002 = { #郭固，郭竟、郭匡父；图中佚名，暂拟名
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Gu_56FA"
+	trait = historical_character
+	father = zhending_guo_001
+	culture = han
+	rite = jingxue
+	-18.1.1 = { birth = yes }
+	45.1.1 = { death = yes }
+}
+
+zhending_guo_006 = { #郭梁，郭昌弟，早终无子；女郭氏适陈茂
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Liang_6881"
+	trait = historical_character
+	father = zhending_guo_001
+	culture = han
+	rite = jingxue
+	-15.1.1 = { birth = yes }
+	15.1.1 = { death = yes }
+}
+
+zhending_guo_007 = { #郭氏，郭梁女，陈茂妻
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Shi_6C0F"
+	trait = historical_character
+	father = zhending_guo_006
+	#spouse = 陈茂（南阳人，非现有 chen_mao）
+	culture = han
+	rite = jingxue
+	female = yes
+	10.1.1 = { birth = yes }
+	70.1.1 = { death = yes }
+}
+
+zhending_guo_003 = { #郭安，郭昌异母弟；图中佚名，暂拟名
+	dynasty_house = zhending_guo #真定郭氏
+	name = "An_5B89"
+	trait = historical_character
+	father = zhending_guo_001
+	culture = han
+	rite = jingxue
+	-10.1.1 = { birth = yes }
+	50.1.1 = { death = yes }
+}
+
+zhending_guo_008 = { #郭竟，新郪侯、东海相
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Jing_7ADF"
+	trait = historical_character
+	father = zhending_guo_002
+	culture = han
+	rite = jingxue
+	## 人物包原值 0.1.1，避开公元零年，推定为 1.1.1。
+	1.1.1 = { birth = yes }
+	60.1.1 = { death = yes }
+}
+
+zhending_guo_009 = { #郭匡，发干侯、大中大夫
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Kuang_5321"
+	trait = historical_character
+	father = zhending_guo_002
+	culture = han
+	rite = jingxue
+	5.1.1 = { birth = yes }
+	65.1.1 = { death = yes }
+}
+
+zhending_guo_010 = { #郭嵩，新郪侯
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Song_5D69"
+	trait = historical_character
+	father = zhending_guo_008
+	culture = han
+	rite = jingxue
+	30.1.1 = { birth = yes }
+	85.1.1 = { death = yes }
+}
+
+zhending_guo_011 = { #郭勤，伊亭侯
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Qin_52E4"
+	trait = historical_character
+	father = zhending_guo_010
+	culture = han
+	rite = jingxue
+	60.1.1 = { birth = yes }
+	115.1.1 = { death = yes }
+}
+
+zhending_guo_012 = { #郭勋，发干侯
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Xun_52CB"
+	trait = historical_character
+	father = zhending_guo_009
+	culture = han
+	rite = jingxue
+	35.1.1 = { birth = yes }
+	95.1.1 = { death = yes }
+}
+
+zhending_guo_013 = { #郭骏，观都侯
+	dynasty_house = zhending_guo #真定郭氏
+	name = "Jun_9A8F"
+	trait = historical_character
+	father = zhending_guo_012
+	culture = han
+	rite = jingxue
+	65.1.1 = { birth = yes }
+	120.1.1 = { death = yes }
+}
+
+hd_j16_shao_cheng = { #邵乘，邵续父
+	name = "Cheng_4E58"
+	dynasty_house = weijun_anyang_shao #魏郡安阳邵氏
+	culture = jizhou
+	rite = jingxue
+	trait = historical_character
+	230.1.1 = { birth = yes }
+	300.1.1 = { death = yes }
+}
+
+hd_j16_shao_yi = { #邵乂，邵续子
+	name = "Yi_4E42"
+	dynasty_house = weijun_anyang_shao #魏郡安阳邵氏
+	culture = jizhou
+	rite = jingxue
+	trait = historical_character
+	father = hd_j16_shao_xu
+	285.1.1 = { birth = yes }
+	350.1.1 = { death = yes }
+}
+
+hd_j16_shao_shi = { #邵氏，邵续女
+	name = "Shi_6C0F"
+	dynasty_house = weijun_anyang_shao #魏郡安阳邵氏
+	culture = jizhou
+	rite = jingxue
+	father = hd_j16_shao_xu
+	female = yes
+	trait = historical_character
+	288.1.1 = { birth = yes }
+	355.1.1 = { death = yes }
+}

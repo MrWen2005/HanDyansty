@@ -1,0 +1,144 @@
+﻿# 人际关系大修·包 A 第三期：亲信的主动结成——触发点
+# 一律先判开局闸门（hd_qx_ai_live_trigger = 包 C 的 hd_gx_live），剧本史实回放期间不结亲信。
+# 原版 on_action 都用 on_actions = { } 追加。
+#   年度：每个可玩统治者（含无地冒险者）一次。先掷骰，中了才扫自己的廷臣与直属封臣。
+#   开战：交战双方的 AI 主帅「用人之际」，数日后再试一次招募（各起一条效果链）。
+#   受封：受封者感念知遇，数十日后可能向封赏者委质。
+
+yearly_playable_pulse = { on_actions = { hd_qx_seek_yearly } }
+on_war_started = { on_actions = { hd_qx_seek_on_war_started } }
+on_title_gain = { on_actions = { hd_qx_seek_on_title_granted } }
+
+# 年度。root = 恩主一侧（AI 或玩家）。
+hd_qx_seek_yearly = {
+	trigger = {
+		hd_qx_ai_live_trigger = yes
+		hd_qx_seek_zhu_ready_trigger = yes
+	}
+	effect = {
+		# 士择主：恩主越有名望德行，下属越可能动念；恩主是玩家时收到来函
+		random = {
+			chance = hd_qx_seek_ganzhao_value
+			hd_qx_seek_touxiao_effect = yes
+		}
+		# 主求贤：只有 AI，且亲信未满所想之数
+		if = {
+			limit = {
+				is_ai = yes
+				hd_qx_seek_zhu_wants_trigger = yes
+			}
+			random = {
+				chance = hd_qx_seek_zhaomu_chance_value
+				hd_qx_seek_zhaomu_effect = yes
+			}
+		}
+	}
+}
+
+# 开战：带一年防重入旗标，连串开战只排一次。
+hd_qx_seek_on_war_started = {
+	trigger = {
+		hd_qx_ai_live_trigger = yes
+	}
+	effect = {
+		scope:attacker ?= {
+			if = {
+				limit = { hd_qx_seek_war_lord_trigger = yes }
+				add_character_flag = {
+					flag = hd_qx_seek_war_cd
+					days = 365
+				}
+				trigger_event = {
+					on_action = hd_qx_seek_war_check
+					days = { 5 20 }
+				}
+			}
+		}
+		scope:defender ?= {
+			if = {
+				limit = { hd_qx_seek_war_lord_trigger = yes }
+				add_character_flag = {
+					flag = hd_qx_seek_war_cd
+					days = 365
+				}
+				trigger_event = {
+					on_action = hd_qx_seek_war_check
+					days = { 5 20 }
+				}
+			}
+		}
+	}
+}
+
+# 排期：root = 恩主
+hd_qx_seek_war_check = {
+	trigger = {
+		is_ai = yes
+		is_at_war = yes
+		hd_qx_seek_zhu_ready_trigger = yes
+		hd_qx_seek_zhu_wants_trigger = yes
+	}
+	effect = {
+		random = {
+			chance = hd_qx_seek_war_chance_value
+			hd_qx_seek_zhaomu_effect = yes
+		}
+	}
+}
+
+# 受封：root = 受封者，scope:previous_holder = 封赏者。归属护栏同包 C 的 hd_gx_on_title_granted
+#（受封者此时须是封赏者的封臣，排除剧本回放等脚本转移）。受封者带一年旗标，连得数封只动念一次。
+hd_qx_seek_on_title_granted = {
+	trigger = {
+		hd_qx_ai_live_trigger = yes
+		scope:transfer_type ?= flag:granted
+		exists = scope:previous_holder
+		is_alive = yes
+		is_ai = yes
+		NOT = { has_character_flag = hd_qx_seek_grant_cd }
+		NOT = { any_relation = { type = hd_qx_zhu } }
+		scope:title ?= { tier >= tier_county }
+		liege ?= scope:previous_holder
+		scope:previous_holder = {
+			this != root
+			hd_qx_seek_zhu_ready_trigger = yes
+		}
+	}
+	effect = {
+		add_character_flag = {
+			flag = hd_qx_seek_grant_cd
+			days = 365
+		}
+		scope:previous_holder = { save_scope_as = hd_qx_s_zhu }
+		random = {
+			chance = hd_qx_seek_grant_chance_value
+			trigger_event = {
+				on_action = hd_qx_seek_grant_check
+				days = { 10 30 }
+			}
+		}
+	}
+}
+
+# 排期：root = 受封者，scope:hd_qx_s_zhu = 封赏者
+hd_qx_seek_grant_check = {
+	trigger = {
+		is_alive = yes
+		exists = scope:hd_qx_s_zhu
+		scope:hd_qx_s_zhu = { hd_qx_seek_zhu_ready_trigger = yes }
+		hd_qx_seek_ai_candidate_trigger = { ZHU = scope:hd_qx_s_zhu }
+		is_character_interaction_valid = {
+			recipient = scope:hd_qx_s_zhu
+			interaction = hd_qx_touxiao_interaction
+		}
+		hd_qx_seek_will_value >= hd_qx_seek_grant_threshold_value
+	}
+	effect = {
+		run_interaction = {
+			interaction = hd_qx_touxiao_interaction
+			actor = root
+			recipient = scope:hd_qx_s_zhu
+			send_threshold = maybe
+		}
+	}
+}

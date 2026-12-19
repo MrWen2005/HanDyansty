@@ -491,23 +491,6 @@ hd_early_era_armor = {
 		weight = { base = 0 modifier = { add = 50 hd_early_era_chinese_trigger = yes hd_early_era_female_mid_armor_trigger = yes hd_early_era_helmet_trigger = no } }
 	}
 
-	# 2026-12-16 更多华夏服饰·武官漆皮甲（女）：中档第四套。漆皮盔未导入，戴盔时配剑卫盔（同档现有头盔），否则保留头饰；下装用剑卫下装。
-	hd_war_f_chinese_qipijia = {
-		dna_modifiers = {
-			accessory = { mode = add gene = clothes template = dmcq_chinese_qipijia accessory = f_clothes_dmcq_chinese_qipijia type = female }
-			accessory = { mode = add gene = legwear template = hd_ten_equipment accessory = f_legwear_hd_historic_jian_guards_01 type = female }
-			accessory = { mode = add gene = headgear template = hd_ten_equipment accessory = f_headgear_hd_historic_jian_guards_01 type = female }
-		}
-		weight = { base = 0 modifier = { add = 50 hd_early_era_chinese_trigger = yes hd_early_era_female_mid_armor_trigger = yes hd_early_era_helmet_trigger = yes } }
-	}
-	hd_war_f_chinese_qipijia_keep_headgear = {
-		dna_modifiers = {
-			accessory = { mode = add gene = clothes template = dmcq_chinese_qipijia accessory = f_clothes_dmcq_chinese_qipijia type = female }
-			accessory = { mode = add gene = legwear template = hd_ten_equipment accessory = f_legwear_hd_historic_jian_guards_01 type = female }
-		}
-		weight = { base = 0 modifier = { add = 50 hd_early_era_chinese_trigger = yes hd_early_era_female_mid_armor_trigger = yes hd_early_era_helmet_trigger = no } }
-	}
-
 	# female chinese high
 	hd_war_f_chinese_yulin = {
 		dna_modifiers = {

@@ -261,6 +261,28 @@ hd_yiguan_capital_in_south_trigger = {
 	capital_province ?= { geographical_region = hd_yiguan_south_region }
 }
 
+# 政权驻地的南北归属（分「南方政权」「北方汉人」两组用）。Scope：角色
+# 挟天子的权臣代表朝廷，看天子驻地，不看权臣自己的治所：370 桓温治广陵（徐州）、天子在建康，东晋应算南方政权。
+# 天子驻地不在区域内时仍看权臣本人的都城
+hd_yiguan_regent_court_in_region_trigger = {
+	hd_court_is_regent_trigger = yes
+	title:h_china.holder ?= { hd_yiguan_capital_in_region_trigger = yes }
+}
+hd_yiguan_seat_in_north_trigger = {
+	trigger_if = {
+		limit = { hd_yiguan_regent_court_in_region_trigger = yes }
+		title:h_china.holder = { hd_yiguan_capital_in_north_trigger = yes }
+	}
+	trigger_else = { hd_yiguan_capital_in_north_trigger = yes }
+}
+hd_yiguan_seat_in_south_trigger = {
+	trigger_if = {
+		limit = { hd_yiguan_regent_court_in_region_trigger = yes }
+		title:h_china.holder = { hd_yiguan_capital_in_south_trigger = yes }
+	}
+	trigger_else = { hd_yiguan_capital_in_south_trigger = yes }
+}
+
 ############################
 # 参与者组判定（Scope：角色；局势 is_character_valid 直接调用，务必便宜：不遍历县）
 # 每个候选人按组顺序逐个求值：便宜的排除条件（王朝变量、文化、都城区域）放前，头衔遍历放最后
@@ -294,17 +316,17 @@ hd_yiguan_is_hu_regime_trigger = {
 	hd_yiguan_is_regime_base_trigger = yes
 }
 
-# 3 南方政权：汉人 + 都城在荆扬 + 政权基础
+# 3 南方政权：汉人 + 政权驻地在荆扬（权臣看天子驻地）+ 政权基础
 hd_yiguan_is_south_regime_trigger = {
 	hd_yiguan_is_han_trigger = yes
-	hd_yiguan_capital_in_south_trigger = yes
+	hd_yiguan_seat_in_south_trigger = yes
 	hd_yiguan_is_regime_base_trigger = yes
 }
 
-# 4 北方汉人：汉人 + 都城在北方八州 + 政权基础（独立即未沦陷）
+# 4 北方汉人：汉人 + 政权驻地在北方八州（权臣看天子驻地）+ 政权基础（独立即未沦陷）
 hd_yiguan_is_north_han_trigger = {
 	hd_yiguan_is_han_trigger = yes
-	hd_yiguan_capital_in_north_trigger = yes
+	hd_yiguan_seat_in_north_trigger = yes
 	hd_yiguan_is_regime_base_trigger = yes
 }
 

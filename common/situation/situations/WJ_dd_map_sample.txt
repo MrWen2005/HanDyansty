@@ -1,0 +1,39 @@
+﻿# 都督区地图小样（2026-12-18）：只借「局势」地图模式给大地图上色，不收参与者，不改任何头衔或契约。
+# 每个分区是一个颜色槽，开局为空，由 WJ_dd_map_sample_fill_effect 把各都督区实际控制的郡县填进去。
+wj_dd_map_sample = {
+	window = situation
+	gui_window_name = window_situation
+	is_unique = yes
+	map_mode = sub_regions
+	migration = no
+	keep_full_history = no
+	illustration = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
+
+	sub_regions = {
+		wj_dd_slot_1 = { map_color = rgb{ 186 60 44 } }
+		wj_dd_slot_2 = { map_color = rgb{ 56 104 150 } }
+		wj_dd_slot_3 = { map_color = rgb{ 66 122 72 } }
+		wj_dd_slot_4 = { map_color = rgb{ 190 146 50 } }
+		wj_dd_slot_5 = { map_color = rgb{ 122 72 140 } }
+		wj_dd_slot_6 = { map_color = rgb{ 52 140 140 } }
+		wj_dd_slot_7 = { map_color = rgb{ 200 104 40 } }
+		wj_dd_slot_8 = { map_color = rgb{ 120 120 60 } }
+		wj_dd_slot_9 = { map_color = rgb{ 170 80 110 } }
+		wj_dd_slot_10 = { map_color = rgb{ 80 90 170 } }
+		wj_dd_slot_11 = { map_color = rgb{ 110 160 80 } }
+		wj_dd_slot_12 = { map_color = rgb{ 130 90 60 } }
+	}
+
+	participant_groups = {
+		wj_dd_map_nobody = {
+			auto_add_rulers = no
+			auto_add_landless_rulers = no
+			is_character_valid = { always = no }
+		}
+	}
+
+	start_phase = wj_dd_map_shown
+	phases = {
+		wj_dd_map_shown = {}
+	}
+}

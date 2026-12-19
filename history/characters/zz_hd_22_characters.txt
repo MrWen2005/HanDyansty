@@ -85,12 +85,20 @@ hd_22_wei_yi = {
 }
 
 # 窦融：扶风平陵人，新朝强弩将军司马，后保河西，62 年卒
-hd_22_dou_rong = {
+hd_22_dou_rong = { #窦融，字周公，安丰戴侯、大司空、冀州牧
 	name = "hdvm_878D"
-	dynasty_house = hd_22_fufeng_dou
+	trait = historical_character
+	dynasty_house = hd_22_fufeng_dou #扶风平陵窦氏
+	father = fufeng_dou_007
 	culture = hd_han_state
 	rite = jingxue
-	trait = historical_character
+	diplomacy = 8
+	martial = 8
+	stewardship = 10
+	intrigue = 8
+	learning = 7
+	prowess = 7
+	health = 5.5
 	-16.1.1 = { birth = yes }
 	22.11.13 = { employer = wang_mang }	# 原 hd_22_courtier_effect 开局入廷，搬入 history
 	62.7.1 = { death = yes }

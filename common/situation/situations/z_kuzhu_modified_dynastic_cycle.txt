@@ -461,6 +461,9 @@ dynastic_cycle = {
 		}
 	}
 
+	# 2026-12-18 身份差异化：各时代 dynastic_cycle_character_effects 中带「身份差异化」注释的行，
+	# 设计与数值分档见 docs/朋党系统_设计草案.md §8.10。
+	# 改任何身份组的数值效果后，须同步 common/modifiers/hd_party_modifiers.txt 的青睐复制件（node tests/party_favor_sync.cjs 核对）。
 	##################################################
 	# Phases
 	##################################################
@@ -944,11 +947,16 @@ dynastic_cycle = {
 						character_modifier = {
 							ai_war_chance = -0.2
 							monthly_prestige_gain_mult = -0.1
+							men_at_arms_maintenance = -0.1	# 身份差异化：属国从征，官给廪食
+							herd_gain_mult = -0.1	# 身份差异化：征调马畜
 						}
 					}
 					undecided_movement = {	# 宦官
 						character_modifier = {
 							monthly_influence_mult = 0.05
+							liege_opinion = 5	# 身份差异化：监军出使，为天子耳目
+							owned_political_scheme_success_chance_add = 5	# 身份差异化：监军言事
+							monthly_prestige_gain_mult = -0.1	# 身份差异化：武人当国，刑余见轻
 						}
 					}
 					pro_hegemon_movement = {	# 外戚
@@ -956,26 +964,40 @@ dynastic_cycle = {
 							men_at_arms_cap = 1
 							men_at_arms_maintenance = -0.1
 							liege_opinion = 10
+							levy_size = 0.1	# 身份差异化：外戚典兵
+							monthly_dynasty_prestige_mult = 0.1	# 身份差异化：军功封侯，门楣光大
 						}
 					}
 					expansion_movement = {	# 武勋
 						character_modifier = {
 							men_at_arms_cap = 3
 							men_at_arms_maintenance = -0.3
+							levy_reinforcement_rate = 0.2	# 身份差异化：募兵实边
+							knight_effectiveness_mult = 0.15	# 身份差异化：将校用命
+							monthly_martial_lifestyle_xp_gain_mult = 0.2	# 身份差异化：百战砺将
+							monthly_prestige_gain_mult = 0.15	# 身份差异化：军功
+						}
+						county_modifier = {
+							prosperity_growth_factor = -0.1	# 身份差异化：连年征发，民力凋敝
 						}
 					}
 					conservative_movement = {	# 世族
 						character_modifier = {
-							domicile_build_speed = 0.1
+							domicile_build_speed = -0.1	# 身份差异化（原 0.1）：建造时间类修正负值才是加快，原写法实为变慢
 							domicile_build_gold_cost = -0.1
 							domicile_monthly_influence_add = 1
 							dynasty_house_opinion = 10
+							levy_size = -0.1	# 身份差异化：荫庇宾客，规避征发
+							monthly_dynasty_prestige_mult = 0.05	# 身份差异化：输粟助边，朝廷褒宠
 						}
 					}
 					advancement_movement = {	# 寒门
 						character_modifier = {
 							monthly_prestige_gain_mult = 0.1
 							levy_size = 0.05
+							monthly_merit_mult = 0.1	# 身份差异化：军功授爵
+							monthly_martial_lifestyle_xp_gain_mult = 0.1	# 身份差异化：投笔从戎
+							monthly_influence_mult = -0.05	# 身份差异化：朝中无人
 						}
 					}
 				}
@@ -1307,6 +1329,11 @@ dynastic_cycle = {
 						character_modifier = {
 							ai_war_chance = -0.2
 							# cultural_acceptance_gain_mult 是文化修正，不能放在角色修正里（引擎报错、不生效），已删除
+							different_culture_opinion = 5	# 身份差异化：慕化通好
+							herd_gain_mult = 0.1	# 身份差异化：互市
+						}
+						county_modifier = {
+							prosperity_growth_factor = 0.1	# 身份差异化：关市通商
 						}
 					}
 					undecided_movement = {	# 宦官
@@ -1314,6 +1341,8 @@ dynastic_cycle = {
 							men_at_arms_cap = -1
 							men_at_arms_maintenance = 0.1
 							monthly_influence_mult = 0.1
+							monthly_treasury_from_liege_mult = 0.1	# 身份差异化：掌内帑采办
+							liege_opinion = 5	# 身份差异化：承平近侍
 						}
 					}
 					pro_hegemon_movement = {	# 外戚
@@ -1322,6 +1351,8 @@ dynastic_cycle = {
 							men_at_arms_maintenance = 0.1
 							cultural_head_fascination_mult = 0.1
 							liege_opinion = 10
+							monthly_dynasty_prestige_mult = 0.1	# 身份差异化：恩泽封侯
+							courtier_and_guest_opinion = 5	# 身份差异化：宾客辐辏
 						}
 						county_modifier = {
 							build_gold_cost = -0.1
@@ -1333,16 +1364,22 @@ dynastic_cycle = {
 							men_at_arms_cap = -2
 							men_at_arms_maintenance = 0.2
 							levy_size = -0.1
+							monthly_prestige_gain_mult = -0.1	# 身份差异化：重文轻武
+							garrison_size = 0.1	# 身份差异化：罢征伐，谨烽燧
+							domain_tax_mult = 0.05	# 身份差异化：勋贵食邑
 						}
 					}
 					conservative_movement = {	# 世族
 						character_modifier = {
 							men_at_arms_cap = -2
 							men_at_arms_maintenance = 0.2
-							domicile_build_speed = 0.1
+							domicile_build_speed = -0.1	# 身份差异化（原 0.1）：建造时间类修正负值才是加快，原写法实为变慢
 							domicile_build_gold_cost = -0.1
 							domicile_monthly_influence_add = 1
 							dynasty_house_opinion = 10
+							domicile_monthly_gold_mult = 0.1	# 身份差异化：田庄殷实
+							monthly_dynasty_prestige_mult = 0.1	# 身份差异化：累世清望
+							monthly_learning_lifestyle_xp_gain_mult = 0.15	# 身份差异化：家学渊源
 						}
 					}
 					advancement_movement = {	# 寒门
@@ -1350,10 +1387,14 @@ dynastic_cycle = {
 							men_at_arms_cap = -2
 							men_at_arms_maintenance = 0.2
 							cultural_head_fascination_mult = 0.2
+							monthly_merit_mult = 0.2	# 身份差异化：察举得人
+							governor_efficiency_add = 0.05	# 身份差异化：循吏
+							monthly_lifestyle_xp_gain_mult = 0.1	# 身份差异化：学而优则仕
 						}
 						county_modifier = {
 							build_gold_cost = -0.2
 							build_speed = -0.2
+							popular_opinion_add = 5	# 身份差异化：循吏得民
 						}
 					}
 				}
@@ -1654,6 +1695,8 @@ dynastic_cycle = {
 							liege_opinion = 10
 							monthly_prestige_gain_mult = 0.1
 							levy_size = 0.1
+							men_at_arms_maintenance = -0.1	# 身份差异化：部落兵从龙
+							different_culture_opinion = -5	# 身份差异化：胡汉相猜
 						}
 					}
 					undecided_movement = {	# 宦官
@@ -1661,6 +1704,9 @@ dynastic_cycle = {
 							ai_war_chance = 4 # A1
 							vassal_tax_contribution_mult = -0.2
 							vassal_opinion = -20
+							monthly_influence_mult = -0.1	# 身份差异化：新朝惩前代阉祸
+							liege_opinion = -5	# 身份差异化：新主疏远
+							monthly_intrigue_lifestyle_xp_gain_mult = 0.1	# 身份差异化：前朝旧人，夹缝求存
 						}
 					}
 					pro_hegemon_movement = {	# 外戚
@@ -1671,6 +1717,8 @@ dynastic_cycle = {
 							vassal_tax_contribution_mult = -0.1
 							vassal_opinion = -10
 							liege_opinion = 10
+							monthly_treasury_from_liege_mult = 0.1	# 身份差异化：开国恩赏
+							monthly_dynasty_prestige_mult = 0.1	# 身份差异化：联姻新贵
 						}
 					}
 					expansion_movement = {	# 武勋
@@ -1678,27 +1726,34 @@ dynastic_cycle = {
 							ai_war_chance = 4 # A1
 							men_at_arms_title_cap = 2
 							vassal_opinion = 10
-							liege_opinion = 5
+							liege_opinion = 10	# 身份差异化（原 5）：从龙之臣
+							men_at_arms_maintenance = -0.2	# 身份差异化：原为世族、寒门所得，移归从龙之臣
+							levy_size = 0.1	# 身份差异化：从征
+							knight_effectiveness_mult = 0.1	# 身份差异化：开国将校
+							monthly_prestige_gain_mult = 0.15	# 身份差异化：从龙之功
 						}
 					}
 					conservative_movement = {	# 世族
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							men_at_arms_title_cap = 2
-							men_at_arms_maintenance = -0.2
+							men_at_arms_title_cap = 1	# 身份差异化（原 2）：旧门阀受抑
+							men_at_arms_maintenance = -0.1	# 身份差异化（原 -0.2）
 							vassal_tax_contribution_mult = -0.2
 							vassal_opinion = -20
-							dynasty_house_opinion = 10
+							dynasty_house_opinion = 15	# 身份差异化（原 10）：抱团自保
+							garrison_size = 0.2	# 身份差异化：结坞观望
+							monthly_dynasty_prestige_mult = -0.1	# 身份差异化：旧望失色
 						}
 					}
 					advancement_movement = {	# 寒门
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							men_at_arms_title_cap = 2
-							men_at_arms_maintenance = -0.2
+							men_at_arms_title_cap = 1	# 身份差异化（原 2）
+							men_at_arms_maintenance = -0.1	# 身份差异化（原 -0.2）
 							vassal_tax_contribution_mult = -0.2
 							vassal_opinion = -20
 							liege_opinion = -10
+							monthly_merit_mult = 0.1	# 身份差异化：新朝用人之际
 						}
 					}
 					other_rulers = {
@@ -2019,34 +2074,45 @@ dynastic_cycle = {
 						character_modifier = {
 							ai_war_chance = 4.3 # A1：原 0.3 +4
 							monthly_prestige_gain_mult = 0.1
+							levy_reinforcement_rate = 0.1	# 身份差异化：部落蠢动
+							opinion_of_liege = -10	# 身份差异化：边吏侵渔，诸部怨望
 						}
 					}
 					undecided_movement = {	# 宦官
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							monthly_treasury_from_liege_mult = -0.20
+							monthly_treasury_from_liege_mult = 0.1	# 身份差异化（原 -0.20）：把持内帑，中饱私囊
 							vassal_tax_mult = -0.1
 							vassal_opinion = -20
-							owned_hostile_scheme_success_chance_add = 5
-							monthly_influence_mult = 0.1
+							owned_hostile_scheme_success_chance_add = 10	# 身份差异化（原 5）
+							monthly_influence_mult = 0.2	# 身份差异化（原 0.1）：近习用事
+							liege_opinion = 10	# 身份差异化：天子近习
+							dread_baseline_add = 10	# 身份差异化：黄门北寺狱
+							courtly_opinion = -10	# 身份差异化：清流切齿
 						}
 					}
 					pro_hegemon_movement = {	# 外戚
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							monthly_treasury_from_liege_mult = -0.20
+							monthly_treasury_from_liege_mult = -0.1	# 身份差异化（原 -0.20）：恩赏不绝
 							vassal_tax_mult = -0.1
 							vassal_opinion = -30
 							liege_opinion = 10
+							monthly_influence_mult = 0.15	# 身份差异化：录尚书事
+							levy_size = 0.1	# 身份差异化：大将军领兵
+							courtier_and_guest_opinion = 10	# 身份差异化：门生故吏遍天下
 						}
 					}
 					expansion_movement = {	# 武勋
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							monthly_treasury_from_liege_mult = -0.20
+							monthly_treasury_from_liege_mult = -0.3	# 身份差异化（原 -0.20）：边军欠饷
 							vassal_tax_mult = -0.1
-							vassal_opinion = -20
+							vassal_opinion = -10	# 身份差异化（原 -20）：部曲私属
 							men_at_arms_cap = 1
+							men_at_arms_recruitment_cost = -0.1	# 身份差异化：自募部曲
+							garrison_size = 0.1	# 身份差异化：拥兵自固
+							opinion_of_liege = -5	# 身份差异化：骄兵悍将
 						}
 					}
 					conservative_movement = {	# 世族
@@ -2054,17 +2120,26 @@ dynastic_cycle = {
 							ai_war_chance = 4 # A1
 							monthly_treasury_from_liege_mult = -0.20
 							dynasty_house_opinion = 10
-							domicile_monthly_gold_mult = 0.1
+							domicile_monthly_gold_mult = 0.2	# 身份差异化（原 0.1）：土地兼并
+							domicile_build_gold_cost = -0.1	# 身份差异化：广占田宅
+						}
+						county_modifier = {
+							popular_opinion_add = -5	# 身份差异化：兼并失民
 						}
 					}
 					advancement_movement = {	# 寒门
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							monthly_treasury_from_liege_mult = -0.20
+							monthly_treasury_from_liege_mult = -0.3	# 身份差异化（原 -0.20）：俸禄克扣
 							vassal_tax_mult = -0.1
 							vassal_opinion = -20
-							monthly_influence_mult = -0.1
+							monthly_influence_mult = -0.2	# 身份差异化（原 -0.1）：仕途壅塞
 							monthly_prestige_gain_mult = 0.1
+							monthly_merit_mult = -0.2	# 身份差异化：选举乖实
+							stress_gain_mult = 0.1	# 身份差异化：党锢之忧
+						}
+						county_modifier = {
+							popular_opinion_add = 5	# 身份差异化：清议所归
 						}
 					}
 					other_rulers = {
@@ -2173,12 +2248,17 @@ dynastic_cycle = {
 							men_at_arms_cap = 3
 							ai_war_chance = 9 # A1：原 5 +4
 							monthly_prestige_gain_mult = 0.3
+							levy_reinforcement_rate = 0.2	# 身份差异化：部落皆兵
+							herd_gain_mult = 0.1	# 身份差异化：逐水草南下
 						}
 					}
 					other_rulers = {	# 诸侯
 						character_modifier = {
 							ai_war_chance = 4 # A1
 							legitimacy_gain_mult = -0.25
+							levy_reinforcement_rate = 0.15	# 身份差异化：收编流亡
+							men_at_arms_recruitment_cost = -0.1	# 身份差异化：招兵买马
+							monthly_prestige_gain_mult = 0.1	# 身份差异化：功名之会
 						}
 					}
 					undecided_movement = {	# 宦官
@@ -2187,13 +2267,18 @@ dynastic_cycle = {
 							monthly_prestige_gain_mult = -0.2
 							monthly_influence_mult = -0.2
 							liege_opinion = 10
+							dread_baseline_add = -10	# 身份差异化：威福尽失
+							stress_gain_mult = 0.1	# 身份差异化：朝不保夕
 						}
 					}
 					pro_hegemon_movement = {	# 外戚
 						character_modifier = {
 							ai_war_chance = 4 # A1
 							monthly_prestige_gain_mult = 0.1
-							liege_opinion = 10
+							liege_opinion = 15	# 身份差异化（原 10）：姻亲为援
+							levy_size = 0.1	# 身份差异化：姻亲领兵
+							opinion_of_liege = 10	# 身份差异化：休戚与共
+							monthly_influence_mult = -0.1	# 身份差异化：朝廷播越
 						}
 					}
 					expansion_movement = {	# 武勋
@@ -2202,18 +2287,31 @@ dynastic_cycle = {
 							levy_size = 0.2
 							men_at_arms_cap = 2
 							men_at_arms_maintenance = -0.1
+							levy_reinforcement_rate = 0.2	# 身份差异化：裹挟流民为兵
+							knight_effectiveness_mult = 0.2	# 身份差异化：猛将如云
+							monthly_martial_lifestyle_xp_gain_mult = 0.25	# 身份差异化：百战余生
+							monthly_prestige_gain_mult = 0.2	# 身份差异化：军功最重
+						}
+						county_modifier = {
+							prosperity_growth_factor = -0.2	# 身份差异化：兵燹所过
 						}
 					}
 					conservative_movement = {	# 世族
 						character_modifier = {
 							ai_war_chance = 4 # A1
 							monthly_income_mult = -0.15
+							garrison_size = 0.3	# 身份差异化：结坞自守
+							levy_size = 0.1	# 身份差异化：宗族部曲
+							dynasty_house_opinion = 15	# 身份差异化：举族相保
 						}
 					}
 					advancement_movement = {	# 寒门
 						character_modifier = {
 							ai_war_chance = 4 # A1
 							monthly_prestige_gain_mult = 0.15
+							monthly_lifestyle_xp_gain_mult = 0.15	# 身份差异化：唯才是举
+							liege_opinion = 10	# 身份差异化：主公求贤
+							men_at_arms_recruitment_cost = -0.1	# 身份差异化：募乡勇
 						}
 					}
 				}
@@ -2496,6 +2594,7 @@ dynastic_cycle = {
 						character_modifier = {
 							ai_war_chance = -0.5
 							herd_gain_mult = 0.1
+							different_culture_opinion = 5	# 身份差异化：招抚安集
 						}
 						county_modifier = {
 							build_gold_cost = -0.15
@@ -2520,6 +2619,8 @@ dynastic_cycle = {
 							ai_war_chance = -0.3
 							monthly_influence_mult = 0.05
 							liege_opinion = 5
+							owned_hostile_scheme_success_chance_add = -5	# 身份差异化：新政肃清，谗慝不行
+							enemy_hostile_scheme_success_chance_add = -5	# 身份差异化：宫禁清简，不涉外事
 						}
 						county_modifier = {
 							build_gold_cost = -0.15
@@ -2533,6 +2634,8 @@ dynastic_cycle = {
 							ai_war_chance = -0.3
 							liege_opinion = 5
 							monthly_prestige_gain_mult = 0.05
+							monthly_treasury_from_liege_mult = 0.05	# 身份差异化：恩赏
+							monthly_dynasty_prestige_mult = 0.05	# 身份差异化：新贵
 						}
 						county_modifier = {
 							build_gold_cost = -0.15
@@ -2546,11 +2649,13 @@ dynastic_cycle = {
 							ai_war_chance = -0.3
 							men_at_arms_maintenance = 0.1
 							levy_reinforcement_rate = 0.1
+							men_at_arms_cap = -1	# 身份差异化：裁军归农
+							domain_tax_mult = 0.05	# 身份差异化：功臣食邑
 						}
 						county_modifier = {
 							build_gold_cost = -0.15
 							prosperity_growth_factor = 0.2
-							monthly_control_change_when_below_baseline_mult = 0.3
+							monthly_control_change_when_below_baseline_mult = 0.4	# 身份差异化（原 0.3）：宿将镇抚
 							popular_opinion_add = 5
 						}
 					}
@@ -2558,8 +2663,9 @@ dynastic_cycle = {
 						character_modifier = {
 							ai_war_chance = -0.3
 							domicile_monthly_gold_mult = 0.1
-							domicile_build_gold_cost = -0.05
+							domicile_build_gold_cost = -0.15	# 身份差异化（原 -0.05）：重整家业
 							dynasty_house_opinion = 5
+							domicile_build_speed = -0.15	# 身份差异化：负值为加快
 						}
 						county_modifier = {
 							build_gold_cost = -0.15
@@ -2573,12 +2679,14 @@ dynastic_cycle = {
 							ai_war_chance = -0.3
 							monthly_influence_mult = 0.1
 							monthly_prestige_gain_mult = 0.05
+							monthly_merit_mult = 0.15	# 身份差异化：求贤诏
+							governor_efficiency_add = 0.05	# 身份差异化：循吏
 						}
 						county_modifier = {
 							build_gold_cost = -0.15
-							prosperity_growth_factor = 0.2
+							prosperity_growth_factor = 0.3	# 身份差异化（原 0.2）：劝课农桑
 							monthly_control_change_when_below_baseline_mult = 0.3
-							popular_opinion_add = 5
+							popular_opinion_add = 10	# 身份差异化（原 5）
 						}
 					}
 				}
@@ -2807,9 +2915,11 @@ dynastic_cycle = {
 							ai_war_chance = 5 # A1：原 1 +4
 							herd_gain_mult = 0.1
 							monthly_prestige_gain_mult = 0.15
+							levy_size = 0.15	# 身份差异化：诸部并起
+							men_at_arms_maintenance = -0.1	# 身份差异化：因粮于敌
 						}
 						county_modifier = {
-							popular_opinion_add = -30
+							popular_opinion_add = -15	# 身份差异化（原 -30）：部落自为一体
 							monthly_control_change_when_below_baseline_mult = -0.5
 							monthly_control_change_when_below_baseline_add = -0.1
 						}
@@ -2823,6 +2933,8 @@ dynastic_cycle = {
 							personal_scheme_phase_duration_add = -10
 							political_scheme_phase_duration_add = -10
 							ai_war_chance = 4.2 # A1：原 0.2 +4
+							levy_reinforcement_rate = 0.1	# 身份差异化：收编流亡
+							monthly_prestige_gain_mult = 0.1	# 身份差异化：窥伺神器
 						}
 						county_modifier = {
 							popular_opinion_add = -30
@@ -2833,7 +2945,7 @@ dynastic_cycle = {
 					undecided_movement = {	# 宦官
 						character_modifier = {
 							ai_war_chance = 4 # A1
-							monthly_treasury_from_liege_mult = -0.4
+							monthly_treasury_from_liege_mult = -0.2	# 身份差异化（原 -0.4）：把持内帑
 							vassal_tax_mult = -0.2
 							vassal_opinion = -40
 							liege_opinion = 10
@@ -2844,7 +2956,9 @@ dynastic_cycle = {
 							personal_scheme_phase_duration_add = -10
 							political_scheme_phase_duration_add = -10
 							monthly_influence_mult = 0.15
-							dread_baseline_add = 10
+							dread_baseline_add = 20	# 身份差异化（原 10）
+							enemy_hostile_scheme_success_chance_add = 10	# 身份差异化：天下共欲诛之
+							courtly_opinion = -20	# 身份差异化：清流切齿
 						}
 						county_modifier = {
 							popular_opinion_add = -30
@@ -2866,7 +2980,9 @@ dynastic_cycle = {
 							personal_scheme_phase_duration_add = -10
 							political_scheme_phase_duration_add = -10
 							monthly_influence_mult = 0.1
-							levy_size = 0.1
+							levy_size = 0.15	# 身份差异化（原 0.1）
+							levy_reinforcement_rate = 0.1	# 身份差异化：召外兵入京
+							enemy_hostile_scheme_success_chance_add = 5	# 身份差异化：树大招风
 						}
 						county_modifier = {
 							popular_opinion_add = -30
@@ -2879,9 +2995,9 @@ dynastic_cycle = {
 							ai_war_chance = 4 # A1
 							monthly_treasury_from_liege_mult = -0.4
 							vassal_tax_mult = -0.2
-							vassal_opinion = -40
+							vassal_opinion = -20	# 身份差异化（原 -40）：部曲效死
 							liege_opinion = -20
-							men_at_arms_maintenance = -0.05
+							men_at_arms_maintenance = -0.15	# 身份差异化（原 -0.05）
 							men_at_arms_recruitment_cost = -0.15
 							owned_hostile_scheme_success_chance_add = 5
 							owned_personal_scheme_success_chance_add = 5
@@ -2890,10 +3006,13 @@ dynastic_cycle = {
 							personal_scheme_phase_duration_add = -10
 							political_scheme_phase_duration_add = -10
 							men_at_arms_limit = 2
+							levy_size = 0.15	# 身份差异化：州郡募兵
+							levy_reinforcement_rate = 0.2	# 身份差异化：裹挟流民为兵
+							knight_effectiveness_mult = 0.1	# 身份差异化：将校用命
 						}
 						county_modifier = {
 							popular_opinion_add = -30
-							monthly_control_change_when_below_baseline_mult = -0.5
+							monthly_control_change_when_below_baseline_mult = -0.3	# 身份差异化（原 -0.5）：兵威弹压
 							monthly_control_change_when_below_baseline_add = -0.1
 						}
 					}
@@ -2910,9 +3029,11 @@ dynastic_cycle = {
 							hostile_scheme_phase_duration_add = -10
 							personal_scheme_phase_duration_add = -10
 							political_scheme_phase_duration_add = -10
+							garrison_size = 0.3	# 身份差异化：结坞自守
+							levy_size = 0.1	# 身份差异化：宗族部曲
 						}
 						county_modifier = {
-							popular_opinion_add = -30
+							popular_opinion_add = -20	# 身份差异化（原 -30）：庇护乡里
 							monthly_control_change_when_below_baseline_mult = -0.5
 							monthly_control_change_when_below_baseline_add = -0.1
 						}
@@ -2932,6 +3053,8 @@ dynastic_cycle = {
 							hostile_scheme_phase_duration_add = -10
 							personal_scheme_phase_duration_add = -10
 							political_scheme_phase_duration_add = -10
+							monthly_merit_mult = -0.2	# 身份差异化：铨选废弛
+							monthly_martial_lifestyle_xp_gain_mult = 0.15	# 身份差异化：投笔从戎
 						}
 						county_modifier = {
 							popular_opinion_add = -30
@@ -3026,6 +3149,8 @@ dynastic_cycle = {
 							ai_war_chance = 4.8 # A1：原 0.8 +4
 							monthly_prestige_gain_mult = 0.15
 							herd_gain_mult = 0.1
+							levy_size = 0.1	# 身份差异化：部落兵
+							men_at_arms_maintenance = -0.1	# 身份差异化：因粮于敌
 						}
 					}
 					other_rulers = {	# 诸侯
@@ -3033,6 +3158,10 @@ dynastic_cycle = {
 							monthly_income_mult = 0.1
 							legitimacy_gain_mult = 0.2
 							ai_war_chance = 3.8 # A1：原 -0.2 +4
+							garrison_size = 0.2	# 身份差异化：深沟高垒
+						}
+						county_modifier = {
+							build_gold_cost = -0.1	# 身份差异化：修治境内
 						}
 					}
 					undecided_movement = {	# 宦官
@@ -3040,6 +3169,8 @@ dynastic_cycle = {
 							ai_war_chance = 3.8 # A1：原 -0.2 +4
 							monthly_influence_mult = 0.1
 							liege_opinion = 5
+							owned_political_scheme_success_chance_add = 5	# 身份差异化：偏安之朝，近习用事
+							dread_baseline_add = 5	# 身份差异化：宫中耳目
 						}
 					}
 					pro_hegemon_movement = {	# 外戚
@@ -3047,6 +3178,8 @@ dynastic_cycle = {
 							ai_war_chance = 3.8 # A1：原 -0.2 +4
 							liege_opinion = 10
 							monthly_influence_mult = 0.1
+							monthly_dynasty_prestige_mult = 0.1	# 身份差异化：国戚之尊
+							monthly_treasury_from_liege_mult = 0.1	# 身份差异化：恩赏
 						}
 					}
 					expansion_movement = {	# 武勋
@@ -3054,22 +3187,35 @@ dynastic_cycle = {
 							ai_war_chance = 3.8 # A1：原 -0.2 +4
 							men_at_arms_maintenance = -0.1
 							levy_reinforcement_rate = 0.15
+							garrison_size = 0.2	# 身份差异化：屯戍相持
+							men_at_arms_cap = 1	# 身份差异化：边镇重兵
+							knight_effectiveness_mult = 0.1	# 身份差异化：宿将
 						}
 					}
 					conservative_movement = {	# 世族
 						character_modifier = {
 							ai_war_chance = 3.8 # A1：原 -0.2 +4
-							domicile_monthly_gold_mult = 0.15
+							domicile_monthly_gold_mult = 0.2	# 身份差异化（原 0.15）：门阀政治
 							dynasty_house_opinion = 10
+							monthly_influence_mult = 0.1	# 身份差异化：上品无寒门
+							monthly_dynasty_prestige_mult = 0.15	# 身份差异化：门第高华
+							domicile_monthly_influence_add = 1	# 身份差异化：乡论所归
+							monthly_learning_lifestyle_xp_gain_mult = 0.1	# 身份差异化：清谈家学
+						}
+						county_modifier = {
+							popular_opinion_add = -5	# 身份差异化：占田荫客
 						}
 					}
 					advancement_movement = {	# 寒门
 						character_modifier = {
 							ai_war_chance = 3.8 # A1：原 -0.2 +4
 							monthly_prestige_gain_mult = 0.1
+							monthly_influence_mult = -0.15	# 身份差异化：下品无势族
+							monthly_merit_mult = -0.1	# 身份差异化：清途为门阀所据
 						}
 						county_modifier = {
-							prosperity_growth_factor = 0.1
+							prosperity_growth_factor = 0.15	# 身份差异化（原 0.1）：屯田
+							build_gold_cost = -0.1	# 身份差异化：屯田营建
 						}
 					}
 				}

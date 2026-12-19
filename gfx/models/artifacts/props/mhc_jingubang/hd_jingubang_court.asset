@@ -1,0 +1,18 @@
+﻿pdxmesh = {
+	name = "hd_jingubang_court_mesh"
+	file = "hd_jingubang_court.mesh"
+	meshsettings = {
+		name = "hd_jingubang_courtShape"
+		index = 0
+		texture_diffuse = "mhc_jingubang_portrait_diffuse.dds"
+		texture_normal = "mhc_jingubang_portrait_normal.dds"
+		texture_specular = "mhc_jingubang_portrait_properties.dds"
+		shader = "court"
+		shader_file = "gfx/FX/court_scene.shader"
+	}
+}
+
+entity = {
+	name = "hd_jingubang_court_entity"
+	pdxmesh = "hd_jingubang_court_mesh"
+}

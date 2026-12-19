@@ -1,0 +1,33 @@
+﻿pdxmesh = {
+	name = "sjlr_portrait_mesh"
+	file = "sjlr_portrait.mesh"
+
+	meshsettings = {
+		name = "sjlr_portraitShape"
+		index = 0
+		texture_diffuse = "tgp_chinese_polearm_02_diffuse.dds"
+		texture_normal = "tgp_chinese_polearm_01_normal.dds"
+		texture_specular = "tgp_chinese_polearm_01_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "sjlr_portraitShape"
+		index = 1
+		texture_diffuse = "sjlr_portrait_diffuse.dds"
+		texture_normal = "sjlr_portrait_normal.dds"
+		texture_specular = "sjlr_portrait_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "sjlr_portrait_left_entity"
+	pdxmesh = "sjlr_portrait_mesh"
+}
+
+entity = {
+	name = "sjlr_portrait_right_entity"
+	pdxmesh = "sjlr_portrait_mesh"
+}

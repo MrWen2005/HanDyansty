@@ -1,0 +1,30 @@
+﻿l_simp_chinese:
+ # 人际关系大修·包 A 第三期：亲信的主动结成（主求贤、士择主）
+
+ # ---------------------------------------------------------------- 关系理由、好感
+ hd_qx_reason_touxiao:0 "倾心来投"
+ hd_qx_reason_touxiao_corresponding:0 "委质效命"
+ hd_qx_jujue_opinion:0 "拒不见纳"
+
+ # ---------------------------------------------------------------- 互动：委质效命
+ hd_qx_touxiao_interaction:0 "委质效命"
+ hd_qx_touxiao_interaction_desc:0 "向[recipient.GetShortUINameNoTooltip]表明心迹，愿为[recipient.GetHerHis]腹心"
+ hd_qx_touxiao_proposal:0 "我追随左右已久，深受厚恩。若蒙不弃，愿以此身相托，从今往后，唯命是从，生死以之。"
+ hd_qx_touxiao_has_zhu_tt:0 "你已另有恩主"
+ hd_qx_touxiao_is_my_qinxin_tt:0 "[recipient.GetShortUIName|U]是你的亲信"
+ hd_qx_touxiao_enemy_tt:0 "你与[recipient.GetShortUIName]结有仇怨"
+ hd_qx_touxiao_bond_tt:0 "你是[recipient.GetShortUIName]的[friend|E]、[councillor|E]、[knight|E]或[vassal|E]，或[recipient.GetSheHe]对你的[opinion|E]至少为#V 60#!"
+
+ # ---------------------------------------------------------------- 「委质效命」的接受度理由（恩主一侧的倾向）
+ hd_qx_seek_disposition_reason:0 "[recipient.GetShortUIName|U]的性情与处境：$VALUE|=+0$"
+ hd_qx_seek_office_reason:0 "久任左右：$VALUE|=+0$"
+ hd_qx_seek_talent_reason:0 "才具出众：$VALUE|=+0$"
+ hd_qx_seek_untrustworthy_reason:0 "为人难测：$VALUE|=+0$"
+ hd_qx_seek_claim_reason:0 "你觊觎[recipient.GetShortUIName]的头衔：$VALUE|=+0$"
+ hd_qx_seek_full_reason:0 "亲信已众：$VALUE|=+0$"
+
+ # ---------------------------------------------------------------- 「引为亲信」新增的接受度理由（亲信一侧的倾向）
+ hd_qx_ai_content_reason:0 "安分知足：$VALUE|=+0$"
+ hd_qx_ai_wary_reason:0 "多疑反复：$VALUE|=+0$"
+ hd_qx_ai_mighty_reason:0 "位高势重：$VALUE|=+0$"
+ hd_qx_ai_claim_reason:0 "觊觎你的头衔：$VALUE|=+0$"

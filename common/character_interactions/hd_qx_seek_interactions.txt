@@ -1,0 +1,182 @@
+﻿# 人际关系大修·包 A 第三期：「委质效命」——下属向自己的主君（廷臣对宫廷之主、封臣对领主）请为亲信
+# 与「引为亲信」（hd_qx_interactions.txt）方向相反，结成的关系相同：recipient 成为恩主，actor 成为亲信。
+# AI 不靠互动 AI 发起（廷臣不跑互动 AI），统一由 hd_qx_seek_on_actions.txt 的脉冲经 run_interaction 发起；
+# 玩家身为封臣可以自己点，玩家身为主君会收到 AI 下属的来函。
+# 对象只有自己的主君，属距离 0 档；文件名以 hd_qx_ 开头，tools/hd_gx_range 的生成器不碰。
+
+hd_qx_touxiao_interaction = {
+	category = interaction_category_friendly
+	icon = icon_scheme_befriend
+	interface_priority = 40
+	desc = hd_qx_touxiao_interaction_desc
+	greeting = positive
+	notification_text = hd_qx_touxiao_proposal
+	cooldown_against_recipient = { years = 5 }
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			OR = {
+				is_landed = yes
+				is_landless_adventurer = yes
+			}
+		}
+		scope:actor = {
+			OR = {
+				is_courtier_of = scope:recipient
+				is_vassal_of = scope:recipient
+			}
+			NOT = { has_relation_hd_qx_zhu = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+		scope:actor = {
+			is_adult = yes
+			is_imprisoned = no
+			custom_tooltip = {
+				text = hd_qx_touxiao_has_zhu_tt
+				NOT = { any_relation = { type = hd_qx_zhu } }
+			}
+			custom_tooltip = {
+				text = hd_qx_touxiao_is_my_qinxin_tt
+				NOT = { has_relation_hd_qx_qinxin = scope:recipient }
+			}
+			custom_tooltip = {
+				text = hd_qx_touxiao_enemy_tt
+				NOR = {
+					has_relation_rival = scope:recipient
+					has_relation_nemesis = scope:recipient
+				}
+			}
+			NOT = { has_trait = disloyal }
+		}
+	}
+
+	is_valid = {
+		scope:recipient = {
+			opinion = {
+				target = scope:actor
+				value >= 30
+			}
+		}
+		custom_tooltip = {
+			text = hd_qx_touxiao_bond_tt
+			scope:actor = {
+				OR = {
+					has_relation_friend = scope:recipient
+					has_relation_best_friend = scope:recipient
+					is_councillor_of = scope:recipient
+					is_knight_of = scope:recipient
+					is_vassal_of = scope:recipient
+					reverse_opinion = {
+						target = scope:recipient
+						value >= 60
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		hd_qx_form_effect = {
+			ZHU = scope:recipient
+			QX = scope:actor
+			REASON = hd_qx_reason_touxiao
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			add_opinion = {
+				target = scope:recipient
+				modifier = hd_qx_jujue_opinion
+				opinion = -10
+			}
+		}
+	}
+
+	# 恩主一侧的倾向：好感、性情与处境、来人的才具与品行、亲信是否已众
+	ai_accept = {
+		base = -20
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			add = {
+				value = scope:recipient.hd_qx_seek_zhu_disposition_value
+			}
+			scope:recipient = {
+				NOT = { hd_qx_seek_zhu_disposition_value = 0 }
+			}
+			desc = hd_qx_seek_disposition_reason
+		}
+		modifier = {
+			add = 20
+			scope:actor = { has_trait = loyal }
+			desc = hd_qx_ai_loyal_reason
+		}
+		modifier = {
+			add = 30
+			scope:actor = { has_relation_friend = scope:recipient }
+			desc = hd_qx_ai_friend_reason
+		}
+		modifier = {
+			add = 60
+			scope:actor = { has_relation_best_friend = scope:recipient }
+			desc = hd_qx_ai_friend_reason
+		}
+		modifier = {
+			add = 10
+			scope:actor = {
+				OR = {
+					is_councillor_of = scope:recipient
+					is_knight_of = scope:recipient
+				}
+			}
+			desc = hd_qx_seek_office_reason
+		}
+		modifier = {
+			add = 10
+			scope:actor = {
+				hd_qx_seek_talented_trigger = yes
+				hd_qx_seek_outstanding_trigger = no
+			}
+			desc = hd_qx_seek_talent_reason
+		}
+		modifier = {
+			add = 20
+			scope:actor = { hd_qx_seek_outstanding_trigger = yes }
+			desc = hd_qx_seek_talent_reason
+		}
+		modifier = {
+			add = -20
+			scope:actor = { hd_qx_seek_untrustworthy_trigger = yes }
+			desc = hd_qx_seek_untrustworthy_reason
+		}
+		modifier = {
+			add = -50
+			scope:actor = { hd_qx_seek_has_claim_on_trigger = { ZHU = scope:recipient } }
+			desc = hd_qx_seek_claim_reason
+		}
+		modifier = {
+			add = {
+				value = scope:recipient.hd_qx_seek_full_penalty_value
+			}
+			scope:recipient = { hd_qx_seek_zhu_wants_trigger = no }
+			desc = hd_qx_seek_full_reason
+		}
+	}
+
+	# AI 由脉冲经 run_interaction 发起，不走互动 AI
+	ai_will_do = {
+		base = 0
+	}
+}

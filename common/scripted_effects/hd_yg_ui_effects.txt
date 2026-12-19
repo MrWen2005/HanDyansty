@@ -1,0 +1,152 @@
+﻿# 衣冠南渡界面：窗口打开时由 hd_yg_ui_refresh 执行一次，把界面要读的数算好存在玩家身上
+# （遍历北方八州诸县的取值不能直接绑在界面上，界面每帧都会求值）
+# hd_yg_ui_hu / _sin / _han：北方八州实际宗主为胡人、汉化政权、汉人的县数占比（百分数）
+# hd_yg_ui_hu_sin / _hu_sin_han：胡人＋汉化、三方之和（三色条叠层用，免得界面里做加法）
+# hd_yg_ui_self：玩家势力占北方八州的百分数（无地者为 0）
+# 列表 hd_yg_ui_left：胡人政权、汉化政权两组里势力最大的一人；hd_yg_ui_right：南方政权里势力最大的一人，南方组无人时取北方汉人组
+#   比大小用 hd_yg_ui_power_value；选中的是挟天子的权臣时，显示天子本人
+# hd_yg_ui_left_rep / _right_rep：选中的组员（权臣或君主），界面取组名用（天子本人不在任何一组）
+# hd_yg_ui_left_counties / _right_counties：所显示的人整个势力的县数（every_realm_county 累加，不限北方八州）
+# 列表 hd_yg_ui_luoyang / hd_yg_ui_changan：洛阳、长安持有者的实际宗主（权臣挟天子时是权臣，取法同 hd_yiguan_save_overlord_effect）
+# 作用域：角色（玩家）。局势不存在时只清零，不遍历
+hd_yg_ui_refresh_effect = {
+	save_scope_as = hd_yg_ui_viewer
+	clear_variable_list = hd_yg_ui_left
+	clear_variable_list = hd_yg_ui_right
+	clear_variable_list = hd_yg_ui_luoyang
+	clear_variable_list = hd_yg_ui_changan
+	set_variable = { name = hd_yg_ui_hu value = 0 }
+	set_variable = { name = hd_yg_ui_sin value = 0 }
+	set_variable = { name = hd_yg_ui_han value = 0 }
+	set_variable = { name = hd_yg_ui_hu_sin value = 0 }
+	set_variable = { name = hd_yg_ui_hu_sin_han value = 0 }
+	set_variable = { name = hd_yg_ui_self value = 0 }
+	set_variable = { name = hd_yg_ui_left_counties value = 0 }
+	set_variable = { name = hd_yg_ui_right_counties value = 0 }
+	if = {
+		limit = { hd_yiguan_active_trigger = yes }
+		set_variable = { name = hd_yg_ui_hu value = hd_yiguan_north_hu_pct_value }
+		set_variable = { name = hd_yg_ui_sin value = hd_yiguan_north_sin_pct_value }
+		set_variable = { name = hd_yg_ui_han value = hd_yiguan_north_han_pct_value }
+		set_variable = {
+			name = hd_yg_ui_hu_sin
+			value = {
+				value = var:hd_yg_ui_hu
+				add = var:hd_yg_ui_sin
+			}
+		}
+		set_variable = {
+			name = hd_yg_ui_hu_sin_han
+			value = {
+				value = var:hd_yg_ui_hu_sin
+				add = var:hd_yg_ui_han
+			}
+		}
+		set_variable = { name = hd_yg_ui_self value = hd_yiguan_realm_north_pct_value }
+
+		# 各组里势力最大的一人（权臣挟天子时权臣是组员、天子不是，所以从参与者组里找）
+		# 写法先例：原版 gdp_guelph_ghibelline_decisions.txt:622（ordered_situation_group_participant）、本 mod zz_hd_yiguan_ending_decisions.txt:105（situation:…situation_participant_group:…）
+		situation:hd_yiguan_nandu ?= {
+			situation_participant_group:hd_yiguan_grp_hu ?= {
+				ordered_situation_group_participant = {
+					limit = { is_landed = yes }
+					order_by = hd_yg_ui_power_value
+					max = 1
+					save_scope_as = hd_yg_ui_hu_top
+				}
+			}
+			situation_participant_group:hd_yiguan_grp_sinicized ?= {
+				ordered_situation_group_participant = {
+					limit = { is_landed = yes }
+					order_by = hd_yg_ui_power_value
+					max = 1
+					save_scope_as = hd_yg_ui_sin_top
+				}
+			}
+			situation_participant_group:hd_yiguan_grp_south ?= {
+				ordered_situation_group_participant = {
+					limit = { is_landed = yes }
+					order_by = hd_yg_ui_power_value
+					max = 1
+					save_scope_as = hd_yg_ui_south_top
+				}
+			}
+			situation_participant_group:hd_yiguan_grp_north_han ?= {
+				ordered_situation_group_participant = {
+					limit = { is_landed = yes }
+					order_by = hd_yg_ui_power_value
+					max = 1
+					save_scope_as = hd_yg_ui_nh_top
+				}
+			}
+		}
+
+		# 左侧：胡人政权与汉化政权里取势力大者
+		if = {
+			limit = {
+				exists = scope:hd_yg_ui_hu_top
+				exists = scope:hd_yg_ui_sin_top
+			}
+			if = {
+				limit = { scope:hd_yg_ui_hu_top = { hd_yg_ui_power_value >= scope:hd_yg_ui_sin_top.hd_yg_ui_power_value } }
+				hd_yg_ui_show_side_effect = { SIDE = left WHO = scope:hd_yg_ui_hu_top }
+			}
+			else = {
+				hd_yg_ui_show_side_effect = { SIDE = left WHO = scope:hd_yg_ui_sin_top }
+			}
+		}
+		else_if = {
+			limit = { exists = scope:hd_yg_ui_hu_top }
+			hd_yg_ui_show_side_effect = { SIDE = left WHO = scope:hd_yg_ui_hu_top }
+		}
+		else_if = {
+			limit = { exists = scope:hd_yg_ui_sin_top }
+			hd_yg_ui_show_side_effect = { SIDE = left WHO = scope:hd_yg_ui_sin_top }
+		}
+
+		# 右侧：南方政权里最大者；南方组无人时取北方汉人组里最大者
+		if = {
+			limit = { exists = scope:hd_yg_ui_south_top }
+			hd_yg_ui_show_side_effect = { SIDE = right WHO = scope:hd_yg_ui_south_top }
+		}
+		else_if = {
+			limit = { exists = scope:hd_yg_ui_nh_top }
+			hd_yg_ui_show_side_effect = { SIDE = right WHO = scope:hd_yg_ui_nh_top }
+		}
+
+		# 两京持有者的实际宗主
+		title:c_luoyang.holder ?= {
+			hd_yiguan_save_overlord_effect = yes
+			scope:hd_yiguan_overlord = {
+				scope:hd_yg_ui_viewer = { add_to_variable_list = { name = hd_yg_ui_luoyang target = prev } }
+			}
+		}
+		title:c_uuii_p_867.holder ?= {
+			hd_yiguan_save_overlord_effect = yes
+			scope:hd_yiguan_overlord = {
+				scope:hd_yg_ui_viewer = { add_to_variable_list = { name = hd_yg_ui_changan target = prev } }
+			}
+		}
+	}
+}
+
+# 把选中的组员放上大图一侧。作用域：任意；SIDE = left / right，WHO = 选中的组员；须先存 scope:hd_yg_ui_viewer
+hd_yg_ui_show_side_effect = {
+	if = {
+		limit = { $WHO$ = { hd_court_is_regent_trigger = yes } }
+		title:h_china.holder = { save_scope_as = hd_yg_ui_shown }
+	}
+	else = {
+		$WHO$ = { save_scope_as = hd_yg_ui_shown }
+	}
+	scope:hd_yg_ui_viewer = {
+		set_variable = { name = hd_yg_ui_$SIDE$_rep value = $WHO$ }
+		add_to_variable_list = { name = hd_yg_ui_$SIDE$ target = scope:hd_yg_ui_shown }
+	}
+	# 界面写的是“县”，逐县数（写法先例：hd_dc_ui_effects.txt）
+	scope:hd_yg_ui_shown = {
+		every_realm_county = {
+			scope:hd_yg_ui_viewer = { change_variable = { name = hd_yg_ui_$SIDE$_counties add = 1 } }
+		}
+	}
+}

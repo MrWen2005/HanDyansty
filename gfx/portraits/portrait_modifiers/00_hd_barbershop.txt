@@ -2,6 +2,23 @@
 	usage = customization
 	interface_position = 9
 
+	# 礼服与佛教法衣
+	add_accessory_modifiers = {
+		gene = clothes
+		template = mhc_dagunmian
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = mhc_chinese_imperial_black
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes has_tgp_dlc_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = clothes
+		template = mhc_zuyi_01
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes hd_mhc_buddhist_clergy_trigger = yes has_tgp_dlc_trigger = yes }
+	}
+
 	# 汉晋常服
 	add_accessory_modifiers = {
 		gene = clothes
@@ -313,6 +330,76 @@
 			accessory = { mode = add gene = clothes template = dmcq_chinese_female_robe_09 accessory = female_clothes_dmcq_chinese_09 type = female }
 		}
 		is_valid_custom = { is_female = yes }
+		weight = { base = 0 }
+	}
+	mhc_quju_wear = { # 曲裾深衣
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_quju_wear_1 = { # 曲裾深衣·松青云雷
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_1 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_quju_wear_2 = { # 曲裾深衣·胭脂凤鸟
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_2 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_quju_wear_3 = { # 曲裾深衣·月白波曲
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_3 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_quju_wear_4 = { # 曲裾深衣·杏黄菱纹锦
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_4 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_quju_wear_5 = { # 曲裾深衣·靛蓝兽面
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_5 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
+		weight = { base = 0 }
+	}
+	mhc_quju_wear_6 = { # 曲裾深衣·藕荷蟠螭
+		is_valid_custom = { is_female = yes is_adult = yes hd_han_pool_culture_trigger = yes }
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_quju_shenyi_6 value = 0.5 }
+			morph = { mode = replace gene = gene_bs_body_type template = body_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_body_shape template = body_shape_average value = 0.0 }
+			morph = { mode = replace gene = gene_bs_bust template = bust_clothes value = 0.5 }
+		}
 		weight = { base = 0 }
 	}
 	female_clothes_dm_qiyao = {
@@ -817,24 +904,43 @@ hd_barber_armor = {
 		is_valid_custom = { is_adult = yes }
 	}
 
-	# 两当铠、漆皮甲与殷甲
+	# 两当铠、步人甲与卷云狮首甲
 	add_accessory_modifiers = {
 		gene = clothes
 		template = hd_liangdang_armor_01
 		is_valid_custom = { is_adult = yes }
 	}
-	f_clothes_dmcq_chinese_qipijia = {
+	add_accessory_modifiers = {
+		gene = clothes
+		template = mhc_burenjia
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes }
+	}
+	m_clothes_mhc_yunshi_02 = {
 		dna_modifiers = {
-			accessory = { mode = add gene = clothes template = dmcq_chinese_qipijia accessory = f_clothes_dmcq_chinese_qipijia type = female }
+			accessory = { mode = add gene = clothes template = mhc_yunshi_set_02 range = { 0 1 } }
 		}
-		is_valid_custom = { is_female = yes }
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes has_tgp_dlc_trigger = yes }
 		weight = { base = 0 }
 	}
-	f_clothes_dmcq_yinjia = {
+	m_clothes_mhc_yunshi_zha_01 = {
 		dna_modifiers = {
-			accessory = { mode = add gene = clothes template = dmcq_yinjia accessory = f_clothes_dmcq_yinjia type = female }
+			accessory = { mode = add gene = clothes template = mhc_yunshi_zha_set_01 range = { 0 1 } }
 		}
-		is_valid_custom = { is_female = yes }
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	m_clothes_mhc_yunshi_zha_robe_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_yunshi_zha_robe_set_01 range = { 0 1 } }
+		}
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes has_tgp_dlc_trigger = yes }
+		weight = { base = 0 }
+	}
+	m_clothes_mhc_yunshi_zha_fur_01 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = clothes template = mhc_yunshi_zha_fur_set_01 range = { 0 1 } }
+		}
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes has_tgp_dlc_trigger = yes has_gdp_dlc_trigger = yes }
 		weight = { base = 0 }
 	}
 
@@ -923,6 +1029,12 @@ hd_barber_armor = {
 hd_barber_headwear = {
 	usage = customization
 	interface_position = 11
+
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_wufoguan
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes hd_mhc_buddhist_clergy_trigger = yes }
+	}
 
 	# 冠冕、巾帻、幞头
 	add_accessory_modifiers = {
@@ -1251,6 +1363,42 @@ hd_barber_headwear = {
 hd_barber_helmets = {
 	usage = customization
 	interface_position = 12
+
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_taotie_yingshi
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_taotie_wuyingshi
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_jiangpa
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_hewei_wuguan
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_jinyi_doukui
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_jinyi_doukui_ling
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes }
+	}
+	add_accessory_modifiers = {
+		gene = headgear
+		template = mhc_burenkui
+		is_valid_custom = { hd_mhc_adult_chinese_trigger = yes is_male = yes }
+	}
 
 	# 汉军兜鍪
 	add_accessory_modifiers = {

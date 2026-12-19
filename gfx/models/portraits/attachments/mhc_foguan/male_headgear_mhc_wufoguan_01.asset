@@ -1,0 +1,20 @@
+﻿pdxmesh = {
+    name = "male_headgear_mhc_wufoguan_01_mesh"
+    file = "male_headgear_mhc_wufoguan_01.mesh"
+    meshsettings = {
+        name = "male_headgear_mhc_wufoguan_01Shape"
+        index = 0
+        texture_diffuse = "mhc_foguan_diffuse.dds"
+        texture_normal = "mhc_foguan_normal.dds"
+        texture_specular = "mhc_foguan_properties.dds"
+        shader = "portrait_attachment"
+        shader_file = "gfx/FX/jomini/portrait.shader"
+        rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+    }
+}
+entity = {
+    name = "male_headgear_mhc_wufoguan_01_entity"
+    pdxmesh = "male_headgear_mhc_wufoguan_01_mesh"
+    game_data = { portrait_entity_user_data = { color_mask_remap_interval = { interval = { 0.0 1.0 } } } }
+}

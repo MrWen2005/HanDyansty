@@ -1,0 +1,107 @@
+﻿namespace = hd_trait_gain
+
+# 汉家特质获得事件；由 common/on_action/hd_trait_gain_on_actions.txt 触发
+
+hd_trait_gain.1 = {
+	type = character_event
+	title = hd_trait_gain.1.t
+	desc = hd_trait_gain.1.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	trigger = {
+		hd_tg_zhichi_trigger = yes
+	}
+
+	option = {
+		name = hd_trait_gain.1.a
+		add_trait = hd_zhichi
+	}
+}
+
+hd_trait_gain.2 = {
+	type = character_event
+	title = hd_trait_gain.2.t
+	desc = hd_trait_gain.2.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_tg_feijiang_trigger = yes
+	}
+
+	option = {
+		name = hd_trait_gain.2.a
+		add_trait = hd_feijiang
+	}
+}
+
+hd_trait_gain.3 = {
+	type = character_event
+	title = hd_trait_gain.3.t
+	desc = hd_trait_gain.3.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	trigger = {
+		hd_tg_dushi_trigger = yes
+	}
+
+	option = {
+		name = hd_trait_gain.3.a
+		if = {
+			limit = { has_trait = hd_zhichi }
+			remove_trait = hd_zhichi
+		}
+		add_trait = hd_dushi
+	}
+}
+
+hd_trait_gain.4 = {
+	type = character_event
+	title = hd_trait_gain.4.t
+	desc = hd_trait_gain.4.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	trigger = {
+		hd_tg_zhifazhe_trigger = yes
+	}
+
+	option = {
+		name = hd_trait_gain.4.a
+		add_trait = hd_zhifazhe
+	}
+}
+
+hd_trait_gain.5 = {
+	type = character_event
+	title = hd_trait_gain.5.t
+	desc = hd_trait_gain.5.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	trigger = {
+		hd_tg_zhanlue_dashi_trigger = yes
+	}
+
+	option = {
+		name = hd_trait_gain.5.a
+		add_trait = hd_zhanlue_dashi
+	}
+}

@@ -1,0 +1,19 @@
+﻿# 王朝兴衰界面（gui/window_tgp_dynastic_cycle.gui）读数用：只给界面取值，不参与任何判定
+
+# 天子掌控天下的法理县占比（百分数）。作用域：局势 dynastic_cycle。
+# 读每月快照 hd_dc_controlled_counties / hd_dc_total_counties；快照不存在或分母为 0 时给 0。
+hd_dc_ui_hegemon_control_percent_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = var:hd_dc_total_counties
+			exists = var:hd_dc_controlled_counties
+			var:hd_dc_total_counties > 0
+		}
+		add = {
+			value = var:hd_dc_controlled_counties
+			multiply = 100
+			divide = var:hd_dc_total_counties
+		}
+	}
+}

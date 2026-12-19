@@ -2,7 +2,7 @@
 # 2026-12-16 起只给平民：贵族女性改穿新女装池（06_zz_hd_han_female_noble_clothes），条件见 hd_han_pre500_female_zhiju_trigger。
 # 直裾只有男体模型，女版借原版高丽平民袍女体（f_clothes_sec_tgp_korean_nob_03_lo：
 # 与男版直裾同一 korean com_01 遮罩，套高丽贵族暗纹锦配色，即素锦），不新增模型和基因。
-# 不戴头饰见 06_zz_hd_han_female_no_headgear；不化妆见 HanDyansty 00_clothing_triggers 的 portrait_shared_makeup_trigger。
+# 不戴头饰见 06_zz_hd_han_female_no_headgear；面妆独立按 hd_han_auto_makeup_trigger 判定。
 # priority 3：压过 02_hd_eastern_han_clothing 的女装三档（2）；甲胄(4)、太平道(7/8)、孝服(9) 仍优先。
 hd_han_pre500_female_zhiju = {
 	usage = game

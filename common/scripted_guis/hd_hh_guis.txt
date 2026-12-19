@@ -1,0 +1,31 @@
+﻿# 黄河局势窗口（gui/window_hd_huanghe.gui）：治水大工程「驯服黄河」一行的显隐与状态，只判断、无效果
+
+# 显示这一行：与大工程的 is_shown 相同，另须境内有沿河县。is_valid：眼下可以发起（条件同 hd_hh_great_project_eligible_trigger，
+# 沿河县数改用只遍历 59 县的 hd_hh_gui_realm_river）
+hd_hh_gui_project = {
+	scope = character
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		hd_hh_can_use_river_decisions_trigger = yes
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	is_valid = {
+		OR = {
+			hd_hh_phase_is_trigger = { PHASE = disaster }
+			hd_hh_phase_is_trigger = { PHASE = stable }
+		}
+		hd_hh_gui_realm_river >= hd_hh_river_need_value
+	}
+}
+
+# 已经兴工（天下同时只能有一处）
+hd_hh_gui_project_active = {
+	scope = character
+	is_shown = {
+		OR = {
+			is_planning_great_project = hd_hh_wangjing_project
+			any_great_project = { great_project_type = hd_hh_wangjing_project }
+		}
+	}
+}

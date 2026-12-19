@@ -1,0 +1,28 @@
+﻿# 王朝兴衰界面：窗口打开时由 hd_dc_ui_refresh 执行一次，把界面要读的数算好存在玩家身上
+# （遍历全部县的取值不能直接绑在界面上，界面每帧都会求值）
+# hd_dc_ui_powers：州部以上独立势力数（条件与诱因“群雄并起”相同，见 hd_cycle_catalyst_effects.txt）
+# hd_dc_ui_control：玩家掌控天下法理县的百分数（与“终结乱世”决议同口径）
+# hd_dc_ui_lords：疆域最大的 4 家独立势力（群雄栏在引擎名单为空时的后备名单）
+# 作用域：角色（玩家）
+hd_dc_ui_refresh_effect = {
+	save_scope_as = hd_dc_ui_viewer
+	set_variable = { name = hd_dc_ui_powers value = 0 }
+	clear_variable_list = hd_dc_ui_lords
+	every_independent_ruler = {
+		limit = {
+			highest_held_title_tier >= tier_kingdom
+			hd_cycle_in_china_trigger = yes
+		}
+		scope:hd_dc_ui_viewer = { change_variable = { name = hd_dc_ui_powers add = 1 } }
+	}
+	ordered_independent_ruler = {
+		limit = {
+			highest_held_title_tier >= tier_kingdom
+			hd_cycle_in_china_trigger = yes
+		}
+		order_by = realm_size
+		max = 4
+		scope:hd_dc_ui_viewer = { add_to_variable_list = { name = hd_dc_ui_lords target = prev } }
+	}
+	set_variable = { name = hd_dc_ui_control value = claim_mandate_china_control_percent_value }
+}

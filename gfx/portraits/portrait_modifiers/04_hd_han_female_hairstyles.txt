@@ -1,4 +1,4 @@
-﻿# 2026-12-16 汉家成年女性（贵族与平民）日常发型：更多华夏服饰女式发型一至十，等概率（各 10）。701 年前。
+﻿# 中华传承成年女性各年代共用十五款日常发型，每款权重 10。
 # priority 2：高于原版 hairstyles(0)，低于宗教发型(3)、理发店(5)、谢顶等情境(10)。束发髻女式只放理发店。
 # 发型自带 cap/helmet/hat/hood 分支，戴盔或冠时自动换压发形态；no_hair 类头饰（匈奴帽等）照常隐藏。
 # 事件给了特殊服装标签（裸体、睡袍、配偶装等）时本组让位，此时显示原版发型。
@@ -69,6 +69,36 @@ hd_han_female_hairstyles = {
 	hd_han_female_hair_10 = {
 		dna_modifiers = {
 			accessory = { mode = add gene = hairstyles template = dmcq_chinese_female_hairstyles_10 accessory = female_hair_dmcq_chinese_10 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_11 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = mhc_chinese_female_hairstyles_11 accessory = female_hair_mhc_chhc_11 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_12 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = mhc_chinese_female_hairstyles_12 accessory = female_hair_mhc_chhc_12 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_13 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = mhc_chinese_female_hairstyles_13 accessory = female_hair_mhc_chhc_13 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_14 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = mhc_chinese_female_hairstyles_14 accessory = female_hair_mhc_chhc_14 type = female }
+		}
+		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
+	}
+	hd_han_female_hair_15 = {
+		dna_modifiers = {
+			accessory = { mode = add gene = hairstyles template = mhc_chinese_female_hairstyles_15 accessory = female_hair_mhc_chhc_15 type = female }
 		}
 		weight = { base = 0 modifier = { add = 10 hd_han_female_hairstyle_trigger = yes } }
 	}

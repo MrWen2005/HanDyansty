@@ -1,0 +1,473 @@
+﻿# 人际关系大修·包 A 第三期：亲信的主动结成（主求贤、士择主）——倾向数值
+# 设计与数值说明见 docs/人际关系大修_实施记录_A_第三期.md。
+# 调用约定：
+#   恩主一侧（desired / count / zhaomu / ganzhao / 各 chance / disposition / full_penalty）：scope = 恩主，不依赖具名作用域，互动的 ai_accept 也读。
+#   亲信一侧 hd_qx_seek_touxiao_value：scope = 候选人，不依赖具名作用域。
+#   成对的 hd_qx_seek_pair_value、hd_qx_seek_will_value：scope = 候选人，调用方须先存 scope:hd_qx_s_zhu（恩主）。只在 hd_qx_seek_effects.txt、hd_qx_seek_on_actions.txt 里用。
+# 性情先读 AI 性格数值（ai_sociability 等，已汇总全部性格特质，含本 mod 新增的），再对几项与「托付腹心」直接相关的特质单独加减。
+# 状态全从关系与现状读取，不建变量。
+
+########################################################################
+# 可调常数
+########################################################################
+
+# 「士择主」的门槛：投效意愿（hd_qx_seek_will_value）不低于此值的下属才会开口
+hd_qx_seek_touxiao_threshold_value = 50
+# 刚受封赏时门槛放低（知遇之恩）
+hd_qx_seek_grant_threshold_value = 40
+# 受封后动念投效的概率
+hd_qx_seek_grant_chance_value = 25
+
+########################################################################
+# 恩主一侧
+########################################################################
+
+# 现有亲信人数
+hd_qx_seek_count_value = {
+	value = 0
+	every_relation = {
+		type = hd_qx_qinxin
+		limit = { is_alive = yes }
+		add = 1
+	}
+}
+
+# AI 想要的亲信人数（只约束 AI 主动招募与接受投效的意愿；玩家不受限，关系本身仍不设上限）
+# 县级及以下 1，郡级 2，州（王国级）3，帝国级及以上 4；冒险者 2。合群或轻信者 +1，多疑或害羞者 -1。
+hd_qx_seek_desired_value = {
+	value = 1
+	if = {
+		limit = { is_landless_adventurer = yes }
+		add = 1
+	}
+	else_if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		add = 3
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		add = 2
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = gregarious
+				has_trait = trusting
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = paranoid
+				has_trait = shy
+			}
+		}
+		subtract = 1
+	}
+	min = 0
+}
+
+# 招募倾向（0~100）：此人有多想把下属引为亲信
+hd_qx_seek_zhaomu_value = {
+	value = 20
+	# 性情
+	add = {
+		value = ai_sociability
+		multiply = 0.2
+	}
+	add = {
+		value = ai_compassion
+		multiply = 0.1
+	}
+	add = {
+		value = ai_honor
+		multiply = 0.1
+	}
+	if = {
+		limit = { has_trait = trusting }
+		add = 15
+	}
+	if = {
+		limit = { has_trait = paranoid }
+		subtract = 30
+	}
+	if = {
+		limit = { has_trait = generous }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = just }
+		add = 5
+	}
+	# 有野心者培植私人
+	if = {
+		limit = { has_trait = ambitious }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = arrogant }
+		subtract = 10
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = sadistic
+			}
+		}
+		subtract = 10
+	}
+	# 处境
+	# 无地冒险者全凭人心相附；自立者无上可依
+	if = {
+		limit = { is_landless_adventurer = yes }
+		add = 20
+	}
+	else_if = {
+		limit = { is_independent_ruler = yes }
+		add = 5
+	}
+	# 用人之际
+	if = {
+		limit = { is_at_war = yes }
+		add = 10
+	}
+	# 权柄旁落、有人结党相逼时，更需要自己人
+	if = {
+		limit = { has_active_diarchy = yes }
+		add = 10
+	}
+	if = {
+		limit = { any_targeting_faction = { exists = faction_leader } }
+		add = 10
+	}
+	# 身边尚无一人可托
+	if = {
+		limit = {
+			NOT = { any_relation = { type = hd_qx_qinxin } }
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+
+# 年度脉冲里 AI 恩主主动招募的概率（%）。县级及以下减半。
+hd_qx_seek_zhaomu_chance_value = {
+	value = hd_qx_seek_zhaomu_value
+	multiply = 0.4
+	if = {
+		limit = {
+			is_landless_adventurer = no
+			highest_held_title_tier <= tier_county
+		}
+		multiply = 0.5
+	}
+	min = 0
+	max = 40
+}
+
+# 开战后 AI 恩主主动招募的概率（%）
+hd_qx_seek_war_chance_value = {
+	value = hd_qx_seek_zhaomu_value
+	multiply = 0.8
+	min = 0
+	max = 60
+}
+
+# 感召：每年有下属动念投效此人的概率（%）。名望、德行、处境都算。
+hd_qx_seek_ganzhao_value = {
+	value = 6
+	add = {
+		value = prestige_level
+		multiply = 2
+	}
+	if = {
+		limit = { diplomacy >= 16 }
+		add = 3
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = generous
+				has_trait = just
+				has_trait = gregarious
+				has_trait = compassionate
+			}
+		}
+		add = 4
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = arbitrary
+				has_trait = callous
+				has_trait = sadistic
+				has_trait = paranoid
+			}
+		}
+		subtract = 4
+	}
+	if = {
+		limit = { is_landless_adventurer = yes }
+		add = 6
+	}
+	if = {
+		limit = { is_at_war = yes }
+		add = 3
+	}
+	min = 1
+	max = 30
+}
+
+# 有人前来投效时，恩主性情与处境带来的接受度修正（-30~+30）。「委质效命」的 ai_accept 用。
+hd_qx_seek_zhu_disposition_value = {
+	value = hd_qx_seek_zhaomu_value
+	subtract = 30
+	min = -30
+	max = 30
+}
+
+# 亲信已满所想之数后，每多一人接受度再降 25。「委质效命」的 ai_accept 用。
+hd_qx_seek_full_penalty_value = {
+	value = hd_qx_seek_count_value
+	subtract = hd_qx_seek_desired_value
+	add = 1
+	min = 0
+	multiply = -25
+}
+
+# 自然养成的年度概率（%）：AI 恩主的亲信已满所想之数后降到 5；玩家恒为 20。
+# 只在采纳「自然养成软上限」那处改动时被 hd_qx_on_actions.txt 读取，见实施记录第 4 节。
+hd_qx_seek_natural_chance_value = {
+	value = 20
+	if = {
+		limit = {
+			is_ai = yes
+			hd_qx_seek_zhu_wants_trigger = no
+		}
+		value = 5
+	}
+}
+
+########################################################################
+# 亲信一侧
+########################################################################
+
+# 投效倾向（0~100）：此人有多愿意认一个主
+hd_qx_seek_touxiao_value = {
+	value = 25
+	# 性情：重然诺者愿托身于人，胆大自负者不甘居人下
+	add = {
+		value = ai_honor
+		multiply = 0.2
+	}
+	add = {
+		value = ai_boldness
+		multiply = -0.1
+	}
+	if = {
+		limit = { has_trait = loyal }
+		add = 30
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = humble
+				has_trait = content
+			}
+		}
+		add = 10
+	}
+	if = {
+		limit = { has_trait = trusting }
+		add = 10
+	}
+	if = {
+		limit = { has_trait = ambitious }
+		subtract = 25
+	}
+	if = {
+		limit = { has_trait = arrogant }
+		subtract = 20
+	}
+	if = {
+		limit = { has_trait = paranoid }
+		subtract = 20
+	}
+	if = {
+		limit = {
+			OR = {
+				has_trait = deceitful
+				has_trait = fickle
+			}
+		}
+		subtract = 15
+	}
+	# 处境：无地者须有所依附，位高者自成一方
+	if = {
+		limit = { is_ruler = no }
+		add = 10
+	}
+	else_if = {
+		limit = { highest_held_title_tier >= tier_kingdom }
+		subtract = 25
+	}
+	else_if = {
+		limit = { highest_held_title_tier >= tier_duchy }
+		subtract = 10
+	}
+	# 寒素无门第可恃
+	if = {
+		limit = { is_lowborn = yes }
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+
+########################################################################
+# 成对：scope = 候选人，须有 scope:hd_qx_s_zhu
+########################################################################
+
+# 两人之间的情分与相得（下限 0）
+hd_qx_seek_pair_value = {
+	value = 0
+	# 候选人对恩主的好感
+	if = {
+		limit = { opinion = { target = scope:hd_qx_s_zhu value >= 90 } }
+		add = 30
+	}
+	else_if = {
+		limit = { opinion = { target = scope:hd_qx_s_zhu value >= 70 } }
+		add = 22
+	}
+	else_if = {
+		limit = { opinion = { target = scope:hd_qx_s_zhu value >= 50 } }
+		add = 15
+	}
+	else_if = {
+		limit = { opinion = { target = scope:hd_qx_s_zhu value >= 30 } }
+		add = 8
+	}
+	# 恩主对候选人的好感
+	if = {
+		limit = { reverse_opinion = { target = scope:hd_qx_s_zhu value >= 80 } }
+		add = 24
+	}
+	else_if = {
+		limit = { reverse_opinion = { target = scope:hd_qx_s_zhu value >= 60 } }
+		add = 18
+	}
+	else_if = {
+		limit = { reverse_opinion = { target = scope:hd_qx_s_zhu value >= 40 } }
+		add = 12
+	}
+	else_if = {
+		limit = { reverse_opinion = { target = scope:hd_qx_s_zhu value >= 20 } }
+		add = 6
+	}
+	# 故交
+	if = {
+		limit = { has_relation_best_friend = scope:hd_qx_s_zhu }
+		add = 40
+	}
+	else_if = {
+		limit = { has_relation_friend = scope:hd_qx_s_zhu }
+		add = 20
+	}
+	if = {
+		limit = { has_relation_blood_brother = scope:hd_qx_s_zhu }
+		add = 40
+	}
+	if = {
+		limit = { has_relation_hd_gx_shijiao = scope:hd_qx_s_zhu }
+		add = 10
+	}
+	if = {
+		limit = {
+			OR = {
+				has_relation_mentor = scope:hd_qx_s_zhu
+				has_relation_student = scope:hd_qx_s_zhu
+			}
+		}
+		add = 15
+	}
+	# 先主的亲信之于少主（包 C 的「托孤旧臣」好感）
+	if = {
+		limit = {
+			has_opinion_modifier = {
+				modifier = hd_gx_tuogu_opinion
+				target = scope:hd_qx_s_zhu
+			}
+		}
+		add = 15
+	}
+	# 宗族、同盟、乡土
+	if = {
+		limit = {
+			exists = house
+			exists = scope:hd_qx_s_zhu.house
+			house = scope:hd_qx_s_zhu.house
+		}
+		add = 10
+	}
+	else_if = {
+		limit = {
+			exists = house.house_confederation
+			exists = scope:hd_qx_s_zhu.house.house_confederation
+			house.house_confederation = scope:hd_qx_s_zhu.house.house_confederation
+		}
+		add = 8
+	}
+	if = {
+		limit = { culture = scope:hd_qx_s_zhu.culture }
+		add = 5
+	}
+	else_if = {
+		limit = {
+			NOT = { culture = { has_same_culture_heritage = scope:hd_qx_s_zhu.culture } }
+		}
+		subtract = 10
+	}
+	# 职任
+	if = {
+		limit = { is_councillor_of = scope:hd_qx_s_zhu }
+		add = 10
+	}
+	if = {
+		limit = { is_knight_of = scope:hd_qx_s_zhu }
+		add = 10
+	}
+	# 才具
+	if = {
+		limit = { hd_qx_seek_outstanding_trigger = yes }
+		add = 16
+	}
+	else_if = {
+		limit = { hd_qx_seek_talented_trigger = yes }
+		add = 8
+	}
+	# 嫌隙：觊觎恩主之位者难托腹心
+	if = {
+		limit = { hd_qx_seek_has_claim_on_trigger = { ZHU = scope:hd_qx_s_zhu } }
+		subtract = 40
+	}
+	min = 0
+}
+
+# 投效意愿 = 投效倾向 + 情分的一半
+hd_qx_seek_will_value = {
+	value = hd_qx_seek_touxiao_value
+	add = {
+		value = hd_qx_seek_pair_value
+		multiply = 0.5
+	}
+}

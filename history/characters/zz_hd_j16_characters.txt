@@ -168,9 +168,9 @@ hd_j16_miu_yin = {
 # 刘暾（约250–约311）：晋廷朝官（02 §4）。出处：《晋书·刘暾传》。注：父刘毅库中无，不设父；卒于永嘉之乱【待核】。〔05 §1.2 #40〕
 
 # 和郁（约250–约311）：晋廷朝官。出处：《晋书·和峤传》附和郁。注：和峤之弟；和峤即库中 he_jiao（east_asian_han_180_200.txt，原生卒为 UUII 占位 195.7.1–260.7.1，由 2-B 改正），不新建。父和逌 = 库中 he_you，祖父和洽 = he_qia；家族挂和洽一系 house_111010095001013（汝南和氏），he_you、he_jiao 迁入同一家族由 2-B 做。〔05 §1.2 #41；审查 p2-C major〕
-hd_j16_he_yu = {
+hd_j16_he_yu={#和郁，字仲舆 晋尚书令
 	name = "Yu_9B31"
-	dynasty_house = house_111010095001013
+	dynasty_house = xiping_he #汝南西平和氏
 	father = he_you
 	culture = yuzhou
 	rite = jingxue
@@ -183,9 +183,9 @@ hd_j16_he_yu = {
 	intrigue = 5
 	learning = 6
 	prowess = 8
-	250.1.1 = { birth = yes trait = curious }	# 开局 253、263 时未满 16 岁
-	266.1.1 = { remove_trait = curious }
-	311.1.1 = { death = yes }
+	240.1.1 = { birth = yes trait = curious }
+	256.1.1 = { remove_trait = curious }
+	312.1.1 = { death = yes }
 }
 
 
@@ -915,9 +915,10 @@ hd_j16_xu_guang = {
 # 邵续（约260–约321）：Z7 厌次坞主，被石虎擒。出处：《晋书·忠义传·邵续》。〔05 §1.2 #29〕
 hd_j16_shao_xu = {
 	name = "Xu_7E8C"
-	dynasty = shao_90B5_1
+	dynasty_house = weijun_anyang_shao #魏郡安阳邵氏
 	culture = jizhou
 	rite = jingxue
+	father = hd_j16_shao_cheng
 	trait = historical_character
 	trait = education_martial_2
 	trait = stubborn

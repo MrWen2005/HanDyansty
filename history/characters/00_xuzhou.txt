@@ -5057,12 +5057,12 @@ chen_yu={
 	}
 }
 
-##### 【陈圭】
+##### 【陈珪】
 chen_gui={
-	name="uuii_book_chen_gui_name" #圭
+	name="uuii_book_chen_gui_name" #珪
 	trait = historical_character
 	dynasty_house="xiapi_chen"
-	father="chen_yu"
+	father="chen_qi_3"
 	culture="xuzhou"
 	rite="jingxue"
 	diplomacy="8"
@@ -5072,12 +5072,12 @@ chen_gui={
 	learning="7"
 	prowess="7"
 	health=5.5
-	
-	 
-	138.7.1={
+
+
+	142.1.1={
 		birth=yes
 	}
-	199.7.1={
+	198.1.1={
 		death=yes
 	}
 }
@@ -5122,16 +5122,16 @@ chen_ying={
 	learning="7"
 	prowess="7"
 	health=5.5
-	
+
 	trait=education_intrigue_2
-	 
+
 	trait=brave
 	trait=deceitful
 	trait=wrathful
-	158.7.1={
+	166.1.1={
 		birth=yes
 	}
-	196.7.1={
+	211.1.1={
 		death=yes
 	}
 }
@@ -5180,10 +5180,10 @@ chen_deng = {
 	trait = brave
 	trait = honest
 	trait = generous
-	169.7.1 = {
+	163.1.1 = {
 		birth = yes
 	}
-	207.7.1 = {
+	201.1.1 = {
 		death = yes
 	}
 }
@@ -5218,6 +5218,7 @@ chen_wei_2={
 	name="uuii_book_chen_wei_2_name" #亹
 	trait = historical_character
 	dynasty_house="xiapi_chen"
+	father="chen_tun"
 	culture="xuzhou"
 	rite="jingxue"
 	diplomacy="6"
@@ -5227,12 +5228,12 @@ chen_wei_2={
 	learning="7"
 	prowess="5"
 	health=5.5
-	
-	 
-	98.7.1={
+
+
+	88.1.1={
 		birth=yes
 	}
-	164.7.1={
+	140.1.1={
 		death=yes
 	}
 }
@@ -5668,4 +5669,35 @@ liu_ying_3={#刘颍
 	260.7.1={
 		death=yes
 	}
+}
+
+chen_tun={#陈屯
+	name="Tun_5C6F"
+	trait = historical_character
+	dynasty_house="xiapi_chen" #下邳淮浦陈氏
+	culture="xuzhou"
+	rite="jingxue"
+	58.1.1={ birth=yes }
+	110.1.1={ death=yes }
+}
+
+chen_qi_3={#陈琦
+	name="Qi_7426"
+	trait = historical_character
+	dynasty_house="xiapi_chen" #下邳淮浦陈氏
+	culture="xuzhou"
+	rite="jingxue"
+	122.1.1={ birth=yes }
+	160.1.1={ death=yes }
+}
+
+chen_su={#陈肃 魏郎中
+	name="Su_8083"
+	trait = historical_character
+	dynasty_house="xiapi_chen" #下邳淮浦陈氏
+	father="chen_deng"
+	culture="xuzhou"
+	rite="jingxue"
+	185.1.1={ birth=yes }
+	238.1.1={ death=yes }
 }

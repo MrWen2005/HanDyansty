@@ -1,0 +1,18 @@
+﻿entity = {
+    name = "mhc_yunshi_jade_base_entity"
+    pdxmesh = "m_clothes_sec_tgp_chinese_war_02_mesh"
+    attribute = { name = "bs_body_infant_1" blend_shape = "m_clothes_sec_tgp_chinese_war_02_bs_infant" }
+    attribute = { name = "bs_body_fat_1" blend_shape = "m_clothes_sec_tgp_chinese_war_02_bs_fat" }
+    attribute = { name = "bs_body_gaunt_1" blend_shape = "m_clothes_sec_tgp_chinese_war_02_bs_gaunt" }
+    attribute = { name = "bs_body_musc_1" blend_shape = "m_clothes_sec_tgp_chinese_war_02_bs_musc" }
+    attribute = { name = "bs_body_old_1" blend_shape = "m_clothes_sec_tgp_chinese_war_02_bs_old" }
+    attribute = { name = "bs_body_dwarf_1" blend_shape = "m_clothes_sec_tgp_chinese_war_02_bs_dwarf" }
+    game_data = {
+        portrait_entity_user_data = {
+            portrait_accessory = {
+                pattern_mask = "gfx/models/portraits/m_clothes/tgp_chinese/war_02/m_clothes_sec_tgp_chinese_war_02_masks.dds"
+                variation = "mhc_yunshi_jade"
+            }
+        }
+    }
+}

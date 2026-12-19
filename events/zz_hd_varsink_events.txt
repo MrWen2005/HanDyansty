@@ -1390,6 +1390,8 @@ hd_varsink.0001 = {
 					has_variable = hd_dc_support_committed_date
 					has_variable = hd_dc_support_m_awarded
 					has_variable = hd_dc_target_title
+					has_variable = hd_dc_ui_control
+					has_variable = hd_dc_ui_powers
 					has_variable = hd_dc_withdrew_by
 					has_variable = hd_disabled_regent_transfer_reason
 					has_variable = hd_dong_zhuo_life_phase
@@ -1732,6 +1734,16 @@ hd_varsink.0001 = {
 					has_variable = hd_wushuang_fangtian_huaji
 					has_variable = hd_yellow_turban_primary_war_started
 					has_variable = hd_yellow_turban_primary_war_won
+					has_variable = hd_yg_ui_han
+					has_variable = hd_yg_ui_hu
+					has_variable = hd_yg_ui_hu_sin
+					has_variable = hd_yg_ui_hu_sin_han
+					has_variable = hd_yg_ui_left_counties
+					has_variable = hd_yg_ui_left_rep
+					has_variable = hd_yg_ui_right_counties
+					has_variable = hd_yg_ui_right_rep
+					has_variable = hd_yg_ui_self
+					has_variable = hd_yg_ui_sin
 					has_variable = hd_yizhong_jian
 					has_variable = hd_yuan_expansion_last_reason
 					has_variable = hd_yuan_expansion_last_region
@@ -1830,6 +1842,10 @@ hd_varsink.0001 = {
 					has_variable = western_scandinavian_adventurer_list
 					has_variable = wj_cr_investiture_done
 					has_variable = wj_dd_custom_name_1
+					has_variable = wj_dd_ui_all_members
+					has_variable = wj_dd_ui_all_troops
+					has_variable = wj_dd_ui_all_warring
+					has_variable = wj_dd_ui_counties
 					has_variable = wj_dd_custom_name_2
 					has_variable = wj_hchar_adopted_gu_yong
 					has_variable = wj_hchar_adopted_guo_jia
@@ -2965,6 +2981,11 @@ hd_varsink.0002 = {
 		set_variable = zawisza
 		set_variable = zhu_xi
 		add_to_variable_list = { name = WJ_grandson_choices target = root }
+		add_to_variable_list = { name = hd_dc_ui_lords target = root }
+		add_to_variable_list = { name = hd_yg_ui_changan target = root }
+		add_to_variable_list = { name = hd_yg_ui_left target = root }
+		add_to_variable_list = { name = hd_yg_ui_luoyang target = root }
+		add_to_variable_list = { name = hd_yg_ui_right target = root }
 		add_to_variable_list = { name = subjugation_offer_under_consideration target = root }
 		add_to_variable_list = { name = wj_ca_courts target = root }
 		add_to_variable_list = { name = wj_ca_sili target = root }

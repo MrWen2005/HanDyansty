@@ -351,7 +351,9 @@ hd_nbc_ministers_effect = {
 			hd_nbc_minister_effect = { WHO = langya_wang_094 TITLE = e_minister_of_rites POS = councillor_court_chaplain } # 王嘏 太常
 			hd_nbc_minister_effect = { WHO = wujun_zhang_013 TITLE = e_minister_of_justice POS = minister_justice }        # 张敞 廷尉
 			hd_nbc_minister_effect = { WHO = jiyin_bian_014 TITLE = e_minister_of_works POS = minister_works }             # 卞范之 尚书仆射
-			hd_nbc_minister_effect = { WHO = longkang_huan_052 TITLE = e_minister_of_personnel POS = minister_personnel }  # 桓谦 尚书令
+			# 桓谦开局有地（扬州、吴郡）：hd_nbc_minister_effect 走原版 appointment 授官，有地者会辞去实土、封臣转归天子（同 hd_court_install_regency_effect 头注「184 董卓曾因此丢地」）；
+			#   改用有地者走 granted 的 hd_j16_370b_office_effect，否则 E5-J51 覆舟山时吴郡已不在桓谦手里
+			hd_j16_370b_office_effect = { WHO = character:longkang_huan_052 TITLE = e_minister_of_personnel POS = minister_personnel LOG = startup_404 }  # 桓谦 尚书令
 		}
 		# 史实以外的空席随机补一次人（只补空席），朝官头衔改用本 mod 的汉晋官名
 		WJ_minister_seat_fill_effect = yes

@@ -1,0 +1,523 @@
+﻿# 都督区详情窗：位置、尺寸与原版州详情窗（admin_vassal_detail_view）一致，但层级更低，
+# 所以点州卡时原版窗正好盖住本窗，关掉即回。选中的都督区存在玩家的单项列表 wj_dd_ui_detail 里，
+# 内容由 datamodel 生成：没有选中时整块不存在，不会拿空人物去求值。
+types WJDistrictDetail {
+ type WJ_dd_flag = widget {
+  size = { 96 122 }
+  icon = {
+   size = { 100% 100% }
+   alwaystransparent = yes
+   block "flag_texture" { texture = "gfx/interface/window_military/military_banner_blue_icon_bg.dds" }
+  }
+  text_single = {
+   parentanchor = top|hcenter position = { 0 8 } max_width = 88
+   align = center|nobaseline fontsize_min = 12 alwaystransparent = yes
+   block "flag_label" { text = WJ_dd_ui_members_label }
+  }
+  icon_flat_standard_gold = {
+   parentanchor = top|hcenter position = { 0 35 } size = { 30 30 } alwaystransparent = yes
+   block "flag_icon" { texture = "gfx/interface/icons/flat_icons/army.dds" }
+  }
+  text_single = {
+   parentanchor = top|hcenter position = { 0 72 } max_width = 88
+   using = Font_Size_Medium default_format = "#high" align = center|nobaseline fontsize_min = 12 alwaystransparent = yes
+   block "flag_value" { text = "" }
+  }
+ }
+
+ # Scope.Title 是成员州；州卡整张可点，打开原版州详情。
+ type WJ_dd_state_card = widget {
+  size = { 236 76 }
+  datacontext = "[Scope.Title]"
+  button_standard_hover = {
+   size = { 100% 100% }
+   tooltip = WJ_dd_ui_state_tt
+   onclick = "[OpenAdminVassalDetailView( Title.Self )]"
+   background = { using = Background_Area_Dark }
+   background = {
+    texture = "gfx/interface/illustrations/holding_types/tgp_city_china.dds"
+    fittype = centercrop
+    alpha = 0.35
+    using = Mask_Rough_Edges
+    modify_texture = {
+     texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
+     blend_mode = alphamultiply
+     mirror = horizontal
+    }
+   }
+  }
+  coa_title_small_crown = {
+   parentanchor = left|vcenter position = { 6 0 }
+   blockoverride "coa_button" { onclick = "[OpenAdminVassalDetailView( Title.Self )]" }
+  }
+  text_single = { position = { 66 10 } max_width = 110 text = "[Title.GetNameNoTooltip]" default_format = "#high" align = left|nobaseline fontsize_min = 12 alwaystransparent = yes }
+  text_single = { position = { 66 32 } max_width = 110 text = "[Title.GetHolder.GetFirstNameNoTooltip]" visible = "[Title.GetHolder.IsValid]" align = left|nobaseline fontsize_min = 12 alwaystransparent = yes }
+  text_single = { parentanchor = top|right position = { -10 32 } text = WJ_dd_ui_state_seat visible = "[ObjectsEqual(Title.Self, Title.MakeScope.Var('wj_dd_core').Title.Self)]" default_format = "#weak" align = right|nobaseline alwaystransparent = yes }
+  text_single = { parentanchor = top|right position = { -10 10 } text = "[Title.GetHolder.GetCurrentMilitaryStrength|0]" visible = "[Title.GetHolder.IsValid]" default_format = "#high" align = right|nobaseline alwaystransparent = yes }
+  text_single = { parentanchor = bottom|right position = { -10 -6 } text = WJ_dd_ui_state_title_troops visible = "[Title.CanHaveTroops]" using = Font_Size_Small align = right|nobaseline alwaystransparent = yes }
+ }
+
+ # Scope.Char 是区内正在参战的官员。
+ type WJ_dd_warring_row = hbox {
+  datacontext = "[Scope.Char]"
+  layoutpolicy_horizontal = expanding
+  margin = { 6 6 }
+  spacing = 8
+  background = { using = Background_Area_Dark }
+  portrait_head_small = {}
+  vbox = {
+   layoutpolicy_horizontal = expanding
+   spacing = 3
+   ignoreinvisible = yes
+   hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 230 text = "[Character.GetFirstNameNoTooltip]" tooltip = "[Character.Custom('WJ_GetUIName')]" default_format = "#high" align = left|nobaseline fontsize_min = 12 } expand = {} }
+   hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 230 text = WJ_dd_ui_officer_strength align = left|nobaseline fontsize_min = 12 } expand = {} }
+   hbox = {
+    layoutpolicy_horizontal = expanding
+    spacing = 6
+    visible = "[Not(IsDataModelEmpty(Character.MakeScope.GetList('wj_dd_ui_main_wars')))]"
+    text_single = { text = WJ_dd_ui_main_label default_format = "#weak" align = nobaseline }
+    dynamicgridbox = {
+     datamodel = "[Character.MakeScope.GetList('wj_dd_ui_main_wars')]" datamodel_wrap = 4 flipdirection = yes
+     item = { WJ_dd_war_side_icon = {} }
+    }
+    expand = {}
+   }
+   hbox = {
+    layoutpolicy_horizontal = expanding
+    spacing = 6
+    visible = "[Not(IsDataModelEmpty(Character.MakeScope.GetList('wj_dd_ui_support_wars')))]"
+    text_single = { text = WJ_dd_ui_support_label default_format = "#weak" align = nobaseline }
+    dynamicgridbox = {
+     datamodel = "[Character.MakeScope.GetList('wj_dd_ui_support_wars')]" datamodel_wrap = 4 flipdirection = yes
+     item = { WJ_dd_war_side_icon = {} }
+    }
+    expand = {}
+   }
+  }
+  vbox = {
+   name = "WJ_dd_warring_officer_actions"
+   layoutpolicy_vertical = preferred
+   spacing = 4
+   ignoreinvisible = yes
+   button_standard = {
+    size = { 130 30 }
+    text = stop_attacker_vassal_war_interaction
+    visible = "[Character.IsPlayerInteractionShown('stop_attacker_vassal_war_interaction')]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('stop_attacker_vassal_war_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('stop_attacker_vassal_war_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('stop_attacker_vassal_war_interaction')]"
+   }
+   button_standard = {
+    size = { 130 30 }
+    text = "CELESTIAL_REQUEST_MILITARY_AID_NAME"
+    visible = "[And(ObjectsEqual(Character.Self, GetPlayer), And(GetScriptedGui('WJ_dd_ui_row_valid').IsShown(GuiScope.SetRoot(Character.MakeScope).End), Character.GetTopLiege.IsPlayerInteractionShown('celestial_request_military_aid_interaction')))]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetTopLiege.IsPlayerInteractionValid('celestial_request_military_aid_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetTopLiege.GetPlayerInteractionTooltip('celestial_request_military_aid_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.GetTopLiege.OpenPlayerInteraction('celestial_request_military_aid_interaction')]"
+   }
+   button_standard = {
+    size = { 130 30 }
+    text = wj_dd_deploy_aid_interaction
+    visible = "[Character.IsPlayerInteractionShown('wj_dd_deploy_aid_interaction')]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('wj_dd_deploy_aid_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('wj_dd_deploy_aid_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('wj_dd_deploy_aid_interaction')]"
+   }
+   button_standard = {
+    size = { 130 30 }
+    text = wj_dd_join_wars_01
+    visible = "[Character.IsPlayerInteractionShown('wj_dd_join_wars_01')]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('wj_dd_join_wars_01'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('wj_dd_join_wars_01'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('wj_dd_join_wars_01')]"
+   }
+   button_standard = {
+    size = { 130 30 }
+    text = celestial_send_military_aid_interaction
+    visible = "[Character.IsPlayerInteractionShown('celestial_send_military_aid_interaction')]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('celestial_send_military_aid_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('celestial_send_military_aid_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('celestial_send_military_aid_interaction')]"
+   }
+  }
+ }
+
+ # Title＝核心州，Character＝都督。
+ type WJ_dd_detail_body = vbox {
+  layoutpolicy_horizontal = expanding
+  layoutpolicy_vertical = expanding
+  spacing = 6
+  ignoreinvisible = yes
+
+  header_pattern = {
+   layoutpolicy_horizontal = expanding
+   size = { 0 48 }
+   blockoverride "header_text" { text = WJ_dd_ui_district_name max_width = 320 }
+   blockoverride "button_close" { onclick = "[GetVariableSystem.Clear('wj_dd_detail_open')]" }
+   hbox = {
+    parentanchor = top|left
+    position = { 10 8 }
+    spacing = 6
+    button_icon = {
+     size = { 28 28 }
+     texture = "gfx/interface/icons/flat_icons/goto.dds"
+     tooltip = WJ_dd_ui_goto_tt
+     onclick = "[Title.GetPreferredCapital.GetProvince.ZoomCameraTo]"
+    }
+    button_edit_text = {
+     button_ignore = none
+     size = { 28 28 }
+     enabled = "[GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+     visible = "[GetScriptedGui('WJ_dd_ui_rename').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+     onclick = "[GetScriptedGui('WJ_dd_ui_rename').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+     onrightclick = "[GetScriptedGui('WJ_dd_ui_reset_name').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+     tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Localize('WJ_dd_rename_controls'), Localize('WJ_zw_takeover_notice'))]"
+    }
+   }
+  }
+
+  hbox = {
+   name = "WJ_dd_detail_head"
+   layoutpolicy_horizontal = expanding
+   # 半身像比自身边框上探约 25、左右各探 15，边距为此留出。
+   margin_left = 16
+   margin_right = 8
+   margin_top = 22
+   margin_bottom = 6
+   spacing = 18
+   background = {
+    texture = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
+    fittype = centercrop
+    alpha = 0.5
+    using = Mask_Rough_Edges
+   }
+   background = { using = Background_Area }
+   portrait_torso = {}
+   vbox = {
+    layoutpolicy_horizontal = expanding
+    spacing = 5
+    hbox = {
+     layoutpolicy_horizontal = expanding
+     spacing = 8
+     vbox = {
+      layoutpolicy_horizontal = expanding
+      spacing = 5
+      hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 210 text = "[Character.GetFirstNameNoTooltip]" tooltip = "[Character.Custom('WJ_GetUIName')]" using = Font_Size_Medium default_format = "#high" align = left|nobaseline fontsize_min = 13 } expand = {} }
+      hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 210 text = "[Title.GetNameNoTooltip]" align = left|nobaseline } expand = {} }
+     }
+     coa_title_small_crown = {
+      blockoverride "coa_button" { onclick = "[OpenAdminVassalDetailView(Title.Self)]" }
+     }
+    }
+    hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 280 text = WJ_dd_ui_skills align = left|nobaseline fontsize_min = 12 } expand = {} }
+    hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 280 text = WJ_dd_ui_strength align = left|nobaseline } expand = {} }
+    hbox = { layoutpolicy_horizontal = expanding text_single = { max_width = 280 text = "REALM_WINDOW_SIZE" tooltip = "REALM_WINDOW_SIZE_TT" align = left|nobaseline } expand = {} }
+   }
+  }
+
+  hbox = {
+   layoutpolicy_horizontal = expanding
+   spacing = 4
+   visible = "[Or(Not(ObjectsEqual(Character.Self, GetPlayer)), GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_jiajie
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.IsPlayerInteractionShown(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Character.IsPlayerInteractionValid(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))))]"
+    onclick = "[Character.OpenPlayerInteraction(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_jiajie').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_chijie
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.IsPlayerInteractionShown(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Character.IsPlayerInteractionValid(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))))]"
+    onclick = "[Character.OpenPlayerInteraction(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_chijie').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_shichijie
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.IsPlayerInteractionShown(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Character.IsPlayerInteractionValid(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))))]"
+    onclick = "[Character.OpenPlayerInteraction(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_shichijie').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+   WJ_dd_vertical_separator = {}
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_kaifu
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.IsPlayerInteractionShown(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Character.IsPlayerInteractionValid(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))))]"
+    onclick = "[Character.OpenPlayerInteraction(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip(Select_CString(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'wj_dd_adjust_jie_interaction', 'admin_liege_modify_vassal_contract_interaction')), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_kaifu').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+  }
+  hbox = {
+   layoutpolicy_horizontal = expanding
+   spacing = 4
+   visible = "[And(ObjectsEqual(Character.Self, GetPlayer), Not(GetScriptedGui('WJ_mt_ui_zw').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_jiajie
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.GetLiege.IsPlayerInteractionShown('admin_vassal_modify_vassal_contract_interaction'), Character.GetLiege.IsPlayerInteractionValid('admin_vassal_modify_vassal_contract_interaction')))]"
+    onclick = "[Character.GetLiege.OpenPlayerInteraction('admin_vassal_modify_vassal_contract_interaction')]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetLiege.GetPlayerInteractionTooltip('admin_vassal_modify_vassal_contract_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_jiajie').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_chijie
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.GetLiege.IsPlayerInteractionShown('admin_vassal_modify_vassal_contract_interaction'), Character.GetLiege.IsPlayerInteractionValid('admin_vassal_modify_vassal_contract_interaction')))]"
+    onclick = "[Character.GetLiege.OpenPlayerInteraction('admin_vassal_modify_vassal_contract_interaction')]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetLiege.GetPlayerInteractionTooltip('admin_vassal_modify_vassal_contract_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_chijie').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_shichijie
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.GetLiege.IsPlayerInteractionShown('admin_vassal_modify_vassal_contract_interaction'), Character.GetLiege.IsPlayerInteractionValid('admin_vassal_modify_vassal_contract_interaction')))]"
+    onclick = "[Character.GetLiege.OpenPlayerInteraction('admin_vassal_modify_vassal_contract_interaction')]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetLiege.GetPlayerInteractionTooltip('admin_vassal_modify_vassal_contract_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_shichijie').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+   WJ_dd_vertical_separator = {}
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_kaifu
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(Character.GetLiege.IsPlayerInteractionShown('admin_vassal_modify_vassal_contract_interaction'), Character.GetLiege.IsPlayerInteractionValid('admin_vassal_modify_vassal_contract_interaction')))]"
+    onclick = "[Character.GetLiege.OpenPlayerInteraction('admin_vassal_modify_vassal_contract_interaction')]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetLiege.GetPlayerInteractionTooltip('admin_vassal_modify_vassal_contract_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    blockoverride "button_standard_current" { visible = "[GetScriptedGui('WJ_dd_ui_kaifu').IsShown(GuiScope.SetRoot(Character.MakeScope).End)]" }
+   }
+  }
+
+  hbox = {
+   name = "WJ_dd_detail_flags"
+   layoutpolicy_horizontal = expanding
+   margin = { 2 0 }
+   ignoreinvisible = yes
+   background = {
+    texture = "gfx/interface/illustrations/event_scenes/tgp_chinese_corridor_night.dds"
+    fittype = centercrop
+    alpha = 0.4
+    using = Mask_Rough_Edges
+   }
+   background = { using = Background_Area_Dark }
+   expand = {}
+   WJ_dd_flag = {
+    tooltip = WJ_dd_ui_flag_troops_tt
+    blockoverride "flag_texture" { texture = "gfx/interface/window_military/military_banner_blue_icon_bg.dds" }
+    blockoverride "flag_icon" { texture = "gfx/interface/icons/flat_icons/army.dds" }
+    blockoverride "flag_label" { text = WJ_dd_ui_troops_label }
+    blockoverride "flag_value" { text = "[Title.MakeScope.Var('wj_dd_ui_troops').GetValue|0]" }
+   }
+   expand = {}
+   WJ_dd_flag = {
+    tooltip = WJ_dd_ui_flag_members_tt
+    blockoverride "flag_texture" { texture = "gfx/interface/window_military/military_banner_blue_icon_bg.dds" }
+    blockoverride "flag_icon" { texture = "gfx/interface/icons/flat_icons/county_crown.dds" }
+    blockoverride "flag_label" { text = WJ_dd_ui_members_label }
+    blockoverride "flag_value" { text = "[GetDataModelSize(Title.MakeScope.GetList('wj_dd_members'))]" }
+   }
+   expand = {}
+   WJ_dd_flag = {
+    tooltip = WJ_dd_ui_flag_counties_tt
+    blockoverride "flag_texture" { texture = "gfx/interface/window_military/military_banner_blue_icon_bg.dds" }
+    blockoverride "flag_icon" { texture = "gfx/interface/icons/flat_icons/title_troops.dds" }
+    blockoverride "flag_label" { text = WJ_dd_ui_counties_label }
+    blockoverride "flag_value" { text = "[Title.MakeScope.Var('wj_dd_ui_counties').GetValue|0]" }
+   }
+   expand = {}
+   WJ_dd_flag = {
+    tooltip = WJ_dd_ui_officers_help
+    blockoverride "flag_texture" { texture = "gfx/interface/window_military/military_banner_blue_icon_bg.dds" }
+    blockoverride "flag_icon" { texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+    blockoverride "flag_label" { text = WJ_dd_ui_officers_label }
+    blockoverride "flag_value" { text = "[GetDataModelSize(Title.MakeScope.GetList('wj_dd_ui_officers'))]" }
+   }
+   expand = {}
+   WJ_dd_flag = { visible = "[IsDataModelEmpty(Title.MakeScope.GetList('wj_dd_ui_defenders'))]"
+    tooltip = WJ_dd_ui_defenders_help
+    blockoverride "flag_texture" { texture = "gfx/interface/window_military/military_banner_blue_icon_bg.dds" }
+    blockoverride "flag_icon" { texture = "gfx/interface/icons/flat_icons/declare_war.dds" }
+    blockoverride "flag_label" { text = WJ_dd_ui_warring_label }
+    blockoverride "flag_value" { text = "[GetDataModelSize(Title.MakeScope.GetList('wj_dd_ui_defenders'))]" }
+   }
+   WJ_dd_flag = { visible = "[Not(IsDataModelEmpty(Title.MakeScope.GetList('wj_dd_ui_defenders')))]"
+    tooltip = WJ_dd_ui_defenders_help
+    blockoverride "flag_texture" { texture = "gfx/interface/window_military/military_banner_red_icon_bg.dds" }
+    blockoverride "flag_icon" { texture = "gfx/interface/icons/flat_icons/declare_war.dds" }
+    blockoverride "flag_label" { text = WJ_dd_ui_warring_label }
+    blockoverride "flag_value" { text = "[GetDataModelSize(Title.MakeScope.GetList('wj_dd_ui_defenders'))]" }
+   }
+   expand = {}
+  }
+
+  hbox = {
+   name = "WJ_dd_detail_orders"
+   layoutpolicy_horizontal = expanding
+   spacing = 6
+   ignoreinvisible = yes
+   visible = "[Or(And(ObjectsEqual(Character.Self, GetPlayer), Character.IsPlayerInteractionShown('wj_dd_deploy_aid_interaction')), Or(Character.IsPlayerInteractionShown('wj_dd_qinwang_interaction'), Character.IsPlayerInteractionShown('wj_dd_request_aid_interaction')))]"
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_dispatch_own
+    visible = "[And(ObjectsEqual(Character.Self, GetPlayer), Character.IsPlayerInteractionShown('wj_dd_deploy_aid_interaction'))]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('wj_dd_deploy_aid_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('wj_dd_deploy_aid_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('wj_dd_deploy_aid_interaction')]"
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = wj_dd_qinwang_interaction
+    visible = "[Character.IsPlayerInteractionShown('wj_dd_qinwang_interaction')]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('wj_dd_qinwang_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('wj_dd_qinwang_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('wj_dd_qinwang_interaction')]"
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = wj_dd_request_aid_interaction
+    visible = "[Character.IsPlayerInteractionShown('wj_dd_request_aid_interaction')]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('wj_dd_request_aid_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('wj_dd_request_aid_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('wj_dd_request_aid_interaction')]"
+   }
+  }
+
+  scrollbox = {
+   layoutpolicy_horizontal = expanding
+   layoutpolicy_vertical = expanding
+   blockoverride "scrollbox_background" {}
+   blockoverride "scrollbox_margins" { margin = { 0 4 } }
+   blockoverride "scrollbox_content" {
+    vbox = {
+     layoutpolicy_horizontal = expanding
+     spacing = 6
+     ignoreinvisible = yes
+     text_label_center = { layoutpolicy_horizontal = expanding text = WJ_dd_ui_members_title }
+     dynamicgridbox = {
+      name = "WJ_dd_members_list"
+      datamodel_wrap = 2
+      flipdirection = yes
+      datamodel = "[Title.MakeScope.GetList('wj_dd_members')]"
+      item = { WJ_dd_state_card = {} }
+     }
+     button_standard = {
+      name = "WJ_dd_ui_manage_action" layoutpolicy_horizontal = expanding size = { 0 34 }
+      text = WJ_dd_ui_manage
+      enabled = "[GetScriptedGui('WJ_ty_gui_dd_page_expand').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+      tooltip = "[GetScriptedGui('WJ_ty_gui_dd_page_expand').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+      onclick = "[GetScriptedGui('WJ_ty_gui_dd_page_expand').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+     }
+     text_label_center = { layoutpolicy_horizontal = expanding text = WJ_dd_ui_wars_title }
+     text_single = { text = WJ_dd_ui_no_warring_officers default_format = "#weak" visible = "[IsDataModelEmpty(Title.MakeScope.GetList('wj_dd_ui_defenders'))]" }
+     vbox = {
+      name = "WJ_dd_wars_list"
+      layoutpolicy_horizontal = expanding
+      spacing = 5
+      datamodel = "[Title.MakeScope.GetList('wj_dd_ui_defenders')]"
+      item = { WJ_dd_warring_row = {} }
+     }
+    }
+   }
+  }
+
+  hbox = {
+   name = "WJ_dd_detail_actions"
+   layoutpolicy_horizontal = expanding
+   spacing = 6
+   ignoreinvisible = yes
+   button_standard = {
+    name = "WJ_dd_ui_officers_action"
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_officers
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_officers_access').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End), GetScriptedGui('WJ_dd_ui_officers_access').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End))]"
+    onclick = "[GetScriptedGui('WJ_dd_ui_officers_access').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End)]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_officers_access').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('head', Character.MakeScope).End), Localize('WJ_mt_subordinates'), Localize('hd_secondary_district_no_authority'))]"
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_conquest_commission_interaction
+    visible = "[GetScriptedGui('WJ_dd_ui_conquest').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('actor', GetPlayer.MakeScope).AddScope('recipient', Character.MakeScope).End)]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('WJ_conquest_commission_interaction'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('WJ_conquest_commission_interaction'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[Character.OpenPlayerInteraction('WJ_conquest_commission_interaction')]"
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = wj_dd_petition_expand_player
+    visible = "[And(Not(ObjectsEqual(GetPlayer.GetTopLiege.Self, GetTitleByKey('h_china').GetHolder.Self)), And(ObjectsEqual(Character.Self, GetPlayer), GetPlayer.GetTopLiege.IsPlayerInteractionShown('wj_dd_petition_expand_player')))]"
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetPlayer.GetTopLiege.IsPlayerInteractionValid('wj_dd_petition_expand_player'))]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), GetPlayer.GetTopLiege.GetPlayerInteractionTooltip('wj_dd_petition_expand_player'), Localize('WJ_zw_takeover_notice'))]"
+    onclick = "[GetPlayer.GetTopLiege.OpenPlayerInteraction('wj_dd_petition_expand_player')]"
+   }
+   button_standard = {
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_ty_dd_self_expand
+    visible = "[And(ObjectsEqual(Character.Self, GetPlayer), GetScriptedGui('WJ_ty_gui_dd_self_expand').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))]"
+    enabled = "[GetScriptedGui('WJ_ty_gui_dd_self_expand').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    tooltip = "[GetScriptedGui('WJ_ty_gui_dd_self_expand').BuildTooltip(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    onclick = "[GetScriptedGui('WJ_ty_gui_dd_self_expand').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+   }
+   button_standard = {
+    name = "WJ_dd_ui_dissolve_action"
+    layoutpolicy_horizontal = expanding size = { 0 34 }
+    text = WJ_dd_ui_dissolve
+    enabled = "[And(GetScriptedGui('WJ_dd_ui_emperor').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), And(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.IsPlayerInteractionValid('wj_dd_dissolve_interaction')))]"
+    onclick = "[Character.OpenPlayerInteraction('wj_dd_dissolve_interaction')]"
+    tooltip = "[Select_CString(GetScriptedGui('WJ_dd_ui_emperor').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Select_CString(GetScriptedGui('WJ_dd_ui_not_superseded').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End), Character.GetPlayerInteractionTooltip('wj_dd_dissolve_interaction'), Localize('WJ_zw_takeover_notice')), Localize('hd_secondary_district_no_authority'))]"
+   }
+  }
+ }
+}
+
+window = {
+ name = "WJ_district_detail"
+ parentanchor = top|right
+ position = { -610 90 }
+ size = { 580 832 }
+ movable = no
+ layer = windows_layer
+ allow_outside = yes
+ filter_mouse = all
+ using = Window_Background
+ using = Window_Decoration
+ visible = "[And(GetVariableSystem.Exists('wj_dd_detail_open'), And(GetVariableSystem.Exists('wj_dd_tab'), And(IsGameViewOpen('military'), GetScriptedGui('WJ_dd_ui_detail_visible').IsShown(GuiScope.AddScope('hd_gui_player', GetPlayer.MakeScope).End))))]"
+
+ state = {
+  name = _show
+  using = Animation_FadeIn_Quick
+  using = Sound_WindowShow_Standard
+  position_x = -610
+ }
+ state = {
+  name = _hide
+  using = Animation_FadeOut_Quick
+  using = Sound_WindowHide_Standard
+  position_x = -580
+ }
+
+ margin_widget = {
+  size = { 100% 100% }
+  using = Window_Margins
+  # 这层 widget 把可用范围收到边距以内；vbox 直接放在 margin_widget 下会按整窗宽再居中一次。
+  widget = {
+   size = { 100% 100% }
+   vbox = {
+    layoutpolicy_horizontal = expanding
+    layoutpolicy_vertical = expanding
+    datamodel = "[GetPlayer.MakeScope.GetList('wj_dd_ui_detail')]"
+    item = {
+     widget = {
+      size = { 500 794 }
+      datacontext = "[Scope.Title]"
+      datacontext = "[Title.GetHolder]"
+      WJ_dd_detail_body = { size = { 100% 100% } }
+     }
+    }
+   }
+  }
+ }
+}

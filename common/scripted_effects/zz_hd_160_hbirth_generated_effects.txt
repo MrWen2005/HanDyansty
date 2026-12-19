@@ -1,5 +1,5 @@
 ﻿# 自动生成：tools/hd_160/gen_160_hbirth.py。160 开局专用，不要手改，改 history 后重新运行生成器。
-# 名单 1229 人，出场年份 162-199。核心在 zz_hd_160_hbirth_core_effects.txt。
+# 名单 1235 人，出场年份 162-199。核心在 zz_hd_160_hbirth_core_effects.txt。
 
 # 162 生，162 年 0 岁出场
 hd_160_hb_s_runan_yuan_manlai_effect = {
@@ -462,7 +462,7 @@ hd_160_hb_s_liang_yan_effect = {
 		hd_hb_clear_effect = yes
 	}
 }
-# 160 生，176 年 16 岁出场
+# 168 生，184 年 16 岁出场
 hd_160_hb_s_liu_mao_2_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_liu_mao_2 } }
@@ -3670,7 +3670,7 @@ hd_160_hb_s_liu_xian_3_effect = {
 		hd_hb_clear_effect = yes
 	}
 }
-# 164 生，180 年 16 岁出场
+# 170 生，186 年 16 岁出场
 hd_160_hb_s_liu_zhang_4_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_liu_zhang_4 } }
@@ -5255,7 +5255,7 @@ hd_160_hb_s_zhang_jian_3_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_zhang_jian_3 } }
 		character:zhang_li ?= { save_scope_as = hd_hb_father }
-		house:house_111010024041013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		house:house_qianwei_zhang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_160_hb_spawn_effect = { ID = zhang_jian_3 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_zhang_jian_3 value = this }
@@ -5325,11 +5325,12 @@ hd_160_hb_s_zhi_tian_jia_zong_effect = {
 		hd_hb_clear_effect = yes
 	}
 }
-# 165 生，181 年 16 岁出场
+# 168 生，184 年 16 岁出场
 hd_160_hb_s_zhong_li_xu_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_zhong_li_xu } }
-		house:house_111010882001013 ?= { save_scope_as = hd_hb_house }
+		character:shanyin_zhongli_004 ?= { save_scope_as = hd_hb_father }
+		house:shanyin_zhongli ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_160_hb_spawn_effect = { ID = zhong_li_xu }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_zhong_li_xu value = this }
@@ -5680,19 +5681,6 @@ hd_160_hb_s_jia_mu_effect = {
 		hd_160_hb_spawn_effect = { ID = jia_mu }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_jia_mu value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 166 生，182 年 16 岁出场
-hd_160_hb_s_jiang_xing_effect = {
-	if = {
-		limit = { NOT = { has_global_variable = hd_160_hb_p_jiang_xing } }
-		character:jiang_duan ?= { save_scope_as = hd_hb_father }
-		house:house_111010013004013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
-		hd_160_hb_spawn_effect = { ID = jiang_xing }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_160_hb_p_jiang_xing value = this }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -7995,7 +7983,7 @@ hd_160_hb_s_bian_xi_effect = {
 		hd_hb_clear_effect = yes
 	}
 }
-# 169 生，185 年 16 岁出场
+# 163 生，179 年 16 岁出场
 hd_160_hb_s_chen_deng_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_chen_deng } }
@@ -8017,18 +8005,6 @@ hd_160_hb_s_chen_long_effect = {
 		hd_160_hb_spawn_effect = { ID = chen_long }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_chen_long value = this }
-		}
-		hd_hb_clear_effect = yes
-	}
-}
-# 169 生，185 年 16 岁出场
-hd_160_hb_s_chen_ying_2_effect = {
-	if = {
-		limit = { NOT = { has_global_variable = hd_160_hb_p_chen_ying_2 } }
-		house:house_111010010020013 ?= { save_scope_as = hd_hb_house }
-		hd_160_hb_spawn_effect = { ID = chen_ying_2 }
-		scope:hd_hb_person ?= {
-			set_global_variable = { name = hd_160_hb_p_chen_ying_2 value = this }
 		}
 		hd_hb_clear_effect = yes
 	}
@@ -10347,12 +10323,12 @@ hd_160_hb_s_zhang_cheng_an_effect = {
 		hd_hb_clear_effect = yes
 	}
 }
-# 171 生，187 年 16 岁出场
+# 180 生，196 年 16 岁出场
 hd_160_hb_s_zhang_xuan_2_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_zhang_xuan_2 } }
 		character:zhang_hong ?= { save_scope_as = hd_hb_father }
-		house:house_111010024017013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		house:guangling_zhang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_160_hb_spawn_effect = { ID = zhang_xuan_2 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_zhang_xuan_2 value = this }
@@ -12321,11 +12297,11 @@ hd_160_hb_s_chen_mu_effect = {
 		hd_hb_clear_effect = yes
 	}
 }
-# 176 生，192 年 16 岁出场
+# 174 生，190 年 16 岁出场
 hd_160_hb_s_chen_wu_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_chen_wu } }
-		house:house_111010010011013 ?= { save_scope_as = hd_hb_house }
+		house:hd_s2_songzi_chen ?= { save_scope_as = hd_hb_house }
 		hd_160_hb_spawn_effect = { ID = chen_wu }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_chen_wu value = this }
@@ -12956,6 +12932,9 @@ hd_160_hb_s_wu_xian_2_effect = {
 		hd_160_hb_spawn_effect = { ID = wu_xian_2 }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_wu_xian_2 value = this }
+			# 吴氏先嫁刘瑁，刘备为后选（按婚期排序）。
+			if = { limit = { has_global_variable = hd_160_hb_p_liu_mao_2 } global_var:hd_160_hb_p_liu_mao_2 ?= { save_scope_as = hd_hb_spouse } }
+			hd_hb_try_marry_effect = yes
 			if = { limit = { has_global_variable = hd_160_hb_p_liu_bei } global_var:hd_160_hb_p_liu_bei ?= { save_scope_as = hd_hb_spouse } }
 			hd_hb_try_marry_effect = yes
 		}
@@ -15242,8 +15221,8 @@ hd_160_hb_s_gao_sheng_effect = {
 hd_160_hb_s_he_li_effect = {
 	if = {
 		limit = { NOT = { has_global_variable = hd_160_hb_p_he_li } }
-		character:he_qia ?= { save_scope_as = hd_hb_father }
-		house:house_111010095001013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		if = { limit = { has_global_variable = hd_160_hb_p_he_qia } global_var:hd_160_hb_p_he_qia ?= { save_scope_as = hd_hb_father } }
+		house:xiping_he ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
 		hd_160_hb_spawn_effect = { ID = he_li }
 		scope:hd_hb_person ?= {
 			set_global_variable = { name = hd_160_hb_p_he_li value = this }
@@ -15444,6 +15423,109 @@ hd_160_hb_s_zhao_lei_effect = {
 }
 
 # 当年排期：每个「年-季」桶一个随机延迟（落在该季内），挂在 hd_hb_carrier（核心效果选定）身上。
+# 161 生，177 年 16 岁出场
+hd_160_hb_s_shujun_liu_002_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_shujun_liu_002 } }
+		character:liu_fen ?= { save_scope_as = hd_hb_father }
+		house:shujun_liu ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_160_hb_spawn_effect = { ID = shujun_liu_002 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_shujun_liu_002 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 166 生，182 年 16 岁出场
+hd_160_hb_s_chen_ying_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_chen_ying } }
+		character:chen_gui ?= { save_scope_as = hd_hb_father }
+		house:xiapi_chen ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_160_hb_spawn_effect = { ID = chen_ying }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_chen_ying value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 167 生，183 年 16 岁出场
+hd_160_hb_s_fufeng_dou_041_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_fufeng_dou_041 } }
+		character:fufeng_dou_039 ?= { save_scope_as = hd_hb_father }
+		house:hd_22_fufeng_dou ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_160_hb_spawn_effect = { ID = fufeng_dou_041 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_fufeng_dou_041 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 167 生，183 年 16 岁出场
+hd_160_hb_s_he_qia_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_he_qia } }
+		house:xiping_he ?= { save_scope_as = hd_hb_house }
+		hd_160_hb_spawn_effect = { ID = he_qia }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_he_qia value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 170 生，186 年 16 岁出场
+hd_160_hb_s_qianwei_zhang_002_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_qianwei_zhang_002 } }
+		character:qianwei_zhang_001 ?= { save_scope_as = hd_hb_father }
+		house:house_qianwei_zhang ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_160_hb_spawn_effect = { ID = qianwei_zhang_002 }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_qianwei_zhang_002 value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 173 生，189 年 16 岁出场
+hd_160_hb_s_ding_lan_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_ding_lan } }
+		house:kuaiji_ding ?= { save_scope_as = hd_hb_house }
+		hd_160_hb_spawn_effect = { ID = ding_lan }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_ding_lan value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 177 生，193 年 16 岁出场
+hd_160_hb_s_chen_hang_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_chen_hang } }
+		character:chen_gui ?= { save_scope_as = hd_hb_father }
+		house:xiapi_chen ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_160_hb_spawn_effect = { ID = chen_hang }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_chen_hang value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
+# 180 生，196 年 16 岁出场
+hd_160_hb_s_jiang_wan_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = hd_160_hb_p_jiang_wan } }
+		character:jiang_xing ?= { save_scope_as = hd_hb_father }
+		character:quanling_liu_shi ?= { save_scope_as = hd_hb_mother }
+		house:house_111010013004013 ?= { save_scope_as = hd_hb_house save_scope_as = hd_hb_follow }
+		hd_160_hb_spawn_effect = { ID = jiang_wan }
+		scope:hd_hb_person ?= {
+			set_global_variable = { name = hd_160_hb_p_jiang_wan value = this }
+		}
+		hd_hb_clear_effect = yes
+	}
+}
 hd_160_hb_y162_effect = {
 	scope:hd_hb_carrier ?= {
 		trigger_event = { on_action = hd_160_hb_o_162_q4 days = { 274 364 } }
@@ -15691,7 +15773,6 @@ hd_160_hb_c176_effect = {
 	hd_160_hb_s_li_xiu_effect = yes
 	hd_160_hb_s_liang_gang_effect = yes
 	hd_160_hb_s_liang_yan_effect = yes
-	hd_160_hb_s_liu_mao_2_effect = yes
 	hd_160_hb_s_liu_zi_ping_effect = yes
 	hd_160_hb_s_lv_cheng_effect = yes
 	hd_160_hb_s_ma_cang_effect = yes
@@ -15745,6 +15826,7 @@ hd_160_hb_c177_effect = {
 	hd_160_hb_s_longxi_li_0024_effect = yes
 	hd_160_hb_s_nanyang_han_052_effect = yes
 	hd_160_hb_s_qiguo_tian_100_effect = yes
+	hd_160_hb_s_shujun_liu_002_effect = yes
 	hd_160_hb_s_wujun_gu_017_effect = yes
 	hd_160_hb_s_an_lu_shui_effect = yes
 	hd_160_hb_s_bo_lun_luo_du_da_mo_effect = yes
@@ -15858,6 +15940,7 @@ hd_160_hb_c179_effect = {
 	hd_160_hb_s_1407865_effect = yes
 	hd_160_hb_s_1409687_effect = yes
 	hd_160_hb_s_247058_effect = yes
+	hd_160_hb_s_chen_deng_effect = yes
 	hd_160_hb_s_chenjun_yuan_016_effect = yes
 	hd_160_hb_s_congtingli_liu_001_effect = yes
 	hd_160_hb_s_korean_buyeo_54_effect = yes
@@ -15958,7 +16041,6 @@ hd_160_hb_c180_effect = {
 	hd_160_hb_s_kong_shun_effect = yes
 	hd_160_hb_s_liu_fu_effect = yes
 	hd_160_hb_s_liu_xian_3_effect = yes
-	hd_160_hb_s_liu_zhang_4_effect = yes
 	hd_160_hb_s_luan_di_ka_ya_effect = yes
 	hd_160_hb_s_lv_jiang_jun_effect = yes
 	hd_160_hb_s_lv_xiang_effect = yes
@@ -16094,13 +16176,13 @@ hd_160_hb_c181_effect = {
 	hd_160_hb_s_zhang_yun_effect = yes
 	hd_160_hb_s_zhao_ying_effect = yes
 	hd_160_hb_s_zhi_tian_jia_zong_effect = yes
-	hd_160_hb_s_zhong_li_xu_effect = yes
 	hd_160_hb_s_zhu_fu_effect = yes
 	hd_160_hb_s_zhu_rong_lie_yan_effect = yes
 	hd_160_hb_s_zou_mei_yun_effect = yes
 }
 hd_160_hb_c182_effect = {
 	hd_160_hb_s_boling_li_002_effect = yes
+	hd_160_hb_s_chen_ying_effect = yes
 	hd_160_hb_s_cui_jun_2_effect = yes
 	hd_160_hb_s_han_fu_2_effect = yes
 	hd_160_hb_s_longxi_li_0025_effect = yes
@@ -16125,7 +16207,6 @@ hd_160_hb_c182_effect = {
 	hd_160_hb_s_han_yi_zhi_effect = yes
 	hd_160_hb_s_hu_tu_qian_kun_effect = yes
 	hd_160_hb_s_jia_mu_effect = yes
-	hd_160_hb_s_jiang_xing_effect = yes
 	hd_160_hb_s_jin_lin_e_jia_tuo_sha_lv_effect = yes
 	hd_160_hb_s_juan_du_mo_ke_effect = yes
 	hd_160_hb_s_kun_mo_xi_jun_effect = yes
@@ -16176,7 +16257,9 @@ hd_160_hb_c183_effect = {
 	hd_160_hb_s_1900020_effect = yes
 	hd_160_hb_s_bohai_li_001_effect = yes
 	hd_160_hb_s_fanyang_zu_012_effect = yes
+	hd_160_hb_s_fufeng_dou_041_effect = yes
 	hd_160_hb_s_guanghan_li_002_effect = yes
+	hd_160_hb_s_he_qia_effect = yes
 	hd_160_hb_s_cao_zhen_dong_effect = yes
 	hd_160_hb_s_chen_ba_effect = yes
 	hd_160_hb_s_ding_dui_min_ga_na_effect = yes
@@ -16225,6 +16308,7 @@ hd_160_hb_c184_effect = {
 	hd_160_hb_s_qin_lu_effect = yes
 	hd_160_hb_s_wujun_gu_004_effect = yes
 	hd_160_hb_s_wujun_lu_039_effect = yes
+	hd_160_hb_s_zhong_li_xu_effect = yes
 	hd_160_hb_s_cai_zhong_2_effect = yes
 	hd_160_hb_s_cao_de_effect = yes
 	hd_160_hb_s_cao_ren_effect = yes
@@ -16263,6 +16347,7 @@ hd_160_hb_c184_effect = {
 	hd_160_hb_s_ling_xi_tao_hua_shi_effect = yes
 	hd_160_hb_s_liu_hu_2_effect = yes
 	hd_160_hb_s_liu_huan_effect = yes
+	hd_160_hb_s_liu_mao_2_effect = yes
 	hd_160_hb_s_liu_qu_bei_effect = yes
 	hd_160_hb_s_liu_zhou_effect = yes
 	hd_160_hb_s_lu_shang_effect = yes
@@ -16318,9 +16403,7 @@ hd_160_hb_c185_effect = {
 	hd_160_hb_s_putian_fang_003_effect = yes
 	hd_160_hb_s_tang_gu_effect = yes
 	hd_160_hb_s_bian_xi_effect = yes
-	hd_160_hb_s_chen_deng_effect = yes
 	hd_160_hb_s_chen_long_effect = yes
-	hd_160_hb_s_chen_ying_2_effect = yes
 	hd_160_hb_s_cheng_yin_effect = yes
 	hd_160_hb_s_da_he_xiong_ren_effect = yes
 	hd_160_hb_s_dong_xi_effect = yes
@@ -16383,6 +16466,7 @@ hd_160_hb_c186_effect = {
 	hd_160_hb_s_korean_seok_gyeongju_8_effect = yes
 	hd_160_hb_s_liaodong_li_002_effect = yes
 	hd_160_hb_s_liu_yan_6_effect = yes
+	hd_160_hb_s_qianwei_zhang_002_effect = yes
 	hd_160_hb_s_qixian_wang_017_effect = yes
 	hd_160_hb_s_runan_zhou_mou_effect = yes
 	hd_160_hb_s_shanshan_shan_006_effect = yes
@@ -16421,6 +16505,7 @@ hd_160_hb_c186_effect = {
 	hd_160_hb_s_liao_hua_effect = yes
 	hd_160_hb_s_liu_jie_effect = yes
 	hd_160_hb_s_liu_kai_2_effect = yes
+	hd_160_hb_s_liu_zhang_4_effect = yes
 	hd_160_hb_s_lv_qi_effect = yes
 	hd_160_hb_s_ma_wan_effect = yes
 	hd_160_hb_s_mao_jia_effect = yes
@@ -16510,7 +16595,6 @@ hd_160_hb_c187_effect = {
 	hd_160_hb_s_yang_bai_effect = yes
 	hd_160_hb_s_yang_pu_effect = yes
 	hd_160_hb_s_zhang_cheng_an_effect = yes
-	hd_160_hb_s_zhang_xuan_2_effect = yes
 	hd_160_hb_s_zhao_yan_effect = yes
 	hd_160_hb_s_zheng_zha_effect = yes
 	hd_160_hb_s_zhou_tai_effect = yes
@@ -16576,6 +16660,7 @@ hd_160_hb_c188_effect = {
 	hd_160_hb_s_zheng_hun_effect = yes
 }
 hd_160_hb_c189_effect = {
+	hd_160_hb_s_ding_lan_effect = yes
 	hd_160_hb_s_yingchuan_yu_001_effect = yes
 	hd_160_hb_s_dong_kui_qu_effect = yes
 	hd_160_hb_s_feng_xin_effect = yes
@@ -16608,6 +16693,7 @@ hd_160_hb_c189_effect = {
 hd_160_hb_c190_effect = {
 	hd_160_hb_s_1405222_effect = yes
 	hd_160_hb_s_1803633_effect = yes
+	hd_160_hb_s_chen_wu_effect = yes
 	hd_160_hb_s_chenjun_yuan_009_effect = yes
 	hd_160_hb_s_fu_yun_2_effect = yes
 	hd_160_hb_s_runan_yuan_026_effect = yes
@@ -16675,7 +16761,6 @@ hd_160_hb_c192_effect = {
 	hd_160_hb_s_yuanquan_zhang_005_effect = yes
 	hd_160_hb_s_300000100002_effect = yes
 	hd_160_hb_s_chen_mu_effect = yes
-	hd_160_hb_s_chen_wu_effect = yes
 	hd_160_hb_s_fa_zheng_effect = yes
 	hd_160_hb_s_fei_shi_effect = yes
 	hd_160_hb_s_gong_sun_xu_effect = yes
@@ -16700,6 +16785,7 @@ hd_160_hb_c193_effect = {
 	hd_160_hb_s_anzhong_liu_016_effect = yes
 	hd_160_hb_s_beidi_fu_041_effect = yes
 	hd_160_hb_s_bohai_gao_008_effect = yes
+	hd_160_hb_s_chen_hang_effect = yes
 	hd_160_hb_s_chenjun_yuan_010_effect = yes
 	hd_160_hb_s_chouchi_yang_002_effect = yes
 	hd_160_hb_s_huangdi_ren_015_effect = yes
@@ -16713,6 +16799,7 @@ hd_160_hb_c193_effect = {
 	hd_160_hb_s_xun_ji_effect = yes
 	hd_160_hb_s_yingchuan_tang_007_effect = yes
 	hd_160_hb_s_yingchuan_tang_pang_effect = yes
+	hd_160_hb_s_zhu_huan_effect = yes
 	hd_160_hb_s_bu_zhi_effect = yes
 	hd_160_hb_s_cao_an_yi_effect = yes
 	hd_160_hb_s_da_qiao_effect = yes
@@ -16729,7 +16816,6 @@ hd_160_hb_c193_effect = {
 	hd_160_hb_s_wu_zhi_2_effect = yes
 	hd_160_hb_s_xu_sheng_effect = yes
 	hd_160_hb_s_xu_tong_effect = yes
-	hd_160_hb_s_zhu_huan_effect = yes
 }
 hd_160_hb_c194_effect = {
 	hd_160_hb_s_1172010218_effect = yes
@@ -16825,6 +16911,7 @@ hd_160_hb_c196_effect = {
 	hd_160_hb_s_wujun_lu_012_effect = yes
 	hd_160_hb_s_xiangxian_liu_019_effect = yes
 	hd_160_hb_s_yingchuan_xun_080_effect = yes
+	hd_160_hb_s_zhang_xuan_2_effect = yes
 	hd_160_hb_s_bing_yun_effect = yes
 	hd_160_hb_s_cai_jia_effect = yes
 	hd_160_hb_s_cai_wan_ru_effect = yes
@@ -16833,6 +16920,7 @@ hd_160_hb_c196_effect = {
 	hd_160_hb_s_hua_bo_effect = yes
 	hd_160_hb_s_huang_bing_effect = yes
 	hd_160_hb_s_huang_wu_die_effect = yes
+	hd_160_hb_s_jiang_wan_effect = yes
 	hd_160_hb_s_liao_li_effect = yes
 	hd_160_hb_s_liu_qi_effect = yes
 	hd_160_hb_s_ma_jun_effect = yes

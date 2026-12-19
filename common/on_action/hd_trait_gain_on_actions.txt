@@ -1,0 +1,89 @@
+﻿# ============================================================
+# 汉家特质获得：追加到原版 on_action（不改原版内容）
+# ============================================================
+
+# 辞职、罢免或离廷都会中断连续任期，三种入口均提供 scope:councillor。
+on_leave_council = { on_actions = { hd_tg_councillor_left } }
+on_fired_from_council = { on_actions = { hd_tg_councillor_left } }
+on_councillor_left = { on_actions = { hd_tg_councillor_left } }
+
+hd_tg_councillor_left = {
+	effect = {
+		scope:councillor ?= {
+			remove_variable = hd_tg_zhifa_years
+		}
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = { hd_tg_yearly }
+}
+
+# Root = 获胜方 combat side；scope:wipe = 是否全歼
+on_combat_end_winner = {
+	on_actions = { hd_tg_combat_win }
+}
+
+hd_tg_yearly = {
+	effect = {
+		hd_tg_yearly_character_effect = yes
+		every_councillor = {
+			hd_tg_zhifa_count_effect = yes
+			if = {
+				limit = { is_playable_character = no }
+				hd_tg_yearly_character_effect = yes
+			}
+		}
+		every_courtier = {
+			limit = {
+				is_adult = yes
+				is_councillor = no
+			}
+			hd_tg_yearly_character_effect = yes
+		}
+	}
+}
+
+hd_tg_combat_win = {
+	effect = {
+		every_side_commander = {
+			limit = { is_alive = yes }
+			hd_tg_inc_var_effect = { VAR = hd_tg_battle_wins }
+		}
+		# 以寡击众：按双方参战峰值兵力比较，己方须严格不足敌方三分之二
+		if = {
+			limit = {
+				side_max_army_size < {
+					value = enemy_side.side_max_army_size
+					multiply = 2
+					divide = 3
+				}
+			}
+			every_side_commander = {
+				limit = { is_alive = yes }
+				hd_tg_inc_var_effect = { VAR = hd_tg_underdog_wins }
+			}
+		}
+		if = {
+			limit = { scope:wipe = yes }
+			every_side_commander = {
+				limit = { is_alive = yes }
+				hd_tg_inc_var_effect = { VAR = hd_tg_wipe_wins }
+			}
+		}
+		every_side_commander = {
+			limit = { hd_tg_feijiang_trigger = yes }
+			random = {
+				chance = 25
+				trigger_event = hd_trait_gain.2
+			}
+		}
+		every_side_commander = {
+			limit = { hd_tg_zhanlue_dashi_trigger = yes }
+			random = {
+				chance = 20
+				trigger_event = hd_trait_gain.5
+			}
+		}
+	}
+}

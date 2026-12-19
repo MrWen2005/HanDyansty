@@ -22,7 +22,7 @@ window = {
 
 		on_start = "[GetVariableSystem.Set( 'military_view_mercenaries', 'mercenaries' )]"
 		on_start = "[GetVariableSystem.Clear('wj_dd_tab')]"
-		on_start = "[GetVariableSystem.Clear('wj_dd_ui_create_list')]"
+		on_start = "[GetVariableSystem.Clear('wj_dd_detail_open')]"
 	}
 
 	state = {

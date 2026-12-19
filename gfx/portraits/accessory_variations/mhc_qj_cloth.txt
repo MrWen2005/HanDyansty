@@ -1,0 +1,14 @@
+﻿pattern_layout = {
+	name = "mhc_qj_plain_layout"
+	scale = { min = 0.60 max = 0.60 }
+	rotation = { min = 0 max = 0 }
+	offset = { x = { min = 0 max = 0 } y = { min = 0 max = 0 } }
+}
+variation = {
+	name = "mhc_qj_woven_cloth"
+	pattern = {
+		weight = 1
+		r = { textures = "western_wool_plain_02" layout = "mhc_qj_plain_layout" }
+	}
+	color_palette = { weight = 1 texture = "gfx/portraits/accessory_variations/textures/mhc_qj_cloth_white.dds" }
+}

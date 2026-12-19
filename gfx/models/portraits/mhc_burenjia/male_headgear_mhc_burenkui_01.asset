@@ -1,0 +1,50 @@
+﻿pdxmesh = {
+	name = "male_headgear_mhc_burenkui_01_mesh"
+	file = "male_headgear_mhc_burenkui_01.mesh"
+
+
+
+
+
+
+
+	meshsettings = {
+		name = "male_headgear_mhc_burenkui_01Shape"
+		index = 0
+		texture_diffuse = "buren_diffuse.dds"
+		texture_normal = "buren_normal.dds"
+		texture_specular = "buren_properties.dds"
+		shader = "portrait_attachment"
+		rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+        shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "male_headgear_mhc_burenkui_01Shape"
+		index = 1
+		texture_diffuse = "buren_plume_diffuse.dds"
+		texture_normal = "buren_plume_normal.dds"
+		texture_specular = "buren_plume_properties.dds"
+		shader = "portrait_attachment_alpha_to_coverage"
+		rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+        shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+	meshsettings = {
+		name = "male_headgear_mhc_burenkui_01Shape"
+		index = 2
+		texture_diffuse = "dunxiang_diffuse.dds"
+		texture_normal = "dunxiang_normal.dds"
+		texture_specular = "dunxiang_properties.dds"
+		shader = "portrait_attachment"
+		rasterizerstate = "rasterizer_no_culling"
+        additional_shader_defines = { "DOUBLE_SIDED_ENABLED" }
+        shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+
+}
+
+entity = {
+	name = "male_headgear_mhc_burenkui_01_entity"
+	pdxmesh = "male_headgear_mhc_burenkui_01_mesh"
+}

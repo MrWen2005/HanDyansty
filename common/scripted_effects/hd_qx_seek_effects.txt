@@ -1,0 +1,108 @@
+﻿# 人际关系大修·包 A 第三期：亲信的主动结成——效果
+# 入口都在恩主一侧，只遍历该恩主自己的廷臣与直属封臣，不扫全人口：
+#   hd_qx_seek_zhaomu_effect   主求贤：AI 恩主挑一名下属，照「引为亲信」互动发起
+#   hd_qx_seek_touxiao_effect  士择主：恩主（可为玩家）的一名 AI 下属照「委质效命」互动发起
+# 成与不成一律交给互动自己的条件与 ai_accept（run_interaction 的写法同原版 yearly_on_actions.txt 的加冕涂油请求）：
+#   对方是 AI 且会答应 → 当即结成；对方是玩家 → 收到一封可接受可拒绝的来函；AI 不答应 → 无事发生。
+# 两个效果各用各的临时名单，且都先清掉上一次留下的 scope:hd_qx_s_qx；同一条效果链里不要对两个恩主连续调用同一个效果
+#（临时名单会串），需要时照 hd_qx_seek_on_actions.txt 的做法经 trigger_event = { on_action = ... } 各起一条链。
+
+# 主求贤。scope = 恩主（调用方保证是 AI、hd_qx_seek_zhu_ready_trigger、hd_qx_seek_zhu_wants_trigger）。
+hd_qx_seek_zhaomu_effect = {
+	save_scope_as = hd_qx_s_zhu
+	clear_saved_scope = hd_qx_s_qx
+	every_courtier = {
+		limit = {
+			hd_qx_seek_ai_candidate_trigger = { ZHU = scope:hd_qx_s_zhu }
+			save_temporary_scope_as = hd_qx_s_c
+			scope:hd_qx_s_zhu = {
+				is_character_interaction_valid = {
+					recipient = scope:hd_qx_s_c
+					interaction = hd_qx_yinwei_qinxin_interaction
+				}
+			}
+		}
+		add_to_temporary_list = hd_qx_s_zm_cands
+	}
+	every_vassal = {
+		limit = {
+			hd_qx_seek_ai_candidate_trigger = { ZHU = scope:hd_qx_s_zhu }
+			save_temporary_scope_as = hd_qx_s_c
+			scope:hd_qx_s_zhu = {
+				is_character_interaction_valid = {
+					recipient = scope:hd_qx_s_c
+					interaction = hd_qx_yinwei_qinxin_interaction
+				}
+			}
+		}
+		add_to_temporary_list = hd_qx_s_zm_cands
+	}
+	# 情分越深、才具越高，越容易被看中
+	random_in_list = {
+		list = hd_qx_s_zm_cands
+		weight = {
+			base = 1
+			modifier = {
+				add = hd_qx_seek_pair_value
+			}
+		}
+		save_scope_as = hd_qx_s_qx
+	}
+	if = {
+		limit = { exists = scope:hd_qx_s_qx }
+		run_interaction = {
+			interaction = hd_qx_yinwei_qinxin_interaction
+			actor = scope:hd_qx_s_zhu
+			recipient = scope:hd_qx_s_qx
+			send_threshold = maybe
+		}
+	}
+}
+
+# 士择主。scope = 恩主（调用方保证 hd_qx_seek_zhu_ready_trigger；可以是玩家）。
+hd_qx_seek_touxiao_effect = {
+	save_scope_as = hd_qx_s_zhu
+	clear_saved_scope = hd_qx_s_qx
+	every_courtier = {
+		limit = {
+			hd_qx_seek_ai_candidate_trigger = { ZHU = scope:hd_qx_s_zhu }
+			is_character_interaction_valid = {
+				recipient = scope:hd_qx_s_zhu
+				interaction = hd_qx_touxiao_interaction
+			}
+			hd_qx_seek_will_value >= hd_qx_seek_touxiao_threshold_value
+		}
+		add_to_temporary_list = hd_qx_s_tx_cands
+	}
+	every_vassal = {
+		limit = {
+			hd_qx_seek_ai_candidate_trigger = { ZHU = scope:hd_qx_s_zhu }
+			is_character_interaction_valid = {
+				recipient = scope:hd_qx_s_zhu
+				interaction = hd_qx_touxiao_interaction
+			}
+			hd_qx_seek_will_value >= hd_qx_seek_touxiao_threshold_value
+		}
+		add_to_temporary_list = hd_qx_s_tx_cands
+	}
+	# 心意最切的人先开口
+	random_in_list = {
+		list = hd_qx_s_tx_cands
+		weight = {
+			base = 1
+			modifier = {
+				add = hd_qx_seek_will_value
+			}
+		}
+		save_scope_as = hd_qx_s_qx
+	}
+	if = {
+		limit = { exists = scope:hd_qx_s_qx }
+		run_interaction = {
+			interaction = hd_qx_touxiao_interaction
+			actor = scope:hd_qx_s_qx
+			recipient = scope:hd_qx_s_zhu
+			send_threshold = maybe
+		}
+	}
+}

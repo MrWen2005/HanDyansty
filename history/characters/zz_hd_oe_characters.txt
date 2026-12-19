@@ -19132,12 +19132,12 @@ balhae_dae_2 = { # 大武艺
 }
 
 # ---- OE history/characters/bamin.txt
-guangling_zhang_004 = { # 张靖 Zhang Jing. Son of Zhang Hong. (三国志/卷53)
+guangling_zhang_004 = { #张靖
+	dynasty_house = guangling_zhang #广陵张氏
+	father = zhang_hong
 	name = "Jing_9756"
-	dynasty = guangling_zhang_dyn
 	culture = han
 	rite = shangqing
-	father = zhang_hong
 	trait = historical_character
 	184.1.1 = { birth = yes }
 	236.1.1 = { death = yes }
@@ -43796,82 +43796,88 @@ gor_go_0053 = { # 高齐德，首领高齐德等八人仅脱身，赍国书入�
 }
 
 # ---- OE history/characters/guangping_song.txt
-guangping_song_008 = { # unnamed sixth generation descendant of Song Chang
-	name = "hdvm_4E16_57FA" # 原名「某」，2026-11-29 按词库补名
-	dynasty_house = house_fufeng_song
+guangping_song_008 = { #宋?，宋杨父
+	name = "hdvm_4E16_57FA" #世基
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = fufeng_song_009
 	culture = han
 	rite = jingxue
-	-5.1.1 = { birth = yes }
-	62.1.1 = { death = yes }
+	trait = historical_character
+	-25.1.1 = { birth = yes }
+	42.1.1 = { death = yes }
 }
-guangping_song_009 = { # 宋杨 Song Yang. Seventh generation descendant of Song Chang. (后汉书/卷55) In 120 posthumously made 当阳穆侯. (东观汉记/传八/宋杨 and 后汉书/卷55)
+guangping_song_009 = { #宋杨，议郎、当阳穆侯
 	name = "Yang_694A"
-	dynasty_house = house_fufeng_song
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	father = guangping_song_008
 	culture = han
 	rite = jingxue
-	father = guangping_song_008
 	trait = historical_character
 	20.1.1 = { birth = yes }
-	79.1.1 = { death = yes }
+	85.1.1 = { death = yes }
 }
-guangping_song_013 = { # 宋衍 Song Yan. Brother of Empress Jingyin. (后汉书/卷55) In 106 made 清河中大夫. (后汉书/卷55) In 107 made 盛乡侯. (后汉书/卷55)
+guangping_song_013 = { #宋衍，盛乡侯
 	name = "Yan_884D"
-	dynasty_house = house_fufeng_song
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
 	culture = han
 	rite = jingxue
 	father = guangping_song_009
 	trait = historical_character
-	42.1.1 = { birth = yes }
-	120.1.1 = { death = yes }
+	45.1.1 = { birth = yes }
+	107.1.1 = { death = yes }
 }
-guangping_song_014 = { # 宋俊 Song Jun. Brother of Empress Jingyin. (后汉书/卷55) In 106 made 清河中大夫. (后汉书/卷55)
+guangping_song_014 = { #宋俊，长垣侯
 	name = "Jun_4FCA"
-	dynasty_house = house_fufeng_song
-	culture = han
-	rite = jingxue
-	father = guangping_song_009
-	trait = historical_character
-	46.1.1 = { birth = yes }
-	119.1.1 = { death = yes }
-}
-guangping_song_015 = { # 宋盖 Song Gai. Brother of Empress Jingyin. (后汉书/卷55) In 106 made 清河中大夫. (后汉书/卷55)
-	name = "Gai_84CB"
-	dynasty_house = house_fufeng_song
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
 	culture = han
 	rite = jingxue
 	father = guangping_song_009
 	trait = historical_character
 	50.1.1 = { birth = yes }
-	117.1.1 = { death = yes }
+	119.1.1 = { death = yes }
 }
-guangping_song_016 = { # 宋暹 Song Xian. Brother of Empress Jingyin. (后汉书/卷55) In 106 made 清河中大夫. (后汉书/卷55)
-	name = "Xian_66B9"
-	dynasty_house = house_fufeng_song
+guangping_song_015 = { #宋盖，列侯
+	name = "Gai_84CB"
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
 	culture = han
 	rite = jingxue
 	father = guangping_song_009
 	trait = historical_character
-	55.1.1 = { birth = yes }
+	54.1.1 = { birth = yes }
+	117.1.1 = { death = yes }
+}
+guangping_song_016 = { #宋暹，列侯
+	name = "Xian_66B9"
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
+	culture = han
+	rite = jingxue
+	father = guangping_song_009
+	trait = historical_character
+	61.1.1 = { birth = yes }
 	111.1.1 = { death = yes }
 }
-guangping_song_010 = { # 敬隐皇后 Empress Jingyin. Daughter of Song Yang, consort of 汉章帝. (后汉书/卷55) In 74 entered the palace as consort to 刘炟. (后汉书/卷55) In 82 killed herself. (后汉书/卷55)
-	name = "Jingyin_656C_96B1"
+guangping_song_010 = { #宋氏，汉章帝贵人，追尊敬隐皇后；子刘庆
+	name = "Shi_6C0F"
 	female = yes
-	dynasty_house = house_fufeng_song
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
 	culture = han
 	rite = jingxue
 	father = guangping_song_009
 	trait = historical_character
 	56.1.1 = { birth = yes }
-	82.1.1 = { death = { death_reason = death_suicide } }
+	82.1.1 = {
+		give_nickname = shihao_jingyinhuanghou
+		death = { death_reason = death_suicide }
+	}
 }
-guangping_song_011 = { # 宋贵人 Consort Song. Younger sister of Empress Jingyin, consort of 汉章帝. (后汉书/卷55) In 74 entered the palace as consort to 刘炟. (后汉书/卷55) In 82 killed herself. (后汉书/卷55)
-	name = "Rouyi_67D4_5100" # 原名「某」，2026-11-29 按词库补名
+guangping_song_011 = { #宋氏，汉章帝贵人
+	name = "Shi_6C0F"
 	female = yes
-	dynasty_house = house_fufeng_song
+	dynasty_house = house_fufeng_song #扶风平陵宋氏
 	culture = han
 	rite = jingxue
 	father = guangping_song_009
+	trait = historical_character
 	58.1.1 = { birth = yes }
 	82.1.1 = { death = { death_reason = death_suicide } }
 }
@@ -102564,16 +102570,16 @@ wujun_zhang_005 = { # sixth generation descendant of Zhang Liang
 	110.1.1 = { birth = yes }
 	174.1.1 = { death = yes }
 }
-hanguo_zhang_018 = { # 张续 Zhang Xu. Son of Zhang Gang. (后汉书/卷56)
+hanguo_zhang_018 = { #张续 尚书
 	name = "Xu_7E8C"
-	dynasty_house = house_qianwei_zhang
-	culture = han
+	dynasty_house = house_qianwei_zhang #犍为武阳张氏
+	culture = yizhou
 	rite = jingxue
 	father = zhang_gang
 	trait = historical_character
-	120.1.1 = { birth = yes }
 	190.1.1 = { rite = shangqing }	# 恢复原值（此前开局由原 160 开局脚本 改写）
-	195.1.1 = { death = yes }
+	125.1.1 = { birth = yes }
+	182.1.1 = { death = yes }
 }
 fanyang_zhang_003 = { # 张孟成 Zhang Mengcheng, 肥如侯 Marquiss of Feiru. Grandson of Zhang Yu. (新唐书/卷072下)
 	name = "Mengcheng_5B5F_6210"
