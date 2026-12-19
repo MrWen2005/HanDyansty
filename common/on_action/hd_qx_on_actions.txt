@@ -9,6 +9,7 @@ on_title_lost = { on_actions = { hd_qx_on_title_lost } }
 # 自然养成：玩家与郡级以上统治者每年 20% 机会，从廷臣、封臣（含官属）里抽一名合格者结为亲信。
 # 「同朝共事满若干年」原版无数据可读：用任内阁/任骑士/身为封臣或已是朋友作代理条件，年限由低命中率体现（期望约五年）。
 # 先掷骰再扫名单，八成年份不扫。AI 主直接结成；玩家为主时出事件让玩家选。候选人只取 AI。
+# 第三期：概率改读 hd_qx_seek_natural_chance_value——玩家恒为 20；AI 主的亲信已满所想之数（hd_qx_seek_desired_value）后降到 5。
 hd_qx_yearly_pulse = {
 	trigger = {
 		is_landed = yes
@@ -20,7 +21,7 @@ hd_qx_yearly_pulse = {
 	}
 	effect = {
 		random = {
-			chance = 20
+			chance = hd_qx_seek_natural_chance_value
 			save_scope_as = hd_qx_zhu
 			every_courtier = {
 				limit = { hd_qx_natural_candidate_trigger = { ZHU = scope:hd_qx_zhu } }

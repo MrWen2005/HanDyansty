@@ -1,0 +1,86 @@
+﻿# 人际关系大修·包 A 第三期：亲信的主动结成——判定
+# 参数 $ZHU$ 一律传具名作用域（scope:xxx）。
+
+# 恩主一侧能否参与主动结成（招募下属，或受人投效）。scope = 恩主。
+hd_qx_seek_zhu_ready_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	OR = {
+		is_landed = yes
+		is_landless_adventurer = yes
+	}
+}
+
+# AI 恩主是否还想添亲信。scope = 恩主。
+hd_qx_seek_zhu_wants_trigger = {
+	hd_qx_seek_count_value < hd_qx_seek_desired_value
+}
+
+# AI 不主动与父母、子女、配偶结主从（本有名分）；兄弟、宗亲不限。scope = 候选人。
+# 只约束 AI 的主动行为，玩家用互动不受此限。
+hd_qx_seek_not_immediate_kin_trigger = {
+	NOR = {
+		is_child_of = $ZHU$
+		is_parent_of = $ZHU$
+		is_consort_of = $ZHU$
+	}
+}
+
+# AI 候选人粗筛，便宜的判断在前；互动本身的条件另由 is_character_interaction_valid 把关。scope = 候选人。
+hd_qx_seek_ai_candidate_trigger = {
+	is_ai = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	NOT = { any_relation = { type = hd_qx_zhu } }
+	hd_qx_seek_not_immediate_kin_trigger = { ZHU = $ZHU$ }
+}
+
+# 才具：任一项能力或武力出众 / 冠绝一时。scope = 人物。
+hd_qx_seek_talented_trigger = {
+	OR = {
+		diplomacy >= 16
+		martial >= 16
+		stewardship >= 16
+		intrigue >= 16
+		learning >= 16
+		prowess >= 16
+	}
+}
+
+hd_qx_seek_outstanding_trigger = {
+	OR = {
+		diplomacy >= 22
+		martial >= 22
+		stewardship >= 22
+		intrigue >= 22
+		learning >= 22
+		prowess >= 22
+	}
+}
+
+# 其心难测：恩主对这类人前来投效多一分提防。scope = 人物。
+hd_qx_seek_untrustworthy_trigger = {
+	OR = {
+		has_trait = ambitious
+		has_trait = deceitful
+		has_trait = fickle
+	}
+}
+
+# 本人对 $ZHU$ 持有的头衔握有宣称。scope = 人物。
+hd_qx_seek_has_claim_on_trigger = {
+	any_claim = {
+		holder ?= $ZHU$
+	}
+}
+
+# 开战时值得排一次「用人之际」检查的 AI 恩主。scope = 交战一方。
+hd_qx_seek_war_lord_trigger = {
+	is_ai = yes
+	hd_qx_seek_zhu_ready_trigger = yes
+	NOT = { has_character_flag = hd_qx_seek_war_cd }
+	hd_qx_seek_zhu_wants_trigger = yes
+}
