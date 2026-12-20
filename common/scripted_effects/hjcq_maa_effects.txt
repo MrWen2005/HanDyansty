@@ -1,0 +1,83 @@
+﻿# ============================================================================
+# 汉晋春秋 · 兵戈志 —— 文化革新兵士开局授予
+#
+# 挂在 common/on_action/hjcq_maa_startup.txt 的 on_game_start_after_lobby 委托；
+# 内部 NOT has_innovation 判定，天然幂等。
+# 只给对应精确文化或文化支柱（heritage）授予革新；不写任何修正。
+# 参考本体 zz_hd_starting_innovations 的 every_culture_global + add_innovation 写法。
+# ============================================================================
+
+hjcq_maa_grant_innovations_effect = {
+	every_culture_global = {
+		if = {
+			limit = {
+				this = culture:liangzhou
+				NOT = { has_innovation = hjcq_innovation_hexi_zhanfa }
+			}
+			add_innovation = hjcq_innovation_hexi_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:hd_xibei
+				NOT = { has_innovation = hjcq_innovation_xibei_zhanfa }
+			}
+			add_innovation = hjcq_innovation_xibei_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:yangzhou
+				NOT = { has_innovation = hjcq_innovation_wu_zhanfa }
+			}
+			add_innovation = hjcq_innovation_wu_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:jingzhou
+				NOT = { has_innovation = hjcq_innovation_chu_zhanfa }
+			}
+			add_innovation = hjcq_innovation_chu_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:hd_qi_state
+				NOT = { has_innovation = hjcq_innovation_qi_zhanfa }
+			}
+			add_innovation = hjcq_innovation_qi_zhanfa
+		}
+		if = {
+			limit = {
+				has_cultural_pillar = heritage_uuii_xiongnu
+				NOT = { has_innovation = hjcq_innovation_xiongnu_zhanfa }
+			}
+			add_innovation = hjcq_innovation_xiongnu_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:hd_tuoba
+				NOT = { has_innovation = hjcq_innovation_tuoba_xianbei_zhanfa }
+			}
+			add_innovation = hjcq_innovation_tuoba_xianbei_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:hd_murong
+				NOT = { has_innovation = hjcq_innovation_murong_xianbei_zhanfa }
+			}
+			add_innovation = hjcq_innovation_murong_xianbei_zhanfa
+		}
+		if = {
+			limit = {
+				has_cultural_pillar = heritage_uuii_di
+				NOT = { has_innovation = hjcq_innovation_di_zhanfa }
+			}
+			add_innovation = hjcq_innovation_di_zhanfa
+		}
+		if = {
+			limit = {
+				this = culture:goguryeo
+				NOT = { has_innovation = hjcq_innovation_goguryeo_zhanfa }
+			}
+			add_innovation = hjcq_innovation_goguryeo_zhanfa
+		}
+	}
+}
