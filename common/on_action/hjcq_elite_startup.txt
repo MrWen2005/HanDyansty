@@ -1,0 +1,33 @@
+﻿# ============================================================================
+# 汉晋春秋 · 南北朝特殊精英兵种 —— on_action 入口
+# 只追加子 on_action；不改原版/主体既有 on_action 文件。
+# ============================================================================
+
+on_game_start_after_lobby = {
+	on_actions = {
+		hjcq_elite_404_startup
+	}
+}
+
+hjcq_elite_404_startup = {
+	effect = {
+		hjcq_elite_404_queyue_gift_effect = yes
+	}
+}
+
+on_war_started = {
+	on_actions = {
+		hjcq_elite_war_started
+	}
+}
+
+hjcq_elite_war_started = {
+	trigger = {
+		NOT = { has_global_variable = hjcq_elite_sixiu_given }
+		exists = scope:attacker
+		exists = scope:defender
+	}
+	effect = {
+		hjcq_elite_try_sixiu_gift_effect = yes
+	}
+}

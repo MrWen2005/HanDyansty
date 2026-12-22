@@ -1,0 +1,559 @@
+﻿# ============================================================================
+# 汉晋春秋 · 南北朝特殊精英兵种（hjcq_）
+#
+# 13 个特殊 MAA：北府军 4 步兵、却月武士 1 事件兵、北方胡人名号 8。
+# 北府军四兵：白板攻防追掩按同兵科基础取整约130%；每类 max_regiments=1；
+#   can_recruit 只看 hjcq_beifu_jun 特质；费用×1.50/低高维护×1.75。
+# 却月武士：特殊招募（special_recruit_only）；404 给刘裕 6 个100人子团。
+# 北方名号：可招7个+死休甲士事件兵；可招按同文化/家系+独立王国以上。
+# 本文件所有数值/地形/克制见各块；未写任何额外全局修正。
+# ============================================================================
+
+hjcq_beifu_zhongbubing = {
+	type = heavy_infantry
+	damage = 35
+	toughness = 34
+	pursuit = 0
+	screen = 20
+	control_value = 4
+
+	terrain_bonus = {
+		wetlands = { damage = 6 toughness = 6 }
+		floodplains = { damage = 4 toughness = 4 }
+	}
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	can_recruit = {
+		has_trait = hjcq_beifu_jun
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 45 }
+	low_maintenance_cost = { gold = 1.05 }
+	high_maintenance_cost = { gold = 2.625 }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+}
+
+hjcq_beifu_changqiangbing = {
+	type = pikemen
+	damage = 25
+	toughness = 36
+	pursuit = 0
+	screen = 30
+	control_value = 4
+
+	terrain_bonus = {
+		mountains = { toughness = 12 }
+		desert_mountains = { toughness = 12 }
+		hills = { toughness = 8 }
+		wetlands = { damage = 4 toughness = 8 }
+		floodplains = { damage = 2 toughness = 5 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+		camel_cavalry = 1
+		elephant_cavalry = 1
+	}
+
+	can_recruit = {
+		has_trait = hjcq_beifu_jun
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 37.5 }
+	low_maintenance_cost = { gold = 0.7875 }
+	high_maintenance_cost = { gold = 1.96875 }
+	provision_cost = 12
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_pikemen
+		add = counter_synergy_ai_weight_pikemen
+	}
+	allowed_in_hired_troops = no
+	icon = pikemen
+}
+
+hjcq_beifu_nushou = {
+	type = archers
+	damage = 40
+	toughness = 32
+	pursuit = 0
+	screen = 20
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+		wetlands = { damage = 7 toughness = 3 }
+		floodplains = { damage = 4 toughness = 2 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	can_recruit = {
+		has_trait = hjcq_beifu_jun
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 48 }
+	low_maintenance_cost = { gold = 0.7875 }
+	high_maintenance_cost = { gold = 1.96875 }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+}
+
+hjcq_beifu_qingbubing = {
+	type = skirmishers
+	damage = 10
+	toughness = 27
+	pursuit = 6
+	screen = 26
+	control_value = 2
+
+	terrain_bonus = {
+		forest = { damage = 4 toughness = 6 }
+		taiga = { damage = 4 toughness = 6 }
+		jungle = { damage = 4 toughness = 6 }
+		wetlands = { damage = 6 toughness = 5 pursuit = 4 screen = 5 }
+		floodplains = { damage = 3 toughness = 3 pursuit = 2 screen = 3 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+	}
+
+	can_recruit = {
+		has_trait = hjcq_beifu_jun
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 22.5 }
+	low_maintenance_cost = { gold = 0.35 }
+	high_maintenance_cost = { gold = 0.875 }
+	provision_cost = 3
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_skirmishers }
+	allowed_in_hired_troops = no
+	icon = skirmishers
+}
+
+hjcq_queyue_wushi = {
+	type = pikemen
+	damage = 40
+	toughness = 80
+	pursuit = 0
+	screen = 60
+	siege_value = 0.1
+	control_value = 4
+
+	terrain_bonus = {
+		mountains = { toughness = 12 }
+		desert_mountains = { toughness = 12 }
+		hills = { toughness = 8 }
+	}
+
+	counters = {
+		light_cavalry = 2
+		heavy_cavalry = 2
+		archer_cavalry = 2
+		camel_cavalry = 2
+		elephant_cavalry = 2
+		pikemen = 1
+	}
+
+	special_recruit_only = yes
+
+	buy_cost = { gold = 25 }
+	low_maintenance_cost = { gold = 0.45 }
+	high_maintenance_cost = { gold = 1.125 }
+	provision_cost = 12
+
+	stack = 100
+	ai_quality = { value = 0 }
+	allowed_in_hired_troops = no
+	icon = pikemen
+}
+
+hjcq_wubu_tieqi = {
+	type = heavy_cavalry
+	damage = 129
+	toughness = 46
+	pursuit = 32
+	screen = 6
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		steppe = { damage = 20 pursuit = 5 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		culture = culture:hd_nan_xiongnu
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 97.5 }
+	low_maintenance_cost = { gold = 1.8375 }
+	high_maintenance_cost = { gold = 4.59375 }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+}
+
+hjcq_yulinlang = {
+	type = heavy_cavalry
+	damage = 126
+	toughness = 47
+	pursuit = 30
+	screen = 8
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		farmlands = { damage = 20 toughness = 3 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		dynasty_house = house:lueyang_fu
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 97.5 }
+	low_maintenance_cost = { gold = 1.8375 }
+	high_maintenance_cost = { gold = 4.59375 }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+}
+
+hjcq_chiting_qiangqi = {
+	type = light_cavalry
+	damage = 31
+	toughness = 18
+	pursuit = 46
+	screen = 28
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 15 }
+		drylands = { damage = 15 }
+		hills = { damage = 8 pursuit = 5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		dynasty = dynasty:yao
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 45 }
+	low_maintenance_cost = { gold = 0.9625 }
+	high_maintenance_cost = { gold = 2.40625 }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_light_cavalry
+		add = counter_synergy_ai_weight_light_cavalry
+	}
+	allowed_in_hired_troops = no
+	icon = light_cavalry
+}
+
+hjcq_daibei_suweiqi = {
+	type = heavy_cavalry
+	damage = 114
+	toughness = 52
+	pursuit = 18
+	screen = 12
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		steppe = { damage = 15 toughness = 4 pursuit = 5 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = 8 toughness = 5 }
+		harsh_winter = { damage = 2 toughness = 8 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		culture = culture:hd_tuoba
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 97.5 }
+	low_maintenance_cost = { gold = 1.8375 }
+	high_maintenance_cost = { gold = 4.59375 }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+}
+
+hjcq_tiesuo_lianma = {
+	type = archer_cavalry
+	damage = 33
+	toughness = 33
+	pursuit = 6
+	screen = 40
+	control_value = 4
+
+	terrain_bonus = {
+		steppe = { damage = 45 }
+		plains = { damage = 20 toughness = 8 }
+		drylands = { damage = 20 }
+		jungle = { damage = -20 pursuit = -20 }
+		wetlands = { damage = -30 pursuit = -30 }
+		mountains = { damage = -30 pursuit = -30 }
+		desert_mountains = { damage = -30 pursuit = -30 }
+		farmlands = { damage = 20 toughness = 5 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+	}
+
+	can_recruit = {
+		culture = culture:hd_murong
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 67.5 }
+	low_maintenance_cost = { gold = 1.05 }
+	high_maintenance_cost = { gold = 2.625 }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = 140 }
+	allowed_in_hired_troops = no
+	icon = horse_archers
+}
+
+hjcq_wuhuan_tuqi = {
+	type = light_cavalry
+	damage = 33
+	toughness = 17
+	pursuit = 48
+	screen = 26
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 15 }
+		drylands = { damage = 15 }
+		hills = { damage = -5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -30 }
+		steppe = { damage = 20 pursuit = 5 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		culture = culture:hd_murong
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 45 }
+	low_maintenance_cost = { gold = 0.9625 }
+	high_maintenance_cost = { gold = 2.40625 }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_light_cavalry
+		add = counter_synergy_ai_weight_light_cavalry
+	}
+	allowed_in_hired_troops = no
+	icon = light_cavalry
+}
+
+hjcq_liangzhou_dama = {
+	type = heavy_cavalry
+	damage = 126
+	toughness = 47
+	pursuit = 34
+	screen = 6
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		desert = { damage = 20 toughness = 4 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	can_recruit = {
+		culture = culture:lushuihu
+		is_independent_ruler = yes
+		highest_held_title_tier >= tier_kingdom
+	}
+	should_show_when_unavailable = { always = no }
+	max_regiments = 1
+
+	buy_cost = { gold = 97.5 }
+	low_maintenance_cost = { gold = 1.8375 }
+	high_maintenance_cost = { gold = 4.59375 }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+}
+
+hjcq_sixiu_jiashi = {
+	type = heavy_infantry
+	damage = 47
+	toughness = 60
+	pursuit = 0
+	screen = 20
+	control_value = 4
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	special_recruit_only = yes
+
+	buy_cost = { gold = 30 }
+	low_maintenance_cost = { gold = 0.6 }
+	high_maintenance_cost = { gold = 1.5 }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = 0 }
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+}

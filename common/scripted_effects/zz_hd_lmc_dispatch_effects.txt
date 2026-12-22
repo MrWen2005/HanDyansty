@@ -136,7 +136,7 @@ hd_lmc_dispatch_effect = {
 	else_if = { limit = { is_maa_type = zgrc_yuyang_tuqi } hd_lmc_spawn_effect = { TYPE = zgrc_yuyang_tuqi } }
 	else_if = { limit = { is_maa_type = zgrc_liujun_liangjiazi } hd_lmc_spawn_effect = { TYPE = zgrc_liujun_liangjiazi } }
 	else_if = { limit = { is_maa_type = zgrc_hexi_muqi } hd_lmc_spawn_effect = { TYPE = zgrc_hexi_muqi } }
-	else_if = { limit = { is_maa_type = hd_yiguan_beifu } hd_lmc_spawn_effect = { TYPE = hd_yiguan_beifu } }
+	else_if = { limit = { is_maa_type = hjcq_beifu_zhongbubing } hd_lmc_spawn_effect = { TYPE = hjcq_beifu_zhongbubing } }
 	else = {
 		debug_log = "hd_lmc: unknown maa type, regiment kept (rerun tools/hd_lmc/gen_lmc_maa.py)"
 		debug_log_scopes = yes

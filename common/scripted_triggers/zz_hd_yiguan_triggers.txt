@@ -462,7 +462,7 @@ hd_yiguan_title_in_realm_trigger = {
 # 北府
 ############################
 
-# Scope：角色。北府兵招募：已初建、持有京口或广陵且控制度 ≥50、局势进行中
+# Scope：角色。北府已初建：局势进行中，京口或广陵已立为北府基地且控制度 ≥50。（事件 hd_yiguan.1302 用；MAA 招募已改由 hjcq_beifu_jun 特质门槛）
 hd_yiguan_can_recruit_beifu_trigger = {
 	hd_yiguan_active_trigger = yes
 	OR = {

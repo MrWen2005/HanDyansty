@@ -1,0 +1,22 @@
+﻿# ============================================================================
+# 汉晋春秋 · 北府军特质（hjcq_beifu_jun）
+# 非遗传人物特质；暂不写任何获得接口。四类北府军以 has_trait 作招募门槛。
+# 数值：martial +5、prowess +3（用户指定）；补充 maa_toughness_mult +5%、
+# wetlands_advantage +2（方案确认）。
+# ============================================================================
+
+hjcq_beifu_jun = {
+	category = fame
+	icon = strategist.dds
+	desc = trait_hjcq_beifu_jun_desc
+
+	martial = 5
+	prowess = 3
+	maa_toughness_mult = 0.05
+	wetlands_advantage = 2
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}

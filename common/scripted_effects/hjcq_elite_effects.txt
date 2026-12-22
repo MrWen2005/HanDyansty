@@ -1,0 +1,72 @@
+﻿# ============================================================================
+# 汉晋春秋 · 南北朝特殊精英兵种 —— 事件兵发放
+# 调用：common/on_action/hjcq_elite_startup.txt
+# 仅用 create_maa_regiment；不写任何常规招募/佣兵池入口。
+# ============================================================================
+
+# 404.3.24 刘裕：却月武士 6 个子团 × 100 = 600 人；after_lobby 一次性。
+hjcq_elite_404_queyue_gift_effect = {
+	if = {
+		limit = {
+			game_start_date = 404.3.24
+			NOT = { has_global_variable = hjcq_elite_404_queyue_given }
+			exists = character:suiyuli_liu_013
+			character:suiyuli_liu_013 = { is_alive = yes }
+		}
+		character:suiyuli_liu_013 = {
+			create_maa_regiment = {
+				type = hjcq_queyue_wushi
+				size = 6
+				check_can_recruit = no
+			}
+		}
+		set_global_variable = hjcq_elite_404_queyue_given
+	}
+}
+
+# 苻氏（lueyang_fu）与姚氏后秦（yao）开战：首次触发给苻氏君主 4 子团 × 100 = 400 死休甲士。
+# 全局一次性；不要求势力大小或头衔等级。effect 只在 scope:attacker / scope:defender 上判断。
+hjcq_elite_try_sixiu_gift_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = hjcq_elite_sixiu_given }
+			scope:attacker = {
+				is_alive = yes
+				dynasty_house = house:lueyang_fu
+			}
+			scope:defender = {
+				is_alive = yes
+				dynasty = dynasty:yao
+			}
+		}
+		scope:attacker = {
+			create_maa_regiment = {
+				type = hjcq_sixiu_jiashi
+				size = 4
+				check_can_recruit = no
+			}
+		}
+		set_global_variable = hjcq_elite_sixiu_given
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = hjcq_elite_sixiu_given }
+			scope:defender = {
+				is_alive = yes
+				dynasty_house = house:lueyang_fu
+			}
+			scope:attacker = {
+				is_alive = yes
+				dynasty = dynasty:yao
+			}
+		}
+		scope:defender = {
+			create_maa_regiment = {
+				type = hjcq_sixiu_jiashi
+				size = 4
+				check_can_recruit = no
+			}
+		}
+		set_global_variable = hjcq_elite_sixiu_given
+	}
+}
