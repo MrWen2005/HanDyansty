@@ -1,0 +1,19 @@
+﻿# ============================================================================
+# 汉晋春秋 · 文化革新兵士 —— 开局授予革新的 on_action
+#
+# 挂在原版 on_game_start_after_lobby（与本体 zz_hd_starting_innovations.txt
+# 同一挂点），只追加自己的子 on_action，不覆盖、不修改原文件。
+# 具体授予逻辑在 common/scripted_effects/hjcq_maa_effects.txt。
+# ============================================================================
+
+on_game_start_after_lobby = {
+	on_actions = {
+		hjcq_maa_grant_innovations_on_start
+	}
+}
+
+hjcq_maa_grant_innovations_on_start = {
+	effect = {
+		hjcq_maa_grant_innovations_effect = yes
+	}
+}

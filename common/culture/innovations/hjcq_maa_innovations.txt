@@ -1,0 +1,211 @@
+﻿# ============================================================================
+# 汉晋春秋 · 兵戈志 —— 文化革新「战法」（10 条；hjcq_）
+#
+# 命名统一为「文化名 / 文化支柱名 + 战法」。
+# 每条只写 unlock_maa 与 global_maa；没有 character_modifier / county_modifier /
+# province_modifier，也不附加任何其他效果。军事文化传统本身已提供足够加成。
+# can_progress = always = no：由 common/scripted_effects/hjcq_maa_effects.txt
+# 在开局 every_culture_global 逐文化 add_innovation（幂等）。
+# ============================================================================
+
+@hjcq_icon_maa_01 = "gfx/interface/icons/culture_innovations/innovation_maa_01.dds"
+
+hjcq_innovation_hexi_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:liangzhou
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_hexi_zhongqibing
+	unlock_maa = hjcq_hexi_gongqibing
+	unlock_maa = hjcq_hexi_nushou
+	flag = global_maa
+}
+
+hjcq_innovation_xibei_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:hd_xibei
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_xibei_zhongqibing
+	unlock_maa = hjcq_xibei_qingqibing
+	unlock_maa = hjcq_xibei_nushou
+	flag = global_maa
+}
+
+hjcq_innovation_wu_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:yangzhou
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_jiangdong_qingbubing
+	unlock_maa = hjcq_jiangdong_nushou
+	unlock_maa = hjcq_jiangdong_zhongbubing
+	flag = global_maa
+}
+
+hjcq_innovation_chu_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:jingzhou
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_yunmeng_zhongbubing
+	unlock_maa = hjcq_yunmeng_changqiangbing
+	unlock_maa = hjcq_yunmeng_nushou
+	flag = global_maa
+}
+
+hjcq_innovation_qi_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:hd_qi_state
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_linzi_changqiangbing
+	unlock_maa = hjcq_linzi_nushou
+	unlock_maa = hjcq_linzi_zhongbubing
+	flag = global_maa
+}
+
+hjcq_innovation_xiongnu_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		has_cultural_pillar = heritage_uuii_xiongnu
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_xiongnu_gongqibing
+	unlock_maa = hjcq_xiongnu_qingqibing
+	unlock_maa = hjcq_xiongnu_zhongqibing
+	unlock_maa = hjcq_yinshan_gongjianshou
+	flag = global_maa
+}
+
+hjcq_innovation_tuoba_xianbei_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:hd_tuoba
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_daibei_zhongqibing
+	unlock_maa = hjcq_yunzhong_qingqibing
+	unlock_maa = hjcq_liuzhen_zhongbubing
+	flag = global_maa
+}
+
+hjcq_innovation_murong_xianbei_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:hd_murong
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_liaodong_zhongqibing
+	unlock_maa = hjcq_longcheng_zhongbubing
+	unlock_maa = hjcq_liaoxi_qingqibing
+	flag = global_maa
+}
+
+hjcq_innovation_di_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		has_cultural_pillar = heritage_uuii_di
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_longyou_qingbubing
+	unlock_maa = hjcq_wudu_zhongbubing
+	unlock_maa = hjcq_longshan_nushou
+	flag = global_maa
+}
+
+hjcq_innovation_goguryeo_zhanfa = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @hjcq_icon_maa_01
+
+	potential = {
+		this = culture:goguryeo
+	}
+
+	can_progress = {
+		always = no
+	}
+
+	unlock_maa = hjcq_shancheng_nushou
+	unlock_maa = hjcq_shancheng_zhongbubing
+	flag = global_maa
+}

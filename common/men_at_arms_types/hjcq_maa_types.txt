@@ -1,0 +1,1261 @@
+﻿# ============================================================================
+# 汉晋春秋 · 兵戈志 —— 文化革新兵士（30 个；hjcq_）
+#
+# 依据 2026-12-20 定稿讨论稿；由各文化的「xxx战法」革新解锁。
+# 命名：地域/文化 + 标准兵种（重骑兵/轻骑兵/弓骑兵/重步兵/轻步兵/弩手/长枪兵/弓箭手）。
+# 本文件全部只由革新 unlock_maa 解锁，不写 can_recruit。
+# 普通主力（15 个）：白板 P = sqrt(攻*防)*stack 为同兵科基础兵的 110%～115%。
+# 强特性兵（15 个）：白板 <110%；地形/冬季/驻地的改动写在各兵种块内。
+# 同兵科不会继承另一个兵种的地形/冬季/counter，因此普通兵也逐块复写了完整基础底表。
+# 费用、补给、编制、AI 权重沿用同兵科基础兵（脚本值引用）；allowed_in_hired_troops=no。
+# ============================================================================
+
+hjcq_hexi_zhongqibing = {
+	type = heavy_cavalry
+	damage = 105
+	toughness = 37
+	pursuit = 24
+	screen = 6
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 toughness = 2 }
+		drylands = { damage = 30 toughness = 2 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		steppe = { damage = 15 pursuit = 5 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = heavy_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_cavalry_asia
+	}
+	illustration = {
+		reference = heavy_cavalry
+	}
+}
+
+hjcq_hexi_gongqibing = {
+	type = archer_cavalry
+	damage = 40
+	toughness = 20
+	pursuit = 42
+	screen = 32
+	control_value = 4
+
+	terrain_bonus = {
+		steppe = { damage = 45 }
+		plains = { damage = 20 }
+		drylands = { damage = 20 }
+		jungle = { damage = -20 pursuit = -20 }
+		wetlands = { damage = -30 pursuit = -30 }
+		mountains = { damage = -30 pursuit = -30 }
+		desert_mountains = { damage = -30 pursuit = -30 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+	}
+
+	buy_cost = { gold = horse_archers_recruitment_cost }
+	low_maintenance_cost = { gold = horse_archers_low_maint_cost }
+	high_maintenance_cost = { gold = horse_archers_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = 140 }
+	allowed_in_hired_troops = no
+	icon = horse_archers
+}
+
+hjcq_hexi_nushou = {
+	type = archers
+	damage = 46
+	toughness = 20
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_xibei_zhongqibing = {
+	type = heavy_cavalry
+	damage = 110
+	toughness = 35
+	pursuit = 25
+	screen = 4
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		steppe = { damage = 20 }
+		desert = { damage = 15 toughness = 3 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = heavy_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_cavalry_asia
+	}
+	illustration = {
+		reference = heavy_cavalry
+	}
+}
+
+hjcq_xibei_qingqibing = {
+	type = light_cavalry
+	damage = 25
+	toughness = 17
+	pursuit = 33
+	screen = 28
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 15 }
+		drylands = { damage = 15 }
+		hills = { damage = -5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = light_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_light_cavalry
+		add = counter_synergy_ai_weight_light_cavalry
+	}
+	allowed_in_hired_troops = no
+	icon = light_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = light_cavalry_asia
+	}
+	illustration = {
+		reference = light_cavalry
+	}
+}
+
+hjcq_xibei_nushou = {
+	type = archers
+	damage = 45
+	toughness = 21
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_jiangdong_qingbubing = {
+	type = skirmishers
+	damage = 12
+	toughness = 16
+	pursuit = 14
+	screen = 18
+	control_value = 2
+
+	terrain_bonus = {
+		forest = { damage = 4 toughness = 6 }
+		taiga = { damage = 4 toughness = 6 }
+		jungle = { damage = 7 toughness = 8 pursuit = 2 screen = 2 }
+		wetlands = { damage = 7 toughness = 5 pursuit = 6 screen = 6 }
+		plains = { damage = -2 toughness = -1 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+	}
+
+	buy_cost = { gold = skirmisher_recruitment_cost }
+	low_maintenance_cost = { gold = skirmisher_low_maint_cost }
+	high_maintenance_cost = { gold = skirmisher_high_maint_cost }
+	provision_cost = 3
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_skirmishers }
+	allowed_in_hired_troops = no
+	icon = skirmishers
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = skirmishers_asia
+	}
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+hjcq_jiangdong_nushou = {
+	type = archers
+	damage = 46
+	toughness = 20
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_jiangdong_zhongbubing = {
+	type = heavy_infantry
+	damage = 34
+	toughness = 25
+	pursuit = 12
+	screen = 20
+	control_value = 4
+
+	terrain_bonus = {
+		forest = { damage = 2 toughness = 3 }
+		jungle = { damage = 3 toughness = 4 pursuit = 2 }
+		wetlands = { damage = 4 toughness = 5 screen = 4 }
+	}
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+		skirmishers = 1
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+hjcq_yunmeng_zhongbubing = {
+	type = heavy_infantry
+	damage = 32
+	toughness = 26
+	pursuit = 2
+	screen = 16
+	control_value = 4
+
+	terrain_bonus = {
+		forest = { damage = 2 toughness = 4 screen = 2 }
+		jungle = { damage = 3 toughness = 5 pursuit = 2 screen = 4 }
+		wetlands = { damage = 4 toughness = 6 pursuit = 4 screen = 8 }
+		plains = { damage = -2 }
+	}
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+		skirmishers = 1
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+hjcq_yunmeng_changqiangbing = {
+	type = pikemen
+	damage = 26
+	toughness = 25
+	pursuit = 2
+	screen = 4
+	control_value = 4
+
+	terrain_bonus = {
+		mountains = { toughness = 12 }
+		desert_mountains = { toughness = 12 }
+		hills = { toughness = 8 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+		camel_cavalry = 1
+		elephant_cavalry = 1
+	}
+
+	buy_cost = { gold = pikemen_recruitment_cost }
+	low_maintenance_cost = { gold = pikemen_low_maint_cost }
+	high_maintenance_cost = { gold = pikemen_high_maint_cost }
+	provision_cost = 12
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_pikemen
+		add = counter_synergy_ai_weight_pikemen
+	}
+	allowed_in_hired_troops = no
+	icon = pikemen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = pikemen_asia
+	}
+	illustration = {
+		reference = pikemen
+	}
+}
+
+hjcq_yunmeng_nushou = {
+	type = archers
+	damage = 46
+	toughness = 20
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_linzi_changqiangbing = {
+	type = pikemen
+	damage = 25
+	toughness = 25
+	pursuit = 2
+	screen = 4
+	control_value = 4
+
+	terrain_bonus = {
+		mountains = { toughness = 12 }
+		desert_mountains = { toughness = 12 }
+		hills = { toughness = 8 }
+		plains = { damage = 3 }
+		farmlands = { damage = 5 toughness = 2 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+		camel_cavalry = 1
+		elephant_cavalry = 1
+	}
+
+	holding_bonus = {
+		city_holding = { damage = 4 toughness = 3 }
+	}
+
+	buy_cost = { gold = pikemen_recruitment_cost }
+	low_maintenance_cost = { gold = pikemen_low_maint_cost }
+	high_maintenance_cost = { gold = pikemen_high_maint_cost }
+	provision_cost = 12
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_pikemen
+		add = counter_synergy_ai_weight_pikemen
+	}
+	allowed_in_hired_troops = no
+	icon = pikemen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = pikemen_asia
+	}
+	illustration = {
+		reference = pikemen
+	}
+}
+
+hjcq_linzi_nushou = {
+	type = archers
+	damage = 45
+	toughness = 21
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_linzi_zhongbubing = {
+	type = heavy_infantry
+	damage = 34
+	toughness = 27
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+hjcq_xiongnu_gongqibing = {
+	type = archer_cavalry
+	damage = 38
+	toughness = 20
+	pursuit = 42
+	screen = 32
+	control_value = 4
+
+	terrain_bonus = {
+		steppe = { damage = 55 pursuit = 5 }
+		plains = { damage = 20 }
+		drylands = { damage = 20 }
+		jungle = { damage = -20 pursuit = -20 }
+		wetlands = { damage = -30 pursuit = -30 }
+		mountains = { damage = -30 pursuit = -30 }
+		desert_mountains = { damage = -30 pursuit = -30 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+	}
+
+	buy_cost = { gold = horse_archers_recruitment_cost }
+	low_maintenance_cost = { gold = horse_archers_low_maint_cost }
+	high_maintenance_cost = { gold = horse_archers_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = 140 }
+	allowed_in_hired_troops = no
+	icon = horse_archers
+}
+
+hjcq_xiongnu_qingqibing = {
+	type = light_cavalry
+	damage = 25
+	toughness = 17
+	pursuit = 35
+	screen = 28
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 15 }
+		drylands = { damage = 15 }
+		hills = { damage = -5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = light_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_light_cavalry
+		add = counter_synergy_ai_weight_light_cavalry
+	}
+	allowed_in_hired_troops = no
+	icon = light_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = light_cavalry_asia
+	}
+	illustration = {
+		reference = light_cavalry
+	}
+}
+
+hjcq_xiongnu_zhongqibing = {
+	type = heavy_cavalry
+	damage = 108
+	toughness = 36
+	pursuit = 25
+	screen = 5
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		steppe = { damage = 20 toughness = 2 pursuit = 4 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = heavy_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_cavalry_asia
+	}
+	illustration = {
+		reference = heavy_cavalry
+	}
+}
+
+hjcq_yinshan_gongjianshou = {
+	type = archers
+	damage = 29
+	toughness = 11
+	pursuit = 0
+	screen = 0
+	control_value = 2
+
+	terrain_bonus = {
+		hills = { damage = 10 toughness = 4 }
+		forest = { toughness = 4 screen = 4 }
+		taiga = { toughness = 4 screen = 4 }
+	}
+
+	counters = {
+		skirmishers = 1
+	}
+
+	buy_cost = { gold = bowmen_recruitment_cost }
+	low_maintenance_cost = { gold = bowmen_low_maint_cost }
+	high_maintenance_cost = { gold = bowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_archers
+		add = counter_synergy_ai_weight_archers
+	}
+	allowed_in_hired_troops = no
+	icon = bowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = bowmen_asia
+	}
+	illustration = {
+		reference = bowmen
+	}
+}
+
+hjcq_daibei_zhongqibing = {
+	type = heavy_cavalry
+	damage = 104
+	toughness = 37
+	pursuit = 22
+	screen = 2
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -20 }
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		steppe = { damage = 12 pursuit = 4 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = 8 toughness = 4 }
+		harsh_winter = { damage = 2 toughness = 6 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = heavy_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_cavalry_asia
+	}
+	illustration = {
+		reference = heavy_cavalry
+	}
+}
+
+hjcq_yunzhong_qingqibing = {
+	type = light_cavalry
+	damage = 24
+	toughness = 16
+	pursuit = 35
+	screen = 28
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 15 }
+		drylands = { damage = 15 }
+		hills = { damage = -5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -30 }
+		steppe = { damage = 12 pursuit = 4 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = 4 toughness = 2 }
+		harsh_winter = { damage = 2 toughness = 4 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = light_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_light_cavalry
+		add = counter_synergy_ai_weight_light_cavalry
+	}
+	allowed_in_hired_troops = no
+	icon = light_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = light_cavalry_asia
+	}
+	illustration = {
+		reference = light_cavalry
+	}
+}
+
+hjcq_liuzhen_zhongbubing = {
+	type = heavy_infantry
+	damage = 34
+	toughness = 24
+	pursuit = 4
+	screen = 12
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { toughness = 5 }
+		mountains = { toughness = 4 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = 2 toughness = 5 }
+		harsh_winter = { toughness = 8 screen = 4 }
+	}
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+hjcq_liaodong_zhongqibing = {
+	type = heavy_cavalry
+	damage = 104
+	toughness = 37
+	pursuit = 24
+	screen = 4
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 30 }
+		hills = { damage = -8 }
+		mountains = { damage = -45 }
+		desert_mountains = { damage = -45 }
+		wetlands = { damage = -75 toughness = -10 pursuit = -10 }
+		forest = { damage = -12 }
+		steppe = { damage = 12 pursuit = 4 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = heavy_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_cavalry_high_maint_cost }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = culture_ai_weight_heavy_cavalry }
+	allowed_in_hired_troops = no
+	icon = heavy_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_cavalry_asia
+	}
+	illustration = {
+		reference = heavy_cavalry
+	}
+}
+
+hjcq_longcheng_zhongbubing = {
+	type = heavy_infantry
+	damage = 35
+	toughness = 26
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+hjcq_liaoxi_qingqibing = {
+	type = light_cavalry
+	damage = 24
+	toughness = 17
+	pursuit = 35
+	screen = 28
+	control_value = 4
+
+	terrain_bonus = {
+		plains = { damage = 15 }
+		drylands = { damage = 15 }
+		hills = { damage = -5 }
+		mountains = { damage = -10 pursuit = -20 }
+		desert_mountains = { damage = -15 pursuit = -20 }
+		wetlands = { damage = -15 toughness = -10 pursuit = -30 screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 }
+	}
+
+	counters = {
+		archers = 1
+		gunpowder = 1
+	}
+
+	buy_cost = { gold = light_cavalry_recruitment_cost }
+	low_maintenance_cost = { gold = light_cavalry_low_maint_cost }
+	high_maintenance_cost = { gold = light_cavalry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_light_cavalry
+		add = counter_synergy_ai_weight_light_cavalry
+	}
+	allowed_in_hired_troops = no
+	icon = light_cavalry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = light_cavalry_asia
+	}
+	illustration = {
+		reference = light_cavalry
+	}
+}
+
+hjcq_longyou_qingbubing = {
+	type = skirmishers
+	damage = 11
+	toughness = 17
+	pursuit = 14
+	screen = 18
+	control_value = 2
+
+	terrain_bonus = {
+		forest = { damage = 4 toughness = 6 }
+		taiga = { damage = 4 toughness = 6 }
+		jungle = { damage = 4 toughness = 6 }
+		hills = { damage = 4 toughness = 5 pursuit = 4 screen = 4 }
+		mountains = { damage = 4 toughness = 6 pursuit = 3 screen = 4 }
+		desert_mountains = { damage = 4 toughness = 4 pursuit = 2 screen = 3 }
+		plains = { damage = -2 toughness = -1 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+	}
+
+	buy_cost = { gold = skirmisher_recruitment_cost }
+	low_maintenance_cost = { gold = skirmisher_low_maint_cost }
+	high_maintenance_cost = { gold = skirmisher_high_maint_cost }
+	provision_cost = 3
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_skirmishers }
+	allowed_in_hired_troops = no
+	icon = skirmishers
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = skirmishers_asia
+	}
+	illustration = {
+		reference = skirmishers
+	}
+}
+
+hjcq_wudu_zhongbubing = {
+	type = heavy_infantry
+	damage = 33
+	toughness = 28
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
+
+hjcq_longshan_nushou = {
+	type = archers
+	damage = 47
+	toughness = 20
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_shancheng_nushou = {
+	type = archers
+	damage = 45
+	toughness = 19
+	pursuit = 0
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { damage = 10 toughness = 4 }
+		plains = { toughness = -8 }
+		drylands = { toughness = -8 }
+		desert = { toughness = -8 }
+		mountains = { damage = 8 toughness = 5 }
+		terraced_hills = { damage = 8 toughness = 4 }
+		forest = { toughness = 3 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		heavy_cavalry = 1
+		archer_cavalry = 0.5
+	}
+
+	holding_bonus = {
+		castle_holding = { damage = 5 toughness = 5 }
+	}
+
+	buy_cost = { gold = crossbowmen_recruitment_cost }
+	low_maintenance_cost = { gold = crossbowmen_low_maint_cost }
+	high_maintenance_cost = { gold = crossbowmen_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = { value = culture_ai_weight_crossbowmen }
+	allowed_in_hired_troops = no
+	icon = crossbowmen
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = crossbowmen_asia
+	}
+	illustration = {
+		reference = crossbowmen
+	}
+}
+
+hjcq_shancheng_zhongbubing = {
+	type = heavy_infantry
+	damage = 34
+	toughness = 25
+	pursuit = 4
+	screen = 12
+	control_value = 4
+
+	terrain_bonus = {
+		hills = { toughness = 5 screen = 3 }
+		mountains = { toughness = 6 screen = 4 }
+		forest = { toughness = 4 }
+	}
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+	}
+
+	holding_bonus = {
+		castle_holding = { damage = 4 toughness = 5 }
+	}
+
+	buy_cost = { gold = heavy_infantry_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_infantry_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_infantry_high_maint_cost }
+	provision_cost = 7
+
+	stack = 100
+	ai_quality = {
+		value = culture_ai_weight_heavy_infantry
+		add = counter_synergy_ai_weight_heavy_infantry
+	}
+	allowed_in_hired_troops = no
+	icon = heavy_infantry
+	illustration = {
+		trigger = { should_use_asian_maa_graphics = yes }
+		reference = heavy_infantry_asia
+	}
+	illustration = {
+		reference = heavy_infantry
+	}
+}
