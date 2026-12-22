@@ -1,0 +1,47 @@
+﻿# ============================================================================
+# 汉晋春秋 · 北府军统帅专属互动：任命封臣/廷臣为「北府军将领」
+# 仅北府军统帅可见；费用按游戏动态值：中额金钱（约6个月收入）+ 少量威望75。
+# 自动接受；只授予 hjcq_beifu_jiangling（不能招北府军，招募仍只认统帅）。
+# AI 暂不自动发起（ai_will_do base=0），避免 AI 把国库花在幕僚头衔上。
+# ============================================================================
+
+hjcq_appoint_beifu_jiangling_interaction = {
+	category = interaction_category_vassal
+	interface_priority = 45
+	common_interaction = yes
+	icon = icon_vassal
+	desc = hjcq_appoint_beifu_jiangling_interaction_desc
+	use_diplomatic_range = no
+	auto_accept = yes
+
+	cost = {
+		gold = medium_gold_value
+		prestige = minor_prestige_value
+	}
+
+	is_shown = {
+		scope:actor = { has_trait = hjcq_beifu_zongshuai }
+		scope:recipient != scope:actor
+		scope:recipient = {
+			OR = {
+				is_courtier_of = scope:actor
+				is_vassal_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { has_trait = hjcq_beifu_zongshuai }
+			NOT = { has_trait = hjcq_beifu_jiangling }
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { add_trait = hjcq_beifu_jiangling }
+	}
+
+	ai_will_do = { base = 0 }
+}

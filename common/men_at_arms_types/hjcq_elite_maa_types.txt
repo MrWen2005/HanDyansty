@@ -3,7 +3,7 @@
 #
 # 13 个特殊 MAA：北府军 4 步兵、却月武士 1 事件兵、北方胡人名号 8。
 # 北府军四兵：白板攻防追掩按同兵科基础取整约130%；每类 max_regiments=1；
-#   can_recruit 只看 hjcq_beifu_jun 特质；费用×1.50/低高维护×1.75。
+#   can_recruit 只看 hjcq_beifu_zongshuai（北府军统帅）特质；费用×1.50/低高维护×1.75。
 # 却月武士：特殊招募（special_recruit_only）；404 给刘裕 6 个100人子团。
 # 北方名号：可招7个+死休甲士事件兵；可招按同文化/家系+独立王国以上。
 # 本文件所有数值/地形/克制见各块；未写任何额外全局修正。
@@ -28,7 +28,7 @@ hjcq_beifu_zhongbubing = {
 	}
 
 	can_recruit = {
-		has_trait = hjcq_beifu_jun
+		has_trait = hjcq_beifu_zongshuai
 	}
 	should_show_when_unavailable = { always = no }
 	max_regiments = 1
@@ -71,7 +71,7 @@ hjcq_beifu_changqiangbing = {
 	}
 
 	can_recruit = {
-		has_trait = hjcq_beifu_jun
+		has_trait = hjcq_beifu_zongshuai
 	}
 	should_show_when_unavailable = { always = no }
 	max_regiments = 1
@@ -114,7 +114,7 @@ hjcq_beifu_nushou = {
 	}
 
 	can_recruit = {
-		has_trait = hjcq_beifu_jun
+		has_trait = hjcq_beifu_zongshuai
 	}
 	should_show_when_unavailable = { always = no }
 	max_regiments = 1
@@ -151,7 +151,7 @@ hjcq_beifu_qingbubing = {
 	}
 
 	can_recruit = {
-		has_trait = hjcq_beifu_jun
+		has_trait = hjcq_beifu_zongshuai
 	}
 	should_show_when_unavailable = { always = no }
 	max_regiments = 1

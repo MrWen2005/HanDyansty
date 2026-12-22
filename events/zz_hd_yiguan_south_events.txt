@@ -971,6 +971,10 @@ hd_yiguan.1301 = {	# 北府初建
 	option = {	# 整练北府
 		name = hd_yiguan.1301.a
 		hd_yiguan_found_beifu_effect = yes
+		if = {
+			limit = { NOT = { has_trait = hjcq_beifu_zongshuai } }
+			add_trait = hjcq_beifu_zongshuai
+		}
 		custom_tooltip = hd_yiguan.1301.a.tt
 	}
 }
@@ -1006,6 +1010,10 @@ hd_yiguan.1302 = {	# 北府名将
 	option = {	# 委以兵权
 		name = hd_yiguan.1302.a
 		add_character_modifier = { modifier = hd_yiguan_beifu_commander_modifier }
+		if = {
+			limit = { NOT = { has_trait = hjcq_beifu_zongshuai } }
+			add_trait = hjcq_beifu_zongshuai
+		}
 		hidden_effect = {
 			add_to_global_variable_list = { name = hd_yiguan_beifu_commanders target = root }
 		}

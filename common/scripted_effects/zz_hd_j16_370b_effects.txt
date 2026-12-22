@@ -1042,6 +1042,10 @@ hd_j16_beifu_effect = {
 		hd_j16_370b_grant_duchy_effect = { DUCHY = title:d_guangling TO = scope:hd_j16_kbf_xuan LOG = e4_j60 }
 		scope:hd_j16_kbf_xuan = {
 			add_character_modifier = { modifier = hd_j16_beifu_modifier years = 10 }
+			if = {
+				limit = { NOT = { has_trait = hjcq_beifu_zongshuai } }
+				add_trait = hjcq_beifu_zongshuai
+			}
 			add_prestige = 100
 		}
 		hd_j16_370b_res_effect = { ID = congtingli_liu_043 AS = hd_j16_kbf_liu }

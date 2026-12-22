@@ -207,7 +207,7 @@ hd_j16_395s_flee_effect = {
 # E5-J50 气吞万里（D9：由 404 开局播种改为心跳节点；01 §2.3、§5；R7）
 # 窗口 404.2.1 – 405.1.1。上游 E5-J40 桓玄篡楚、E5-J42 刘裕据京口：由下面两条局面条件蕴含，不另读 done（R7：条件逐字不变）。
 # 桓玄 longkang_huan_027 持 h_china（已篡）；刘裕 suiyuli_liu_013 在世有地，top_liege 是桓玄。
-# 无分支（同现状）：刘裕以独立战争讨桓玄；确认开打后才给北府 8000 事件兵、刘毅何无忌刘道规作将领随军，
+# 无分支（同现状）：刘裕以独立战争讨桓玄；确认开打后才给北府 8000 事件兵（轻步3000重步1000长枪2000弩手2000）、刘毅何无忌刘道规作将领随军，
 #   预设 hd_nbc_fuzhoushan_done，并由本节点直接排 5 天后的 hd_nbc.0210（覆舟山），不等心跳。
 # 6-S 改（06 §2.1、§2.2 E5-J50）：随从入帐（原 zz_hd_nbc_startup_effects.txt hd_nbc404_court_effect，只在 404 开局跑）搬进节点、人物走解析，
 #   另加魏咏之 hd_j16_wei_yongzhi；随军改用 hd_j16_395s_knight_effect（不再写死 character:）；0210 所需人物存为 scope:hd_j16_ev_liu / _huan。
@@ -308,9 +308,17 @@ hd_j16_jingkou_war_effect = {
 		hd_j16_395s_join_effect = { ID = gaoping_tan_ping_zhi TO = scope:hd_j16_jk_liu }   # 檀凭之
 		hd_j16_395s_join_effect = { ID = hd_j16_wei_yongzhi TO = scope:hd_j16_jk_liu }     # 魏咏之（06 新增）
 		scope:hd_j16_jk_liu = {
-			# 北府兵 8000（史载起兵时仅百余人，随后收编北府旧部；数沿用旧开局效果）
+			# 北府军统帅：北府旧将刘裕起兵讨桓玄，重振北府
+			if = {
+				limit = { NOT = { has_trait = hjcq_beifu_zongshuai } }
+				add_trait = hjcq_beifu_zongshuai
+			}
+			# 北府兵 8000：轻步3000、重步1000、长枪2000、弩手2000（各 stack=100）
 			spawn_army = {
-				levies = 8000
+				men_at_arms = { type = hjcq_beifu_qingbubing stacks = 30 }
+				men_at_arms = { type = hjcq_beifu_zhongbubing stacks = 10 }
+				men_at_arms = { type = hjcq_beifu_changqiangbing stacks = 20 }
+				men_at_arms = { type = hjcq_beifu_nushou stacks = 20 }
 				location = title:c_uuii_p_2086.title_province
 				origin = title:c_uuii_p_2086.title_province
 				inheritable = no

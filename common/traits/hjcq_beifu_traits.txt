@@ -1,18 +1,35 @@
 ﻿# ============================================================================
-# 汉晋春秋 · 北府军特质（hjcq_beifu_jun）
-# 非遗传人物特质；暂不写任何获得接口。四类北府军以 has_trait 作招募门槛。
-# 数值：martial +5、prowess +3（用户指定）；补充 maa_toughness_mult +5%、
-# wetlands_advantage +2（方案确认）。
+# 汉晋春秋 · 北府军双特质（统帅 / 将领）
+# 统帅：可招募北府军四兵，并可经专属互动任命北府军将领。
+# 将领：由统帅任命（或士族北还成功）获得；不能招募北府军士兵。
+# 两 trait 均非遗传、不可随机、不可 ruler designer；不写获得接口（由事件/互动授予）。
+# 统帅军事+5、勇武+2；将领军事+2、勇武+5。
+# 共同保留北府军原补充效果：湿地优势+2；统帅另保留全MAA坚韧+5%。
 # ============================================================================
 
-hjcq_beifu_jun = {
+hjcq_beifu_zongshuai = {
 	category = fame
 	icon = strategist.dds
-	desc = trait_hjcq_beifu_jun_desc
+	desc = trait_hjcq_beifu_zongshuai_desc
 
 	martial = 5
-	prowess = 3
+	prowess = 2
 	maa_toughness_mult = 0.05
+	wetlands_advantage = 2
+
+	inherit_chance = 0
+	random_creation_weight = 0
+	ruler_designer_cost = 0
+	shown_in_ruler_designer = no
+}
+
+hjcq_beifu_jiangling = {
+	category = fame
+	icon = brave.dds
+	desc = trait_hjcq_beifu_jiangling_desc
+
+	martial = 2
+	prowess = 5
 	wetlands_advantage = 2
 
 	inherit_chance = 0

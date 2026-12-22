@@ -893,6 +893,13 @@ hd_yiguan_gt_beihuan_execute_effect = {
 			if = {
 				limit = { exists = scope:hd_yiguan_gt_bh_army }
 				scope:hd_yiguan_gt_bh_army = { assign_commander = scope:hd_yiguan_gt_bh_exile }
+				# 北府军将领：亲率北还之师的流亡士族取得将领名号（已是统帅者保留统帅）
+				if = {
+					limit = {
+						scope:hd_yiguan_gt_bh_exile ?= { NOT = { has_trait = hjcq_beifu_zongshuai } }
+					}
+					scope:hd_yiguan_gt_bh_exile = { add_trait = hjcq_beifu_jiangling }
+				}
 
 				# 8. 同伴：变冒险者、加入攻方、出兵
 				every_in_list = {
